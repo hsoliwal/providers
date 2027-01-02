@@ -42,3 +42,9 @@ The last check must still exit 1 with only Industrial band_coverage outstanding.
 Rebuild from the full provider catalogue, scores, industry taxonomy, tags, repository data and reviewed delisting registry using build-providers.py, build-listing.py and build-sections.py. Verify all the input revisions. Those builders can continue with exclusions disabled if the registry file is missing. The available artifacts do not establish what caused the original stale output.
 
 Run check_listings.py against the fresh output and the complete reviewed set of removed slugs. The check reports counts without printing removed records. It checks the four named views and corresponding summaries only. It cannot authenticate registry completeness, recover hidden ranks, or validate the rest of the site. Confirm the last eligible Industrial entry against the complete sorted membership. The original rank 1,001 is hidden by the display cap and cannot be guessed from another list. Recheck the full site, public contracts, history and independent CI before integration. Keep this work in draft until those checks finish.
+
+## Verify the replacement identity
+
+An apparent 1,000th row may be a copy of rank 999. The old checker accepted that substitution when the displayed counts and ranks also changed. The regression reproduces it in temporary storage and requires HOLD with duplicate_slug. The test restores the file before checking the remaining cases.
+
+The checker now keeps a set of exact slugs for each view. It rejects repeated identifiers across alphabetical groups or rating bands in the same view and refuses leading or trailing whitespace. An entry may legitimately occur in several different views. Memory use grows with the number of distinct slugs in the largest view. A distinct slug by itself cannot establish eligibility or correct order. The complete source catalogue remains necessary.

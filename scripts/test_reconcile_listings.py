@@ -9,6 +9,7 @@ import unittest
 
 
 repair = runpy.run_path(str(Path(__file__).with_name("reconcile_listings.py")))
+checker = runpy.run_path(str(Path(__file__).with_name("check_listings.py")))
 DELETED = "ngrok-free-dev"
 ROOT = os.environ.get("PROVIDERS_PREVIEW_ROOT")
 
@@ -25,7 +26,7 @@ class Review(unittest.TestCase):
         COST: Constant.
         EXAMPLES: Removing a row without refilling a capped list fails.
         """
-        inspect = runpy.run_path(str(Path(__file__).with_name("check_listings.py")))["inspect_index"]
+        inspect = checker["inspect_index"]
         name = "providers-industry-industrial"
         rows = [dict(slug=str(i), rank=i) for i in range(1, 1001)]
         data = dict(total=1779, shown=1000, limit=1000, bands=[dict(count=1779, shown=1000, providers=rows)])
@@ -38,6 +39,83 @@ class Review(unittest.TestCase):
         data["shown"] = data["bands"][0]["shown"] = 999
         self.assertEqual(inspect(name, data, {"absent"})["errors"], ["band_coverage"])
         self.assertEqual(inspect("providers", {"0-9": rows}, {"1"})["excluded_rows"], 1)
+
+    def test_slug_identity(self):
+        """WHO: Listing reviewer.
+        WHAT: Verify exact identity across groups and at the display limit.
+        HOW: Compare a complete synthetic list with the same list after replacing the last slug.
+        WHY: A unique rank does not guarantee a distinct provider.
+        IN: Inline alphabetical and capped fixtures.
+        OUT: Assertions on duplicate detection and complete coverage.
+        EFFECTS: No file changes.
+        COST: A fixed thousand-row fixture.
+        EXAMPLES: One repeated slug in another band fails even when the ranks are consecutive.
+        """
+        inspect = checker["inspect_index"]
+        name = "providers-industry-industrial"
+        rows = [dict(slug=f"p{i}", rank=i) for i in range(1, 1001)]
+        data = dict(total=1779, limit=1000, shown=1000, bands=[
+            dict(count=999, shown=999, providers=rows[:-1]),
+            dict(count=780, shown=1, providers=rows[-1:]),
+        ])
+        alpha = {"A": [rows[0]], "Z": [rows[-1]]}
+        for view, fixture in ((name, data), ("providers", alpha)):
+            self.assertEqual(inspect(view, fixture, {DELETED})["errors"], [])
+        rows[-1]["slug"] = rows[0]["slug"]
+        for view, fixture in ((name, data), ("providers", alpha)):
+            with self.subTest(view=view):
+                self.assertEqual(inspect(view, fixture, {DELETED})["errors"], ["duplicate_slug"])
+        # A duplicate exclusion still counts each visible occurrence.
+        result = inspect("providers", alpha, {rows[0]["slug"]})
+        self.assertEqual(result["excluded_rows"], 2)
+        self.assertEqual(result["errors"], ["duplicate_slug", "removed"])
+
+    def test_invalid_spacing(self):
+        """WHO: Listing reviewer.
+        WHAT: Reject leading or trailing whitespace in a provider identifier.
+        HOW: Submit malformed identifiers to alphabetical and ranked views.
+        WHY: A padded slug would evade exact exclusion checks.
+        IN: Inline one-row fixtures.
+        OUT: Assertions on the existing malformed input boundary.
+        EFFECTS: No file changes.
+        COST: Constant.
+        EXAMPLES: A leading space fails validation before lookup.
+        """
+        inspect = checker["inspect_index"]
+        for case, slug in enumerate((" " + DELETED, DELETED + " ", "\t" + DELETED, DELETED + "\u00a0")):
+            rows = [dict(slug=slug, rank=1)]
+            data = dict(total=1, bands=[dict(count=1, providers=rows)])
+            for view, fixture in (("providers-developing", data), ("providers", {"A": rows})):
+                with self.subTest(view=view, case=case), self.assertRaisesRegex(ValueError, "invalid slug"):
+                    inspect(view, fixture, {DELETED})
+
+    def check_cloned_slot(self, candidate):
+        """WHO: Rebuild reviewer.
+        WHAT: Verify that copying row 999 into the final Industrial slot cannot clear the hold.
+        HOW: Modify only the temporary replay after digest verification and run the full check.
+        WHY: Row counts, cards and consecutive ranks alone miss this error.
+        IN: Private directory with the eight replayed files.
+        OUT: Assertions on the scoped outcome and reason.
+        EFFECTS: Rewrite one temporary file and restore it before returning.
+        COST: One complete check plus one Industrial file.
+        EXAMPLES: A clone with rank 1000 leaves the candidate on hold.
+        """
+        name = "providers-industry-industrial"
+        path = candidate / "_data" / (name + ".json")
+        original = path.read_bytes()
+        data = json.loads(original)
+        band, = [b for b in data["bands"] if b["providers"] and b["providers"][-1]["rank"] == 999]
+        band["providers"].append(dict(band["providers"][-1], rank=1000))
+        band["shown"] += 1
+        data["shown"] += 1
+        try:
+            path.write_bytes(json.dumps(data).encode())
+            report = checker["check"](candidate, {DELETED})
+        finally:
+            path.write_bytes(original)
+        self.assertEqual(report["scope"], "HOLD")
+        self.assertEqual(report["indexes"][name]["errors"], ["duplicate_slug"])
+        self.assertEqual(report["indexes"][name]["visible"], 1000)
 
     def test_guard(self):
         """WHO: Offline reviewer.
@@ -187,6 +265,7 @@ class Review(unittest.TestCase):
                 for directory in (output, replay):
                     self.assertEqual(sha256((directory / file).read_bytes()).hexdigest(), pins["output"])
                 self.assertEqual(second["files"][file], {"input": pins["output"], "output": pins["output"]})
+            self.check_cloned_slot(replay)
             # Use the final file to force a late refusal after staging the other seven.
             last = "industries/industrial/index.html"
             for raw, reason in (((source / last).read_bytes(), "mixed snapshot"), (b"bad", "input drift")):

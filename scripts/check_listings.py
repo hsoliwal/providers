@@ -11,15 +11,17 @@ from pathlib import Path
 def inspect_index(name, data, removed):
     """WHO: Listing maintainer.
     WHAT: Check one alphabetical or ranked index for stale rows and coverage gaps.
-    HOW: Inspect slugs, then compare stored totals, displayed lengths and ordinal positions.
-    WHY: Pruning a detail page can leave a dead link or a partially filled section.
+    HOW: Inspect unique unpadded slugs across groups, then compare totals, lengths and ordinal positions.
+    WHY: Repeating an earlier row under a new rank can hide an unfilled slot.
     IN: Listing identifier, decoded index and excluded slug set.
-    OUT: Bounded counts and reason codes.
+    OUT: Bounded counts and reason codes or ValueError for a malformed slug.
     EFFECTS: No mutation.
-    COST: Linear time and constant additional storage per band.
-    EXAMPLES: A thousand-entry cap with only 999 visible rows fails the coverage check.
+    COST: Linear time and one set of distinct slugs per index.
+    EXAMPLES: A repeated slug under a new rank keeps the listing on hold.
     """
     errors = set()
+    # Identity is local to one index, even when its entries span several groups.
+    seen = set()
     hits = visible = 0
     ranked = name != "providers"
     if ranked:
@@ -51,8 +53,11 @@ def inspect_index(name, data, removed):
                 errors.add("band_shown")
         for row in rows:
             slug = row["slug"]
-            if type(slug) is not str or not slug.strip():
+            if type(slug) is not str or not slug or slug != slug.strip():
                 raise ValueError("invalid slug")
+            if slug in seen:
+                errors.add("duplicate_slug")
+            seen.add(slug)
             hits += slug in removed
             visible += 1
             if ranked and (type(row["rank"]) is not int or row["rank"] != visible):
