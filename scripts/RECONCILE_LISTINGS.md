@@ -58,3 +58,9 @@ The checker now follows the sorting rule from both band_grouped generators. High
 An unchanged slug can also have the wrong link. For A–Z and Developing, a destination error means the entry's URL or type disagrees with the two address formats in build-listing.py. The repository fallback is valid only in A–Z. The country and industry rows use a different shape. The checker does not fetch any URLs.
 
 These checks reject detectable inconsistencies in the generated output. Confirm the missing entry and its source eligibility through a complete rebuild before publication.
+
+## Check alphabetical navigation
+
+The A–Z check follows group_for and the per-group sort in build-listing.py. It strips the display name for navigation and lowercases the first character. Initials outside a–z go to 0-9, including punctuation and most non-Latin initials. The slug can begin with a different letter. Within each group the generator sorts by the full lowercased display name, including leading spaces. Equal keys are allowed.
+
+The checker reports alphabetical_group for the wrong navigation key and alphabetical_order for an inversion within a group. Missing or blank display names make the input invalid. The regression moves Bravo under z and independently puts Amber before alpha. Each example preserves all four slugs and destinations. These checks cover the entries present in the file. Establishing completeness still requires the full source catalogue.

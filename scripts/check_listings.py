@@ -6,6 +6,7 @@ A clean observation covers this scope only. No publishing is performed.
 import argparse
 import json
 import math
+import string
 from pathlib import Path
 
 
@@ -72,6 +73,36 @@ def inspect_index(name, data, removed):
     if not visible:
         errors.add("empty")
     return dict(total=total, visible=visible, excluded_rows=hits, errors=sorted(errors))
+
+
+def alphabetical_errors(view):
+    """WHO: Alphabetical listing reviewer.
+    WHAT: Check display names against the A–Z navigation keys and local ordering.
+    HOW: Derive each key from the first stripped character and compare adjacent lowercased names.
+    WHY: A valid slug and destination can still appear on the wrong page or out of sequence.
+    IN: Decoded providers.json after structural checks.
+    OUT: Distinct reason codes, or ValueError for an invalid display name.
+    EFFECTS: No writes.
+    COST: Linear in name bytes with one preceding sort key.
+    EXAMPLES: A display name beginning with a digit belongs to 0-9 even if its slug starts with a letter.
+    """
+    errors = set()
+    for group, rows in view.items():
+        previous = None
+        for row in rows:
+            name = row.get("name")
+            if type(name) is not str or not name.strip():
+                raise ValueError("invalid display name")
+            # build-listing.py group_for strips for navigation only.
+            initial = name.strip()[0].lower()
+            expected = initial if initial in string.ascii_lowercase else "0-9"
+            if group != expected:
+                errors.add("alphabetical_group")
+            key = name.lower()
+            if previous is not None and key < previous:
+                errors.add("alphabetical_order")
+            previous = key
+    return errors
 
 
 def rating_errors(data):
@@ -152,7 +183,9 @@ def check(root, removed):
         view = json.loads((data / (name+".json")).read_bytes())
         item = inspect_index(name, view, removed)
         errors = set(item["errors"])
-        if name != "providers":
+        if name == "providers":
+            errors.update(alphabetical_errors(view))
+        else:
             errors.update(rating_errors(view))
         if name in ("providers", "providers-developing"):
             errors.update(link_errors(name, view))

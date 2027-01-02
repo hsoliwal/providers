@@ -124,6 +124,33 @@ class Review(unittest.TestCase):
         self.assertEqual(drift["scope"], "HOLD")
         self.assertEqual(drift["indexes"][name]["errors"], ["rating_band", "rating_order"])
 
+    def test_alphabetical(self):
+        """WHO: Catalogue reviewer.
+        WHAT: Distinguish browse group selection from ordering by untrimmed name.
+        HOW: Test equal keys, non-ASCII names, leading spaces and changing groups against the generator contract.
+        WHY: Sorting by stripped names or using the slug would change browse-page membership.
+        IN: Small inline display-name examples.
+        OUT: Assertions on group selection, ordering and malformed input.
+        EFFECTS: No file changes.
+        COST: A fixed number of short examples.
+        EXAMPLES: A leading space counts for sorting and is stripped for navigation.
+        """
+        check = checker["alphabetical_errors"]
+        sample = {"0-9": ["&AI", "4Go", "Éclair", "東京"],
+                  "a": [" Azur", "a", "Alpha", "ALPHA"],
+                  "b": ["Bravo"]}
+        view = {key: [dict(name=name, slug=f"row-{key}-{i}") for i, name in enumerate(values)]
+                for key, values in sample.items()}
+        self.assertEqual(check(view), set())
+        self.assertEqual(check({"A": [dict(name="Alpha")]}), {"alphabetical_group"})
+        self.assertEqual(check({"0-9": [dict(name="Zulu")]}), {"alphabetical_group"})
+        self.assertEqual(check({"a": [dict(name="azur"), dict(name=" Alpha")]}), {"alphabetical_order"})
+        self.assertEqual(check({"a": [dict(name="Zulu"), dict(name="Beta")]}),
+                         {"alphabetical_group", "alphabetical_order"})
+        for value in (None, True, 1, "", "  "):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "invalid display name"):
+                check({"a": [dict(name=value)]})
+
     def test_generated_ranking(self):
         """WHO: Catalogue test runner.
         WHAT: Check sort keys, grouping and malformed rating fields in a small complete rebuild.
@@ -147,7 +174,8 @@ class Review(unittest.TestCase):
             last.update(type="Repository", url="https://github.com/api-evangelist/p3")
             head = dict(count=2, band="developing", providers=[first, second])
             tail = dict(count=1, band="unrated", providers=[last], shown=1)
-            (data / "providers.json").write_text(json.dumps({"a": [first], "b": [second], "c": [last]}))
+            amber = dict(first, slug="p4", name="Amber", url="https://providers.apis.io/providers/p4/")
+            (data / "providers.json").write_text(json.dumps({"a": [first, amber], "b": [second], "c": [last]}))
             (data / "providers-developing.json").write_text(json.dumps(dict(total=2, bands=[head])))
             section = dict(total=3, shown=3, limit=1000, bands=[dict(head, shown=2), tail])
             for group, key, view in (("countries", "china", "providers-country-china"),
@@ -160,6 +188,18 @@ class Review(unittest.TestCase):
                 target.write_text(f'summary: "3 providers in the test"\ndata_key: "{view}"\n')
             check = checker["check"]
             self.assertEqual(check(root, {DELETED})["scope"], "CONSISTENT")
+            # Keep every slug and destination intact. Moving a row must
+            # still be visible to the complete release check.
+            alpha = data / "providers.json"
+            pristine = alpha.read_bytes()
+            for listing, reason in (({"a": [first, amber], "z": [second], "c": [last]}, "alphabetical_group"),
+                                    ({"a": [amber, first], "b": [second], "c": [last]}, "alphabetical_order")):
+                with self.subTest(reason=reason):
+                    alpha.write_text(json.dumps(listing))
+                    report = check(root, {DELETED})
+                    self.assertEqual(report["scope"], "HOLD")
+                    self.assertEqual(report["indexes"]["providers"]["errors"], [reason])
+            alpha.write_bytes(pristine)
             for index in ("providers", "providers-developing"):
                 doc = data / (index + ".json")
                 pristine = doc.read_bytes()
