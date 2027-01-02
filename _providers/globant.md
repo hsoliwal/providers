@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Globant Enterprise AI platform API. Twenty-six documented API groups — Access Control, Agents, Agentic Processes, Analytics, Assistant, Chat, Corpus, Corpus Semantic Similarity, Embeddings, Evalua
@@ -49,6 +59,7 @@ apis:
   slug: globant-api
 - baseURL: https://api.saia.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Globant — 1 operation(s) for catalog.
   name: Globant Catalog API
   slug: globant-catalog-api
@@ -230,6 +241,26 @@ common:
   title: ''
   type: Website
   url: https://www.globant.com
+- group: commercial
+  href: https://artifacts.apis.io/globant/terms/globant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/globant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/globant/privacy/globant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/globant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/globant/eligibility/globant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/globant-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/globant/ai-preferences/globant-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/globant-ai-preferences.yml
 created: '2026-04-19'
 description: Globant is a NYSE-listed digital and cognitive transformation company that, through two distinct platforms, publishes a genuinely agent-facing API surface. Globant Enterprise AI (Glob.AI OS) — the platform that began life as GeneXus' SAIA and was renamed after Globant acquired GeneXus — documents 26 API groups covering agents, agentic processes, RAG, corpora, tools, embeddings, guardrails and usage limits at api.saia.ai, with a Python SDK (PyGEAI), a geai CLI, a full numeric error registry and a dated one-year support window per release. Separately, Glob.AI, the AI-native delivery platform launched in August 2026, publishes an OpenAPI 3.1 description, an RFC 9727 api-catalog, an llms.txt, digest-pinned Agent Skills and an MCP server card at glob.ai. Globant also ships the CODA agentic coding CLI.
 finops:
@@ -250,13 +281,13 @@ modified: '2026-09-14'
 name: Globant
 nav: Providers
 network: true
-overview: 'Globant publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Health API, and 1 more. Tagged areas include Software, Digital Transformation, Artificial Intelligence, Agents, and MCP.
+overview: 'Globant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Catalog API, Health API, and 1 more. Tagged areas include Software, Digital Transformation, Artificial Intelligence, Agents, and MCP.
 
 
   The Globant catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Globant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Globant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Globant Plans Pricing
   plan_count: 0
@@ -281,23 +312,34 @@ rules:
   slug: globant-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 15.1
+      score: 15.9
+      weight: 0.15
+    base: 47.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
-    access_clarity: 14.5
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 44.9
-    developer_ergonomics: 78.6
+    contract_quality: 51.1
+    developer_ergonomics: 79.1
     discoverability: 81.7
-    operational_transparency: 26.3
-  previous_composite: 44.9
+    operational_transparency: 26.2
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     contracts:
@@ -309,12 +351,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -329,7 +377,7 @@ security:
 - kind: domain-security
   name: Globant Domain Security
   slug: globant-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: globai-catalog

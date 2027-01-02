@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Ascend Advanced Therapies website at www.ascend-adv.com: the route index of the site''s content management system, catalogued as one site surface rather t'
@@ -47,7 +57,7 @@ artifact_total: 5
 common:
 - group: other
   href: https://artifacts.apis.io/ascend-advanced-therapies/capabilities/ascend-advanced-therapies-capability-edges.yml
-  title: ''
+  title: Ascend Advanced Therapies Business Capability Map
   type: CapabilityMap
   url: capabilities/ascend-advanced-therapies-capability-edges.yml
 - group: agent
@@ -150,6 +160,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/ascend-advanced-therapies-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/ascend-advanced-therapies/terms/ascend-advanced-therapies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ascend-advanced-therapies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ascend-advanced-therapies/privacy/ascend-advanced-therapies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ascend-advanced-therapies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ascend-advanced-therapies/eligibility/ascend-advanced-therapies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ascend-advanced-therapies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ascend-advanced-therapies/data-license/ascend-advanced-therapies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ascend-advanced-therapies-data-license.yml
 created: '2026-07-17'
 description: Ascend Advanced Therapies is a gene-to-GMP contract development and manufacturing organization (CDMO) for advanced therapies, specializing in adeno-associated virus (AAV) vector development and manufacture for gene therapies, immunotherapies, oncolytics, and vaccines. Formed in 2023 when expert teams merged behind more than $130M of funding, and aligned with ABL, Inc. since late 2024, Ascend operates GMP manufacturing, aseptic fill-finish, and analytical facilities in Rockville, Maryland and Alachua, Florida alongside European capacity. Services span process development, gene therapy formulation, scalable manufacturing, in-house fill-finish, GMP QC testing, long-read NGS for viral vectors, and potency assay development, built on its EpyQ production system and proprietary AAV yield enhancers. Ascend is a life-science manufacturer rather than a software vendor and publishes no commercial product API; the only machine-readable interface it exposes is the WordPress REST content
   API behind its corporate website, captured here for discovery.
@@ -162,27 +192,38 @@ network: true
 overview: 'Ascend Advanced Therapies publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Cell Therapy, and Contract Manufacturing.
 
 
-  Ascend Advanced Therapies'' developer surface includes engineering blog, authentication, and 21 more developer resources.'
-random_paper: 3
+  Ascend Advanced Therapies'' developer surface includes engineering blog, authentication, and 25 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 16.5
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 12.1
+      score: 16.0
+      weight: 0.15
+    base: 17.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.52
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.8
+    developer_ergonomics: 25.0
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 17.4
+  previous_composite: 18.3
   provenance:
     conformance: derived
     mcp: derived
@@ -192,9 +233,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

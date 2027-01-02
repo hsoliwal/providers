@@ -21,33 +21,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Numbers Api Agentic Access
-  operation_count: 9
+  name: Numbers API Agentic Access
+  operation_count: 10
   slug: numbers-api-agentic-access
-  summary_line: 9 operations
+  summary_line: 10 operations
 api_count: 2
 apis:
 - baseURL: http://numbersapi.com
@@ -210,7 +220,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Numbers Api Finops
+  name: Numbers API Finops
   primary_unit: ''
   service_category: ''
   slug: numbers-api-finops
@@ -243,7 +253,7 @@ modified: '2026-09-16'
 name: Numbers API
 nav: Providers
 network: true
-overview: 'Numbers API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Date API, Math API, Numbers API, and 4 more. Tagged areas include Numbers, Trivia, Math, Facts, and Education.
+overview: 'Numbers API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Date API, Math API, Numbers API, and 4 more. Tagged areas include Numbers, Trivia, Math, Facts, and Education.
 
 
   The Numbers API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -251,13 +261,13 @@ overview: 'Numbers API publishes 7 API contracts indexed on the [APIs.io](https:
 
   Numbers API''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Numbers Api Plans Pricing
+- name: Numbers API Plans Pricing
   plan_count: 1
   slug: numbers-api-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Numbers Api Rate Limits
+  name: Numbers API Rate Limits
   slug: numbers-api-rate-limits
 rules:
 - authorship: generated
@@ -272,8 +282,19 @@ rules:
     warn: 3
   slug: numbers-api-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 28.4
+  band: emerging
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 18.4
+      score: 6.0
+      weight: 0.15
+    base: 26.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 54.3
@@ -281,15 +302,15 @@ score:
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 62.9
-    developer_ergonomics: 15.5
+    contract_quality: 72.2
+    developer_ergonomics: 1.2
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 28.4
+    operational_transparency: 4.8
+  previous_composite: 24.6
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +323,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -313,9 +334,9 @@ score:
 screenshot: https://apis.io/screenshots/numbers-api/numbers-api-2026-06-20T190517.png
 security:
 - kind: domain-security
-  name: Numbers Api Domain Security
+  name: Numbers API Domain Security
   slug: numbers-api-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: no transport/DNS hardening detected
 slug: numbers-api
 tags:
 - Numbers

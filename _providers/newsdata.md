@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: NewsData.io API for retrieving live breaking news and historical news data from over 82,000 sources, with search, filtering, and multi-language support.
@@ -78,15 +88,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/newsdata
 - group: docs
-  title: ''
+  title: NewsData Documentation
   type: Documentation
   url: https://newsdata.io/documentation
 - group: start
-  title: ''
+  title: NewsData Sign Up
   type: Signup
   url: https://newsdata.io/register
 - group: commercial
-  title: ''
+  title: NewsData Pricing
   type: Pricing
   url: https://newsdata.io/pricing
 - group: agent
@@ -102,7 +112,7 @@ description: NewsData.io provides live breaking news and historical news data go
 finops:
 - has_sources: false
   method: generated
-  name: Newsdata Finops
+  name: NewsData Finops
   primary_unit: request
   service_category: API
   slug: newsdata-finops
@@ -118,17 +128,28 @@ overview: 'NewsData is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   NewsData''s developer surface includes documentation, signup flow, pricing, engineering blog, and 8 more developer resources.'
 plans:
-- name: Newsdata Plans Pricing
+- name: NewsData Plans Pricing
   plan_count: 3
   slug: newsdata-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Newsdata Rate Limits
+  name: NewsData Rate Limits
   slug: newsdata-rate-limits
 score:
   band: emerging
-  composite: 14.2
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 15.1
+      score: 4.4
+      weight: 0.15
+    base: 14.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.9
   coverage:
     artifact_dirs: 10
     catalog_earned: 33.0
@@ -136,23 +157,24 @@ score:
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.7
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 10.2
+    operational_transparency: 11.9
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -161,9 +183,9 @@ score:
 screenshot: https://apis.io/screenshots/newsdata/newsdata-2026-06-20T190303.png
 security:
 - kind: domain-security
-  name: Newsdata Domain Security
+  name: NewsData Domain Security
   slug: newsdata-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: newsdata
 tags:
 - News

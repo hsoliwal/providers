@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: http://localhost:3000/api
@@ -89,7 +99,7 @@ common:
   url: https://www.postman.com/kinlaneapi/ironcore-labs/overview
 - group: other
   href: https://artifacts.apis.io/ironcore-labs/capabilities/ironcore-labs-capability-edges.yml
-  title: ''
+  title: IronCore Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/ironcore-labs-capability-edges.yml
 - group: other
@@ -97,6 +107,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/ironcore-labs-vendor-bridge-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ironcore-labs/terms/ironcore-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ironcore-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/privacy/ironcore-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ironcore-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/compliance/ironcore-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ironcore-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ironcore-labs/eligibility/ironcore-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ironcore-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ironcore-labs/ai-preferences/ironcore-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ironcore-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ironcore-labs/data-license/ironcore-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ironcore-labs-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -259,13 +299,13 @@ modified: '2026-07-19'
 name: IronCore Labs
 nav: Providers
 network: true
-overview: 'IronCore Labs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration Assignment API, KMS Configuration API, Tag API, and 2 more. Tagged areas include Company, Encryption, Privacy, Security, and Application-Layer Encryption.
+overview: 'IronCore Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Configuration Assignment API, KMS Configuration API, Tag API, and 2 more. Tagged areas include Company, Encryption, Privacy, Security, and Application-Layer Encryption.
 
 
   The IronCore Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  IronCore Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 30 more developer resources.'
+  IronCore Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, authentication, and 36 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -282,23 +322,40 @@ rules:
   slug: ironcore-labs-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.17
+      facet: regulatory
+      mean: 15.1
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.13
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.7
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 56.7
-    developer_ergonomics: 74.4
+    contract_quality: 66.8
+    developer_ergonomics: 75.0
     discoverability: 64.3
-    operational_transparency: 52.6
-  previous_composite: 54.6
+    operational_transparency: 45.2
+  previous_composite: 59.4
   provenance:
     conformance: derived
     contracts:
@@ -313,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -323,19 +380,19 @@ score:
 screenshot: https://apis.io/screenshots/ironcore-labs/ironcore-labs-2026-07-25T222920.png
 security:
 - kind: authentication
-  name: Ironcore Labs Authentication
+  name: IronCore Labs Authentication
   slug: ironcore-labs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ironcore Labs Domain Security
+  name: IronCore Labs Domain Security
   slug: ironcore-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ironcore Labs Vulnerability Disclosure
+  name: IronCore Labs Vulnerability Disclosure
   slug: ironcore-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ironcore Labs Trust Center
+  name: IronCore Labs Trust Center
   slug: ironcore-labs-trust-center
   summary_line: SOC 2
 skill_count: 2

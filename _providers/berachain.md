@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.0
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: Public Ethereum-compatible JSON-RPC endpoint for Berachain mainnet (chain ID 80094). Supports the standard eth_* method set used by web3 clients, wallets, and indexers.
@@ -168,6 +178,10 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.berachain.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/berachain/skills
 created: '2026-05-23'
 description: Berachain is a high-performance EVM-identical Layer 1 blockchain built on BeaconKit consensus with a novel Proof-of-Liquidity (PoL) economic model that routes block rewards into productive liquidity via Reward Vaults. Mainnet launched in early 2025 (chain ID 80094) with a Bepolia testnet (chain ID 80069). Developer surfaces include public JSON-RPC at rpc.berachain.com, BeaconKit consensus client, EVM execution via Bera-Reth and Bera-Geth, Berascan block explorer, indexers (Goldsky, Envio), and dApps such as BEX (DEX) and Bend / Honey.
 finops:
@@ -191,19 +205,30 @@ network: true
 overview: 'Berachain is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Blockchain, Layer 1, EVM, Proof of Liquidity, and DeFi.
 
 
-  Berachain''s developer surface includes documentation, getting-started guide, API reference, GitHub presence, engineering blog, and 18 more developer resources.'
+  Berachain''s developer surface includes documentation, getting-started guide, API reference, GitHub presence, engineering blog, and 19 more developer resources.'
 plans:
 - name: Berachain Plans Pricing
   plan_count: 1
   slug: berachain-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Berachain Rate Limits
   slug: berachain-rate-limits
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 21.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.27
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -211,15 +236,15 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
+    developer_ergonomics: 40.0
     discoverability: 80.0
-    operational_transparency: 26.3
-  previous_composite: 20.7
+    operational_transparency: 23.8
+  previous_composite: 20.0
   provenance:
     mcp: first-party
   regulatory:
@@ -227,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -249,6 +274,6 @@ tags:
 - Proof of Liquidity
 - DeFi
 - JSON-RPC
-- BeaconKit
+- Beacon Kit
 website: https://www.berachain.com
 ---

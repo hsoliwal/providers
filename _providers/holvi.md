@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -67,7 +77,7 @@ apis:
   description: TPP certificate lifecycle.
   name: Holvi Third Party Provider API
   slug: holvi-third-party-provider-api
-artifact_total: 17
+artifact_total: 24
 collections:
 - collection_type: open
   name: Holvi PSD2 Account Information API
@@ -82,6 +92,48 @@ collections:
   name: Holvi PSD2 Account Information Third Party Provider API
   slug: open-holvi-third-party-provider-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/holvi/finops/holvi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/holvi-finops.yml
+- group: design
+  href: https://artifacts.apis.io/holvi/rules/holvi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/holvi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/holvi/json-ld/holvi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/holvi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/holvi/vocabulary/holvi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/holvi-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/holvi/hosts/holvi-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/holvi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/holvi/vendors/holvi-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/holvi-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.holvi.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.holvi.com/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.holvi.com/fi-en/press/
 - group: company
   title: ''
   type: BlogRSS
@@ -93,8 +145,8 @@ common:
   url: plans/holvi-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/holvi/capabilities/holvi-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Holvi Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/holvi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/holvi/agentic-access/holvi-agentic-access.yml
@@ -156,11 +208,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/holvi/llms/holvi-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/holvi-llms.txt
 - group: company
   title: ''
   type: Website
@@ -217,6 +264,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://support.holvi.com/hc/en-gb/articles/29831985498258-Privacy-Notice
+- group: commercial
+  href: https://artifacts.apis.io/holvi/terms/holvi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/holvi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/holvi/privacy/holvi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/holvi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/holvi/eligibility/holvi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/holvi-eligibility.yml
 created: '2026-07-17'
 description: Holvi is a Finnish digital business-banking service for freelancers, founders and small businesses, founded in Helsinki in 2011 and operating as a regulated Authorised Payment Institution supervised by the Finnish Financial Supervisory Authority. It combines a business account with its own IBAN, a Holvi Business Mastercard, invoicing, expense tracking, VAT calculation and bookkeeping preparation in one dashboard, serving more than 150,000 businesses across Europe with a focus on Finland, Germany and Austria. For developers, Holvi publishes a PSD2 API v2.0 for licensed Third Party Providers, exposing account information (AISP) and payment initiation (PISP, SEPA / SEPA Instant / SWIFT) with Strong Customer Authentication and optional Verification of Payee.
 finops:
@@ -228,23 +290,47 @@ finops:
   slug: holvi-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/holvi.png
+json_schemas:
+- name: ConsentTokenResponse
+  property_count: 3
+  slug: holvi-consent-token-response
+- name: PaginatedPayments
+  property_count: 4
+  slug: holvi-paginated-payments
+- name: PaymentAccount
+  property_count: 10
+  slug: holvi-payment-account
+- name: PaymentInitiationRequest
+  property_count: 11
+  slug: holvi-payment-initiation-request
+- name: Payment
+  property_count: 14
+  slug: holvi-payment
+- name: VopPendingResponse
+  property_count: 3
+  slug: holvi-vop-pending-response
+jsonld:
+- class_count: 9
+  name: Holvi Context
+  property_count: 49
+  slug: holvi-context
 layout: provider
 modified: '2026-10-06'
 name: Holvi
 nav: Providers
 network: true
-overview: 'Holvi publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information API, Consent API, Payment Initiation API, and 1 more. Tagged areas include Company, Banking, Fintech, Payments, and Business Banking.
+overview: 'Holvi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account Information API, Consent API, Payment Initiation API, and 1 more. Tagged areas include Company, Banking, Fintech, Payments, and Business Banking.
 
 
-  The Holvi catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Holvi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Holvi''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, support, engineering blog, and 23 more developer resources.'
+  Holvi''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: Holvi Plans Pricing
   plan_count: 0
   slug: holvi-plans-pricing
-random_paper: 18
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -260,22 +346,39 @@ rules:
   slug: holvi-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.53
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 41.5
+    artifact_dirs: 38
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
-    access_clarity: 38.2
-    contract_governance: 31.8
-    contract_quality: 50.7
-    developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 18.4
+    access_clarity: 36.2
+    contract_governance: 35.6
+    contract_quality: 70.6
+    developer_ergonomics: 57.6
+    discoverability: 75.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,7 +387,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 45.3
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -304,10 +407,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -323,9 +426,9 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Initiate a Holvi SEPA payment (PISP)
+- name: initiate-a-holvi-sepa-payment-pisp
   slug: holvi-initiate-sepa-payment
-- name: Read Holvi account information (AISP)
+- name: read-holvi-account-information-aisp
   slug: holvi-read-account-information
 - name: Verify payee then pay (VOP)
   slug: holvi-verify-payee-and-pay

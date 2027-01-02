@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://ron-swanson-quotes.herokuapp.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Read-only operations that return one or more Ron Swanson quotes from the static quote corpus.
   name: Ron Swanson Quotes API
   slug: ron-swanson-quotes-quotes-api
@@ -129,6 +140,16 @@ common:
   title: Ron Swanson Quotes Vocabulary
   type: Vocabulary
   url: vocabulary/ron-swanson-quotes-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/ron-swanson-quotes/terms/ron-swanson-quotes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ron-swanson-quotes-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ron-swanson-quotes/data-license/ron-swanson-quotes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ron-swanson-quotes-data-license.yml
 created: '2026-05-28'
 description: A community-built, open source HTTP API that returns Ron Swanson quotes from the NBC television series Parks and Recreation. Returns one or more quotes per request as a JSON array of strings, with an optional case-insensitive full-text search over the quote corpus. The service is a small Node.js / TypeScript Express app authored by James Wright and hosted on Heroku.
 examples:
@@ -196,8 +217,8 @@ overview: 'Ron Swanson Quotes publishes 1 API contract indexed on the [APIs.io](
   The Ron Swanson Quotes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ron Swanson Quotes'' developer surface includes documentation, changelog, authentication, code examples, and 12 more developer resources.'
-random_paper: 3
+  Ron Swanson Quotes'' developer surface includes documentation, changelog, authentication, code examples, and 14 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 4
@@ -224,23 +245,34 @@ rules:
   slug: ron-swanson-quotes-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    base: 36.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.89
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 60.6
-    developer_ergonomics: 32.1
+    contract_quality: 66.0
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 34.4
+    operational_transparency: 19.0
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -253,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -266,7 +298,7 @@ security:
 - kind: domain-security
   name: Ron Swanson Quotes Domain Security
   slug: ron-swanson-quotes-domain-security
-  summary_line: TLSv1.2 · DNSSEC
+  summary_line: DNSSEC
 slug: ron-swanson-quotes
 tags:
 - Entertainment

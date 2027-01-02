@@ -16,37 +16,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 178
-  human_in_the_loop: 105
+- acting_count: 173
+  human_in_the_loop: 5
   name: Continuous Delivery Foundation Agentic Access
   operation_count: 458
   slug: continuous-delivery-foundation-agentic-access
-  summary_line: 458 operations · 178 acting · 105 human-in-the-loop
+  summary_line: 458 operations · 173 acting · 5 human-in-the-loop
 api_count: 4
 apis:
 - description: CDEvents is a common specification for Continuous Delivery events that enables interoperability across CI/CD systems. It extends the CloudEvents specification and defines event vocabularies for source
@@ -428,6 +438,7 @@ apis:
   slug: continuous-delivery-foundation-webhook-controller-api
 - baseURL: https://api.screwdriver.cd/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Continuous Delivery Foundation — 7 operation(s) for auth.
   name: Continuous Delivery Foundation Auth API
   slug: continuous-delivery-foundation-auth-api
@@ -548,6 +559,7 @@ apis:
   slug: continuous-delivery-foundation-validator-api
 - baseURL: https://api.screwdriver.cd/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Versions API from Continuous Delivery Foundation — 1 operation(s) for versions.
   name: Continuous Delivery Foundation Versions API
   slug: continuous-delivery-foundation-versions-api
@@ -598,7 +610,7 @@ common:
   url: https://cd.foundation/blog/2020/02/10/register-for-the-upcoming-cd-summit/
 - group: other
   href: https://artifacts.apis.io/continuous-delivery-foundation/capabilities/continuous-delivery-foundation-capability-edges.yml
-  title: ''
+  title: Continuous Delivery Foundation Business Capability Map
   type: CapabilityMap
   url: capabilities/continuous-delivery-foundation-capability-edges.yml
 - group: other
@@ -796,6 +808,10 @@ common:
   title: ''
   type: Newsletter
   url: https://cd.foundation/newsletter/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cd.foundation/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: The Continuous Delivery Foundation (CDF) is a Linux Foundation project that hosts vendor-neutral open source projects for continuous integration, continuous delivery, and DevOps. It is the home of CDEvents, Jenkins, Spinnaker, Screwdriver, Ortelius, JayeX, and was previously the home of Tekton (now a CNCF graduated project) and other CD-focused tooling.
 finops:
@@ -987,18 +1003,18 @@ modified: '2026-09-05'
 name: Continuous Delivery Foundation
 nav: Providers
 network: true
-overview: 'Continuous Delivery Foundation publishes 103 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Controller API, Amazon Infrastructure Controller API, API Extension Controller API, and 100 more. Tagged areas include Automation, CI/CD, DevOps, Linux Foundation, and Open Source.
+overview: 'Continuous Delivery Foundation publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 103 APIs, including Admin Controller API, Amazon Infrastructure Controller API, API Extension Controller API, and 100 more. Tagged areas include Automation, CI/CD, DevOps, Linux Foundation, and Open Source.
 
 
   The Continuous Delivery Foundation catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Continuous Delivery Foundation''s developer surface includes signup flow, authentication, documentation, engineering blog, CLI, changelog, training material, and 43 more developer resources.'
+  Continuous Delivery Foundation''s developer surface includes signup flow, authentication, documentation, engineering blog, CLI, changelog, training material, and 44 more developer resources.'
 plans:
 - name: Continuous Delivery Foundation Plans Pricing
   plan_count: 0
   slug: continuous-delivery-foundation-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Continuous Delivery Foundation Rate Limits
@@ -1018,23 +1034,40 @@ rules:
   slug: continuous-delivery-foundation-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 65.6
-    developer_ergonomics: 61.3
-    discoverability: 57.5
-    operational_transparency: 55.3
-  previous_composite: 52.2
+    contract_quality: 65.9
+    developer_ergonomics: 64.5
+    discoverability: 58.3
+    operational_transparency: 50.0
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1050,10 +1083,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

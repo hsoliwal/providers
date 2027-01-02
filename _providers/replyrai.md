@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.replyr.ai/api
@@ -83,7 +93,7 @@ common:
   url: https://replyr.ai/blog/
 - group: other
   href: https://artifacts.apis.io/replyrai/capabilities/replyrai-capability-edges.yml
-  title: ''
+  title: Replyr.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/replyrai-capability-edges.yml
 - group: company
@@ -180,7 +190,7 @@ modified: '2026-10-06'
 name: Replyr.ai
 nav: Providers
 network: true
-overview: 'Replyr.ai publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AI Agents API, Appointment Management API, and 4 more. Tagged areas include Company, Artificial Intelligence, Chatbots, Conversational AI, and Customer Engagement.
+overview: 'Replyr.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, AI Agents API, Appointment Management API, and 4 more. Tagged areas include Company, Artificial Intelligence, Chatbots, Conversational AI, and Customer Engagement.
 
 
   The Replyr.ai catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -188,13 +198,13 @@ overview: 'Replyr.ai publishes 7 API contracts indexed on the [APIs.io](https://
 
   Replyr.ai''s developer surface includes engineering blog, API reference, documentation, support, authentication, and 15 more developer resources.'
 plans:
-- name: Replyrai Plans Pricing
+- name: Replyr.ai Plans Pricing
   plan_count: 0
   slug: replyrai-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
-  name: Replyrai Rate Limits
+  name: Replyr.ai Rate Limits
   slug: replyrai-rate-limits
 rules:
 - authorship: generated
@@ -211,20 +221,37 @@ rules:
   slug: replyrai-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.1
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 48.3
-    developer_ergonomics: 37.5
+    contract_quality: 52.7
+    developer_ergonomics: 36.6
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -234,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 27.8
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -249,9 +276,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -259,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/replyrai/replyrai-2026-09-02T153511.png
 security:
 - kind: authentication
-  name: Replyrai Authentication
+  name: Replyr.ai Authentication
   slug: replyrai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Replyrai Domain Security
+  name: Replyr.ai Domain Security
   slug: replyrai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -10,37 +10,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Atlasofplantbased Com Agentic Access
+  name: Atlas of Plant Based Agentic Access
   operation_count: 3
   slug: atlasofplantbased-com-agentic-access
   summary_line: 3 operations
@@ -48,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://atlasofplantbased.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Pct API from Atlas of Plant Based — 3 operation(s) for pct.
   name: Atlas of Plant Based Pct API
   slug: atlasofplantbased-com-pct-api
@@ -132,6 +143,15 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://atlasofplantbased.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/atlasofplantbased-com/privacy/atlasofplantbased-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlasofplantbased-com-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://atlasofplantbased.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: Atlas of Plant Based is a travel and trail‑food website founded in 2026 by Jeffrey Combs. It documents a vegan thru‑hike of the Pacific Crest Trail, offering guides, maps, gear lists, water sources, and plant‑based food recommendations for hikers.
 image: https://atlasofplantbased.com/logo.png
@@ -150,7 +170,7 @@ overview: 'Atlas of Plant Based publishes 1 API contract indexed on the [APIs.io
   The Atlas of Plant Based catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Atlas of Plant Based''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 13 more developer resources.'
+  Atlas of Plant Based''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 15 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -166,24 +186,41 @@ rules:
     warn: 1
   slug: atlasofplantbased-com-rules
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 15.1
+      score: 9.4
+      weight: 0.15
+    base: 34.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.02
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.1
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 41.0
-    developer_ergonomics: 21.9
-    discoverability: 65.0
+    contract_quality: 46.7
+    developer_ergonomics: 36.5
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 28.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -199,17 +236,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/atlasofplantbased-com/atlasofplantbased-com-2026-12-08T193150.png
 security:
 - kind: domain-security
-  name: Atlasofplantbased Com Domain Security
+  name: Atlas of Plant Based Domain Security
   slug: atlasofplantbased-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

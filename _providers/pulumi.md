@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 389
-  human_in_the_loop: 5
+  human_in_the_loop: 4
   name: Pulumi Agentic Access
   operation_count: 754
   slug: pulumi-agentic-access
-  summary_line: 754 operations · 389 acting · 5 human-in-the-loop
+  summary_line: 754 operations · 389 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - description: The Automation API enables you to build custom cloud interfaces for your technical end users. Build self-service developer portals, CLIs, frameworks, and more, programmatically driving Pulumi from Go,
@@ -346,7 +356,7 @@ common:
   url: plans/pulumi-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/pulumi/capabilities/pulumi-capability-edges.yml
-  title: ''
+  title: Pulumi Business Capability Map
   type: CapabilityMap
   url: capabilities/pulumi-capability-edges.yml
 - group: agent
@@ -412,10 +422,27 @@ common:
   title: ''
   type: Authentication
   url: https://app.pulumi.com/account/tokens
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.pulumi.com/partners/
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pulumi/agent-skills
+- group: other
+  href: https://artifacts.apis.io/pulumi/privacy/pulumi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pulumi-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulumi/pulumi-events
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulumi/devx-pulumi-software-factory
 created: '2025-01-08'
 description: Pulumi is a modern infrastructure as code platform that allows you to use familiar programming languages to build, deploy, and manage cloud infrastructure. The Pulumi Cloud REST API enables programmatic access to manage organizations, stacks, deployments, environments, policy packs, webhooks, and other Pulumi Cloud resources.
 finops:
@@ -432,13 +459,13 @@ modified: '2026-05-19'
 name: Pulumi
 nav: Providers
 network: true
-overview: 'Pulumi publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, AI API, CloudSetup API, and 32 more. Tagged areas include Automation, Cloud, DevOps, Infrastructure as Code, and Multi-Cloud.
+overview: 'Pulumi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including AI Agents API, AI API, CloudSetup API, and 32 more. Tagged areas include Automation, Cloud, DevOps, Infrastructure as Code, and Multi-Cloud.
 
 
   The Pulumi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pulumi''s developer surface includes pricing, documentation, engineering blog, signup flow, authentication, and 16 more developer resources.'
+  Pulumi''s developer surface includes pricing, documentation, engineering blog, signup flow, authentication, and 20 more developer resources.'
 plans:
 - name: Pulumi Plans Pricing
   plan_count: 11
@@ -446,7 +473,7 @@ plans:
 - name: Pulumi Price Estimates
   plan_count: 0
   slug: pulumi-price-estimates
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Pulumi Rate Limits
@@ -466,23 +493,40 @@ rules:
   slug: pulumi-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.84
+      facet: regulatory
+      mean: 15.1
+      score: 27.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 44.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 41.2
-    developer_ergonomics: 30.2
-    discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 47.6
+    contract_quality: 46.0
+    developer_ergonomics: 29.5
+    discoverability: 64.3
+    operational_transparency: 35.7
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     contracts:
@@ -495,9 +539,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

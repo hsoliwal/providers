@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cledara's public SaaS and AI market dataset — market share, adoption, rank movement and spend benchmarks across 9,300+ software products, built from aggregated anonymized purchasing signals from compa
@@ -51,11 +61,24 @@ apis:
   baseurl_source: declared
   description: The Applications API from Cledara — 1 operation(s) for applications.
   name: Cledara Applications API
+  phrasing_intents:
+  - id: getV0Applications
+    intent: List applications in the workspace
+    question: Which applications exist in my Cledara workspace?
+  phrasing_ops: 1
   slug: cledara-applications-api
 - baseURL: https://api.cledara.com
   baseurl_source: declared
   description: The Transactions API from Cledara — 2 operation(s) for transactions.
   name: Cledara Transactions API
+  phrasing_intents:
+  - id: getV0Transactions
+    intent: List transactions in a workspace
+    question: Which transactions happened in my workspace last month?
+  - id: getV0TransactionsByTransactionIdInvoiceUrl
+    intent: Get a transaction's invoice download URL
+    question: How do I download the invoice for a transaction?
+  phrasing_ops: 2
   slug: cledara-transactions-api
 artifact_total: 18
 common:
@@ -106,6 +129,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cledara/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cledara.com/integrations
 - group: company
   title: ''
   type: Blog
@@ -221,11 +248,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: docs
-  href: https://artifacts.apis.io/cledara/openapi/cledara-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/cledara-api-openapi.json
 - group: other
   href: https://artifacts.apis.io/cledara/overlays/cledara-api-overlay.yaml
   title: ''
@@ -236,6 +258,21 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/cledara-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/privacy/cledara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cledara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/compliance/cledara-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cledara-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/eligibility/cledara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cledara-eligibility.yml
 created: '2026-03-16'
 description: Cledara is a SaaS management platform that helps companies manage, control, and optimize software spending. The platform provides visibility into all software subscriptions, virtual payment cards with per-vendor spending limits, approval workflows, vendor renewal tracking, usage analytics, and accounting and ERP integrations. Cledara serves finance, IT, procurement, and operations teams across companies looking to consolidate SaaS purchasing and reduce spend leakage.
 finops:
@@ -256,13 +293,13 @@ modified: '2026-09-05'
 name: Cledara
 nav: Providers
 network: true
-overview: 'Cledara publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Transactions API, and 1 more. Tagged areas include Finance, SaaS Management, Software Spending, Spend Management, and Subscription Management.
+overview: 'Cledara publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Applications API, Transactions API, and 1 more. Tagged areas include Finance, SaaS Management, Software Spending, Spend Management, and Subscription Management.
 
 
   The Cledara catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cledara''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
+  Cledara''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Cledara Plans Pricing
   plan_count: 7
@@ -270,7 +307,7 @@ plans:
 - name: Cledara Price Estimates
   plan_count: 0
   slug: cledara-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Cledara Rate Limits
@@ -295,27 +332,38 @@ scopes:
   summary_line: 1 scope · authorization_code/client_credentials
 score:
   band: strong
-  composite: 62.4
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 20.6
+      score: 38.2
+      weight: 0.15
+    base: 59.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.66
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 93.4
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 58.9
+    contract_quality: 54.0
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 62.4
+    operational_transparency: 50.0
+  previous_composite: 61.2
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
@@ -326,9 +374,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

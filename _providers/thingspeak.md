@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Thingspeak Agentic Access
+  name: ThingSpeak Agentic Access
   operation_count: 21
   slug: thingspeak-agentic-access
   summary_line: 21 operations · 9 acting
@@ -53,13 +63,48 @@ api_count: 2
 apis:
 - baseURL: https://api.thingspeak.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: List, create, read, update, and delete ThingSpeak channels — the primary container for time-series IoT data. Each channel holds up to eight numeric fields plus latitude, longitude, elevation, and a st
   name: ThingSpeak Channels API
+  phrasing_intents:
+  - id: readChannelFeed
+    intent: Read all feed entries of a channel
+    question: How do I pull every data point from a channel's feed?
+  - id: clearChannelFeed
+    intent: Clear a channel's feed
+    question: How do I wipe all data out of a channel's feed?
+  - id: readFieldFeed
+    intent: Read feed entries for one field
+    question: How do I get the data for just one field of a channel?
+  - id: readLastEntry
+    intent: Read the most recent feed entry
+    question: What was the latest data point recorded in a channel?
+  - id: readLastFieldEntry
+    intent: Read the most recent entry for one field
+    question: What is the latest reading for a specific field?
+  - id: readStatusUpdates
+    intent: Read a channel's status updates
+    question: How do I see the status messages a channel has posted?
+  - id: listPublicChannels
+    intent: List public channels
+    question: Which public channels are tagged with a given tag?
+  - id: readChannel
+    intent: Read a channel's settings
+    question: What are the settings of a channel?
+  phrasing_ops: 11
   slug: thingspeak-channels-api
 - baseURL: https://api.thingspeak.com/
   baseurl_source: declared
   description: Write a single channel entry via `/update` or push high-volume telemetry via `/channels/{channel_id}/bulk_update.json` (CSV or JSON batches). The write surface is the workhorse of every ThingSpeak dev
   name: ThingSpeak Update API
+  phrasing_intents:
+  - id: updateChannelFeedGet
+    intent: Write a data point to a channel (GET)
+    question: How do I send a single sensor reading to a ThingSpeak channel using a GET request?
+  - id: updateChannelFeedPost
+    intent: Write a data point to a channel (POST)
+    question: Is there a POST form-encoded way to write to a channel feed?
+  phrasing_ops: 2
   slug: thingspeak-update-api
 - baseURL: mqtt3.thingspeak.com
   baseurl_source: declared
@@ -91,11 +136,39 @@ apis:
   baseurl_source: declared
   description: The Channels.json API from ThingSpeak — 1 operation(s) for channels.json.
   name: ThingSpeak Channels.json API
+  phrasing_intents:
+  - id: listChannels
+    intent: List my ThingSpeak channels
+    question: Which channels do I own on ThingSpeak?
+  - id: createChannel
+    intent: Create a new channel
+    question: How do I create a new channel to hold my IoT channel?
+  phrasing_ops: 2
   slug: thingspeak-channels-json-api
 - baseURL: https://api.thingspeak.com/
   baseurl_source: declared
   description: The Talkbacks API from ThingSpeak — 3 operation(s) for talkbacks.
   name: ThingSpeak Talkbacks API
+  phrasing_intents:
+  - id: listCommands
+    intent: List pending talkback commands
+    question: What commands are waiting in a talkback queue?
+  - id: addCommand
+    intent: Add a command to a talkback queue
+    question: How do I send a command to a device through a talkback?
+  - id: executeNextCommand
+    intent: Get and dequeue the next talkback command
+    question: How does a device fetch the next command from a talkback?
+  - id: readCommand
+    intent: Read a talkback command
+    question: What command is stored at a given talkback command ID?
+  - id: updateCommand
+    intent: Update a talkback command
+    question: Can I change the text of a pending talkback command?
+  - id: deleteCommand
+    intent: Delete a talkback command
+    question: How do I remove a command from a talkback queue?
+  phrasing_ops: 6
   slug: thingspeak-talkbacks-api
 arazzos:
 - description: Upload a batch of cached readings, then read a single field's recent feed.
@@ -192,174 +265,174 @@ common:
   url: https://www.postman.com/kinlaneapi/thingspeak/overview
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-bulk-update-and-read-field-feed-workflow.yml
-  title: ''
+  title: ThingSpeak Bulk Update and Read Field Feed
   type: Arazzo
   url: arazzo/thingspeak-bulk-update-and-read-field-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-decommission-channel-workflow.yml
-  title: ''
+  title: ThingSpeak Decommission Channel
   type: Arazzo
   url: arazzo/thingspeak-decommission-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-discover-public-channel-and-read-feed-workflow.yml
-  title: ''
+  title: ThingSpeak Discover Public Channel and Read Feed
   type: Arazzo
   url: arazzo/thingspeak-discover-public-channel-and-read-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-inspect-channel-and-aggregate-feed-workflow.yml
-  title: ''
+  title: ThingSpeak Inspect Channel and Aggregate Feed
   type: Arazzo
   url: arazzo/thingspeak-inspect-channel-and-aggregate-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-list-channels-and-read-feed-workflow.yml
-  title: ''
+  title: ThingSpeak List Channels and Read Feed
   type: Arazzo
   url: arazzo/thingspeak-list-channels-and-read-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-post-status-and-read-status-updates-workflow.yml
-  title: ''
+  title: ThingSpeak Post Status and Read Status Updates
   type: Arazzo
   url: arazzo/thingspeak-post-status-and-read-status-updates-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-provision-channel-and-seed-reading-workflow.yml
-  title: ''
+  title: ThingSpeak Provision Channel and Seed First Reading
   type: Arazzo
   url: arazzo/thingspeak-provision-channel-and-seed-reading-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-queue-and-execute-talkback-command-workflow.yml
-  title: ''
+  title: ThingSpeak Queue and Execute TalkBack Command
   type: Arazzo
   url: arazzo/thingspeak-queue-and-execute-talkback-command-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-relabel-field-and-read-last-field-entry-workflow.yml
-  title: ''
+  title: ThingSpeak Relabel Field and Read Last Field Entry
   type: Arazzo
   url: arazzo/thingspeak-relabel-field-and-read-last-field-entry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-revise-queued-talkback-command-workflow.yml
-  title: ''
+  title: ThingSpeak Revise Queued TalkBack Command
   type: Arazzo
   url: arazzo/thingspeak-revise-queued-talkback-command-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-sweep-executed-talkback-commands-workflow.yml
-  title: ''
+  title: ThingSpeak Sweep Executed TalkBack Commands
   type: Arazzo
   url: arazzo/thingspeak-sweep-executed-talkback-commands-workflow.yml
 - group: design
   href: https://artifacts.apis.io/thingspeak/arazzo/thingspeak-write-update-and-read-last-entry-workflow.yml
-  title: ''
+  title: ThingSpeak Write Update and Read Last Entry
   type: Arazzo
   url: arazzo/thingspeak-write-update-and-read-last-entry-workflow.yml
 - group: start
-  title: ''
+  title: ThingSpeak Portal
   type: Portal
   url: https://thingspeak.mathworks.com/
 - group: docs
-  title: ''
+  title: ThingSpeak Documentation
   type: Documentation
   url: https://www.mathworks.com/help/thingspeak/
 - group: docs
-  title: ''
+  title: REST API Reference
   type: Documentation
   url: https://www.mathworks.com/help/thingspeak/rest-api.html
 - group: docs
-  title: ''
+  title: MQTT API Reference
   type: Documentation
   url: https://www.mathworks.com/help/thingspeak/mqtt-api.html
 - group: start
-  title: ''
+  title: Get Started with ThingSpeak
   type: GettingStarted
   url: https://www.mathworks.com/help/thingspeak/get-started-with-thingspeak.html
 - group: start
-  title: ''
+  title: Sign In
   type: Signup
   url: https://thingspeak.mathworks.com/login
 - group: start
-  title: ''
+  title: Create MathWorks Account
   type: Signup
   url: https://www.mathworks.com/mwaccount/register
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://thingspeak.mathworks.com/prices
 - group: commercial
-  title: ''
+  title: Licensing FAQ
   type: TermsOfService
   url: https://thingspeak.mathworks.com/pages/license_faq
 - group: commercial
-  title: ''
+  title: MathWorks Policies
   type: TermsOfService
   url: https://www.mathworks.com/company/aboutus/policies_statements/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.mathworks.com/company/aboutus/policies_statements/privacy-policy.html
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.mathworks.com/support/contact_us.html
 - group: build
-  title: ''
+  title: MathWorks on GitHub
   type: GitHubOrganization
   url: https://github.com/mathworks
 - group: build
-  title: ''
+  title: thingspeak-arduino
   type: SDKs
   url: https://github.com/mathworks/thingspeak-arduino
 - group: build
-  title: ''
+  title: thingspeak-particle
   type: SDKs
   url: https://github.com/mathworks/thingspeak-particle
 - group: build
-  title: ''
+  title: ThingSpeak Support from Desktop MATLAB
   type: SDKs
   url: https://www.mathworks.com/matlabcentral/fileexchange/52244-thingspeak-support-from-desktop-matlab
 - group: learn
-  title: ''
+  title: Arduino Tutorial
   type: Tutorials
   url: https://www.mathworks.com/help/thingspeak/use-arduino-client-to-publish-to-a-channel.html
 - group: learn
-  title: ''
+  title: Raspberry Pi Tutorials
   type: Tutorials
   url: https://www.mathworks.com/help/thingspeak/raspberry-pi-tutorials.html
 - group: learn
-  title: ''
+  title: ESP32 Tutorials
   type: Tutorials
   url: https://www.mathworks.com/help/thingspeak/esp32-tutorials.html
 - group: learn
-  title: ''
+  title: ESP8266 Tutorials
   type: Tutorials
   url: https://www.mathworks.com/help/thingspeak/esp8266-tutorials.html
 - group: learn
-  title: ''
+  title: Particle Tutorials
   type: Tutorials
   url: https://www.mathworks.com/help/thingspeak/particle-photon-tutorials.html
 - group: operate
-  title: ''
+  title: MATLAB Answers — ThingSpeak
   type: Forums
   url: https://www.mathworks.com/matlabcentral/answers/index?term=tag%3Athingspeak
 - group: operate
-  title: ''
+  title: IoT Contest
   type: Community
   url: https://www.mathworks.com/matlabcentral/communitycontests/contests/4/entries
 - group: company
-  title: ''
+  title: MathWorks IoT Blog
   type: Blog
   url: https://blogs.mathworks.com/iot/
 - group: other
-  title: ''
+  title: ThingSpeak Product Page
   type: ProductPage
   url: https://www.mathworks.com/products/thingspeak.html
 - group: company
-  title: ''
+  title: MathWorks on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/the-mathworks_2/
 - group: other
-  title: ''
+  title: MATLAB on X
   type: X
   url: https://x.com/MATLAB
 - group: learn
-  title: ''
+  title: MATLAB on YouTube
   type: YouTube
   url: https://www.youtube.com/user/MATLAB
 - group: commercial
@@ -374,23 +447,33 @@ common:
   title: ''
   type: FinOps
   url: https://finops/thingspeak-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/thingspeak/terms/thingspeak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thingspeak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thingspeak/eligibility/thingspeak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thingspeak-eligibility.yml
 created: '2026-05-25T00:00:00.000Z'
 description: ThingSpeak is an IoT analytics platform from MathWorks that lets devices aggregate, visualize, and analyze live data streams in the cloud. Devices push telemetry to channels via a REST update endpoint or the `mqtt3.thingspeak.com` MQTT broker, and the platform layers in MATLAB Analysis for compute, MATLAB Visualizations for plotting, React for rules, TalkBack for cloud-to-device commands, ThingHTTP for outbound webhooks, and TimeControl for scheduling. ThingSpeak is the only mainstream IoT platform with first-class MATLAB and Simulink integration, making it widely used in academic research, environmental monitoring, smart agriculture, and energy applications. Compatible with Arduino, ESP8266/ESP32, Raspberry Pi, Particle, LoRaWAN gateways, and industrial controllers.
 examples:
 - key_count: 2
-  name: Thingspeak Bulk Update Example
+  name: ThingSpeak Bulk Update Example
   slug: thingspeak-bulk-update-example
 - key_count: 6
-  name: Thingspeak Mqtt Publish Example
+  name: ThingSpeak Mqtt Publish Example
   slug: thingspeak-mqtt-publish-example
 - key_count: 2
-  name: Thingspeak Read Channel Feed Example
+  name: ThingSpeak Read Channel Feed Example
   slug: thingspeak-read-channel-feed-example
 - key_count: 2
-  name: Thingspeak Talkback Execute Example
+  name: ThingSpeak Talkback Execute Example
   slug: thingspeak-talkback-execute-example
 - key_count: 2
-  name: Thingspeak Update Channel Example
+  name: ThingSpeak Update Channel Example
   slug: thingspeak-update-channel-example
 features:
 - IoT analytics platform from MathWorks integrating natively with MATLAB and Simulink
@@ -415,7 +498,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Thingspeak Finops
+  name: ThingSpeak Finops
   primary_unit: ''
   service_category: ''
   slug: thingspeak-finops
@@ -438,21 +521,21 @@ modified: '2026-05-25'
 name: ThingSpeak
 nav: Providers
 network: true
-overview: 'ThingSpeak publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Update API, MQTT API, and 9 more. Tagged areas include IoT, Analytics, Time Series, MQTT, and MATLAB.
+overview: 'ThingSpeak publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Channels API, Update API, MQTT API, and 9 more. Tagged areas include IoT, Analytics, Time Series, MQTT, and MATLAB.
 
 
   The ThingSpeak catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ThingSpeak''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, support, and 40 more developer resources.'
+  ThingSpeak''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, support, and 42 more developer resources.'
 plans:
-- name: Thingspeak Plans Pricing
+- name: ThingSpeak Plans Pricing
   plan_count: 5
   slug: thingspeak-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 8
-  name: Thingspeak Rate Limits
+  name: ThingSpeak Rate Limits
   slug: thingspeak-rate-limits
 rules:
 - authorship: generated
@@ -491,24 +574,41 @@ rules:
     warn: 3
   slug: thingspeak-rules
 score:
-  band: strong
-  composite: 55.7
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.82
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 69.9
     catalog_earned_first_party: 12.0
     catalog_gap: 45.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 13.6
     contract_quality: 64.6
-    developer_ergonomics: 67.9
+    developer_ergonomics: 66.3
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 55.7
+    operational_transparency: 11.9
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     contracts:
@@ -521,9 +621,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -531,11 +631,11 @@ score:
 screenshot: https://apis.io/screenshots/thingspeak/thingspeak-2026-06-20T195303.png
 security:
 - kind: authentication
-  name: Thingspeak Authentication
+  name: ThingSpeak Authentication
   slug: thingspeak-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Thingspeak Domain Security
+  name: ThingSpeak Domain Security
   slug: thingspeak-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thingspeak

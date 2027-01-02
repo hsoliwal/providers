@@ -14,30 +14,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: NestJS is a progressive Node.js framework for building efficient, reliable, and scalable server-side applications. Built with TypeScript and inspired by Angular, it provides an out-of-the-box applicat
@@ -81,7 +91,7 @@ common:
   type: ContributionGuide
   url: https://github.com/nestjs/nest/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/nestjs/nest/blob/master/LICENSE
 - group: auth
@@ -129,12 +139,38 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.nestjs.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/nestjs/terms/nestjs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nestjs-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/nestjs/data-license/nestjs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nestjs-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nestjs/agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nestjs/example-mcp-server
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nestjs/example-background-jobs
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nestjs/example-ai-chat-backend
 created: '2026-03-26'
 description: NestJS is a progressive Node.js framework for building efficient, reliable, and scalable server-side applications. Built with TypeScript and inspired by Angular, it provides an out-of-the-box application architecture with support for REST APIs, GraphQL, WebSockets, microservices, and CLI tooling, using decorators and dependency injection.
 finops:
 - has_sources: false
   method: generated
-  name: Nestjs Finops
+  name: NestJS Finops
   primary_unit: request
   service_category: API
   slug: nestjs-finops
@@ -159,15 +195,15 @@ overview: 'NestJS is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The NestJS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NestJS''s developer surface includes documentation, getting-started guide, engineering blog, and 17 more developer resources.'
+  NestJS''s developer surface includes documentation, getting-started guide, engineering blog, and 23 more developer resources.'
 plans:
-- name: Nestjs Plans Pricing
+- name: NestJS Plans Pricing
   plan_count: 3
   slug: nestjs-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Nestjs Rate Limits
+  name: NestJS Rate Limits
   slug: nestjs-rate-limits
 rules:
 - authorship: generated
@@ -182,35 +218,52 @@ rules:
     warn: 3
   slug: nestjs-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 24.1
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: base
+      contribution: 7.62
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 23.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.49
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 46.7
     catalog_earned_first_party: 0.0
     catalog_gap: 68.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 7.2
-    developer_ergonomics: 7.1
+    contract_quality: 8.6
+    developer_ergonomics: 34.2
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 24.1
+  previous_composite: 30.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -219,7 +272,7 @@ score:
 screenshot: https://apis.io/screenshots/nestjs/nestjs-2026-06-20T190137.png
 security:
 - kind: domain-security
-  name: Nestjs Domain Security
+  name: NestJS Domain Security
   slug: nestjs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nestjs

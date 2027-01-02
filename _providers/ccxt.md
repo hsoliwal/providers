@@ -13,30 +13,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Unified in-process library API (fetchTicker, fetchOrderBook, createOrder, fetchBalance, etc.) across 100+ exchanges. Not an HTTP service; exchange REST/WebSocket endpoints belong to each exchange.
@@ -111,11 +121,11 @@ common:
   type: License
   url: https://github.com/ccxt/ccxt/blob/master/LICENSE.txt
 - group: build
-  title: ''
+  title: npm ccxt
   type: SDK
   url: https://www.npmjs.com/package/ccxt
 - group: build
-  title: ''
+  title: PyPI ccxt
   type: SDK
   url: https://pypi.org/project/ccxt/
 - group: build
@@ -126,6 +136,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.ccxt.com/docs/changelog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ccxt/ccxt-plugins
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -146,11 +160,22 @@ network: true
 overview: 'CCXT is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Trading, Exchange, and Open Source.
 
 
-  CCXT''s developer surface includes support, getting-started guide, documentation, SDKs, CLI, changelog, and 12 more developer resources.'
-random_paper: 2
+  CCXT''s developer surface includes support, getting-started guide, documentation, SDKs, CLI, changelog, and 13 more developer resources.'
+random_paper: 34
 score:
   band: emerging
-  composite: 14.9
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.15
+      facet: regulatory
+      mean: 20.6
+      score: 6.3
+      weight: 0.15
+    base: 24.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -158,24 +183,25 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 20.2
+    developer_ergonomics: 66.7
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 22.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -183,7 +209,7 @@ score:
 screenshot: https://apis.io/screenshots/ccxt/ccxt-2026-11-03T123544.png
 security:
 - kind: domain-security
-  name: Ccxt Domain Security
+  name: CCXT Domain Security
   slug: ccxt-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ccxt

@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public MCP endpoint providing tools to search schools, get stats, and calculate match scores without authentication.
@@ -49,7 +59,7 @@ apis:
 - description: 'AdmitBase API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: AdmitBase API
   slug: admitbase-com-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: design
   href: https://artifacts.apis.io/admitbase-com/rules/admitbase-com-rules.yml
@@ -128,6 +138,30 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://admitbase.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/admitbase-com/terms/admitbase-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/admitbase-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/admitbase-com/privacy/admitbase-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admitbase-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/admitbase-com/eligibility/admitbase-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/admitbase-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/admitbase-com/ai-preferences/admitbase-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/admitbase-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://admitbase.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: AdmitBase is a professional-school admissions data platform. It compares an applicant's GPA and standardised test score against the admitted‑student figures each school itself published, and returns a 0‑100 match score classified as Safety, Target, Reach or Far Reach. See your real chances at every law, medical, and dental school — your GPA and test score against admitted‑student data from official disclosures.
 image: https://admitbase.com/logo.png
@@ -146,15 +180,15 @@ overview: 'AdmitBase is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The AdmitBase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AdmitBase''s developer surface includes documentation, API reference, support, pricing, signup flow, and 12 more developer resources.'
+  AdmitBase''s developer surface includes documentation, API reference, support, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Admitbase Com Plans Pricing
+- name: AdmitBase Plans Pricing
   plan_count: 0
   slug: admitbase-com-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Admitbase Com Rate Limits
+  name: AdmitBase Rate Limits
   slug: admitbase-com-rate-limits
 rules:
 - authorship: generated
@@ -169,30 +203,42 @@ rules:
     info: 1
     warn: 1
   slug: admitbase-com-rules
-scopes:
-- name: Admitbase Com Scopes
-  scope_count: 0
-  slug: admitbase-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 18.2
+  band: thin
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 18.4
+      score: 15.4
+      weight: 0.15
+    base: 28.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.4
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 10.7
-    discoverability: 56.7
+    contract_quality: 10.7
+    developer_ergonomics: 27.2
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 25.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.4
   provenance:
     conformance: derived
     contracts:
@@ -206,21 +252,22 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/admitbase-com/admitbase-com-2026-12-08T091155.png
 security:
 - kind: authentication
-  name: Admitbase Com Authentication
+  name: AdmitBase Authentication
   slug: admitbase-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Admitbase Com Domain Security
+  name: AdmitBase Domain Security
   slug: admitbase-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: admitbase-com

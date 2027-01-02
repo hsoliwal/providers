@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 5
   human_in_the_loop: 0
-  name: Dbt Agentic Access
-  operation_count: 12
+  name: dbt Agentic Access
+  operation_count: 17
   slug: dbt-agentic-access
-  summary_line: 12 operations · 4 acting
+  summary_line: 17 operations · 5 acting
 api_count: 3
 apis:
 - baseURL: https://cloud.getdbt.com/api/v3
@@ -66,8 +76,8 @@ apis:
   description: The Jobs API from dbt — 1 operation(s) for jobs.
   name: dbt Jobs API
   slug: dbt-jobs-api
-- baseURL: https://cloud.getdbt.com/api/v3
-  baseurl_source: declared
+- baseURL: https://semantic-layer.cloud.getdbt.com/api/graphql
+  baseurl_source: contract
   description: The Metrics API from dbt — 1 operation(s) for metrics.
   name: dbt Metrics API
   slug: dbt-metrics-api
@@ -208,7 +218,7 @@ common:
   url: https://docs.getdbt.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/dbt/capabilities/dbt-capability-edges.yml
-  title: ''
+  title: dbt Business Capability Map
   type: CapabilityMap
   url: capabilities/dbt-capability-edges.yml
 - group: agent
@@ -237,67 +247,62 @@ common:
   url: https://www.postman.com/kinlaneapi/dbt/overview
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-account-project-job-inventory-workflow.yml
-  title: ''
+  title: dbt Cloud Account, Project and Job Inventory
   type: Arazzo
   url: arazzo/dbt-account-project-job-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-bootstrap-account-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Bootstrap From Account to First Run
   type: Arazzo
   url: arazzo/dbt-bootstrap-account-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-create-job-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Create Job and Run It
   type: Arazzo
   url: arazzo/dbt-create-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-create-run-poll-artifacts-workflow.yml
-  title: ''
+  title: dbt Cloud Create, Run, Poll and Collect Artifacts
   type: Arazzo
   url: arazzo/dbt-create-run-poll-artifacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-environment-job-run-workflow.yml
-  title: ''
+  title: dbt Cloud Environment-Scoped Job Run
   type: Arazzo
   url: arazzo/dbt-environment-job-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-find-job-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Find Job and Trigger Run
   type: Arazzo
   url: arazzo/dbt-find-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-job-run-history-workflow.yml
-  title: ''
+  title: dbt Cloud Job Run History and Latest Artifacts
   type: Arazzo
   url: arazzo/dbt-job-run-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-provision-job-in-environment-workflow.yml
-  title: ''
+  title: dbt Cloud Provision a Job in a Project Environment
   type: Arazzo
   url: arazzo/dbt-provision-job-in-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-rerun-latest-failed-run-workflow.yml
-  title: ''
+  title: dbt Cloud Re-run the Latest Failed Run
   type: Arazzo
   url: arazzo/dbt-rerun-latest-failed-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-run-and-fetch-artifacts-workflow.yml
-  title: ''
+  title: dbt Cloud Get Run and Fetch Its Artifacts
   type: Arazzo
   url: arazzo/dbt-run-and-fetch-artifacts-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/dbt/arazzo/dbt-run-metadata-discovery-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/dbt-run-metadata-discovery-workflow.yml
-- group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-run-to-semantic-metrics-workflow.yml
-  title: ''
+  title: dbt Cloud Run Completion to Semantic Layer Metrics
   type: Arazzo
   url: arazzo/dbt-run-to-semantic-metrics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-trigger-run-and-poll-workflow.yml
-  title: ''
+  title: dbt Cloud Trigger Run and Poll to Completion
   type: Arazzo
   url: arazzo/dbt-trigger-run-and-poll-workflow.yml
 - group: company
@@ -350,12 +355,41 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dbt-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.getdbt.com/partners
+- group: commercial
+  href: https://artifacts.apis.io/dbt/terms/dbt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dbt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dbt/compliance/dbt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dbt-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dbt/eligibility/dbt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dbt-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dbt/ai-preferences/dbt-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dbt-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dbt/data-license/dbt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dbt-data-license.yml
 created: '2025-01-08'
 description: dbt Labs operates dbt Cloud, the managed platform for the open-source dbt (data build tool) used to transform data inside cloud warehouses. dbt Cloud exposes a set of APIs for managing accounts, projects, jobs, and runs programmatically (Administrative API), inspecting project metadata (Discovery API), and querying governed metrics (Semantic Layer API).
 finops:
 - has_sources: true
   method: derived
-  name: Dbt Finops
+  name: dbt Finops
   primary_unit: user
   service_category: ''
   slug: dbt-finops
@@ -382,24 +416,24 @@ modified: '2026-10-06'
 name: dbt
 nav: Providers
 network: true
-overview: 'dbt publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Environments API, Jobs API, and 7 more. Tagged areas include Analytics Engineering, Data, ELT, Metrics, and Project.
+overview: 'dbt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Environments API, Jobs API, and 7 more. Tagged areas include Analytics Engineering, Data, ELT, Metrics, and Project.
 
 
   The dbt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  dbt''s developer surface includes engineering blog, authentication, documentation, developer portal, pricing, GitHub presence, and 30 more developer resources.'
+  dbt''s developer surface includes engineering blog, authentication, documentation, developer portal, pricing, GitHub presence, and 35 more developer resources.'
 plans:
-- name: Dbt Plans Pricing
+- name: dbt Plans Pricing
   plan_count: 6
   slug: dbt-plans-pricing
-- name: Dbt Price Estimates
+- name: dbt Price Estimates
   plan_count: 0
   slug: dbt-price-estimates
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 5
-  name: Dbt Rate Limits
+  name: dbt Rate Limits
   slug: dbt-rate-limits
 rules:
 - authorship: unmarked
@@ -427,9 +461,26 @@ rules:
   slug: dbt-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.38
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
@@ -437,28 +488,34 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 56.6
-    developer_ergonomics: 41.7
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 51.5
+    contract_quality: 63.8
+    developer_ergonomics: 40.7
+    discoverability: 78.6
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     contracts:
-      callable: 66.7
+      callable: 60.0
       derived: 0
-      marker_coverage: 33.3
-      total: 12
+      marker_coverage: 40.0
+      total: 10
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -466,15 +523,15 @@ score:
 screenshot: https://apis.io/screenshots/dbt/dbt-2026-06-20T175739.png
 security:
 - kind: authentication
-  name: Dbt Authentication
+  name: dbt Authentication
   slug: dbt-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dbt Domain Security
+  name: dbt Domain Security
   slug: dbt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Dbt Trust Center
+  name: dbt Trust Center
   slug: dbt-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 slug: dbt

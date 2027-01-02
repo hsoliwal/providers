@@ -14,34 +14,45 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.sidequestvr.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Apps API from SideQuest — 1 operation(s) for apps.
   name: SideQuest Apps API
   slug: sidequest-apps-api
@@ -177,7 +188,7 @@ modified: '2026-10-06'
 name: SideQuest
 nav: Providers
 network: true
-overview: 'SideQuest publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Developers API, Users API, and 2 more. Tagged areas include Company, Consumer, Virtual Reality, Extended Reality, and Gaming.
+overview: 'SideQuest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Apps API, Developers API, Users API, and 2 more. Tagged areas include Company, Consumer, Virtual Reality, Extended Reality, and Gaming.
 
 
   The SideQuest catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,15 +210,32 @@ rules:
     warn: 2
   slug: sidequest-rules
 scopes:
-- name: Sidequest Scopes
+- name: SideQuest Scopes
   scope_count: 13
   slug: sidequest-scopes
   summary_line: 13 scopes
 score:
   band: thin
-  composite: 28.5
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -217,11 +245,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 45.9
-    developer_ergonomics: 32.7
+    contract_quality: 51.1
+    developer_ergonomics: 32.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 28.5
+  previous_composite: 28.8
   provenance:
     conformance: derived
     contracts:
@@ -236,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -246,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/sidequest/sidequest-2026-09-02T155400.png
 security:
 - kind: authentication
-  name: Sidequest Authentication
+  name: SideQuest Authentication
   slug: sidequest-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sidequest Domain Security
+  name: SideQuest Domain Security
   slug: sidequest-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cloud-based SMS messaging API as described in the PDF documentation.
@@ -93,10 +103,21 @@ overview: 'Oson SMS is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Oson SMS''s developer surface includes documentation, signup flow, and 5 more developer resources.'
-random_paper: 18
+random_paper: 26
 score:
   band: minimal
-  composite: 7.0
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.91
+      facet: regulatory
+      mean: 20.4
+      score: 1.0
+      weight: 0.15
+    base: 11.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.0
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -104,12 +125,12 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.1
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 18.6
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -118,7 +139,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.2
+  previous_composite: 8.9
   provenance:
     mcp: unknown
   regulatory:
@@ -126,9 +147,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -137,9 +158,9 @@ score:
 screenshot: https://apis.io/screenshots/osonsms/osonsms-2026-11-03T140751.png
 security:
 - kind: domain-security
-  name: Osonsms Domain Security
+  name: Oson SMS Domain Security
   slug: osonsms-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3
 slug: osonsms
 tags:
 - Company

@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Odata Agentic Access
+  name: OData Agentic Access
   operation_count: 8
   slug: odata-agentic-access
   summary_line: 8 operations · 4 acting
@@ -62,6 +72,7 @@ apis:
   slug: odata-metadata-api
 - baseURL: https://services.odata.org/V4/TripPinService
   baseurl_source: spec
+  conformant_ops: 1
   description: The OData Service API API from OData — 3 operation(s) for odata service api.
   name: OData Service API
   slug: odata-odata-service-api-api
@@ -169,8 +180,12 @@ common:
   title: ''
   type: Reference
   url: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.odata.org/ecosystem/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/OData/MCP
 - group: company
@@ -182,7 +197,7 @@ description: OData (Open Data Protocol) is an OASIS standard that defines best p
 finops:
 - has_sources: false
   method: generated
-  name: Odata Finops
+  name: OData Finops
   primary_unit: request
   service_category: API
   slug: odata-finops
@@ -218,21 +233,21 @@ modified: '2026-09-16'
 name: OData
 nav: Providers
 network: true
-overview: 'OData publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including $Batch API, $Metadata API, Service API, and 1 more. Tagged areas include OASIS Standard, OData, Open Data Protocol, Query Language, and RESTful APIs.
+overview: 'OData publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including $Batch API, $Metadata API, Service API, and 1 more. Tagged areas include OASIS Standard, OData, Open Data Protocol, Query Language, and RESTful APIs.
 
 
   The OData catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OData''s developer surface includes getting-started guide, documentation, engineering blog, and 19 more developer resources.'
+  OData''s developer surface includes getting-started guide, documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: Odata Plans Pricing
+- name: OData Plans Pricing
   plan_count: 3
   slug: odata-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Odata Rate Limits
+  name: OData Rate Limits
   slug: odata-rate-limits
 rules:
 - authorship: generated
@@ -249,28 +264,45 @@ rules:
   slug: odata-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.38
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.5
+  delta: 0.1
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 35.6
-    contract_quality: 56.9
-    developer_ergonomics: 52.4
-    discoverability: 56.7
-    operational_transparency: 10.5
-  previous_composite: 25.7
+    contract_quality: 65.8
+    developer_ergonomics: 51.2
+    discoverability: 57.1
+    operational_transparency: 11.9
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
@@ -280,17 +312,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/odata/odata-2026-06-20T190618.png
 security:
 - kind: domain-security
-  name: Odata Domain Security
+  name: OData Domain Security
   slug: odata-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: odata

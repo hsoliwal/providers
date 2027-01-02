@@ -1,44 +1,58 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -52,56 +66,147 @@ apis:
   baseurl_source: declared
   description: Pingback and action register endpoints for measuring user engagement.
   name: Giphy Analytics API
+  phrasing_intents:
+  - id: registerSearchAction
+    intent: Record a user action on a search result
+    question: How do I track a user clicking on a GIF in search results?
+  phrasing_ops: 1
   slug: giphy-analytics-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Programmatic creation of animated text/word GIFs.
   name: Giphy Animate API
+  phrasing_intents:
+  - id: animateText
+    intent: Generate an animated text GIF
+    question: Can I turn a phrase into an animated GIF?
+  phrasing_ops: 1
   slug: giphy-animate-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Top-level categories and subcategories used to organize GIFs.
   name: Giphy Categories API
+  phrasing_intents:
+  - id: listGifCategories
+    intent: List GIF categories
+    question: What categories of GIFs are available to search?
+  phrasing_ops: 1
   slug: giphy-categories-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Channel discovery and metadata.
   name: Giphy Channels API
+  phrasing_intents:
+  - id: searchChannels
+    intent: Search GIPHY Channels
+    question: How do I find GIPHY Channels about a topic?
+  phrasing_ops: 1
   slug: giphy-channels-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: GIFs with sound. Access is gated; contact clips@giphy.com.
   name: Giphy Clips API
+  phrasing_intents:
+  - id: searchClips
+    intent: Search Clips with sound
+    question: How do I find sound clips of a given search term?
+  - id: getTrendingClips
+    intent: Get trending sound clips
+    question: What sound clips are trending today?
+  phrasing_ops: 2
   slug: giphy-clips-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: GIPHY's animated emoji library and per-emoji variations.
   name: Giphy Emoji API
+  phrasing_intents:
+  - id: listEmoji
+    intent: Browse animated emoji
+    question: What animated emoji are available to use in my app?
+  - id: getEmojiVariations
+    intent: Get variations of an animated emoji
+    question: How do I get every variation of one animated emoji?
+  phrasing_ops: 2
   slug: giphy-emoji-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Search, trending, translate, random, and lookup endpoints for animated GIFs.
   name: Giphy GIFs API
+  phrasing_intents:
+  - id: searchGifs
+    intent: Search the GIF library
+    question: How do I find a GIF for a given keyword?
+  - id: getTrendingGifs
+    intent: Get the trending GIFs
+    question: What's trending on GIPHY right now?
+  - id: translateGif
+    intent: Turn a phrase into a GIF
+    question: Can I convert a phrase into a single relevant GIF?
+  - id: getRandomGif
+    intent: Get a random GIF
+    question: Can I get a random GIF to surprise someone?
+  - id: getGifById
+    intent: Get one GIF's metadata
+    question: How do I look up the metadata for a single GIF?
+  - id: getGifsById
+    intent: Get metadata for several GIFs
+    question: Can I fetch metadata for up to 100 GIFs in one call?
+  phrasing_ops: 6
   slug: giphy-gifs-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Tag autocompletion, related search terms, and trending search queries.
   name: Giphy Search Discovery API
+  phrasing_intents:
+  - id: autocompleteSearchTags
+    intent: Suggest tags for a partial search
+    question: What tags come up when I type part of a search term?
+  - id: getRelatedSearchTerms
+    intent: Find related search terms for a word
+    question: What other searches are related to a given term?
+  - id: getTrendingSearches
+    intent: List trending search terms
+    question: What are the most popular search terms right now?
+  phrasing_ops: 3
   slug: giphy-search-discovery-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: The same surface as GIFs but scoped to transparent-background stickers.
   name: Giphy Stickers API
+  phrasing_intents:
+  - id: searchStickers
+    intent: Search sticker animations
+    question: How do I find sticker animations of a word or phrase?
+  - id: getTrendingStickers
+    intent: Get trending stickers
+    question: What stickers are trending right now?
+  - id: translateSticker
+    intent: Turn a phrase into a sticker
+    question: How do I turn a phrase into a single sticker?
+  - id: getRandomSticker
+    intent: Get a random sticker
+    question: Can I get a random sticker?
+  phrasing_ops: 4
   slug: giphy-stickers-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Programmatic upload of GIFs and video assets.
   name: Giphy Upload API
+  phrasing_intents:
+  - id: uploadGif
+    intent: Upload a GIF or video to GIPHY
+    question: How do I upload a GIF so it shows up in GIPHY?
+  phrasing_ops: 1
   slug: giphy-upload-api
 - baseURL: https://api.giphy.com
   baseurl_source: declared
   description: Identifier generation and other helpers.
   name: Giphy Utilities API
+  phrasing_intents:
+  - id: createRandomId
+    intent: Generate a privacy-preserving session ID
+    question: How do I get a unique ID to track a user's session without storing their data?
+  phrasing_ops: 1
   slug: giphy-utilities-api
 artifact_total: 95
 collections:
@@ -175,9 +280,95 @@ collections:
   name: GIPHY API
   slug: open-giphy
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.giphy.com/terms
+- group: design
+  href: https://artifacts.apis.io/giphy/rules/giphy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/giphy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/rules/giphy-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/giphy-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/data-model/giphy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/giphy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/conventions/giphy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/giphy-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://giphy.com/explore/compliance
+- group: auth
+  href: https://artifacts.apis.io/giphy/security/giphy-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/giphy-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/errors/giphy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/giphy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/giphy/conformance/giphy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/giphy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/overlays/giphy-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/giphy-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/giphy/llms/giphy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/giphy-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/giphy/well-known/giphy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/giphy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/hosts/giphy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/giphy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/giphy/integrations/giphy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/giphy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/vendors/giphy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/giphy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/giphy/packages/giphy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/giphy-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.giphy.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.giphy.com/docs/api/#quick-start-guide
 - group: other
   href: https://artifacts.apis.io/giphy/capabilities/giphy-capability-edges.yml
-  title: ''
+  title: Giphy Business Capability Map
   type: CapabilityMap
   url: capabilities/giphy-capability-edges.yml
 - group: commercial
@@ -244,16 +435,8 @@ common:
   url: https://giphy.com/login
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://developers.giphy.com/terms/
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://support.giphy.com/hc/en-us/articles/360032872931-GIPHY-Privacy-Policy
-- group: other
-  title: ''
-  type: Branding
-  url: https://support.giphy.com/hc/en-us/articles/360020027252-GIPHY-Brand-Guidelines
 - group: operate
   title: ''
   type: Support
@@ -316,6 +499,19 @@ common:
   title: FinOps Cost Tracking Profile
   type: Resources
   url: finops/giphy-finops.yml
+- group: other
+  href: https://artifacts.apis.io/giphy/privacy/giphy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/giphy-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation is served as HTML pages without a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 404
+    url: https://api.giphy.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: GIPHY is the world's largest library of GIFs, stickers, animated emoji, and Clips (GIFs with sound), with a developer API used by messaging apps, social platforms, productivity tools, ads, and creator products. GIPHY is owned by Meta. Authentication is via API key (Beta or Production tier) and all surfaces share the same envelope (data + meta + pagination) with rich, multi-rendition media payloads.
 examples:
@@ -451,20 +647,20 @@ modified: '2026-05-30'
 name: Giphy
 nav: Providers
 network: true
-overview: 'Giphy publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Animate API, Categories API, and 8 more. Tagged areas include Photography, Media, GIFs, Stickers, and Emoji.
+overview: 'Giphy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Analytics API, Animate API, Categories API, and 8 more. Tagged areas include Photography, Media, GIFs, Stickers, and Emoji.
 
 
   The Giphy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Giphy''s developer surface includes authentication, documentation, developer console, signup flow, support, engineering blog, tooling, and 25 more developer resources.'
+  Giphy''s developer surface includes getting-started guide, authentication, documentation, developer console, signup flow, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Giphy Plans Pricing
   plan_count: 3
   slug: giphy-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
-- limit_count: 0
+- limit_count: 1
   name: Giphy Rate Limits
   slug: giphy-rate-limits
 rules:
@@ -493,38 +689,57 @@ rules:
   slug: giphy-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.77
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    artifact_dirs: 39
+    catalog_earned: 77.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 43.4
-    contract_governance: 27.3
-    contract_quality: 65.7
-    developer_ergonomics: 82.1
+    access_clarity: 51.1
+    contract_governance: 31.8
+    contract_quality: 73.5
+    developer_ergonomics: 80.2
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 55.6
+    operational_transparency: 47.6
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -546,7 +761,7 @@ security:
 - kind: trust-center
   name: Giphy Trust Center
   slug: giphy-trust-center
-  summary_line: HIPAA, GDPR
+  summary_line: GDPR
 slug: giphy
 solutions:
 - description: Free, rate-limited API access for development.

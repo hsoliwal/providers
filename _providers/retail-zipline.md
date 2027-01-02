@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: An OAuth-protected Model Context Protocol (MCP) endpoint published on Zipline's marketing site (getzipline.com), declared by the site's own RFC 9728 OAuth Protected Resource Metadata. The endpoint liv
@@ -155,6 +165,31 @@ common:
   title: ''
   type: Packages
   url: packages/retail-zipline-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/retail-zipline/terms/retail-zipline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/retail-zipline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/retail-zipline/privacy/retail-zipline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/retail-zipline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/retail-zipline/compliance/retail-zipline-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/retail-zipline-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/retail-zipline/eligibility/retail-zipline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/retail-zipline-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/retail-zipline/data-license/retail-zipline-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/retail-zipline-data-license.yml
 created: '2026-08-26'
 description: Retail Zipline, Inc. (branded "Zipline") is a San Francisco-based retail operations software company founded in 2014 by Melissa Wong and Jeremy Baker. Its cloud platform coordinates communications, task management, checklists, audits, learning, knowledge base and performance reporting across headquarters, field leaders and brick-and-mortar store teams, and is used by 130+ global retail brands including Sephora, Lush, Bath & Body Works and Warby Parker. The product is delivered as a multi-tenant Rails application on per-customer subdomains of retailzipline.com, with mobile apps for iOS and Android. Zipline publishes no public OpenAPI, GraphQL schema or developer portal; its integration surface is sold and provisioned through the vendor, while its marketing site publishes an OAuth-protected Model Context Protocol (MCP) endpoint discoverable through RFC 8414 / RFC 9728 well-known metadata.
 image: https://getzipline.com/wp-content/uploads/2023/05/zipline-logo.png
@@ -170,7 +205,7 @@ network: true
 overview: 'Retail Zipline is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Retail Operations, Task Management, Employee Communications, and Store Operations.
 
 
-  Retail Zipline''s developer surface includes documentation, support, pricing, signup flow, engineering blog, and 19 more developer resources.'
+  Retail Zipline''s developer surface includes documentation, support, pricing, signup flow, engineering blog, and 24 more developer resources.'
 plans:
 - name: Retail Zipline Plans Pricing
   plan_count: 0
@@ -187,22 +222,33 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 37.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    base: 34.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.66
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 75.0
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -210,7 +256,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.7
+  previous_composite: 38.5
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -219,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

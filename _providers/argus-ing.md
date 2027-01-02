@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -103,6 +113,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://argus.ing/privacy
+- group: commercial
+  href: https://artifacts.apis.io/argus-ing/terms/argus-ing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/argus-ing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/argus-ing/privacy/argus-ing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argus-ing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/argus-ing/eligibility/argus-ing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/argus-ing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/argus-ing/ai-preferences/argus-ing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/argus-ing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/argus-ing/data-license/argus-ing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/argus-ing-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Argus does not publish any developer program or API documentation, and no machine‑readable contract was found.
@@ -126,25 +161,36 @@ network: true
 overview: 'Argus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Tender, Procurement, Analytics, Artificial Intelligence, and Belgium.
 
 
-  Argus'' developer surface includes authentication, engineering blog, documentation, support, signup flow, and 9 more developer resources.'
-random_paper: 21
+  Argus'' developer surface includes authentication, engineering blog, documentation, support, signup flow, and 14 more developer resources.'
+random_paper: 29
 score:
   band: emerging
-  composite: 12.2
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 19.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.95
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.3
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 48.3
+    developer_ergonomics: 27.9
+    discoverability: 58.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -154,7 +200,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 17.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.6
   provenance:
     mcp: first-party
   regulatory:
@@ -162,21 +214,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/argus-ing/argus-ing-2026-12-08T192816.png
 security:
 - kind: authentication
-  name: Argus Ing Authentication
+  name: Argus Authentication
   slug: argus-ing-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Argus Ing Domain Security
+  name: Argus Domain Security
   slug: argus-ing-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: argus-ing

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.9
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Lightcone API by Tzafon provides cloud browser and desktop computers operated by AI. It spans an agent Tasks API (start, stream, pause, resume, inject messages) driven by the Northstar computer-us
@@ -179,6 +189,20 @@ common:
   title: ''
   type: Support
   url: https://docs.lightcone.ai/guides/troubleshooting
+- group: other
+  href: https://artifacts.apis.io/tzafon/privacy/tzafon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tzafon-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tzafon/deprecation/tzafon-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tzafon-deprecation-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tzafon/openclaw-lightcone
 created: '2026-07-17'
 description: 'Tzafon is a machine intelligence company with offices in San Francisco, Tel Aviv, and Zurich, advancing multimodality, high performance compute, and continuous learning. Its developer platform Lightcone is the computer-use API: cloud browsers and desktops operated by Northstar, a vision-language model trained with GUI reinforcement learning to see screens and act on them. Developers describe work in plain language and Northstar operates a computer from start to finish, or they drive computers directly through a REST API, official Python and TypeScript SDKs, a CLI, and an official MCP server -- with OpenAI-compatible Responses and Chat Completions endpoints for drop-in computer-use loops.'
 finops:
@@ -202,35 +226,46 @@ network: true
 overview: 'Tzafon is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Use Agents, Browser Automation, and AI Agents.
 
 
-  Tzafon''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, CLI, code examples, and 22 more developer resources.'
+  Tzafon''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, CLI, code examples, and 25 more developer resources.'
 plans:
 - name: Tzafon Plans Pricing
   plan_count: 8
   slug: tzafon-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Tzafon Rate Limits
   slug: tzafon-rate-limits
 score:
-  band: developing
-  composite: 43.5
+  band: thin
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 34.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.77
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 73.7
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 69.0
+    contract_quality: 7.8
+    developer_ergonomics: 43.5
     discoverability: 71.7
-    operational_transparency: 26.3
-  previous_composite: 43.5
+    operational_transparency: 28.6
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -239,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -256,7 +291,7 @@ security:
 - kind: domain-security
   name: Tzafon Domain Security
   slug: tzafon-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: tzafon
 tags:
 - Company

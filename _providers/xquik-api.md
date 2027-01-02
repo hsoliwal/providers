@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: true
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
-    consent_identity: true
+    cli: full
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 91.8
-  scored_at: '2026-11-06'
+  score: 97.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 56
@@ -331,6 +341,46 @@ apis:
   slug: xquik-api-support-api
 - baseURL: https://xquik.com/api/v1
   baseurl_source: declared
+  description: Public agent discovery, OAuth sign-in and documentation search. Agents can find Xquik on their own through llms.txt & an agent card.
+  name: Xquik Agent Discovery API
+  slug: xquik-api-agent-discovery-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: Every activity keeps a full record you can fetch & export.
+  name: Xquik Activity API
+  slug: xquik-api-activity-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: Public X job listings, search and details
+  name: Xquik Jobs API
+  slug: xquik-api-jobs-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: X live video details, watch counts, and broadcaster
+  name: Xquik Broadcasts API
+  slug: xquik-api-broadcasts-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: Community Notes contributors, their notes, ratings & deleted notes
+  name: Xquik Community Notes API
+  slug: xquik-api-community-notes-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: X Space details, host, and speakers
+  name: Xquik Spaces API
+  slug: xquik-api-spaces-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: NFL & college football games, scoreboards, plays & box scores. Football games, plays, box scores, rosters, player props & game posts.
+  name: Xquik Sports API
+  slug: xquik-api-sports-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
+  description: AI analysis of posts, at 2 credits per analyzed post. AI analysis bills only the posts it analyzed. AI answers carry probabilities, confidence & a question version. AI analysis reads each post's image
+  name: Xquik Analysis API
+  slug: xquik-api-analysis-api
+- baseURL: https://xquik.com/api/v1
+  baseurl_source: declared
   description: Trending topics and hashtags by region
   name: Xquik Trends API
   phrasing_intents:
@@ -494,7 +544,7 @@ apis:
     question: Can I follow an X user from a connected account?
   phrasing_ops: 19
   slug: xquik-api-x-write-api
-artifact_total: 42
+artifact_total: 143
 asyncapis:
 - description: ''
   name: Xquik Asyncapi Provenance
@@ -507,9 +557,88 @@ collections:
   name: Xquik API
   slug: open-xquik-rest-api
 common:
+- group: design
+  href: https://artifacts.apis.io/xquik-api/rules/xquik-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xquik-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xquik-api/rules/xquik-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xquik-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xquik-api/json-ld/xquik-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xquik-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xquik-api/json-ld/xquik-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xquik-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xquik-api/vocabulary/xquik-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xquik-api-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/xquik-api/data-model/xquik-api-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xquik-api-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/xquik-api/conventions/xquik-api-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/xquik-api-conventions.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://xquik.com/status.json
+- group: design
+  href: https://artifacts.apis.io/xquik-api/errors/xquik-api-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xquik-api-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/xquik-api/conformance/xquik-api-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xquik-api-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/xquik-api/llms/xquik-api-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xquik-api-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/xquik-api/well-known/xquik-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xquik-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/xquik-api/well-known/xquik-api-dashboard-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xquik-api-dashboard-security.txt
+- group: other
+  href: https://artifacts.apis.io/xquik-api/hosts/xquik-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xquik-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/xquik-api/integrations/xquik-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/xquik-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/xquik-api/vendors/xquik-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/xquik-api-vendors.yml
 - group: other
   href: https://artifacts.apis.io/xquik-api/capabilities/xquik-api-capability-edges.yml
-  title: ''
+  title: Xquik Business Capability Map
   type: CapabilityMap
   url: capabilities/xquik-api-capability-edges.yml
 - group: auth
@@ -560,35 +689,35 @@ common:
   type: Idempotency
   url: https://docs.xquik.com/api-reference/x-write/create-tweet
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-typescript
 - group: build
-  title: ''
+  title: Python SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-python
 - group: build
-  title: ''
+  title: Go SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-go
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-ruby
 - group: build
-  title: ''
+  title: Java SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-java
 - group: build
-  title: ''
+  title: Kotlin SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-kotlin
 - group: build
-  title: ''
+  title: C# SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-csharp
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-php
 - group: build
@@ -684,6 +813,22 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Xquik-dev
+- group: build
+  title: ''
+  type: Examples
+  url: https://docs.xquik.com/guides/workflows
+- group: other
+  title: ''
+  type: TerraformProvider
+  url: https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper
+- group: build
+  title: ''
+  type: Postman
+  url: https://xquik.com/xquik.postman_collection.json
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://xquik.com/en/privacy#yourRights
 - group: operate
   href: https://artifacts.apis.io/xquik-api/roadmap/xquik-roadmap.md
   title: ''
@@ -821,8 +966,57 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/xquik-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/xquik-api/terms/xquik-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xquik-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xquik-api/privacy/xquik-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xquik-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xquik-api/eligibility/xquik-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xquik-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xquik-api/ai-preferences/xquik-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xquik-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xquik-api/data-license/xquik-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xquik-api-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xquik-dev/x-twitter-scraper
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xquik-dev/tweetclaw
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xquik-dev/hermes-tweet
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xquik-dev/x-api
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/xquik-dev/xquik-mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://xquik.com/.well-known/agent-skills/index.json
 created: '2026-04-14'
-description: Xquik is an independent third-party X data and automation platform. It provides public data reads, connected-account write actions, monitoring, signed webhooks, exports, hosted MCP servers, OAuth 2.1, API keys, 8 SDKs, a CLI, Agent Skills, and an OpenAPI 3.1 contract. Not affiliated with X Corp.
+description: Xquik is an independent third-party X data and automation platform. It provides public data reads, connected-account write actions, monitoring, signed webhooks, exports, hosted MCP servers, OAuth 2.1, API keys, SDKs in eight languages, a CLI, Agent Skills, and an OpenAPI 3.1 contract. Not affiliated with X Corp.
 finops:
 - has_sources: true
   method: derived
@@ -833,6 +1027,279 @@ finops:
   template: false
 image: https://xquik.com/logo-square.png
 json_schemas:
+- name: ActivityLogRow
+  property_count: 12
+  slug: xquik-api-activity-log-row
+- name: ActivityRecord
+  property_count: 13
+  slug: xquik-api-activity-record
+- name: AgentIdentityRegistration
+  property_count: 7
+  slug: xquik-api-agent-identity-registration
+- name: ApiKey
+  property_count: 14
+  slug: xquik-api-api-key
+- name: ArticleAuthor
+  property_count: 19
+  slug: xquik-api-article-author
+- name: BatchUsers
+  property_count: 12
+  slug: xquik-api-batch-users
+- name: Broadcast
+  property_count: 25
+  slug: xquik-api-broadcast
+- name: CommunityAnalytics
+  property_count: 3
+  slug: xquik-api-community-analytics
+- name: CommunityNotesContributor
+  property_count: 6
+  slug: xquik-api-community-notes-contributor
+- name: CommunityPage
+  property_count: 4
+  slug: xquik-api-community-page
+- name: Community
+  property_count: 18
+  slug: xquik-api-community
+- name: CommunityTopic
+  property_count: 3
+  slug: xquik-api-community-topic
+- name: ComposePrepareRequest
+  property_count: 4
+  slug: xquik-api-compose-prepare-request
+- name: ComposePrepareResult
+  property_count: 13
+  slug: xquik-api-compose-prepare-result
+- name: ComposeRefineRequest
+  property_count: 7
+  slug: xquik-api-compose-refine-request
+- name: ComposeScoreResult
+  property_count: 7
+  slug: xquik-api-compose-score-result
+- name: Currency
+  property_count: 0
+  slug: xquik-api-currency
+- name: Delivery
+  property_count: 8
+  slug: xquik-api-delivery
+- name: DrawDetail
+  property_count: 14
+  slug: xquik-api-draw-detail
+- name: DrawListItem
+  property_count: 7
+  slug: xquik-api-draw-list-item
+- name: EventDetail
+  property_count: 12
+  slug: xquik-api-event-detail
+- name: Event
+  property_count: 15
+  slug: xquik-api-event
+- name: EventTypeArray
+  property_count: 0
+  slug: xquik-api-event-type-array
+- name: ExtractionEstimate
+  property_count: 6
+  slug: xquik-api-extraction-estimate
+- name: ExtractionJob
+  property_count: 13
+  slug: xquik-api-extraction-job
+- name: ExtractionRequest
+  property_count: 103
+  slug: xquik-api-extraction-request
+- name: ExtractionResult
+  property_count: 27
+  slug: xquik-api-extraction-result
+- name: ExtractionToolType
+  property_count: 0
+  slug: xquik-api-extraction-tool-type
+- name: FootballBoxScore
+  property_count: 6
+  slug: xquik-api-football-box-score
+- name: FootballPlays
+  property_count: 7
+  slug: xquik-api-football-plays
+- name: FootballRoster
+  property_count: 5
+  slug: xquik-api-football-roster
+- name: FootballScoreboard
+  property_count: 17
+  slug: xquik-api-football-scoreboard
+- name: GuestWalletCreateResponse
+  property_count: 15
+  slug: xquik-api-guest-wallet-create-response
+- name: GuestWalletPurchaseRequest
+  property_count: 2
+  slug: xquik-api-guest-wallet-purchase-request
+- name: GuestWalletStatusResponse
+  property_count: 8
+  slug: xquik-api-guest-wallet-status-response
+- name: GuestWalletTopupResponse
+  property_count: 15
+  slug: xquik-api-guest-wallet-topup-response
+- name: Hashflag
+  property_count: 6
+  slug: xquik-api-hashflag
+- name: IgnoredFieldsNotice
+  property_count: 1
+  slug: xquik-api-ignored-fields-notice
+- name: ImageFilterSummary
+  property_count: 6
+  slug: xquik-api-image-filter-summary
+- name: JobLocations
+  property_count: 2
+  slug: xquik-api-job-locations
+- name: Job
+  property_count: 22
+  slug: xquik-api-job
+- name: KeywordMonitor
+  property_count: 9
+  slug: xquik-api-keyword-monitor
+- name: Monitor
+  property_count: 10
+  slug: xquik-api-monitor
+- name: NewsVersion
+  property_count: 4
+  slug: xquik-api-news-version
+- name: NextCursor
+  property_count: 0
+  slug: xquik-api-next-cursor
+- name: NlwebAnswer
+  property_count: 6
+  slug: xquik-api-nlweb-answer
+- name: NlwebAskRequest
+  property_count: 8
+  slug: xquik-api-nlweb-ask-request
+- name: OAuthClientRegistrationRequest
+  property_count: 5
+  slug: xquik-api-oauth-client-registration-request
+- name: OAuthClientRegistration
+  property_count: 9
+  slug: xquik-api-oauth-client-registration
+- name: OAuthToken
+  property_count: 7
+  slug: xquik-api-oauth-token
+- name: PageNextStep
+  property_count: 0
+  slug: xquik-api-page-next-step
+- name: PaginatedJobs
+  property_count: 4
+  slug: xquik-api-paginated-jobs
+- name: PaginatedLists
+  property_count: 4
+  slug: xquik-api-paginated-lists
+- name: PaginatedTweets
+  property_count: 11
+  slug: xquik-api-paginated-tweets
+- name: PaginatedUsers
+  property_count: 6
+  slug: xquik-api-paginated-users
+- name: PostEventTypeArray
+  property_count: 0
+  slug: xquik-api-post-event-type-array
+- name: PostMonitorMetrics
+  property_count: 2
+  slug: xquik-api-post-monitor-metrics
+- name: PostMonitor
+  property_count: 21
+  slug: xquik-api-post-monitor
+- name: PublicMetadata
+  property_count: 0
+  slug: xquik-api-public-metadata
+- name: RadarItem
+  property_count: 14
+  slug: xquik-api-radar-item
+- name: SanitizedXAccount
+  property_count: 6
+  slug: xquik-api-sanitized-xaccount
+- name: ShadowbanReport
+  property_count: 6
+  slug: xquik-api-shadowban-report
+- name: Space
+  property_count: 29
+  slug: xquik-api-space
+- name: SportsGameAudience
+  property_count: 6
+  slug: xquik-api-sports-game-audience
+- name: SportsGamePosts
+  property_count: 12
+  slug: xquik-api-sports-game-posts
+- name: StyleProfile
+  property_count: 5
+  slug: xquik-api-style-profile
+- name: SupportAttachment
+  property_count: 7
+  slug: xquik-api-support-attachment
+- name: SupportMessageSubmission
+  property_count: 1
+  slug: xquik-api-support-message-submission
+- name: SupportMultipartSubmission
+  property_count: 0
+  slug: xquik-api-support-multipart-submission
+- name: SupportReceipt
+  property_count: 2
+  slug: xquik-api-support-receipt
+- name: SupportTicketSubjectSubmission
+  property_count: 1
+  slug: xquik-api-support-ticket-subject-submission
+- name: TrendLocation
+  property_count: 8
+  slug: xquik-api-trend-location
+- name: TweetAnalysisRequest
+  property_count: 23
+  slug: xquik-api-tweet-analysis-request
+- name: TweetAuthor
+  property_count: 78
+  slug: xquik-api-tweet-author
+- name: TweetDetail
+  property_count: 73
+  slug: xquik-api-tweet-detail
+- name: TweetInsights
+  property_count: 12
+  slug: xquik-api-tweet-insights
+- name: TweetReplies
+  property_count: 19
+  slug: xquik-api-tweet-replies
+- name: UserInsights
+  property_count: 14
+  slug: xquik-api-user-insights
+- name: UserListResult
+  property_count: 0
+  slug: xquik-api-user-list-result
+- name: UserProfile
+  property_count: 78
+  slug: xquik-api-user-profile
+- name: WebhookEventTypeArray
+  property_count: 0
+  slug: xquik-api-webhook-event-type-array
+- name: Webhook
+  property_count: 8
+  slug: xquik-api-webhook
+- name: WholeNumber
+  property_count: 0
+  slug: xquik-api-whole-number
+- name: Winner
+  property_count: 4
+  slug: xquik-api-winner
+- name: XAccountBody
+  property_count: 1
+  slug: xquik-api-xaccount-body
+- name: XAccountConnectionAttemptFailed
+  property_count: 6
+  slug: xquik-api-xaccount-connection-attempt-failed
+- name: XAccountConnectionChallenge
+  property_count: 6
+  slug: xquik-api-xaccount-connection-challenge
+- name: XAccountConnectionLink
+  property_count: 16
+  slug: xquik-api-xaccount-connection-link
+- name: XAccountDetail
+  property_count: 8
+  slug: xquik-api-xaccount-detail
+- name: XAccount
+  property_count: 8
+  slug: xquik-api-xaccount
+- name: XList
+  property_count: 13
+  slug: xquik-api-xlist
 - name: Xquik Webhook Endpoint
   property_count: 8
   slug: xquik-webhook-endpoint.schema
@@ -840,6 +1307,10 @@ json_schemas:
   property_count: 8
   slug: xquik-webhook-event.schema
 jsonld:
+- class_count: 120
+  name: Xquik Api Context
+  property_count: 606
+  slug: xquik-api-context
 - class_count: 18
   name: Xquik Context
   property_count: 4
@@ -852,30 +1323,42 @@ mcp_servers:
 - description: ''
   name: Xquik MCP Server
   slug: mcp
-modified: '2026-08-13'
+modified: '2026-12-03'
 name: Xquik
 nav: Providers
 network: true
-overview: 'Xquik publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Articles API, and 19 more. Tagged areas include social-media-data, X / Twitter, Social Listening, Data Extraction, and Automation.
+overview: 'Xquik publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Account API, API Keys API, Articles API, and 27 more. Tagged areas include Social Media Data, X / Twitter, Social Listening, Data Extraction, and Automation.
 
 
-  The Xquik catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Xquik catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Xquik''s developer surface includes authentication, documentation, API reference, getting-started guide, SDKs, CLI, sandbox, and 62 more developer resources.'
+  Xquik''s developer surface includes authentication, documentation, API reference, getting-started guide, SDKs, CLI, sandbox, and 93 more developer resources.'
 plans:
-- name: Xquik Api Price Estimates
+- name: Xquik Price Estimates
   plan_count: 0
   slug: xquik-api-price-estimates
 - name: Xquik Plans
   plan_count: 7
   slug: xquik-plans
-random_paper: 9
+random_paper: 1
 rate_limits:
-- limit_count: 7
+- limit_count: 6
   name: Xquik Rate Limits
   slug: xquik-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 119
+  extends:
+  - spectral:oas
+  name: Xquik API Rules
+  rule_count: 78
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 2
+    warn: 16
+  slug: xquik-api-rules
 - authorship: unmarked
   effective_rule_count: 20
   extends: []
@@ -894,31 +1377,48 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 79.6
+  composite: 94.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.52
+      facet: regulatory
+      mean: 15.1
+      score: 51.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 82.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 94.33
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 69.0
+    artifact_dirs: 50
+    catalog_earned: 88.6
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 26.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.4
   facets:
-    access_clarity: 68.4
-    contract_governance: 45.5
-    contract_quality: 72.4
-    developer_ergonomics: 94.0
-    discoverability: 91.7
-    operational_transparency: 81.6
-  previous_composite: 78.2
+    access_clarity: 93.2
+    contract_governance: 22.0
+    contract_quality: 88.6
+    developer_ergonomics: 97.7
+    discoverability: 85.0
+    operational_transparency: 83.3
+  previous_composite: 93.9
   provenance:
     agentic_access: first-party
-    conformance: first-party
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 20
+      total: 28
     mcp: first-party
     skills: first-party
   regulatory:
@@ -926,25 +1426,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 51.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/xquik-api/xquik-api-2026-08-17T075407.png
 security:
 - kind: authentication
-  name: Xquik Api Authentication
+  name: Xquik Authentication
   slug: xquik-api-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Xquik Api Domain Security
+  name: Xquik Domain Security
   slug: xquik-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Xquik Api Vulnerability Disclosure
+  name: Xquik Vulnerability Disclosure
   slug: xquik-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -955,7 +1455,7 @@ skills:
   slug: xquik-skill
 slug: xquik-api
 tags:
-- social-media-data
+- Social Media Data
 - X / Twitter
 - Social Listening
 - Data Extraction

@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -95,7 +105,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/survicate/capabilities/survicate-capability-edges.yml
-  title: ''
+  title: Survicate Business Capability Map
   type: CapabilityMap
   url: capabilities/survicate-capability-edges.yml
 - group: agent
@@ -180,6 +190,11 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/survicate-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/survicate/compliance/survicate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/survicate-compliance.yml
 created: '2026-06-13'
 description: Survicate is a customer feedback and survey platform with a REST API for managing surveys, collecting responses, segmenting audiences, and integrating feedback into CRM and analytics tools. The platform provides a Data Export API (v2) for retrieving survey data, a JavaScript SDK for web-based feedback collection, Mobile SDKs for iOS, Android, React Native, Flutter, and Unity, and Webhooks for event-driven integrations.
 examples:
@@ -219,13 +234,13 @@ modified: '2026-06-13'
 name: Survicate
 nav: Providers
 network: true
-overview: 'Survicate publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Personal Data API, Respondents API, Responses API, and 4 more. Tagged areas include Surveys, Customer Feedback, NPS, User Research, and Feedback Analytics.
+overview: 'Survicate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Personal Data API, Respondents API, Responses API, and 4 more. Tagged areas include Surveys, Customer Feedback, NPS, User Research, and Feedback Analytics.
 
 
   The Survicate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Survicate''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Survicate''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Survicate Plans Pricing
   plan_count: 4
@@ -248,24 +263,35 @@ rules:
     warn: 4
   slug: survicate-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 38.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.65
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 23.5
-    contract_quality: 54.0
-    developer_ergonomics: 23.8
-    discoverability: 60.0
-    operational_transparency: 36.8
-  previous_composite: 39.0
+    contract_quality: 59.1
+    developer_ergonomics: 23.3
+    discoverability: 66.7
+    operational_transparency: 33.3
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     contracts:
@@ -279,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

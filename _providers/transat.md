@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The direct-connect flight shopping, booking, payment and servicing API that Air Transat publishes to OTA and technology partners under its NDC programme. The only technical contract Transat publishes '
@@ -72,7 +82,7 @@ common:
   url: lifecycle/transat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/transat/changelog/transat-changelog.yml
-  title: ''
+  title: Version history transcribed from the specification PDF (2020-2023)
   type: ChangeLog
   url: changelog/transat-changelog.yml
 - group: design
@@ -82,7 +92,7 @@ common:
   url: data-model/transat-data-model.yml
 - group: build
   href: https://artifacts.apis.io/transat/packages/transat-packages.yml
-  title: ''
+  title: Registry sweep - no SDK, client library or CLI is published
   type: Packages
   url: packages/transat-packages.yml
 - group: agent
@@ -95,19 +105,19 @@ common:
   type: Website
   url: https://www.transat.com/
 - group: company
-  title: ''
+  title: Air Transat
   type: Website
   url: https://www.airtransat.com/
 - group: docs
-  title: ''
+  title: Air Transat NDC connectivity page
   type: Documentation
   url: https://www.airtransat.com/en-CA/air-transat-ndc
 - group: company
-  title: ''
+  title: 'Transat Agent Direct - travel professional booking portal (login required; manual agency registration with telephone verification). Retyped from Portal in the 2026-07-28 enrichment round: this is a partner booking portal, not a developer portal. Transat publishes no developer portal.'
   type: Partners
   url: https://www.transatagentdirect.com/
 - group: operate
-  title: ''
+  title: Air Transat contact us
   type: Support
   url: https://www.airtransat.com/en-CA/contact-us
 - group: commercial
@@ -127,11 +137,11 @@ common:
   type: Legal
   url: https://www.airtransat.com/en-CA/legal-notice
 - group: commercial
-  title: ''
+  title: Conditions of carriage and tariffs
   type: Legal
   url: https://www.airtransat.com/en-CA/legal-notice/conditions-of-carriage-and-tariffs
 - group: company
-  title: ''
+  title: Experience Transat
   type: Blog
   url: https://experience.transat.com/
 - group: company
@@ -155,6 +165,31 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/transat/terms/transat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/transat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/transat/eligibility/transat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/transat-eligibility.yml
+- group: other
+  href: https://artifacts.apis.io/transat/privacy/transat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/transat-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/transat/ai-preferences/transat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/transat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/transat/data-license/transat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/transat-data-license.yml
 created: '2026-07-28'
 description: 'Transat A.T. Inc. (TSX: TRZ) is a Montreal-headquartered, vertically integrated Canadian leisure travel group. It operates Air Transat (IATA carrier code TS), a transatlantic and sun-destination leisure airline, alongside tour-operating brands (Transat / Transat Tours Canada Inc.) and one of Canada''s largest retail travel agency networks (Transat Travel, Voyages Transat, Marlin Travel, Club Voyages). It sits on the supply side of the distribution chain: it owns the seat and package inventory, sells it direct through transat.com and airtransat.com, through its own retail agencies, through GDS/CRS EDIFACT channels governed by IATA Resolution 850m and BSP settlement, and — since its published NDC programme — through an Accelya Farelogix NDC gateway and a named set of NDC aggregators. Its API posture is partner-gated but not opaque: Air Transat publishes a public NDC connectivity page and a publicly downloadable 46-page "Air Transat API specifications" document, but that document
   is a proprietary Radixx ConnectPoint SOAP contract (v2.2.4, May 2023), not an IATA NDC schema. There is no self-serve developer portal, no machine-readable OpenAPI or WSDL, no published base URL, no sandbox, no bulk export operation, and no IATA NDC certification level is claimed. Credentials (a Transat-assigned IATA number, agency login and password) are issued only under a commercial agreement, and the site terms plus the CRS Booking and Ticketing Procedures Policy expressly prohibit scraping and prohibit redistributing Air Transat content to any third-party agent, GDS or metasearch engine without prior written consent.'
@@ -167,13 +202,24 @@ network: true
 overview: 'Transat is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Canada, Aviation, Airlines, and Distribution.
 
 
-  Transat''s developer surface includes authentication, changelog, documentation, support, legal docs, engineering blog, and 19 more developer resources.'
-random_paper: 21
+  Transat''s developer surface includes authentication, changelog, documentation, support, legal docs, engineering blog, and 24 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 24.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.98
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -181,12 +227,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.8
+  previous_composite: 25.0
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -219,7 +265,7 @@ security:
 - kind: domain-security
   name: Transat Domain Security
   slug: transat-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: transat
 tags:
 - Travel

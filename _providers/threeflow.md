@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +107,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.iubenda.com/app/privacy-policy/11825817/legal
+- group: commercial
+  href: https://artifacts.apis.io/threeflow/terms/threeflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/threeflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/threeflow/privacy/threeflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/threeflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/threeflow/eligibility/threeflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/threeflow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/threeflow/data-license/threeflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/threeflow-data-license.yml
 created: '2026-07-17'
 description: ThreeFlow (WatchTower Technologies, Inc. dba ThreeFlow) is a benefits placement system (BPS) for employee-benefits brokers and insurance carriers, bringing quoting, RFPs, analysis, renewals, and presentation into one shared workflow. Its ThreeFlow Connect integration layer automates placement data flow across broker AMS, carrier, and partner systems. The platform reports $3.7B+ premium under management, 450+ broker locations, and 75+ certified carriers, and is SOC 2 Type 2 and HITRUST E1 certified. Developer documentation is partner-gated; a public status page monitors the Broker Portal, Carrier Portal, and API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/threeflow.png
@@ -108,35 +138,47 @@ network: true
 overview: 'ThreeFlow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Insurance, Employee Benefits, and Benefits Placement.
 
 
-  ThreeFlow''s developer surface includes engineering blog, support, and 11 more developer resources.'
+  ThreeFlow''s developer surface includes engineering blog, support, and 15 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 17.7
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 16.6
+      score: 13.8
+      weight: 0.15
+    base: 19.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.02
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 17.7
+    operational_transparency: 14.3
+  previous_composite: 18.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/threeflow/threeflow-2026-09-02T163620.png
 security:
 - kind: domain-security
-  name: Threeflow Domain Security
+  name: ThreeFlow Domain Security
   slug: threeflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Threeflow Trust Center
+  name: ThreeFlow Trust Center
   slug: threeflow-trust-center
   summary_line: SOC 2 Type 2, HITRUST E1
 slug: threeflow

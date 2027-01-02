@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -181,7 +191,7 @@ common:
   url: finops/torii-finops.yml
 - group: other
   href: https://artifacts.apis.io/torii/capabilities/torii-capability-edges.yml
-  title: ''
+  title: Torii Business Capability Map
   type: CapabilityMap
   url: capabilities/torii-capability-edges.yml
 - group: build
@@ -209,67 +219,71 @@ common:
   type: Authentication
   url: authentication/torii-authentication.yml
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/toriihq/
 - group: company
-  title: ''
+  title: Torii Website
   type: Website
   url: https://www.toriihq.com/
 - group: docs
-  title: ''
+  title: Torii Developer Documentation
   type: Documentation
   url: https://developers.toriihq.com
 - group: company
-  title: ''
+  title: About Torii
   type: About
   url: https://www.toriihq.com/about
+- group: build
+  title: Integrations
+  type: Integrations
+  url: https://www.toriihq.com/integration/page/14
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.toriihq.com/pricing
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.toriihq.com/terms
 - group: commercial
-  title: ''
+  title: Security
   type: PrivacyPolicy
   url: https://www.toriihq.com/security
 - group: other
-  title: ''
+  title: Customers
   type: Customers
   url: https://www.toriihq.com/customers
 - group: company
-  title: ''
+  title: Partners
   type: Partners
   url: https://www.toriihq.com/partners
 - group: other
-  title: ''
+  title: Brand Guidelines
   type: Branding
   url: https://www.toriihq.com/brand-guidelines
 - group: start
-  title: ''
+  title: Torii Login
   type: Login
   url: https://app.toriihq.com/login
 - group: design
   href: https://artifacts.apis.io/torii/json-ld/torii-context.jsonld
-  title: ''
+  title: Torii JSON-LD Context
   type: JSONLD
   url: json-ld/torii-context.jsonld
 - group: design
   href: https://artifacts.apis.io/torii/json-structure/torii-app-structure.json
-  title: ''
+  title: Torii App JSON Structure
   type: JSONStructure
   url: json-structure/torii-app-structure.json
 - group: design
   href: https://artifacts.apis.io/torii/rules/torii-rules.yml
-  title: ''
+  title: Torii Spectral Rules
   type: SpectralRules
   url: rules/torii-rules.yml
 - group: design
   href: https://artifacts.apis.io/torii/vocabulary/torii-vocabulary.yml
-  title: ''
+  title: Torii Vocabulary
   type: Vocabulary
   url: vocabulary/torii-vocabulary.yml
 - group: agent
@@ -280,6 +294,11 @@ common:
   title: ''
   type: Blog
   url: https://www.toriihq.com/feed/
+- group: other
+  href: https://artifacts.apis.io/torii/compliance/torii-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/torii-compliance.yml
 created: '2025-07-15'
 description: Torii is the market leading SaaS Management Platform built to bring all your software into one place. Discover shadow IT, enforce governance, cut costs, and operationalize every app. Torii integrates with 180+ SaaS applications to provide license and usage data, automate user onboarding and offboarding workflows, manage SaaS contracts and renewals, and maintain compliance audit trails.
 examples:
@@ -372,18 +391,18 @@ modified: '2026-05-19'
 name: Torii
 nav: Providers
 network: true
-overview: 'Torii publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Audit API, Contracts API, and 7 more. Tagged areas include Application, Compliance, Cost Optimization, Governance, and IT Management.
+overview: 'Torii publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Apps API, Audit API, Contracts API, and 7 more. Tagged areas include Application, Compliance, Cost Optimization, Governance, and IT Management.
 
 
   The Torii catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Torii''s developer surface includes authentication, documentation, pricing, engineering blog, and 22 more developer resources.'
+  Torii''s developer surface includes authentication, documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: Torii Plans Pricing
   plan_count: 3
   slug: torii-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Torii Rate Limits
@@ -413,24 +432,41 @@ rules:
     warn: 5
   slug: torii-rules
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.45
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -2.4
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 69.1
-    developer_ergonomics: 25.0
+    contract_quality: 77.5
+    developer_ergonomics: 24.4
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 53.3
+    operational_transparency: 7.1
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     contracts:
@@ -444,13 +480,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/torii/torii-2026-06-20T195457.png
 security:
 - kind: authentication

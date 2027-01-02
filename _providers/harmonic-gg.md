@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: gRPC bundle-submission interface for searchers. Authenticate with a Solana keypair (challenge-response to Bearer tokens), then submit atomic transaction bundles with revert protection. Backwards-compa
@@ -95,12 +105,12 @@ common:
   url: https://harmonic.gg/terms-and-conditions
 - group: other
   href: https://artifacts.apis.io/harmonic-gg/grpc/harmonic-gg-searcher-searcher.proto
-  title: ''
+  title: Searcher gRPC protos
   type: Protobuf
   url: grpc/harmonic-gg-searcher-searcher.proto
 - group: other
   href: https://artifacts.apis.io/harmonic-gg/grpc/harmonic-gg-validator-block_engine.proto
-  title: ''
+  title: Validator gRPC protos
   type: Protobuf
   url: grpc/harmonic-gg-validator-block_engine.proto
 - group: agent
@@ -163,6 +173,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/harmonic-gg-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmonic-gg/terms/harmonic-gg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harmonic-gg-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harmonic-gg/eligibility/harmonic-gg-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harmonic-gg-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmonic-gg/data-license/harmonic-gg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harmonic-gg-data-license.yml
 created: '2026-07-17'
 description: Harmonic is a highly-configurable, open block-building system for Solana. Validators keep full autonomy over how their blocks are built, choosing their own block builder and scheduling strategy (FBA, FIFO, MREV, or custom) while the block engine streams the constructed block for broadcast. A Remote TPU aggregation layer collects proposals from independent builders in real time, HFT-router style, to raise validator revenue and strengthen network decentralization. Searchers submit atomic transaction bundles over a gRPC interface that is backwards-compatible with Jito's searcher protos, with revert protection, bundle privacy, and tips paid as ordinary priority fees (no protocol cut). Harmonic raised a $6M seed round led by Paradigm.
 image: https://harmonic.gg/api/og?v=home
@@ -174,27 +199,38 @@ network: true
 overview: 'Harmonic GG is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Solana, Block Building, and MEV.
 
 
-  Harmonic GG''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 18 more developer resources.'
+  Harmonic GG''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 21 more developer resources.'
 random_paper: 20
 score:
   band: thin
-  composite: 29.9
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 31.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.46
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 63.7
+    contract_quality: 28.6
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 29.9
+    operational_transparency: 4.8
+  previous_composite: 31.4
   provenance:
     conformance: derived
     mcp: derived
@@ -204,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -215,11 +251,11 @@ score:
 screenshot: https://apis.io/screenshots/harmonic-gg/harmonic-gg-2026-07-25T220716.png
 security:
 - kind: authentication
-  name: Harmonic Gg Authentication
+  name: Harmonic GG Authentication
   slug: harmonic-gg-authentication
   summary_line: challenge-response/bearer · 2 schemes
 - kind: domain-security
-  name: Harmonic Gg Domain Security
+  name: Harmonic GG Domain Security
   slug: harmonic-gg-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

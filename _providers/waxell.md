@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -58,26 +68,72 @@ apis:
   baseurl_source: declared
   description: Model cost catalog and tenant-level overrides
   name: Waxell Cost Management API
+  phrasing_intents:
+  - id: listModelCosts
+    intent: List model costs
+    question: What are the input and output costs for my models?
+  - id: setModelCost
+    intent: Override a model's cost
+    question: How do I set a custom price per million input tokens for a model?
+  - id: deleteModelCost
+    intent: Remove a model cost override
+    question: How do I remove my custom cost override for a model?
+  phrasing_ops: 3
   slug: waxell-cost-management-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Pre-execution policy checks and audit events
   name: Waxell Governance API
+  phrasing_intents:
+  - id: checkPolicy
+    intent: Evaluate a proposed agent action against governance policies
+    question: Should this agent action be allowed, warned or blocked by the governance policies?
+  - id: recordEvent
+    intent: Record a governance or audit event
+    question: How do I log an audit event to the immutable governance trail?
+  phrasing_ops: 2
   slug: waxell-governance-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Managed prompts retrievable by name and version
   name: Waxell Prompts API
+  phrasing_intents:
+  - id: getPrompt
+    intent: Get a managed prompt
+    question: How do I fetch a managed prompt by name?
+  phrasing_ops: 1
   slug: waxell-prompts-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: Lifecycle endpoints for agent execution runs
   name: Waxell Runs API
+  phrasing_intents:
+  - id: startRun
+    intent: Start an agent execution run
+    question: How do I begin a new agent run and get a run_id for telemetry?
+  - id: completeRun
+    intent: Complete or fail an agent run
+    question: How do I mark an in-flight agent run as completed?
+  phrasing_ops: 2
   slug: waxell-runs-api
 - baseURL: https://{tenant}.waxell.dev/api/v1/observe
   baseurl_source: declared
   description: LLM calls, spans, steps, and quality scores recorded against a run
   name: Waxell Telemetry API
+  phrasing_intents:
+  - id: recordLlmCall
+    intent: Record an LLM call in a run
+    question: How do I log the model, tokens and latency of one LLM call in a run?
+  - id: recordStep
+    intent: Record a step in an agent run
+    question: How do I log one step of an agent's execution in a run?
+  - id: recordSpan
+    intent: Record an OpenTelemetry span in a run
+    question: How do I capture a tool call or retrieval as a span in a run?
+  - id: recordScore
+    intent: Submit a score against an agent run
+    question: How do I submit a quality or safety score for a run?
+  phrasing_ops: 4
   slug: waxell-telemetry-api
 artifact_total: 68
 collections:
@@ -117,7 +173,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/waxell/capabilities/waxell-capability-edges.yml
-  title: ''
+  title: Waxell Business Capability Map
   type: CapabilityMap
   url: capabilities/waxell-capability-edges.yml
 - group: company
@@ -257,6 +313,11 @@ common:
   title: ''
   type: LlmsText
   url: https://waxell.ai/llms.txt
+- group: other
+  href: https://artifacts.apis.io/waxell/compliance/waxell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/waxell-compliance.yml
 created: '2026-05-06'
 description: Waxell is an AI agent governance and observability platform that provides runtime policy enforcement, auto-instrumented LLM telemetry, MCP governance, cost management, and durable workflow execution for agents built in any Python framework or third-party agentic tool (Claude Code, Cursor, LangChain, CrewAI, OpenAI Agents SDK, and 200+ more).
 examples:
@@ -359,18 +420,18 @@ modified: '2026-05-19'
 name: Waxell
 nav: Providers
 network: true
-overview: 'Waxell publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cost Management API, Governance API, Prompts API, and 3 more. Tagged areas include AI Agent Governance, Observability, Policy Enforcement, LLM Telemetry, and Cost Management.
+overview: 'Waxell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cost Management API, Governance API, Prompts API, and 3 more. Tagged areas include AI Agent Governance, Observability, Policy Enforcement, LLM Telemetry, and Cost Management.
 
 
   The Waxell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Waxell''s developer surface includes authentication, documentation, getting-started guide, developer console, signup flow, pricing, engineering blog, and 25 more developer resources.'
+  Waxell''s developer surface includes authentication, documentation, getting-started guide, developer console, signup flow, pricing, engineering blog, and 26 more developer resources.'
 plans:
 - name: Waxell Plans Pricing
   plan_count: 1
   slug: waxell-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Waxell Rate Limits
@@ -401,23 +462,40 @@ rules:
   slug: waxell-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 15.1
+      score: 23.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.03
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 64.1
-    developer_ergonomics: 58.3
+    contract_quality: 69.8
+    developer_ergonomics: 57.0
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 54.2
+    operational_transparency: 35.7
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -430,9 +508,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -446,7 +524,7 @@ security:
 - kind: domain-security
   name: Waxell Domain Security
   slug: waxell-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: waxell
 solutions:
 - description: Govern third-party agents (Claude Code, Cursor) without code changes via the MCP governance proxy.

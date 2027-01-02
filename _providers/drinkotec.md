@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The DRINKOTEC API is the integration surface for DRINKOTEC's connected beverage dispensing systems and its LOOP360 beverage productivity platform, used to expand DRINKOTEC functionality with third-par
@@ -107,7 +117,7 @@ description: DRINKOTEC is a Swiss beverage technology company headquartered in N
 finops:
 - has_sources: false
   method: generated
-  name: Drinkotec Finops
+  name: DRINKOTEC Finops
   primary_unit: request
   service_category: API
   slug: drinkotec-finops
@@ -123,17 +133,28 @@ overview: 'DRINKOTEC is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   DRINKOTEC''s developer surface includes engineering blog and 8 more developer resources.'
 plans:
-- name: Drinkotec Plans Pricing
+- name: DRINKOTEC Plans Pricing
   plan_count: 0
   slug: drinkotec-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Drinkotec Rate Limits
+  name: DRINKOTEC Rate Limits
   slug: drinkotec-rate-limits
 score:
   band: minimal
-  composite: 6.7
+  composite: 5.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 8.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.83
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -146,7 +167,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -154,15 +175,16 @@ score:
     countries:
     - switzerland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 6.7
+  previous_composite: 5.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -171,13 +193,13 @@ score:
 screenshot: https://apis.io/screenshots/drinkotec/drinkotec-2026-06-20T180234.png
 security:
 - kind: authentication
-  name: Drinkotec Authentication
+  name: DRINKOTEC Authentication
   slug: drinkotec-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Drinkotec Domain Security
+  name: DRINKOTEC Domain Security
   slug: drinkotec-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3
 slug: drinkotec
 tags:
 - Beverages

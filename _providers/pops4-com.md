@@ -17,37 +17,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Pops4 Com Agentic Access
-  operation_count: 57
+  name: pops4-com Agentic Access
+  operation_count: 15
   slug: pops4-com-agentic-access
-  summary_line: 57 operations
+  summary_line: 15 operations
 api_count: 1
 apis:
 - description: Search 70,000 premium branded products for corporate gifting, executive rewards, events, and brand identity.
@@ -55,10 +65,28 @@ apis:
   slug: pops4-luxury-branded-products-api
 - baseURL: https://www.pops4.com/boards
   baseurl_source: declared
-  description: The only open source of SEC filings that publishes every corporate event the business day after it is filed, from the settled SEC daily index, reads every filer the way an actuary would, and hashes it
-  name: Edgar & Edgarette SEC Filing Boards .well-known API
-  slug: edgar-edgarette-sec-filing-boards-well-known-api
-artifact_total: 16
+  conformant_ops: 1
+  description: What was filed, by event
+  name: pops4-com Boards API
+  slug: pops4-com-boards-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  description: Who they are, from their own filings
+  name: pops4-com Companies API
+  slug: pops4-com-companies-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  conformant_ops: 0
+  description: What we said before we knew
+  name: pops4-com Ledger API
+  slug: pops4-com-ledger-api
+- baseURL: https://www.pops4.com/boards
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Freshness and counting
+  name: pops4-com Status API
+  slug: pops4-com-status-api
+artifact_total: 19
 common:
 - group: design
   href: https://artifacts.apis.io/pops4-com/rules/pops4-com-rules.yml
@@ -136,6 +164,11 @@ common:
   title: ''
   type: Website
   url: https://pops4.com/
+- group: other
+  href: https://artifacts.apis.io/pops4-com/privacy/pops4-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pops4-com-privacy-policy.yml
 created: '2026-10-30'
 description: POPS4 is a wholesale corporate gifts and branded merchandise provider offering a wide range of customizable products for businesses. Established in 1997, POPS4 serves clients across various industries, providing items such as apparel, accessories, and promotional goods. While primarily a retail operation, the company maintains an online platform for ordering and managing corporate branding projects. The site includes sections for product catalogs, pricing, and customer support, reflecting its focus on B2B commerce and brand promotion.
 json_schemas:
@@ -165,14 +198,14 @@ modified: '2026-10-30'
 name: pops4-com
 nav: Providers
 network: true
-overview: 'pops4-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Edgar & Edgarette SEC Filing Boards .well-known API, and 1 more. Tagged areas include Company, Wholesale, Corporate Gifts, Branding, and B2B.
+overview: 'pops4-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Boards API, Companies API, Ledger API, and 2 more. Tagged areas include Company, Wholesale, Corporate Gifts, Branding, and B2B.
 
 
   The pops4-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pops4-com''s developer surface includes documentation, API reference, and 14 more developer resources.'
-random_paper: 2
+  pops4-com''s developer surface includes documentation, API reference, and 15 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -188,20 +221,31 @@ rules:
   slug: pops4-com-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 15.1
+      score: 10.6
+      weight: 0.15
+    base: 34.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
-    catalog_max: 115.0
+    catalog_gap: 39.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 14.8
+    contract_quality: 61.5
+    developer_ergonomics: 22.6
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -210,7 +254,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.9
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -226,21 +270,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/pops4-com/pops4-com-2026-11-03T141409.png
 security:
 - kind: authentication
-  name: Pops4 Com Authentication
+  name: pops4-com Authentication
   slug: pops4-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Pops4 Com Domain Security
+  name: pops4-com Domain Security
   slug: pops4-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

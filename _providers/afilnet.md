@@ -6,40 +6,84 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 1
+  score: 7.7
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Afilnet's HTTP API, a single endpoint addressed by class and method query parameters, for sending bulk and scheduled SMS, certified SMS with delivery certificates, text-to-voice calls, one-time-passwo
+  name: Afilnet API
+  slug: afilnet-api
+artifact_total: 4
 common:
+- group: design
+  href: https://artifacts.apis.io/afilnet/conventions/afilnet-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/afilnet-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/afilnet/authentication/afilnet-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/afilnet-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/afilnet/errors/afilnet-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/afilnet-error-codes.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.afilnet.com/docs/Terminos.pdf
+- group: build
+  href: https://artifacts.apis.io/afilnet/integrations/afilnet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/afilnet-integration-edges.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.afilnet.com/en/trust-center/
 - group: other
   href: https://artifacts.apis.io/afilnet/hosts/afilnet-hosts.yml
   title: ''
@@ -80,6 +124,10 @@ common:
   title: ''
   type: Documentation
   url: https://www.afilnet.com/en/api/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.afilnet.com/en/api/
 - group: commercial
   title: ''
   type: Pricing
@@ -87,67 +135,83 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://www.afilnet.com/en/contact/
+  url: https://www.afilnet.com/en/support/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.afilnet.com/en/client/access/
 - group: commercial
   title: ''
   type: PrivacyPolicy
   url: https://www.afilnet.com/en/privacy-policy/
-coverage:
-  checked: '2026-10-19'
-  detail: API documentation pages are rendered with JavaScript and no machine‑readable OpenAPI spec was found.
-  evidence:
-  - status: 200
-    url: https://www.afilnet.com/es/sms-api/
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-10-19'
-description: Afilnet provides a cloud communications platform that enables businesses to send bulk SMS, automated voice calls, certified email and SMS, and manage two‑factor authentication via a RESTful API. The service includes pricing plans, a developer portal with API documentation, and tools for creating contracts and digital signatures. It targets enterprises needing reliable messaging, compliance‑grade certifications, and integration with web chat, WhatsApp Business, and email marketing.
+description: Afilnet offers a cloud communications platform for enterprises, enabling bulk SMS campaigns, automated voice calls, certified email and SMS, two‑factor authentication, and web chat integration. Through a RESTful API developers can manage messaging, certification, and compliance‑grade communications across channels such as WhatsApp Business, email marketing, and landing‑page forms. The service includes pricing plans, a developer portal with API documentation, and tools for digital signatures and contract creation, targeting businesses that need reliable, auditable messaging solutions.
 layout: provider
-modified: '2026-10-19'
+modified: '2026-12-02'
 name: Afilnet
 nav: Providers
 network: true
-overview: 'Afilnet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Communications, SMS, Voice, and Email.
+overview: 'Afilnet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Communications, SMS, Voice, and Email.
 
 
-  Afilnet''s developer surface includes signup flow, documentation, pricing, support, and 8 more developer resources.'
+  Afilnet''s developer surface includes authentication, signup flow, documentation, pricing, support, and 15 more developer resources.'
 random_paper: 19
+rate_limits:
+- limit_count: 0
+  name: Afilnet Rate Limits
+  slug: afilnet-rate-limits
 score:
-  band: minimal
-  composite: 9.7
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.2
+      facet: regulatory
+      mean: 20.4
+      score: 21.7
+      weight: 0.15
+    base: 26.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.58
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 25.0
+    artifact_dirs: 16
+    catalog_earned: 35.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 90.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 44.6
-    operational_transparency: 7.9
-  previous_composite: 15.8
+    developer_ergonomics: 48.8
+    discoverability: 62.5
+    operational_transparency: 14.3
+  previous_composite: 26.4
   provenance:
-    mcp: unknown
+    conformance: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 6.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/afilnet/afilnet-2026-11-03T120329.png
 security:
+- kind: authentication
+  name: Afilnet Authentication
+  slug: afilnet-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Afilnet Domain Security
   slug: afilnet-domain-security

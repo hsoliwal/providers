@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: HTTPS REST access to OneTick Cloud market data and analytics queries, authenticated with an OAuth2 client-credentials Bearer token issued by the OneTick Keycloak realm (https://cloud-auth.parent.oneti
@@ -164,6 +174,11 @@ common:
   title: ''
   type: StatusPage
   url: https://www.onetick.com/cloud-services/system-availability
+- group: other
+  href: https://artifacts.apis.io/onetick/privacy/onetick-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onetick-privacy-policy.yml
 created: '2026-07-21'
 description: OneTick, from OneMarketData, is an enterprise tick database and analytics platform for capital markets, capturing, storing, and analyzing trade, quote, and order-book time series at scale for quant research, transaction cost analysis, and trade surveillance. OneTick Cloud sells historical and reference market data covering 200+ global equities, options, and futures venues (history back to 1993, corporate actions, symbol cross-reference) delivered on demand through an OAuth2-secured REST WebAPI, a pandas-like Python API (onetick-py), a directed-graph Python API, SQL querying, and file delivery, with a self-serve trial registration. The detailed REST endpoint reference sits behind the cloud dashboard login. OneMarketData merged with KX in September 2025 under TA Associates ownership.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/onetick.png
@@ -179,32 +194,43 @@ network: true
 overview: 'OneTick (OneMarketData) is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Tick Data, Historical Data, and Trading.
 
 
-  OneTick (OneMarketData)''s developer surface includes authentication, changelog, getting-started guide, API reference, developer portal, documentation, engineering blog, and 17 more developer resources.'
-random_paper: 5
+  OneTick (OneMarketData)''s developer surface includes authentication, changelog, getting-started guide, API reference, developer portal, documentation, engineering blog, and 18 more developer resources.'
+random_paper: 29
 scopes:
-- name: Onetick Scopes
+- name: OneTick (OneMarketData) Scopes
   scope_count: 28
   slug: onetick-scopes
   summary_line: 28 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 34.2
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 30.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.88
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 34.2
+    access_clarity: 26.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 34.2
+    operational_transparency: 33.3
+  previous_composite: 31.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -213,9 +239,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/onetick/onetick-2026-07-22T202525.png
 security:
 - kind: authentication
-  name: Onetick Authentication
+  name: OneTick (OneMarketData) Authentication
   slug: onetick-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Onetick Domain Security
+  name: OneTick (OneMarketData) Domain Security
   slug: onetick-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: onetick

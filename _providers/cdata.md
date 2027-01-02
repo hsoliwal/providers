@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.3
-  scored_at: '2026-11-06'
+  score: 66.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 1
-  name: Cdata Agentic Access
+  name: CData Agentic Access
   operation_count: 76
   slug: cdata-agentic-access
   summary_line: 76 operations · 43 acting · 1 human-in-the-loop
@@ -298,8 +308,8 @@ apis:
     question: Which roles does a person have across all workspaces, including ones from groups?
   phrasing_ops: 15
   slug: cdata-users-api
-- baseURL: https://mcp.cloud.cdata.com
-  baseurl_source: declared
+- baseURL: https://cloud.cdata.com/api/odata
+  baseurl_source: contract
   description: The OData API from CData — 3 operation(s) for odata.
   name: CData O Data API
   phrasing_intents:
@@ -323,8 +333,8 @@ apis:
     question: How do I change fields on an existing record via OData?
   phrasing_ops: 6
   slug: cdata-odata-api
-- baseURL: https://mcp.cloud.cdata.com
-  baseurl_source: declared
+- baseURL: https://cloud.cdata.com/api/openapi
+  baseurl_source: contract
   description: The Open API API from CData — 1 operation(s) for open api.
   name: CData Open API
   phrasing_intents:
@@ -447,75 +457,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/cdatasoftware
 - group: company
-  title: ''
+  title: CData Software - About Us
   type: About
   url: https://www.cdata.com/company/
 - group: company
-  title: ''
+  title: CData Partnerships by Industry | Become One Today
   type: Partners
   url: https://www.cdata.com/embedded/customers/
 - group: other
-  title: ''
+  title: CData Success Stories & Case Studies
   type: CaseStudies
   url: https://www.cdata.com/case-study/
 - group: operate
-  title: ''
+  title: CData Software - Technical Support
   type: Support
   url: https://www.cdata.com/support/
 - group: other
-  title: ''
+  title: CData Software - Knowledge Base
   type: Knowledgebase
   url: https://www.cdata.com/kb/
 - group: company
-  title: ''
+  title: CData Software - Blog
   type: Blog
   url: https://www.cdata.com/blog/
 - group: other
-  title: ''
+  title: Learn from Our E-Books, Whitepapers, Webinars, and More
   type: WhitePapers
   url: https://www.cdata.com/resources/
 - group: learn
-  title: ''
+  title: Learn from Our E-Books, Whitepapers, Webinars, and More
   type: Webinars
   url: https://www.cdata.com/resources/
 - group: other
-  title: ''
+  title: Join Us at These Upcoming In-Person and Virtual CData Events
   type: Events
   url: https://www.cdata.com/events/
 - group: start
-  title: ''
+  title: CData Developer Center
   type: Portal
   url: https://www.cdata.com/developers/
 - group: other
-  title: ''
+  title: CData Glossary Archive
   type: Glossary
   url: https://www.cdata.com/glossary/
 - group: learn
-  title: ''
+  title: CData Software - Video Gallery
   type: Videos
   url: https://www.cdata.com/kb/video/
 - group: operate
-  title: ''
+  title: Read the Latest News from CData
   type: PressReleases
   url: https://www.cdata.com/company/press.aspx
 - group: commercial
-  title: ''
+  title: CData Software - Terms of use
   type: TermsOfService
   url: https://www.cdata.com/company/legal/terms/
 - group: commercial
-  title: ''
+  title: CData Software - Privacy Policy
   type: PrivacyPolicy
   url: https://www.cdata.com/company/legal/privacy/
 - group: auth
-  title: ''
+  title: Security & Privacy - CData Software Trust Center
   type: Security
   url: https://www.cdata.com/security/
 - group: auth
-  title: ''
+  title: Security & Privacy - CData Software Trust Center
   type: Compliance
   url: https://www.cdata.com/security/
 - group: other
-  title: ''
+  title: AWS Marketplace
   type: AWSMarketplace
   url: https://aws.amazon.com/marketplace/pp/prodview-jizwvan7n7sn6
 - group: build
@@ -569,7 +579,7 @@ common:
   type: Lifecycle
   url: lifecycle/cdata-lifecycle.yml
 - group: operate
-  title: ''
+  title: CData Cloud Status
   type: StatusPage
   url: https://status.cdata.com/
 - group: design
@@ -628,42 +638,88 @@ common:
   type: Webhooks
   url: asyncapi/cdata-audit-event-forwarding.yml
 - group: docs
-  title: ''
+  title: CData Connect AI Documentation
   type: Documentation
   url: https://docs.cloud.cdata.com/
 - group: docs
-  title: ''
+  title: CData Connect AI API Reference
   type: APIReference
   url: https://docs.cloud.cdata.com/en/API/API
 - group: start
-  title: ''
+  title: CData Developer Center
   type: DeveloperPortal
   url: https://www.cdata.com/developers/
 - group: start
-  title: ''
+  title: Connect AI Quickstart
   type: GettingStarted
   url: https://www.cdata.com/developers/ai/quickstart/
 - group: commercial
-  title: ''
+  title: CData Connect AI Pricing
   type: Pricing
   url: https://www.cdata.com/ai/pricing/
 - group: start
-  title: ''
+  title: Start free with Connect AI Developer Edition
   type: SignUp
   url: https://cloud.cdata.com/developer
 - group: operate
-  title: ''
+  title: CData Community Forum
   type: Community
   url: https://community.cdata.com/
 - group: operate
-  title: ''
+  title: Connect AI Release Notes
   type: ReleaseNotes
   url: https://docs.cloud.cdata.com/en/ReleaseNotes
 - group: other
   href: https://artifacts.apis.io/cdata/capabilities/cdata-capability-edges.yml
-  title: ''
+  title: CData Business Capability Map
   type: CapabilityMap
   url: capabilities/cdata-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/cdata/terms/cdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cdata/privacy/cdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cdata/compliance/cdata-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cdata-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cdata/eligibility/cdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cdata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cdata/ai-preferences/cdata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cdata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cdata/data-license/cdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cdata-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cdatasoftware/connect-ai-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cdatasoftware/cli-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.cloud.cdata.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.cloud.cdata.com/.well-known/skills/index.json
 created: '2025-06-05'
 description: CData Software is a leading provider of data access and connectivity solutions. Our standards-based connectors streamline data access and insulate customers from the complexities of integrating with on-premise or cloud databases, SaaS, APIs, NoSQL, and Big Data.
 features:
@@ -720,7 +776,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Cdata Finops
+  name: CData Finops
   primary_unit: source
   service_category: ''
   slug: cdata-finops
@@ -1090,24 +1146,24 @@ modified: '2026-09-05'
 name: CData
 nav: Providers
 network: true
-overview: 'CData publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect AI MCP Server, Account API, Cache API, and 11 more. Tagged areas include Data, Data Access, Data Connectivity, Database, and NoSQL.
+overview: 'CData publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Connect AI MCP Server, Account API, Cache API, and 11 more. Tagged areas include Data, Data Access, Data Connectivity, Database, and NoSQL.
 
 
   The CData catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CData''s developer surface includes authentication, support, engineering blog, developer portal, changelog, CLI, sandbox, and 64 more developer resources.'
+  CData''s developer surface includes authentication, support, engineering blog, developer portal, changelog, CLI, sandbox, and 74 more developer resources.'
 plans:
-- name: Cdata Plans Pricing
+- name: CData Plans Pricing
   plan_count: 8
   slug: cdata-plans-pricing
-- name: Cdata Price Estimates
+- name: CData Price Estimates
   plan_count: 0
   slug: cdata-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 3
-  name: Cdata Rate Limits
+  name: CData Rate Limits
   slug: cdata-rate-limits
 rules:
 - authorship: generated
@@ -1123,34 +1179,57 @@ rules:
     warn: 3
   slug: cdata-rules
 scopes:
-- name: Cdata Scopes
+- name: CData Scopes
   scope_count: 4
   slug: cdata-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 83.8
+  composite: 84.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.79
+      facet: regulatory
+      mean: 15.1
+      score: 40.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 76.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.93
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 49
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 69.8
-    developer_ergonomics: 83.3
+    contract_quality: 72.7
+    developer_ergonomics: 86.0
     discoverability: 81.7
-    operational_transparency: 92.1
-  previous_composite: 83.8
+    operational_transparency: 85.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 84.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 7.1
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
@@ -1161,9 +1240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1171,15 +1250,15 @@ score:
 screenshot: https://apis.io/screenshots/cdata/cdata-2026-06-20T174101.png
 security:
 - kind: authentication
-  name: Cdata Authentication
+  name: CData Authentication
   slug: cdata-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Cdata Domain Security
+  name: CData Domain Security
   slug: cdata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cdata Trust Center
+  name: CData Trust Center
   slug: cdata-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 3

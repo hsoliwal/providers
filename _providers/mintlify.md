@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -59,21 +69,53 @@ apis:
   baseurl_source: spec
   description: Programmatic documentation editing via AI agent jobs.
   name: Mintlify Agent API
+  phrasing_intents:
+  - id: createAgentJob
+    intent: Run an agent job on a project
+    question: How do I send a list of messages to an agent for a project?
+  - id: getAgentJob
+    intent: Get an agent job
+    question: What is the status of an agent job I started?
+  phrasing_ops: 2
   slug: mintlify-agent-api
 - baseURL: https://api.mintlify.com
   baseurl_source: spec
   description: Export user feedback, conversations, and usage analytics.
   name: Mintlify Analytics API
+  phrasing_intents:
+  - id: getFeedback
+    intent: Get user feedback
+    question: What feedback have users left on my documentation?
+  - id: getConversations
+    intent: Get assistant conversations
+    question: How many assistant conversations have users had with my docs?
+  phrasing_ops: 2
   slug: mintlify-analytics-api
 - baseURL: https://api.mintlify.com
   baseurl_source: spec
   description: Embeddable AI chat experience grounded in your documentation.
   name: Mintlify Assistant API
+  phrasing_intents:
+  - id: createAssistantMessage
+    intent: Get an AI assistant response to a question
+    question: How do I ask my documentation AI assistant a question?
+  - id: searchDocs
+    intent: Search a documentation site
+    question: How do I search my documentation site for a term?
+  phrasing_ops: 2
   slug: mintlify-assistant-api
 - baseURL: https://api.mintlify.com
   baseurl_source: spec
   description: Trigger and monitor documentation deployment updates.
   name: Mintlify Update API
+  phrasing_intents:
+  - id: triggerUpdate
+    intent: Trigger a documentation update
+    question: How do I kick off a documentation rebuild for a project?
+  - id: getUpdateStatus
+    intent: Check a documentation update's status
+    question: Has my documentation update finished?
+  phrasing_ops: 2
   slug: mintlify-update-api
 artifact_total: 42
 collections:
@@ -242,121 +284,162 @@ common:
   type: Authentication
   url: authentication/mintlify-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.mintlify.com/blog/skill-md
 - group: company
-  title: ''
+  title: Mintlify - The Intelligent Documentation Platform
   type: Website
   url: https://www.mintlify.com/
 - group: other
-  title: ''
+  title: Customers - Mintlify
   type: Customers
   url: https://www.mintlify.com/customers
 - group: company
-  title: ''
+  title: Blog - Mintlify
   type: Blog
   url: https://www.mintlify.com/blog
 - group: commercial
-  title: ''
+  title: Pricing - Mintlify
   type: Pricing
   url: https://www.mintlify.com/pricing
 - group: docs
-  title: ''
+  title: Introduction - Mintlify Guides
   type: Guide
   url: https://www.mintlify.com/guides/introduction
 - group: docs
-  title: ''
+  title: Introduction - Mintlify
   type: Documentation
   url: https://www.mintlify.com/docs/api/introduction
 - group: operate
-  title: ''
+  title: Product updates - Mintlify
   type: ChangeLog
   url: https://www.mintlify.com/docs/changelog
 - group: start
-  title: ''
+  title: Sign Up - Mintlify
   type: Signup
   url: https://dashboard.mintlify.com/signup
 - group: start
-  title: ''
+  title: Login - Mintlify
   type: Login
   url: https://dashboard.mintlify.com/login
 - group: start
-  title: ''
+  title: Quickstart - Mintlify
   type: GettingStarted
   url: https://www.mintlify.com/docs/quickstart
 - group: operate
-  title: ''
+  title: Status - Mintlify
   type: StatusPage
   url: https://status.mintlify.com/
 - group: build
-  title: ''
+  title: GitHub Organization - Mintlify
   type: GitHub
   url: https://github.com/mintlify
 - group: company
-  title: ''
+  title: LinkedIn - Mintlify
   type: LinkedIn
   url: https://www.linkedin.com/company/mintlify/posts
 - group: company
-  title: ''
+  title: Twitter - Mintlify
   type: Twitter
   url: https://x.com/mintlify
 - group: commercial
-  title: ''
+  title: Privacy Policy - Mintlify
   type: PrivacyPolicy
   url: https://www.mintlify.com/legal/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service - Mintlify
   type: TermsOfService
   url: https://www.mintlify.com/legal/terms
 - group: auth
-  title: ''
+  title: Security - Mintlify
   type: Security
   url: https://security.mintlify.com
 - group: operate
-  title: ''
+  title: Support - Mintlify
   type: Support
   url: https://www.mintlify.com/docs/contact-support
 - group: other
-  title: ''
+  title: Enterprise - Mintlify
   type: Enterprise
   url: https://www.mintlify.com/enterprise
 - group: other
-  title: ''
+  title: Startups - Mintlify
   type: Startups
   url: https://www.mintlify.com/startups
 - group: other
-  title: ''
+  title: Open Source Program - Mintlify
   type: OpenSource
   url: https://www.mintlify.com/oss-program
 - group: operate
-  title: ''
+  title: Contact Sales - Mintlify
   type: SalesContact
   url: https://www.mintlify.com/contact/sales
 - group: company
-  title: ''
+  title: Careers - Mintlify
   type: Careers
   url: https://www.mintlify.com/careers
 - group: other
-  title: ''
+  title: Wall of Love - Mintlify
   type: Testimonials
   url: https://www.mintlify.com/wall-of-love
 - group: operate
-  title: ''
+  title: Switch to Mintlify
   type: Migration
   url: https://www.mintlify.com/switch
 - group: auth
-  title: ''
+  title: Responsible Disclosure - Mintlify
   type: ResponsibleDisclosure
   url: https://www.mintlify.com/security/responsible-disclosure
 - group: learn
-  title: ''
+  title: YouTube - Mintlify
   type: YouTube
   url: https://www.youtube.com/@GetMintlify/videos
 - group: agent
-  title: ''
+  title: LLMs.txt - Mintlify
   type: LlmsText
   url: https://www.mintlify.com/docs/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mintlify/terms/mintlify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mintlify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mintlify/privacy/mintlify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mintlify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mintlify/eligibility/mintlify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mintlify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mintlify/ai-preferences/mintlify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mintlify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mintlify/data-license/mintlify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mintlify-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mintlify/agent-traffic
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mintlify/mintlify-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mintlify/codex-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mintlify/cursor-plugin
 coverage:
   checked: '2026-10-11'
   detail: Access to the API specification requires authentication; the openapi.json endpoint redirects to a login page.
@@ -431,13 +514,13 @@ modified: '2026-05-30'
 name: Mintlify
 nav: Providers
 network: true
-overview: 'Mintlify publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Analytics API, Assistant API, and 2 more. Tagged areas include Documentation, API Documentation, Developer Portal, MCP, and AI Assistant.
+overview: 'Mintlify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent API, Analytics API, Assistant API, and 2 more. Tagged areas include Documentation, API Documentation, Developer Portal, MCP, and AI Assistant.
 
 
   The Mintlify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mintlify''s developer surface includes CLI, changelog, API reference, authentication, engineering blog, pricing, documentation, and 50 more developer resources.'
+  Mintlify''s developer surface includes CLI, changelog, API reference, authentication, engineering blog, pricing, documentation, and 59 more developer resources.'
 plans:
 - name: Mintlify Plans Pricing
   plan_count: 3
@@ -445,7 +528,7 @@ plans:
 - name: Mintlify Price Estimates
   plan_count: 0
   slug: mintlify-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Mintlify Rate Limits
@@ -476,23 +559,40 @@ rules:
   slug: mintlify-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.12
+      facet: regulatory
+      mean: 17.9
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.95
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 46
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.3
   facets:
-    access_clarity: 96.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 57.7
-    developer_ergonomics: 54.2
+    contract_quality: 62.8
+    developer_ergonomics: 58.7
     discoverability: 66.7
-    operational_transparency: 57.9
-  previous_composite: 66.2
+    operational_transparency: 59.5
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -508,9 +608,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

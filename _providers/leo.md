@@ -15,43 +15,64 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
-  human_in_the_loop: 1
-  name: Leo Agentic Access
+  human_in_the_loop: 0
+  name: LeO Agentic Access
   operation_count: 7
   slug: leo-agentic-access
-  summary_line: 7 operations · 1 acting · 1 human-in-the-loop
+  summary_line: 7 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.meetleo.com
   baseurl_source: declared
   description: REST API for account entitlements, credit balance, commercial-insurance prospect search across 134 filter properties, single-prospect retrieval, and asynchronous decision-maker contact enrichment with
   name: LeO Public API
+  phrasing_intents:
+  - id: ProspectsController_search
+    intent: Search prospects for a list
+    question: How do I find trucking fleets in Texas with workers comp and DOT data?
+  - id: ProspectsController_getById
+    intent: Get a prospect's full record
+    question: What employees, vertical and NAICS does a prospect have?
+  - id: ProspectsController_enrich
+    intent: Enrich prospects with decision-maker contacts
+    question: How do I get decision-maker emails for a list of prospects?
+  phrasing_ops: 3
   slug: leo-public-api
 - description: First-party, hosted, remote MCP server exposing LeO's insurance intelligence -- 25M+ US businesses across 200+ filters, x-dates, Form 5500 financials, benefits red flags, DOT Intelligence, Trucking Tr
   name: LeO MCP Connector
@@ -63,6 +84,11 @@ apis:
   baseurl_source: declared
   description: The Health API from LeO — 1 operation(s) for health.
   name: LeO Health API
+  phrasing_intents:
+  - id: AppController_health
+    intent: Check the service health
+    question: Is the Leo service up and responding?
+  phrasing_ops: 1
   slug: leo-health-api
 artifact_total: 23
 common:
@@ -121,7 +147,7 @@ common:
   url: vendors/leo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/leo/capabilities/leo-capability-edges.yml
-  title: ''
+  title: LeO Business Capability Map
   type: CapabilityMap
   url: capabilities/leo-capability-edges.yml
 - group: company
@@ -238,13 +264,28 @@ common:
   title: ''
   type: DomainSecurity
   url: security/leo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/leo/terms/leo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leo/privacy/leo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leo/eligibility/leo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leo-eligibility.yml
 created: '2026-07-17'
 description: 'LeO is an AI-powered sales and prospecting platform for commercial insurance professionals, serving property & casualty (P&C) brokers, employee benefits advisors, and nonprofit insurance specialists. The platform pairs a commercial-lines prospect database of 25M+ US businesses and 200+ filters -- NAICS codes, revenue thresholds, workers'' compensation, DOT/FMCSA records, OSHA compliance history, Form 5500 benefits and pension filings, and IRS 990 nonprofit data -- with a renewal-date (X-date) database carrying key contacts and AI-predicted renewal months. LeO generates AI-personalized email outreach, produces pre-meeting intelligence on incumbent carriers, brokers, coverage and risk gaps, and pushes qualified prospects to CRM or CSV export. Founded by CEO Liri Halperin Segal, LeO is a Techstars portfolio company and has been certified HIPAA compliant by an external auditing firm. Alongside the subscription web application it ships two programmatic surfaces: a REST "Leo Public
   API" at api.meetleo.com with a published OpenAPI 3.0.0 definition covering account, credits, prospect search and asynchronous contact enrichment, and a first-party, OAuth-protected MCP Connector at mcp.meetleo.com marketed for Claude, ChatGPT, Gemini and Copilot. Both are entitlement-gated to existing customers and metered in credits.'
 finops:
 - has_sources: true
   method: derived
-  name: Leo Finops
+  name: LeO Finops
   primary_unit: ''
   service_category: ''
   slug: leo-finops
@@ -283,21 +324,21 @@ modified: '2026-10-20'
 name: LeO
 nav: Providers
 network: true
-overview: 'LeO publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API, Health API, and 2 more. Tagged areas include Company, Insurance, Commercial Insurance, Property and Casualty, and Employee Benefits.
+overview: 'LeO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Public API, Health API, and 2 more. Tagged areas include Company, Insurance, Commercial Insurance, Property and Casualty, and Employee Benefits.
 
 
   The LeO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LeO''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, documentation, API reference, and 30 more developer resources.'
+  LeO''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, documentation, API reference, and 33 more developer resources.'
 plans:
-- name: Leo Plans Pricing
+- name: LeO Plans Pricing
   plan_count: 4
   slug: leo-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Leo Rate Limits
+  name: LeO Rate Limits
   slug: leo-rate-limits
 rules:
 - authorship: generated
@@ -313,29 +354,46 @@ rules:
     warn: 1
   slug: leo-rules
 scopes:
-- name: Leo Scopes
+- name: LeO Scopes
   scope_count: 7
   slug: leo-scopes
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 51.6
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 16.6
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.74
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.8
   facets:
-    access_clarity: 77.6
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 53.4
-    developer_ergonomics: 36.3
-    discoverability: 75.8
-    operational_transparency: 7.9
-  previous_composite: 51.8
+    contract_quality: 59.5
+    developer_ergonomics: 36.6
+    discoverability: 76.7
+    operational_transparency: 7.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -355,9 +413,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -365,11 +423,11 @@ score:
 screenshot: https://apis.io/screenshots/leo/leo-2026-07-25T224918.png
 security:
 - kind: authentication
-  name: Leo Authentication
+  name: LeO Authentication
   slug: leo-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Leo Domain Security
+  name: LeO Domain Security
   slug: leo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -85,6 +95,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/snapcare-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapcare/terms/snapcare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapcare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapcare/privacy/snapcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapcare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapcare/eligibility/snapcare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapcare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapcare/ai-preferences/snapcare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapcare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapcare/data-license/snapcare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snapcare-data-license.yml
 coverage:
   checked: '2026-08-28'
   detail: SnapCare sells Booker as a managed SaaS to healthcare organizations and publishes nothing for developers — no /developers or /api route, api.snapcare.com and docs.snapcare.com are NXDOMAIN, the GitHub org `snapcare` has zero public repositories, and app.snapcare.com (the Booker SPA) returns clean JSON 404s on every /.well-known path rather than any discovery document; a Fastly JavaScript bot challenge on the marketing origin additionally blocked reading the llms.txt SnapCare does serve.
@@ -111,33 +146,44 @@ network: true
 overview: 'SnapCare is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Staffing, Workforce Management, and Scheduling.
 
 
-  SnapCare''s developer surface includes engineering blog, support, and 8 more developer resources.'
+  SnapCare''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
-- name: Snapcare Plans Pricing
+- name: SnapCare Plans Pricing
   plan_count: 0
   slug: snapcare-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Snapcare Rate Limits
+  name: SnapCare Rate Limits
   slug: snapcare-rate-limits
 score:
   band: emerging
-  composite: 11.2
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 15.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.73
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 44.6
+    developer_ergonomics: 7.0
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -146,15 +192,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.2
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -163,9 +210,9 @@ score:
 screenshot: https://apis.io/screenshots/snapcare/snapcare-2026-09-02T155956.png
 security:
 - kind: domain-security
-  name: Snapcare Domain Security
+  name: SnapCare Domain Security
   slug: snapcare-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: snapcare
 tags:
 - Company

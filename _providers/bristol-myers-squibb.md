@@ -18,30 +18,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: BMS Medical Information Online provides US healthcare providers with prescribing information, medical inquiry submission, and product/regimen libraries for BMS medicines across oncology, hematology, i
@@ -129,6 +139,34 @@ common:
   title: ''
   type: x-ClinicalTrials
   url: https://www.bms.com/research-and-development/clinical-trials.html
+- group: commercial
+  href: https://artifacts.apis.io/bristol-myers-squibb/terms/bristol-myers-squibb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bristol-myers-squibb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bristol-myers-squibb/privacy/bristol-myers-squibb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bristol-myers-squibb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bristol-myers-squibb/eligibility/bristol-myers-squibb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bristol-myers-squibb-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bristol-myers-squibb/data-license/bristol-myers-squibb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bristol-myers-squibb-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bristolmyerssquibb/blockr.ai
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bristolmyerssquibb/blockr.assistant
 created: '2026-03-21'
 description: Bristol Myers Squibb (BMS) is a global Fortune 500 biopharmaceutical company committed to discovering, developing, and delivering innovative medicines for patients with serious diseases. BMS focuses on oncology, immunology, cardiovascular, fibrosis, and cell therapy (CAR T). The company operates BMS Study Connect for clinical trial recruitment, a Medical Information portal for healthcare providers, and the BMS Business Development platform for research partnerships and data sharing. BMS actively pursues technology partnerships in protein degradation, advanced treatment modalities, and digital health.
 finops:
@@ -148,7 +186,7 @@ network: true
 overview: 'Bristol Myers Squibb publishes no API. The 2 entries listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include Pharmaceuticals, Biopharmaceutical, Oncology, Immunology, and Cardiovascular.
 
 
-  Bristol Myers Squibb''s developer surface includes engineering blog and 16 more developer resources.'
+  Bristol Myers Squibb''s developer surface includes engineering blog and 22 more developer resources.'
 plans:
 - name: Bristol Myers Squibb Plans Pricing
   plan_count: 0
@@ -176,23 +214,34 @@ rate_limits:
   slug: bristol-myers-squibb-rate-limits
 score:
   band: emerging
-  composite: 15.3
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 12.1
+      score: 12.4
+      weight: 0.15
+    base: 17.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.92
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 15.3
+    operational_transparency: 4.8
+  previous_composite: 17.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -201,9 +250,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -16,30 +16,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 1.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 6
 common:
@@ -60,7 +70,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/Legal-and-General/canopy/blob/master/LICENSE
 - group: auth
@@ -74,12 +84,12 @@ common:
   type: VulnerabilityDisclosure
   url: security/legal-and-general-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Canopy security policy (only published reporting route)
   type: Security
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/SECURITY.md
 - group: agent
   href: https://artifacts.apis.io/legal-and-general/skills/_index.yml
-  title: ''
+  title: Canopy agent skills (84 published)
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -103,7 +113,7 @@ common:
   type: Lifecycle
   url: lifecycle/legal-and-general-lifecycle.yml
 - group: operate
-  title: ''
+  title: Canopy breaking-change policy
   type: Deprecation
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/BREAKING_CHANGES.md
 - group: design
@@ -129,7 +139,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/Legal-and-General
 - group: build
-  title: ''
+  title: Canopy design system
   type: SourceCode
   url: https://github.com/Legal-and-General/canopy
 - group: company
@@ -160,6 +170,26 @@ common:
   title: ''
   type: Accessibility
   url: https://www.legalandgeneral.com/accessibility/
+- group: commercial
+  href: https://artifacts.apis.io/legal-and-general/terms/legal-and-general-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legal-and-general-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/legal-and-general/deprecation/legal-and-general-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/legal-and-general-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legal-and-general/eligibility/legal-and-general-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legal-and-general-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/legal-and-general/data-license/legal-and-general-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/legal-and-general-data-license.yml
 created: '2026-07-25'
 description: 'Legal & General Group plc is a FTSE 100 United Kingdom life insurer, retirement and institutional asset manager headquartered in London and regulated by the FCA and PRA. Its lines of business are life and protection insurance (term life, critical illness, income protection), workplace and individual pensions, annuities and bulk-purchase annuity/pension risk transfer, equity release through Legal & General Home Finance, and asset management through Legal & General Investment Management. It is a life and health carrier rather than a general insurer, and it distributes almost entirely through regulated intermediaries — financial advisers, mortgage brokers and employee-benefit consultants — rather than direct-to-developer. Its API posture reflects that distribution model honestly: Legal & General publishes NO public, self-serve developer portal, no public API reference, and no downloadable OpenAPI or Swagger definition. No developer.legalandgeneral.com, developers, docs, or api
   subdomain resolves in DNS, and /developers, /api, /developer, /partners and /integrations all return HTTP 404 on the primary site. Every documented Legal & General API is a bilateral, partner-gated integration announced by the counterparty rather than published by Legal & General — real-time equity release quotation, KFI and application APIs wired into Iress "The Exchange", Air Sourcing and the Advise Wise platform, a Mortgage Club integration with Kensington Mortgages, and adviser-facing protection quote-and-apply through OLP Connect. Adviser identity and messaging run on the UK''s Origo rails — Unipass digital certificates, Unipass Letter of Authority and Origo Track My Apps — which is the UK life and pensions analogue of ACORD; no ACORD, AL3, ACORD XML or NGDS reference appears anywhere in Legal & General''s public surface. The only public Legal & General code is the Canopy design system on GitHub — an Apache-2.0 Angular component library shipped through GitHub Packages, with dated
@@ -173,26 +203,42 @@ network: true
 overview: 'Legal & General is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Life Insurance, Health Insurance, and Employee Benefits.
 
 
-  Legal & General''s developer surface includes changelog, engineering blog, support, and 24 more developer resources.'
-random_paper: 16
+  Legal & General''s developer surface includes changelog, engineering blog, support, and 28 more developer resources.'
+random_paper: 8
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 16.6
+      score: 23.8
+      weight: 0.15
+    - against: base
+      contribution: 4.2
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 23.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.31
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +250,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 26.1
+  previous_composite: 28.0
   provenance:
     conformance: first-party
     skills: first-party
@@ -213,9 +259,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/legal-and-general/legal-and-general-2026-07-25T224825.png
 security:
 - kind: domain-security
-  name: Legal And General Domain Security
+  name: Legal & General Domain Security
   slug: legal-and-general-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Legal And General Vulnerability Disclosure
+  name: Legal & General Vulnerability Disclosure
   slug: legal-and-general-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4

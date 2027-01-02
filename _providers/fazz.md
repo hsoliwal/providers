@@ -19,37 +19,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Fazz Agentic Access
   operation_count: 8
   slug: fazz-agentic-access
-  summary_line: 8 operations · 3 acting · 3 human-in-the-loop
+  summary_line: 8 operations · 3 acting
 api_count: 1
 apis:
 - description: Indonesia-market payments and disbursements (v4-ID) covering local virtual accounts and bank transfers, billed in IDR. Shares the Fazz/Xfers v4 request patterns with region-specific methods and destin
@@ -104,7 +114,7 @@ common:
   url: https://fazz.com/id/newsroom/
 - group: other
   href: https://artifacts.apis.io/fazz/capabilities/fazz-capability-edges.yml
-  title: ''
+  title: Fazz Business Capability Map
   type: CapabilityMap
   url: capabilities/fazz-capability-edges.yml
 - group: build
@@ -272,6 +282,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fazz.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/fazz/terms/fazz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fazz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fazz/privacy/fazz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fazz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fazz/eligibility/fazz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fazz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fazz/ai-preferences/fazz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fazz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fazz/data-license/fazz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fazz-data-license.yml
 created: '2026-07-17'
 description: Fazz is a Southeast Asian business banking and payments group formed from the 2021 merger of Indonesia's Payfazz and Singapore's Xfers. Its Fazz Business Payments API (served on the xfers.io hosts) lets platforms accept payments via local methods like PayNow QR and virtual bank accounts, and send bulk disbursements across Singapore (SGD) and Indonesia (IDR). Not to be confused with the consumer-facing Payfazz agent app.
 finops:
@@ -288,18 +323,18 @@ modified: '2026-10-06'
 name: Fazz
 nav: Providers
 network: true
-overview: 'Fazz publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Disbursements API, Payment Methods API, Payments API, and 2 more. Tagged areas include Fintech, Payments, Business Banking, Disbursements, and Southeast Asia.
+overview: 'Fazz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Disbursements API, Payment Methods API, Payments API, and 2 more. Tagged areas include Fintech, Payments, Business Banking, Disbursements, and Southeast Asia.
 
 
   The Fazz catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fazz''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, getting-started guide, support, and 30 more developer resources.'
+  Fazz''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, getting-started guide, support, and 35 more developer resources.'
 plans:
 - name: Fazz Plans Pricing
   plan_count: 2
   slug: fazz-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Fazz Rate Limits
@@ -319,28 +354,45 @@ rules:
   slug: fazz-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 19.5
+      score: 31.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.95
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: -0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 8.1
-    developer_ergonomics: 74.4
+    developer_ergonomics: 72.7
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 38.0
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,9 +408,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -372,7 +424,7 @@ security:
 - kind: domain-security
   name: Fazz Domain Security
   slug: fazz-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Fazz Vulnerability Disclosure
   slug: fazz-vulnerability-disclosure
@@ -396,7 +448,7 @@ tags:
 - Business Banking
 - Disbursements
 - Southeast Asia
-- PayNow
+- Pay Now
 - Virtual Accounts
 website: https://fazz.com/
 ---

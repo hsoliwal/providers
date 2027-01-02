@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Receive real-time push notifications when specific events or conditions are met across your monitors.
@@ -538,7 +548,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lucidya-ltd/capabilities/lucidya-ltd-capability-edges.yml
-  title: ''
+  title: Lucidya Ltd Business Capability Map
   type: CapabilityMap
   url: capabilities/lucidya-ltd-capability-edges.yml
 - group: agent
@@ -755,12 +765,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucidya-ltd/terms/lucidya-ltd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucidya-ltd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucidya-ltd/privacy/lucidya-ltd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucidya-ltd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucidya-ltd/compliance/lucidya-ltd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lucidya-ltd-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lucidya-ltd/eligibility/lucidya-ltd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucidya-ltd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lucidya-ltd/ai-preferences/lucidya-ltd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lucidya-ltd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucidya-ltd/data-license/lucidya-ltd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucidya-ltd-data-license.yml
 created: '2026-07-17'
 description: Lucidya is an AI-native customer experience management (CXM) platform for social listening, unified customer data, omnichannel engagement, surveys, and AI-powered text analysis, with deep Arabic-language and MENA-market capabilities. Its public developer platform (docs.lucidya.com) exposes a suite of RESTful APIs across six products — Social Listening, AI, CDP, OmniChannel, OmniServe Analytics, and Webhooks — for programmatic access to social data, customer profiles, analytics, AI text/audio models, and real-time event notifications. Lucidya is a 500 Global portfolio company headquartered in Saudi Arabia and is certified for SOC 2 Type 2 and ISO 27001.
 finops:
 - has_sources: true
   method: derived
-  name: Lucidya Ltd Finops
+  name: Lucidya Finops
   primary_unit: seat
   service_category: ''
   slug: lucidya-ltd-finops
@@ -771,24 +811,24 @@ modified: '2026-09-16'
 name: Lucidya
 nav: Providers
 network: true
-overview: 'Lucidya publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ltd aggregated pages > Analytics API, Ltd aggregated pages > Interactions API, Ltd Analytics Jobs API, and 34 more. Tagged areas include Company, Customer Experience, Social Listening, Customer Data Platform, and Analytics.
+overview: 'Lucidya publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Ltd aggregated pages > Analytics API, Ltd aggregated pages > Interactions API, Ltd Analytics Jobs API, and 34 more. Tagged areas include Company, Customer Experience, Social Listening, Customer Data Platform, and Analytics.
 
 
   The Lucidya catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lucidya''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, changelog, and 40 more developer resources.'
+  Lucidya''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, changelog, and 46 more developer resources.'
 plans:
-- name: Lucidya Ltd Plans Pricing
+- name: Lucidya Plans Pricing
   plan_count: 5
   slug: lucidya-ltd-plans-pricing
-- name: Lucidya Ltd Price Estimates
+- name: Lucidya Price Estimates
   plan_count: 0
   slug: lucidya-ltd-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 4
-  name: Lucidya Ltd Rate Limits
+  name: Lucidya Rate Limits
   slug: lucidya-ltd-rate-limits
 rules:
 - authorship: generated
@@ -805,22 +845,39 @@ rules:
   slug: lucidya-ltd-rules
 score:
   band: exemplar
-  composite: 71.3
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.02
+      facet: regulatory
+      mean: 15.1
+      score: 35.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.88
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 59.4
-    developer_ergonomics: 66.1
+    contract_quality: 59.6
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -828,7 +885,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 71.3
+  previous_composite: 69.5
   provenance:
     conformance: first-party
     contracts:
@@ -847,9 +904,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -857,19 +914,19 @@ score:
 screenshot: https://apis.io/screenshots/lucidya-ltd/lucidya-ltd-2026-07-25T225641.png
 security:
 - kind: authentication
-  name: Lucidya Ltd Authentication
+  name: Lucidya Authentication
   slug: lucidya-ltd-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Lucidya Ltd Domain Security
+  name: Lucidya Domain Security
   slug: lucidya-ltd-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lucidya Ltd Vulnerability Disclosure
+  name: Lucidya Vulnerability Disclosure
   slug: lucidya-ltd-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Lucidya Ltd Trust Center
+  name: Lucidya Trust Center
   slug: lucidya-ltd-trust-center
   summary_line: SOC 2 Type 2, ISO 27001
 skill_count: 5

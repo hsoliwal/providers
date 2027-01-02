@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Standard oEmbed endpoint that returns a rich embed payload (iframe HTML, thumbnail URL, author metadata) for any public CodePen Pen URL. Supports JSON and JSONP response formats and an optional height
@@ -102,12 +112,16 @@ common:
   title: ''
   type: FinOps
   url: finops/codepen-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/codepen/codepen-plugin
 created: '2026-06-12'
 description: CodePen is a social development environment for front-end designers and developers, offering a browser-based playground for writing and sharing HTML, CSS, and JavaScript. The platform allows users to create "Pens" (interactive code snippets) and share them publicly or privately. CodePen provides developer-facing APIs including an Embed API for displaying Pens on external sites, a POST to Prefill API for programmatically opening the Pen editor with pre-populated code, Prefill Embeds for transforming existing code blocks into interactive sandboxes, and an oEmbed endpoint for standard embed discovery. The platform is widely used by educators, tutorial authors, and documentation teams who need live, interactive code examples embedded in external pages.
 finops:
 - has_sources: true
   method: generated
-  name: Codepen Finops
+  name: CodePen Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: codepen-finops
@@ -129,19 +143,30 @@ overview: 'CodePen is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The CodePen catalog on APIs.io includes 1 JSON-LD context.
 
 
-  CodePen''s developer surface includes documentation, engineering blog, pricing, and 8 more developer resources.'
+  CodePen''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Codepen Plans Pricing
+- name: CodePen Plans Pricing
   plan_count: 5
   slug: codepen-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Codepen Rate Limits
+  name: CodePen Rate Limits
   slug: codepen-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 18.4
+      score: 8.0
+      weight: 0.15
+    base: 18.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.86
   coverage:
     artifact_dirs: 10
     catalog_earned: 54.0
@@ -149,23 +174,24 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 10.7
-    developer_ergonomics: 11.9
+    contract_quality: 12.7
+    developer_ergonomics: 17.9
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 16.1
+    operational_transparency: 11.9
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -174,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/codepen/codepen-2026-06-20T174703.png
 security:
 - kind: domain-security
-  name: Codepen Domain Security
+  name: CodePen Domain Security
   slug: codepen-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: codepen

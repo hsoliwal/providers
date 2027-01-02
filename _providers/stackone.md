@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Stackone Agentic Access
+  name: StackOne Agentic Access
   operation_count: 78
   slug: stackone-agentic-access
   summary_line: 78 operations · 23 acting
@@ -192,7 +202,7 @@ apis:
   description: The Users API from StackOne — 2 operation(s) for users.
   name: StackOne Users API
   slug: stackone-users-api
-artifact_total: 246
+artifact_total: 595
 collections:
 - collection_type: postman
   name: Marketing Accounts API
@@ -347,7 +357,7 @@ common:
   url: finops/stackone-finops.yml
 - group: other
   href: https://artifacts.apis.io/stackone/capabilities/stackone-capability-edges.yml
-  title: ''
+  title: StackOne Business Capability Map
   type: CapabilityMap
   url: capabilities/stackone-capability-edges.yml
 - group: build
@@ -375,148 +385,213 @@ common:
   type: Authentication
   url: authentication/stackone-authentication.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/StackOneHQ
 - group: company
-  title: ''
+  title: AI Agent Integration Infrastructure | StackOne
   type: Website
   url: https://www.stackone.com/
 - group: other
-  title: ''
+  title: Case Studies - Why Product Teams Build with Us | StackOne
   type: CaseStudies
   url: https://www.stackone.com/case-studies
 - group: company
-  title: ''
+  title: AI Agent Integration Blog | StackOne
   type: Blog
   url: https://www.stackone.com/blog
 - group: operate
-  title: ''
+  title: Changelog | StackOne
   type: ChangeLog
   url: https://www.stackone.com/changelog
 - group: other
-  title: ''
+  title: Events — Meet the StackOne Team | StackOne
   type: Events
   url: https://www.stackone.com/events
 - group: docs
-  title: ''
+  title: StackOne Basics - Stackone
   type: Documentation
   url: https://docs.stackone.com/guides/stackone-basics
 - group: start
-  title: ''
+  title: Getting Started - Stackone
   type: GettingStarted
   url: https://docs.stackone.com/agents/guides/getting-started
 - group: company
-  title: ''
+  title: About Us | Integration Infrastructure for AI Agents | StackOne
   type: About
   url: https://www.stackone.com/company
 - group: commercial
-  title: ''
+  title: Pricing & Plans
   type: Pricing
   url: https://www.stackone.com/pricing/
 - group: operate
-  title: ''
+  title: StackOne Status
   type: StatusPage
   url: https://status.stackone.com/
 - group: start
-  title: ''
+  title: StackOne Dashboard
   type: Login
   url: https://app.stackone.com/
 - group: company
-  title: ''
+  title: Technology Partnerships for AI Agents | StackOne
   type: Partners
   url: https://www.stackone.com/partners
+- group: build
+  title: 550+ AI agent Connectors & Integrations | StackOne
+  type: Integrations
+  url: https://www.stackone.com/connectors/
 - group: company
-  title: ''
+  title: StackOne on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/stackonehq/
 - group: other
-  title: ''
+  title: StackOne on X
   type: X
   url: https://x.com/StackOneHQ
 - group: build
-  title: ''
+  title: StackOne API SDKs
   type: SDKs
   url: https://docs.stackone.com/guides/stackone-api-sdks
 - group: build
-  title: ''
+  title: StackOne TypeScript SDK
   type: SDKTypeScript
   url: https://github.com/StackOneHQ/stackone-client-typescript
 - group: build
-  title: ''
+  title: StackOne Python AI SDK
   type: SDKPython
   url: https://github.com/StackOneHQ/stackone-ai-python
 - group: build
-  title: ''
+  title: StackOne Node.js AI SDK
   type: SDKNode
   url: https://github.com/StackOneHQ/stackone-ai-node
 - group: build
-  title: ''
+  title: StackOne Ruby SDK
   type: SDKRuby
   url: https://github.com/StackOneHQ/stackone-client-ruby
 - group: build
-  title: ''
+  title: StackOne Java SDK
   type: SDKJava
   url: https://github.com/StackOneHQ/stackone-client-java
 - group: build
-  title: ''
+  title: StackOne PHP SDK
   type: SDKPHP
   url: https://github.com/stackoneHQ/stackone-client-php
 - group: build
-  title: ''
+  title: StackOne C# SDK
   type: SDKCSharp
   url: https://github.com/StackOneHQ/stackone-client-csharp
 - group: build
-  title: ''
+  title: StackOne TypeScript SDK on npm
   type: SDKPackage
   url: https://www.npmjs.com/package/@stackone/stackone-client-ts
 - group: build
-  title: ''
+  title: StackOne Ruby SDK on RubyGems
   type: SDKPackage
   url: https://rubygems.org/gems/stackone_client
 - group: build
-  title: ''
+  title: StackOne PHP SDK on Packagist
   type: SDKPackage
   url: https://packagist.org/packages/stackone/client-sdk
 - group: build
-  title: ''
+  title: StackOne Postman Collection
   type: PostmanCollection
   url: https://github.com/StackOneHQ/stackone-client-postman
 - group: agent
-  title: ''
+  title: StackOne MCP Server Quickstart
   type: MCPServer
   url: https://docs.stackone.com/mcp/quickstart
 - group: agent
-  title: ''
+  title: 'Tool Gateway MCP: the enterprise MCP gateway | StackOne'
   type: MCPGateway
   url: https://www.stackone.com/platform/mcp/
 - group: other
-  title: ''
+  title: StackOne A2A Protocol
   type: A2AProtocol
   url: https://docs.stackone.com/a2a/introduction
 - group: build
-  title: ''
+  title: StackOne TypeScript Toolset for AI Agents
   type: AIToolset
   url: https://docs.stackone.com/agents/typescript/introduction
 - group: docs
-  title: ''
+  title: StackOne OpenAPI Tools
   type: OpenAPI
   url: https://docs.stackone.com/agents/guides/openapi-tools
 - group: build
-  title: ''
+  title: StackOne Integration Hub
   type: IntegrationHub
   url: https://hub.stackone.com/about
 - group: agent
-  title: ''
+  title: StackOne llms.txt
   type: LlmsText
   url: https://docs.stackone.com/llms.txt
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.stackone.com/connectors/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackonehq/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackonehq/powerful-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackonehq/agent-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackonehq/stackone-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackonehq/mcp-clients-scorecard
 created: '2025-06-05'
 description: 'StackOne is a Tool Gateway that connects AI agents to business applications, exposed through an MCP gateway, A2A agents and a Platform API, with agent authentication, tool discovery, tool policies, prompt-injection defense (StackOne Defender), an agent execution engine, observability and an AI integration builder. Its earlier Unified APIs (HRIS, ATS, CRM, LMS, IAM, Documents, Marketing, Ticketing, Messaging, Screening) are legacy: no longer in active development, with existing functionality still supported.'
 examples:
 - key_count: 4
-  name: Stackone List Employees Example
+  name: StackOne List Employees Example
   slug: stackone-list-employees-example
 features:
+- name: MCP Gateway
+- name: Tool Discovery
+- name: Agent Auth
+- name: Policies
+- name: StackOne Defender (prompt-injection defense)
+- name: Agent Execution Engine
+- name: Observability
+- name: AI Integration Builder
+- name: Platform APIs
+- name: API Keys
+- name: Request Logs
+- name: Webhooks
+- name: Manage Integrations
+- name: Manage Projects
+- name: Manage Organizations
+- name: Liberaries
+- name: SDKs
+- name: Advanced Parameters
+- name: Pagination
+- name: StackOne Identifiers
+- name: Rate Limiting
+- name: OpenAPI Tools
+- name: Tool Filtering
+- name: Artificial Intelligence
+- name: RAG
+- name: SLA Guaranteed Integrations
+- name: Native Webhooks
+- name: Synthetic Webhooks
+- name: Authentication UI
+- name: Multi-Region
+- name: Hybrid Deployment
+- name: MCP Server
+- name: A2A Protocol
+- name: Actions API
+- name: Connector Builder
+- name: Proxy Requests
+- name: Sandbox Environments
 - name: Unified APIs
 - name: Custom Unified Fields
 - name: Integration Hub
@@ -524,12 +599,325 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Stackone Finops
+  name: StackOne Finops
   primary_unit: seat
   service_category: ''
   slug: stackone-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stackone.png
+integrations:
+- name: 15five
+- name: IAM
+- name: 1Password
+- name: 360 Learning
+- name: Learning
+- name: ADP Workforce Now
+- name: HRIS
+- name: Aircall
+- name: Airship
+- name: Marketing
+- name: Ansible
+- name: Anthropic
+- name: Articulate
+- name: Asana
+- name: Ticketing
+- name: Ashby
+- name: ATS
+- name: Attio
+- name: CRM
+- name: Autodesk
+- name: Avature
+- name: BambooHR
+- name: Bitwarden
+- name: Box
+- name: Braze
+- name: Breathe
+- name: Breezy
+- name: Bullhorn
+- name: Canva
+- name: Cezanne HR
+- name: CharlieHR
+- name: CheckMK
+- name: ClearCompany Learning (fka Brainier)
+- name: Cloudways
+- name: Confluence
+- name: Documents
+- name: Contentful
+- name: Cornerstone
+- name: Coursera
+- name: DATEV
+- name: Databricks
+- name: Deel
+- name: Dialpad
+- name: Dixa
+- name: Docebo
+- name: Domo
+- name: Dropbox
+- name: Dropbox Sign
+- name: Duo
+- name: EasyLlama
+- name: Egnyte
+- name: Elastic
+- name: Employment Hero
+- name: Envoy
+- name: Eploy
+- name: Factorial
+- name: Fivetran
+- name: Freshsales
+- name: Freshteam
+- name: GitHub
+- name: Go1
+- name: Gong
+- name: Google Drive
+- name: Google Workspace
+- name: Greenhouse
+- name: Gusto
+- name: HR Cloud
+- name: HaileyHR
+- name: Harvest
+- name: Hibob
+- name: Hubspot CRM
+- name: Humaans
+- name: IRIS Cascade HR
+- name: Intercom
+- name: Ironclad
+- name: Iterable
+- name: JazzHR
+- name: JetBrains
+- name: Jira
+- name: Kameleoon
+- name: Klaviyo
+- name: Lacework
+- name: LastPass
+- name: Lattice
+- name: Leapsome
+- name: Lever
+- name: LinkedIn Learning
+- name: LogicMelon
+- name: Make
+- name: Matillion
+- name: MeisterTask
+- name: Mercury
+- name: Microsoft Dynamics 365
+- name: Mixpanel
+- name: MoEngage
+- name: NetSuite
+- name: Netlify
+- name: Notion
+- name: Okta
+- name: OneDrive
+- name: OneLogin
+- name: Oneflow
+- name: OpenAI
+- name: OpenVPN
+- name: Oracle Fusion
+- name: Oracle HCM
+- name: Oyster
+- name: Payfit
+- name: Personio
+- name: Pinpoint
+- name: Pipedrive
+- name: Planday
+- name: Qlik
+- name: Recruitee
+- name: Recruiterflow
+- name: Remote
+- name: Render
+- name: Retool
+- name: RingCentral
+- name: Rollbar
+- name: SAP SuccessFactors
+- name: Sage HR
+- name: Salesforce
+- name: Salesforce Marketing Cloud
+- name: Salesloft
+- name: Scaleway
+- name: Scoro
+- name: SendGrid
+- name: SharePoint
+- name: Slack
+- name: Messaging
+- name: SmartRecruiters
+- name: Smartsheet
+- name: SonarCloud
+- name: Sophos
+- name: Spendesk
+- name: SpotDraft
+- name: Staffology HR
+- name: Tableau
+- name: TalentLMS
+- name: TeamTailor
+- name: TeamViewer
+- name: Teamwork
+- name: Terraform
+- name: Thrive
+- name: Toggl
+- name: Twilio
+- name: UKG Pro
+- name: UKG Ready
+- name: Udemy
+- name: Vincere
+- name: WebEx
+- name: Webflow
+- name: Workable
+- name: Workday
+- name: Workday RAAS
+- name: Zelt
+- name: Azure DevOps
+- name: Early Access
+- name: GitHub Issues
+- name: Gmail
+- name: Google Calendar
+- name: HubSpot Ticketing
+- name: Teams
+- name: Trello
+- name: Zendesk
+- name: AFAS Software
+- name: Coming Soon
+- name: Abacus
+- name: Absorb
+- name: Accelo
+- name: Act
+- name: ActiveCampaign
+- name: Adobe
+- name: Adobe Marketo Engage
+- name: Affinity
+- name: Agile CRM
+- name: Amazon Redshift
+- name: DB
+- name: Apollo
+- name: Attensi
+- name: Attentive
+- name: Avada
+- name: Beekeeper
+- name: Blackbaud CRM
+- name: Bloomreach
+- name: Brevo
+- name: BrightHR
+- name: CATS
+- name: Capsule
+- name: ChartHop
+- name: CircleCI
+- name: Cisco Meraki
+- name: CleverTap
+- name: ClickUp
+- name: Clockwork Recruiting
+- name: Close
+- name: Collage
+- name: Comeet
+- name: Copper
+- name: Darwinbox
+- name: Datadog
+- name: Dayforce
+- name: Dotdigital
+- name: Drip
+- name: Elasticsearch
+- name: Emarsys
+- name: Encharge
+- name: EngageATS
+- name: EngageBay
+- name: Foundry Intent
+- name: Fountain
+- name: Gem
+- name: GetResponse
+- name: HR Duo
+- name: HR Partner
+- name: Hireology
+- name: Homerun
+- name: HubSpot Marketing
+- name: Humanforce
+- name: IFS
+- name: Infobip
+- name: Insider
+- name: Insightly
+- name: Insperity
+- name: Invision Community
+- name: JobAdder
+- name: JobDiva
+- name: JobDone
+- name: JobScore
+- name: Jobsoid
+- name: Jobvite
+- name: JustGiving
+- name: Justworks
+- name: Kallidus
+- name: Keap
+- name: Keka
+- name: LMS365
+- name: Linear
+- name: Listrak
+- name: Lucca
+- name: MHR
+- name: Mailchimp
+- name: Microsoft Dynamics 365
+- name: Accounting
+- name: Monday.com
+- name: MongoDB
+- name: MySQL
+- name: Namely
+- name: NeonCRM
+- name: Nimble
+- name: Nmbrs
+- name: Nutshell
+- name: Officient
+- name: Omnisend
+- name: OneSignal
+- name: Optimizely
+- name: Oracle Taleo
+- name: Outlook
+- name: Paychex
+- name: Paycom
+- name: Paycor
+- name: Paylocity
+- name: PeopleHR
+- name: Pinecone
+- name: Pipeliner
+- name: Polymer
+- name: PostgreSQL
+- name: Productboard
+- name: Proliant
+- name: Quickbooks Online
+- name: Recruitive
+- name: Rippling
+- name: Rydoo
+- name: SD Worx
+- name: Sage Intacct
+- name: Sales Impact Academy
+- name: Salesflare
+- name: Screenloop
+- name: Seismic
+- name: Sendinblue
+- name: ServiceNow
+- name: Sesame
+- name: SharpSpring
+- name: Shopify
+- name: Simployer
+- name: Skilljar
+- name: Snowflake
+- name: Splunk
+- name: Square Payroll
+- name: Stripe
+- name: SugarCRM
+- name: Supermetrics
+- name: SurveyMonkey
+- name: TalentLyft
+- name: Teamleader
+- name: Thryv
+- name: Travis CI
+- name: TriNet
+- name: Vendasta
+- name: Vibes
+- name: Vtiger
+- name: WebEngage
+- name: WhatsApp
+- name: Xero
+- name: Zendesk Sell
+- name: Zenefits
+- name: Zoho CRM
+- name: Zoho People
+- name: edrone
+- name: iCIMS
+- name: turbopuffer
 json_schemas:
 - name: Account
   property_count: 11
@@ -949,10 +1337,10 @@ json_schemas:
   property_count: 3
   slug: stackone-userspaginated
 json_structures:
-- name: Stackone Employee Structure
+- name: StackOne Employee Structure
   property_count: 0
   slug: stackone-employee-structure
-- name: Stackone Structure
+- name: StackOne Structure
   property_count: 0
   slug: stackone-structure
 jsonld:
@@ -972,24 +1360,24 @@ modified: '2026-10-14'
 name: StackOne
 nav: Providers
 network: true
-overview: 'StackOne publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Applications API, Campaigns API, and 30 more. Tagged areas include AI Agents, MCP, and AI Agent Infrastructure.
+overview: 'StackOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Accounts API, Applications API, Campaigns API, and 30 more. Tagged areas include AI Agents, MCP, and AI Agent Infrastructure.
 
 
   The StackOne catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  StackOne''s developer surface includes authentication, engineering blog, changelog, documentation, getting-started guide, pricing, and 37 more developer resources.'
+  StackOne''s developer surface includes authentication, engineering blog, changelog, documentation, getting-started guide, pricing, and 44 more developer resources.'
 plans:
-- name: Stackone Plans Pricing
+- name: StackOne Plans Pricing
   plan_count: 5
   slug: stackone-plans-pricing
-- name: Stackone Price Estimates
+- name: StackOne Price Estimates
   plan_count: 0
   slug: stackone-price-estimates
 random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Stackone Rate Limits
+  name: StackOne Rate Limits
   slug: stackone-rate-limits
 rules:
 - authorship: generated
@@ -1016,23 +1404,40 @@ rules:
   slug: stackone-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 56.3
     catalog_earned_first_party: 12.0
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 52.4
-    developer_ergonomics: 54.8
+    contract_quality: 57.5
+    developer_ergonomics: 59.8
     discoverability: 58.3
-    operational_transparency: 44.7
-  previous_composite: 51.4
+    operational_transparency: 45.2
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1046,9 +1451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1056,15 +1461,15 @@ score:
 screenshot: https://apis.io/screenshots/stackone/stackone-2026-06-20T194449.png
 security:
 - kind: authentication
-  name: Stackone Authentication
+  name: StackOne Authentication
   slug: stackone-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stackone Domain Security
+  name: StackOne Domain Security
   slug: stackone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Stackone Trust Center
+  name: StackOne Trust Center
   slug: stackone-trust-center
   summary_line: SOC 2, ISO 27001
 slug: stackone

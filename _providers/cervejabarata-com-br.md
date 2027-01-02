@@ -13,34 +13,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Cervejabarata Com Br Agentic Access
+  name: Cerveja Barata Agentic Access
   operation_count: 27
   slug: cervejabarata-com-br-agentic-access
   summary_line: 27 operations · 10 acting
@@ -48,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://cervejabarata.com.br
   baseurl_source: declared
+  conformant_ops: 3
   description: The datasets API from Cerveja Barata — 12 operation(s) for datasets.
   name: Cerveja Barata Datasets API
   slug: cervejabarata-com-br-datasets-api
@@ -58,11 +69,17 @@ apis:
   slug: cervejabarata-com-br-mcp-api
 - baseURL: https://cervejabarata.com.br
   baseurl_source: declared
+  conformant_ops: 2
   description: The public API from Cerveja Barata — 13 operation(s) for public.
   name: Cerveja Barata Public API
   slug: cervejabarata-com-br-public-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/cervejabarata-com-br/capabilities/cervejabarata-com-br-capability-edges.yml
+  title: Cerveja Barata Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cervejabarata-com-br-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cervejabarata-com-br/agentic-access/cervejabarata-com-br-agentic-access.yml
   title: ''
@@ -157,6 +174,35 @@ common:
   title: ''
   type: Website
   url: https://cervejabarata.com.br/
+- group: commercial
+  href: https://artifacts.apis.io/cervejabarata-com-br/terms/cervejabarata-com-br-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cervejabarata-com-br-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cervejabarata-com-br/privacy/cervejabarata-com-br-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cervejabarata-com-br-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cervejabarata-com-br/eligibility/cervejabarata-com-br-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cervejabarata-com-br-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cervejabarata-com-br/ai-preferences/cervejabarata-com-br-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cervejabarata-com-br-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cervejabarata-com-br/data-license/cervejabarata-com-br-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cervejabarata-com-br-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cervejabarata.com.br/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: Cerveja Barata provides a map of the cheapest beer prices across bars, supermarkets and depots in Brazil, currently covering Salvador and Lauro de Freitas. The site lists thousands of price entries, updated regularly, offering users detailed price per liter information and helping them find the best deals in their city.
 image: https://cervejabarata.com.br/og/share-pt.png
@@ -193,14 +239,14 @@ modified: '2026-11-03'
 name: Cerveja Barata
 nav: Providers
 network: true
-overview: 'Cerveja Barata publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Datasets API, MCP API, and Public API. Tagged areas include Beer, Price Comparison, Brazil, Salvador, and LauroDeFreitas.
+overview: 'Cerveja Barata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Datasets API, MCP API, and Public API. Tagged areas include Beer, Price Comparison, Brazil, Salvador, and Lauro DE Freitas.
 
 
   The Cerveja Barata catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cerveja Barata''s developer surface includes changelog, API reference, and 18 more developer resources.'
-random_paper: 8
+  Cerveja Barata''s developer surface includes changelog, API reference, and 25 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -216,21 +262,53 @@ rules:
   slug: cervejabarata-com-br-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.28
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 3.6
-    discoverability: 65.8
-    operational_transparency: 7.9
+    contract_quality: 67.6
+    developer_ergonomics: 13.3
+    discoverability: 86.7
+    operational_transparency: 14.3
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - brazil
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - latin-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -245,16 +323,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/cervejabarata-com-br/cervejabarata-com-br-2026-12-08T195742.png
 security:
 - kind: domain-security
-  name: Cervejabarata Com Br Domain Security
+  name: Cerveja Barata Domain Security
   slug: cervejabarata-com-br-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cervejabarata-com-br
@@ -263,6 +342,6 @@ tags:
 - Price Comparison
 - Brazil
 - Salvador
-- LauroDeFreitas
+- Lauro DE Freitas
 website: https://cervejabarata.com.br/
 ---

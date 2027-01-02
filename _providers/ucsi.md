@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Tan Sri Musa Mohamad Library runs a Koha open-source integrated library system whose OPAC is served from koha.ucsiuniversity.edu.my — UCSI's own registrable domain, so the deployment is the instit
@@ -164,7 +174,7 @@ description: 'UCSI University is a private, multi-campus university in Kuala Lum
 finops:
 - has_sources: true
   method: generated
-  name: Ucsi Finops
+  name: UCSI University Finops
   primary_unit: ''
   service_category: Education
   slug: ucsi-finops
@@ -188,17 +198,28 @@ overview: 'UCSI University is listed with 4 APIs on the [APIs.io](https://apis.i
 
   UCSI University''s developer surface includes authentication and 11 more developer resources.'
 plans:
-- name: Ucsi Plans Pricing
+- name: UCSI University Plans Pricing
   plan_count: 2
   slug: ucsi-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 1
-  name: Ucsi Rate Limits
+  name: UCSI University Rate Limits
   slug: ucsi-rate-limits
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 18.4
+      score: 11.3
+      weight: 0.15
+    base: 18.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.17
   coverage:
     artifact_dirs: 10
     catalog_earned: 47.0
@@ -206,14 +227,14 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 14.3
-    developer_ergonomics: 21.4
+    contract_quality: 16.8
+    developer_ergonomics: 20.9
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 18.2
+  previous_composite: 17.1
   provenance:
     conformance: first-party
   regulatory:
@@ -229,9 +250,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -240,13 +261,13 @@ score:
 screenshot: https://apis.io/screenshots/ucsi/ucsi-2026-06-20T195950.png
 security:
 - kind: authentication
-  name: Ucsi Authentication
+  name: UCSI University Authentication
   slug: ucsi-authentication
   summary_line: oauth2/openIdConnect/saml2 · 2 schemes
 - kind: domain-security
-  name: Ucsi Domain Security
+  name: UCSI University Domain Security
   slug: ucsi-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ucsi
 tags:
 - Education

@@ -24,26 +24,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 0bridge provides a single MCP endpoint that aggregates AI tool integrations, allowing unified access to services like Claude, ChatGPT, Codex, and Cursor.
@@ -52,7 +62,7 @@ apis:
 - description: '0bridge API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: 0bridge API
   slug: 0bridge-dev-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/0bridge-dev/rate-limits/0bridge-dev-rate-limits.yml
@@ -187,6 +197,21 @@ common:
   title: ''
   type: SignUp
   url: https://0bridge.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/0bridge-dev/terms/0bridge-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0bridge-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0bridge-dev/privacy/0bridge-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0bridge-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0bridge-dev/eligibility/0bridge-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0bridge-dev-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Public documentation exists but no machine-readable OpenAPI, GraphQL, or AsyncAPI spec is published.
@@ -233,15 +258,15 @@ overview: '0bridge is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The 0bridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  0bridge''s developer surface includes CLI, changelog, sandbox, documentation, API reference, pricing, support, and 22 more developer resources.'
+  0bridge''s developer surface includes CLI, changelog, sandbox, documentation, API reference, pricing, support, and 25 more developer resources.'
 plans:
-- name: 0Bridge Dev Plans Pricing
+- name: 0bridge Plans Pricing
   plan_count: 4
   slug: 0bridge-dev-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 1
-  name: 0Bridge Dev Rate Limits
+  name: 0bridge Rate Limits
   slug: 0bridge-dev-rate-limits
 rules:
 - authorship: generated
@@ -256,30 +281,42 @@ rules:
     info: 2
     warn: 1
   slug: 0bridge-dev-rules
-scopes:
-- name: 0Bridge Dev Scopes
-  scope_count: 0
-  slug: 0bridge-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 45.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 32.1
-    discoverability: 58.0
-    operational_transparency: 36.8
-  previous_composite: 47.9
+    contract_quality: 27.4
+    developer_ergonomics: 44.2
+    discoverability: 66.1
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -293,21 +330,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/0bridge-dev/0bridge-dev-2026-12-08T090348.png
 security:
 - kind: authentication
-  name: 0Bridge Dev Authentication
+  name: 0bridge Authentication
   slug: 0bridge-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 0Bridge Dev Domain Security
+  name: 0bridge Domain Security
   slug: 0bridge-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: 0bridge-dev

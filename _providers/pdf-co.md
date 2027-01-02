@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Pdf Co Agentic Access
+  name: PDF.co Agentic Access
   operation_count: 68
   slug: pdf-co-agentic-access
   summary_line: 68 operations · 59 acting
@@ -197,87 +207,87 @@ common:
   type: Authentication
   url: authentication/pdf-co-authentication.yml
 - group: start
-  title: ''
+  title: PDF.co Home
   type: Portal
   url: https://pdf.co
 - group: docs
-  title: ''
+  title: PDF.co Docs
   type: Documentation
   url: https://docs.pdf.co
 - group: docs
-  title: ''
+  title: PDF.co API Reference
   type: Documentation
   url: https://docs.pdf.co/api-reference
 - group: docs
-  title: ''
+  title: PDF.co OpenAPI Spec
   type: OpenAPI
   url: https://docs.pdf.co/openapi.json
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://app.pdf.co/signup
 - group: start
-  title: ''
+  title: PDF.co Dashboard
   type: Login
   url: https://app.pdf.co/account/dashboard
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://pdf.co/pricing
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://support.pdf.co/en
 - group: docs
-  title: ''
+  title: Integrations
   type: Documentation
   url: https://pdf.co/integrations
 - group: build
-  title: ''
+  title: PDF.co GitHub
   type: GitHub
   url: https://github.com/pdfdotco
 - group: build
-  title: ''
+  title: API Code Samples
   type: SourceCode
   url: https://github.com/pdfdotco/pdf-co-api-samples
 - group: docs
-  title: ''
+  title: PDF.co MCP Server
   type: Documentation
   url: https://github.com/pdfdotco/pdfco-mcp
 - group: build
-  title: ''
+  title: PDF.co n8n Node
   type: Plugin
   url: https://github.com/pdfdotco/n8n-nodes-pdfco
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://pdf.co/resources/blog
 - group: docs
-  title: ''
+  title: Tutorials
   type: Documentation
   url: https://pdf.co/tutorials
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://docs.pdf.co/knowledgebase/security
 - group: commercial
-  title: ''
+  title: Terms
   type: TermsOfService
   url: https://pdf.co/terms
 - group: commercial
-  title: ''
+  title: Privacy
   type: Privacy
   url: https://pdf.co/privacy
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.pdf.co/api-reference/authentication
 - group: design
-  title: ''
+  title: Webhooks and Callbacks
   type: Webhooks
   url: https://docs.pdf.co/glossary/webhook-and-callbacks
 - group: company
-  title: ''
+  title: About PDF.co
   type: About
   url: https://pdf.co/about
 - group: commercial
@@ -295,19 +305,24 @@ common:
   title: ''
   type: FinOps
   url: finops/pdf-co-finops.yml
+- group: other
+  href: https://artifacts.apis.io/pdf-co/compliance/pdf-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pdf-co-compliance.yml
 created: '2026-05-25'
 description: PDF.co is a document-automation API for PDFs. It covers conversion to and from PDF, extraction and parsing of text, tables, invoices and forms, OCR, barcodes, editing, merging and splitting, searching and file management.
 examples:
 - key_count: 2
-  name: Pdf Co Ai Invoice Parser Example
+  name: PDF.co Ai Invoice Parser Example
   slug: pdf-co-ai-invoice-parser-example
 - key_count: 2
-  name: Pdf Co Pdf To Json Example
+  name: PDF.co Pdf To Json Example
   slug: pdf-co-pdf-to-json-example
 finops:
 - has_sources: true
   method: derived
-  name: Pdf Co Finops
+  name: PDF.co Finops
   primary_unit: credits
   service_category: ''
   slug: pdf-co-finops
@@ -333,24 +348,24 @@ modified: '2026-09-15'
 name: PDF.co
 nav: Providers
 network: true
-overview: 'PDF.co publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Barcodes API, Document, File & System API, Editing API, and 7 more. Tagged areas include PDF, Document Automation, Artificial Intelligence, OCR, and Invoice Parsing.
+overview: 'PDF.co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Barcodes API, Document, File & System API, Editing API, and 7 more. Tagged areas include PDF, Document Automation, Artificial Intelligence, OCR, and Invoice Parsing.
 
 
   The PDF.co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PDF.co''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, support, GitHub presence, and 24 more developer resources.'
+  PDF.co''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, support, GitHub presence, and 25 more developer resources.'
 plans:
-- name: Pdf Co Plans Pricing
+- name: PDF.co Plans Pricing
   plan_count: 6
   slug: pdf-co-plans-pricing
-- name: Pdf Co Price Estimates
+- name: PDF.co Price Estimates
   plan_count: 0
   slug: pdf-co-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Pdf Co Rate Limits
+  name: PDF.co Rate Limits
   slug: pdf-co-rate-limits
 rules:
 - authorship: generated
@@ -366,23 +381,40 @@ rules:
   slug: pdf-co-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.7
     catalog_earned_first_party: 12.0
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
-    access_clarity: 86.8
+    access_clarity: 78.7
     contract_governance: 9.8
-    contract_quality: 64.2
-    developer_ergonomics: 39.3
-    discoverability: 51.8
-    operational_transparency: 23.7
-  previous_composite: 51.5
+    contract_quality: 66.7
+    developer_ergonomics: 38.4
+    discoverability: 58.9
+    operational_transparency: 21.4
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -405,15 +437,15 @@ score:
 screenshot: https://apis.io/screenshots/pdf-co/pdf-co-2026-06-20T191516.png
 security:
 - kind: authentication
-  name: Pdf Co Authentication
+  name: PDF.co Authentication
   slug: pdf-co-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pdf Co Domain Security
+  name: PDF.co Domain Security
   slug: pdf-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Pdf Co Trust Center
+  name: PDF.co Trust Center
   slug: pdf-co-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: pdf-co

@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides public and management REST APIs for Exchange, Merchant Backend, Wallet Core, Core Bank, and other components.
@@ -51,7 +61,7 @@ apis:
   description: 'GNU Taler API as documented publicly: 176 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: GNU Taler API
   slug: gnu-taler-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/gnu-taler/rules/gnu-taler-rules.yml
@@ -203,7 +213,7 @@ overview: 'GNU Taler is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   GNU Taler''s developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -217,40 +227,46 @@ rules:
     info: 1
     warn: 1
   slug: gnu-taler-rules
-scopes:
-- name: Gnu Taler Scopes
-  scope_count: 0
-  slug: gnu-taler-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.0
+      facet: regulatory
+      mean: 19.5
+      score: 19.5
+      weight: 0.15
+    base: 28.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 34.5
-    discoverability: 58.0
-    operational_transparency: 10.5
+    contract_quality: 30.1
+    developer_ergonomics: 51.2
+    discoverability: 69.6
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.4
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -260,25 +276,26 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/gnu-taler/gnu-taler-2026-11-03T133056.png
 security:
 - kind: authentication
-  name: Gnu Taler Authentication
+  name: GNU Taler Authentication
   slug: gnu-taler-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Gnu Taler Domain Security
+  name: GNU Taler Domain Security
   slug: gnu-taler-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Gnu Taler Vulnerability Disclosure
+  name: GNU Taler Vulnerability Disclosure
   slug: gnu-taler-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: gnu-taler

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Public gRPC-Web / REST gateway (sgn.gateway.v1.Web) for the cBridge cross-chain bridge: chain and token discovery, transfer fee estimation, transfer status, transfer history, and signed liquidity with'
@@ -147,6 +157,10 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/celer-network/x402-polymarket-agentpay-buyer
 created: '2026-07-17'
 description: Celer Network is a blockchain interoperability protocol that enables seamless cross-chain experiences for dApps, assets, and users. Its flagship cBridge is a decentralized cross-chain asset bridge supporting 40+ blockchains with over $14B in cumulative transfer volume, and Celer IM (Inter-chain Messaging) is a framework for building multi-blockchain applications with efficient liquidity, coherent logic, and shared state. For developers, the cBridge gateway exposes a public gRPC-Web / REST API (sgn.gateway.v1.Web) for discovering supported chains and tokens, estimating cross-chain transfer fees, tracking transfer status, and withdrawing liquidity. Celer was surfaced as a portfolio company of Pantera Capital.
 image: https://www.celer.network/favicon.ico
@@ -158,11 +172,22 @@ network: true
 overview: 'Celer Network is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, Interoperability, and Cross-Chain.
 
 
-  Celer Network''s developer surface includes documentation, API reference, support, authentication, and 18 more developer resources.'
-random_paper: 2
+  Celer Network''s developer surface includes documentation, API reference, support, authentication, and 19 more developer resources.'
+random_paper: 26
 score:
   band: thin
-  composite: 27.0
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    base: 26.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.41
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -170,15 +195,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 24.0
-    developer_ergonomics: 51.8
+    contract_quality: 28.6
+    developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 27.0
+    operational_transparency: 14.3
+  previous_composite: 28.1
   provenance:
     conformance: derived
     mcp: derived
@@ -188,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

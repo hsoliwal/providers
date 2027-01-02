@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,11 +83,25 @@ apis:
   baseurl_source: declared
   description: Retrieve buildpack version metadata
   name: buildpacks-io Buildpacks API
+  phrasing_intents:
+  - id: listBuildpackVersions
+    intent: List all versions of a buildpack
+    question: Which versions of a buildpack have been published?
+  - id: getBuildpackVersion
+    intent: Get metadata for one buildpack version
+    question: What OCI image and stacks does a specific buildpack version support?
+  phrasing_ops: 2
   slug: buildpacks-io-buildpacks-api
 - baseURL: https://registry.buildpacks.io/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Search the buildpack registry by keyword
   name: buildpacks-io Search API
+  phrasing_intents:
+  - id: searchBuildpacks
+    intent: Search the buildpack registry
+    question: Which buildpacks match a keyword?
+  phrasing_ops: 1
   slug: buildpacks-io-search-api
 artifact_total: 50
 collections:
@@ -93,7 +117,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/buildpacks-io/capabilities/buildpacks-io-capability-edges.yml
-  title: ''
+  title: Buildpacks Io Business Capability Map
   type: CapabilityMap
   url: capabilities/buildpacks-io-capability-edges.yml
 - group: company
@@ -131,27 +155,27 @@ common:
   type: Documentation
   url: https://buildpacks.io/docs/
 - group: docs
-  title: ''
+  title: Concepts
   type: Documentation
   url: https://buildpacks.io/docs/for-app-developers/concepts/
 - group: docs
-  title: ''
+  title: For App Developers
   type: Documentation
   url: https://buildpacks.io/docs/for-app-developers/
 - group: docs
-  title: ''
+  title: For Buildpack Authors
   type: Documentation
   url: https://buildpacks.io/docs/for-buildpack-authors/
 - group: docs
-  title: ''
+  title: For Platform Operators
   type: Documentation
   url: https://buildpacks.io/docs/for-platform-operators/
 - group: docs
-  title: ''
+  title: Reference
   type: Documentation
   url: https://buildpacks.io/docs/reference/
 - group: start
-  title: ''
+  title: An App's Brief Journey from Source to Image
   type: GettingStarted
   url: https://buildpacks.io/docs/app-journey
 - group: operate
@@ -159,7 +183,7 @@ common:
   type: Community
   url: https://buildpacks.io/community/
 - group: company
-  title: ''
+  title: Buildpacks on Medium
   type: Blog
   url: https://medium.com/buildpacks
 - group: learn
@@ -171,23 +195,23 @@ common:
   type: SocialMedia
   url: https://twitter.com/buildpacks_io
 - group: build
-  title: ''
+  title: Cloud Native Buildpacks GitHub
   type: GitHubOrganization
   url: https://github.com/buildpacks
 - group: build
-  title: ''
+  title: CNB Community GitHub
   type: GitHubOrganization
   url: https://github.com/buildpacks-community
 - group: other
-  title: ''
+  title: Buildpacks Specification
   type: Repository
   url: https://github.com/buildpacks/spec
 - group: other
-  title: ''
+  title: Buildpacks RFCs
   type: Repository
   url: https://github.com/buildpacks/rfcs
 - group: other
-  title: ''
+  title: Community Repository
   type: Repository
   url: https://github.com/buildpacks/community
 - group: other
@@ -199,63 +223,63 @@ common:
   type: RoadMap
   url: https://github.com/buildpacks/community/blob/main/ROADMAP.md
 - group: docs
-  title: ''
+  title: Teams
   type: Documentation
   url: https://github.com/buildpacks/community/blob/main/TEAMS.md
 - group: other
-  title: ''
+  title: Adopters
   type: CaseStudies
   url: https://github.com/buildpacks/community/blob/main/ADOPTERS.md
 - group: build
-  title: ''
+  title: pack CLI
   type: Tools
   url: https://github.com/buildpacks/pack
 - group: build
-  title: ''
+  title: lifecycle
   type: Tools
   url: https://github.com/buildpacks/lifecycle
 - group: other
-  title: ''
+  title: buildpacksio/lifecycle Docker image
   type: ContainerImage
   url: https://hub.docker.com/r/buildpacksio/lifecycle
 - group: build
-  title: ''
+  title: libcnb (Go)
   type: SDKs
   url: https://github.com/buildpacks/libcnb
 - group: build
-  title: ''
+  title: Samples
   type: CodeExamples
   url: https://github.com/buildpacks/samples
 - group: build
-  title: ''
+  title: GitHub Actions for Buildpacks
   type: Tools
   url: https://github.com/buildpacks/github-actions
 - group: build
-  title: ''
+  title: pack CircleCI Orb
   type: Tools
   url: https://github.com/buildpacks/pack-orb
 - group: build
-  title: ''
+  title: kpack (Kubernetes)
   type: Tools
   url: https://github.com/buildpacks-community/kpack
 - group: other
-  title: ''
+  title: Registry Index
   type: Repository
   url: https://github.com/buildpacks/registry-index
 - group: other
-  title: ''
+  title: Registry API
   type: Repository
   url: https://github.com/buildpacks/registry-api
 - group: start
-  title: ''
+  title: Buildpack Registry
   type: Portal
   url: https://registry.buildpacks.io
 - group: other
-  title: ''
+  title: CNCF DevStats
   type: Analytics
   url: https://buildpacks.devstats.cncf.io/
 - group: docs
-  title: ''
+  title: CNCF Graduated Project Page
   type: Documentation
   url: https://www.cncf.io/projects/buildpacks/
 - group: other
@@ -263,7 +287,7 @@ common:
   type: MailingList
   url: https://lists.cncf.io/g/cncf-buildpacks
 - group: operate
-  title: ''
+  title: CNCF Slack (#buildpacks)
   type: Forums
   url: https://slack.cncf.io
 - group: operate
@@ -271,7 +295,7 @@ common:
   type: Forums
   url: https://github.com/buildpacks/community/discussions
 - group: operate
-  title: ''
+  title: Stack Overflow — buildpack tag
   type: Forums
   url: https://stackoverflow.com/questions/tagged/buildpack
 - group: design
@@ -311,7 +335,7 @@ common:
   url: llms/buildpacks-io-llms.txt
 - group: agent
   href: https://artifacts.apis.io/buildpacks-io/mcp/buildpacks-io-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the registry OpenAPIs — no server is deployed
   type: X-MCPServerCandidate
   url: mcp/buildpacks-io-mcp.yml
 - group: agent
@@ -326,7 +350,7 @@ common:
   url: conformance/buildpacks-io-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/buildpacks-io/conformance/buildpacks-io-conformance.yml
-  title: ''
+  title: OpenSSF Best Practices (passing) and the CNCF-funded third-party security audit
   type: Compliance
   url: conformance/buildpacks-io-conformance.yml
 - group: design
@@ -341,7 +365,7 @@ common:
   url: lifecycle/buildpacks-io-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/buildpacks-io/lifecycle/buildpacks-io-lifecycle.yml
-  title: ''
+  title: Versioned Deprecations sections in the Buildpack and Platform specifications
   type: Deprecation
   url: lifecycle/buildpacks-io-lifecycle.yml
 - group: operate
@@ -380,28 +404,28 @@ common:
   type: VulnerabilityDisclosure
   url: security/buildpacks-io-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Coordinated vulnerability disclosure policy
   type: Security
   url: https://github.com/buildpacks/.github/blob/main/SECURITY.md
 - group: agent
   href: https://artifacts.apis.io/buildpacks-io/well-known/buildpacks-io-well-known.yml
-  title: ''
+  title: Probe record — every named /.well-known/ path 404s on all three hosts
   type: X-WellKnownProbe
   url: well-known/buildpacks-io-well-known.yml
 - group: docs
-  title: ''
+  title: Buildpack Registry API endpoint reference
   type: APIReference
   url: https://github.com/buildpacks/registry-api
 - group: commercial
-  title: ''
+  title: Linux Foundation privacy policy (linked from the buildpacks.io footer)
   type: PrivacyPolicy
   url: https://www.linuxfoundation.org/privacy/
 - group: docs
-  title: ''
+  title: Features
   type: Documentation
   url: https://buildpacks.io/features
 - group: docs
-  title: ''
+  title: Project history and CNCF graduation
   type: Documentation
   url: https://buildpacks.io/history
 created: '2026-05-25'
@@ -470,7 +494,7 @@ modified: '2026-09-17'
 name: Buildpacks Io
 nav: Providers
 network: true
-overview: 'Buildpacks Io publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including buildpacks-io Buildpacks API, buildpacks-io Search API, and 6 more. Tagged areas include Cloud Native Buildpacks, Container Images, Build Automation, CNCF, and Open Source.
+overview: 'Buildpacks Io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including buildpacks-io Buildpacks API, buildpacks-io Search API, and 6 more. Tagged areas include Cloud Native Buildpacks, Container Images, Build Automation, CNCF, and Open Source.
 
 
   The Buildpacks Io catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -481,7 +505,7 @@ plans:
 - name: Buildpacks Io Plans Pricing
   plan_count: 0
   slug: buildpacks-io-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Buildpacks Io Rate Limits
@@ -511,24 +535,35 @@ rules:
     warn: 4
   slug: buildpacks-io-rules
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    base: 52.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.8
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 45.5
-    contract_quality: 62.9
-    developer_ergonomics: 73.2
+    contract_quality: 72.4
+    developer_ergonomics: 73.8
     discoverability: 57.1
-    operational_transparency: 44.7
-  previous_composite: 53.5
+    operational_transparency: 40.5
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -544,9 +579,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

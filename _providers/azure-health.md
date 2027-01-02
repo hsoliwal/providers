@@ -19,49 +19,54 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
+    cli: quarter
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
-  name: Azure Health Agentic Access
+  name: Microsoft Azure Health Data Services Agentic Access
   operation_count: 53
   slug: azure-health-agentic-access
   summary_line: 53 operations · 26 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Collection API from Microsoft Azure Health Data Services — 2 operation(s) for collection.
   name: Microsoft Azure Health Data Services Collection API
   slug: azure-health-collection-api
-- baseURL: https://{endpoint}
-  baseurl_source: declared
-  description: The Deid API from Microsoft Azure Health Data Services — 1 operation(s) for deid.
-  name: Microsoft Azure Health Data Services Deid API
-  slug: azure-health-deid-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DicomServices API from Microsoft Azure Health Data Services — 2 operation(s) for dicomservices.
@@ -77,11 +82,6 @@ apis:
   description: The IotConnectors API from Microsoft Azure Health Data Services — 4 operation(s) for iotconnectors.
   name: Microsoft Azure Health Data Services IotConnectors API
   slug: azure-health-iotconnectors-api
-- baseURL: https://{endpoint}
-  baseurl_source: declared
-  description: The Jobs API from Microsoft Azure Health Data Services — 4 operation(s) for jobs.
-  name: Microsoft Azure Health Data Services Jobs API
-  slug: azure-health-jobs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Microsoft Azure Health Data Services — 2 operation(s) for privatelinkresources.
@@ -117,7 +117,7 @@ apis:
   description: The Private Endpoint Connections API from Microsoft Azure Health Data Services — 2 operation(s) for private endpoint connections.
   name: Microsoft Azure Health Data Services Private Endpoint Connections API
   slug: azure-health-private-endpoint-connections-api
-artifact_total: 96
+artifact_total: 94
 asyncapis:
 - description: ''
   name: Azure Health Events
@@ -288,7 +288,7 @@ common:
   url: packages/azure-health-packages.yml
 - group: other
   href: https://artifacts.apis.io/azure-health/capabilities/azure-health-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Health Data Services Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-health-capability-edges.yml
 - group: commercial
@@ -327,7 +327,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/LICENSE
 - group: build
@@ -455,6 +455,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
+- group: other
+  href: https://artifacts.apis.io/azure-health/privacy/azure-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azure-health-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/azure-health/data-license/azure-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/azure-health-data-license.yml
 created: '2026-06-13'
 description: Microsoft Azure Health Data Services is a cloud-based suite of managed API services built on open healthcare standards (FHIR R4, DICOM, HL7) that enables healthcare organizations to collect, store, analyze, and exchange protected health information (PHI) at scale. The platform includes a FHIR service for structured clinical data exchange, a DICOM service for medical imaging workflows, a MedTech service for IoMT device data ingestion, and a de-identification service for HIPAA-compliant PHI removal from unstructured text. All services run within a HIPAA/HITRUST compliance boundary in an Azure workspace and authenticate via Microsoft Entra ID OAuth 2.0 bearer tokens.
 examples:
@@ -480,10 +490,10 @@ finops:
 - has_sources: true
   method: derived
   name: Microsoft Azure Health Data Services Finops
-  primary_unit: ''
+  primary_unit: 1 gb
   service_category: ''
   slug: microsoft-azure-health-data-services-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/azure-health.png
 json_schemas:
 - name: De-identification Request Content
@@ -608,18 +618,18 @@ modified: '2026-11-05'
 name: Microsoft Azure Health Data Services
 nav: Providers
 network: true
-overview: 'Microsoft Azure Health Data Services publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collection API, Deid API, DicomServices API, and 10 more. Tagged areas include Healthcare, FHIR, DICOM, IoMT, and Health Data.
+overview: 'Microsoft Azure Health Data Services publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Collection API, DicomServices API, FhirServices API, and 8 more. Tagged areas include Healthcare, FHIR, DICOM, IoMT, and Health Data.
 
 
   The Microsoft Azure Health Data Services catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Microsoft Azure Health Data Services'' developer surface includes CLI, authentication, documentation, pricing, signup flow, changelog, status page, and 50 more developer resources.'
+  Microsoft Azure Health Data Services'' developer surface includes CLI, authentication, documentation, pricing, signup flow, changelog, status page, and 52 more developer resources.'
 plans:
 - name: Microsoft Azure Health Data Services Plans
   plan_count: 15
   slug: microsoft-azure-health-data-services-plans
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Microsoft Azure Health Data Services Rate Limits
@@ -637,52 +647,74 @@ rules:
     warn: 3
   slug: azure-health-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Microsoft Azure Health Data Services API Rules
-  rule_count: 55
+  rule_count: 56
   severity_counts:
-    error: 42
+    error: 47
     hint: 0
-    info: 4
-    warn: 9
+    info: 2
+    warn: 7
   slug: azure-health-rules
 scopes:
-- name: Azure Health Scopes
+- name: Microsoft Azure Health Data Services Scopes
   scope_count: 2
   slug: azure-health-scopes
   summary_line: 2 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 75.2
+  composite: 72.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.73
+      facet: regulatory
+      mean: 12.1
+      score: 37.0
+      weight: 0.15
+    - against: base
+      contribution: 3.63
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.61
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 83.8
+    artifact_dirs: 45
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 31.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.7
+  delta: -2.2
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 67.3
+    contract_quality: 61.7
+    developer_ergonomics: 68.0
     discoverability: 66.1
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 52.5
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 84.6
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -690,25 +722,25 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 37.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 22.2
 screenshot: https://apis.io/screenshots/azure-health/azure-health-2026-06-20T172859.png
 security:
 - kind: authentication
-  name: Azure Health Authentication
+  name: Microsoft Azure Health Data Services Authentication
   slug: azure-health-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Azure Health Domain Security
+  name: Microsoft Azure Health Data Services Domain Security
   slug: azure-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Azure Health Vulnerability Disclosure
+  name: Microsoft Azure Health Data Services Vulnerability Disclosure
   slug: azure-health-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

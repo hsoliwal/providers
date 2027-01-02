@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,6 +89,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://acuverconsulting.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/acuverconsulting/privacy/acuverconsulting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acuverconsulting-privacy-policy.yml
 coverage:
   checked: '2026-10-19'
   detail: Acuver Consulting provides consulting services and does not offer a public developer program or API.
@@ -98,27 +113,38 @@ network: true
 overview: 'Acuver consulting is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Consulting, Supply Chain, Technology, Services, and Software.
 
 
-  Acuver consulting''s developer surface includes API reference, engineering blog, and 7 more developer resources.'
-random_paper: 12
+  Acuver consulting''s developer surface includes API reference, engineering blog, and 8 more developer resources.'
+random_paper: 20
 score:
   band: minimal
-  composite: 6.6
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 10.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.93
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 57.1
+    developer_ergonomics: 9.3
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 9.1
+  previous_composite: 8.6
   provenance:
     mcp: derived
   regulatory:
@@ -126,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +163,7 @@ score:
 screenshot: https://apis.io/screenshots/acuverconsulting/acuverconsulting-2026-11-03T120235.png
 security:
 - kind: domain-security
-  name: Acuverconsulting Domain Security
+  name: Acuver consulting Domain Security
   slug: acuverconsulting-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: acuverconsulting

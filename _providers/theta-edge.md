@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -229,6 +239,14 @@ common:
   title: ''
   type: CommunityFAQ
   url: https://docs.thetatoken.org/docs/community-faq
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/thetatoken/theta-edge-cloud-ai-characters-public
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.thetaedgecloud.com/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Theta EdgeCloud is a distributed, hybrid AI and video cloud built on the Theta Network blockchain, offering on-demand GPU compute for AI model training, fine-tuning, inference, video transcoding, and live streaming. EdgeCloud aggregates GPU capacity from data-center hyperscaler partners and a global community of Edge Nodes (consumer and enterprise GPUs) into a single dispatchable compute layer addressable via REST, JSON-RPC, and SDK clients. Core services include EdgeCloud AI Services (on-demand model inference APIs for LLMs, image, audio, and multimodal models such as Llama, Stable Diffusion, FLUX, and Whisper; agentic RAG chatbots; GPU-backed Jupyter notebooks; dedicated GPU pod deployments; and AI training with GPU clusters), EdgeCloud Video Services (the Theta Video API for upload, transcoding, livestream ingestion, DRM, NFT-gated playback, and webhooks), EdgeStore (decentralized object storage), and the EdgeCloud Client (an installable node that earns TFUEL for contributing
   GPU and bandwidth). Developers authenticate with x-api-key tokens issued from the EdgeCloud dashboard, manage deployments programmatically through api.thetaedgecloud.com and the Node.js SDK @thetalabs/theta-edgecloud, and access on-demand model endpoints (also distributed through RapidAPI). The Theta blockchain layer is EVM-compatible with an Ethereum RPC adaptor, supports TNT-20 tokens and NFTs, and underwrites EdgeCloud's payment, rewards, and staking economy through the THETA governance token and TFUEL gas token. Theta operates as Theta Labs, headquartered in San Jose, California.
@@ -241,11 +259,22 @@ network: true
 overview: 'Theta EdgeCloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Distributed Computing, GPU Compute, AI Compute, Inference, and AI Training.
 
 
-  Theta EdgeCloud''s developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, and 43 more developer resources.'
-random_paper: 0
+  Theta EdgeCloud''s developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, and 45 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 6.7
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.22
+      facet: regulatory
+      mean: 17.9
+      score: 3.1
+      weight: 0.15
+    base: 9.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.52
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -253,14 +282,14 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,15 +297,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 6.7
+  previous_composite: 7.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -285,7 +315,7 @@ score:
 screenshot: https://apis.io/screenshots/theta-edge/theta-edge-2026-06-20T195259.png
 security:
 - kind: domain-security
-  name: Theta Edge Domain Security
+  name: Theta EdgeCloud Domain Security
   slug: theta-edge-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: theta-edge

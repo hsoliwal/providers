@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Tooljet Agentic Access
+  name: ToolJet Agentic Access
   operation_count: 23
   slug: tooljet-agentic-access
   summary_line: 23 operations · 15 acting
@@ -92,7 +102,7 @@ common:
   url: https://www.postman.com/kinlaneapi/tooljet/overview
 - group: other
   href: https://artifacts.apis.io/tooljet/capabilities/tooljet-capability-edges.yml
-  title: ''
+  title: ToolJet Business Capability Map
   type: CapabilityMap
   url: capabilities/tooljet-capability-edges.yml
 - group: agent
@@ -167,29 +177,42 @@ common:
   type: BlogRSS
   url: https://blog.tooljet.com/rss/
 - group: agent
-  title: ''
+  title: MCP Server Source
   type: MCPServer
   url: https://github.com/ToolJet/tooljet-mcp
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://blog.tooljet.com/tooljet-mcp-model-context-protocol/
+- group: other
+  href: https://artifacts.apis.io/tooljet/compliance/tooljet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tooljet-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tooljet/ToolJet
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tooljet/tooljet-mcp
 created: 2026-06-12
 description: ToolJet is an open-source low-code platform for building internal tools, dashboards, business applications, workflows, and AI agents. It provides a REST API (the ToolJet External API) that enables programmatic management of users, workspaces, applications, and user roles across self-hosted and cloud deployments. Authentication is handled via a static access token configured in environment variables and passed as a Basic Authorization header. ToolJet supports connecting to external data sources including REST APIs, GraphQL, databases, and cloud storage, and offers OpenAPI-spec-driven data source integration within the platform. Pricing spans a free tier up to enterprise plans with SSO, Git sync, audit logs, and SCIM provisioning.
 examples:
 - key_count: 3
-  name: Tooljet Create Group Example
+  name: ToolJet Create Group Example
   slug: tooljet-create-group-example
 - key_count: 6
-  name: Tooljet Create User Example
+  name: ToolJet Create User Example
   slug: tooljet-create-user-example
 - key_count: 4
-  name: Tooljet Import App Example
+  name: ToolJet Import App Example
   slug: tooljet-import-app-example
 finops:
 - has_sources: false
   method: generated
-  name: Tooljet Finops
+  name: ToolJet Finops
   primary_unit: builder-seat
   service_category: ''
   slug: tooljet-finops
@@ -216,21 +239,21 @@ modified: '2026-09-06'
 name: ToolJet
 nav: Providers
 network: true
-overview: 'ToolJet publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Groups API, Users API, and 1 more. Tagged areas include Low-Code, Internal Tools, Open Source, Application Builder, and Workflow Automation.
+overview: 'ToolJet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Applications API, Groups API, Users API, and 1 more. Tagged areas include Low-Code, Internal Tools, Open Source, Application Builder, and Workflow Automation.
 
 
   The ToolJet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ToolJet''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
+  ToolJet''s developer surface includes authentication, documentation, engineering blog, pricing, and 19 more developer resources.'
 plans:
-- name: Tooljet Plans Pricing
+- name: ToolJet Plans Pricing
   plan_count: 4
   slug: tooljet-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Tooljet Rate Limits
+  name: ToolJet Rate Limits
   slug: tooljet-rate-limits
 rules:
 - authorship: generated
@@ -245,24 +268,41 @@ rules:
     warn: 4
   slug: tooljet-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.42
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 23.5
-    contract_quality: 56.4
-    developer_ergonomics: 25.0
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 36.3
+    contract_quality: 61.4
+    developer_ergonomics: 30.7
+    discoverability: 71.7
+    operational_transparency: 23.8
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     contracts:
@@ -275,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -285,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/tooljet/tooljet-2026-06-20T195448.png
 security:
 - kind: authentication
-  name: Tooljet Authentication
+  name: ToolJet Authentication
   slug: tooljet-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tooljet Domain Security
+  name: ToolJet Domain Security
   slug: tooljet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tooljet Trust Center
+  name: ToolJet Trust Center
   slug: tooljet-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: tooljet

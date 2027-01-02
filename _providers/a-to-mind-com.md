@@ -14,40 +14,79 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Void's public API provides code review, MCP server functions, and sports scores.
   name: Void API
   slug: void-api
-artifact_total: 10
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 3
+  description: What Void can do and what is on sale.
+  name: A-to-Mind Discovery API
+  slug: a-to-mind-com-discovery-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Void as an MCP server (streamable HTTP, JSON replies).
+  name: A-to-Mind MCP API
+  slug: a-to-mind-com-mcp-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: 'Void''s code review: instant pattern checks free, a closer read by an AI reviewer with a key.'
+  name: A-to-Mind Review API
+  slug: a-to-mind-com-review-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Sports API from A-to-Mind, for sports.
+  name: A-to-Mind Sports API
+  slug: a-to-mind-com-sports-api
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/a-to-mind-com/capabilities/a-to-mind-com-capability-edges.yml
+  title: A-to-Mind Business Capability Map
+  type: CapabilityMap
+  url: capabilities/a-to-mind-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/a-to-mind-com/security/a-to-mind-com-vulnerability-disclosure.yml
   title: ''
@@ -114,6 +153,11 @@ common:
   title: ''
   type: Website
   url: https://a-to-mind.com/
+- group: other
+  href: https://artifacts.apis.io/a-to-mind-com/privacy/a-to-mind-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a-to-mind-com-privacy-policy.yml
 created: '2026-10-31'
 description: Verse by A-to-Mind is an AI‑powered personal assistant platform that lets users ask for anything and get instant results – from clocks and notes to maps, weather, translations, calculations, or detailed pages on any topic. It operates without requiring an account, offering a seamless, on‑demand knowledge and productivity service.
 image: https://a-to-mind.com/og.png
@@ -126,40 +170,58 @@ modified: '2026-10-31'
 name: A-to-Mind
 nav: Providers
 network: true
-overview: A-to-Mind publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Productivity, Personal Assistant, Knowledge Base, and Automation.
+overview: A-to-Mind publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discovery API, MCP API, Review API, and 2 more. Tagged areas include Artificial Intelligence, Productivity, Personal Assistant, Knowledge Base, and Automation.
 plans:
-- name: A To Mind Com Plans Pricing
+- name: A-to-Mind Plans Pricing
   plan_count: 0
   slug: a-to-mind-com-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: A To Mind Com Rate Limits
+  name: A-to-Mind Rate Limits
   slug: a-to-mind-com-rate-limits
-scopes:
-- name: A To Mind Com Scopes
-  scope_count: 0
-  slug: a-to-mind-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 12.8
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.91
+      facet: regulatory
+      mean: 15.1
+      score: 21.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.3
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 6.0
+    contract_quality: 59.7
     developer_ergonomics: 0.0
-    discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 14.3
+    discoverability: 88.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -174,25 +236,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/a-to-mind-com/a-to-mind-com-2026-12-08T090736.png
 security:
 - kind: authentication
-  name: A To Mind Com Authentication
+  name: A-to-Mind Authentication
   slug: a-to-mind-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: A To Mind Com Domain Security
+  name: A-to-Mind Domain Security
   slug: a-to-mind-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: A To Mind Com Vulnerability Disclosure
+  name: A-to-Mind Vulnerability Disclosure
   slug: a-to-mind-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://loyalty.hang.xyz/partner-api
@@ -253,7 +263,7 @@ common:
   url: plans/hang-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hang/capabilities/hang-capability-edges.yml
-  title: ''
+  title: Hang Business Capability Map
   type: CapabilityMap
   url: capabilities/hang-capability-edges.yml
 - group: auth
@@ -296,6 +306,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.hang.com/hang-platform/api-usage/creating-program-memberships-for-new-users
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.hang.com/integrations
 - group: operate
   title: ''
   type: StatusPage
@@ -383,6 +397,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/hang-partner-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/hang/terms/hang-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hang-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hang/privacy/hang-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hang-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hang/compliance/hang-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hang-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hang/eligibility/hang-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hang-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hang/ai-preferences/hang-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hang-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hang/data-license/hang-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hang-data-license.yml
 created: '2026-07-17'
 description: Hang is a customer loyalty and engagement platform (originally a Paradigm-backed Web3 brand-loyalty company, now positioned as an AI-driven "autonomous marketing system") used by restaurant, beauty, apparel, and e-commerce brands to build and run tier-based membership and rewards programs. Its Partner API powers program memberships, points and activities, quests, challenges, puzzles, loot/mystery boxes, rewards and redemptions, balance/gift cards, tokenized rewards, program tiers and segments, plus point-of-sale integrations with Toast and Square and real-time webhooks. Brands can embed a white-labeled rewards portal or drive the whole loyalty experience programmatically through the REST API.
 finops:
@@ -399,18 +443,18 @@ modified: '2026-07-19'
 name: Hang
 nav: Providers
 network: true
-overview: 'Hang publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Loot Box Reward Choices API, Loot box reward probabilities API, and 26 more. Tagged areas include Company, Consumer, Loyalty, Rewards, and Membership.
+overview: 'Hang publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Activities API, Loot Box Reward Choices API, Loot box reward probabilities API, and 26 more. Tagged areas include Company, Consumer, Loyalty, Rewards, and Membership.
 
 
   The Hang catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hang''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 24 more developer resources.'
+  Hang''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 31 more developer resources.'
 plans:
 - name: Hang Plans Pricing
   plan_count: 0
   slug: hang-plans-pricing
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -425,31 +469,48 @@ rules:
     warn: 3
   slug: hang-rules
 score:
-  band: strong
-  composite: 55.6
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.48
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -0.1
   facets:
-    access_clarity: 55.3
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 48.1
-    developer_ergonomics: 48.2
+    contract_quality: 49.7
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 55.0
+    operational_transparency: 31.0
+  previous_composite: 53.6
   provenance:
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 60.4
-      total: 48
+      marker_coverage: 100.0
+      total: 29
     mcp: derived
     skills: derived
   regulatory:
@@ -457,13 +518,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/hang/hang-2026-07-25T220618.png
 security:
 - kind: authentication

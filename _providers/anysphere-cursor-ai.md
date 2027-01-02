@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 1
@@ -61,7 +71,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/anysphere-cursor-ai/capabilities/anysphere-cursor-ai-capability-edges.yml
-  title: ''
+  title: Anysphere Cursor Ai Business Capability Map
   type: CapabilityMap
   url: capabilities/anysphere-cursor-ai-capability-edges.yml
 - group: other
@@ -227,6 +237,36 @@ common:
   title: ''
   type: GettingStarted
   url: https://cursor.com/docs/get-started/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/anysphere-cursor-ai/terms/anysphere-cursor-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anysphere-cursor-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere-cursor-ai/privacy/anysphere-cursor-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anysphere-cursor-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere-cursor-ai/compliance/anysphere-cursor-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anysphere-cursor-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anysphere-cursor-ai/eligibility/anysphere-cursor-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anysphere-cursor-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anysphere-cursor-ai/ai-preferences/anysphere-cursor-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anysphere-cursor-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anysphere-cursor-ai/data-license/anysphere-cursor-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anysphere-cursor-ai-data-license.yml
 coverage:
   checked: 2026-09-25
   detail: Documentation pages render via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -281,7 +321,7 @@ overview: 'Anysphere Cursor Ai publishes 1 API contract indexed on the [APIs.io]
   The Anysphere Cursor Ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Anysphere Cursor Ai''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, pricing, support, and 29 more developer resources.'
+  Anysphere Cursor Ai''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, pricing, support, and 35 more developer resources.'
 plans:
 - name: Anysphere Cursor Ai Plans Pricing
   plan_count: 7
@@ -304,24 +344,41 @@ rules:
     warn: 2
   slug: anysphere-cursor-ai-rules
 score:
-  band: strong
-  composite: 61.1
+  band: exemplar
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.66
+      facet: regulatory
+      mean: 15.1
+      score: 26.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 57.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.06
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -15.6
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 73.8
-    developer_ergonomics: 31.5
-    discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 76.7
+    contract_quality: 75.6
+    developer_ergonomics: 36.6
+    discoverability: 83.9
+    operational_transparency: 38.1
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,7 +386,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -337,10 +394,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

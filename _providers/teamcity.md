@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Teamcity Agentic Access
+  name: TeamCity Agentic Access
   operation_count: 55
   slug: teamcity-agentic-access
   summary_line: 55 operations · 16 acting
@@ -262,7 +272,7 @@ common:
   url: https://www.jetbrains.com/
 - group: other
   href: https://artifacts.apis.io/teamcity/capabilities/teamcity-capability-edges.yml
-  title: ''
+  title: TeamCity Business Capability Map
   type: CapabilityMap
   url: capabilities/teamcity-capability-edges.yml
 - group: operate
@@ -274,7 +284,7 @@ common:
   type: ContributionGuide
   url: https://github.com/JetBrains/teamcity-rest-client/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/JetBrains/teamcity-rest-client/blob/master/LICENSE
 - group: build
@@ -391,7 +401,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Teamcity Finops
+  name: TeamCity Finops
   primary_unit: server license
   service_category: ''
   slug: teamcity-finops
@@ -444,7 +454,7 @@ modified: '2026-05-19'
 name: TeamCity
 nav: Providers
 network: true
-overview: 'TeamCity publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Pools API, Agents API, Audit API, and 14 more. Tagged areas include Build Automation, CI/CD, Continuous Integration, Deployment, and Developer Tools.
+overview: 'TeamCity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agent Pools API, Agents API, Audit API, and 14 more. Tagged areas include Build Automation, CI/CD, Continuous Integration, Deployment, and Developer Tools.
 
 
   The TeamCity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -452,16 +462,16 @@ overview: 'TeamCity publishes 17 API contracts indexed on the [APIs.io](https://
 
   TeamCity''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, changelog, and 21 more developer resources.'
 plans:
-- name: Teamcity Plans Pricing
+- name: TeamCity Plans Pricing
   plan_count: 5
   slug: teamcity-plans-pricing
-- name: Teamcity Price Estimates
+- name: TeamCity Price Estimates
   plan_count: 0
   slug: teamcity-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Teamcity Rate Limits
+  name: TeamCity Rate Limits
   slug: teamcity-rate-limits
 rules:
 - authorship: generated
@@ -477,26 +487,48 @@ rules:
   slug: teamcity-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: base
+      contribution: -2.33
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 68.7
     catalog_earned_first_party: 12.0
     catalog_gap: 46.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 55.2
-    developer_ergonomics: 63.1
+    contract_quality: 60.1
+    developer_ergonomics: 64.0
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 47.0
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     contracts:
@@ -509,9 +541,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -519,15 +551,15 @@ score:
 screenshot: https://apis.io/screenshots/teamcity/teamcity-2026-06-20T194957.png
 security:
 - kind: authentication
-  name: Teamcity Authentication
+  name: TeamCity Authentication
   slug: teamcity-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Teamcity Domain Security
+  name: TeamCity Domain Security
   slug: teamcity-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Teamcity Vulnerability Disclosure
+  name: TeamCity Vulnerability Disclosure
   slug: teamcity-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: teamcity

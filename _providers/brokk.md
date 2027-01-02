@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 5.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +111,22 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/brokk-changelog.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/brokkai/brokk-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/brokkai/mjolnir
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/brokkai/bifrost
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/brokkai/slopcop
 created: '2026-07-17'
 description: Brokk (Brokk, Inc.) builds AI tooling for large codebases. Rather than a hosted REST API, Brokk ships open-source developer tools centered on "bifrost" — a Tree-sitter-backed multi-language static-analysis engine that gives coding agents structured code intelligence (symbols, definitions, references, call graphs, usage analysis) across 12 languages. Bifrost runs as a CLI, a workspace-aware language server (LSP), and a stdio MCP server, and is published to crates.io (brokk-bifrost) and PyPI (brokk-bifrost-searchtools). The company, founded by Jonathan Ellis (Apache Cassandra / DataStax) and backed by Mayfield, also ships the core Brokk application, the brokk-cli launcher, and Agent Client Protocol (ACP) tooling (anvil, mjolnir).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brokk.png
@@ -116,11 +142,22 @@ network: true
 overview: 'Brokk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Developer Tools, Code Analysis, and Static Analysis.
 
 
-  Brokk''s developer surface includes documentation, engineering blog, CLI, changelog, and 9 more developer resources.'
-random_paper: 9
+  Brokk''s developer surface includes documentation, engineering blog, CLI, changelog, and 13 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.7
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.95
+      facet: regulatory
+      mean: 15.1
+      score: 2.1
+      weight: 0.15
+    base: 14.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.9
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -128,15 +165,15 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 34.2
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 11.7
+    operational_transparency: 19.0
+  previous_composite: 12.6
   provenance:
     mcp: first-party
   regulatory:
@@ -144,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +194,7 @@ security:
 - kind: domain-security
   name: Brokk Domain Security
   slug: brokk-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: brokk
 tags:
 - Company

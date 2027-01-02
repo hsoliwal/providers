@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 3.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: A lightweight, extensible, open source and cross-platform ORM for .NET. Supports SQL Server, PostgreSQL, MySQL, SQLite, Cosmos DB, and in-memory databases.
@@ -46,8 +56,82 @@ apis:
 - description: The mature and stable ORM for .NET Framework with Code First, Database First, and Model First workflows.
   name: Entity Framework 6
   slug: ef6
-artifact_total: 27
+artifact_total: 28
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.microsoft.com/en-us
+- group: design
+  href: https://artifacts.apis.io/microsoft-entity-framework/rules/entity-framework-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/entity-framework-spectral-rules.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-entity-framework/cli/microsoft-entity-framework-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-entity-framework-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/ef/core/what-is-new/
+- group: design
+  href: https://artifacts.apis.io/microsoft-entity-framework/lifecycle/microsoft-entity-framework-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-entity-framework-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-entity-framework/llms/microsoft-entity-framework-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-entity-framework-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-entity-framework/well-known/microsoft-entity-framework-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-entity-framework-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-entity-framework/well-known/microsoft-entity-framework-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-entity-framework-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-entity-framework/hosts/microsoft-entity-framework-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-entity-framework-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-entity-framework/vendors/microsoft-entity-framework-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-entity-framework-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-entity-framework/packages/microsoft-entity-framework-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-entity-framework-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.nuget.org/
+- group: auth
+  href: https://artifacts.apis.io/microsoft-entity-framework/security/microsoft-entity-framework-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-entity-framework-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-entity-framework/plans/microsoft-entity-framework-plans-pricing.yml
   title: ''
@@ -88,7 +172,7 @@ common:
   type: ContributionGuide
   url: https://github.com/dotnet/efcore/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/dotnet/efcore/blob/main/LICENSE
 - group: auth
@@ -121,10 +205,6 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/playlist?list=PLdo4fOcmZ0oX0ObHwBrJ0vJpZ7PiYMqeA
-- group: operate
-  title: ''
-  type: Support
-  url: https://learn.microsoft.com/en-us/ef/core/get-started/overview/support
 - group: commercial
   title: ''
   type: TermsOfService
@@ -133,6 +213,46 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-entity-framework/terms/microsoft-entity-framework-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-entity-framework-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-entity-framework/deprecation/microsoft-entity-framework-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-entity-framework-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-entity-framework/compliance/microsoft-entity-framework-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-entity-framework-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-entity-framework/eligibility/microsoft-entity-framework-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-entity-framework-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-entity-framework/ai-preferences/microsoft-entity-framework-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-entity-framework-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-entity-framework/data-license/microsoft-entity-framework-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-entity-framework-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: Entity Framework is a .NET ORM library shipped as NuGet packages (Microsoft.EntityFrameworkCore 10.0.14); it exposes no hosted HTTP, GraphQL, MCP or event API, so there is no contract to publish.
+  evidence:
+  - status: 200
+    url: https://learn.microsoft.com/en-us/ef/core/
+  - status: 404
+    url: https://learn.microsoft.com/llms.txt
+  reason: no-developer-program
+  state: none
 created: '2024-01-01'
 description: Microsoft Entity Framework is an object-relational mapping (ORM) framework for .NET developers enabling database access using .NET objects. EF Core is the modern, cross-platform version supporting SQL Server, PostgreSQL, MySQL, SQLite, and Cosmos DB with LINQ queries, change tracking, migrations, and code-first modeling.
 features:
@@ -176,12 +296,12 @@ overview: 'Microsoft Entity Framework is listed with 2 APIs on the [APIs.io](htt
   The Microsoft Entity Framework catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Microsoft Entity Framework''s developer surface includes developer portal, engineering blog, Stack Overflow tag, YouTube channel, support, and 15 more developer resources.'
+  Microsoft Entity Framework''s developer surface includes support, CLI, getting-started guide, documentation, developer portal, engineering blog, Stack Overflow tag, and 34 more developer resources.'
 plans:
 - name: Microsoft Entity Framework Plans Pricing
   plan_count: 3
   slug: microsoft-entity-framework-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: Microsoft Entity Framework Rate Limits
@@ -199,35 +319,52 @@ rules:
     warn: 0
   slug: entity-framework-spectral-rules
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 2.7
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 37.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.4
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 23
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 51.1
     contract_governance: 7.6
     contract_quality: 0.0
-    developer_ergonomics: 47.6
-    discoverability: 73.2
-    operational_transparency: 36.8
+    developer_ergonomics: 60.5
+    discoverability: 85.7
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 32.7
+  previous_composite: 42.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -243,6 +380,10 @@ security:
   name: Microsoft Entity Framework Vulnerability Disclosure
   slug: microsoft-entity-framework-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft Entity Framework Trust Center
+  slug: microsoft-entity-framework-trust-center
+  summary_line: GDPR
 slug: microsoft-entity-framework
 solutions:
 - description: Modern, cross-platform ORM for .NET 6+ applications.

@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -248,7 +258,7 @@ modified: '2026-10-21'
 name: Trove
 nav: Providers
 network: true
-overview: 'Trove publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contributor API, List API, Newspaper API, and 3 more. Tagged areas include News, Public APIs, Library, Cultural Heritage, and Digitised Newspapers.
+overview: 'Trove publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Contributor API, List API, Newspaper API, and 3 more. Tagged areas include News, Public APIs, Library, Cultural Heritage, and Digitised Newspapers.
 
 
   The Trove catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -259,7 +269,7 @@ plans:
 - name: Trove Plans Pricing
   plan_count: 0
   slug: trove-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Trove Rate Limits
@@ -279,22 +289,33 @@ rules:
   slug: trove-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 18.4
+      score: 19.8
+      weight: 0.15
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.65
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 59.0
-    developer_ergonomics: 41.1
-    discoverability: 73.2
-    operational_transparency: 36.8
+    contract_quality: 65.1
+    developer_ergonomics: 55.2
+    discoverability: 76.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +323,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.1
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,10 +339,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

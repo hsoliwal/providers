@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: /open-banking/v2.3
@@ -221,7 +231,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/recognise-bank/capabilities/recognise-bank-capability-edges.yml
-  title: ''
+  title: Recognise Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/recognise-bank-capability-edges.yml
 - group: auth
@@ -297,6 +307,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://recognisebank.co.uk/privacy-notice/
+- group: commercial
+  href: https://artifacts.apis.io/recognise-bank/terms/recognise-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recognise-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recognise-bank/privacy/recognise-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recognise-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recognise-bank/eligibility/recognise-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recognise-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/recognise-bank/data-license/recognise-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/recognise-bank-data-license.yml
 created: '2026-07-23'
 description: Recognise Bank Limited is a UK challenger bank focused on the SME sector and the personal and business savings markets, offering fixed-rate, notice, and easy-access savings accounts alongside secured SME lending such as bridging loans and commercial mortgages. Formed out of AIM-listed City of London Group and now majority owned by Gibraltar-based Parasol V27 Limited (the Ruth Parasol family office), it is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority under FRN 849404, with deposits protected by the FSCS. As a deposit-and-lending institution that does not offer payment/current accounts, Recognise Bank is not one of the CMA9 and publishes no dedicated developer portal, Open Banking Open Data endpoint, or Read/Write API surface at review time; the UK Open Banking (OBIE / PSD2) API families are represented here as the shared industry standard the bank would conform to if it exposed regulated account and payment interfaces, not
   as confirmed Recognise-operated endpoints.
@@ -306,14 +336,14 @@ modified: '2026-07-23'
 name: Recognise Bank
 nav: Providers
 network: true
-overview: 'Recognise Bank publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Recognise Bank publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Recognise Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Recognise Bank''s developer surface includes authentication, engineering blog, and 15 more developer resources.'
-random_paper: 0
+  Recognise Bank''s developer surface includes authentication, engineering blog, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -333,23 +363,40 @@ scopes:
   slug: recognise-bank-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.56
+      facet: regulatory
+      mean: 20.4
+      score: 44.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.45
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 46.9
-    developer_ergonomics: 31.0
+    contract_quality: 53.3
+    developer_ergonomics: 30.2
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -358,7 +405,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.1
+  previous_composite: 40.2
   provenance:
     conformance: derived
     contracts:
@@ -375,9 +422,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

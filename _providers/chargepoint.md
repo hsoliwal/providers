@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Retrieve detailed information about ChargePoint charging stations, including location, address, GPS coordinates, power specifications, port counts, pricing, and station model details. Supports filteri
@@ -63,6 +73,46 @@ apis:
   slug: chargepoint-fleet-management-api
 artifact_total: 24
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.chargepoint.com/
+- group: agent
+  href: https://artifacts.apis.io/chargepoint/well-known/chargepoint-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chargepoint-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chargepoint/hosts/chargepoint-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chargepoint-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chargepoint/integrations/chargepoint-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chargepoint-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chargepoint/vendors/chargepoint-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chargepoint-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://na.chargepoint.com/privacy_policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.chargepoint.com/about/media
+- group: start
+  title: ''
+  type: Login
+  url: https://partner.chargepoint.com/s/login/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.chargepoint.com/about/leadership
 - group: commercial
   href: https://artifacts.apis.io/chargepoint/plans/chargepoint-plans.yml
   title: ''
@@ -160,6 +210,30 @@ common:
   title: ''
   type: Support
   url: mailto:devsupport@chargepoint.com
+- group: commercial
+  href: https://artifacts.apis.io/chargepoint/terms/chargepoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chargepoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chargepoint/eligibility/chargepoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chargepoint-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chargepoint/data-license/chargepoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chargepoint-data-license.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 401
+    url: https://api.statuspage.io/mcp
+  - status: 200
+    url: https://www.chargepoint.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: ChargePoint operates one of the world's largest EV charging networks, providing a Web Services API for finding stations, checking real-time availability, managing load, initiating and monitoring charging sessions, and accessing usage data for fleet and home charging deployments. The platform supports enterprise fleet electrification through open APIs and 40+ integrations.
 features:
@@ -178,7 +252,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Chargepoint Finops
+  name: ChargePoint Finops
   primary_unit: ''
   service_category: Transportation / Energy Infrastructure
   slug: chargepoint-finops
@@ -192,43 +266,56 @@ network: true
 overview: 'ChargePoint is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include EV Charging, Electric Vehicles, Fleet Management, Energy Management, and Transportation.
 
 
-  ChargePoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, developer portal, authentication, support, and 16 more developer resources.'
+  ChargePoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, developer portal, authentication, support, and 28 more developer resources.'
 plans:
-- name: Chargepoint Plans
+- name: ChargePoint Plans
   plan_count: 3
   slug: chargepoint-plans
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Chargepoint Rate Limits
+  name: ChargePoint Rate Limits
   slug: chargepoint-rate-limits
 score:
   band: thin
-  composite: 27.5
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 13.2
+      score: 16.7
+      weight: 0.15
+    base: 32.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.95
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 64.3
-    discoverability: 53.6
-    operational_transparency: 26.3
-  previous_composite: 27.5
+    developer_ergonomics: 62.8
+    discoverability: 57.1
+    operational_transparency: 23.8
+  previous_composite: 32.8
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -237,11 +324,11 @@ score:
 screenshot: https://apis.io/screenshots/chargepoint/chargepoint-2026-06-20T174221.png
 security:
 - kind: domain-security
-  name: Chargepoint Domain Security
+  name: ChargePoint Domain Security
   slug: chargepoint-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Chargepoint Trust Center
+  name: ChargePoint Trust Center
   slug: chargepoint-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, FedRAMP
 slug: chargepoint

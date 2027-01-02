@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Oracle E Business Suite Agentic Access
+  name: Oracle E-Business Suite Agentic Access
   operation_count: 53
   slug: oracle-e-business-suite-agentic-access
   summary_line: 53 operations · 15 acting
@@ -58,111 +68,314 @@ apis:
   baseurl_source: declared
   description: Accounts Payable invoice and payment operations
   name: Oracle E-Business Suite Accounts Payable API
+  phrasing_intents:
+  - id: getApInvoices
+    intent: List Accounts Payable invoices
+    question: How do I pull all invoices a vendor has issued?
+  - id: createApInvoice
+    intent: Create an Accounts Payable invoice
+    question: How do I import an invoice from a supplier into Payables?
+  - id: getApInvoiceById
+    intent: Get one Accounts Payable invoice
+    question: What are the details of a specific AP invoice?
+  - id: getPayments
+    intent: List Accounts Payable payments
+    question: Which payments have been issued to a vendor?
+  phrasing_ops: 4
   slug: oracle-e-business-suite-accounts-payable-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Accounts Receivable invoice and receipt operations
   name: Oracle E-Business Suite Accounts Receivable API
+  phrasing_intents:
+  - id: getArInvoices
+    intent: List customer invoices and transactions
+    question: How do I pull customer invoices from Accounts Receivable?
+  - id: createArInvoice
+    intent: Create a customer invoice
+    question: How do I create a new customer invoice through the API?
+  - id: getReceipts
+    intent: List cash receipts
+    question: How do I retrieve cash receipts from Accounts Receivable?
+  phrasing_ops: 3
   slug: oracle-e-business-suite-accounts-receivable-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Login, session initialization, and logout operations
   name: Oracle E-Business Suite Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in and get an access token
+    question: How do I authenticate to the E-Business Suite REST services and get a session token?
+  - id: initialize
+    intent: Set the responsibility and organization for a session
+    question: What must I call after logging in before using custom REST services?
+  - id: logout
+    intent: Log out and invalidate the session token
+    question: How do I end my E-Business Suite REST session and invalidate the token?
+  phrasing_ops: 3
   slug: oracle-e-business-suite-authentication-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Benefit enrollment management
   name: Oracle E-Business Suite Benefits API
+  phrasing_intents:
+  - id: getBenefitEnrollments
+    intent: List employee benefit enrollments
+    question: Which benefits has an employee enrolled in?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-benefits-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: BOM and routing management
   name: Oracle E-Business Suite Bills of Material API
+  phrasing_intents:
+  - id: getBillsOfMaterial
+    intent: List bills of material
+    question: Which bills of material exist for an assembly item?
+  - id: getBillOfMaterialById
+    intent: Get a bill of material and its components
+    question: How do I see every component in a specific BOM?
+  - id: getRoutings
+    intent: List manufacturing routings
+    question: What routings are set up for an assembly item?
+  phrasing_ops: 3
   slug: oracle-e-business-suite-bills-of-material-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Cash management and bank account operations
   name: Oracle E-Business Suite Cash Management API
+  phrasing_intents:
+  - id: getBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts are set up in Cash Management?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-cash-management-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: EDI code conversion mapping management
   name: Oracle E-Business Suite Code Conversions API
+  phrasing_intents:
+  - id: getCodeConversions
+    intent: List code conversion mappings
+    question: Which codes does the e-Commerce Gateway use to map a trading partner's item number to an internal item?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-code-conversions-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Employee and assignment management operations
   name: Oracle E-Business Suite Employee Management API
+  phrasing_intents:
+  - id: getEmployees
+    intent: Search employee records
+    question: How do I find an employee by name in HRMS?
+  - id: createEmployee
+    intent: Add a new employee
+    question: How do I add a new hire to HRMS?
+  - id: getEmployeeById
+    intent: Get an employee record
+    question: How do I pull up one employee's record by person ID?
+  - id: updateEmployee
+    intent: Update an employee record
+    question: How do I change an existing employee's name or email?
+  - id: getAssignments
+    intent: List employee assignments
+    question: Which job and organization is an employee assigned to?
+  phrasing_ops: 5
   slug: oracle-e-business-suite-employee-management-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Fixed asset management operations
   name: Oracle E-Business Suite Fixed Assets API
+  phrasing_intents:
+  - id: getAssets
+    intent: List fixed assets
+    question: Which fixed assets do we own?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-fixed-assets-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: General Ledger journal operations
   name: Oracle E-Business Suite General Ledger API
+  phrasing_intents:
+  - id: getJournals
+    intent: List General Ledger journal entries
+    question: How do I pull journal entries for a ledger and period?
+  - id: createJournal
+    intent: Create a General Ledger journal entry
+    question: How do I post a new journal entry to the general ledger?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-general-ledger-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Inbound EDI document processing
   name: Oracle E-Business Suite Inbound Transactions API
+  phrasing_intents:
+  - id: getInboundTransactions
+    intent: List inbound EDI transactions
+    question: Which EDI invoices and ship notices have come in from my trading partners?
+  - id: importInboundTransaction
+    intent: Import an inbound EDI transaction
+    question: How do I load an EDI invoice or ship notice into EBS through the e-Commerce Gateway?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-inbound-transactions-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Inventory items and on-hand quantity management
   name: Oracle E-Business Suite Inventory API
+  phrasing_intents:
+  - id: getInventoryItems
+    intent: Look up inventory items
+    question: How do I find an item in the inventory master?
+  - id: getOnhandQuantities
+    intent: Get on-hand quantities for items
+    question: How many units of an item are actually on hand in a subinventory?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-inventory-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Sales order processing and management
   name: Oracle E-Business Suite Order Management API
+  phrasing_intents:
+  - id: getSalesOrders
+    intent: Find sales orders
+    question: How do I find a customer's sales orders?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order through the API?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-order-management-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: HR organization and position management
   name: Oracle E-Business Suite Organization API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: List HR organizations
+    question: Which HR organizations exist in the system?
+  - id: getPositions
+    intent: List HR positions
+    question: What positions are available in a given organization?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-organization-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Outbound EDI document extraction
   name: Oracle E-Business Suite Outbound Transactions API
+  phrasing_intents:
+  - id: getOutboundTransactions
+    intent: List outbound EDI transactions
+    question: Which purchase orders and invoices are waiting to be sent to a trading partner?
+  - id: extractOutboundTransaction
+    intent: Extract outbound EDI transactions
+    question: How do I pull purchase orders out of EBS for transmission to a partner?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-outbound-transactions-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Payroll processing and run results
   name: Oracle E-Business Suite Payroll API
+  phrasing_intents:
+  - id: getPayrolls
+    intent: List payroll definitions
+    question: What payroll definitions exist in my business group?
+  - id: getPayrollRuns
+    intent: List payroll run results
+    question: What happened in a particular payroll run?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-payroll-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Purchase order, requisition, and supplier management
   name: Oracle E-Business Suite Purchasing API
+  phrasing_intents:
+  - id: getPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have I created in a date range?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I create a new purchase order for a supplier?
+  - id: getPurchaseOrderById
+    intent: Get a purchase order
+    question: How do I view one purchase order by its header ID?
+  - id: updatePurchaseOrder
+    intent: Update a purchase order
+    question: Can I change the lines on a purchase order I already created?
+  - id: getRequisitions
+    intent: List purchase requisitions
+    question: Which purchase requisitions exist in my system?
+  - id: getSuppliers
+    intent: List suppliers
+    question: Who are my suppliers and vendors?
+  phrasing_ops: 6
   slug: oracle-e-business-suite-purchasing-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: WADL retrieval and service metadata
   name: Oracle E-Business Suite Service Discovery API
+  phrasing_intents:
+  - id: getServiceWADL
+    intent: Get the WADL description of a deployed service
+    question: What methods, parameters and data types does a deployed REST service expose?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-service-discovery-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Invoke deployed REST service methods
   name: Oracle E-Business Suite Service Invocation API
+  phrasing_intents:
+  - id: invokeRestMethod
+    intent: Invoke a REST method on an EBS service
+    question: How do I call a PL/SQL API exposed as a REST service in EBS?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-service-invocation-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Shipping delivery management
   name: Oracle E-Business Suite Shipping API
+  phrasing_intents:
+  - id: getDeliveries
+    intent: Look up shipping deliveries
+    question: Has a particular delivery been shipped yet?
+  phrasing_ops: 1
   slug: oracle-e-business-suite-shipping-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: Trading partner configuration and management
   name: Oracle E-Business Suite Trading Partners API
+  phrasing_intents:
+  - id: getTradingPartners
+    intent: List trading partners
+    question: Which trading partners have EDI enabled for purchase orders?
+  - id: getTradingPartnerById
+    intent: Get a trading partner
+    question: What EDI transactions and code mappings does one trading partner have?
+  phrasing_ops: 2
   slug: oracle-e-business-suite-trading-partners-api
 - baseURL: https://{instance}.oracle.com/webservices/rest/
   baseurl_source: declared
   description: WIP job, operation, and transaction management
   name: Oracle E-Business Suite Work in Process API
+  phrasing_intents:
+  - id: getDiscreteJobs
+    intent: List discrete manufacturing jobs
+    question: Which discrete jobs are scheduled to start in a given date range?
+  - id: createDiscreteJob
+    intent: Create a discrete manufacturing job
+    question: How do I schedule a new discrete job to start and finish on specific dates?
+  - id: getDiscreteJobById
+    intent: Get a discrete job
+    question: What are the details of one discrete job?
+  - id: getWipOperations
+    intent: List operations on a WIP job
+    question: Which operations have been run on a WIP job?
+  - id: completeAssembly
+    intent: Complete a WIP assembly
+    question: How do I record that a WIP job's assembly is finished?
+  - id: issueMaterial
+    intent: Issue or return material to a WIP job
+    question: How do I issue raw materials to a WIP job?
+  phrasing_ops: 6
   slug: oracle-e-business-suite-work-in-process-api
 arazzos:
 - description: Read an AP invoice, then branch on whether a matching payment already exists.
@@ -342,7 +555,7 @@ common:
   url: https://oracle.com
 - group: other
   href: https://artifacts.apis.io/oracle-e-business-suite/capabilities/oracle-e-business-suite-capability-edges.yml
-  title: ''
+  title: Oracle E-Business Suite Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-e-business-suite-capability-edges.yml
 - group: agent
@@ -366,87 +579,87 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-e-business-suite/overview
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-ap-invoice-payment-reconciliation-workflow.yml
-  title: ''
+  title: Oracle EBS AP Invoice Payment Reconciliation
   type: Arazzo
   url: arazzo/oracle-e-business-suite-ap-invoice-payment-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-bom-to-job-planning-workflow.yml
-  title: ''
+  title: Oracle EBS BOM-to-Job Planning
   type: Arazzo
   url: arazzo/oracle-e-business-suite-bom-to-job-planning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-customer-receipt-application-workflow.yml
-  title: ''
+  title: Oracle EBS Customer Receipt Application
   type: Arazzo
   url: arazzo/oracle-e-business-suite-customer-receipt-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-discrete-job-execution-workflow.yml
-  title: ''
+  title: Oracle EBS Discrete Job Execution
   type: Arazzo
   url: arazzo/oracle-e-business-suite-discrete-job-execution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-edi-inbound-invoice-processing-workflow.yml
-  title: ''
+  title: Oracle EBS EDI Inbound Invoice Processing
   type: Arazzo
   url: arazzo/oracle-e-business-suite-edi-inbound-invoice-processing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-edi-outbound-purchase-order-workflow.yml
-  title: ''
+  title: Oracle EBS EDI Outbound Purchase Order
   type: Arazzo
   url: arazzo/oracle-e-business-suite-edi-outbound-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-employee-onboarding-workflow.yml
-  title: ''
+  title: Oracle EBS Employee Onboarding
   type: Arazzo
   url: arazzo/oracle-e-business-suite-employee-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-employee-profile-update-workflow.yml
-  title: ''
+  title: Oracle EBS Employee Profile Update
   type: Arazzo
   url: arazzo/oracle-e-business-suite-employee-profile-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-gl-journal-entry-and-review-workflow.yml
-  title: ''
+  title: Oracle EBS GL Journal Entry and Review
   type: Arazzo
   url: arazzo/oracle-e-business-suite-gl-journal-entry-and-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-isg-service-invocation-workflow.yml
-  title: ''
+  title: Oracle EBS ISG Service Invocation
   type: Arazzo
   url: arazzo/oracle-e-business-suite-isg-service-invocation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-item-availability-check-workflow.yml
-  title: ''
+  title: Oracle EBS Item Availability Check
   type: Arazzo
   url: arazzo/oracle-e-business-suite-item-availability-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-order-to-cash-workflow.yml
-  title: ''
+  title: Oracle EBS Order-to-Cash
   type: Arazzo
   url: arazzo/oracle-e-business-suite-order-to-cash-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-payroll-run-review-workflow.yml
-  title: ''
+  title: Oracle EBS Payroll Run Review
   type: Arazzo
   url: arazzo/oracle-e-business-suite-payroll-run-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-procure-to-pay-workflow.yml
-  title: ''
+  title: Oracle EBS Procure-to-Pay
   type: Arazzo
   url: arazzo/oracle-e-business-suite-procure-to-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-purchase-order-amendment-workflow.yml
-  title: ''
+  title: Oracle EBS Purchase Order Amendment
   type: Arazzo
   url: arazzo/oracle-e-business-suite-purchase-order-amendment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-requisition-to-purchase-order-workflow.yml
-  title: ''
+  title: Oracle EBS Requisition-to-Purchase-Order
   type: Arazzo
   url: arazzo/oracle-e-business-suite-requisition-to-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-shipment-tracking-workflow.yml
-  title: ''
+  title: Oracle EBS Shipment Tracking
   type: Arazzo
   url: arazzo/oracle-e-business-suite-shipment-tracking-workflow.yml
 - group: auth
@@ -510,25 +723,50 @@ common:
   type: GitHubOrganization
   url: https://github.com/oracle
 - group: build
-  title: ''
+  title: Oracle OCI Java SDK
   type: SDKs
   url: https://github.com/oracle/oci-java-sdk
 - group: build
-  title: ''
+  title: Oracle OCI Python SDK
   type: SDKs
   url: https://github.com/oracle/oci-python-sdk
 - group: build
-  title: ''
+  title: Oracle OCI Go SDK
   type: SDKs
   url: https://github.com/oracle/oci-go-sdk
 - group: build
-  title: ''
+  title: Oracle OCI .NET SDK
   type: SDKs
   url: https://github.com/oracle/oci-dotnet-sdk
 - group: build
-  title: ''
+  title: Oracle OCI CLI
   type: CLI
   url: https://github.com/oracle/oci-cli
+- group: commercial
+  href: https://artifacts.apis.io/oracle-e-business-suite/terms/oracle-e-business-suite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-e-business-suite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-e-business-suite/privacy/oracle-e-business-suite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-e-business-suite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-e-business-suite/eligibility/oracle-e-business-suite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-e-business-suite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-e-business-suite/ai-preferences/oracle-e-business-suite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-e-business-suite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-e-business-suite/data-license/oracle-e-business-suite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-e-business-suite-data-license.yml
 created: '2024-01-01'
 description: A collection of APIs for Oracle E-Business Suite (EBS), Oracle's comprehensive suite of integrated, global business applications that supports today's evolving business models across financials, human capital management, supply chain, and manufacturing.
 examples:
@@ -689,163 +927,163 @@ examples:
   name: Manufacturing Wip Operation Example
   slug: manufacturing-wip-operation-example
 - key_count: 6
-  name: Oracle E Business Suite Completeassembly Example
+  name: Oracle E-Business Suite Completeassembly Example
   slug: oracle-e-business-suite-completeassembly-example
 - key_count: 6
-  name: Oracle E Business Suite Createapinvoice Example
+  name: Oracle E-Business Suite Createapinvoice Example
   slug: oracle-e-business-suite-createapinvoice-example
 - key_count: 6
-  name: Oracle E Business Suite Createarinvoice Example
+  name: Oracle E-Business Suite Createarinvoice Example
   slug: oracle-e-business-suite-createarinvoice-example
 - key_count: 6
-  name: Oracle E Business Suite Creatediscretejob Example
+  name: Oracle E-Business Suite Creatediscretejob Example
   slug: oracle-e-business-suite-creatediscretejob-example
 - key_count: 6
-  name: Oracle E Business Suite Createemployee Example
+  name: Oracle E-Business Suite Createemployee Example
   slug: oracle-e-business-suite-createemployee-example
 - key_count: 6
-  name: Oracle E Business Suite Createjournal Example
+  name: Oracle E-Business Suite Createjournal Example
   slug: oracle-e-business-suite-createjournal-example
 - key_count: 6
-  name: Oracle E Business Suite Createpurchaseorder Example
+  name: Oracle E-Business Suite Createpurchaseorder Example
   slug: oracle-e-business-suite-createpurchaseorder-example
 - key_count: 6
-  name: Oracle E Business Suite Createsalesorder Example
+  name: Oracle E-Business Suite Createsalesorder Example
   slug: oracle-e-business-suite-createsalesorder-example
 - key_count: 6
-  name: Oracle E Business Suite Extractoutboundtransaction Example
+  name: Oracle E-Business Suite Extractoutboundtransaction Example
   slug: oracle-e-business-suite-extractoutboundtransaction-example
 - key_count: 6
-  name: Oracle E Business Suite Getapinvoicebyid Example
+  name: Oracle E-Business Suite Getapinvoicebyid Example
   slug: oracle-e-business-suite-getapinvoicebyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getapinvoices Example
+  name: Oracle E-Business Suite Getapinvoices Example
   slug: oracle-e-business-suite-getapinvoices-example
 - key_count: 6
-  name: Oracle E Business Suite Getarinvoices Example
+  name: Oracle E-Business Suite Getarinvoices Example
   slug: oracle-e-business-suite-getarinvoices-example
 - key_count: 6
-  name: Oracle E Business Suite Getassets Example
+  name: Oracle E-Business Suite Getassets Example
   slug: oracle-e-business-suite-getassets-example
 - key_count: 6
-  name: Oracle E Business Suite Getassignments Example
+  name: Oracle E-Business Suite Getassignments Example
   slug: oracle-e-business-suite-getassignments-example
 - key_count: 6
-  name: Oracle E Business Suite Getbankaccounts Example
+  name: Oracle E-Business Suite Getbankaccounts Example
   slug: oracle-e-business-suite-getbankaccounts-example
 - key_count: 6
-  name: Oracle E Business Suite Getbenefitenrollments Example
+  name: Oracle E-Business Suite Getbenefitenrollments Example
   slug: oracle-e-business-suite-getbenefitenrollments-example
 - key_count: 6
-  name: Oracle E Business Suite Getbillofmaterialbyid Example
+  name: Oracle E-Business Suite Getbillofmaterialbyid Example
   slug: oracle-e-business-suite-getbillofmaterialbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getbillsofmaterial Example
+  name: Oracle E-Business Suite Getbillsofmaterial Example
   slug: oracle-e-business-suite-getbillsofmaterial-example
 - key_count: 6
-  name: Oracle E Business Suite Getcodeconversions Example
+  name: Oracle E-Business Suite Getcodeconversions Example
   slug: oracle-e-business-suite-getcodeconversions-example
 - key_count: 6
-  name: Oracle E Business Suite Getdeliveries Example
+  name: Oracle E-Business Suite Getdeliveries Example
   slug: oracle-e-business-suite-getdeliveries-example
 - key_count: 6
-  name: Oracle E Business Suite Getdiscretejobbyid Example
+  name: Oracle E-Business Suite Getdiscretejobbyid Example
   slug: oracle-e-business-suite-getdiscretejobbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getdiscretejobs Example
+  name: Oracle E-Business Suite Getdiscretejobs Example
   slug: oracle-e-business-suite-getdiscretejobs-example
 - key_count: 6
-  name: Oracle E Business Suite Getemployeebyid Example
+  name: Oracle E-Business Suite Getemployeebyid Example
   slug: oracle-e-business-suite-getemployeebyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getemployees Example
+  name: Oracle E-Business Suite Getemployees Example
   slug: oracle-e-business-suite-getemployees-example
 - key_count: 6
-  name: Oracle E Business Suite Getinboundtransactions Example
+  name: Oracle E-Business Suite Getinboundtransactions Example
   slug: oracle-e-business-suite-getinboundtransactions-example
 - key_count: 6
-  name: Oracle E Business Suite Getinventoryitems Example
+  name: Oracle E-Business Suite Getinventoryitems Example
   slug: oracle-e-business-suite-getinventoryitems-example
 - key_count: 6
-  name: Oracle E Business Suite Getjournals Example
+  name: Oracle E-Business Suite Getjournals Example
   slug: oracle-e-business-suite-getjournals-example
 - key_count: 6
-  name: Oracle E Business Suite Getonhandquantities Example
+  name: Oracle E-Business Suite Getonhandquantities Example
   slug: oracle-e-business-suite-getonhandquantities-example
 - key_count: 6
-  name: Oracle E Business Suite Getorganizations Example
+  name: Oracle E-Business Suite Getorganizations Example
   slug: oracle-e-business-suite-getorganizations-example
 - key_count: 6
-  name: Oracle E Business Suite Getoutboundtransactions Example
+  name: Oracle E-Business Suite Getoutboundtransactions Example
   slug: oracle-e-business-suite-getoutboundtransactions-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayments Example
+  name: Oracle E-Business Suite Getpayments Example
   slug: oracle-e-business-suite-getpayments-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayrollruns Example
+  name: Oracle E-Business Suite Getpayrollruns Example
   slug: oracle-e-business-suite-getpayrollruns-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayrolls Example
+  name: Oracle E-Business Suite Getpayrolls Example
   slug: oracle-e-business-suite-getpayrolls-example
 - key_count: 6
-  name: Oracle E Business Suite Getpositions Example
+  name: Oracle E-Business Suite Getpositions Example
   slug: oracle-e-business-suite-getpositions-example
 - key_count: 6
-  name: Oracle E Business Suite Getpurchaseorderbyid Example
+  name: Oracle E-Business Suite Getpurchaseorderbyid Example
   slug: oracle-e-business-suite-getpurchaseorderbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getpurchaseorders Example
+  name: Oracle E-Business Suite Getpurchaseorders Example
   slug: oracle-e-business-suite-getpurchaseorders-example
 - key_count: 6
-  name: Oracle E Business Suite Getreceipts Example
+  name: Oracle E-Business Suite Getreceipts Example
   slug: oracle-e-business-suite-getreceipts-example
 - key_count: 6
-  name: Oracle E Business Suite Getrequisitions Example
+  name: Oracle E-Business Suite Getrequisitions Example
   slug: oracle-e-business-suite-getrequisitions-example
 - key_count: 6
-  name: Oracle E Business Suite Getroutings Example
+  name: Oracle E-Business Suite Getroutings Example
   slug: oracle-e-business-suite-getroutings-example
 - key_count: 6
-  name: Oracle E Business Suite Getsalesorders Example
+  name: Oracle E-Business Suite Getsalesorders Example
   slug: oracle-e-business-suite-getsalesorders-example
 - key_count: 6
-  name: Oracle E Business Suite Getservicewadl Example
+  name: Oracle E-Business Suite Getservicewadl Example
   slug: oracle-e-business-suite-getservicewadl-example
 - key_count: 6
-  name: Oracle E Business Suite Getsuppliers Example
+  name: Oracle E-Business Suite Getsuppliers Example
   slug: oracle-e-business-suite-getsuppliers-example
 - key_count: 6
-  name: Oracle E Business Suite Gettradingpartnerbyid Example
+  name: Oracle E-Business Suite Gettradingpartnerbyid Example
   slug: oracle-e-business-suite-gettradingpartnerbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Gettradingpartners Example
+  name: Oracle E-Business Suite Gettradingpartners Example
   slug: oracle-e-business-suite-gettradingpartners-example
 - key_count: 6
-  name: Oracle E Business Suite Getwipoperations Example
+  name: Oracle E-Business Suite Getwipoperations Example
   slug: oracle-e-business-suite-getwipoperations-example
 - key_count: 6
-  name: Oracle E Business Suite Importinboundtransaction Example
+  name: Oracle E-Business Suite Importinboundtransaction Example
   slug: oracle-e-business-suite-importinboundtransaction-example
 - key_count: 6
-  name: Oracle E Business Suite Initialize Example
+  name: Oracle E-Business Suite Initialize Example
   slug: oracle-e-business-suite-initialize-example
 - key_count: 6
-  name: Oracle E Business Suite Invokerestmethod Example
+  name: Oracle E-Business Suite Invokerestmethod Example
   slug: oracle-e-business-suite-invokerestmethod-example
 - key_count: 6
-  name: Oracle E Business Suite Issuematerial Example
+  name: Oracle E-Business Suite Issuematerial Example
   slug: oracle-e-business-suite-issuematerial-example
 - key_count: 6
-  name: Oracle E Business Suite Login Example
+  name: Oracle E-Business Suite Login Example
   slug: oracle-e-business-suite-login-example
 - key_count: 6
-  name: Oracle E Business Suite Logout Example
+  name: Oracle E-Business Suite Logout Example
   slug: oracle-e-business-suite-logout-example
 - key_count: 6
-  name: Oracle E Business Suite Updateemployee Example
+  name: Oracle E-Business Suite Updateemployee Example
   slug: oracle-e-business-suite-updateemployee-example
 - key_count: 6
-  name: Oracle E Business Suite Updatepurchaseorder Example
+  name: Oracle E-Business Suite Updatepurchaseorder Example
   slug: oracle-e-business-suite-updatepurchaseorder-example
 - key_count: 17
   name: Supply Chain Delivery Example
@@ -907,7 +1145,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Oracle E Business Suite Finops
+  name: Oracle E-Business Suite Finops
   primary_unit: ''
   service_category: ERP / Business Applications
   slug: oracle-e-business-suite-finops
@@ -1486,7 +1724,7 @@ json_structures:
 - name: Manufacturing Wip Operation Structure
   property_count: 15
   slug: manufacturing-wip-operation-structure
-- name: Oracle E Business Suite Structure
+- name: Oracle E-Business Suite Structure
   property_count: 0
   slug: oracle-e-business-suite-structure
 - name: Supply Chain Delivery Structure
@@ -1571,21 +1809,21 @@ modified: '2026-09-16'
 name: Oracle E-Business Suite
 nav: Providers
 network: true
-overview: 'Oracle E-Business Suite publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable API, Accounts Receivable API, Authentication API, and 21 more. Tagged areas include Business Applications, E-Business Suite, Enterprise, ERP, and Oracle.
+overview: 'Oracle E-Business Suite publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts Payable API, Accounts Receivable API, Authentication API, and 21 more. Tagged areas include Business Applications, E-Business Suite, Enterprise, ERP, and Oracle.
 
 
   The Oracle E-Business Suite catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle E-Business Suite''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, support, engineering blog, and 39 more developer resources.'
+  Oracle E-Business Suite''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, support, engineering blog, and 44 more developer resources.'
 plans:
-- name: Oracle E Business Suite Plans Pricing
+- name: Oracle E-Business Suite Plans Pricing
   plan_count: 4
   slug: oracle-e-business-suite-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Oracle E Business Suite Rate Limits
+  name: Oracle E-Business Suite Rate Limits
   slug: oracle-e-business-suite-rate-limits
 rules:
 - authorship: generated
@@ -1613,23 +1851,40 @@ rules:
   slug: oracle-e-business-suite-spectral-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 13.6
-    contract_quality: 65.9
-    developer_ergonomics: 82.1
+    contract_quality: 73.8
+    developer_ergonomics: 82.6
     discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 58.4
+    operational_transparency: 40.5
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1642,9 +1897,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1652,11 +1907,11 @@ score:
 screenshot: https://apis.io/screenshots/oracle-e-business-suite/oracle-e-business-suite-2026-06-20T191127.png
 security:
 - kind: authentication
-  name: Oracle E Business Suite Authentication
+  name: Oracle E-Business Suite Authentication
   slug: oracle-e-business-suite-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Oracle E Business Suite Domain Security
+  name: Oracle E-Business Suite Domain Security
   slug: oracle-e-business-suite-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: oracle-e-business-suite

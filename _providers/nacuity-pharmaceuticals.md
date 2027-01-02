@@ -17,30 +17,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Nacuity Pharmaceuticals website at www.nacuity.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -188,6 +198,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/nacuity-pharmaceuticals/privacy/nacuity-pharmaceuticals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nacuity-pharmaceuticals-privacy-policy.yml
 created: '2026-08-04'
 description: Nacuity Pharmaceuticals, Inc. is a clinical-stage biopharmaceutical company headquartered in Fort Worth, Texas, with operations in Carlton South, Victoria, Australia. It develops targeted therapeutics against oxidative stress, the mechanism it holds responsible for a family of blinding eye diseases and chronic conditions. Its lead asset, NPI-001 (N-acetylcysteine amide) tablets, is in development for retinitis pigmentosa and holds U.S. FDA Breakthrough Therapy, Fast Track and Orphan Drug designations; the SLO-RP Phase 1/2 trial reported significantly lower photoreceptor loss than placebo from six months through the 24-month study in retinitis pigmentosa associated with Usher syndrome. A second programme, NPI-002, is an intravitreal implant for the delay of cataract progression and has completed implantation in the final cohort of its Phase 1/2 trial. A third programme addresses cystinosis. The company licensed its founding technology from Johns Hopkins University, is backed
   by Foundation Fighting Blindness and its venture arm the RD Fund, and partners with Arctic Therapeutics on AT-001 for hereditary cystatin C amyloid angiopathy. Nacuity Pharmaceuticals runs no developer program and publishes no product API, no developer portal and no API documentation; the only machine-readable surface reachable without credentials is the WordPress REST content API behind www.nacuity.com, catalogued here.
@@ -208,25 +223,36 @@ overview: 'Nacuity Pharmaceuticals publishes 1 API contract indexed on the [APIs
   The Nacuity Pharmaceuticals catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Nacuity Pharmaceuticals'' developer surface includes product news, support, authentication, and 29 more developer resources.'
+  Nacuity Pharmaceuticals'' developer surface includes product news, support, authentication, and 30 more developer resources.'
 random_paper: 0
 score:
   band: emerging
-  composite: 15.4
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.14
+      facet: regulatory
+      mean: 12.1
+      score: 13.0
+      weight: 0.15
+    base: 16.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 6.7
-    developer_ergonomics: 23.2
-    discoverability: 58.0
+    contract_quality: 7.9
+    developer_ergonomics: 27.3
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -244,9 +270,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -278,10 +304,10 @@ tags:
 - Ophthalmology
 - Rare Disease
 - Clinical Trials
-- retinitis-pigmentosa
-- oxidative-stress
+- Retinitis Pigmentosa
+- Oxidative Stress
 - Life Sciences
 - Drug Development
-- content-api
+- Content API
 website: https://www.nacuity.com/
 ---

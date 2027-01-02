@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 4
-  name: Utrecht Agentic Access
+  name: Utrecht University Agentic Access
   operation_count: 121
   slug: utrecht-agentic-access
   summary_line: 121 operations · 96 acting · 4 human-in-the-loop
@@ -232,7 +242,7 @@ common:
   url: https://www.uu.nl/en/organisation/news
 - group: other
   href: https://artifacts.apis.io/utrecht/capabilities/utrecht-capability-edges.yml
-  title: ''
+  title: Utrecht University Business Capability Map
   type: CapabilityMap
   url: capabilities/utrecht-capability-edges.yml
 - group: operate
@@ -248,7 +258,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/UtrechtUniversity/.github/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/UtrechtUniversity/yoda-ruleset/blob/development/LICENSE
 - group: agent
@@ -308,27 +318,27 @@ common:
   type: Review
   url: review.yml
 - group: docs
-  title: ''
+  title: Yoda platform documentation
   type: Documentation
   url: https://utrechtuniversity.github.io/yoda/
 - group: docs
-  title: ''
+  title: Utrecht University Repository REST API root
   type: APIReference
   url: https://dspace.library.uu.nl/server/api
 - group: other
-  title: ''
+  title: Utrecht University Repository (DSpace 9.0)
   type: ResearchRepository
   url: https://dspace.library.uu.nl/
 - group: other
-  title: ''
+  title: Utrecht University Research Portal (Elsevier Pure tenancy)
   type: ResearchRepository
   url: https://research-portal.uu.nl/
 - group: other
-  title: ''
+  title: SAML 2.0 IdP metadata, registered in SURFconext
   type: IdentityFederation
   url: https://login.uu.nl/nidp/saml2/metadata
 - group: other
-  title: ''
+  title: Yoda research data management portal
   type: ResearchComputing
   url: https://portal.yoda.uu.nl/
 - group: commercial
@@ -349,23 +359,37 @@ common:
   type: Conformance
   url: conformance/utrecht-domain-standards.yml
 - group: auth
-  title: ''
+  title: security.txt (301 from /.well-known/security.txt)
   type: VulnerabilityDisclosure
   url: https://www.uu.nl/sites/default/files/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/utrecht/terms/utrecht-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/utrecht-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/utrecht/data-license/utrecht-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/utrecht-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/utrechtuniversity/claude-code-template
 created: '2026-06-03'
 description: 'Utrecht University (Universiteit Utrecht) is a public research university in Utrecht, Netherlands, founded in 1636 and a member of the League of European Research Universities. It is one of the few universities in this catalog whose largest machine-readable surface is its OWN engineering rather than a vendor''s: Utrecht authors and operates Yoda, a GPL-3.0 iRODS-based research data management platform (github.com/UtrechtUniversity/yoda-ruleset), and runs it in production at portal.yoda.uu.nl. The Yoda HTTP API is real but not open — every call redirects to SolisID login unless it carries a session cookie or a Yoda data access token — so the OpenAPIs in this repo describe a live institution-operated API that no anonymous client can call. Alongside it the University Library runs a DSpace 9.0 institutional repository whose REST API and OAI-PMH interface are both openly readable at dspace.library.uu.nl, and IT Services operates a SAML 2.0 identity provider registered in the SURFconext
   federation. The research information system is NOT Utrecht''s: research-portal.uu.nl is an Elsevier Pure tenancy (uu.elsevierpure.com), recorded here as a tenant relationship and not as Utrecht''s contract. There is no central developer portal, no api.uu.nl, no public course-catalog or campus API, and no published API terms or rate limits; OSIRIS, the student administration system, returns 403 to unauthenticated clients.'
 examples:
 - key_count: 9
-  name: Utrecht Yoda Datarequest Submit Example
+  name: Utrecht University Yoda Datarequest Submit Example
   slug: utrecht-yoda-datarequest-submit-example
 - key_count: 10
-  name: Utrecht Yoda Folder Submit Example
+  name: Utrecht University Yoda Folder Submit Example
   slug: utrecht-yoda-folder-submit-example
 finops:
 - has_sources: true
   method: generated
-  name: Utrecht Finops
+  name: Utrecht University Finops
   primary_unit: ''
   service_category: Education
   slug: utrecht-finops
@@ -379,10 +403,10 @@ json_schemas:
   property_count: 3
   slug: utrecht-yoda-result
 json_structures:
-- name: Utrecht Yoda Error Structure
+- name: Utrecht University Yoda Error Structure
   property_count: 3
   slug: utrecht-yoda-error-structure
-- name: Utrecht Yoda Result Structure
+- name: Utrecht University Yoda Result Structure
   property_count: 3
   slug: utrecht-yoda-result-structure
 jsonld:
@@ -395,21 +419,21 @@ modified: '2026-10-06'
 name: Utrecht University
 nav: Providers
 network: true
-overview: 'Utrecht University publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Browse API, Data Access Token API, and 21 more. Tagged areas include Education, Higher Education, University, Netherlands, and Europe.
+overview: 'Utrecht University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Admin API, Browse API, Data Access Token API, and 21 more. Tagged areas include Education, Higher Education, University, Netherlands, and Europe.
 
 
   The Utrecht University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Utrecht University''s developer surface includes engineering blog, authentication, GitHub presence, documentation, API reference, support, and 23 more developer resources.'
+  Utrecht University''s developer surface includes engineering blog, authentication, GitHub presence, documentation, API reference, support, and 26 more developer resources.'
 plans:
-- name: Utrecht Plans Pricing
+- name: Utrecht University Plans Pricing
   plan_count: 2
   slug: utrecht-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Utrecht Rate Limits
+  name: Utrecht University Rate Limits
   slug: utrecht-rate-limits
 rules:
 - authorship: generated
@@ -436,22 +460,44 @@ rules:
   slug: utrecht-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 18.4
+      score: 34.3
+      weight: 0.15
+    - against: base
+      contribution: 1.16
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 38.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 57.7
     catalog_earned_first_party: 0.0
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 9.8
-    contract_quality: 52.9
-    developer_ergonomics: 35.7
+    contract_quality: 57.4
+    developer_ergonomics: 41.2
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -463,7 +509,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 39.7
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,9 +523,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -487,15 +533,15 @@ score:
 screenshot: https://apis.io/screenshots/utrecht/utrecht-2026-06-20T200730.png
 security:
 - kind: authentication
-  name: Utrecht Authentication
+  name: Utrecht University Authentication
   slug: utrecht-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Utrecht Domain Security
+  name: Utrecht University Domain Security
   slug: utrecht-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Utrecht Vulnerability Disclosure
+  name: Utrecht University Vulnerability Disclosure
   slug: utrecht-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: utrecht

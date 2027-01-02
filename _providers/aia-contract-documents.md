@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Provides access to AIA Contract Documents platform resources and guides. No machine‑readable API contract was found; documentation is HTML only.
@@ -102,6 +112,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aiacontracts.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/aia-contract-documents/terms/aia-contract-documents-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aia-contract-documents-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aia-contract-documents/privacy/aia-contract-documents-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aia-contract-documents-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aia-contract-documents/eligibility/aia-contract-documents-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aia-contract-documents-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aia-contract-documents/data-license/aia-contract-documents-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aia-contract-documents-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation is provided as HTML pages without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -121,27 +151,38 @@ network: true
 overview: 'AIA Contract Documents is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Contracts, Architecture, and Software.
 
 
-  AIA Contract Documents'' developer surface includes getting-started guide, support, pricing, and 10 more developer resources.'
-random_paper: 21
+  AIA Contract Documents'' developer surface includes getting-started guide, support, pricing, and 14 more developer resources.'
+random_paper: 29
 score:
   band: emerging
-  composite: 14.3
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 19.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.42
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 65.2
+    developer_ergonomics: 16.3
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 19.9
+  previous_composite: 20.2
   provenance:
     conformance: first-party
     mcp: unknown
@@ -150,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -161,7 +202,7 @@ score:
 screenshot: https://apis.io/screenshots/aia-contract-documents/aia-contract-documents-2026-11-03T120443.png
 security:
 - kind: domain-security
-  name: Aia Contract Documents Domain Security
+  name: AIA Contract Documents Domain Security
   slug: aia-contract-documents-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: aia-contract-documents

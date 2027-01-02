@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.uselemma.ai
@@ -79,9 +89,14 @@ collections:
   name: Lemma Platform Artifacts Traces API
   slug: open-uselemma-traces-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/uselemma/security/uselemma-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/uselemma-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/uselemma/capabilities/uselemma-capability-edges.yml
-  title: ''
+  title: Lemma Business Capability Map
   type: CapabilityMap
   url: capabilities/uselemma-capability-edges.yml
 - group: other
@@ -205,6 +220,10 @@ common:
   title: ''
   type: DataModel
   url: data-model/uselemma-data-model.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uselemma/llm-cost-observability
 created: '2026-07-17'
 description: Lemma (uselemma.ai, Forge AI Labs, Inc., Y Combinator Fall 2025) is a production monitoring and observability platform for AI agents. Teams instrument agents with the Lemma tracing SDKs (TypeScript and Python) so every agent execution becomes one trace with LLM generations, tool calls, and app-logic spans as children; Lemma then surfaces silent semantic failures, groups recurring issues with root-cause analysis, sends signed incident webhooks, and exposes the whole surface — projects, traces, issues, and learn-agent artifacts — through the Lemma Platform API and an official remote MCP server so coding agents can pull the exact runs and errors they need and fix issues in place.
 image: https://uselemma.ai/opengraph-image.png
@@ -217,13 +236,13 @@ modified: '2026-07-21'
 name: Lemma
 nav: Providers
 network: true
-overview: 'Lemma publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Issues API, Projects API, and 1 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Observability, and Monitoring.
+overview: 'Lemma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Artifacts API, Issues API, Projects API, and 1 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Observability, and Monitoring.
 
 
   The Lemma catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lemma''s developer surface includes documentation, getting-started guide, engineering blog, changelog, support, authentication, and 21 more developer resources.'
+  Lemma''s developer surface includes documentation, getting-started guide, engineering blog, changelog, support, authentication, and 23 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -240,23 +259,40 @@ rules:
   slug: uselemma-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 15.1
+      score: 15.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.55
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 56.4
-    developer_ergonomics: 61.9
+    contract_quality: 58.2
+    developer_ergonomics: 60.5
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 44.2
+    operational_transparency: 26.2
+  previous_composite: 42.3
   provenance:
     conformance: derived
     contracts:
@@ -271,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -281,15 +317,15 @@ score:
 screenshot: https://apis.io/screenshots/uselemma/uselemma-2026-08-17T082716.png
 security:
 - kind: authentication
-  name: Uselemma Authentication
+  name: Lemma Authentication
   slug: uselemma-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Uselemma Domain Security
+  name: Lemma Domain Security
   slug: uselemma-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Uselemma Trust Center
+  name: Lemma Trust Center
   slug: uselemma-trust-center
   summary_line: trust center published
 skill_count: 3

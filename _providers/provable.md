@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Aurora Connect (Buf) API for the SEC-registered securities-finance ATS — authentication, company/instrument reference, order management (OMS), venue order book, contract requests, contract lifecyc
@@ -145,6 +155,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/provable/terms/provable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/provable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/provable/privacy/provable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/provable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/provable/compliance/provable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/provable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/provable/eligibility/provable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/provable-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/provable/data-license/provable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/provable-data-license.yml
 created: '2026-07-17'
 description: 'Provable Markets is a New York and Amsterdam based financial technology firm operating Aurora, the first new SEC-registered Alternative Trading System (ATS) for securities finance in over a decade. Through Aurora Marketplace and Aurora Trade Manager, Provable delivers front-, middle-, and back-office technology for the securities lending market: automated trade matching, contract lifecycle management (returns, recalls, marks, rate changes), and CCP connectivity via NSCC. Its cloud-native platform exposes open APIs — a Connect/gRPC Aurora API, FIX specifications, and WebSocket/webhook event streams — and it is a FINRA member registered as an SEC ATS with SOC 2 and ISO 27001 certifications.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/provable.png
@@ -159,27 +194,38 @@ overview: 'Provable is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Provable catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Provable''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, and 15 more developer resources.'
+  Provable''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, and 20 more developer resources.'
 random_paper: 19
 score:
   band: thin
-  composite: 35.2
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 20.6
+      score: 38.6
+      weight: 0.15
+    base: 34.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.58
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 24.4
+    developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 35.2
+    operational_transparency: 21.4
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -189,9 +235,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

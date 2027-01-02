@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Feedough provides an RSS feed for its main content stream, allowing developers and readers to consume articles on startup ideas, business models, and entrepreneurship programmatically using standard f
@@ -69,57 +79,72 @@ common:
   type: DomainSecurity
   url: security/feedough-domain-security.yml
 - group: company
-  title: ''
+  title: Feedough
   type: Website
   url: https://www.feedough.com/
 - group: company
-  title: ''
+  title: About Feedough
   type: About
   url: https://www.feedough.com/about-us/
 - group: company
-  title: ''
+  title: Subscribe to Feedough
   type: Newsletter
   url: https://www.feedough.com/subscribe/
 - group: other
-  title: ''
+  title: Partner with Feedough
   type: Advertising
   url: https://www.feedough.com/partner-with-feedough/
 - group: other
-  title: ''
+  title: Feedough RSS Feed
   type: RSSFeed
   url: https://www.feedough.com/feed/
 - group: start
-  title: ''
+  title: Feedough Startup Resources
   type: Portal
   url: https://www.feedough.com/startup-resources/
 - group: company
-  title: ''
+  title: Feedough Startup Daily
   type: Blog
   url: https://www.feedough.com/daily/
 - group: commercial
-  title: ''
+  title: Privacy Policy for Feedough
   type: PrivacyPolicy
   url: https://www.feedough.com/legal/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms of Service for Feedough
   type: TermsOfService
   url: https://www.feedough.com/legal/terms/
 - group: other
-  title: ''
+  title: Cookie Policy for Feedough
   type: CookiePolicy
   url: https://www.feedough.com/legal/cookie-policy/
 - group: other
-  title: ''
+  title: Disclaimer for Feedough
   type: Disclaimer
   url: https://www.feedough.com/disclaimer/
 - group: company
-  title: ''
+  title: Feedough on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/feedough
 - group: other
-  title: ''
+  title: Feedough on X
   type: X
   url: https://x.com/FeedoughCom
+- group: commercial
+  href: https://artifacts.apis.io/feedough/terms/feedough-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feedough-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feedough/privacy/feedough-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feedough-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedough/data-license/feedough-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feedough-data-license.yml
 created: '2026-03-24'
 description: Feedough is a media platform and entrepreneurship resource covering startup ideas, business models, and entrepreneurship. Founded in December 2013 by Aashish Pahwa to bridge the information gap in the startup industry, Feedough explains startup concepts in plain language without the fluff. The platform is ranked among the top twenty startup websites globally and is cited as a resource by institutions including Harvard Business School and the University of Washington.
 finops:
@@ -139,43 +164,55 @@ network: true
 overview: 'Feedough is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Business Models, Entrepreneurship, Media, and Startups.
 
 
-  Feedough''s developer surface includes developer portal, engineering blog, and 15 more developer resources.'
+  Feedough''s developer surface includes developer portal, engineering blog, and 18 more developer resources.'
 plans:
 - name: Feedough Plans Pricing
   plan_count: 3
   slug: feedough-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Feedough Rate Limits
   slug: feedough-rate-limits
 score:
   band: emerging
-  composite: 13.9
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 15.1
+      score: 11.9
+      weight: 0.15
+    base: 16.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.06
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 28.0
     catalog_earned_first_party: 0.0
     catalog_gap: 87.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.7
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 39.3
-    operational_transparency: 7.9
-  previous_composite: 14.8
+    developer_ergonomics: 20.9
+    discoverability: 46.4
+    operational_transparency: 7.1
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

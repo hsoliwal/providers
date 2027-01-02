@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,6 +126,31 @@ common:
   title: ''
   type: Website
   url: https://keld.co/
+- group: commercial
+  href: https://artifacts.apis.io/keld/terms/keld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keld/privacy/keld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keld/compliance/keld-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/keld-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/keld/eligibility/keld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keld-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/keld/data-license/keld-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keld-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -134,33 +169,44 @@ network: true
 overview: 'Keld is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Inference, Marketplace, Model Marketplace, and Enterprise AI.
 
 
-  Keld''s developer surface includes signup flow, engineering blog, getting-started guide, and 14 more developer resources.'
-random_paper: 8
+  Keld''s developer surface includes signup flow, engineering blog, getting-started guide, and 19 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 16.4
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    base: 24.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.84
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 17.0
     catalog_earned_first_party: 0.0
     catalog_gap: 98.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.9
     discoverability: 37.5
-    operational_transparency: 13.2
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.9
+  previous_composite: 25.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -173,10 +219,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -186,7 +232,7 @@ security:
 - kind: domain-security
   name: Keld Domain Security
   slug: keld-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
   name: Keld Trust Center
   slug: keld-trust-center

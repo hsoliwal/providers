@@ -19,33 +19,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
-api_count: 4
+  score: 16.9
+  scored_at: '2026-12-20'
+api_count: 3
 apis:
-- baseURL: https://your-erp-system.com
-  baseurl_source: spec
-  description: API for Picomes MES platform, documented at the developer portal.
-  name: Picomes API
-  slug: picomes-api
 - baseURL: https://your-erp-system.com
   baseurl_source: declared
   description: The Graph API from Picomes — 1 operation(s) for graph.
@@ -61,7 +66,7 @@ apis:
   description: The Uploads API from Picomes — 2 operation(s) for uploads.
   name: Picomes Uploads API
   slug: picomes-uploads-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: commercial
   href: https://artifacts.apis.io/picomes/plans/picomes-plans-pricing.yml
@@ -158,6 +163,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.picomes.com/guide/what-is-modular-mes
+- group: commercial
+  href: https://artifacts.apis.io/picomes/terms/picomes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/picomes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/picomes/privacy/picomes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/picomes-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/picomes/ai-preferences/picomes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/picomes-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/picomes/data-license/picomes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/picomes-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -206,13 +231,13 @@ modified: '2026-10-12'
 name: Picomes
 nav: Providers
 network: true
-overview: 'Picomes is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Graph API, Pico Webhooks API, and 2 more. Tagged areas include Manufacturing, MES, IoT, ErrorProofing, and Software.
+overview: 'Picomes is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Graph API, Pico Webhooks API, and Uploads API. Tagged areas include Manufacturing, MES, IoT, Error Proofing, and Software.
 
 
   The Picomes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Picomes'' developer surface includes changelog, authentication, documentation, pricing, engineering blog, support, getting-started guide, and 14 more developer resources.'
+  Picomes'' developer surface includes changelog, authentication, documentation, pricing, engineering blog, support, getting-started guide, and 18 more developer resources.'
 plans:
 - name: Picomes Plans Pricing
   plan_count: 4
@@ -220,7 +245,7 @@ plans:
 - name: Picomes Price Estimates
   plan_count: 0
   slug: picomes-price-estimates
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -235,24 +260,41 @@ rules:
     warn: 1
   slug: picomes-rules
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 15.1
+      score: 24.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.83
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.8
+    artifact_dirs: 26
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: -0.1
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 23.2
-    developer_ergonomics: 26.2
-    discoverability: 59.8
-    operational_transparency: 21.1
-  previous_composite: 41.0
+    contract_quality: 26.1
+    developer_ergonomics: 39.5
+    discoverability: 69.6
+    operational_transparency: 23.8
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -266,10 +308,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -288,7 +330,7 @@ tags:
 - Manufacturing
 - MES
 - IoT
-- ErrorProofing
+- Error Proofing
 - Software
 website: https://www.picomes.com
 ---

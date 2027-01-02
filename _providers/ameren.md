@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Ameren Illinois Share My Usage API implements the Green Button Connect My Data program, providing authorized third parties access to up to 24 months of historical electric energy usage data for re
@@ -166,6 +176,31 @@ common:
   title: ''
   type: Portal
   url: https://www.ameren.com/partners/account-and-data/share-my-usage
+- group: commercial
+  href: https://artifacts.apis.io/ameren/terms/ameren-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ameren-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ameren/privacy/ameren-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ameren-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ameren/eligibility/ameren-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ameren-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ameren/ai-preferences/ameren-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ameren-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ameren/data-license/ameren-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ameren-data-license.yml
 created: '2026-03-23'
 description: Ameren Corporation is a regulated electric and natural gas utility serving customers in Missouri and Illinois. The company provides reliable energy delivery, smart grid infrastructure, and renewable energy programs. Ameren Illinois implements the Green Button Connect My Data program (Share My Usage) based on the ESPI standard, enabling authorized third parties to access customer energy usage data. Ameren also operates a Renewables Portal for community solar generation owners and participates in grid modernization initiatives.
 features:
@@ -203,7 +238,7 @@ network: true
 overview: 'Ameren is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Utility, Energy, Electric, Natural Gas, and Smart Grid.
 
 
-  Ameren''s developer surface includes authentication, documentation, support, signup flow, developer portal, and 20 more developer resources.'
+  Ameren''s developer surface includes authentication, documentation, support, signup flow, developer portal, and 25 more developer resources.'
 plans:
 - name: Ameren Plans Pricing
   plan_count: 0
@@ -224,7 +259,7 @@ press:
 - date: ''
   title: Ameren Announces 2025 Results, Affirms Guidance for 2026 ...
   url: https://www.amereninvestors.com/investors/financial-releases/financial-releases-details/2026/Ameren-Announces-2025-Results-Affirms-Guidance-for-2026-Earnings-and-Issues-Long-Term-Growth-Guidance/default.aspx
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Ameren Rate Limits
@@ -236,23 +271,34 @@ scopes:
   summary_line: 9 scopes
 score:
   band: thin
-  composite: 26.9
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.39
+      facet: regulatory
+      mean: 13.2
+      score: 35.8
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.22
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 26.9
+    operational_transparency: 14.3
+  previous_composite: 27.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -261,9 +307,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

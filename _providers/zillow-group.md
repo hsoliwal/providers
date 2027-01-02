@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: RESTful JSON API returning Zillow property, rental and foreclosure Zestimates for approximately 100 million US properties. Zillow Group documents it on its own developer portal and routes the referenc
@@ -217,6 +227,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/zillowgroup
+- group: commercial
+  href: https://artifacts.apis.io/zillow-group/terms/zillow-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zillow-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zillow-group/privacy/zillow-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zillow-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zillow-group/eligibility/zillow-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zillow-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zillow-group/ai-preferences/zillow-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zillow-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zillow-group/data-license/zillow-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zillow-group-data-license.yml
 created: '2025-03-01'
 description: Zillow Group is a leading real estate and rental marketplace that aims to make the process of buying, selling, and renting homes more streamlined and efficient. The company offers a wide range of services, including an online platform where users can search for properties, view listings, and connect with real estate agents. Zillow Group also provides tools and resources for homeowners, such as Zestimate, an automated valuation model that estimates the market value of a property.
 finops:
@@ -239,35 +274,46 @@ overview: 'Zillow Group is listed with 18 APIs on the [APIs.io](https://apis.io/
   The Zillow Group catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Zillow Group''s developer surface includes engineering blog, documentation, API reference, authentication, support, and 21 more developer resources.'
+  Zillow Group''s developer surface includes engineering blog, documentation, API reference, authentication, support, and 26 more developer resources.'
 plans:
 - name: Zillow Group Plans Pricing
   plan_count: 0
   slug: zillow-group-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Zillow Group Rate Limits
   slug: zillow-group-rate-limits
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 38.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.39
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 44.2
-    developer_ergonomics: 32.1
+    developer_ergonomics: 32.6
     discoverability: 69.6
-    operational_transparency: 21.1
-  previous_composite: 41.1
+    operational_transparency: 21.4
+  previous_composite: 40.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -276,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

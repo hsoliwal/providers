@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Blast Network Agentic Access
+  name: Blast Agentic Access
   operation_count: 1
   slug: blast-network-agentic-access
   summary_line: 1 operation · 1 acting
@@ -180,7 +190,7 @@ description: Blast is an Ethereum Layer 2 network (OP Stack-derived, post-Pacifi
 finops:
 - has_sources: false
   method: generated
-  name: Blast Network Finops
+  name: Blast Finops
   primary_unit: ''
   service_category: API
   slug: blast-network-finops
@@ -191,7 +201,7 @@ modified: '2026-05-23'
 name: Blast
 nav: Providers
 network: true
-overview: 'Blast publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including JSON-RPC API, and 8 more. Tagged areas include Blockchain, Layer 2, Ethereum, EVM, and Native Yield.
+overview: 'Blast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including JSON-RPC API, and 8 more. Tagged areas include Blockchain, Layer 2, Ethereum, EVM, and Native Yield.
 
 
   The Blast catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,13 +209,13 @@ overview: 'Blast publishes 9 API contracts indexed on the [APIs.io](https://apis
 
   Blast''s developer surface includes documentation, getting-started guide, API reference, engineering blog, GitHub presence, status page, and 15 more developer resources.'
 plans:
-- name: Blast Network Plans Pricing
+- name: Blast Plans Pricing
   plan_count: 1
   slug: blast-network-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 2
-  name: Blast Network Rate Limits
+  name: Blast Rate Limits
   slug: blast-network-rate-limits
 rules:
 - authorship: generated
@@ -222,7 +232,24 @@ rules:
   slug: blast-network-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.95
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -230,19 +257,19 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.1
-    developer_ergonomics: 35.7
+    contract_quality: 50.0
+    developer_ergonomics: 34.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 30.5
+    operational_transparency: 19.0
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 1
@@ -251,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/blast-network/blast-network-2026-06-20T173346.png
 security:
 - kind: domain-security
-  name: Blast Network Domain Security
+  name: Blast Domain Security
   slug: blast-network-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Blast Network Vulnerability Disclosure
+  name: Blast Vulnerability Disclosure
   slug: blast-network-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: blast-network

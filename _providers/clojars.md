@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -114,7 +124,7 @@ common:
   type: IssueTracker
   url: https://github.com/clojars/clojars-web/issues
 - group: commercial
-  title: ''
+  title: EPL-1.0
   type: License
   url: https://github.com/clojars/clojars-web/blob/main/LICENSE
 - group: agent
@@ -200,7 +210,7 @@ modified: '2026-09-16'
 name: Clojars
 nav: Providers
 network: true
-overview: 'Clojars publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Feeds API, Groups API, and 2 more. Tagged areas include Clojure, Package Registry, Artifact Repository, and Open Source.
+overview: 'Clojars publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Artifacts API, Feeds API, Groups API, and 2 more. Tagged areas include Clojure, Package Registry, Artifact Repository, and Open Source.
 
 
   The Clojars catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -211,7 +221,7 @@ plans:
 - name: Free
   plan_count: 0
   slug: free
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 4
   name: Default
@@ -229,24 +239,43 @@ rules:
     warn: 5
   slug: clojars-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 28.7
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: base
+      contribution: -2.9
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 28.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 53.6
-    developer_ergonomics: 21.4
-    discoverability: 58.9
-    operational_transparency: 28.9
-  previous_composite: 28.7
+    contract_quality: 60.1
+    developer_ergonomics: 20.9
+    discoverability: 51.8
+    operational_transparency: 26.2
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 25.4
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

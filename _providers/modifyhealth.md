@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface for the ModifyHealth store. A Universal Commerce Protocol (UCP) service exposed over MCP at https://modifyhealth.com/api/ucp/mcp, serving 13 unauthenticated tools for
@@ -163,6 +173,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://modifyhealth.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/modifyhealth/terms/modifyhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modifyhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modifyhealth/privacy/modifyhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modifyhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modifyhealth/eligibility/modifyhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modifyhealth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/modifyhealth/data-license/modifyhealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modifyhealth-data-license.yml
 created: '2026-08-26'
 description: 'ModifyHealth is a US direct-to-consumer medically tailored meal delivery company that ships fully prepared, dietitian-crafted meal programs nationwide with free shipping. Its programs include Monash University Low FODMAP Certified, Mediterranean, gluten-free, heart-friendly, diabetes-friendly, carb-conscious and GLP-1 support plans, sold to consumers directly and to health plans, employers, case managers and referring clinicians as a food-as-medicine benefit. The storefront runs on Shopify and exposes a real machine surface for agents: a published /llms.txt and /agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and an unauthenticated MCP endpoint at /api/ucp/mcp serving 13 catalog, cart, checkout and order tools. ModifyHealth publishes no developer program, no OpenAPI, and no SDKs.'
 image: https://modifyhealth.com/cdn/shop/files/MOD_Icon_Circle_KO_Green_400px_32x32.png?v=1623949729
@@ -178,40 +208,51 @@ network: true
 overview: 'ModifyHealth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Food and Beverage, Nutrition, Meal Delivery, and Food as Medicine.
 
 
-  ModifyHealth''s developer surface includes documentation, authentication, pricing, engineering blog, support, signup flow, and 19 more developer resources.'
+  ModifyHealth''s developer surface includes documentation, authentication, pricing, engineering blog, support, signup flow, and 23 more developer resources.'
 plans:
-- name: Modifyhealth Plans Pricing
+- name: ModifyHealth Plans Pricing
   plan_count: 0
   slug: modifyhealth-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 1
-  name: Modifyhealth Rate Limits
+  name: ModifyHealth Rate Limits
   slug: modifyhealth-rate-limits
 scopes:
-- name: Modifyhealth Scopes
+- name: ModifyHealth Scopes
   scope_count: 4
   slug: modifyhealth-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.6
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 27.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.57
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 30.6
+    operational_transparency: 19.0
+  previous_composite: 30.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -221,9 +262,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -232,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/modifyhealth/modifyhealth-2026-09-02T150612.png
 security:
 - kind: authentication
-  name: Modifyhealth Authentication
+  name: ModifyHealth Authentication
   slug: modifyhealth-authentication
   summary_line: none/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Modifyhealth Domain Security
+  name: ModifyHealth Domain Security
   slug: modifyhealth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

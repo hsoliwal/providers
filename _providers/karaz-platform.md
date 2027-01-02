@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Early-stage REST API for the Karaz platform exposing Karaz App resources (e.g. gamification Badges) and Karaz Care resources (e.g. Appointments), plus shared chat (WebSocket) events. HTTPS, version-pr
@@ -108,6 +118,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/karaz-platform-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/karaz-platform/terms/karaz-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karaz-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karaz-platform/privacy/karaz-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karaz-platform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karaz-platform/eligibility/karaz-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karaz-platform-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/karaz-platform/data-license/karaz-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/karaz-platform-data-license.yml
 created: '2026-07-17'
 description: Karaz is an AI-driven Electronic Health Record (EHR) platform based in Saudi Arabia that connects healthcare practitioners, patients, insurance providers, and wellness vendors in a unified health-management ecosystem. It provides real-time biometric and continuous-glucose (CGM) monitoring, AI-driven treatment insights, patient and provider mobile apps, analytics and reporting, rewards and community engagement, and a health-vendor marketplace, with integrations across Apple, Abbott, Medtronic, Dexcom, Roche, Google, and Omron. The Karaz developer API (early-stage) exposes Karaz App and Karaz Care resources over HTTPS with Bearer-token authentication. Surfaced as a portfolio company of 500 Global and enriched by the API Evangelist pipeline from public sources.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/karaz-platform.png
@@ -119,24 +149,35 @@ network: true
 overview: 'Karaz Platform is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Electronic Health Records, Health, and Remote Patient Monitoring.
 
 
-  Karaz Platform''s developer surface includes documentation, getting-started guide, authentication, and 11 more developer resources.'
+  Karaz Platform''s developer surface includes documentation, getting-started guide, authentication, and 15 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 25.4
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 12.1
+      score: 17.7
+      weight: 0.15
+    base: 25.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.96
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -147,7 +188,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 25.4
+  previous_composite: 25.9
   provenance:
     conformance: first-party
   regulatory:
@@ -155,9 +196,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +213,7 @@ security:
 - kind: domain-security
   name: Karaz Platform Domain Security
   slug: karaz-platform-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: karaz-platform
 tags:
 - Company

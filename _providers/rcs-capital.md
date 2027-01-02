@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -50,46 +60,46 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/rcs-capital-inc
 - group: company
-  title: ''
+  title: RCS Capital SEC Filing Reference
   type: Website
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001568832&type=&dateb=&owner=include&count=40
 - group: company
-  title: ''
+  title: Cetera Financial Group
   type: Website
   url: https://www.cetera.com
 - group: docs
-  title: ''
+  title: RCS Capital Chapter 11 Case Information
   type: Documentation
   url: https://cases.ra.kroll.com/rcscapital/
 - group: docs
-  title: ''
+  title: Financial Advisor Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-schema/rcs-capital-financial-advisor-schema.json
 - group: docs
-  title: ''
+  title: Broker-Dealer Entity Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-schema/rcs-capital-broker-dealer-schema.json
 - group: design
-  title: ''
+  title: Financial Advisor Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-structure/rcs-capital-financial-advisor-structure.json
 - group: design
-  title: ''
+  title: RCS Capital JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-ld/rcs-capital-context.jsonld
 - group: build
-  title: ''
+  title: Financial Advisor Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/examples/rcs-capital-financial-advisor-example.json
 - group: design
-  title: ''
+  title: RCS Capital Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/vocabulary/rcs-capital-vocabulary.yml
 created: '2025-01-01'
 description: RCS Capital Corporation (RCAP) was a publicly traded holding company focused on the financial services industry, founded by Nicholas Schorsch and taken public in June 2013. The firm owned a diversified group of businesses including independent broker-dealers, investment banking, capital markets, and transaction management services. It assembled Cetera Financial Group to become the second largest network of independent broker-dealers in the United States, with approximately 9,100 financial advisors managing $220 billion in assets under administration for 2.5 million clients. RCS Capital filed for Chapter 11 bankruptcy protection in January 2016, citing $1.39 billion in debts, and emerged in May 2016 as Aretec Group, Inc., the holding company of Cetera Financial Group. No public developer APIs were offered under the RCS Capital brand.
 examples:
 - key_count: 16
-  name: Rcs Capital Financial Advisor Example
+  name: RCS Capital Financial Advisor Example
   slug: rcs-capital-financial-advisor-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rcs-capital.png
 json_schemas:
@@ -100,7 +110,7 @@ json_schemas:
   property_count: 14
   slug: rcs-capital-financial-advisor
 json_structures:
-- name: Rcs Capital Financial Advisor Structure
+- name: RCS Capital Financial Advisor Structure
   property_count: 0
   slug: rcs-capital-financial-advisor-structure
 jsonld:
@@ -136,7 +146,7 @@ press:
 - date: ''
   title: 'Rcs: capital increase from 27 June to 5 July - FIRSTonline'
   url: https://www.firstonline.info/en/rcs-capital-increase-from-27-June-to-5-July/
-random_paper: 3
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -169,14 +179,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +196,7 @@ score:
 screenshot: https://apis.io/screenshots/rcs-capital/rcs-capital-2026-06-20T192624.png
 security:
 - kind: domain-security
-  name: Rcs Capital Domain Security
+  name: RCS Capital Domain Security
   slug: rcs-capital-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: rcs-capital

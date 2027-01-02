@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -224,7 +234,7 @@ common:
   url: https://www.abrigo.com/feed/
 - group: other
   href: https://artifacts.apis.io/fincura/capabilities/fincura-capability-edges.yml
-  title: ''
+  title: Fincura Business Capability Map
   type: CapabilityMap
   url: capabilities/fincura-capability-edges.yml
 - group: other
@@ -309,7 +319,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/fincura/arazzo/fincura-spread-and-analyze.yml
-  title: ''
+  title: Spread a borrower financial statement and run DSCR analysis
   type: Arazzo
   url: arazzo/fincura-spread-and-analyze.yml
 - group: build
@@ -332,14 +342,14 @@ modified: '2026-10-06'
 name: Fincura
 nav: Providers
 network: true
-overview: 'Fincura publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api-Key API, Borrowers API, DscrAnalysis API, and 17 more. Tagged areas include Financial Services, Lending, Credit Analysis, Financial Spreading, and Banking.
+overview: 'Fincura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Api-Key API, Borrowers API, DscrAnalysis API, and 17 more. Tagged areas include Financial Services, Lending, Credit Analysis, Financial Spreading, and Banking.
 
 
   The Fincura catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Fincura''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -355,22 +365,39 @@ rules:
   slug: fincura-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 16.6
+      score: 12.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.04
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 51.1
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 32.4
   provenance:
     agentic_access: derived
@@ -387,13 +414,13 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fincura/fincura-2026-07-25T214509.png
 security:
 - kind: authentication

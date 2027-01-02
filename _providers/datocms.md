@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Datocms Agentic Access
+  name: DatoCMS Agentic Access
   operation_count: 15
   slug: datocms-agentic-access
   summary_line: 15 operations · 7 acting
@@ -154,7 +164,7 @@ common:
   url: finops/datocms-finops.yml
 - group: other
   href: https://artifacts.apis.io/datocms/capabilities/datocms-capability-edges.yml
-  title: ''
+  title: DatoCMS Business Capability Map
   type: CapabilityMap
   url: capabilities/datocms-capability-edges.yml
 - group: build
@@ -182,7 +192,7 @@ common:
   type: Authentication
   url: authentication/datocms-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datocms/agent-skills
 - group: company
@@ -240,12 +250,28 @@ common:
   title: ''
   type: Rules
   url: rules/datocms-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datocms.com/marketplace
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datocms/plugins
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.datocms.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://datocms.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
 description: DatoCMS is a headless content management system that enables users to create, manage, and deliver digital content across websites, mobile apps, and other digital experiences. The platform exposes a JSON:API-based Content Management API for content and schema, and a CDN-fronted GraphQL Content Delivery API for read-heavy client applications.
 finops:
 - has_sources: true
   method: derived
-  name: Datocms Finops
+  name: DatoCMS Finops
   primary_unit: subscription
   service_category: ''
   slug: datocms-finops
@@ -269,24 +295,24 @@ modified: '2026-05-19'
 name: DatoCMS
 nav: Providers
 network: true
-overview: 'DatoCMS publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Environments API, Fields API, Item Types API, and 5 more. Tagged areas include CMS, Content Delivery, Content Management, GraphQL, and Headless CMS.
+overview: 'DatoCMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Environments API, Fields API, Item Types API, and 5 more. Tagged areas include CMS, Content Delivery, Content Management, GraphQL, and Headless CMS.
 
 
   The DatoCMS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  DatoCMS''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, GitHub presence, support, and 16 more developer resources.'
+  DatoCMS''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, GitHub presence, support, and 20 more developer resources.'
 plans:
-- name: Datocms Plans Pricing
+- name: DatoCMS Plans Pricing
   plan_count: 4
   slug: datocms-plans-pricing
-- name: Datocms Price Estimates
+- name: DatoCMS Price Estimates
   plan_count: 0
   slug: datocms-price-estimates
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 5
-  name: Datocms Rate Limits
+  name: DatoCMS Rate Limits
   slug: datocms-rate-limits
 rules:
 - authorship: generated
@@ -314,23 +340,40 @@ rules:
   slug: datocms-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 55.0
-    developer_ergonomics: 36.2
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 47.7
+    contract_quality: 61.8
+    developer_ergonomics: 35.3
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     contracts:
@@ -343,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -353,15 +396,15 @@ score:
 screenshot: https://apis.io/screenshots/datocms/datocms-2026-06-20T175706.png
 security:
 - kind: authentication
-  name: Datocms Authentication
+  name: DatoCMS Authentication
   slug: datocms-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Datocms Domain Security
+  name: DatoCMS Domain Security
   slug: datocms-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Datocms Vulnerability Disclosure
+  name: DatoCMS Vulnerability Disclosure
   slug: datocms-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 12

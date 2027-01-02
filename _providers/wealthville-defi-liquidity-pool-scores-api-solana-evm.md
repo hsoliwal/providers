@@ -16,44 +16,57 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://wealthville.net/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Scores API from WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) — 2 operation(s) for scores.
   name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Scores API
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-scores-api
 - baseURL: https://wealthville.net/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Signals API from WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) — 2 operation(s) for signals.
   name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Signals API
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-signals-api
 - baseURL: https://wealthville.net/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Track Record API from WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) — 1 operation(s) for track record.
   name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Track Record API
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-track-record-api
@@ -199,17 +212,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://wealthville.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/wealthville-defi-liquidity-pool-scores-api-solana-evm/terms/wealthville-defi-liquidity-pool-scores-api-solana-evm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wealthville-defi-liquidity-pool-scores-api-solana-evm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wealthville-defi-liquidity-pool-scores-api-solana-evm/privacy/wealthville-defi-liquidity-pool-scores-api-solana-evm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wealthville-defi-liquidity-pool-scores-api-solana-evm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wealthville-defi-liquidity-pool-scores-api-solana-evm/eligibility/wealthville-defi-liquidity-pool-scores-api-solana-evm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wealthville-defi-liquidity-pool-scores-api-solana-evm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wealthville-defi-liquidity-pool-scores-api-solana-evm/ai-preferences/wealthville-defi-liquidity-pool-scores-api-solana-evm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wealthville-defi-liquidity-pool-scores-api-solana-evm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wealthville-defi-liquidity-pool-scores-api-solana-evm/data-license/wealthville-defi-liquidity-pool-scores-api-solana-evm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wealthville-defi-liquidity-pool-scores-api-solana-evm-data-license.yml
 created: '2026-07-27'
 description: WealthVille provides a public, keyless REST API and agent-native surfaces for DeFi liquidity-pool scoring and signals across Solana and EVM chains. It exposes a composite Wealthville Score (0-100) with Enter/Hold/Exit verdicts, per-protocol confidence, Solana sub-scores (Risk, Scout, Farmer), an outcome-labeled track record, and a signals feed. Coverage includes Solana (Meteora, Orca, Raydium) and EVM chains (Ethereum, Arbitrum, Base, Optimism, Polygon, BNB Chain). The API is anonymous by default at 60 requests/min per IP, CORS-open, and read-only — every published operation is a GET. Alongside the REST contract WealthVille publishes an OpenAPI 3.0.3 document at the API host root, an llms.txt, a hosted Streamable-HTTP MCP server with four ungated tools, and a first-party MIT-licensed connector family (MCP server, ElizaOS plugin, Solana Agent Kit plugin, MCPB bundle, Gemini extension) plus its own Agent Skill.
 examples:
 - key_count: 3
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Scores Top
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Scores Top
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-scores-top
 - key_count: 4
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Signals Feed
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Signals Feed
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-signals-feed
 - key_count: 7
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Track Record
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Track Record
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-track-record
 image: https://raw.githubusercontent.com/amitesh-m/wealthville-integrations/main/assets/logo.png
 layout: provider
@@ -221,17 +259,17 @@ modified: '2026-08-09'
 name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM)
 nav: Providers
 network: true
-overview: 'WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Scores API, Signals API, and Track Record API. Tagged areas include DeFi, Liquidity Pools, Blockchain Analytics, Solana, and EVM.
+overview: 'WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Scores API, Signals API, and Track Record API. Tagged areas include DeFi, Liquidity Pools, Blockchain Analytics, Solana, and EVM.
 
 
   The WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM)''s developer surface includes authentication, API reference, support, engineering blog, pricing, and 23 more developer resources.'
-random_paper: 19
+  WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM)''s developer surface includes authentication, API reference, support, engineering blog, pricing, and 28 more developer resources.'
+random_paper: 35
 rate_limits:
 - limit_count: 2
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Rate Limits
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Rate Limits
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-rate-limits
 rules:
 - authorship: generated
@@ -248,23 +286,34 @@ rules:
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-rules
 score:
   band: developing
-  composite: 48.7
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 49.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 56.2
-    developer_ergonomics: 59.5
-    discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 47.4
+    contract_quality: 62.2
+    developer_ergonomics: 58.1
+    discoverability: 81.7
+    operational_transparency: 33.3
+  previous_composite: 51.8
   provenance:
     conformance: derived
     contracts:
@@ -279,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -290,15 +339,15 @@ score:
 screenshot: https://apis.io/screenshots/wealthville-defi-liquidity-pool-scores-api-solana-evm/wealthville-defi-liquidity-pool-scores-api-solana-evm-2026-08-17T082848.png
 security:
 - kind: authentication
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Authentication
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Authentication
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Domain Security
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Domain Security
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wealthville Defi Liquidity Pool Scores Api Solana Evm Vulnerability Disclosure
+  name: WealthVille — DeFi Liquidity Pool Scores API (Solana & EVM) Vulnerability Disclosure
   slug: wealthville-defi-liquidity-pool-scores-api-solana-evm-vulnerability-disclosure
   summary_line: contact published
 skill_count: 1

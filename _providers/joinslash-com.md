@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
-  name: Joinslash Com Agentic Access
+  name: Slash Agentic Access
   operation_count: 124
   slug: joinslash-com-agentic-access
   summary_line: 124 operations · 53 acting
@@ -178,6 +188,7 @@ apis:
   slug: joinslash-com-task-api
 - baseURL: https://api.slash.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tokens API from Slash — 1 operation(s) for tokens.
   name: Slash Tokens API
   slug: joinslash-com-tokens-api
@@ -208,15 +219,21 @@ apis:
   slug: joinslash-com-webhook-api
 - baseURL: https://api.slash.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The .well Known API from Slash — 2 operation(s) for .well known.
   name: Slash .well Known API
   slug: joinslash-com-well-known-api
-artifact_total: 40
+artifact_total: 41
 asyncapis:
 - description: ''
   name: Joinslash Com Webhooks
   slug: joinslash-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/joinslash-com/capabilities/joinslash-com-capability-edges.yml
+  title: Slash Business Capability Map
+  type: CapabilityMap
+  url: capabilities/joinslash-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/joinslash-com/agentic-access/joinslash-com-agentic-access.yml
   title: ''
@@ -387,8 +404,29 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/slashfi
+- group: other
+  href: https://artifacts.apis.io/joinslash-com/privacy/joinslash-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/joinslash-com-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.slash.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.slash.com/.well-known/skills/index.json
 created: '2026-10-25'
 description: Slash provides a modern business banking platform offering corporate cards, treasury services, stablecoin payments, and global payments API. Founded to simplify financial operations for enterprises, Slash supports multi‑entity accounting, expense management, and working capital solutions. Backed by a $100M Series C round, the company serves e‑commerce, agencies, healthcare, and Web3 sectors, handling over $30 bn yearly payment volume. The platform emphasizes low fees, transparent pricing, and developer-friendly APIs for payments, invoicing, and analytics.
+finops:
+- has_sources: true
+  method: derived
+  name: Slash Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: joinslash-com-finops
+  template: false
 image: https://www.slash.com/images/social-previews/index.jpg
 jsonld:
 - class_count: 120
@@ -400,15 +438,15 @@ modified: '2026-10-25'
 name: Slash
 nav: Providers
 network: true
-overview: 'Slash publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent Requests API, Analytics API, and 29 more. Tagged areas include Fintech, Payments, Banking, and Enterprise.
+overview: 'Slash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account API, Agent Requests API, Analytics API, and 29 more. Tagged areas include Fintech, Payments, Banking, and Enterprise.
 
 
   The Slash catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Slash''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
+  Slash''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
-- name: Joinslash Com Plans Pricing
+- name: Slash Plans Pricing
   plan_count: 2
   slug: joinslash-com-plans-pricing
 random_paper: 15
@@ -426,24 +464,41 @@ rules:
     warn: 4
   slug: joinslash-com-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 20.4
+      score: 25.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.06
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 56.8
+    artifact_dirs: 32
+    catalog_earned: 59.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 58.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.2
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 64.0
-    developer_ergonomics: 51.2
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 53.1
+    contract_quality: 65.9
+    developer_ergonomics: 62.1
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -458,9 +513,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -468,15 +523,15 @@ score:
 screenshot: https://apis.io/screenshots/joinslash-com/joinslash-com-2026-11-03T134224.png
 security:
 - kind: authentication
-  name: Joinslash Com Authentication
+  name: Slash Authentication
   slug: joinslash-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Joinslash Com Domain Security
+  name: Slash Domain Security
   slug: joinslash-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Joinslash Com Vulnerability Disclosure
+  name: Slash Vulnerability Disclosure
   slug: joinslash-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: joinslash-com

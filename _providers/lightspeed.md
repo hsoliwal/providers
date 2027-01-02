@@ -19,37 +19,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 171
+- acting_count: 133
   human_in_the_loop: 0
-  name: Lightspeed Agentic Access
-  operation_count: 383
+  name: Lightspeed Commerce Agentic Access
+  operation_count: 292
   slug: lightspeed-agentic-access
-  summary_line: 383 operations · 171 acting
+  summary_line: 292 operations · 133 acting
 api_count: 3
 apis:
 - description: REST API for Lightspeed Retail R-Series (formerly Vend) providing access to sales, inventory, customers, products, and reporting data for retail point-of-sale systems.
@@ -64,6 +74,12 @@ apis:
 - description: REST API for Lightspeed Restaurant O-Series, the Kounta hospitality point-of-sale platform Lightspeed acquired in 2019 and sells as O-Series. Exposes sites, registers, products, categories, orders, cu
   name: Lightspeed Restaurant O-Series (Kounta) API
   slug: restaurant-o-series
+- description: REST API for the Lightspeed Restaurant L-Series cloud point-of-sale. Ported from the retired lightspeed-pos duplicate profile (2026-11-14); documentation only, no contract harvested yet.
+  name: Lightspeed Restaurant L-Series API
+  slug: restaurant-l-series
+- description: REST API for Lightspeed Restaurant G-Series, formerly Gastrofix. Ported from the retired lightspeed-pos duplicate profile (2026-11-14). The developer hub links G-Series docs at api.gastrofix.com, whic
+  name: Lightspeed Restaurant G-Series (Gastrofix) API
+  slug: restaurant-g-series
 - description: Partner REST API for Lightspeed Golf, the Chronogolf tee-sheet and golf course management platform Lightspeed acquired in 2019. Covers organizations, courses, tee times, green fees, reservations and c
   name: Lightspeed Golf (Chronogolf) Partner API
   slug: golf-g-series
@@ -1189,7 +1205,7 @@ apis:
     question: How do I register my own service URL as a remote business rule?
   phrasing_ops: 12
   slug: lightspeed-workflows-api
-artifact_total: 259
+artifact_total: 261
 asyncapis:
 - description: ''
   name: Lightspeed Webhooks
@@ -1236,7 +1252,7 @@ common:
   url: https://www.lightspeedhq.com/news/
 - group: other
   href: https://artifacts.apis.io/lightspeed/capabilities/lightspeed-capability-edges.yml
-  title: ''
+  title: Lightspeed Commerce Business Capability Map
   type: CapabilityMap
   url: capabilities/lightspeed-capability-edges.yml
 - group: auth
@@ -1472,12 +1488,41 @@ common:
   title: ''
   type: Postman
   url: https://developers.lightspeedhq.com/ecom/introduction/images/Lightspeed_eCom.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/lightspeed/terms/lightspeed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightspeed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightspeed/privacy/lightspeed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightspeed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightspeed/compliance/lightspeed-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightspeed-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightspeed/eligibility/lightspeed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightspeed-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightspeed/data-license/lightspeed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightspeed-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.lightspeedhq.com/blog/feed/
 created: '2026-06-13'
 description: Omnichannel commerce platform with REST APIs for retail and restaurant POS, inventory management, loyalty programs, and e-commerce integrations. Lightspeed serves retailers and restaurateurs with cloud-based point-of-sale systems, enabling custom integrations through APIs for sales, inventory, customers, orders, payments, and loyalty programs across multiple product lines including Retail X-Series, Retail R-Series, Restaurant K-Series, and eCom.
 finops:
 - has_sources: true
   method: derived
-  name: Lightspeed Finops
+  name: Lightspeed Commerce Finops
   primary_unit: subscription
   service_category: ''
   slug: lightspeed-finops
@@ -2047,24 +2092,24 @@ modified: '2026-09-16'
 name: Lightspeed Commerce
 nav: Providers
 network: true
-overview: 'Lightspeed Commerce publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lightspeed eCom API, Audit API, Brands API, and 55 more. Tagged areas include Commerce, Point-of-Sale, Retail, Restaurant, and Inventory.
+overview: 'Lightspeed Commerce publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Lightspeed eCom API, Audit API, Brands API, and 57 more. Tagged areas include Commerce, Point-of-Sale, Retail, Restaurant, and Inventory.
 
 
   The Lightspeed Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lightspeed Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, signup flow, sandbox, and 52 more developer resources.'
+  Lightspeed Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, signup flow, sandbox, and 58 more developer resources.'
 plans:
-- name: Lightspeed Plans Pricing
+- name: Lightspeed Commerce Plans Pricing
   plan_count: 6
   slug: lightspeed-plans-pricing
-- name: Lightspeed Price Estimates
+- name: Lightspeed Commerce Price Estimates
   plan_count: 0
   slug: lightspeed-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 6
-  name: Lightspeed Rate Limits
+  name: Lightspeed Commerce Rate Limits
   slug: lightspeed-rate-limits
 rules:
 - authorship: generated
@@ -2080,28 +2125,45 @@ rules:
     warn: 2
   slug: lightspeed-rules
 scopes:
-- name: Lightspeed Scopes
+- name: Lightspeed Commerce Scopes
   scope_count: 90
   slug: lightspeed-scopes
   summary_line: 90 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 86.5
+  composite: 84.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.24
+      facet: regulatory
+      mean: 19.5
+      score: 47.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 77.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.69
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 92.8
+    artifact_dirs: 47
+    catalog_earned: 87.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 22.3
+    catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 22.0
-    contract_quality: 79.4
-    developer_ergonomics: 85.1
-    discoverability: 80.8
-    operational_transparency: 92.1
+    contract_quality: 80.1
+    developer_ergonomics: 85.5
+    discoverability: 73.3
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2109,7 +2171,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 85.5
+  previous_composite: 84.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2125,9 +2187,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2135,19 +2197,19 @@ score:
 screenshot: https://apis.io/screenshots/lightspeed/lightspeed-2026-06-20T184527.png
 security:
 - kind: authentication
-  name: Lightspeed Authentication
+  name: Lightspeed Commerce Authentication
   slug: lightspeed-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Lightspeed Domain Security
+  name: Lightspeed Commerce Domain Security
   slug: lightspeed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lightspeed Vulnerability Disclosure
+  name: Lightspeed Commerce Vulnerability Disclosure
   slug: lightspeed-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Lightspeed Trust Center
+  name: Lightspeed Commerce Trust Center
   slug: lightspeed-trust-center
   summary_line: PCI DSS, SOC 2, SOC 3, GDPR
 skill_count: 4

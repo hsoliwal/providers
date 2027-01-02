@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 0
@@ -97,8 +107,13 @@ apis:
   description: The Open API API from Track — 1 operation(s) for open api.
   name: Track Open API
   slug: track-open-api-api
-artifact_total: 22
+artifact_total: 51
 common:
+- group: other
+  href: https://artifacts.apis.io/track/capabilities/track-capability-edges.yml
+  title: Track Business Capability Map
+  type: CapabilityMap
+  url: capabilities/track-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/track/agentic-access/track-agentic-access.yml
   title: ''
@@ -167,24 +182,111 @@ created: '2026-10-29'
 description: 'Track Royalties Inc. (brand: Track) provides a global banking, accounting, and payment infrastructure tailored for the music industry. It enables artists, labels, and rights holders to manage royalty collections, automate payouts, and gain real‑time financial insights across streaming platforms and other revenue sources. The platform aims to simplify complex royalty workflows, offering APIs for integration with music services, fintech partners, and enterprise systems, while ensuring compliance with industry standards and supporting scalable, secure transactions worldwide.'
 image: https://framerusercontent.com/images/oZje8yQQ8PZLn8jW3K6rBwcc.png?width=381&height=81
 json_schemas:
+- name: AgreementAcceptance
+  property_count: 2
+  slug: track-agreement-acceptance
+- name: CatalogPreview
+  property_count: 12
+  slug: track-catalog-preview
 - name: ContractDetails
   property_count: 36
   slug: track-contract-details
+- name: ContributorDetailsWithRelations
+  property_count: 22
+  slug: track-contributor-details-with-relations
+- name: Expense
+  property_count: 22
+  slug: track-expense
+- name: ImportBatch
+  property_count: 14
+  slug: track-import-batch
+- name: ImportBatchUpload
+  property_count: 11
+  slug: track-import-batch-upload
+- name: ImportItemResolutionUpdate
+  property_count: 7
+  slug: track-import-item-resolution-update
+- name: LabelDetails
+  property_count: 22
+  slug: track-label-details
+- name: Label
+  property_count: 21
+  slug: track-label
+- name: OnboardingCreate
+  property_count: 3
+  slug: track-onboarding-create
+- name: OnboardingList
+  property_count: 4
+  slug: track-onboarding-list
+- name: Onboarding
+  property_count: 7
+  slug: track-onboarding
+- name: PaginatedAccountList
+  property_count: 4
+  slug: track-paginated-account-list
+- name: PaginatedExpenseList
+  property_count: 4
+  slug: track-paginated-expense-list
+- name: PaginatedImportBatchList
+  property_count: 4
+  slug: track-paginated-import-batch-list
+- name: PaginatedJournalEntryList
+  property_count: 4
+  slug: track-paginated-journal-entry-list
+- name: PartyDetails
+  property_count: 20
+  slug: track-party-details
+- name: Party
+  property_count: 14
+  slug: track-party
 - name: PatchedContract
   property_count: 31
   slug: track-patched-contract
+- name: PatchedExpense
+  property_count: 22
+  slug: track-patched-expense
+- name: PatchedImportItemResolutionUpdate
+  property_count: 7
+  slug: track-patched-import-item-resolution-update
+- name: PatchedLabelDetails
+  property_count: 22
+  slug: track-patched-label-details
+- name: PatchedPartyDetails
+  property_count: 20
+  slug: track-patched-party-details
+- name: PatchedReleaseDetails
+  property_count: 17
+  slug: track-patched-release-details
 - name: PatchedRevenueStatement
   property_count: 32
   slug: track-patched-revenue-statement
 - name: PortalRoyaltyStatement
   property_count: 21
   slug: track-portal-royalty-statement
+- name: ReleaseDetails
+  property_count: 17
+  slug: track-release-details
+- name: ReleaseFullDetails
+  property_count: 24
+  slug: track-release-full-details
+- name: Release
+  property_count: 18
+  slug: track-release
 - name: RevenueStatement
   property_count: 32
   slug: track-revenue-statement
 - name: RoyaltyStatement
   property_count: 22
   slug: track-royalty-statement
+- name: SoundRecording
+  property_count: 16
+  slug: track-sound-recording
+- name: VerificationProgress
+  property_count: 11
+  slug: track-verification-progress
+- name: VerificationSession
+  property_count: 3
+  slug: track-verification-session
 jsonld:
 - class_count: 120
   name: Track Context
@@ -195,14 +297,14 @@ modified: '2026-10-29'
 name: Track
 nav: Providers
 network: true
-overview: 'Track publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Catalogue API, Contracts API, and 7 more. Tagged areas include Music, Fintech, Royalties, Payments, and Banking.
+overview: 'Track publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Catalogue API, Contracts API, and 7 more. Tagged areas include Music, Fintech, Royalties, Payments, and Banking.
 
 
   The Track catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Track''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 5
+  Track''s developer surface includes authentication and 13 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -218,20 +320,37 @@ rules:
   slug: track-rules
 score:
   band: emerging
-  composite: 25.1
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.54
+      facet: regulatory
+      mean: 20.4
+      score: 10.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.8
-    developer_ergonomics: 18.3
+    contract_quality: 61.5
+    developer_ergonomics: 17.9
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -240,7 +359,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.1
+  previous_composite: 25.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -256,9 +375,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -272,7 +391,7 @@ security:
 - kind: domain-security
   name: Track Domain Security
   slug: track-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: list-labels

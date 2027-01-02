@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Custosa runtime data‑control plane
@@ -146,10 +156,21 @@ overview: 'Custosa is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Custosa''s developer surface includes documentation, getting-started guide, support, and 15 more developer resources.'
-random_paper: 6
+random_paper: 14
 score:
-  band: thin
-  composite: 26.7
+  band: emerging
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 12.1
+      score: 21.1
+      weight: 0.15
+    base: 23.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.86
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -157,13 +178,15 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 15.8
+    developer_ergonomics: 25.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -172,26 +195,27 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Custosa Com Domain Security
+  name: Custosa Domain Security
   slug: custosa-com-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Custosa Com Vulnerability Disclosure
+  name: Custosa Vulnerability Disclosure
   slug: custosa-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Custosa Com Trust Center
+  name: Custosa Trust Center
   slug: custosa-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP
+  summary_line: SOC 2, ISO 27001, HIPAA
 slug: custosa-com
 tags:
 - Artificial Intelligence

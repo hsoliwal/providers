@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -45,7 +55,7 @@ common:
   type: IssueTracker
   url: https://github.com/Overworldai/world_engine/issues
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/Overworldai/world_engine/blob/main/LICENSE
 - group: auth
@@ -100,6 +110,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/over-llms.txt
+- group: other
+  href: https://artifacts.apis.io/over/privacy/over-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/over-privacy-policy.yml
 created: '2026-07-17'
 description: Overworld is an open-science AI research lab building interactive world models - AI-generated video environments that respond in real time to text prompts and controller input at game-level framerates. Its open-source World Engine is a Python inference library that loads Waypoint world models and LoRA adapters from HuggingFace to generate playable, promptable worlds locally or in the browser. Founded by Louis Castricato (CEO) and Shahbuland Matiana (Head of Mathematical Research), both formerly of CarperAI and Stability AI, the team operates openly and publishes its infrastructure as public open-source repositories. Overworld does not currently expose a hosted REST API; its primary developer artifact is the first-party world_engine Python SDK.
 image: https://over.world/favicon/icon1.png
@@ -111,38 +126,55 @@ network: true
 overview: 'Over is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, World Models, Generative AI, and Video Generation.
 
 
-  Over''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 10 more developer resources.'
-random_paper: 12
+  Over''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 11 more developer resources.'
+random_paper: 4
 score:
-  band: emerging
-  composite: 12.7
+  band: minimal
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: base
+      contribution: -1.29
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 12.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.75
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 20.9
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 12.7
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

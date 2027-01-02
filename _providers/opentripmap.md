@@ -15,58 +15,68 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Opentripmap Agentic Access
+  name: OpenTripMap Agentic Access
   operation_count: 5
   slug: opentripmap-agentic-access
   summary_line: 5 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.opentripmap.com/0.1
   baseurl_source: declared
-  description: The Geographic coordinates of populated place API from OpenTripMap — 1 operation(s) for geographic coordinates of populated place.
-  name: OpenTripMap Geographic coordinates of populated place API
-  slug: opentripmap-geographic-coordinates-of-populated-place-api
-- baseURL: https://api.opentripmap.com/0.1
-  baseurl_source: declared
-  description: The Object properties API from OpenTripMap — 1 operation(s) for object properties.
+  description: The Object properties API from OpenTripMap, for object properties.
   name: OpenTripMap Object properties API
   slug: opentripmap-object-properties-api
 - baseURL: https://api.opentripmap.com/0.1
   baseurl_source: declared
-  description: The Objects list API from OpenTripMap — 3 operation(s) for objects list.
+  description: The Objects list API from OpenTripMap, for objects list.
   name: OpenTripMap Objects list API
   slug: opentripmap-objects-list-api
-artifact_total: 24
+- baseURL: https://api.opentripmap.com/0.1
+  baseurl_source: declared
+  description: The Geographic coordinates of populated place API from OpenTripMap, for geographic coordinates of populated place.
+  name: OpenTripMap Geographic coordinates of populated place API
+  slug: opentripmap-geographic-coordinates-of-populated-place-api
+artifact_total: 31
 collections:
 - collection_type: open
   name: OpenTripMap Geographic coordinates of populated place API
@@ -78,6 +88,55 @@ collections:
   name: OpenTripMap Geographic coordinates of populated place Objects list API
   slug: open-opentripmap-objects-list-api
 common:
+- group: design
+  href: https://artifacts.apis.io/opentripmap/rules/opentripmap-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opentripmap-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opentripmap/rules/opentripmap-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/opentripmap-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/opentripmap/json-ld/opentripmap-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/opentripmap-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/opentripmap/vocabulary/opentripmap-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/opentripmap-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/opentripmap/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/opentripmap/data-model/opentripmap-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/opentripmap-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/opentripmap/errors/opentripmap-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/opentripmap-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/opentripmap/conformance/opentripmap-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/opentripmap-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/opentripmap/hosts/opentripmap-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/opentripmap-hosts.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.opentripmap.com/
 - group: agent
   href: https://artifacts.apis.io/opentripmap/agentic-access/opentripmap-agentic-access.yml
   title: ''
@@ -155,7 +214,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Opentripmap Finops
+  name: OpenTripMap Finops
   primary_unit: ''
   service_category: ''
   slug: opentripmap-finops
@@ -174,6 +233,21 @@ json_schemas:
 - name: Geoname
   property_count: 7
   slug: geoname
+- name: FeatureCollection
+  property_count: 2
+  slug: opentripmap-feature-collection
+- name: Geoname
+  property_count: 7
+  slug: opentripmap-geoname
+- name: Places
+  property_count: 17
+  slug: opentripmap-places
+- name: SimpleFeature
+  property_count: 7
+  slug: opentripmap-simple-feature
+- name: SimpleSuggestFeature
+  property_count: 8
+  slug: opentripmap-simple-suggest-feature
 - name: Places
   property_count: 17
   slug: places
@@ -193,21 +267,21 @@ modified: '2026-06-13'
 name: OpenTripMap
 nav: Providers
 network: true
-overview: 'OpenTripMap publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Geographic coordinates of populated place API, Object properties API, and Objects list API. Tagged areas include Travel, Points of Interest, POI, Tourism, and Maps.
+overview: 'OpenTripMap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Object properties API, Objects list API, and Geographic coordinates of populated place API. Tagged areas include Travel, Points of Interest, POI, Tourism, and Maps.
 
 
-  The OpenTripMap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenTripMap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenTripMap''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
+  OpenTripMap''s developer surface includes authentication, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: Opentripmap Plans Pricing
+- name: OpenTripMap Plans Pricing
   plan_count: 4
   slug: opentripmap-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
-- limit_count: 0
-  name: Opentripmap Rate Limits
+- limit_count: 4
+  name: OpenTripMap Rate Limits
   slug: opentripmap-rate-limits
 rules:
 - authorship: generated
@@ -221,40 +295,66 @@ rules:
     info: 1
     warn: 4
   slug: opentripmap-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: OpenTripMap API Rules
+  rule_count: 49
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 1
+  slug: opentripmap-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 40.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.9
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 51.3
+    artifact_dirs: 28
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 57.1
-    developer_ergonomics: 23.8
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 71.9
+    developer_ergonomics: 34.3
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 32.2
+    operational_transparency: 26.2
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -263,13 +363,17 @@ score:
 screenshot: https://apis.io/screenshots/opentripmap/opentripmap-2026-06-20T191049.png
 security:
 - kind: authentication
-  name: Opentripmap Authentication
+  name: OpenTripMap Authentication
   slug: opentripmap-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opentripmap Domain Security
+  name: OpenTripMap Domain Security
   slug: opentripmap-domain-security
   summary_line: TLSv1.2
+skill_count: 1
+skills:
+- name: get-place-by-xid
+  slug: opentripmap-get-place-by-xid
 slug: opentripmap
 tags:
 - Travel

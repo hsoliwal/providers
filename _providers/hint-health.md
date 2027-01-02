@@ -18,37 +18,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 87
+- acting_count: 126
   human_in_the_loop: 0
   name: Hint Health Agentic Access
-  operation_count: 153
+  operation_count: 218
   slug: hint-health-agentic-access
-  summary_line: 153 operations · 87 acting
+  summary_line: 218 operations · 126 acting
 api_count: 2
 apis:
 - baseURL: https://api.hint.com
@@ -1400,7 +1410,7 @@ common:
   url: overlays/hint-health-webhookendpoint-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/hint-health/capabilities/hint-health-capability-edges.yml
-  title: ''
+  title: Hint Health Business Capability Map
   type: CapabilityMap
   url: capabilities/hint-health-capability-edges.yml
 - group: agent
@@ -1581,6 +1591,40 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hint-health-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hint-health/terms/hint-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hint-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hint-health/privacy/hint-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hint-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hint-health/compliance/hint-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hint-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hint-health/eligibility/hint-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hint-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hint-health/ai-preferences/hint-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hint-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hint-health/data-license/hint-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hint-health-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/hinthealth/marketplace-skill
 created: '2026-06-13'
 description: Hint Health is the leading direct primary care (DPC) technology platform, powering thousands of DPC practices with software for membership management, automated billing, clinical workflows, and provider networks. The Hint REST API provides programmatic access to clinic operations including patient enrollment, membership billing, practice configuration, clinical data management, charges, invoices, webhooks, and OAuth-based partner integrations.
 examples:
@@ -3093,13 +3137,13 @@ modified: '2026-08-15'
 name: Hint Health
 nav: Providers
 network: true
-overview: 'Hint Health publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountAccessToken API, Affiliate API, AffiliateBill API, and 64 more. Tagged areas include Direct Primary Care, DPC, Healthcare, Membership Management, and Patient Enrollment.
+overview: 'Hint Health publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including AccountAccessToken API, Affiliate API, AffiliateBill API, and 64 more. Tagged areas include Direct Primary Care, DPC, Healthcare, Membership Management, and Patient Enrollment.
 
 
   The Hint Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hint Health''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 49 more developer resources.'
+  Hint Health''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 56 more developer resources.'
 plans:
 - name: Hint Health Plans Pricing
   plan_count: 4
@@ -3107,7 +3151,7 @@ plans:
 - name: Hint Health Price Estimates
   plan_count: 0
   slug: hint-health-price-estimates
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Hint Health Rate Limits
@@ -3138,23 +3182,40 @@ rules:
   slug: hint-health-rules
 score:
   band: exemplar
-  composite: 78.3
+  composite: 75.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.74
+      facet: regulatory
+      mean: 12.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.0
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: -2.4
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
     contract_quality: 71.2
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 75.1
+    operational_transparency: 61.9
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3170,13 +3231,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/hint-health/hint-health-2026-06-20T182747.png
 security:
 - kind: authentication

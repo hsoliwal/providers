@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Instrumentl's authenticated remote Model Context Protocol (MCP) server, exposing the grant-management platform to AI agents. Access is gated by OAuth 2.0 (authorization code + PKCE, dynamic client reg
@@ -140,6 +150,31 @@ common:
   title: ''
   type: Website
   url: https://instrumentl.com
+- group: commercial
+  href: https://artifacts.apis.io/instrumentl/terms/instrumentl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instrumentl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instrumentl/privacy/instrumentl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instrumentl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instrumentl/eligibility/instrumentl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instrumentl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/instrumentl/ai-preferences/instrumentl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/instrumentl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/instrumentl/data-license/instrumentl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instrumentl-data-license.yml
 created: '2026-07-17'
 description: Instrumentl is the all-in-one grant management platform for nonprofits and grant-writing consultants, helping 5,500+ organizations discover, apply for, and manage grants across the full funding lifecycle. Its Discover capability uses AI-powered matching across 35,000+ active grant opportunities; Apply provides AI-assisted proposal drafting trained on an organization's own winning proposals and funder insights; and Manage handles post-award administration, spend-down tracking, compliance monitoring, and deadline management. Instrumentl maintains a grants database and a 450,000+ funder Foundation Directory built from IRS Form 990 filings, and exposes an authenticated remote MCP server (mcp.instrumentl.com) for agent access.
 image: https://static-assets.instrumentl.com/assets/open-graph-image-7aeb77fce8b2e99a998345583d30006a4f24546304a720cb2a2c7c97372f6212.png
@@ -155,7 +190,7 @@ network: true
 overview: 'Instrumentl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Grants, Non-Profit, Fundraising, and Grant Management.
 
 
-  Instrumentl''s developer surface includes authentication, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  Instrumentl''s developer surface includes authentication, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
 random_paper: 21
 scopes:
 - name: Instrumentl Scopes
@@ -163,24 +198,35 @@ scopes:
   slug: instrumentl-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    base: 24.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.63
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 25.3
+    operational_transparency: 21.4
+  previous_composite: 27.3
   provenance:
     mcp: first-party
   regulatory:
@@ -188,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -205,7 +251,7 @@ security:
 - kind: domain-security
   name: Instrumentl Domain Security
   slug: instrumentl-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Instrumentl Vulnerability Disclosure
   slug: instrumentl-vulnerability-disclosure

@@ -17,33 +17,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -210,6 +220,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/cybrary-completions-export-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/cybrary/terms/cybrary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybrary-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybrary/data-license/cybrary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cybrary-data-license.yml
 created: '2026-08-04'
 description: Cybrary is a cybersecurity and IT skills-development platform used by individuals and enterprise teams for hands-on training, certification preparation and workforce upskilling. The catalog spans certification prep paths (Security+, CISSP, CISA, CISM, CCSP, CCNA, AWS security tracks), role-based career paths (SOC analyst, penetration tester, security engineer, incident handler, network engineer), skill paths, virtual labs, assessments and security awareness training. Cybrary for Teams adds administrative surfaces for enterprise customers — SAML 2.0 single sign-on with Okta, OneLogin and Microsoft Entra ID, SCIM 2.0 automated user provisioning with a per-tenant base URL and bearer token, bulk user upload, goals and custom career paths. Its one publicly documented API is the Completions Export Integration, an OAuth 2.0 client-credentials REST API that returns daily course, lab, assessment and career-path completion events as xAPI (Experience API) statements for ingestion into
   a customer LMS, HRIS or reporting warehouse.
@@ -233,7 +253,7 @@ overview: 'Cybrary publishes 1 API contract indexed on the [APIs.io](https://api
   The Cybrary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cybrary''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Cybrary''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Cybrary Plans Pricing
   plan_count: 5
@@ -241,7 +261,7 @@ plans:
 - name: Cybrary Price Estimates
   plan_count: 0
   slug: cybrary-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Cybrary Rate Limits
@@ -266,23 +286,34 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 49.4
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.6
+      facet: regulatory
+      mean: 18.4
+      score: 42.4
+      weight: 0.15
+    base: 44.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.98
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 15.5
-    developer_ergonomics: 49.4
+    contract_quality: 17.4
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 49.4
+    operational_transparency: 33.3
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -298,9 +329,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -315,7 +346,7 @@ security:
 - kind: domain-security
   name: Cybrary Domain Security
   slug: cybrary-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Cybrary Vulnerability Disclosure
   slug: cybrary-vulnerability-disclosure

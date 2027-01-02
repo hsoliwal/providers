@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Software Engineering Daily provides RSS podcast feeds for its main episode stream as well as topic-specific feeds. These standard podcast RSS feeds are compatible with all major podcast clients includ
@@ -79,7 +89,7 @@ common:
   type: ContributionGuide
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api/blob/master/LICENSE
 - group: auth
@@ -88,61 +98,66 @@ common:
   type: DomainSecurity
   url: security/software-engineering-daily-domain-security.yml
 - group: company
-  title: ''
+  title: Software Engineering Daily Website
   type: Website
   url: https://softwareengineeringdaily.com/
 - group: company
-  title: ''
+  title: About Software Engineering Daily
   type: About
   url: https://softwareengineeringdaily.com/about/
 - group: commercial
-  title: ''
+  title: Premium Membership
   type: Pricing
   url: https://softwareengineeringdaily.com/premium/
 - group: other
-  title: ''
+  title: Main Podcast RSS Feed
   type: RSSFeed
   url: https://softwareengineeringdaily.com/feed/podcast/
 - group: other
-  title: ''
+  title: Topic RSS Feeds
   type: RSSFeeds
   url: https://softwareengineeringdaily.com/2017/07/05/new-topic-feeds/
 - group: build
-  title: ''
+  title: Backend API Repository
   type: GitHubRepository
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api
 - group: docs
-  title: ''
+  title: API Getting Started Guide
   type: Documentation
   url: https://softwareengineeringdaily.github.io/Backend/gettingstarted/
 - group: other
-  title: ''
+  title: Software Engineering Daily on Apple Podcasts
   type: Podcast
   url: https://podcasts.apple.com/podcast/software-engineering-daily/id1019576853
 - group: other
-  title: ''
+  title: Software Engineering Daily on Spotify
   type: Podcast
   url: https://open.spotify.com/show/6UCtBYL29hwhw4YbTdX83N
 - group: other
-  title: ''
+  title: Software Engineering Daily on X
   type: X
   url: https://twitter.com/software_daily
 - group: company
-  title: ''
+  title: Software Engineering Daily on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/software-engineering-daily
 - group: build
-  title: ''
+  title: Software Engineering Daily on GitHub
   type: GitHubOrganization
   url: https://github.com/softwareengineeringdaily
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://softwareengineeringdaily.com/tos/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://softwareengineeringdaily.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/software-engineering-daily/privacy/software-engineering-daily-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/software-engineering-daily-privacy-policy.yml
 created: '2026-03-24'
 description: Software Engineering Daily is a podcast and media platform dedicated to covering software engineering topics through daily technical interviews and discussions. Founded by Jeff Meyerson in 2015, the platform publishes episodes five days a week featuring conversations with software engineers, startup founders, and technology leaders on topics ranging from distributed systems, cloud computing, databases, and programming languages to AI, machine learning, and the business of software. The platform also offers a membership program for premium content and provides open-source backend and mobile apps for community development.
 examples:
@@ -182,7 +197,7 @@ overview: 'Software Engineering Daily is listed with 3 APIs on the [APIs.io](htt
   The Software Engineering Daily catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Software Engineering Daily''s developer surface includes pricing, documentation, and 20 more developer resources.'
+  Software Engineering Daily''s developer surface includes pricing, documentation, and 21 more developer resources.'
 plans:
 - name: Software Engineering Daily Plans Pricing
   plan_count: 3
@@ -205,10 +220,26 @@ rules:
     warn: 3
   slug: software-engineering-daily-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.8
+  band: emerging
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    - against: base
+      contribution: 2.62
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 23.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.14
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -216,24 +247,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 10.7
-    developer_ergonomics: 9.5
-    discoverability: 62.5
-    operational_transparency: 28.9
+    contract_quality: 12.7
+    developer_ergonomics: 9.3
+    discoverability: 69.6
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 26.8
+  previous_composite: 26.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

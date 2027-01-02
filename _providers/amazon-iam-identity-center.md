@@ -1,19 +1,17 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -22,96 +20,319 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 44
+- acting_count: 79
   human_in_the_loop: 4
-  name: Amazon Iam Identity Center Agentic Access
-  operation_count: 56
+  name: Amazon IAM Identity Center Agentic Access
+  operation_count: 105
   slug: amazon-iam-identity-center-agentic-access
-  summary_line: 56 operations · 44 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 105 operations · 79 acting · 4 human-in-the-loop
+api_count: 12
 apis:
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The AWS Single Sign On Admin API from Amazon IAM Identity Center — 37 operation(s) for aws single sign on admin.
   name: Amazon IAM Identity Center AWS Single Sign On Admin API
+  phrasing_intents:
+  - id: AttachCustomerManagedPolicyReferenceToPermissionSet
+    intent: Attach a customer-managed policy to a permission set
+    question: How do I attach a customer-managed IAM policy to a permission set?
+  - id: DetachCustomerManagedPolicyReferenceFromPermissionSet
+    intent: Detach a customer-managed policy from a permission set
+    question: How do I detach a customer-managed policy from a permission set?
+  - id: ListCustomerManagedPolicyReferencesInPermissionSet
+    intent: List customer-managed policies on a permission set
+    question: Which customer-managed policies are attached to a permission set?
+  - id: AttachManagedPolicyToPermissionSet
+    intent: Attach an AWS managed policy to a permission set
+    question: How do I attach an AWS managed policy to a permission set in IAM Identity Center?
+  - id: DetachManagedPolicyFromPermissionSet
+    intent: Detach an AWS managed policy from a permission set
+    question: How do I detach an AWS managed policy from a permission set?
+  - id: ListManagedPoliciesInPermissionSet
+    intent: List AWS managed policies on a permission set
+    question: Which AWS managed policies are attached to a permission set?
+  - id: CreateAccountAssignment
+    intent: Assign a principal to an AWS account with a permission set
+    question: How do I give a user or group access to an AWS account?
+  - id: DeleteAccountAssignment
+    intent: Revoke a principal's access to an AWS account
+    question: How do I revoke a user's access to an AWS account?
+  phrasing_ops: 37
   slug: amazon-iam-identity-center-aws-single-sign-on-admin-api
-- baseURL: https://sso.amazonaws.com
+- baseURL: https://identitystore.{region}.amazonaws.com
   baseurl_source: declared
   description: The AWS SSO Identity Store API from Amazon IAM Identity Center — 19 operation(s) for aws sso identity store.
   name: Amazon IAM Identity Center AWS SSO Identity Store API
+  phrasing_intents:
+  - id: IsMemberInGroups
+    intent: Check if a user is in several groups
+    question: Is a given user a member of every one of these groups?
+  - id: GetGroupMembershipId
+    intent: Get a user's membership ID in a group
+    question: What is the membership ID for a user in a group?
+  - id: ListGroupMembershipsForMember
+    intent: List a user's group memberships
+    question: Which groups is a user a member of?
+  - id: CreateGroupMembership
+    intent: Add a user to a group
+    question: How do I add a user to a group in the identity store?
+  - id: DescribeGroupMembership
+    intent: Get a group membership
+    question: What group membership does a membership ID refer to?
+  - id: DeleteGroupMembership
+    intent: Remove a user from a group
+    question: How do I remove a user from a group?
+  - id: ListGroupMemberships
+    intent: List who belongs to an identity store group
+    question: Who are the members of a group in my identity store?
+  - id: GetGroupId
+    intent: Look up a group by an alternate identifier
+    question: How do I find a group's ID from its name or email?
+  phrasing_ops: 19
   slug: amazon-iam-identity-center-aws-sso-identity-store-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Access Scope API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application access scope.
   name: Amazon IAM Identity Center Iam Identity Center Application Access Scope API
+  phrasing_intents:
+  - id: PutApplicationAccessScope
+    intent: Add or update authorized targets for an app access scope
+    question: How do I restrict an application access scope to certain targets?
+  - id: GetApplicationAccessScope
+    intent: Get the authorized targets of an app access scope
+    question: Which targets is a given access scope authorized for on an application?
+  - id: DeleteApplicationAccessScope
+    intent: Delete an access scope from an application
+    question: How do I remove an access scope from an application?
+  - id: ListApplicationAccessScopes
+    intent: List an application's access scopes and targets
+    question: Which access scopes exist on an application and who do they cover?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-access-scope-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application API from Amazon IAM Identity Center — 5 operation(s) for iam identity center application.
   name: Amazon IAM Identity Center Iam Identity Center Application API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an OAuth 2.0 customer managed app
+    question: How do I register an OAuth 2.0 customer managed application in IAM Identity Center?
+  - id: DeleteApplication
+    intent: Remove an application association
+    question: How do I disconnect an application from IAM Identity Center?
+  - id: DescribeApplication
+    intent: Get an application's details
+    question: What are the details of a customer managed application in IAM Identity Center?
+  - id: ListApplications
+    intent: List applications in an instance
+    question: Which applications are associated with my IAM Identity Center instance?
+  - id: UpdateApplication
+    intent: Update an application's properties
+    question: How do I rename an existing application?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-application-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Assignment API from Amazon IAM Identity Center — 5 operation(s) for iam identity center application assignment.
   name: Amazon IAM Identity Center Iam Identity Center Application Assignment API
+  phrasing_intents:
+  - id: CreateApplicationAssignment
+    intent: Grant a user or group access to an application
+    question: How do I give a user direct access to an application in IAM Identity Center?
+  - id: DeleteApplicationAssignment
+    intent: Revoke a user's or group's application access
+    question: How do I remove a user's direct access to an application?
+  - id: DescribeApplicationAssignment
+    intent: Check a direct assignment to an application
+    question: Does a user have a direct assignment to an application?
+  - id: ListApplicationAssignments
+    intent: List users assigned to an application
+    question: Which users have been assigned to a given application?
+  - id: ListApplicationAssignmentsForPrincipal
+    intent: List applications a principal is assigned to
+    question: Which applications is a user or group assigned to?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-application-assignment-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Authentication Method API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application authentication method.
   name: Amazon IAM Identity Center Iam Identity Center Application Authentication Method API
+  phrasing_intents:
+  - id: PutApplicationAuthenticationMethod
+    intent: Add or update an application's authentication method
+    question: How do I add SAML SSO to an application?
+  - id: GetApplicationAuthenticationMethod
+    intent: Get an application's authentication method
+    question: Which authentication method is an application using?
+  - id: DeleteApplicationAuthenticationMethod
+    intent: Remove an application's authentication method
+    question: How do I remove SSO from an application?
+  - id: ListApplicationAuthenticationMethods
+    intent: List an application's authentication methods
+    question: Which authentication methods does an application support?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-authentication-method-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Grant API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application grant.
   name: Amazon IAM Identity Center Iam Identity Center Application Grant API
+  phrasing_intents:
+  - id: PutApplicationGrant
+    intent: Create an application grant
+    question: How do I let my application request tokens through IAM Identity Center?
+  - id: GetApplicationGrant
+    intent: Get an application grant
+    question: What grant type is set on my application?
+  - id: DeleteApplicationGrant
+    intent: Delete an application grant
+    question: How do I revoke a grant from an application?
+  - id: ListApplicationGrants
+    intent: List an application's grants
+    question: Which grants are configured on my application?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-grant-api
-- baseURL: https://sso.amazonaws.com
+- baseURL: https://identitystore.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Identity Store API from Amazon IAM Identity Center — 3 operation(s) for iam identity center identity store.
   name: Amazon IAM Identity Center Iam Identity Center Identity Store API
+  phrasing_intents:
+  - id: DescribeIdentityStore
+    intent: Get an identity store's details
+    question: What network configuration does my identity store use?
+  - id: UpdateIdentityStore
+    intent: Update an identity store's network settings
+    question: Can I change the network configuration of an identity store?
+  - id: ListIdentityStores
+    intent: List identity stores I can access
+    question: Which identity stores do I have access to?
+  phrasing_ops: 3
   slug: amazon-iam-identity-center-identity-store-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Instance API from Amazon IAM Identity Center — 4 operation(s) for iam identity center instance.
   name: Amazon IAM Identity Center Iam Identity Center Instance API
+  phrasing_intents:
+  - id: CreateInstance
+    intent: Create an IAM Identity Center instance
+    question: How do I set up IAM Identity Center for a standalone account?
+  - id: DeleteInstance
+    intent: Delete an IAM Identity Center instance
+    question: How do I remove IAM Identity Center from my account?
+  - id: DescribeInstance
+    intent: Describe an IAM Identity Center instance
+    question: Is my IAM Identity Center instance active?
+  - id: ListInstances
+    intent: List IAM Identity Center instances
+    question: Which IAM Identity Center instances exist in my account?
+  - id: UpdateInstance
+    intent: Update an IAM Identity Center instance
+    question: How do I change the encryption configuration of my IAM Identity Center instance?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-instance-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Operations API from Amazon IAM Identity Center — 11 operation(s) for iam identity center operations.
   name: Amazon IAM Identity Center Iam Identity Center Operations API
+  phrasing_intents:
+  - id: ProvisionPermissionSet
+    intent: Provision a permission set to an account
+    question: How do I grant a permission set to an AWS account through IAM Identity Center?
+  - id: IsMemberInGroups
+    intent: Check if a user is in several groups
+    question: Is a given user a member of all the groups I list?
+  - id: GetRoleCredentials
+    intent: Get short-term credentials for a role
+    question: How do I get temporary credentials for a role assigned to a user?
+  - id: ListAccountRoles
+    intent: List roles assigned to a user
+    question: Which IAM roles has a user been assigned in a given account?
+  - id: ListAccounts
+    intent: List accounts assigned to a user
+    question: Which AWS accounts has a user been assigned access to?
+  - id: Logout
+    intent: Sign out and clear SSO tokens
+    question: How do I sign out of IAM Identity Center and clear cached tokens?
+  - id: ListAccountAssignmentsForPrincipal
+    intent: List accounts a principal can access
+    question: Which AWS accounts does a given principal have access to?
+  - id: DescribeApplicationProvider
+    intent: Describe an application provider
+    question: What details are stored for an application provider?
+  phrasing_ops: 17
   slug: amazon-iam-identity-center-operations-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Region API from Amazon IAM Identity Center — 4 operation(s) for iam identity center region.
   name: Amazon IAM Identity Center Iam Identity Center Region API
+  phrasing_intents:
+  - id: AddRegion
+    intent: Add a region to IAM Identity Center
+    question: How do I replicate my IAM Identity Center instance into a new region?
+  - id: DescribeRegion
+    intent: Describe a region on IAM Identity Center
+    question: What is the status of a region I added to IAM Identity Center?
+  - id: ListRegions
+    intent: List enabled regions on IAM Identity Center
+    question: Which regions are enabled on my IAM Identity Center instance?
+  - id: RemoveRegion
+    intent: Remove a region from IAM Identity Center
+    question: How do I remove an additional region from IAM Identity Center?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-region-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Trusted Token Issuer API from Amazon IAM Identity Center — 5 operation(s) for iam identity center trusted token issuer.
   name: Amazon IAM Identity Center Iam Identity Center Trusted Token Issuer API
+  phrasing_intents:
+  - id: CreateTrustedTokenIssuer
+    intent: Create a trusted token issuer
+    question: How do I connect an external identity provider as a trusted token issuer?
+  - id: DeleteTrustedTokenIssuer
+    intent: Delete a trusted token issuer
+    question: What happens to users when I delete a trusted token issuer?
+  - id: DescribeTrustedTokenIssuer
+    intent: Describe a trusted token issuer
+    question: What issuer URL and attribute mappings does a trusted token issuer use?
+  - id: ListTrustedTokenIssuers
+    intent: List trusted token issuers
+    question: Which external identity providers are trusted in my instance?
+  - id: UpdateTrustedTokenIssuer
+    intent: Update a trusted token issuer
+    question: Can I rename a trusted token issuer or change its attribute mappings?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-trusted-token-issuer-api
-artifact_total: 652
+artifact_total: 729
 collections:
 - collection_type: postman
   name: 'AWS SSO Identity Store #X Amz Target=AWSIdentityStore.CreateGroup #X Amz Target=AWSIdentityStore.CreateGroup #X Amz Target=AWSIdentityStore.CreateGroup API'
@@ -450,11 +671,117 @@ collections:
   name: 'AWS SSO Identity Store #X Amz Target=AWSIdentityStore.CreateGroup #X Amz Target=AWSIdentityStore.CreateGroup #X Amz Target=SWBExternalService.UpdatePermissionSet API'
   slug: open-amazon-iam-identity-center-x-amz-target-swbexternalservice-updatepermissionset-api
 common:
-- group: commercial
-  href: https://artifacts.apis.io/amazon-iam-identity-center/plans/amazon-iam-identity-center-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/rules/amazon-iam-identity-center-spectral-rules.yml
   title: ''
-  type: Plans
-  url: plans/amazon-iam-identity-center-plans-pricing.yml
+  type: Spectral
+  url: rules/amazon-iam-identity-center-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/rules/amazon-iam-identity-center-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iam-identity-center-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/rules/amazon-iam-identity-center-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iam-identity-center-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/vocabulary/amazon-iam-identity-center-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iam-identity-center-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/data-model/amazon-iam-identity-center-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iam-identity-center-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-identity-center/cli/amazon-iam-identity-center-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iam-identity-center-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-iam-identity-center/changelog/amazon-iam-identity-center-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-iam-identity-center-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/conventions/amazon-iam-identity-center-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-iam-identity-center-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/conventions/amazon-iam-identity-center-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iam-identity-center-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/lifecycle/amazon-iam-identity-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iam-identity-center-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/errors/amazon-iam-identity-center-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iam-identity-center-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-identity-center/conformance/amazon-iam-identity-center-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iam-identity-center-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iam-identity-center/llms/amazon-iam-identity-center-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iam-identity-center-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iam-identity-center/well-known/amazon-iam-identity-center-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iam-identity-center-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iam-identity-center/well-known/amazon-iam-identity-center-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iam-identity-center-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-identity-center/hosts/amazon-iam-identity-center-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iam-identity-center-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-identity-center/vendors/amazon-iam-identity-center-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iam-identity-center-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-identity-center/packages/amazon-iam-identity-center-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iam-identity-center-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-identity-center/packages/amazon-iam-identity-center-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iam-identity-center-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-iam-identity-center/rate-limits/amazon-iam-identity-center-rate-limits.yml
   title: ''
@@ -467,7 +794,7 @@ common:
   url: finops/amazon-iam-identity-center-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-iam-identity-center/capabilities/amazon-iam-identity-center-capability-edges.yml
-  title: ''
+  title: Amazon IAM Identity Center Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-iam-identity-center-capability-edges.yml
 - group: build
@@ -566,6 +893,35 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iam-identity-center-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iam-identity-center/terms/amazon-iam-identity-center-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iam-identity-center-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-identity-center/privacy/amazon-iam-identity-center-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iam-identity-center-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-identity-center/compliance/amazon-iam-identity-center-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iam-identity-center-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-identity-center/eligibility/amazon-iam-identity-center-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iam-identity-center-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-iam-identity-center/ai-preferences/amazon-iam-identity-center-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-iam-identity-center-ai-preferences.yml
 created: '2026-03-16'
 description: AWS IAM Identity Center (successor to AWS Single Sign-On) is where you create, or connect, your workforce identities in AWS once and manage access centrally across your AWS organization. You can create user identities directly in IAM Identity Center, or bring them from Microsoft Active Directory, and then use IAM Identity Center to manage user access to AWS accounts and business applications with single sign-on.
 examples:
@@ -1080,13 +1436,238 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Amazon Iam Identity Center Finops
+  name: Amazon IAM Identity Center Finops
   primary_unit: request
   service_category: API
   slug: amazon-iam-identity-center-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iam-identity-center.png
+integrations:
+- description: Sync users and groups from Active Directory for SSO and access management.
+  name: Microsoft Active Directory
+- description: Connect Okta as an external identity provider using SAML 2.0 and SCIM.
+  name: Okta
+- description: Federate with Azure AD for identity synchronization and SSO.
+  name: Azure Active Directory
+- description: Manage access across all accounts in an AWS Organization from a single SSO configuration.
+  name: AWS Organizations
 json_schemas:
+- name: AddRegionRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-add-region-request
+- name: CreateAccountAssignmentRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-create-account-assignment-request
+- name: CreateApplicationAssignmentRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-create-application-assignment-request
+- name: CreateApplicationRequest
+  property_count: 8
+  slug: amazon-iam-identity-center-create-application-request
+- name: CreateApplicationResponse
+  property_count: 3
+  slug: amazon-iam-identity-center-create-application-response
+- name: CreateInstanceRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-create-instance-request
+- name: CreateInstanceResponse
+  property_count: 1
+  slug: amazon-iam-identity-center-create-instance-response
+- name: CreatePermissionSetRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-create-permission-set-request
+- name: CreateTokenRequest
+  property_count: 9
+  slug: amazon-iam-identity-center-create-token-request
+- name: CreateTokenResponse
+  property_count: 5
+  slug: amazon-iam-identity-center-create-token-response
+- name: CreateTokenWithIAMRequest
+  property_count: 11
+  slug: amazon-iam-identity-center-create-token-with-iamrequest
+- name: CreateTokenWithIAMResponse
+  property_count: 8
+  slug: amazon-iam-identity-center-create-token-with-iamresponse
+- name: CreateTrustedTokenIssuerRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-create-trusted-token-issuer-request
+- name: CreateUserRequest
+  property_count: 19
+  slug: amazon-iam-identity-center-create-user-request
+- name: DeleteAccountAssignmentRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-delete-account-assignment-request
+- name: DeleteApplicationAccessScopeRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-delete-application-access-scope-request
+- name: DeleteApplicationAuthenticationMethodRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-delete-application-authentication-method-request
+- name: DeleteApplicationGrantRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-delete-application-grant-request
+- name: DescribeApplicationAssignmentRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-describe-application-assignment-request
+- name: DescribeApplicationAssignmentResponse
+  property_count: 3
+  slug: amazon-iam-identity-center-describe-application-assignment-response
+- name: DescribeApplicationResponse
+  property_count: 11
+  slug: amazon-iam-identity-center-describe-application-response
+- name: DescribeGroupResponse
+  property_count: 11
+  slug: amazon-iam-identity-center-describe-group-response
+- name: DescribeIdentityStoreRequest
+  property_count: 1
+  slug: amazon-iam-identity-center-describe-identity-store-request
+- name: DescribeIdentityStoreResponse
+  property_count: 3
+  slug: amazon-iam-identity-center-describe-identity-store-response
+- name: DescribeInstanceResponse
+  property_count: 12
+  slug: amazon-iam-identity-center-describe-instance-response
+- name: DescribeRegionRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-describe-region-request
+- name: DescribeRegionResponse
+  property_count: 4
+  slug: amazon-iam-identity-center-describe-region-response
+- name: DescribeTrustedTokenIssuerRequest
+  property_count: 1
+  slug: amazon-iam-identity-center-describe-trusted-token-issuer-request
+- name: DescribeTrustedTokenIssuerResponse
+  property_count: 4
+  slug: amazon-iam-identity-center-describe-trusted-token-issuer-response
+- name: DescribeUserResponse
+  property_count: 28
+  slug: amazon-iam-identity-center-describe-user-response
+- name: GetApplicationAccessScopeRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-get-application-access-scope-request
+- name: GetApplicationAccessScopeResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-get-application-access-scope-response
+- name: GetApplicationAuthenticationMethodRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-get-application-authentication-method-request
+- name: GetApplicationAuthenticationMethodResponse
+  property_count: 1
+  slug: amazon-iam-identity-center-get-application-authentication-method-response
+- name: GetApplicationGrantRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-get-application-grant-request
+- name: GetApplicationGrantResponse
+  property_count: 1
+  slug: amazon-iam-identity-center-get-application-grant-response
+- name: ListAccountAssignmentsForPrincipalRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-list-account-assignments-for-principal-request
+- name: ListAccountAssignmentsRequest
+  property_count: 5
+  slug: amazon-iam-identity-center-list-account-assignments-request
+- name: ListAccountsForProvisionedPermissionSetRequest
+  property_count: 5
+  slug: amazon-iam-identity-center-list-accounts-for-provisioned-permission-set-request
+- name: ListApplicationAccessScopesRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-list-application-access-scopes-request
+- name: ListApplicationAccessScopesResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-access-scopes-response
+- name: ListApplicationAssignmentsForPrincipalRequest
+  property_count: 6
+  slug: amazon-iam-identity-center-list-application-assignments-for-principal-request
+- name: ListApplicationAssignmentsForPrincipalResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-assignments-for-principal-response
+- name: ListApplicationAssignmentsRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-list-application-assignments-request
+- name: ListApplicationAuthenticationMethodsRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-authentication-methods-request
+- name: ListApplicationAuthenticationMethodsResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-authentication-methods-response
+- name: ListApplicationGrantsRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-grants-request
+- name: ListApplicationGrantsResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-application-grants-response
+- name: ListApplicationsRequest
+  property_count: 4
+  slug: amazon-iam-identity-center-list-applications-request
+- name: ListApplicationsResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-applications-response
+- name: ListIdentityStoresRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-list-identity-stores-request
+- name: ListIdentityStoresResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-identity-stores-response
+- name: ListInstancesRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-list-instances-request
+- name: ListInstancesResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-instances-response
+- name: ListPermissionSetsProvisionedToAccountRequest
+  property_count: 5
+  slug: amazon-iam-identity-center-list-permission-sets-provisioned-to-account-request
+- name: ListRegionsRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-list-regions-request
+- name: ListRegionsResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-regions-response
+- name: ListTrustedTokenIssuersRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-list-trusted-token-issuers-request
+- name: ListTrustedTokenIssuersResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-list-trusted-token-issuers-response
+- name: ListUsersRequest
+  property_count: 5
+  slug: amazon-iam-identity-center-list-users-request
+- name: PutApplicationAccessScopeRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-put-application-access-scope-request
+- name: PutApplicationAuthenticationMethodRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-put-application-authentication-method-request
+- name: PutApplicationGrantRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-put-application-grant-request
+- name: RegisterClientRequest
+  property_count: 7
+  slug: amazon-iam-identity-center-register-client-request
+- name: RemoveRegionRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-remove-region-request
+- name: UpdateApplicationRequest
+  property_count: 5
+  slug: amazon-iam-identity-center-update-application-request
+- name: UpdateGroupRequest
+  property_count: 4
+  slug: amazon-iam-identity-center-update-group-request
+- name: UpdateIdentityStoreRequest
+  property_count: 2
+  slug: amazon-iam-identity-center-update-identity-store-request
+- name: UpdateIdentityStoreResponse
+  property_count: 2
+  slug: amazon-iam-identity-center-update-identity-store-response
+- name: UpdateInstanceRequest
+  property_count: 4
+  slug: amazon-iam-identity-center-update-instance-request
+- name: UpdateTrustedTokenIssuerRequest
+  property_count: 3
+  slug: amazon-iam-identity-center-update-trusted-token-issuer-request
+- name: UpdateUserRequest
+  property_count: 4
+  slug: amazon-iam-identity-center-update-user-request
 - name: Address
   property_count: 8
   slug: identitystore-address
@@ -2124,21 +2705,21 @@ modified: '2026-05-19'
 name: Amazon IAM Identity Center
 nav: Providers
 network: true
-overview: 'Amazon IAM Identity Center publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS Single Sign On Admin API, AWS SSO Identity Store API, Iam Identity Center Application Access Scope API, and 9 more. Tagged areas include Access Control, Authentication, Amazon Web Services, Identity and Access Management, and SSO.
+overview: 'Amazon IAM Identity Center is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including AWS Single Sign On Admin API, AWS SSO Identity Store API, Iam Identity Center Application Access Scope API, and 9 more. Tagged areas include Access Control, Authentication, Amazon Web Services, Identity and Access Management, and SSO.
 
 
-  The Amazon IAM Identity Center catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IAM Identity Center catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IAM Identity Center''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon IAM Identity Center''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
-- name: Amazon Iam Identity Center Plans Pricing
-  plan_count: 3
+- name: Amazon IAM Identity Center Plans Pricing
+  plan_count: 0
   slug: amazon-iam-identity-center-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
-- limit_count: 5
-  name: Amazon Iam Identity Center Rate Limits
+- limit_count: 9
+  name: Amazon IAM Identity Center Rate Limits
   slug: amazon-iam-identity-center-rate-limits
 rules:
 - authorship: generated
@@ -2153,6 +2734,18 @@ rules:
     warn: 4
   slug: amazon-iam-identity-center-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Amazon IAM Identity Center API Rules
+  rule_count: 67
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 6
+  slug: amazon-iam-identity-center-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -2165,59 +2758,78 @@ rules:
     warn: 12
   slug: amazon-iam-identity-center-spectral-rules
 score:
-  band: strong
-  composite: 56.7
+  band: exemplar
+  composite: 71.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.86
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 46
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: -2.5
   facets:
-    access_clarity: 43.4
-    contract_governance: 27.3
-    contract_quality: 64.0
-    developer_ergonomics: 61.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.7
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 76.3
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
+      marker_coverage: 100.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/amazon-iam-identity-center/amazon-iam-identity-center-2026-06-20T171703.png
 security:
 - kind: authentication
-  name: Amazon Iam Identity Center Authentication
+  name: Amazon IAM Identity Center Authentication
   slug: amazon-iam-identity-center-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iam Identity Center Domain Security
+  name: Amazon IAM Identity Center Domain Security
   slug: amazon-iam-identity-center-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iam Identity Center Vulnerability Disclosure
+  name: Amazon IAM Identity Center Vulnerability Disclosure
   slug: amazon-iam-identity-center-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iam Identity Center Trust Center
+  name: Amazon IAM Identity Center Trust Center
   slug: amazon-iam-identity-center-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iam-identity-center

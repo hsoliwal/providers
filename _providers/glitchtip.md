@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 77
+- acting_count: 86
   human_in_the_loop: 0
-  name: Glitchtip Agentic Access
-  operation_count: 156
+  name: GlitchTip Agentic Access
+  operation_count: 177
   slug: glitchtip-agentic-access
-  summary_line: 156 operations · 77 acting
+  summary_line: 177 operations · 86 acting
 api_count: 1
 apis:
 - description: Sentry SDK-compatible event intake endpoint that accepts error events, performance transactions, and log messages from Sentry-compatible SDKs across Python, JavaScript, Ruby, PHP, Go, Java, and more.
@@ -206,7 +216,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/glitchtip/capabilities/glitchtip-capability-edges.yml
-  title: ''
+  title: GlitchTip Business Capability Map
   type: CapabilityMap
   url: capabilities/glitchtip-capability-edges.yml
 - group: agent
@@ -291,30 +301,30 @@ created: '2026-06-13'
 description: GlitchTip is an open-source error tracking and performance monitoring platform compatible with Sentry SDKs. It provides a REST API for managing errors, issues, projects, organizations, and teams, along with uptime monitoring and application performance insights. Available as a hosted SaaS service or self-hosted deployment.
 examples:
 - key_count: 7
-  name: Glitchtip Alert Example
+  name: GlitchTip Alert Example
   slug: glitchtip-alert-example
 - key_count: 5
-  name: Glitchtip Api Token Example
+  name: GlitchTip Api Token Example
   slug: glitchtip-api-token-example
 - key_count: 10
-  name: Glitchtip Event Example
+  name: GlitchTip Event Example
   slug: glitchtip-event-example
 - key_count: 19
-  name: Glitchtip Issue Example
+  name: GlitchTip Issue Example
   slug: glitchtip-issue-example
 - key_count: 11
-  name: Glitchtip Monitor Example
+  name: GlitchTip Monitor Example
   slug: glitchtip-monitor-example
 - key_count: 7
-  name: Glitchtip Organization Example
+  name: GlitchTip Organization Example
   slug: glitchtip-organization-example
 - key_count: 10
-  name: Glitchtip Project Example
+  name: GlitchTip Project Example
   slug: glitchtip-project-example
 finops:
 - has_sources: false
   method: generated
-  name: Glitchtip Finops
+  name: GlitchTip Finops
   primary_unit: ''
   service_category: ''
   slug: glitchtip-finops
@@ -394,7 +404,7 @@ modified: '2026-09-16'
 name: GlitchTip
 nav: Providers
 network: true
-overview: 'GlitchTip publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept API, Api Tokens API, Embed API, and 17 more. Tagged areas include Error Tracking, Performance Monitoring, Uptime Monitoring, Application Monitoring, and Open Source.
+overview: 'GlitchTip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accept API, Api Tokens API, Embed API, and 17 more. Tagged areas include Error Tracking, Performance Monitoring, Uptime Monitoring, Application Monitoring, and Open Source.
 
 
   The GlitchTip catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -402,13 +412,13 @@ overview: 'GlitchTip publishes 20 API contracts indexed on the [APIs.io](https:/
 
   GlitchTip''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Glitchtip Plans Pricing
+- name: GlitchTip Plans Pricing
   plan_count: 5
   slug: glitchtip-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Glitchtip Rate Limits
+  name: GlitchTip Rate Limits
   slug: glitchtip-rate-limits
 rules:
 - authorship: generated
@@ -424,7 +434,24 @@ rules:
   slug: glitchtip-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.93
   coverage:
     artifact_dirs: 19
     catalog_earned: 57.3
@@ -432,30 +459,30 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 52.6
-    developer_ergonomics: 26.2
+    contract_quality: 60.1
+    developer_ergonomics: 27.9
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 31.9
+    operational_transparency: 11.9
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 51.4
+      callable: 0.0
       derived: 0
-      marker_coverage: 48.6
-      total: 37
+      marker_coverage: 100.0
+      total: 18
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -463,11 +490,11 @@ score:
 screenshot: https://apis.io/screenshots/glitchtip/glitchtip-2026-06-20T181917.png
 security:
 - kind: authentication
-  name: Glitchtip Authentication
+  name: GlitchTip Authentication
   slug: glitchtip-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Glitchtip Domain Security
+  name: GlitchTip Domain Security
   slug: glitchtip-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: glitchtip

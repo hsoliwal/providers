@@ -12,33 +12,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: HappyOrNot Agentic Access
+  operation_count: 22
+  slug: happyornot-agentic-access
+  summary_line: 22 operations
 api_count: 1
 apis:
 - baseURL: https://api.happy-or-not.com/v2/
@@ -153,7 +170,7 @@ arazzos:
 - description: Read alert specifications, poll triggered alerts, then read their comments.
   name: Monitor HappyOrNot alerts
   slug: happyornot-monitor-alerts
-artifact_total: 52
+artifact_total: 76
 collections:
 - collection_type: open
   name: HappyOrNot Customer API v2 alert-comments API
@@ -219,6 +236,50 @@ collections:
   name: HappyOrNot Customer API v2 alert-comments users API
   slug: open-happyornot-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/happyornot/agentic-access/happyornot-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/happyornot-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/happyornot/finops/happyornot-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/happyornot-finops.yml
+- group: design
+  href: https://artifacts.apis.io/happyornot/rules/happyornot-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/happyornot-rules.yml
+- group: design
+  href: https://artifacts.apis.io/happyornot/json-ld/happyornot-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/happyornot-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/happyornot/vocabulary/happyornot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/happyornot-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/happyornot/hosts/happyornot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/happyornot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/happyornot/integrations/happyornot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/happyornot-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/happyornot/vendors/happyornot-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/happyornot-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.happy-or-not.com/en/about-us/news/
 - group: commercial
   href: https://artifacts.apis.io/happyornot/plans/happyornot-plans-pricing.yml
   title: ''
@@ -226,7 +287,7 @@ common:
   url: plans/happyornot-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/happyornot/capabilities/happyornot-capability-edges.yml
-  title: ''
+  title: HappyOrNot Business Capability Map
   type: CapabilityMap
   url: capabilities/happyornot-capability-edges.yml
 - group: docs
@@ -288,16 +349,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/happyornot-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/happyornot/packages/happyornot-packages.yml
-  title: ''
-  type: Packages
-  url: packages/happyornot-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/happyornot/llms/happyornot-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/happyornot-llms.txt
 - group: agent
   href: https://artifacts.apis.io/happyornot/skills/_index.yml
   title: ''
@@ -305,12 +356,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/happyornot/arazzo/happyornot-fetch-feedback.yml
-  title: ''
+  title: Resolve an experience point and fetch its button feedback
   type: Arazzo
   url: arazzo/happyornot-fetch-feedback.yml
 - group: design
   href: https://artifacts.apis.io/happyornot/arazzo/happyornot-monitor-alerts.yml
-  title: ''
+  title: Monitor HappyOrNot alerts
   type: Arazzo
   url: arazzo/happyornot-monitor-alerts.yml
 - group: agent
@@ -366,73 +417,177 @@ common:
   title: ''
   type: Website
   url: https://www.happy-or-not.com
+- group: commercial
+  href: https://artifacts.apis.io/happyornot/terms/happyornot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/happyornot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/happyornot/privacy/happyornot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/happyornot-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/happyornot/deprecation/happyornot-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/happyornot-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/happyornot/eligibility/happyornot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/happyornot-eligibility.yml
 created: '2026-07-17'
 description: HappyOrNot is a Finnish customer-experience feedback company known for its Smiley Terminal, Smiley Touch and Smiley Digital feedback devices used across retail, airports, healthcare, public sector and workplaces. Its read-only Customer API v2 lets applications and BI tools pull raw feedback data — button (smiley/NPS) ratings, follow-up selections, freeform text, AI demographics, contact-request details and metadata — together with the experience points, groups, surveys, questions, smileys, users and alerts that produce it. Authentication is a package-scoped API token (X-HON-API-Token header or auth query parameter); responses are JSON or CSV, paged with offset/limit and an X-More-Available header. The API is documented with an OpenAPI 3.1 specification and integrates with Power BI, Tableau, Salesforce, Medallia, Qualtrics and Zapier.
 finops:
 - has_sources: true
   method: derived
-  name: Happyornot Finops
+  name: HappyOrNot Finops
   primary_unit: ''
   service_category: ''
   slug: happyornot-finops
   template: true
 image: https://www.happy-or-not.com/wp-content/uploads/2021/03/HappyOrNot-logo.png
+json_schemas:
+- name: AlertComment
+  property_count: 5
+  slug: happyornot-alert-comment
+- name: Alert
+  property_count: 11
+  slug: happyornot-alert
+- name: AlertSpecification
+  property_count: 5
+  slug: happyornot-alert-specification
+- name: ButtonFeedback
+  property_count: 10
+  slug: happyornot-button-feedback
+- name: CompanyCustomDataField
+  property_count: 4
+  slug: happyornot-company-custom-data-field
+- name: ContactDetails
+  property_count: 12
+  slug: happyornot-contact-details
+- name: CustomDataField
+  property_count: 3
+  slug: happyornot-custom-data-field
+- name: Demographics
+  property_count: 10
+  slug: happyornot-demographics
+- name: ExperiencePoint
+  property_count: 4
+  slug: happyornot-experience-point
+- name: FollowupFeedback
+  property_count: 13
+  slug: happyornot-followup-feedback
+- name: FollowupOptionLocalization
+  property_count: 3
+  slug: happyornot-followup-option-localization
+- name: FollowupOption
+  property_count: 3
+  slug: happyornot-followup-option
+- name: FollowupQuestionLocalization
+  property_count: 3
+  slug: happyornot-followup-question-localization
+- name: FollowupQuestion
+  property_count: 4
+  slug: happyornot-followup-question
+- name: Metadata
+  property_count: 10
+  slug: happyornot-metadata
+- name: QuestionLocalization
+  property_count: 3
+  slug: happyornot-question-localization
+- name: Question
+  property_count: 3
+  slug: happyornot-question
+- name: Smiley
+  property_count: 5
+  slug: happyornot-smiley
+- name: Survey
+  property_count: 8
+  slug: happyornot-survey
+- name: TextFeedback
+  property_count: 17
+  slug: happyornot-text-feedback
+- name: TokenIntrospection
+  property_count: 3
+  slug: happyornot-token-introspection
+- name: User
+  property_count: 11
+  slug: happyornot-user
+jsonld:
+- class_count: 22
+  name: Happyornot Context
+  property_count: 68
+  slug: happyornot-context
 layout: provider
 modified: '2026-07-19'
 name: HappyOrNot
 nav: Providers
 network: true
-overview: 'HappyOrNot publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Comments API, Alert Specifications API, Alerts API, and 18 more. Tagged areas include Company, Enterprise, Customer Experience, Customer Feedback, and Surveys.
+overview: 'HappyOrNot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Alert Comments API, Alert Specifications API, Alerts API, and 18 more. Tagged areas include Company, Enterprise, Customer Experience, Customer Feedback, and Surveys.
 
 
-  The HappyOrNot catalog on APIs.io includes 1 Spectral governance ruleset.
+  The HappyOrNot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HappyOrNot''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
+  HappyOrNot''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
 plans:
-- name: Happyornot Plans Pricing
+- name: HappyOrNot Plans Pricing
   plan_count: 3
   slug: happyornot-plans-pricing
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: HappyOrNot API Rules
-  rule_count: 61
+  rule_count: 65
   severity_counts:
-    error: 54
+    error: 58
     hint: 0
     info: 1
     warn: 6
   slug: happyornot-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 56.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.87
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 53.5
+    artifact_dirs: 44
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 63.2
-    contract_governance: 18.2
-    contract_quality: 49.6
-    developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 26.3
+    access_clarity: 53.2
+    contract_governance: 35.6
+    contract_quality: 72.8
+    developer_ergonomics: 57.6
+    discoverability: 75.0
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 51.2
+  previous_composite: 56.4
   provenance:
-    conformance: derived
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
@@ -442,12 +597,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -456,20 +615,20 @@ score:
 screenshot: https://apis.io/screenshots/happyornot/happyornot-2026-07-25T220655.png
 security:
 - kind: authentication
-  name: Happyornot Authentication
+  name: HappyOrNot Authentication
   slug: happyornot-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Happyornot Domain Security
+  name: HappyOrNot Domain Security
   slug: happyornot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Export a full HappyOrNot feedback dataset
+- name: export-a-full-happyornot-feedback-dataset
   slug: happyornot-export-feedback-dataset
-- name: Fetch HappyOrNot button feedback for a location
+- name: fetch-happyornot-button-feedback-for-a-location
   slug: happyornot-fetch-button-feedback
-- name: Monitor HappyOrNot alerts
+- name: monitor-happyornot-alerts
   slug: happyornot-monitor-alerts
 slug: happyornot
 tags:

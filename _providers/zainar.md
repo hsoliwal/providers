@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Private, credential-gated REST API for the ZaiNar Wi-Fi location cloud. Clients authenticate with a username/password to obtain a bearer token, then trigger and manage locates against tracker and anch
@@ -136,10 +146,21 @@ overview: 'ZaiNar is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   ZaiNar''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
-random_paper: 21
+random_paper: 5
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.32
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -147,23 +168,24 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 20.7
+    operational_transparency: 4.8
+  previous_composite: 20.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +194,11 @@ score:
 screenshot: https://apis.io/screenshots/zainar/zainar-2026-09-02T171438.png
 security:
 - kind: authentication
-  name: Zainar Authentication
+  name: ZaiNar Authentication
   slug: zainar-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Zainar Domain Security
+  name: ZaiNar Domain Security
   slug: zainar-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: zainar

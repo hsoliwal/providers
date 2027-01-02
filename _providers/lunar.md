@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 9
+- acting_count: 12
   human_in_the_loop: 0
   name: Lunar Agentic Access
-  operation_count: 13
+  operation_count: 20
   slug: lunar-agentic-access
-  summary_line: 13 operations · 9 acting
+  summary_line: 20 operations · 12 acting
 api_count: 3
 apis:
 - description: The Lunar API Consumption Gateway is a proxy-based infrastructure layer that routes outbound HTTP/HTTPS API traffic through configurable YAML-based flows. It enforces rate limits, quota policies, prio
@@ -158,7 +168,7 @@ common:
   type: ContributionGuide
   url: https://github.com/TheLunarCompany/lunar/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/TheLunarCompany/lunar/blob/main/LICENSE
 - group: agent
@@ -239,45 +249,74 @@ common:
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/lunardev/overview
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/TheLunarCompany
 - group: docs
-  title: ''
+  title: 'API Consumption Management: Resources & Guides | Lunar.dev'
   type: Guide
   url: https://www.lunar.dev/guides-resources
 - group: operate
-  title: ''
+  title: Lunar | Frequently asked questions
   type: FAQ
   url: https://www.lunar.dev/faqs
 - group: other
-  title: ''
+  title: Lunar Case Studies
   type: Customers
   url: https://www.lunar.dev/case-study
+- group: other
+  title: Use cases
+  type: UseCases
+  url: https://www.lunar.dev/use-cases
 - group: start
-  title: ''
+  title: Quick Start Guide | Lunar Docs
   type: GettingStarted
   url: https://docs.lunar.dev/quick-start-guide/
 - group: company
-  title: ''
+  title: About Us | Lunar
   type: About
   url: https://www.lunar.dev/about-us
 - group: start
-  title: ''
+  title: Sign in | Lunar.dev
   type: Login
   url: https://login.lunar.dev/u/login
 - group: commercial
-  title: ''
+  title: Lunar | Privacy Policy
   type: PrivacyPolicy
   url: https://www.lunar.dev/privacy-policy
 - group: commercial
-  title: ''
+  title: Lunar | Terms of Use
   type: TermsOfService
   url: https://www.lunar.dev/terms-of-use
 - group: operate
-  title: ''
+  title: See lunar.dev in action
   type: Support
   url: https://www.lunar.dev/demo
+- group: commercial
+  href: https://artifacts.apis.io/lunar/terms/lunar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lunar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lunar/privacy/lunar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lunar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lunar/eligibility/lunar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lunar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lunar/ai-preferences/lunar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lunar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lunar/data-license/lunar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lunar-data-license.yml
 created: '2026-06-13'
 description: Lunar is an enterprise-grade API management and AI control plane platform that provides a unified gateway for managing API traffic policies, rate limiting, quota enforcement, and API monetization across gateways. The platform combines an API consumption gateway with an MCP (Model Context Protocol) gateway to govern, secure, and observe interactions between AI agents, APIs, and data sources. Lunar delivers real-time visibility into model, API, and tool invocations alongside policy-based enforcement, cost controls, and advanced traffic shaping including retries, priority queues, and circuit breakers.
 examples:
@@ -354,18 +393,18 @@ modified: '2026-08-08'
 name: Lunar
 nav: Providers
 network: true
-overview: 'Lunar publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration API, Discovery API, Doctor API, and 7 more. Tagged areas include API Management, API Gateway, AI Gateway, MCP Gateway, and Rate Limiting.
+overview: 'Lunar publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Configuration API, Discovery API, Doctor API, and 7 more. Tagged areas include API Management, API Gateway, AI Gateway, MCP Gateway, and Rate Limiting.
 
 
   The Lunar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lunar''s developer surface includes documentation, engineering blog, pricing, signup flow, YouTube channel, product news, FAQ, and 26 more developer resources.'
+  Lunar''s developer surface includes documentation, engineering blog, pricing, signup flow, YouTube channel, product news, FAQ, and 32 more developer resources.'
 plans:
 - name: Lunar Plans Pricing
   plan_count: 3
   slug: lunar-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Lunar Rate Limits
@@ -384,26 +423,48 @@ rules:
   slug: lunar-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    - against: base
+      contribution: 1.95
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.63
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 9.8
-    contract_quality: 49.3
-    developer_ergonomics: 29.8
-    discoverability: 72.3
-    operational_transparency: 28.9
+    contract_quality: 54.4
+    developer_ergonomics: 19.8
+    discoverability: 80.4
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 47.5
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     contracts:
@@ -416,9 +477,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -23,30 +23,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Catchdoms Agentic Access
+  name: CatchDoms Expired Domains API Agentic Access
   operation_count: 5
   slug: catchdoms-agentic-access
   summary_line: 5 operations
@@ -59,6 +69,7 @@ apis:
   slug: catchdoms-domains-api
 - baseURL: https://catchdoms.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Free API from CatchDoms Expired Domains API — 1 operation(s) for free.
   name: CatchDoms Expired Domains API Free API
   slug: catchdoms-free-api
@@ -203,8 +214,8 @@ description: CatchDoms provides an API to discover expired and expiring domain n
 finops:
 - has_sources: true
   method: derived
-  name: Catchdoms Finops
-  primary_unit: seat
+  name: CatchDoms Expired Domains API Finops
+  primary_unit: subscription
   service_category: ''
   slug: catchdoms-finops
   template: false
@@ -239,7 +250,7 @@ modified: '2026-09-27'
 name: CatchDoms Expired Domains API
 nav: Providers
 network: true
-overview: 'CatchDoms Expired Domains API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Domains API, Free API, and Pending Delete API. Tagged areas include Company, Domains, SEO, and Expired.
+overview: 'CatchDoms Expired Domains API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Domains API, Free API, and Pending Delete API. Tagged areas include Company, Domains, SEO, and Expired.
 
 
   The CatchDoms Expired Domains API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -247,13 +258,13 @@ overview: 'CatchDoms Expired Domains API publishes 3 API contracts indexed on th
 
   CatchDoms Expired Domains API''s developer surface includes changelog, support, signup flow, authentication, documentation, API reference, pricing, and 21 more developer resources.'
 plans:
-- name: Catchdoms Plans Pricing
+- name: CatchDoms Expired Domains API Plans Pricing
   plan_count: 5
   slug: catchdoms-plans-pricing
-- name: Catchdoms Price Estimates
+- name: CatchDoms Expired Domains API Price Estimates
   plan_count: 0
   slug: catchdoms-price-estimates
-random_paper: 14
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -269,23 +280,34 @@ rules:
   slug: catchdoms-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 52.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.5
   facets:
-    access_clarity: 61.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 69.8
-    developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 53.1
+    contract_quality: 78.5
+    developer_ergonomics: 34.9
+    discoverability: 80.0
+    operational_transparency: 14.3
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,10 +322,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -311,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/catchdoms/catchdoms-2026-10-11T102804.png
 security:
 - kind: authentication
-  name: Catchdoms Authentication
+  name: CatchDoms Expired Domains API Authentication
   slug: catchdoms-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Catchdoms Domain Security
+  name: CatchDoms Expired Domains API Domain Security
   slug: catchdoms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: catchdoms

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -142,6 +152,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/uncovr/terms/uncovr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uncovr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uncovr/privacy/uncovr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uncovr-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/uncovr/data-license/uncovr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uncovr-data-license.yml
 created: '2026-07-17'
 description: Uncovr is a surgical AI company building a foundation model for surgery. Its platform captures video from any operating-room source (laparoscopic, robotic, or other devices), analyzes procedures in real time, and automatically generates operative reports, CPT billing codes, and structured clinical intelligence, with a zero-PHI on-device anonymization architecture and EHR integration. Uncovr publishes no developer portal or SDKs, but serves a live OpenAPI 3.1 inference API (with Swagger UI) at api.uncovr.ai, and publishes an llms.txt on its website.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/uncovr.png
@@ -156,8 +181,8 @@ overview: 'Uncovr publishes 1 API contract indexed on the [APIs.io](https://apis
   The Uncovr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Uncovr''s developer surface includes authentication, support, and 16 more developer resources.'
-random_paper: 21
+  Uncovr''s developer surface includes authentication, support, and 19 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -173,23 +198,40 @@ rules:
   slug: uncovr-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 12.1
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 42.2
-    developer_ergonomics: 28.0
+    contract_quality: 48.0
+    developer_ergonomics: 18.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 30.1
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -205,9 +247,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -221,7 +263,7 @@ security:
 - kind: domain-security
   name: Uncovr Domain Security
   slug: uncovr-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: Generate an operative report from surgical embeddings

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -92,7 +102,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/log10/capabilities/log10-capability-edges.yml
-  title: ''
+  title: Log10 Business Capability Map
   type: CapabilityMap
   url: capabilities/log10-capability-edges.yml
 - group: agent
@@ -236,11 +246,11 @@ jsonld:
   property_count: 24
   slug: log10-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Log10
 nav: Providers
 network: true
-overview: 'Log10 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Feedback API, Completions API, and 4 more. Tagged areas include LLM, Logging, Observability, Evaluation, and Feedback.
+overview: 'Log10 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Feedback API, Completions API, and 4 more. Tagged areas include LLM, Logging, Observability, Evaluation, and Feedback.
 
 
   The Log10 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -251,7 +261,7 @@ plans:
 - name: Log10 Plans Pricing
   plan_count: 0
   slug: log10-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Log10 Rate Limits
@@ -270,23 +280,40 @@ rules:
   slug: log10-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.98
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 48.7
-    developer_ergonomics: 16.7
+    contract_quality: 53.0
+    developer_ergonomics: 16.3
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 29.1
+    operational_transparency: 23.8
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -299,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

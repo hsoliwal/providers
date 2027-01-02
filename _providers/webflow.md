@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.5
-  scored_at: '2026-11-06'
+  score: 61.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -59,41 +69,183 @@ apis:
   baseurl_source: declared
   description: The Asset Folders API from Webflow — 2 operation(s) for asset folders.
   name: Webflow Asset Folders API
+  phrasing_intents:
+  - id: list-asset-folders
+    intent: List asset folders in a site
+    question: What folders hold the assets in my Webflow site?
+  - id: create-asset-folder
+    intent: Create an asset folder
+    question: How do I create a new folder for my site's assets?
+  - id: get-asset-folder
+    intent: Get an asset folder
+    question: What are the details of one asset folder?
+  phrasing_ops: 3
   slug: webflow-asset-folders-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Assets are files that are uploaded to your Webflow account.
   name: Webflow Assets API
+  phrasing_intents:
+  - id: list-assets
+    intent: List a site's uploaded assets
+    question: Which images and files have I uploaded to my site?
+  - id: create-asset
+    intent: Start uploading an asset to a site
+    question: How do I upload a new image to my Webflow site?
+  - id: get-asset
+    intent: Get details of an uploaded asset
+    question: What are the details of a specific asset on my site?
+  - id: patch-asset
+    intent: Rename or relabel an asset
+    question: Can I rename an uploaded asset?
+  - id: delete-asset
+    intent: Delete an asset from a site
+    question: How do I remove an image or file from my site?
+  phrasing_ops: 5
   slug: webflow-assets-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Collections are CMS collections of items.
   name: Webflow Collections API
+  phrasing_intents:
+  - id: list-collections
+    intent: List a site's CMS collections
+    question: What CMS collections exist on my site?
+  - id: create-collection
+    intent: Create a CMS collection
+    question: How do I add a new collection to a site?
+  - id: collection-details
+    intent: Get a collection's details
+    question: What fields does a particular collection have?
+  - id: delete-collection
+    intent: Delete a collection
+    question: How do I remove a collection from a site?
+  - id: create-field
+    intent: Add a custom field to a collection
+    question: How do I add a custom field to an existing collection?
+  - id: update-field
+    intent: Update a custom field in a collection
+    question: How do I make an existing collection field required?
+  - id: delete-field
+    intent: Delete a custom field from a collection
+    question: How do I remove a custom field from a collection?
+  - id: list-collection-items
+    intent: List a collection's items
+    question: What items are in a collection?
+  phrasing_ops: 23
   slug: webflow-collections-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: The Comments API from Webflow — 3 operation(s) for comments.
   name: Webflow Comments API
+  phrasing_intents:
+  - id: list-comment-threads
+    intent: List comment threads on a site
+    question: How do I see all the comment threads on a Webflow site?
+  - id: get-comment-thread
+    intent: Get a comment thread
+    question: How do I read the details of one comment thread?
+  - id: list-comment-replies
+    intent: List replies to a comment thread
+    question: How do I see all replies to a comment thread?
+  phrasing_ops: 3
   slug: webflow-comments-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: The Components API from Webflow — 3 operation(s) for components.
   name: Webflow Components API
+  phrasing_intents:
+  - id: list-components
+    intent: List a site's components
+    question: What components make up a Webflow site?
+  - id: get-component-content
+    intent: Get static content of a component
+    question: How do I read the text and image content inside a component?
+  - id: update-component-content
+    intent: Update a component's static content
+    question: How do I translate a component's text into another language?
+  - id: get-component-properties
+    intent: Get a component's default property values
+    question: What default values does a component definition use?
+  - id: update-component-properties
+    intent: Update a component's default property values
+    question: How do I change a component's default property values in a locale?
+  phrasing_ops: 5
   slug: webflow-components-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Custom code is JavaScript that is added to your Webflow site.
   name: Webflow Custom Code API
+  phrasing_intents:
+  - id: get-page-custom-code
+    intent: Get a page's custom code
+    question: Which scripts are applied to a single page?
+  - id: delete-page-custom-code
+    intent: Remove all custom code from a page
+    question: How do I clear every script from a page?
+  - id: add-custom-code-to-page
+    intent: Apply custom code to a page
+    question: How do I add a script to a specific page?
+  - id: get-site-custom-code
+    intent: Get a site's custom code
+    question: What scripts are applied to my whole site?
+  - id: delete-site-custom-code
+    intent: Remove all custom code from a site
+    question: How do I clear every script from my site?
+  - id: add-custom-code-tosite
+    intent: Apply custom code to a site
+    question: How do I add scripts to my entire site?
+  - id: get-scripts
+    intent: List a site's registered scripts
+    question: Which scripts have been registered to my site?
+  - id: post-hosted-script
+    intent: Register a hosted script to a site
+    question: How do I register an externally hosted script?
+  phrasing_ops: 10
   slug: webflow-custom-code-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Forms are forms that are created on your Webflow site.
   name: Webflow Forms API
+  phrasing_intents:
+  - id: list-forms
+    intent: List forms on a site
+    question: Which forms are set up on my Webflow site?
+  - id: get-form-schema
+    intent: Get a form's schema
+    question: What fields does a particular form have?
+  - id: list-submissions
+    intent: List a form's submissions
+    question: How do I see all the responses people filled in on a form?
+  - id: get-form-submission
+    intent: Get one form submission
+    question: Can I look up a single form submission by its ID?
+  - id: modify-form-submission
+    intent: Update hidden fields on a submission
+    question: Can I change a hidden field value on a form submission?
+  - id: delete-form-submission
+    intent: Delete a form submission
+    question: How do I delete a form submission?
+  - id: list-submissions-by-site
+    intent: List all form submissions on a site
+    question: How do I see every form submission across a whole site?
+  - id: getSitesBySiteIdFormsByFormIdSubmissions
+    intent: List a form's submissions on a site
+    question: How do I list submissions for one form on a specific site?
+  phrasing_ops: 11
   slug: webflow-forms-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Inventory is the stock of e-commerce items in your Webflow site.
   name: Webflow Inventory API
+  phrasing_intents:
+  - id: list-inventory
+    intent: Get a SKU's current inventory level
+    question: How many units of a particular SKU are in stock right now?
+  - id: update-inventory
+    intent: Update a SKU's inventory level
+    question: How do I add a batch of new units to a SKU's stock?
+  phrasing_ops: 2
   slug: webflow-inventory-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
@@ -104,51 +256,179 @@ apis:
   baseurl_source: declared
   description: Meta is the metadata for your Webflow API token.
   name: Webflow Meta API
+  phrasing_intents:
+  - id: authorized_by
+    intent: Get the user behind the data token
+    question: Which Webflow user is my data token authorized for?
+  - id: introspect
+    intent: Inspect the data token itself
+    question: What scopes does my data token have?
+  phrasing_ops: 2
   slug: webflow-meta-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Orders are the orders for your Webflow site.
   name: Webflow Orders API
+  phrasing_intents:
+  - id: list-orders
+    intent: List a site's orders
+    question: What orders have been placed on my Webflow site?
+  - id: get-order
+    intent: Get an order
+    question: How do I look up one order by its ID?
+  - id: update-order
+    intent: Update an order's comment or shipping details
+    question: How do I add a note to an order?
+  - id: fulfill-order
+    intent: Mark an order as fulfilled
+    question: How do I mark an order as fulfilled?
+  - id: unfulfill-order
+    intent: Mark an order as unfulfilled
+    question: How do I undo fulfilling an order?
+  - id: refund-order
+    intent: Refund an order
+    question: How do I refund a customer's order?
+  phrasing_ops: 6
   slug: webflow-orders-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Pages are the pages in your Webflow site.
   name: Webflow Pages API
+  phrasing_intents:
+  - id: list-pages
+    intent: List a site's pages
+    question: Which pages exist on my Webflow site?
+  - id: get-page-metadata
+    intent: Get a page's metadata
+    question: What are the SEO and Open Graph settings of one page?
+  - id: update-page-settings
+    intent: Update a page's SEO and Open Graph settings
+    question: How do I change a page's title or slug?
+  - id: get-static-content
+    intent: Get a static page's text and component content
+    question: What text and component content is on a static page?
+  - id: update-static-content
+    intent: Update a page's content in a secondary locale
+    question: How do I translate the text on a static page in a secondary locale?
+  phrasing_ops: 5
   slug: webflow-pages-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Products & SKUs are the products and SKUs in your Webflow e-commerce site.
   name: Webflow Products & SKUs API
+  phrasing_intents:
+  - id: list-products
+    intent: List a site's products and SKUs
+    question: What products and SKUs are on my Webflow site?
+  - id: create-product
+    intent: Create a product with a default SKU
+    question: How do I add a new product with its first SKU to a site?
+  - id: get-product
+    intent: Get a product and all its SKUs
+    question: What are the details of one product and its SKUs?
+  - id: update-product
+    intent: Update a product's details
+    question: How do I change a product's name or price?
+  - id: create-skus
+    intent: Add more SKUs to a product
+    question: How do I add variants like size and colour to a product?
+  - id: update-sku
+    intent: Update one SKU
+    question: How do I change the price of a single SKU?
+  phrasing_ops: 6
   slug: webflow-products-skus-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Settings are the e-commerce settings for your Webflow site.
   name: Webflow Settings API
+  phrasing_intents:
+  - id: ecommerce-settings
+    intent: Get a site's ecommerce settings
+    question: What payment and tax settings does a site have?
+  phrasing_ops: 1
   slug: webflow-settings-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: The Site Activity API from Webflow — 1 operation(s) for site activity.
   name: Webflow Site Activity API
+  phrasing_intents:
+  - id: get-site-activity-logs
+    intent: Get a site's activity logs
+    question: What has changed on my Webflow site recently?
+  phrasing_ops: 1
   slug: webflow-site-activity-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: The Site Administration API from Webflow — 1 operation(s) for site administration.
   name: Webflow Site Administration API
+  phrasing_intents:
+  - id: set-well-known
+    intent: Upload a site's well-known file
+    question: How do I upload a file like robots.txt to my site?
+  - id: delete-well-known
+    intent: Delete a site's well-known file
+    question: How do I remove a robots.txt file from my site?
+  phrasing_ops: 2
   slug: webflow-site-administration-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Sites are the sites in your Webflow workspace.
   name: Webflow Sites API
+  phrasing_intents:
+  - id: create-site
+    intent: Create a site in a workspace
+    question: How do I create a new site in a Webflow workspace?
+  - id: list-sites
+    intent: List sites I can access
+    question: Which sites can my access token see?
+  - id: get-site
+    intent: Get a site's details
+    question: What are the details of a specific site?
+  - id: update-site
+    intent: Rename or move a site
+    question: Can I rename a site?
+  - id: delete-site
+    intent: Delete a site
+    question: How do I delete a site?
+  - id: get-custom-domains
+    intent: List a site's custom domains
+    question: Which custom domains are attached to a site?
+  - id: site-publish
+    intent: Publish a site to domains
+    question: How do I publish a site to its custom domains?
+  - id: get-redirects
+    intent: List a site's 301 redirects
+    question: What 301 redirects are configured on a site?
+  phrasing_ops: 16
   slug: webflow-sites-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: Webhooks are the webhooks in your Webflow site.
   name: Webflow Webhooks API
+  phrasing_intents:
+  - id: list-webhooks
+    intent: List a site's webhooks
+    question: Which webhooks are registered on my site?
+  - id: create-webhook
+    intent: Create a webhook
+    question: How do I get form submissions sent to my URL as webhooks?
+  - id: get-webhook
+    intent: Get a webhook
+    question: What URL and trigger does a specific webhook use?
+  - id: remove-webhook
+    intent: Remove a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: webflow-webhooks-api
 - baseURL: https://api.webflow.com/v2
   baseurl_source: declared
   description: The Workspce Audit Logs API from Webflow — 1 operation(s) for workspce audit logs.
   name: Webflow Workspce Audit Logs API
+  phrasing_intents:
+  - id: get-workspace-audit-logs
+    intent: Get a workspace's audit log
+    question: Who changed what in my Webflow workspace recently?
+  phrasing_ops: 1
   slug: webflow-workspce-audit-logs-api
 arazzos:
 - description: Resolve a site, find an existing Collection by slug, then create a new item in it.
@@ -178,7 +458,7 @@ arazzos:
 - description: Pick a site, create a Collection, add a custom field, then seed it with a first item.
   name: Webflow Scaffold a CMS Collection
   slug: webflow-scaffold-cms-collection-workflow
-artifact_total: 149
+artifact_total: 155
 asyncapis:
 - description: AsyncAPI specification for Webflow webhook events. Webflow delivers webhook payloads via HTTP POST to a URL you register through the Webflow API. Each payload includes a signature header (`X-Webflow-S
   name: Webflow Webhooks
@@ -359,7 +639,7 @@ common:
   url: finops/webflow-finops.yml
 - group: other
   href: https://artifacts.apis.io/webflow/capabilities/webflow-capability-edges.yml
-  title: ''
+  title: Webflow Business Capability Map
   type: CapabilityMap
   url: capabilities/webflow-capability-edges.yml
 - group: other
@@ -403,47 +683,47 @@ common:
   url: https://www.postman.com/kinlaneapi/webflow/overview
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-add-item-to-existing-collection-workflow.yml
-  title: ''
+  title: Webflow Add Item to an Existing Collection
   type: Arazzo
   url: arazzo/webflow-add-item-to-existing-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-collect-form-submissions-workflow.yml
-  title: ''
+  title: Webflow Collect Form Submissions
   type: Arazzo
   url: arazzo/webflow-collect-form-submissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-deploy-site-custom-code-workflow.yml
-  title: ''
+  title: Webflow Deploy Custom Code to a Site
   type: Arazzo
   url: arazzo/webflow-deploy-site-custom-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-fulfill-order-workflow.yml
-  title: ''
+  title: Webflow Fulfill an Order
   type: Arazzo
   url: arazzo/webflow-fulfill-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-launch-ecommerce-product-workflow.yml
-  title: ''
+  title: Webflow Launch an Ecommerce Product
   type: Arazzo
   url: arazzo/webflow-launch-ecommerce-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-publish-collection-item-workflow.yml
-  title: ''
+  title: Webflow Create and Publish a Collection Item
   type: Arazzo
   url: arazzo/webflow-publish-collection-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-publish-site-workflow.yml
-  title: ''
+  title: Webflow Publish a Site
   type: Arazzo
   url: arazzo/webflow-publish-site-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-register-form-webhook-workflow.yml
-  title: ''
+  title: Webflow Register a Form-Submission Webhook
   type: Arazzo
   url: arazzo/webflow-register-form-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow/arazzo/webflow-scaffold-cms-collection-workflow.yml
-  title: ''
+  title: Webflow Scaffold a CMS Collection
   type: Arazzo
   url: arazzo/webflow-scaffold-cms-collection-workflow.yml
 - group: company
@@ -451,87 +731,87 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/webflow-inc-
 - group: start
-  title: ''
+  title: Webflow Developer Documentation
   type: Portal
   url: https://developers.webflow.com/
 - group: docs
-  title: ''
+  title: Working with the Data API
   type: Documentation
   url: https://developers.webflow.com/data/docs/data-clients
 - group: start
-  title: ''
+  title: Getting Started | Webflow Developer Documentation
   type: GettingStarted
   url: https://developers.webflow.com/data/reference/rest-introduction/quick-start
 - group: company
-  title: ''
+  title: Webflow - Website Builder
   type: Website
   url: https://webflow.com/
 - group: company
-  title: ''
+  title: Webflow Blog
   type: Blog
   url: https://webflow.com/blog
 - group: operate
-  title: ''
+  title: Webflow Help Center
   type: Support
   url: https://help.webflow.com/
 - group: operate
-  title: ''
+  title: Webflow Forum
   type: Community
   url: https://forum.webflow.com/
 - group: learn
-  title: ''
+  title: Webflow University
   type: LearningCenter
   url: https://university.webflow.com/
 - group: build
-  title: ''
+  title: Webflow GitHub Organization
   type: GitHubOrganization
   url: https://github.com/webflow
 - group: commercial
-  title: ''
+  title: Terms of Service | Webflow
   type: TermsOfService
   url: https://webflow.com/legal/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy | Webflow
   type: PrivacyPolicy
   url: https://webflow.com/legal/privacy
 - group: operate
-  title: ''
+  title: Webflow Status
   type: StatusPage
   url: https://status.webflow.com/
 - group: start
-  title: ''
+  title: Webflow Login
   type: Login
   url: https://webflow.com/login
 - group: start
-  title: ''
+  title: Webflow Sign Up
   type: Signup
   url: https://webflow.com/signup
 - group: other
-  title: ''
+  title: Webflow Marketplace
   type: Marketplace
   url: https://webflow.com/marketplace
 - group: start
-  title: ''
+  title: Register an App
   type: GettingStarted
   url: https://developers.webflow.com/apps/data/docs/register-an-app
 - group: auth
-  title: ''
+  title: Webflow Authentication
   type: Authentication
   url: https://developers.webflow.com/data/reference/authentication
 - group: operate
-  title: ''
+  title: Webflow Rate Limits
   type: RateLimits
   url: https://developers.webflow.com/data/reference/rate-limits
 - group: operate
-  title: ''
+  title: Webflow API Changelog
   type: ChangeLog
   url: https://developers.webflow.com/data/v2.0.0/changelog
 - group: build
-  title: ''
+  title: Webflow SDKs
   type: SDKs
   url: https://developers.webflow.com/data/reference/sdks
 - group: design
-  title: ''
+  title: Working with Webhooks
   type: Webhooks
   url: https://developers.webflow.com/data/docs/working-with-webhooks
 - group: docs
@@ -569,18 +849,42 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/webflow-vocabulary.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://webflow.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/webflow/mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webflow/webflow-skills
 - group: agent
   title: ''
   type: LlmsText
   url: https://webflow.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/webflow/terms/webflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webflow/privacy/webflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webflow/eligibility/webflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webflow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/webflow/data-license/webflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webflow-data-license.yml
 created: '2026-03-16'
 description: Webflow provides a visual web development platform with a comprehensive REST API for programmatically managing sites, CMS collections, ecommerce, assets, users, and forms. The Data API enables developers to build integrations, automate workflows, and extend Webflow's core functionality.
 examples:
@@ -622,6 +926,19 @@ finops:
   slug: webflow-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/webflow.png
+integrations:
+- description: No-code Webflow integration for automating workflows with 5,000+ apps.
+  name: Zapier
+- description: Visual automation platform for complex Webflow workflow automation.
+  name: Make (Integromat)
+- description: Connect Airtable as a data source for Webflow CMS content.
+  name: Airtable
+- description: Sync Webflow form submissions and data with HubSpot CRM.
+  name: HubSpot
+- description: Import Shopify product catalog into Webflow ecommerce.
+  name: Shopify
+- description: Add membership and authentication features to Webflow sites.
+  name: Memberstack
 json_schemas:
 - name: Webflow Collection Item
   property_count: 8
@@ -665,18 +982,18 @@ modified: '2026-05-19'
 name: Webflow
 nav: Providers
 network: true
-overview: 'Webflow publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Folders API, Assets API, Collections API, and 17 more. Tagged areas include CMS, E-Commerce, No-Code, and Web Development.
+overview: 'Webflow publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Asset Folders API, Assets API, Collections API, and 17 more. Tagged areas include CMS, E-Commerce, No-Code, and Web Development.
 
 
   The Webflow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Webflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 45 more developer resources.'
+  Webflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 50 more developer resources.'
 plans:
 - name: Webflow Plans Pricing
   plan_count: 14
   slug: webflow-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Webflow Rate Limits
@@ -724,8 +1041,25 @@ scopes:
 score:
   band: strong
   composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -733,12 +1067,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 27.3
-    contract_quality: 64.5
-    developer_ergonomics: 64.8
+    contract_quality: 66.3
+    developer_ergonomics: 63.3
     discoverability: 63.3
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -758,9 +1092,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

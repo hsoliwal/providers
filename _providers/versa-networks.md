@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Management and orchestration REST API of the Versa Director control plane — SD-WAN workflows, appliance/device management, templates and device groups, dashboard/live status, health, assets, audit log
@@ -98,7 +108,7 @@ common:
   url: https://versa-networks.com/versa-security-and-trust-center/
 - group: agent
   href: https://artifacts.apis.io/versa-networks/mcp/versa-networks-mcp.yml
-  title: ''
+  title: Versa API MCP Server
   type: MCPServer
   url: mcp/versa-networks-mcp.yml
 - group: agent
@@ -153,9 +163,19 @@ common:
   url: security/versa-networks-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/versa-networks/skills/_index.yml
-  title: ''
+  title: Versa API agent skills
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/versa-networks/privacy/versa-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/versa-networks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/versa-networks/compliance/versa-networks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/versa-networks-compliance.yml
 created: '2026-07-17'
 description: Versa Networks is a SASE (Secure Access Service Edge), SD-WAN and SSE vendor whose VersaONE platform unifies networking and security services — Secure SD-WAN, Zero Trust Network Access (ZTNA), CASB, Secure Web Gateway, DLP, NGFW and Advanced Threat Protection — delivered on-premises, as private SASE, sovereign SASE, or cloud-managed via Versa Concerto. For programmatic management it exposes the appliance-hosted Versa Director REST API and Versa Analytics REST API (OAuth2 or HTTP Basic, Swagger-documented per release), a partner-tier Terraform provider for infrastructure-as-code, and a first-party Model Context Protocol server ("Zero Trust MCP Server") that surfaces 67 read-only Director/Concerto query tools to AI agents.
 image: https://versa-networks.com/wordpress/wp-content/uploads/2026/03/versa-seo-share-graphic.png
@@ -171,27 +191,38 @@ network: true
 overview: 'Versa Networks is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Security, SASE, and SD-WAN.
 
 
-  Versa Networks'' developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 18 more developer resources.'
-random_paper: 19
+  Versa Networks'' developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 20 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 30.1
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 15.1
+      score: 21.9
+      weight: 0.15
+    base: 28.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.1
+    operational_transparency: 4.8
+  previous_composite: 29.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -201,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +249,7 @@ security:
 - kind: domain-security
   name: Versa Networks Domain Security
   slug: versa-networks-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Versa Networks Trust Center
   slug: versa-networks-trust-center

@@ -17,37 +17,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 60
-  human_in_the_loop: 2
+- acting_count: 63
+  human_in_the_loop: 0
   name: Constant Contact Agentic Access
-  operation_count: 120
+  operation_count: 128
   slug: constant-contact-agentic-access
-  summary_line: 120 operations · 60 acting · 2 human-in-the-loop
+  summary_line: 128 operations · 63 acting
 api_count: 2
 apis:
 - baseURL: https://api.cc.email/v3
@@ -585,7 +595,7 @@ common:
   url: finops/constant-contact-finops.yml
 - group: other
   href: https://artifacts.apis.io/constant-contact/capabilities/constant-contact-capability-edges.yml
-  title: ''
+  title: Constant Contact Business Capability Map
   type: CapabilityMap
   url: capabilities/constant-contact-capability-edges.yml
 - group: auth
@@ -761,6 +771,11 @@ common:
   title: ''
   type: Documentation
   url: https://developer.constantcontact.com/api_guide/index.html
+- group: other
+  href: https://artifacts.apis.io/constant-contact/privacy/constant-contact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/constant-contact-privacy-policy.yml
 created: '2025-03-01'
 description: Constant Contact is a small-business email and digital marketing platform offering email campaigns, automation, SMS, contact management, surveys, and events. The Constant Contact V3 API is a REST + JSON, OAuth2-protected service published at api.cc.email/v3 covering accounts, contacts, lists, tags, custom fields, segments, email campaigns, A/B tests, schedules and tests, bulk activities (CSV/JSON import, export, list and tag mutations), events with registration and check-in, reporting, and partner provisioning.
 features:
@@ -810,13 +825,13 @@ modified: '2026-09-16'
 name: Constant Contact
 nav: Providers
 network: true
-overview: 'Constant Contact publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Services API, Bulk Activities API, Lists API, and 16 more. Tagged areas include Campaigns, Contacts, Email Marketing, Event, and Reporting.
+overview: 'Constant Contact publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account Services API, Bulk Activities API, Lists API, and 16 more. Tagged areas include Campaigns, Contacts, Email Marketing, Event, and Reporting.
 
 
   The Constant Contact catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Constant Contact''s developer surface includes authentication, developer portal, getting-started guide, API reference, support, engineering blog, changelog, and 34 more developer resources.'
+  Constant Contact''s developer surface includes authentication, developer portal, getting-started guide, API reference, support, engineering blog, changelog, and 35 more developer resources.'
 plans:
 - name: Constant Contact Plans Pricing
   plan_count: 3
@@ -824,7 +839,7 @@ plans:
 - name: Constant Contact Price Estimates
   plan_count: 0
   slug: constant-contact-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Constant Contact Rate Limits
@@ -859,29 +874,46 @@ scopes:
   slug: constant-contact-scopes
   summary_line: 6 scopes · implicit/authorizationCode
 score:
-  band: exemplar
-  composite: 70.9
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 20.4
+      score: 24.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 61.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.4
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 40
     catalog_earned: 73.5
     catalog_earned_first_party: 24.0
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -3.3
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 66.2
-    developer_ergonomics: 67.3
+    contract_quality: 68.6
+    developer_ergonomics: 65.7
     discoverability: 73.2
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.6
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -897,13 +929,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/constant-contact/constant-contact-2026-06-20T175012.png
 security:
 - kind: authentication

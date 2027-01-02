@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.shapeshift.com
@@ -52,16 +62,19 @@ apis:
   slug: classic-auth-api
 - baseURL: https://api.shapeshift.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Supported Assets API from Classic — 3 operation(s) for supported assets.
   name: Classic Supported Assets API
   slug: classic-supported-assets-api
 - baseURL: https://api.shapeshift.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Supported Chains API from Classic — 2 operation(s) for supported chains.
   name: Classic Supported Chains API
   slug: classic-supported-chains-api
 - baseURL: https://api.shapeshift.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Swaps API from Classic — 3 operation(s) for swaps.
   name: Classic Swaps API
   slug: classic-swaps-api
@@ -202,7 +215,7 @@ modified: '2026-07-18'
 name: Classic
 nav: Providers
 network: true
-overview: 'Classic publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliate API, Auth API, Supported Assets API, and 2 more. Tagged areas include Company, Cryptocurrency, DEX Aggregator, Swap, and Blockchain.
+overview: 'Classic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Affiliate API, Auth API, Supported Assets API, and 2 more. Tagged areas include Company, Cryptocurrency, DEX Aggregator, Swap, and Blockchain.
 
 
   The Classic catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -225,23 +238,40 @@ rules:
   slug: classic-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 44.8
-    developer_ergonomics: 54.2
+    contract_quality: 48.8
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 35.8
+    operational_transparency: 4.8
+  previous_composite: 35.2
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +286,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -272,7 +302,7 @@ security:
 - kind: domain-security
   name: Classic Domain Security
   slug: classic-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: Onboard a ShapeShift affiliate and read stats

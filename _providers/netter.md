@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 166
+- acting_count: 164
   human_in_the_loop: 2
   name: Netter Agentic Access
   operation_count: 298
   slug: netter-agentic-access
-  summary_line: 298 operations · 166 acting · 2 human-in-the-loop
+  summary_line: 298 operations · 164 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.netter.ai
@@ -404,7 +414,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/netter/capabilities/netter-capability-edges.yml
-  title: ''
+  title: Netter Business Capability Map
   type: CapabilityMap
   url: capabilities/netter-capability-edges.yml
 - group: auth
@@ -512,14 +522,14 @@ modified: '2026-07-20'
 name: Netter
 nav: Providers
 network: true
-overview: 'Netter publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, API Keys API, App Chat API, and 41 more. Tagged areas include Company, Data, Data Platform, Analytics, and Artificial Intelligence.
+overview: 'Netter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Actions API, API Keys API, App Chat API, and 41 more. Tagged areas include Company, Data, Data Platform, Analytics, and Artificial Intelligence.
 
 
   The Netter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Netter''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, and 16 more developer resources.'
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -535,23 +545,40 @@ rules:
   slug: netter-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 15.1
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 34.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 6.6
+    access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 56.5
+    contract_quality: 49.4
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 35.1
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -567,9 +594,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +75,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.1hai.cn/Help/HelpContent?menuId=74&isLimitRules=False
+- group: commercial
+  href: https://artifacts.apis.io/1hai/terms/1hai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1hai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1hai/eligibility/1hai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1hai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/1hai/data-license/1hai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/1hai-data-license.yml
 created: '2026-07-17'
 description: eHi Car Rental (一嗨租车), operated by Shanghai eHi Information Technology Services Co., Ltd., is one of China's leading car rental and mobility companies. Founded in 2006 and headquartered in Shanghai, eHi offers self-drive car rentals, chauffeured car service, used-car sales, and corporate and government mobility programs across more than 500 cities nationwide, with cross-city return and airport pickup. eHi is a portfolio company of Qiming Venture Partners, added to the API Evangelist network as a company profile. The business operates consumer web and mobile (iOS, Android, HarmonyOS) booking channels; no public developer or API platform was found during enrichment.
 image: https://www.1hai.cn/favicon.ico
@@ -76,24 +101,35 @@ network: true
 overview: '1hai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Car Rental, Mobility, Transportation, and Travel.
 
 
-  1hai''s developer surface includes support, signup flow, and 4 more developer resources.'
-random_paper: 19
+  1hai''s developer surface includes support, signup flow, and 7 more developer resources.'
+random_paper: 35
 score:
   band: minimal
-  composite: 8.4
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 10.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.04
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -103,15 +139,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 8.4
+  previous_composite: 9.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -120,9 +157,9 @@ score:
 screenshot: https://apis.io/screenshots/1hai/1hai-2026-07-25T181118.png
 security:
 - kind: domain-security
-  name: 1Hai Domain Security
+  name: 1hai Domain Security
   slug: 1hai-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.2 · HSTS
 slug: 1hai
 tags:
 - Company

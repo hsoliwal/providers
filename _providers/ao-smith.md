@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AO Smith's iCOMM connected technology platform enables remote monitoring and control of compatible AO Smith water heaters through the A. O. Smith and iCOMM Connectivity mobile apps — tracking water an
@@ -108,6 +118,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.aosmith.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/ao-smith/terms/ao-smith-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ao-smith-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ao-smith/privacy/ao-smith-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ao-smith-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ao-smith/eligibility/ao-smith-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ao-smith-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ao-smith/ai-preferences/ao-smith-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ao-smith-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ao-smith/data-license/ao-smith-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ao-smith-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: A. O. Smith ships connected water heaters but no developer program — the iCOMM platform is an end-user mobile app whose only backend is an undocumented Apollo GraphQL endpoint with introspection disabled, and the Red Hat 3scale portal on A. O. Smith's own OpenShift cluster is a stock unconfigured install advertising nothing but 3scale's built-in "Echo API" demo.
@@ -129,7 +164,7 @@ description: 'A. O. Smith Corporation (NYSE: AOS) is a global manufacturer of re
 finops:
 - has_sources: false
   method: generated
-  name: Ao Smith Finops
+  name: AO Smith Finops
   primary_unit: request
   service_category: API
   slug: ao-smith-finops
@@ -143,9 +178,9 @@ network: true
 overview: 'AO Smith publishes no API. The 1 entry listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include IoT, Manufacturing, Smart Home, Water Heaters, and Connected Products.
 
 
-  AO Smith''s developer surface includes developer portal, support, engineering blog, and 10 more developer resources.'
+  AO Smith''s developer surface includes developer portal, support, engineering blog, and 15 more developer resources.'
 plans:
-- name: Ao Smith Plans Pricing
+- name: AO Smith Plans Pricing
   plan_count: 0
   slug: ao-smith-plans-pricing
 press:
@@ -164,27 +199,38 @@ press:
 - date: ''
   title: The Water Council and A. O. Smith Kick Off 2018 Competition ...
   url: https://investor.aosmith.com/news-releases/news-release-details/water-council-and-o-smith-kick-2018-competition-supporting
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Ao Smith Rate Limits
+  name: AO Smith Rate Limits
   slug: ao-smith-rate-limits
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 18.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.29
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -194,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.9
+  previous_composite: 17.0
   provenance:
     mcp: derived
   regulatory:
@@ -202,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +259,7 @@ score:
 screenshot: https://apis.io/screenshots/ao-smith/ao-smith-2026-06-20T172035.png
 security:
 - kind: domain-security
-  name: Ao Smith Domain Security
+  name: AO Smith Domain Security
   slug: ao-smith-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: ao-smith

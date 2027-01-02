@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Card-linking REST API — programs, cards, transactions, brands, locations, offers and webhooks. Enroll Visa/Mastercard/Amex cards via PCI-compliant SDKs and receive enriched real-time transactions over
@@ -166,6 +176,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fidel-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fidel/privacy/fidel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fidel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fidel/compliance/fidel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fidel-compliance.yml
 created: '2026-07-17'
 description: Fidel (Enigmatic Smile Ltd, trading as Fidel API) is a card-linking and payments-data platform that lets developers connect Visa, Mastercard and Amex cards to web and mobile applications through a single API. PCI-compliant card-capture SDKs (Web, iOS, Android, React Native) securely tokenize card details, and Fidel then delivers enriched, real-time transaction records to the integrator's servers over webhooks whenever a linked card is used at a participating merchant. Products include the Select Transactions API, an Offers / card-linked-rewards API, card enrollment SDKs, and attribution & insights. Founded in 2015 and headquartered in the UK, Fidel operates in the United States, United Kingdom, Ireland, Canada, Sweden and the UAE, and absorbs PCI scope on behalf of its integrators.
 layout: provider
@@ -179,27 +199,38 @@ overview: 'Fidel is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Fidel catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Fidel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 12
+  Fidel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+random_paper: 36
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.45
+      facet: regulatory
+      mean: 19.5
+      score: 29.2
+      weight: 0.15
+    base: 38.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.06
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 46.5
     discoverability: 69.6
-    operational_transparency: 26.3
-  previous_composite: 39.1
+    operational_transparency: 31.0
+  previous_composite: 40.0
   provenance:
     conformance: first-party
   regulatory:
@@ -207,9 +238,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -224,7 +255,7 @@ security:
 - kind: domain-security
   name: Fidel Domain Security
   slug: fidel-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: fidel
 tags:
 - Company

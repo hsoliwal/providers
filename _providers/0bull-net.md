@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Manage TikTok, Instagram and YouTube accounts, publish videos, and control phones directly over HTTP.
@@ -176,6 +186,43 @@ common:
   title: ''
   type: SignUp
   url: https://0bull.net/order
+- group: commercial
+  href: https://artifacts.apis.io/0bull-net/terms/0bull-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0bull-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0bull-net/privacy/0bull-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0bull-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0bull-net/eligibility/0bull-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0bull-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/0bull-net/ai-preferences/0bull-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/0bull-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/0bull-net/data-license/0bull-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/0bull-net-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/0bull/agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/0bull/claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/0bull/openclaw-skills
 coverage:
   checked: '2026-10-31'
   detail: API requires a bearer token for all endpoints, with no public onboarding.
@@ -216,21 +263,21 @@ modified: '2026-10-31'
 name: 0bull
 nav: Providers
 network: true
-overview: '0bull is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include iPhone, Rentals, Social Media, and Automation.
+overview: '0bull is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include I Phone, Rentals, Social Media, and Automation.
 
 
   The 0bull catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  0bull''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 21 more developer resources.'
+  0bull''s developer surface includes authentication, documentation, API reference, pricing, support, signup flow, and 29 more developer resources.'
 plans:
-- name: 0Bull Net Plans Pricing
+- name: 0bull Plans Pricing
   plan_count: 1
   slug: 0bull-net-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: 0Bull Net Rate Limits
+  name: 0bull Rate Limits
   slug: 0bull-net-rate-limits
 rules:
 - authorship: generated
@@ -246,29 +293,46 @@ rules:
     warn: 1
   slug: 0bull-net-rules
 scopes:
-- name: 0Bull Net Scopes
+- name: 0bull Scopes
   scope_count: 5
   slug: 0bull-net-scopes
   summary_line: 5 scopes
 score:
-  band: thin
-  composite: 34.7
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 43.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 68.8
     catalog_earned_first_party: 16.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 34.5
-    discoverability: 48.2
-    operational_transparency: 23.7
-  previous_composite: 44.1
+    contract_quality: 28.9
+    developer_ergonomics: 55.1
+    discoverability: 55.4
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.1
   provenance:
     conformance: derived
     contracts:
@@ -282,26 +346,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/0bull-net/0bull-net-2026-12-08T090351.png
 security:
 - kind: authentication
-  name: 0Bull Net Authentication
+  name: 0bull Authentication
   slug: 0bull-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 0Bull Net Domain Security
+  name: 0bull Domain Security
   slug: 0bull-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 0bull-net
 tags:
-- iPhone
+- I Phone
 - Rentals
 - Social Media
 - Automation

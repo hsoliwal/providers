@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -80,7 +90,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/homeward/capabilities/homeward-capability-edges.yml
-  title: ''
+  title: Homeward Business Capability Map
   type: CapabilityMap
   url: capabilities/homeward-capability-edges.yml
 - group: other
@@ -186,9 +196,29 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/homeward/arazzo/homeward-cash-offer.yml
-  title: ''
+  title: Homeward cash offer — buybox to finalized estimate
   type: Arazzo
   url: arazzo/homeward-cash-offer.yml
+- group: commercial
+  href: https://artifacts.apis.io/homeward/terms/homeward-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/homeward-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/homeward/privacy/homeward-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/homeward-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/homeward/eligibility/homeward-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/homeward-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/homeward/data-license/homeward-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/homeward-data-license.yml
 created: '2026-07-17'
 description: 'Homeward is a modern home-finance company founded in 2018 and headquartered in Austin, Texas, that partners with real estate agents to turn any homebuyer into a cash buyer. Its cash-offer products let buyers make competitive, contingency-free offers and buy a new home before selling their current one, bundled with affiliates Homeward Mortgage and Homeward Title. For its cash-offer digital partners, Homeward exposes the Offer Estimate API: partners submit seller leads (property, customer, and agent details) and receive a Homeward Offer Estimate — an offer amount, an opinion-of-value range, an Offer Estimate PDF, and a finalization link — plus a public buybox eligibility check. Homeward is backed by Norwest Venture Partners, Blackstone, Breyer Capital, Live Oak Venture Partners, Javelin Venture Partners, Adams Street, and others.'
 image: https://www.homeward.com/favicon.ico
@@ -203,7 +233,7 @@ overview: 'Homeward is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Homeward catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Homeward''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 19 more developer resources.'
+  Homeward''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 23 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -220,20 +250,37 @@ rules:
   slug: homeward-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.2
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 13.6
-    developer_ergonomics: 51.8
+    contract_quality: 16.3
+    developer_ergonomics: 50.6
     discoverability: 78.6
     operational_transparency: 0.0
   jurisdiction:
@@ -243,7 +290,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.7
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -259,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

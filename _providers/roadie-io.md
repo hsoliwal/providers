@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -18,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Roadie Io Agentic Access
+  name: Roadie Agentic Access
   operation_count: 21
   slug: roadie-io-agentic-access
   summary_line: 21 operations · 7 acting
@@ -75,7 +86,7 @@ apis:
   description: Technical documentation (docs-like-code) metadata and static content. Modeled from Backstage.
   name: Roadie TechDocs API
   slug: roadie-io-techdocs-api
-artifact_total: 18
+artifact_total: 19
 collections:
 - collection_type: open
   name: Roadie Catalog API
@@ -96,9 +107,14 @@ collections:
   name: Roadie API
   slug: open-roadie-io
 common:
+- group: auth
+  href: https://artifacts.apis.io/roadie-io/security/roadie-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/roadie-io-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/roadie-io/capabilities/roadie-io-capability-edges.yml
-  title: ''
+  title: Roadie Business Capability Map
   type: CapabilityMap
   url: capabilities/roadie-io-capability-edges.yml
 - group: agent
@@ -147,7 +163,7 @@ description: Roadie is managed Backstage - a fully hosted internal developer por
 finops:
 - has_sources: true
   method: generated
-  name: Roadie Io Finops
+  name: Roadie Finops
   primary_unit: ''
   service_category: Developer Tools and Platform Engineering
   slug: roadie-io-finops
@@ -158,21 +174,21 @@ modified: '2026-07-11'
 name: Roadie
 nav: Providers
 network: true
-overview: 'Roadie publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Entity Push API, Scaffolder API, and 3 more. Tagged areas include Software Catalog, Internal Developer Portal, Backstage, Developer Experience, and Developer Portal.
+overview: 'Roadie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Entity Push API, Scaffolder API, and 3 more. Tagged areas include Software Catalog, Internal Developer Portal, Backstage, Developer Experience, and Developer Portal.
 
 
   The Roadie catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Roadie''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Roadie''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Roadie Io Plans Pricing
+- name: Roadie Plans Pricing
   plan_count: 3
   slug: roadie-io-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Roadie Io Rate Limits
+  name: Roadie Rate Limits
   slug: roadie-io-rate-limits
 rules:
 - authorship: generated
@@ -189,23 +205,40 @@ rules:
   slug: roadie-io-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 28.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 40.2
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    contract_quality: 44.3
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -228,9 +261,13 @@ score:
 screenshot: https://apis.io/screenshots/roadie-io/roadie-io-2026-09-02T153952.png
 security:
 - kind: authentication
-  name: Roadie Io Authentication
+  name: Roadie Authentication
   slug: roadie-io-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Roadie Domain Security
+  slug: roadie-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: roadie-io
 tags:
 - Software Catalog
@@ -240,7 +277,7 @@ tags:
 - Developer Portal
 - Managed Backstage
 - Scaffolder
-- TechDocs
+- Tech Docs
 - Service Catalog
 - Platform Engineering
 - Developer Tools

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.shopcanal.com/platform
@@ -186,7 +196,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/canal/capabilities/canal-capability-edges.yml
-  title: ''
+  title: Canal Business Capability Map
   type: CapabilityMap
   url: capabilities/canal-capability-edges.yml
 - group: auth
@@ -308,6 +318,26 @@ common:
   title: ''
   type: Website
   url: https://www.shopcanal.com/
+- group: commercial
+  href: https://artifacts.apis.io/canal/terms/canal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canal/eligibility/canal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canal/ai-preferences/canal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canal/data-license/canal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canal-data-license.yml
 created: '2026-07-17'
 description: Canal (now Rokt Catalog, following Rokt's acquisition of Canal) is a dropship and marketplace commerce platform that lets brands, retailers, and platforms sell curated third-party products without holding inventory. Suppliers (Brands) list products into Canal's vetted network; Storefronts (Partners) surface those products, and Canal forwards each order to the Supplier who ships directly to the customer. The Rokt Catalog Platform API (api.shopcanal.com/platform) exposes products, variants, orders, fulfillments, refunds, returns, shops, shipping/tax calculation, and webhooks so custom, headless, and marketplace backends can integrate alongside the native Shopify, WooCommerce, and BigCommerce apps. Canal was an a16z portfolio company.
 image: https://cdn.prod.website-files.com/633617b15a78ccbe02dcf627/657cdf8810129b1d520e01c1_Site%20Opengrap%20Image.png
@@ -316,14 +346,14 @@ modified: '2026-07-18'
 name: Canal
 nav: Providers
 network: true
-overview: 'Canal publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including CSV API, Fulfillments API, Markets API, and 14 more. Tagged areas include Company, E-Commerce, Dropshipping, Marketplace, and Commerce.
+overview: 'Canal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including CSV API, Fulfillments API, Markets API, and 14 more. Tagged areas include Company, E-Commerce, Dropshipping, Marketplace, and Commerce.
 
 
   The Canal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Canal''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
-random_paper: 7
+  Canal''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -338,24 +368,41 @@ rules:
     warn: 4
   slug: canal-rules
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 57.3
-    developer_ergonomics: 35.1
+    contract_quality: 57.7
+    developer_ergonomics: 32.0
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 42.1
+    operational_transparency: 11.9
+  previous_composite: 34.8
   provenance:
     conformance: derived
     contracts:
@@ -370,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -386,7 +433,7 @@ security:
 - kind: domain-security
   name: Canal Domain Security
   slug: canal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Place and track a Rokt Catalog (Canal) order from a Storefront

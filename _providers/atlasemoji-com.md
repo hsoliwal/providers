@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Atlasemoji is a manifest-first geospatial publishing system.
@@ -49,7 +59,7 @@ apis:
 - description: 'Atlasemoji API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Atlasemoji API
   slug: atlasemoji-com-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: design
   href: https://artifacts.apis.io/atlasemoji-com/rules/atlasemoji-com-rules.yml
@@ -115,6 +125,11 @@ common:
   title: ''
   type: SignUp
   url: https://atlasemoji.com/register
+- group: other
+  href: https://artifacts.apis.io/atlasemoji-com/privacy/atlasemoji-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlasemoji-com-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: MCP endpoint requires JSON-RPC POST and returns 406 without authentication.
@@ -161,8 +176,8 @@ overview: 'Atlasemoji is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Atlasemoji catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Atlasemoji''s developer surface includes documentation, getting-started guide, signup flow, and 11 more developer resources.'
-random_paper: 13
+  Atlasemoji''s developer surface includes documentation, getting-started guide, signup flow, and 12 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -176,30 +191,42 @@ rules:
     info: 1
     warn: 1
   slug: atlasemoji-com-rules
-scopes:
-- name: Atlasemoji Com Scopes
-  scope_count: 0
-  slug: atlasemoji-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 21.7
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 15.1
+      score: 14.0
+      weight: 0.15
+    base: 25.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.1
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 15.5
+    contract_quality: 27.4
+    developer_ergonomics: 30.2
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 27.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.7
   provenance:
     conformance: derived
     contracts:
@@ -213,21 +240,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/atlasemoji-com/atlasemoji-com-2026-12-08T193149.png
 security:
 - kind: authentication
-  name: Atlasemoji Com Authentication
+  name: Atlasemoji Authentication
   slug: atlasemoji-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atlasemoji Com Domain Security
+  name: Atlasemoji Domain Security
   slug: atlasemoji-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: atlasemoji-com

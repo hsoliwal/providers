@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,33 +17,48 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public GraphQL endpoint powering the Wuilt website/e-commerce builder. Introspection is enabled; the schema exposes read queries across sites, pages, sections, menus, forms, form submissions, plans, p
   name: Wuilt GraphQL API
   slug: wuilt-graphql-api
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/wuilt/security/wuilt-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wuilt-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -112,6 +128,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCcUPMmxpd18tj-kXYPeooRA
+- group: commercial
+  href: https://artifacts.apis.io/wuilt/terms/wuilt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wuilt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wuilt/privacy/wuilt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wuilt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wuilt/eligibility/wuilt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wuilt-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wuilt/ai-preferences/wuilt-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wuilt-ai-preferences.yml
 created: '2026-07-17'
 description: Wuilt is an Egypt-based, Arabic-first no-code website and online-store builder that lets individuals and small businesses create a website, e-commerce storefront, or landing page in a few steps without prior design or development experience. The platform bundles hosting, domains, templates, a store/checkout with shipping, forms, multilingual sites, and a chat widget. Wuilt operates a public GraphQL backend at api.wuilt.com/graphql (introspection enabled) that powers its builder app, exposing read operations across sites, sections, pages, menus, forms, plans, payments, and domains. Wuilt is a portfolio company of 500 Global.
 image: https://wuilt.com/favicon.ico
@@ -123,24 +159,35 @@ network: true
 overview: 'Wuilt is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Website Builder, No-Code, E-Commerce, and Hosting.
 
 
-  Wuilt''s developer surface includes signup flow, pricing, engineering blog, support, FAQ, YouTube channel, and 11 more developer resources.'
-random_paper: 13
+  Wuilt''s developer surface includes signup flow, pricing, engineering blog, support, FAQ, YouTube channel, and 16 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 23.4
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    base: 25.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.73
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 38.2
+    access_clarity: 38.3
     contract_governance: 0.0
-    contract_quality: 35.1
-    developer_ergonomics: 7.1
+    contract_quality: 40.2
+    developer_ergonomics: 7.0
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -152,27 +199,27 @@ score:
     - africa
     - mena
     - north-africa
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 23.4
+  previous_composite: 24.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/wuilt/wuilt-2026-09-02T171015.png
+security:
+- kind: domain-security
+  name: Wuilt Domain Security
+  slug: wuilt-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: wuilt
 tags:
 - Company

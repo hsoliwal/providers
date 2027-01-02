@@ -14,33 +14,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://apitest.cybersource.com
@@ -95,7 +106,7 @@ apis:
   slug: national-australia-bank-activation-codes-and-certificates-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Agent_Registration API from National Australia Bank — 5 operation(s) for agent_registration.
+  description: The Agent_Registration API from National Australia Bank, for agent_registration.
   name: National Australia Bank Agent Registration API
   slug: national-australia-bank-agent-registration-api
 - baseURL: https://apitest.cybersource.com/
@@ -115,7 +126,7 @@ apis:
   slug: national-australia-bank-billing-agreements-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Bin Lookup API from National Australia Bank — 1 operation(s) for bin lookup.
+  description: The Bin Lookup API from National Australia Bank, for bin lookup.
   name: National Australia Bank Bin Lookup API
   slug: national-australia-bank-bin-lookup-api
 - baseURL: https://apitest.cybersource.com/
@@ -190,7 +201,7 @@ apis:
   slug: national-australia-bank-device-de-association-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Device Operations API from National Australia Bank — 1 operation(s) for device operations.
+  description: The Device Operations API from National Australia Bank, for device operations.
   name: National Australia Bank Device Operations API
   slug: national-australia-bank-device-operations-api
 - baseURL: https://apitest.cybersource.com/
@@ -255,12 +266,12 @@ apis:
   slug: national-australia-bank-merchant-defined-fields-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Merchant_Registration API from National Australia Bank — 5 operation(s) for merchant_registration.
+  description: The Merchant_Registration API from National Australia Bank, for merchant_registration.
   name: National Australia Bank Merchant Registration API
   slug: national-australia-bank-merchant-registration-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Microform Integration API from National Australia Bank — 1 operation(s) for microform integration.
+  description: The Microform Integration API from National Australia Bank, for microform integration.
   name: National Australia Bank Microform Integration API
   slug: national-australia-bank-microform-integration-api
 - baseURL: https://apitest.cybersource.com/
@@ -290,7 +301,7 @@ apis:
   slug: national-australia-bank-orders-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Payer Authentication API from National Australia Bank — 3 operation(s) for payer authentication.
+  description: The Payer Authentication API from National Australia Bank, for payer authentication.
   name: National Australia Bank Payer Authentication API
   slug: national-australia-bank-payer-authentication-api
 - baseURL: https://apitest.cybersource.com/
@@ -395,12 +406,12 @@ apis:
   slug: national-australia-bank-reversal-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The SearchTransactions API from National Australia Bank — 2 operation(s) for searchtransactions.
+  description: The SearchTransactions API from National Australia Bank, for searchtransactions.
   name: National Australia Bank Search Transactions API
   slug: national-australia-bank-searchtransactions-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The SecureFileShare API from National Australia Bank — 2 operation(s) for securefileshare.
+  description: The SecureFileShare API from National Australia Bank, for securefileshare.
   name: National Australia Bank Secure File Share API
   slug: national-australia-bank-securefileshare-api
 - baseURL: https://apitest.cybersource.com/
@@ -435,12 +446,12 @@ apis:
   slug: national-australia-bank-transactionbatches-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The TransactionDetails API from National Australia Bank — 1 operation(s) for transactiondetails.
+  description: The TransactionDetails API from National Australia Bank, for transactiondetails.
   name: National Australia Bank Transaction Details API
   slug: national-australia-bank-transactiondetails-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Transient Token Data v2 API from National Australia Bank — 3 operation(s) for transient token data v2.
+  description: The Transient Token Data v2 API from National Australia Bank, for transient token data v2.
   name: National Australia Bank Transient Token Data v2 API
   slug: national-australia-bank-transient-token-data-v2-api
 - baseURL: https://apitest.cybersource.com/
@@ -450,27 +461,27 @@ apis:
   slug: national-australia-bank-ucp-checkout-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Unified Checkout Capture Context API from National Australia Bank — 1 operation(s) for unified checkout capture context.
+  description: The Unified Checkout Capture Context API from National Australia Bank, for unified checkout capture context.
   name: National Australia Bank Unified Checkout Capture Context API
   slug: national-australia-bank-unified-checkout-capture-context-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Unified Checkout V1 Capture Context API from National Australia Bank — 1 operation(s) for unified checkout v1 capture context.
+  description: The Unified Checkout V1 Capture Context API from National Australia Bank, for unified checkout v1 capture context.
   name: National Australia Bank Unified Checkout V1 Capture Context API
   slug: national-australia-bank-unified-checkout-v1-capture-context-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The User Management API from National Australia Bank — 1 operation(s) for user management.
+  description: The User Management API from National Australia Bank, for user management.
   name: National Australia Bank User Management API
   slug: national-australia-bank-user-management-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The UserManagementSearch API from National Australia Bank — 1 operation(s) for usermanagementsearch.
+  description: The UserManagementSearch API from National Australia Bank, for usermanagementsearch.
   name: National Australia Bank User Management Search API
   slug: national-australia-bank-usermanagementsearch-api
 - baseURL: https://apitest.cybersource.com/
   baseurl_source: declared
-  description: The Verification API from National Australia Bank — 2 operation(s) for verification.
+  description: The Verification API from National Australia Bank, for verification.
   name: National Australia Bank Verification API
   slug: national-australia-bank-verification-api
 - baseURL: https://apitest.cybersource.com/
@@ -483,7 +494,7 @@ apis:
   description: A void cancels a payment or capture. A transaction can be voided only when CyberSource has not already submitted the capture to your processor. You cannot undo a void.
   name: National Australia Bank Void API
   slug: national-australia-bank-void-api
-artifact_total: 107
+artifact_total: 108
 collections:
 - collection_type: open
   name: CDR Banking Banking Account Balances API
@@ -585,7 +596,7 @@ common:
   url: https://www.nab.com.au/news
 - group: other
   href: https://artifacts.apis.io/national-australia-bank/capabilities/national-australia-bank-capability-edges.yml
-  title: ''
+  title: National Australia Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/national-australia-bank-capability-edges.yml
 - group: auth
@@ -610,7 +621,7 @@ common:
   type: Documentation
   url: https://nabgateway-developer.nab.com.au/api/developer-guides.html
 - group: docs
-  title: ''
+  title: NAB Open Banking (CDR) data sharing
   type: Documentation
   url: https://www.nab.com.au/customer-notices/open-banking
 - group: docs
@@ -727,8 +738,36 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/national-australia-bank-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/national-australia-bank/terms/national-australia-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/national-australia-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/national-australia-bank/privacy/national-australia-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/national-australia-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/national-australia-bank/eligibility/national-australia-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/national-australia-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/national-australia-bank/data-license/national-australia-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/national-australia-bank-data-license.yml
 created: '2026-07-20'
 description: National Australia Bank (NAB) is one of Australia's "Big Four" banks and a major Authorised Deposit-taking Institution (ADI), headquartered in Melbourne and publicly listed on the Australian Securities Exchange (ASX:NAB) - a shareholder-owned institution rather than a customer-owned mutual. NAB serves retail, business, corporate, and institutional customers across Australia and New Zealand. As a regulated ADI, NAB is a mandated data holder under Australia's Consumer Data Right (CDR / Open Banking) and exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the DSB Consumer Data Standards (CDS), alongside its accredited-only consumer data sharing surface and a public developer portal.
+finops:
+- has_sources: true
+  method: derived
+  name: National Australia Bank Finops
+  primary_unit: ''
+  service_category: ''
+  slug: national-australia-bank-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/national-australia-bank.png
 layout: provider
 mcp_servers:
@@ -739,18 +778,18 @@ modified: '2026-10-20'
 name: National Australia Bank
 nav: Providers
 network: true
-overview: 'National Australia Bank publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including (NAB) Gateway Payments API, Banking Account Balances API, Banking Account Direct Debits API, and 85 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'National Australia Bank publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including (NAB) Gateway Payments API, Banking Account Balances API, Banking Account Direct Debits API, and 85 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The National Australia Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Australia Bank''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, support, FAQ, and 41 more developer resources.'
+  National Australia Bank''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, support, FAQ, and 45 more developer resources.'
 plans:
 - name: National Australia Bank Plans Pricing
   plan_count: 2
   slug: national-australia-bank-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: National Australia Bank Rate Limits
@@ -775,22 +814,39 @@ scopes:
   summary_line: 11 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: developing
-  composite: 45.0
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.32
+      facet: regulatory
+      mean: 20.4
+      score: 49.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.98
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 45.9
-    developer_ergonomics: 43.5
-    discoverability: 65.0
-    operational_transparency: 18.4
+    contract_quality: 55.3
+    developer_ergonomics: 55.2
+    discoverability: 66.7
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -798,7 +854,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.0
+  previous_composite: 50.9
   provenance:
     conformance: derived
     contracts:
@@ -810,12 +866,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 52.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 49.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -62,7 +72,7 @@ common:
   url: https://www.sava.health/privacy-notice
 - group: agent
   href: https://artifacts.apis.io/sava/mcp/sava-mcp.yml
-  title: ''
+  title: SAVA Site MCP (Wix)
   type: MCPServer
   url: mcp/sava-mcp.yml
 - group: agent
@@ -75,6 +85,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sava-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sava/terms/sava-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sava-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sava/privacy/sava-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sava-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sava/eligibility/sava-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sava-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sava/ai-preferences/sava-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sava-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sava/data-license/sava-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sava-data-license.yml
 created: '2026-07-17'
 description: SAVA (sava.health) is a health-monitoring company developing a minimally invasive, continuous multi-molecule biosensor worn just beneath the skin. The platform is designed to capture real-time molecular data - glucose, lactate, ketones, sodium, histamine, urea, alcohol, and cortisol - and surface it through a connected mobile app, aiming to shift healthcare toward preventative monitoring and personal wellness. The company is early stage and pre-launch, operating a waiting-list model for early access to its device rather than a public product. It publishes no first-party developer API or health-data API; its marketing site is built on Wix and exposes the Wix Site MCP endpoint and a published llms.txt for agentic access to public site content only. Backed by Balderton Capital.
 image: https://static.wixstatic.com/media/aaa55f_2da7a13e2e4f419c87e476acfc59b6a7~mv2.png
@@ -90,27 +125,38 @@ network: true
 overview: 'SAVA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Digital Health, Biosensor, and Wearables.
 
 
-  SAVA''s developer surface includes engineering blog, signup flow, and 6 more developer resources.'
-random_paper: 19
+  SAVA''s developer surface includes engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 27
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 12.1
+      score: 7.8
+      weight: 0.15
+    base: 14.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.17
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 13.9
   provenance:
     mcp: platform-generated
   regulatory:
@@ -118,9 +164,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +175,7 @@ score:
 screenshot: https://apis.io/screenshots/sava/sava-2026-09-02T154437.png
 security:
 - kind: domain-security
-  name: Sava Domain Security
+  name: SAVA Domain Security
   slug: sava-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sava

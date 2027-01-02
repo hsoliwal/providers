@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -90,18 +100,60 @@ apis:
   baseurl_source: declared
   description: Allows you to set up your process according to your needs, including adding documents, configuring invitees, setting signature options, and submitting the process for execution.
   name: 'Swisscom Process: create API'
+  phrasing_intents:
+  - id: create
+    intent: Create a signing process
+    question: How do I create a signing process with all documents and signers up front?
+  - id: setup
+    intent: Open Swisscom Sign UI to finalize a process
+    question: How does the initiator finish setting up a process in the Swisscom Sign web interface?
+  - id: release
+    intent: Release a signing process to participants
+    question: How do I release a process so participants get their personal access URLs?
+  - id: attach
+    intent: Attach PDF documents to a process
+    question: How do I attach PDF documents to a signing process?
+  phrasing_ops: 4
   slug: swisscom-process-create-api
 - baseURL: https://sign.swisscom.ch/system
   baseurl_source: declared
   description: Access process information and download signed or original documents once the signing is complete.
   name: 'Swisscom Process: read API'
+  phrasing_intents:
+  - id: findAll
+    intent: List signing processes
+    question: Which signing processes are still open?
+  - id: open
+    intent: Generate a signing access URL for a participant
+    question: How do I give a signer a link to open the process?
+  - id: getProcess
+    intent: Get a signing process's details
+    question: What documents and participants are in a process?
+  - id: getStatus
+    intent: Get a signing process's status
+    question: Has a signing process been completed yet?
+  - id: getRecords
+    intent: Get a signing process's audit trail
+    question: Who changed a signing process and when?
+  - id: getFile
+    intent: Download a file from a signing process
+    question: How do I download a signed document from a process?
+  - id: getFileContent
+    intent: Stream a signing process file's raw content
+    question: Can I stream the raw bytes of a signed document instead of getting it Base64-encoded?
+  phrasing_ops: 7
   slug: swisscom-process-read-api
-- baseURL: https://sign.swisscom.ch/system
-  baseurl_source: declared
+- baseURL: https://ais.swisscom.com/AIS-Server/rs/v1.0
+  baseurl_source: contract
   description: The signatures API from Swisscom — 1 operation(s) for signatures.
   name: Swisscom Signatures API
+  phrasing_intents:
+  - id: signDoc
+    intent: Request an AdES signature over a document
+    question: How do I sign a document with a timestamped AdES signature?
+  phrasing_ops: 1
   slug: swisscom-signatures-api
-artifact_total: 28
+artifact_total: 41
 asyncapis:
 - description: ''
   name: Swisscom Messaging Webhooks
@@ -114,6 +166,45 @@ collections:
   name: Swisscom Sign Integration API
   slug: open-swisscom-sign-integration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/swisscom/rules/swisscom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/swisscom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/swisscom/json-ld/swisscom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/swisscom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/swisscom/vocabulary/swisscom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/swisscom-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/swisscom/well-known/swisscom-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/swisscom-security.txt
+- group: other
+  href: https://artifacts.apis.io/swisscom/hosts/swisscom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/swisscom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/swisscom/integrations/swisscom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/swisscom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/swisscom/vendors/swisscom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/swisscom-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.swisscom.ch/de/about/news/piazzetta.html
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -161,21 +252,11 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/swisscom-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/swisscom/mcp/swisscom-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/swisscom-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/swisscom/skills/_index.yml
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/swisscom/llms/swisscom-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/swisscom-llms.txt
 - group: design
   href: https://artifacts.apis.io/swisscom/conventions/swisscom-conventions.yml
   title: ''
@@ -334,23 +415,78 @@ common:
   title: ''
   type: OpenIDConfiguration
   url: https://sign.swisscom.ch/realms/swisscom-public/.well-known/openid-configuration
+- group: other
+  href: https://artifacts.apis.io/swisscom/compliance/swisscom-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/swisscom-compliance.yml
+coverage:
+  checked: '2026-12-11'
+  detail: API documentation requires authentication to access OpenAPI specifications.
+  evidence:
+  - status: 200
+    url: https://digital.swisscom.com/products/text-messaging
+  reason: auth-required
+  state: gated
 created: '2026-07-25'
 description: 'Swisscom is Switzerland''s largest telecommunications provider and the incumbent mobile network operator, fixed-line carrier and IT services company for the Swiss market, majority-owned by the Swiss Confederation and also operating Fastweb in Italy. In the telecom value chain it is a facilities-based MNO that owns the radio access and core network, sells mobile, broadband, TV and enterprise IT, and monetises network-derived data. Its API posture is unusual for a European incumbent: alongside the expected partner-gated enterprise surface it runs a genuine first-party API marketplace at digital.swisscom.com listing ten productive API products (SMS, SMS token 2FA, inbound SMS, mobility heatmaps, dwell times, origin-destination, NATEL go smart catalogs, AI inference endpoints and a business identity validator) served from a live api.swisscom.com gateway, plus a separately maintained, actively released Swisscom Sign Integration API with a downloadable OpenAPI 3.1 document. The catch
   is that every API reference, key and spec beyond Swisscom Sign sits behind a Swisscom login and, for several products, a signed service contract — the marketplace is a storefront, not open documentation. On network APIs Swisscom was one of the 21 founding signatories of the GSMA Open Gateway Memorandum of Understanding in February 2023, but it publishes no CAMARA API, no Open Gateway developer portal and no callable network-API endpoint; developers who want SIM-swap or phone-verification signals from the Swisscom network have historically reached them through third-party channels such as IPification rather than from Swisscom directly. Its legacy developer programme (developer.swisscom.com, the Cloud Foundry Application Cloud, the swisscom-developer GitHub SDKs) is dead or redirected, and the older Messaging and Voice APIs are still documented only as RAML-rendered HTML in a GitHub wiki.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: FileAttachment
+  property_count: 6
+  slug: swisscom-file-attachment
+- name: ProcessOpenRequest
+  property_count: 8
+  slug: swisscom-process-open-request
+- name: ProcessOpenResponse
+  property_count: 2
+  slug: swisscom-process-open-response
+- name: ProcessPage
+  property_count: 8
+  slug: swisscom-process-page
+- name: ProcessReleaseRequest
+  property_count: 4
+  slug: swisscom-process-release-request
+- name: Process
+  property_count: 16
+  slug: swisscom-process
+- name: ProcessSetupRequest
+  property_count: 6
+  slug: swisscom-process-setup-request
+- name: ProcessSetupResponse
+  property_count: 2
+  slug: swisscom-process-setup-response
+- name: ProcessStatusResponse
+  property_count: 2
+  slug: swisscom-process-status-response
+- name: ReleaseResponse
+  property_count: 3
+  slug: swisscom-release-response
+- name: SignDocRequest
+  property_count: 7
+  slug: swisscom-sign-doc-request
+- name: SignDocResponse
+  property_count: 3
+  slug: swisscom-sign-doc-response
+jsonld:
+- class_count: 32
+  name: Swisscom Context
+  property_count: 103
+  slug: swisscom-context
 layout: provider
 modified: '2026-10-06'
 name: Swisscom
 nav: Providers
 network: true
-overview: 'Swisscom publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Process: create API, Process: read API, Signatures API, and 11 more. Tagged areas include Telecommunications, Switzerland, Mobile Network Operator, Broadband, and Network APIs.
+overview: 'Swisscom publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Process: create API, Process: read API, Signatures API, and 11 more. Tagged areas include Telecommunications, Switzerland, Mobile Network Operator, Broadband, and Network APIs.
 
 
-  The Swisscom catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Swisscom catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Swisscom''s developer surface includes engineering blog, CLI, changelog, sandbox, API reference, getting-started guide, support, and 42 more developer resources.'
-random_paper: 0
+  Swisscom''s developer surface includes engineering blog, CLI, changelog, sandbox, API reference, getting-started guide, support, and 49 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -371,22 +507,39 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 60.7
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.72
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 41.5
+    artifact_dirs: 39
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
-    access_clarity: 39.5
-    contract_governance: 31.8
-    contract_quality: 61.3
-    developer_ergonomics: 75.6
-    discoverability: 83.9
-    operational_transparency: 52.6
+    access_clarity: 36.2
+    contract_governance: 35.6
+    contract_quality: 74.8
+    developer_ergonomics: 76.2
+    discoverability: 85.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -395,7 +548,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 60.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,9 +574,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 46.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -431,7 +590,7 @@ security:
 - kind: domain-security
   name: Swisscom Domain Security
   slug: swisscom-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Swisscom Vulnerability Disclosure
   slug: swisscom-vulnerability-disclosure
@@ -439,16 +598,16 @@ security:
 - kind: trust-center
   name: Swisscom Trust Center
   slug: swisscom-trust-center
-  summary_line: Qualified certification service provider under ZertES, Qualified trust service provider under eIDAS, Remote signature issuance conformity under ZertES
+  summary_line: 'Qualified certification service provider under ZertES (ZertES): Certificate of conformity as a qualified certification service provider from the supervisory authority KPMG (PDF), Qualified trust service provider under eIDAS (eIDAS (EU Regulation 910/2014)): Certificate of conformity as a qualified trust service provider from the supervisory authority KPMG (PDF), Remote signature issuance conformity under ZertES (ZertES): Certificate on the conformity of the remote signature from the supervisory authority KPMG (PDF)'
 skill_count: 4
 skills:
-- name: Create an AdES signature with the Swisscom All-in Signing Service
+- name: create-an-ades-signature-with-the-swisscom-all-in-signing-servic
   slug: swisscom-ais-sign-document-digests
 - name: Audit and reconcile Swisscom Sign processes
   slug: swisscom-audit-and-reconcile-processes
-- name: Draft a Swisscom Sign process and hand it to the Swisscom UI
+- name: draft-a-swisscom-sign-process-and-hand-it-to-the-swisscom-ui
   slug: swisscom-draft-and-hand-over-to-ui
-- name: Invite a signer and complete a Swisscom Sign process
+- name: invite-a-signer-and-complete-a-swisscom-sign-process
   slug: swisscom-invite-and-sign
 slug: swisscom
 tags:

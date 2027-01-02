@@ -10,40 +10,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 12
+- acting_count: 10
   human_in_the_loop: 0
-  name: Backbase Agentic Access
+  name: BackBase Agentic Access
   operation_count: 26
   slug: backbase-agentic-access
-  summary_line: 26 operations · 12 acting
+  summary_line: 26 operations · 10 acting
 api_count: 2
 apis:
 - baseURL: https://api.backbase.com
@@ -86,8 +96,13 @@ apis:
   description: The wallet API from BackBase — 2 operation(s) for wallet.
   name: BackBase Wallet API
   slug: backbase-wallet-api
-artifact_total: 27
+artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/backbase/capabilities/backbase-capability-edges.yml
+  title: BackBase Business Capability Map
+  type: CapabilityMap
+  url: capabilities/backbase-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/backbase/agentic-access/backbase-agentic-access.yml
   title: ''
@@ -204,6 +219,11 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/Backbase/backbase-openapi-tools/blob/6290a82f514c77c90e697555040df39820e15024/boat-quay/openapi-rules.yml
+- group: other
+  href: https://artifacts.apis.io/backbase/privacy/backbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backbase-privacy-policy.yml
 created: '2026-09-27'
 description: BackBase provides an AI-native Banking Operating System that enables banks to deliver digital experiences, integrate open banking, and accelerate product innovation. The platform offers modular components for customer engagement, core banking, risk management, and marketplace extensions, helping financial institutions modernize their services and improve operational efficiency.
 image: https://cdn.prod.website-files.com/688b633d00cf5931b997219b/69e897c9dfa32eb11c5bb807_Open%20Graph.jpg
@@ -214,6 +234,9 @@ json_schemas:
 - name: BulkPaymentOrdersApprovalPutResponse
   property_count: 5
   slug: backbase-bulk-payment-orders-approval-put-response
+- name: CurrenciesGet
+  property_count: 0
+  slug: backbase-currencies-get
 - name: DateQueryParamGetResponseBody
   property_count: 14
   slug: backbase-date-query-param-get-response-body
@@ -238,6 +261,9 @@ json_schemas:
 - name: InitiatePaymentOrder
   property_count: 10
   slug: backbase-payment-orders-validate-post
+- name: RateGet
+  property_count: 1
+  slug: backbase-rate-get
 - name: TestHeadersResponseBody
   property_count: 1
   slug: backbase-test-headers-response-body
@@ -254,14 +280,14 @@ modified: '2026-09-27'
 name: BackBase
 nav: Providers
 network: true
-overview: 'BackBase publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Approve API, Bbt API, Patch API, and 5 more. Tagged areas include Banking, Fintech, Digital Banking, API Platform, and AI-native.
+overview: 'BackBase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Approve API, Bbt API, Patch API, and 5 more. Tagged areas include Banking, Fintech, Digital Banking, API Platform, and AI-native.
 
 
   The BackBase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  BackBase''s developer surface includes documentation, engineering blog, getting-started guide, and 22 more developer resources.'
-random_paper: 20
+  BackBase''s developer surface includes documentation, engineering blog, getting-started guide, and 24 more developer resources.'
+random_paper: 12
 rules:
 - authorship: provider
   effective_rule_count: 48
@@ -270,7 +296,7 @@ rules:
   name: BackBase — backbase openapi tools rules
   rule_count: 7
   severity_counts:
-    error: 7
+    error: 10
     hint: 0
     info: 0
     warn: 0
@@ -289,23 +315,40 @@ rules:
   slug: backbase-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.28
+      facet: regulatory
+      mean: 20.4
+      score: 18.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.89
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 20.8
-    discoverability: 74.1
-    operational_transparency: 7.9
-  previous_composite: 33.9
+    contract_quality: 67.7
+    developer_ergonomics: 32.0
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,9 +364,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -331,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/backbase/backbase-2026-10-11T101427.png
 security:
 - kind: domain-security
-  name: Backbase Domain Security
+  name: BackBase Domain Security
   slug: backbase-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Backbase Vulnerability Disclosure
+  name: BackBase Vulnerability Disclosure
   slug: backbase-vulnerability-disclosure
   summary_line: security.txt
 skill_count: 1

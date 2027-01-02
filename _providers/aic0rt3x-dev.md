@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Aic0Rt3X Dev Agentic Access
+  name: AI Cortex Agentic Access
   operation_count: 5
   slug: aic0rt3x-dev-agentic-access
   summary_line: 5 operations · 4 acting
@@ -125,7 +135,7 @@ overview: 'AI Cortex is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   AI Cortex''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 10
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -140,8 +150,19 @@ rules:
     warn: 1
   slug: aic0rt3x-dev-rules
 score:
-  band: emerging
-  composite: 11.2
+  band: minimal
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    base: 11.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.13
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.5
@@ -154,10 +175,10 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 13.7
-    discoverability: 62.5
+    developer_ergonomics: 13.4
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 11.2
+  previous_composite: 11.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -168,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -178,11 +199,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Aic0Rt3X Dev Authentication
+  name: AI Cortex Authentication
   slug: aic0rt3x-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aic0Rt3X Dev Domain Security
+  name: AI Cortex Domain Security
   slug: aic0rt3x-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 1

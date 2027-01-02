@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: unknown
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Valueserp Agentic Access
+  name: ValueSERP Agentic Access
   operation_count: 6
   slug: valueserp-agentic-access
   summary_line: 6 operations
@@ -54,31 +64,61 @@ apis:
   baseurl_source: declared
   description: Google Image search results.
   name: ValueSERP Images API
+  phrasing_intents:
+  - id: googleImages
+    intent: Search Google Images for a keyword
+    question: How do I get Google Images results for a keyword?
+  phrasing_ops: 1
   slug: valueserp-images-api
 - baseURL: https://api.valueserp.com
   baseurl_source: declared
   description: Google News article results.
   name: ValueSERP News API
+  phrasing_intents:
+  - id: googleNews
+    intent: Search Google News for a keyword
+    question: Can I get the latest news headlines for a keyword?
+  phrasing_ops: 1
   slug: valueserp-news-api
 - baseURL: https://api.valueserp.com
   baseurl_source: declared
   description: Google Maps and local places search results.
   name: ValueSERP Places API
+  phrasing_intents:
+  - id: googlePlaces
+    intent: Search local business listings
+    question: How do I find local businesses for a keyword in a city?
+  phrasing_ops: 1
   slug: valueserp-places-api
 - baseURL: https://api.valueserp.com
   baseurl_source: declared
   description: Google product knowledge panel data (deprecated).
   name: ValueSERP Product API
+  phrasing_intents:
+  - id: googleProduct
+    intent: Get Google product listing results for a product ID
+    question: How do I get the Google product listing for a product ID?
+  phrasing_ops: 1
   slug: valueserp-product-api
 - baseURL: https://api.valueserp.com
   baseurl_source: declared
   description: Google organic web search results.
   name: ValueSERP Search API
+  phrasing_intents:
+  - id: googleSearch
+    intent: Get Google organic search results
+    question: How do I get Google's top organic results for a keyword?
+  phrasing_ops: 1
   slug: valueserp-search-api
 - baseURL: https://api.valueserp.com
   baseurl_source: declared
   description: Google Shopping product results.
   name: ValueSERP Shopping API
+  phrasing_intents:
+  - id: googleShopping
+    intent: Search Google Shopping results
+    question: How do I find products on Google Shopping for a keyword?
+  phrasing_ops: 1
   slug: valueserp-shopping-api
 artifact_total: 33
 collections:
@@ -103,7 +143,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/valueserp/capabilities/valueserp-capability-edges.yml
-  title: ''
+  title: ValueSERP Business Capability Map
   type: CapabilityMap
   url: capabilities/valueserp-capability-edges.yml
 - group: build
@@ -286,25 +326,30 @@ common:
   title: ''
   type: CaseStudies
   url: https://trajectdata.com/case-studies
+- group: other
+  href: https://artifacts.apis.io/valueserp/privacy/valueserp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valueserp-privacy-policy.yml
 created: 2026-06-13
 description: ValueSERP is a real-time Google Search API providing SERP results, image search, news search, shopping results, places, and local pack data via a simple REST interface with JSON output. Operated by Traject Data, it offers low-cost, high-reliability SERP data with no queues, batch processing capabilities, and pay-as-you-go or subscription pricing starting at $50/month for 25,000 searches.
 examples:
 - key_count: 4
-  name: Valueserp News Search Example
+  name: ValueSERP News Search Example
   slug: valueserp-news-search-example
 - key_count: 4
-  name: Valueserp Organic Search Example
+  name: ValueSERP Organic Search Example
   slug: valueserp-organic-search-example
 - key_count: 4
-  name: Valueserp Places Search Example
+  name: ValueSERP Places Search Example
   slug: valueserp-places-search-example
 - key_count: 4
-  name: Valueserp Shopping Search Example
+  name: ValueSERP Shopping Search Example
   slug: valueserp-shopping-search-example
 finops:
 - has_sources: true
   method: derived
-  name: Valueserp Finops
+  name: ValueSERP Finops
   primary_unit: searches/month
   service_category: ''
   slug: valueserp-finops
@@ -323,28 +368,28 @@ jsonld:
   property_count: 120
   slug: valueserp-context
 layout: provider
-modified: 2026-08-13
+modified: '2026-08-13'
 name: ValueSERP
 nav: Providers
 network: true
-overview: 'ValueSERP publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Images API, News API, Places API, and 3 more. Tagged areas include SERP, Search Engine Results, Google Search, SEO, and Web Scraping.
+overview: 'ValueSERP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Images API, News API, Places API, and 3 more. Tagged areas include SERP, Search Engine Results, Google Search, SEO, and Web Scraping.
 
 
   The ValueSERP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ValueSERP''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, sandbox, API reference, and 34 more developer resources.'
+  ValueSERP''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, sandbox, API reference, and 35 more developer resources.'
 plans:
-- name: Valueserp Plans Pricing
+- name: ValueSERP Plans Pricing
   plan_count: 11
   slug: valueserp-plans-pricing
-- name: Valueserp Price Estimates
+- name: ValueSERP Price Estimates
   plan_count: 0
   slug: valueserp-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 11
-  name: Valueserp Rate Limits
+  name: ValueSERP Rate Limits
   slug: valueserp-rate-limits
 rules:
 - authorship: generated
@@ -359,24 +404,35 @@ rules:
     warn: 4
   slug: valueserp-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 58.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.48
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 88.8
+    artifact_dirs: 38
+    catalog_earned: 84.3
     catalog_earned_first_party: 24.0
-    catalog_gap: 26.3
+    catalog_gap: 30.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 77.6
-    contract_governance: 28.0
+    access_clarity: 61.7
+    contract_governance: 14.4
     contract_quality: 63.4
-    developer_ergonomics: 57.7
+    developer_ergonomics: 56.4
     discoverability: 73.2
-    operational_transparency: 81.6
-  previous_composite: 66.5
+    operational_transparency: 73.8
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -403,15 +459,15 @@ score:
 screenshot: https://apis.io/screenshots/valueserp/valueserp-2026-06-20T200802.png
 security:
 - kind: authentication
-  name: Valueserp Authentication
+  name: ValueSERP Authentication
   slug: valueserp-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Valueserp Domain Security
+  name: ValueSERP Domain Security
   slug: valueserp-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Valueserp Vulnerability Disclosure
+  name: ValueSERP Vulnerability Disclosure
   slug: valueserp-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 5

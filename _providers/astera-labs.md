@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +92,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/astera-labs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/astera-labs/terms/astera-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astera-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astera-labs/privacy/astera-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astera-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astera-labs/eligibility/astera-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astera-labs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/astera-labs/data-license/astera-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astera-labs-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: The COSMOS Developer Kit page markets "a single, standardized API" for device control, telemetry and fleet management but ships a "Contact Us" button instead of a reference, and every supporting application note (Aries CScripts, IOMT, security, self-test) is released only through a document-request form that requires a company email address.
@@ -106,35 +136,47 @@ network: true
 overview: 'Astera Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Hardware, AI Infrastructure, and Data Center.
 
 
-  Astera Labs'' developer surface includes engineering blog and 8 more developer resources.'
+  Astera Labs'' developer surface includes engineering blog and 12 more developer resources.'
 random_paper: 23
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.66
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 12.6
+    operational_transparency: 14.3
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

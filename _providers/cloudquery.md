@@ -11,40 +11,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 114
-  human_in_the_loop: 0
-  name: Cloudquery Agentic Access
-  operation_count: 236
+- acting_count: 140
+  human_in_the_loop: 2
+  name: CloudQuery Agentic Access
+  operation_count: 289
   slug: cloudquery-agentic-access
-  summary_line: 236 operations · 114 acting
+  summary_line: 289 operations · 140 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for managing CloudQuery Platform multi-tenant accounts, syncs, sources, destinations, and API keys. Authentication uses API keys generated from the CloudQuery Platform UI.
@@ -263,7 +273,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cloudquery/capabilities/cloudquery-capability-edges.yml
-  title: ''
+  title: CloudQuery Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudquery-capability-edges.yml
 - group: agent
@@ -327,7 +337,7 @@ modified: '2026-05-11'
 name: CloudQuery
 nav: Providers
 network: true
-overview: 'CloudQuery publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Alerts API, API Keys API, and 24 more. Tagged areas include Cloud Infrastructure, Cloud Asset Inventory, CSPM, Cloud Governance, and FinOps.
+overview: 'CloudQuery publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Admin API, Alerts API, API Keys API, and 24 more. Tagged areas include Cloud Infrastructure, Cloud Asset Inventory, CSPM, Cloud Governance, and FinOps.
 
 
   The CloudQuery catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -350,38 +360,55 @@ rules:
   slug: cloudquery-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 39.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.58
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 53.7
-    developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 39.4
+    contract_quality: 65.4
+    developer_ergonomics: 34.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 50.0
-      total: 52
+      marker_coverage: 100.0
+      total: 26
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -389,19 +416,19 @@ score:
 screenshot: https://apis.io/screenshots/cloudquery/cloudquery-2026-06-20T174617.png
 security:
 - kind: authentication
-  name: Cloudquery Authentication
+  name: CloudQuery Authentication
   slug: cloudquery-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Cloudquery Domain Security
+  name: CloudQuery Domain Security
   slug: cloudquery-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudquery Vulnerability Disclosure
+  name: CloudQuery Vulnerability Disclosure
   slug: cloudquery-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cloudquery Trust Center
+  name: CloudQuery Trust Center
   slug: cloudquery-trust-center
   summary_line: SOC 2, ISO 27001
 slug: cloudquery

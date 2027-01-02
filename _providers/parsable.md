@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Token-authenticated JSON API for the Parsable Connected Worker platform. All calls are HTTP POSTs to https://api.parsable.net/api/<MODULE> carrying a `{ "method", "arguments" }` envelope and an Author
@@ -156,6 +166,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/parsable-llms.txt
+- group: other
+  href: https://artifacts.apis.io/parsable/privacy/parsable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parsable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parsable/compliance/parsable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/parsable-compliance.yml
 created: '2026-07-17'
 description: Parsable is a Connected Worker platform for manufacturing and industrial operations. Its mobile-first software replaces paper-based standard operating procedures with digital work instructions, guiding frontline workers through audits, inspections, maintenance, safety, quality, and production workflows while capturing real-time execution data. The platform surfaces analytics and insights that help enterprises like Coca-Cola, Grupo Bimbo, and other global CPG and industrial manufacturers reduce downtime, standardize processes, and drive continuous improvement. Parsable exposes a token-authenticated JSON API (api.parsable.net) organized into 17 modules for jobs, templates, field data, messaging, reporting, and analytics, plus an oclif-based command-line tool (parsable-cli) for administration and data integration. Originally founded as Wearable Intelligence, Parsable is headquartered in Lincoln, RI.
 image: https://parsable.com/wp-content/uploads/2021/03/parsable-logo.png
@@ -167,27 +187,38 @@ network: true
 overview: 'Parsable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Connected Worker, Manufacturing, Industrial, and Digital Work Instructions.
 
 
-  Parsable''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, CLI, and 18 more developer resources.'
+  Parsable''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, CLI, and 20 more developer resources.'
 random_paper: 2
 score:
-  band: thin
-  composite: 33.3
+  band: emerging
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 25.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.25
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 39.5
+    access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 33.3
+    operational_transparency: 19.0
+  previous_composite: 25.0
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

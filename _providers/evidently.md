@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Evidently Agentic Access
+  name: Evidently AI Agentic Access
   operation_count: 26
   slug: evidently-agentic-access
   summary_line: 26 operations · 9 acting
@@ -88,7 +98,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/evidently/capabilities/evidently-capability-edges.yml
-  title: ''
+  title: Evidently AI Business Capability Map
   type: CapabilityMap
   url: capabilities/evidently-capability-edges.yml
 - group: operate
@@ -104,7 +114,7 @@ common:
   type: ContributionGuide
   url: https://github.com/evidentlyai/evidently/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/evidentlyai/evidently/blob/main/LICENSE
 - group: agent
@@ -175,12 +185,22 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/evidently-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/evidently/terms/evidently-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evidently-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/evidently/data-license/evidently-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evidently-data-license.yml
 created: '2026-06-13'
 description: Evidently AI is an open-source ML and LLM observability framework licensed under Apache 2.0 that enables teams to evaluate, test, and monitor AI-powered systems and data pipelines in production. The platform provides over 100 built-in metrics for tracking data drift, data quality, and model performance across both tabular data and generative AI workloads. Developers can integrate evaluations programmatically via the Python SDK or through the Evidently Platform REST API, which exposes endpoints for managing projects, uploading traces, running evaluations, and storing results. Evidently supports self-hosted deployments and previously offered Evidently Cloud (now discontinued as SaaS) so teams can run the full platform within their own infrastructure.
 finops:
 - has_sources: false
   method: generated
-  name: Evidently Finops
+  name: Evidently AI Finops
   primary_unit: ''
   service_category: ''
   slug: evidently-finops
@@ -196,21 +216,21 @@ modified: '2026-06-13'
 name: Evidently AI
 nav: Providers
 network: true
-overview: 'Evidently AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboards API, Projects API, Service API, and 1 more. Tagged areas include ML Monitoring, LLM Observability, Data Drift, Model Performance, and AI Evaluation.
+overview: 'Evidently AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Dashboards API, Projects API, Service API, and 1 more. Tagged areas include ML Monitoring, LLM Observability, Data Drift, Model Performance, and AI Evaluation.
 
 
   The Evidently AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Evidently AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
+  Evidently AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Evidently Plans Pricing
+- name: Evidently AI Plans Pricing
   plan_count: 3
   slug: evidently-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Evidently Rate Limits
+  name: Evidently AI Rate Limits
   slug: evidently-rate-limits
 rules:
 - authorship: generated
@@ -227,26 +247,48 @@ rules:
   slug: evidently-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 17.9
+      score: 10.5
+      weight: 0.15
+    - against: base
+      contribution: 1.2
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 54.0
-    developer_ergonomics: 31.0
+    contract_quality: 61.3
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 36.3
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +301,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -269,13 +311,13 @@ score:
 screenshot: https://apis.io/screenshots/evidently/evidently-2026-06-20T180913.png
 security:
 - kind: authentication
-  name: Evidently Authentication
+  name: Evidently AI Authentication
   slug: evidently-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Evidently Domain Security
+  name: Evidently AI Domain Security
   slug: evidently-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: evidently
 tags:
 - ML Monitoring

@@ -15,40 +15,51 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 37
+- acting_count: 56
   human_in_the_loop: 5
   name: Livepeer Agentic Access
-  operation_count: 64
+  operation_count: 89
   slug: livepeer-agentic-access
-  summary_line: 64 operations · 37 acting · 5 human-in-the-loop
+  summary_line: 89 operations · 56 acting · 5 human-in-the-loop
 api_count: 4
 apis:
 - description: Primary REST API for the Livepeer Studio gateway. Resource-oriented JSON endpoints for live streams, on-demand assets, multistream targets, transcoding jobs, sessions, playback, signing keys, webhooks
@@ -106,11 +117,6 @@ apis:
   slug: livepeer-asset-api
 - baseURL: https://livepeer.studio/api
   baseurl_source: declared
-  description: Operations related to AI generate api
-  name: Livepeer Generate API
-  slug: livepeer-generate-api
-- baseURL: https://livepeer.studio/api
-  baseurl_source: declared
   description: Operations related to metrics api
   name: Livepeer Metrics API
   slug: livepeer-metrics-api
@@ -164,13 +170,13 @@ apis:
   description: Gateway/broadcaster configuration
   name: Livepeer Gateway API
   slug: livepeer-gateway-api
-- baseURL: https://livepeer.studio/api
-  baseurl_source: declared
+- baseURL: https://dream-gateway.livepeer.cloud
+  baseurl_source: contract
   description: The Hardware API from Livepeer — 2 operation(s) for hardware.
   name: Livepeer Hardware API
   slug: livepeer-hardware-api
-- baseURL: https://livepeer.studio/api
-  baseurl_source: declared
+- baseURL: https://dream-gateway.livepeer.cloud
+  baseurl_source: contract
   description: The Health API from Livepeer — 1 operation(s) for health.
   name: Livepeer Health API
   slug: livepeer-health-api
@@ -194,6 +200,11 @@ apis:
   description: Operations related to access control/signing keys api
   name: Livepeer Access Control API
   slug: livepeer-access-control-api
+- baseURL: https://dream-gateway.livepeer.cloud
+  baseurl_source: declared
+  description: The Generate API from Livepeer, for generate.
+  name: Livepeer Generate API
+  slug: livepeer-generate-api
 arazzos:
 - description: Create a clip from a live playback ID, poll the clip task, fetch the asset.
   name: Livepeer Clip a Livestream
@@ -228,7 +239,7 @@ arazzos:
 - description: Request a direct upload URL, then poll the asset and task until ready.
   name: Livepeer Upload and Process an Asset
   slug: livepeer-upload-and-process-asset-workflow
-artifact_total: 132
+artifact_total: 170
 collections:
 - collection_type: postman
   name: Livepeer AI Runner
@@ -315,9 +326,104 @@ collections:
   name: Livepeer API Reference
   slug: open-livepeer
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://livepeer.org/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://livepeer.org/privacy-policy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.livepeer.org/network/reference/faq
+- group: design
+  href: https://artifacts.apis.io/livepeer/rules/livepeer-studio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/livepeer-studio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/rules/livepeer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/livepeer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/rules/livepeer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/livepeer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/rules/livepeer-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/livepeer-ai-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/livepeer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/data-model/livepeer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/livepeer-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/errors/livepeer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/livepeer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/livepeer/conformance/livepeer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/livepeer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/livepeer/llms/livepeer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/livepeer-llms.txt
+- group: other
+  href: https://artifacts.apis.io/livepeer/a2a/livepeer-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/livepeer-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/livepeer/well-known/livepeer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/livepeer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/livepeer/hosts/livepeer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/livepeer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/livepeer/vendors/livepeer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/livepeer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/livepeer/packages/livepeer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/livepeer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/livepeer/packages/livepeer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/livepeer-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.livepeer.org/v2/solutions/livepeer-studio/get-started/overview
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.livepeer.org\
 - group: other
   href: https://artifacts.apis.io/livepeer/capabilities/livepeer-capability-edges.yml
-  title: ''
+  title: Livepeer Business Capability Map
   type: CapabilityMap
   url: capabilities/livepeer-capability-edges.yml
 - group: operate
@@ -400,25 +506,17 @@ common:
   url: https://www.postman.com/kinlaneapi/livepeer/overview
 - group: design
   href: https://artifacts.apis.io/livepeer/arazzo/livepeer-clip-livestream-workflow.yml
-  title: ''
+  title: Livepeer Clip a Livestream
   type: Arazzo
   url: arazzo/livepeer-clip-livestream-workflow.yml
 - group: start
   title: ''
   type: StudioPortal
   url: https://livepeer.studio
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://docs.livepeer.org/api-reference
 - group: commercial
   title: ''
   type: Pricing
   url: https://livepeer.studio/pricing
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://docs.livepeer.org/changelog
 - group: other
   title: ''
   type: Explorer
@@ -443,14 +541,6 @@ common:
   title: ''
   type: Login
   url: https://livepeer.studio/login
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.livepeer.org/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.livepeer.org/legal/privacy-policy
 - group: build
   title: ''
   type: GitHubOrganization
@@ -459,10 +549,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/livepeer/go-livepeer
-- group: build
-  title: ''
-  type: SDKs
-  url: https://docs.livepeer.org/sdks
 - group: build
   title: ''
   type: TypeScriptSDK
@@ -476,7 +562,7 @@ common:
   type: GoSDK
   url: https://github.com/livepeer/livepeer-go
 - group: other
-  title: ''
+  title: Livepeer React UI Kit
   type: UIKit
   url: https://github.com/livepeer/ui-kit
 - group: docs
@@ -487,10 +573,6 @@ common:
   title: ''
   type: AIWorker
   url: https://github.com/livepeer/ai-worker
-- group: build
-  title: ''
-  type: Plugin
-  url: https://github.com/livepeer/naap
 - group: other
   title: ''
   type: SmartContracts
@@ -515,10 +597,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/Livepeer
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@LivepeerNetwork
 - group: design
   href: https://artifacts.apis.io/livepeer/rules/livepeer-studio-rules.yml
   title: ''
@@ -539,6 +617,14 @@ common:
   title: ''
   type: JSONStructure
   url: json-structure/livepeer-platform-structure.json
+coverage:
+  checked: '2026-12-09'
+  detail: Mintlify docs site renders HTML without exposing an OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.livepeer.org/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Livepeer is a decentralized video infrastructure network. Independent orchestrators run GPU hardware to provide live and on-demand video transcoding services, paid for in ETH/LPT on the Livepeer protocol. Livepeer Studio is the managed gateway and developer platform sitting on top of the network, exposing a REST API at livepeer.studio/api for live streams, on- demand assets, multistream targets, transcoding jobs, sessions, playback, signing keys, AI generation (text-to-image, image-to-image, image-to-video, upscale, audio-to-text), and webhooks. Official SDKs are published for JavaScript/TypeScript, Python, Go, and Ruby, with React Player and React Broadcast components for client-side playback and ingest.
 examples:
@@ -598,15 +684,123 @@ json_schemas:
 - name: Livepeer AI — Text-to-Image
   property_count: 11
   slug: livepeer-ai-text-to-image
+- name: asset-patch-payload
+  property_count: 4
+  slug: livepeer-asset-patch-payload
 - name: Livepeer Asset
   property_count: 18
   slug: livepeer-asset
+- name: Body_genImageToImage
+  property_count: 12
+  slug: livepeer-body-gen-image-to-image-2
+- name: Body_genImageToImage
+  property_count: 12
+  slug: livepeer-body-gen-image-to-image
+- name: Body_genImageToVideo
+  property_count: 10
+  slug: livepeer-body-gen-image-to-video-2
+- name: Body_genSegmentAnything2
+  property_count: 9
+  slug: livepeer-body-gen-segment-anything2-2
+- name: clip-payload
+  property_count: 5
+  slug: livepeer-clip-payload
+- name: get-room-user-response
+  property_count: 5
+  slug: livepeer-get-room-user-response
+- name: HardwareInformation
+  property_count: 3
+  slug: livepeer-hardware-information
+- name: HardwareStats
+  property_count: 3
+  slug: livepeer-hardware-stats
+- name: HealthCheck
+  property_count: 1
+  slug: livepeer-health-check
+- name: multistream-target-patch-payload
+  property_count: 6
+  slug: livepeer-multistream-target-patch-payload
+- name: multistream-target
+  property_count: 6
+  slug: livepeer-multistream-target
+- name: new-asset-from-url-payload
+  property_count: 10
+  slug: livepeer-new-asset-from-url-payload
+- name: new-asset-payload
+  property_count: 9
+  slug: livepeer-new-asset-payload
+- name: new-stream-payload
+  property_count: 9
+  slug: livepeer-new-stream-payload
+- name: NodeStatus
+  property_count: 2
+  slug: livepeer-node-status
+- name: Orchestrator
+  property_count: 4
+  slug: livepeer-orchestrator
+- name: playback-info
+  property_count: 2
+  slug: livepeer-playback-info
+- name: ProtocolParameters
+  property_count: 4
+  slug: livepeer-protocol-parameters
+- name: realtime-viewership-metric
+  property_count: 6
+  slug: livepeer-realtime-viewership-metric
+- name: room-egress-payload
+  property_count: 1
+  slug: livepeer-room-egress-payload
+- name: room
+  property_count: 5
+  slug: livepeer-room
+- name: room-user-payload
+  property_count: 4
+  slug: livepeer-room-user-payload
+- name: room-user-response
+  property_count: 3
+  slug: livepeer-room-user-response
+- name: room-user-update-payload
+  property_count: 3
+  slug: livepeer-room-user-update-payload
+- name: session
+  property_count: 25
+  slug: livepeer-session
+- name: signing-key
+  property_count: 8
+  slug: livepeer-signing-key
+- name: stream-patch-payload
+  property_count: 9
+  slug: livepeer-stream-patch-payload
 - name: Livepeer Stream
   property_count: 32
   slug: livepeer-stream
+- name: target-add-payload
+  property_count: 4
+  slug: livepeer-target-add-payload
 - name: Livepeer Task
   property_count: 12
   slug: livepeer-task
+- name: TextToImageParams
+  property_count: 11
+  slug: livepeer-text-to-image-params-2
+- name: TextToImageParams
+  property_count: 11
+  slug: livepeer-text-to-image-params
+- name: TransactionResponse
+  property_count: 2
+  slug: livepeer-transaction-response
+- name: transcode-payload
+  property_count: 7
+  slug: livepeer-transcode-payload
+- name: usage-metric
+  property_count: 5
+  slug: livepeer-usage-metric
+- name: viewership-metric
+  property_count: 22
+  slug: livepeer-viewership-metric
+- name: webhook-log
+  property_count: 8
+  slug: livepeer-webhook-log
 - name: Livepeer Webhook
   property_count: 10
   slug: livepeer-webhook
@@ -627,13 +821,13 @@ modified: '2026-08-08'
 name: Livepeer
 nav: Providers
 network: true
-overview: 'Livepeer publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset API, Generate API, Metrics API, and 32 more. Tagged areas include Video, Streaming, Transcoding, Decentralized, and Web3.
+overview: 'Livepeer publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Asset API, Metrics API, Multistream API, and 32 more. Tagged areas include Video, Streaming, Transcoding, Decentralized, and Web3.
 
 
-  The Livepeer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Livepeer catalog on APIs.io includes 1 JSON-LD context and 4 Spectral governance rulesets.
 
 
-  Livepeer''s developer surface includes authentication, documentation, GitHub presence, status page, engineering blog, API reference, pricing, and 46 more developer resources.'
+  Livepeer''s developer surface includes API reference, getting-started guide, authentication, documentation, GitHub presence, status page, engineering blog, and 59 more developer resources.'
 plans:
 - name: Livepeer Plans Pricing
   plan_count: 1
@@ -667,6 +861,18 @@ rules:
     info: 2
     warn: 3
   slug: livepeer-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Livepeer API Rules
+  rule_count: 55
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 5
+    warn: 9
+  slug: livepeer-rules
 - authorship: unmarked
   effective_rule_count: 52
   extends:
@@ -681,38 +887,64 @@ rules:
   slug: livepeer-studio-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 17.9
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.12
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 61.0
+    artifact_dirs: 40
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.6
   facets:
-    access_clarity: 22.4
-    contract_governance: 27.3
-    contract_quality: 56.2
-    developer_ergonomics: 36.9
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 69.5
+    developer_ergonomics: 58.7
     discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 39.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 57.9
       total: 19
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -727,6 +959,10 @@ security:
   name: Livepeer Domain Security
   slug: livepeer-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: livepeer-staking
+  slug: livepeer-staking
 slug: livepeer
 tags:
 - Video

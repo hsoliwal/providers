@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: three_quarters
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public v0.1 API for browsing MCP servers, server versions, and ecosystem metadata in the PulseMCP Registry. Implements the Generic MCP Registry API specification with PulseMCP enrichments (popularity,
@@ -120,6 +130,10 @@ common:
   url: https://www.pulsemcp.com/clients
 - group: other
   title: ''
+  type: UseCases
+  url: https://www.pulsemcp.com/use-cases
+- group: other
+  title: ''
   type: Submit
   url: https://www.pulsemcp.com/submit
 - group: other
@@ -190,6 +204,42 @@ common:
   title: ''
   type: MCPRegistry
   url: https://github.com/modelcontextprotocol/registry
+- group: commercial
+  href: https://artifacts.apis.io/pulsemcp/terms/pulsemcp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pulsemcp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pulsemcp/privacy/pulsemcp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pulsemcp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pulsemcp/eligibility/pulsemcp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pulsemcp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pulsemcp/ai-preferences/pulsemcp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pulsemcp-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulsemcp/content
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulsemcp/air
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulsemcp/ai-artifacts
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pulsemcp/linear-mcp-client-bridge
 created: '2026-05-25'
 description: PulseMCP is a community platform and directory dedicated to the Model Context Protocol (MCP) — the open protocol for connecting AI assistants and agents to external tools, data, and systems. Founded by Tadas Antanavicius (MCP Steering Committee) and Mike Coughlin in early 2025, PulseMCP curates searchable directories of MCP servers and clients, publishes use cases, runs the "Agentic Loop" newsletter, and operates a Discord community for builders. It also exposes a public PulseMCP Registry API (api.pulsemcp.com, v0.1) implementing the Generic MCP Registry API specification with PulseMCP-specific enriched metadata such as popularity, security analyses, and compatibility data. The PulseMCP GitHub organization additionally maintains MCP servers, the AIR collaboration framework, and shared agentic-engineering templates and artifacts. Access to the API requires contacting PulseMCP for a key and tenant ID; the directory and content are free to browse.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pulsemcp.png
@@ -205,35 +255,46 @@ network: true
 overview: 'PulseMCP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include MCP, AI Agents, Agentic Engineering, Directory, and Registry.
 
 
-  PulseMCP''s developer surface includes CLI, changelog, engineering blog, documentation, support, GitHub presence, and 27 more developer resources.'
+  PulseMCP''s developer surface includes CLI, changelog, engineering blog, documentation, support, GitHub presence, and 36 more developer resources.'
 plans:
-- name: Pulsemcp Plans Pricing
+- name: PulseMCP Plans Pricing
   plan_count: 0
   slug: pulsemcp-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 3
-  name: Pulsemcp Rate Limits
+  name: PulseMCP Rate Limits
   slug: pulsemcp-rate-limits
 score:
   band: thin
-  composite: 35.8
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 35.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 67.4
     discoverability: 71.7
-    operational_transparency: 50.0
-  previous_composite: 35.8
+    operational_transparency: 47.6
+  previous_composite: 36.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -243,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/pulsemcp/pulsemcp-2026-06-20T192300.png
 security:
 - kind: authentication
-  name: Pulsemcp Authentication
+  name: PulseMCP Authentication
   slug: pulsemcp-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Pulsemcp Domain Security
+  name: PulseMCP Domain Security
   slug: pulsemcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pulsemcp

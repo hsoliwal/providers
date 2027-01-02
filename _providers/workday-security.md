@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -210,7 +220,7 @@ common:
   url: finops/workday-security-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-security/capabilities/workday-security-capability-edges.yml
-  title: ''
+  title: Workday Security Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-security-capability-edges.yml
 - group: build
@@ -318,6 +328,16 @@ common:
   title: ''
   type: Login
   url: https://www.myworkday.com
+- group: other
+  href: https://artifacts.apis.io/workday-security/privacy/workday-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-security/compliance/workday-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-security-compliance.yml
 created: '2024-01-15'
 description: Collection of Workday Security APIs for managing authentication, authorization, and security configurations including identity management, security groups, audit logging, privacy, and user activity monitoring.
 finops:
@@ -402,13 +422,13 @@ modified: '2026-09-16'
 name: Workday Security
 nav: Providers
 network: true
-overview: 'Workday Security publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Signons API, Audit Logs API, Authentication Configuration API, and 10 more. Tagged areas include Access Control, Audit, Authentication, Compliance, and Enterprise.
+overview: 'Workday Security publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account Signons API, Audit Logs API, Authentication Configuration API, and 10 more. Tagged areas include Access Control, Audit, Authentication, Compliance, and Enterprise.
 
 
   The Workday Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workday Security''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, signup flow, and 21 more developer resources.'
+  Workday Security''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, signup flow, and 23 more developer resources.'
 plans:
 - name: Workday Security Plans Pricing
   plan_count: 1
@@ -437,27 +457,44 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.6
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.09
+      facet: regulatory
+      mean: 15.1
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 48.4
-    developer_ergonomics: 34.5
+    contract_quality: 58.0
+    developer_ergonomics: 33.7
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 42.6
+    operational_transparency: 26.2
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
@@ -466,9 +503,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

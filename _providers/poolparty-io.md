@@ -18,34 +18,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 14
-  name: Poolparty Io Agentic Access
+  name: PoolParty Agentic Access
   operation_count: 71
   slug: poolparty-io-agentic-access
   summary_line: 71 operations · 29 acting · 14 human-in-the-loop
@@ -91,11 +101,11 @@ common:
   type: About
   url: https://www.poolparty.io/behind
 - group: other
-  title: ''
+  title: Behind PoolParty — founder and operator
   type: Leadership
   url: https://www.poolparty.io/behind
 - group: build
-  title: ''
+  title: poolparty-agent-starter (public docs mirror)
   type: GitHubRepository
   url: https://github.com/atomburn/poolparty-agent-starter
 - group: company
@@ -108,7 +118,7 @@ common:
   type: LLMsTxt
   url: llms/poolparty-io-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://www.poolparty.io/llms.txt
 - group: other
@@ -117,7 +127,7 @@ common:
   type: AgentsMd
   url: skills/poolparty-io-agents.md
 - group: other
-  title: ''
+  title: AGENTS.md (provider-hosted)
   type: AgentsMd
   url: https://www.poolparty.io/AGENTS.md
 - group: agent
@@ -211,7 +221,7 @@ description: 'PoolParty is a founder-led (Adam Byrne) broadcast-style media plat
 finops:
 - has_sources: true
   method: derived
-  name: Poolparty Io Finops
+  name: PoolParty Finops
   primary_unit: 15s reserved airtime
   service_category: ''
   slug: poolparty-io-finops
@@ -234,33 +244,44 @@ overview: 'PoolParty is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
 
   PoolParty''s developer surface includes pricing, engineering blog, documentation, getting-started guide, authentication, sandbox, and 24 more developer resources.'
 plans:
-- name: Poolparty Io Plans Pricing
+- name: PoolParty Plans Pricing
   plan_count: 4
   slug: poolparty-io-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Poolparty Io Rate Limits
+  name: PoolParty Rate Limits
   slug: poolparty-io-rate-limits
 score:
   band: developing
-  composite: 42.7
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 41.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.63
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 81.7
-    operational_transparency: 26.3
-  previous_composite: 43.8
+    operational_transparency: 23.8
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -282,11 +303,11 @@ score:
 screenshot: https://apis.io/screenshots/poolparty-io/poolparty-io-2026-10-11T112705.png
 security:
 - kind: authentication
-  name: Poolparty Io Authentication
+  name: PoolParty Authentication
   slug: poolparty-io-authentication
   summary_line: none/http-bearer/wallet-signature · 4 schemes
 - kind: domain-security
-  name: Poolparty Io Domain Security
+  name: PoolParty Domain Security
   slug: poolparty-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: poolparty-io

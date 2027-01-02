@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Testmail App Agentic Access
+  name: Testmail Agentic Access
   operation_count: 2
   slug: testmail-app-agentic-access
   summary_line: 2 operations · 1 acting
@@ -128,6 +138,10 @@ common:
   title: ''
   type: FinOps
   url: finops/testmail-app-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/testmail-app/testmail-mcp
 created: '2026-06-13'
 description: Testmail is an email testing API platform for developers and QA teams that provides programmable inboxes with unlimited email addresses via a namespace.tag routing scheme. It offers both a JSON REST API and a GraphQL API for instant, programmatic retrieval of test emails, supporting automated end-to-end email testing in development workflows and CI/CD pipelines. Key capabilities include wildcard tag searches, live queries, pagination, spam score testing via SpamAssassin, and attachment handling.
 examples:
@@ -146,7 +160,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Testmail App Finops
+  name: Testmail Finops
   primary_unit: ''
   service_category: ''
   slug: testmail-app-finops
@@ -176,21 +190,21 @@ modified: '2026-06-13'
 name: Testmail
 nav: Providers
 network: true
-overview: 'Testmail publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Inbox API and Graph QL API. Tagged areas include Email Testing, Developer Tools, API Testing, GraphQL, and REST API.
+overview: 'Testmail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Inbox API and Graph QL API. Tagged areas include Email Testing, Developer Tools, API Testing, GraphQL, and REST API.
 
 
   The Testmail catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Testmail''s developer surface includes authentication, documentation, engineering blog, pricing, and 9 more developer resources.'
+  Testmail''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Testmail App Plans Pricing
+- name: Testmail Plans Pricing
   plan_count: 4
   slug: testmail-app-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 5
-  name: Testmail App Rate Limits
+  name: Testmail Rate Limits
   slug: testmail-app-rate-limits
 rules:
 - authorship: generated
@@ -206,23 +220,40 @@ rules:
   slug: testmail-app-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.65
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 61.7
-    developer_ergonomics: 23.8
+    contract_quality: 66.5
+    developer_ergonomics: 29.5
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 33.9
+    operational_transparency: 19.0
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -245,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/testmail-app/testmail-app-2026-06-20T195154.png
 security:
 - kind: authentication
-  name: Testmail App Authentication
+  name: Testmail Authentication
   slug: testmail-app-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Testmail App Domain Security
+  name: Testmail Domain Security
   slug: testmail-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: testmail-app

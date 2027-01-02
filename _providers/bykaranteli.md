@@ -20,65 +20,135 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    agentic_commerce: self
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 64.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bykaranteli Agentic Access
-  operation_count: 14
+  name: ByKaranteli Agentic Access
+  operation_count: 85
   slug: bykaranteli-agentic-access
-  summary_line: 14 operations
-api_count: 2
+  summary_line: 85 operations
+api_count: 1
 apis:
 - baseURL: https://bykaranteli.com
   baseurl_source: spec
   description: Per-call priced history and depth endpoints, settled in USDC over the x402 protocol on Solana and Base mainnet through the Coinbase CDP facilitator. 13 priced endpoints plus the free catalog at /api/x
   name: ByKaranteli X402 API
+  phrasing_intents:
+  - id: x402Catalog
+    intent: List the paid X402 endpoints
+    question: Which paid endpoints does the X402 data catalog list?
+  - id: liqmap-levels
+    intent: Get the liquidation map for a perp
+    question: Which liquidation map shows the largest liquidation prints across exchanges?
+  - id: options-flow
+    intent: Get BTC or ETH options tape depth
+    question: Where is the recorded Deribit and OKX BTC options tape depth?
+  - id: flow-vpin
+    intent: Get token VPIN history
+    question: What is the VPIN history for a token over the past 90 days?
+  - id: cot-history
+    intent: Get CFTC Commitments of Traders history
+    question: Where is the CFTC Commitments of Traders history for crypto futures?
+  - id: liquidations-raw
+    intent: Get individual liquidation events
+    question: Can I pull every individual liquidation event we recorded?
+  - id: liquidation-leaderboard-history
+    intent: Get the largest liquidation prints per day
+    question: Which single liquidation print was the largest each day?
+  - id: networks-history
+    intent: Get asset network history across venues
+    question: Where is the full history of every asset and network row we record?
+  phrasing_ops: 36
   slug: bykaranteli-x402-api
 - baseURL: https://bykaranteli.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: 'The free, no-key public REST surface — 10 endpoints under /api/v1/public/ described by the provider''s own self-describing manifest, plus the /api/public/ index endpoints. Verified 2026-08-11: unauthen'
   name: ByKaranteli Public API
-  slug: bykaranteli-public-api
-- baseURL: https://bykaranteli.com
-  baseurl_source: declared
-  description: The Public API from ByKaranteli — 68 operation(s) for public.
-  name: ByKaranteli Public API
+  phrasing_intents:
+  - id: getApiPublicIndices
+    intent: Get fear, greed, BTC dominance and altseason
+    question: How fearful or greedy are crypto traders right now?
+  - id: getApiPublicEuphoria
+    intent: Get the retail euphoria index
+    question: How euphoric are retail traders on Binance right now?
+  - id: getApiPublicHeatmap
+    intent: Get the Binance funding rate heatmap
+    question: What are the funding rates on Binance USDT-margined perps?
+  - id: getApiPublicFundingArb
+    intent: Get cross-exchange funding spreads
+    question: Can I find funding arbitrage opportunities between exchanges?
+  - id: getApiPublicPressure
+    intent: Get long/short pressure scores
+    question: How much long or short pressure is building on each perp?
+  - id: getApiPublicPressureBySymbol
+    intent: Get pressure for one perp
+    question: What is the long/short pressure on Bitcoin perps?
+  - id: getApiPublicOi
+    intent: Get the open interest board
+    question: What is the 5-minute open interest on tracked perps?
+  - id: getApiPublicTopMovers
+    intent: Get the top 24-hour movers
+    question: Which perps had the biggest OI moves in the last 24 hours?
+  phrasing_ops: 68
   slug: bykaranteli-public-api
 - baseURL: https://bykaranteli.com
   baseurl_source: declared
   description: The Series API from ByKaranteli — 2 operation(s) for series.
   name: ByKaranteli Series API
+  phrasing_intents:
+  - id: getApiSeriesMetrics
+    intent: List the metric keys behind the series
+    question: What metric keys does the /api/series endpoint return?
+  - id: getApiSeries
+    intent: Get a recorded time series
+    question: How do I get a price series for a symbol over a period?
+  phrasing_ops: 2
   slug: bykaranteli-series-api
 - baseURL: https://bykaranteli.com
   baseurl_source: declared
   description: The Usage API from ByKaranteli — 1 operation(s) for usage.
   name: ByKaranteli Usage API
+  phrasing_intents:
+  - id: getApiV1Usage
+    intent: Check my usage plan and quota
+    question: Which plan is my API key on and how much of my monthly quota have I used?
+  phrasing_ops: 1
   slug: bykaranteli-usage-api
-artifact_total: 26
+artifact_total: 25
 collections:
 - collection_type: open
   name: ByKaranteli crypto derivatives data X402 API
@@ -86,7 +156,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bykaranteli/capabilities/bykaranteli-capability-edges.yml
-  title: ''
+  title: ByKaranteli Business Capability Map
   type: CapabilityMap
   url: capabilities/bykaranteli-capability-edges.yml
 - group: commercial
@@ -175,6 +245,39 @@ common:
   title: ''
   type: Website
   url: https://www.bykaranteli.com/
+- group: commercial
+  href: https://artifacts.apis.io/bykaranteli/terms/bykaranteli-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bykaranteli-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bykaranteli/privacy/bykaranteli-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bykaranteli-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bykaranteli/eligibility/bykaranteli-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bykaranteli-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bykaranteli/ai-preferences/bykaranteli-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bykaranteli-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bykaranteli/data-license/bykaranteli-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bykaranteli-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bykaranteli.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.bykaranteli.com/.well-known/agent-skills/index.json
 - group: agent
   href: https://artifacts.apis.io/bykaranteli/mcp/bykaranteli-mcp.yml
   title: ''
@@ -299,27 +402,27 @@ created: '2026-08-09'
 description: A crypto-derivatives market-structure data platform. Its REST API, which takes a free bearer key from a verified account, surfaces funding rates/arbitrage, open interest, liquidation maps, options (Deribit), ETF flows, order-flow toxicity (VPIN), Coinbase premium, CFTC COT positioning, and Fear & Greed / BTC-dominance indices. It also offers a hosted MCP server, x402 agent-payment endpoints, and CC0 datasets.
 examples:
 - key_count: 6
-  name: Bykaranteli Public Indices
+  name: ByKaranteli Public Indices
   slug: bykaranteli-public-indices
 - key_count: 3
-  name: Bykaranteli Public Pressure
+  name: ByKaranteli Public Pressure
   slug: bykaranteli-public-pressure
 - key_count: 8
-  name: Bykaranteli Public Recent
+  name: ByKaranteli Public Recent
   slug: bykaranteli-public-recent
 - key_count: 4
-  name: Bykaranteli V1 Health
+  name: ByKaranteli V1 Health
   slug: bykaranteli-v1-health
 - key_count: 10
-  name: Bykaranteli V1 Leaderboard
+  name: ByKaranteli V1 Leaderboard
   slug: bykaranteli-v1-leaderboard
 - key_count: 5
-  name: Bykaranteli X402 Payment Required
+  name: ByKaranteli X402 Payment Required
   slug: bykaranteli-x402-payment-required
 finops:
 - has_sources: true
   method: searched
-  name: Bykaranteli Finops
+  name: ByKaranteli Finops
   primary_unit: ''
   service_category: ''
   slug: bykaranteli-finops
@@ -334,27 +437,27 @@ modified: '2026-10-06'
 name: ByKaranteli
 nav: Providers
 network: true
-overview: 'ByKaranteli publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including X402 API, Public API, and 3 more. Tagged areas include Cryptocurrency, Crypto Derivatives, Market Data, Funding Rates, and Open Interest.
+overview: 'ByKaranteli publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including X402 API, Public API, Series API, and 1 more. Tagged areas include Cryptocurrency, Crypto Derivatives, Market Data, Funding Rates, and Open Interest.
 
 
   The ByKaranteli catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ByKaranteli''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, changelog, and 39 more developer resources.'
+  ByKaranteli''s developer surface includes pricing, documentation, API reference, getting-started guide, support, signup flow, changelog, and 46 more developer resources.'
 plans:
-- name: Bykaranteli Plans Pricing
+- name: ByKaranteli Plans Pricing
   plan_count: 12
   slug: bykaranteli-plans-pricing
-- name: Bykaranteli Plans
+- name: ByKaranteli Plans
   plan_count: 5
   slug: bykaranteli-plans
-- name: Bykaranteli Price Estimates
+- name: ByKaranteli Price Estimates
   plan_count: 0
   slug: bykaranteli-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Bykaranteli Rate Limits
+  name: ByKaranteli Rate Limits
   slug: bykaranteli-rate-limits
 rules:
 - authorship: generated
@@ -371,31 +474,48 @@ rules:
   slug: bykaranteli-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 20.6
+      score: 37.7
+      weight: 0.15
+    base: 63.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.49
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 61.5
     catalog_earned_first_party: 25.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.5
   facets:
-    access_clarity: 65.8
+    access_clarity: 76.6
     contract_governance: 33.3
-    contract_quality: 53.4
-    developer_ergonomics: 63.7
-    discoverability: 67.5
-    operational_transparency: 60.5
-  previous_composite: 62.1
+    contract_quality: 66.5
+    developer_ergonomics: 62.2
+    discoverability: 75.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -403,9 +523,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -414,15 +534,15 @@ score:
 screenshot: https://apis.io/screenshots/bykaranteli/bykaranteli-2026-08-17T080800.png
 security:
 - kind: authentication
-  name: Bykaranteli Authentication
+  name: ByKaranteli Authentication
   slug: bykaranteli-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Bykaranteli Domain Security
+  name: ByKaranteli Domain Security
   slug: bykaranteli-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bykaranteli Vulnerability Disclosure
+  name: ByKaranteli Vulnerability Disclosure
   slug: bykaranteli-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

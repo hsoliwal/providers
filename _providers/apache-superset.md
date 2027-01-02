@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 84
+- acting_count: 83
   human_in_the_loop: 1
   name: Apache Superset Agentic Access
   operation_count: 146
   slug: apache-superset-agentic-access
-  summary_line: 146 operations · 84 acting · 1 human-in-the-loop
+  summary_line: 146 operations · 83 acting · 1 human-in-the-loop
 api_count: 21
 apis:
 - baseURL: http://localhost:8088
@@ -238,7 +248,7 @@ common:
   url: finops/apache-superset-finops.yml
 - group: other
   href: https://artifacts.apis.io/apache-superset/capabilities/apache-superset-capability-edges.yml
-  title: ''
+  title: Apache Superset Business Capability Map
   type: CapabilityMap
   url: capabilities/apache-superset-capability-edges.yml
 - group: company
@@ -262,7 +272,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/superset/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/superset/blob/master/LICENSE
 - group: agent
@@ -371,7 +381,7 @@ plans:
 - name: Apache Superset Plans Pricing
   plan_count: 3
   slug: apache-superset-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Apache Superset Rate Limits
@@ -391,26 +401,48 @@ rules:
   slug: apache-superset-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: base
+      contribution: 6.33
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.94
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 37.1
-    developer_ergonomics: 50.0
+    contract_quality: 45.7
+    developer_ergonomics: 48.8
     discoverability: 62.5
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 41.8
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     contracts:
@@ -423,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

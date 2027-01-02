@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Zkme Agentic Access
+  name: zkMe Agentic Access
   operation_count: 14
   slug: zkme-agentic-access
   summary_line: 14 operations · 1 acting
@@ -194,17 +204,17 @@ modified: '2026-10-06'
 name: zkMe
 nav: Providers
 network: true
-overview: 'zkMe publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, KYT API, zkKYB API, and 2 more. Tagged areas include Company, Web3, Identity, KYC, and KYB.
+overview: 'zkMe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Auth API, KYT API, zkKYB API, and 2 more. Tagged areas include Company, Web3, Identity, KYC, and KYB.
 
 
   The zkMe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   zkMe''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, and 16 more developer resources.'
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 1
-  name: Zkme Rate Limits
+  name: zkMe Rate Limits
   slug: zkme-rate-limits
 rules:
 - authorship: generated
@@ -221,23 +231,40 @@ rules:
   slug: zkme-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.38
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 11.9
-    developer_ergonomics: 63.7
+    contract_quality: 12.9
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 32.8
+    operational_transparency: 33.3
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -253,25 +280,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/zkme/zkme-2026-09-02T171816.png
 security:
 - kind: authentication
-  name: Zkme Authentication
+  name: zkMe Authentication
   slug: zkme-authentication
   summary_line: apiKey/bearerToken · 2 schemes
 - kind: domain-security
-  name: Zkme Domain Security
+  name: zkMe Domain Security
   slug: zkme-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Zkme Vulnerability Disclosure
+  name: zkMe Vulnerability Disclosure
   slug: zkme-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

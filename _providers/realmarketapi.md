@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Realmarketapi Agentic Access
+  name: RealMarketAPI Agentic Access
   operation_count: 2
   slug: realmarketapi-agentic-access
   summary_line: 2 operations
@@ -53,10 +63,19 @@ api_count: 1
 apis:
 - baseURL: https://api.realmarketapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market Data API from RealMarketAPI — 2 operation(s) for market data.
   name: RealMarketAPI Market Data API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check API liveness
+    question: Is the Real Market API up and running?
+  - id: getAccount
+    intent: View my account plan and usage
+    question: What plan am I on and how many requests have I used?
+  phrasing_ops: 2
   slug: realmarketapi-market-data-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: agent
   href: https://artifacts.apis.io/realmarketapi/agentic-access/realmarketapi-agentic-access.yml
@@ -220,8 +239,41 @@ common:
   title: ''
   type: Website
   url: https://realmarketapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/realmarketapi/terms/realmarketapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/realmarketapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/realmarketapi/privacy/realmarketapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/realmarketapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/realmarketapi/compliance/realmarketapi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/realmarketapi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/realmarketapi/eligibility/realmarketapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/realmarketapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/realmarketapi/data-license/realmarketapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/realmarketapi-data-license.yml
 created: '2026-10-18'
 description: RealMarketAPI provides real‑time market data APIs for developers, offering live price feeds, historical data, and analytics tools. Their platform includes a Chrome extension, interactive playground, SDKs, and widgets for seamless integration into fintech applications, trading platforms, and research tools. With comprehensive documentation, pricing plans, and community resources, RealMarketAPI aims to simplify market data access for developers worldwide.
+finops:
+- has_sources: true
+  method: derived
+  name: RealMarketAPI Finops
+  primary_unit: seat
+  service_category: ''
+  slug: realmarketapi-finops
+  template: false
 image: https://realmarketapi.com/images/og-default.jpg
 json_schemas:
 - name: AccountResponse
@@ -246,12 +298,12 @@ overview: 'RealMarketAPI publishes 1 API contract indexed on the [APIs.io](https
   The RealMarketAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RealMarketAPI''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, engineering blog, and 29 more developer resources.'
+  RealMarketAPI''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, engineering blog, and 34 more developer resources.'
 plans:
-- name: Realmarketapi Plans Pricing
+- name: RealMarketAPI Plans Pricing
   plan_count: 6
   slug: realmarketapi-plans-pricing
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -266,24 +318,35 @@ rules:
     warn: 1
   slug: realmarketapi-rules
 score:
-  band: developing
-  composite: 47.8
+  band: strong
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 20.6
+      score: 37.9
+      weight: 0.15
+    base: 61.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.79
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.5
+  delta: -0.1
   facets:
-    access_clarity: 57.9
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 45.2
-    discoverability: 65.2
-    operational_transparency: 7.9
-  previous_composite: 60.3
+    contract_quality: 70.8
+    developer_ergonomics: 65.1
+    discoverability: 76.8
+    operational_transparency: 14.3
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,10 +361,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -309,15 +372,15 @@ score:
 screenshot: https://apis.io/screenshots/realmarketapi/realmarketapi-2026-11-03T142033.png
 security:
 - kind: authentication
-  name: Realmarketapi Authentication
+  name: RealMarketAPI Authentication
   slug: realmarketapi-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Realmarketapi Domain Security
+  name: RealMarketAPI Domain Security
   slug: realmarketapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Realmarketapi Vulnerability Disclosure
+  name: RealMarketAPI Vulnerability Disclosure
   slug: realmarketapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: realmarketapi

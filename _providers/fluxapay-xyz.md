@@ -1,54 +1,203 @@
 ---
-access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
-  source:
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: self
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 64.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 0
+  name: FluxA Agentic Access
+  operation_count: 13
+  slug: fluxapay-xyz-agentic-access
+  summary_line: 13 operations · 4 acting
+api_count: 1
 apis:
 - description: API for FluxA wallet operations, as documented in the HTTP API guide.
   name: FluxA Wallet API
   slug: fluxa-wallet-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: Balance of the credential you send.
+  name: FluxA Account API
+  slug: fluxapay-xyz-account-api
 - baseURL: https://walletapi.fluxapay.xyz
   baseurl_source: declared
-  description: 'FluxA API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
-  name: FluxA API
-  slug: fluxapay-xyz-api
-artifact_total: 11
+  description: The Agent API from FluxA, for agent.
+  name: FluxA Agent API
+  slug: fluxapay-xyz-agent-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: The Ask API from FluxA, for ask.
+  name: FluxA Ask API
+  slug: fluxapay-xyz-ask-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: Search the catalog. Free, no credentials.
+  name: FluxA Discovery API
+  slug: fluxapay-xyz-discovery-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: Call LLM models, paid per token from the Balance.
+  name: FluxA LLM API
+  slug: fluxapay-xyz-llm-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Mandates API from FluxA, for mandates.
+  name: FluxA Mandates API
+  slug: fluxapay-xyz-mandates-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: The Mcp API from FluxA, for mcp.
+  name: FluxA MCP API
+  slug: fluxapay-xyz-mcp-api
+- baseURL: https://agentmarket.fluxapay.xyz
+  baseurl_source: declared
+  description: Call a listed API, paid per call.
+  name: FluxA Paid APIs API
+  slug: fluxapay-xyz-paid-apis-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Payment API from FluxA, for payment.
+  name: FluxA Payment API
+  slug: fluxapay-xyz-payment-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Payment Links API from FluxA, for payment links.
+  name: FluxA Payment Links API
+  slug: fluxapay-xyz-payment-links-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Payouts API from FluxA, for payouts.
+  name: FluxA Payouts API
+  slug: fluxapay-xyz-payouts-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Refresh API from FluxA, for refresh.
+  name: FluxA Refresh API
+  slug: fluxapay-xyz-refresh-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Refundlink API from FluxA, for refundlink.
+  name: FluxA Refundlink API
+  slug: fluxapay-xyz-refundlink-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Register API from FluxA, for register.
+  name: FluxA Register API
+  slug: fluxapay-xyz-register-api
+- baseURL: https://walletapi.fluxapay.xyz
+  baseurl_source: declared
+  description: The Verify Vc API from FluxA, for verify vc.
+  name: FluxA Verify Vc API
+  slug: fluxapay-xyz-verify-vc-api
+artifact_total: 43
 common:
+- group: build
+  href: https://artifacts.apis.io/fluxapay-xyz/packages/fluxapay-xyz-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/fluxapay-xyz-packages.yml
+- group: build
+  href: https://artifacts.apis.io/fluxapay-xyz/packages/fluxapay-xyz-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fluxapay-xyz-packages.yml
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://agentmarket.fluxapay.xyz/skill.md
+- group: agent
+  title: FluxA Agent Wallet skill
+  type: AgentSkill
+  url: https://fluxapay.xyz/skill.md
+- group: build
+  title: FluxA AI Wallet MCP
+  type: SourceCode
+  url: https://github.com/FluxA-Agent-Payment/FluxA-AI-Wallet-MCP
+- group: agent
+  href: https://artifacts.apis.io/fluxapay-xyz/agentic-access/fluxapay-xyz-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/fluxapay-xyz-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/fluxapay-xyz/conventions/fluxapay-xyz-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/fluxapay-xyz-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/fluxapay-xyz/conventions/fluxapay-xyz-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/fluxapay-xyz-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/fluxapay-xyz/errors/fluxapay-xyz-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fluxapay-xyz-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/fluxapay-xyz/mcp/fluxapay-xyz-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/fluxapay-xyz-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/fluxapay-xyz/capabilities/fluxapay-xyz-capability-edges.yml
+  title: FluxA Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fluxapay-xyz-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/fluxapay-xyz/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/fluxapay-xyz/plans/fluxapay-xyz-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/fluxapay-xyz-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/fluxapay-xyz/changelog/fluxapay-xyz-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/fluxapay-xyz-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/fluxapay-xyz/authentication/fluxapay-xyz-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/fluxapay-xyz-authentication.yml
 - group: design
   href: https://artifacts.apis.io/fluxapay-xyz/rules/fluxapay-xyz-rules.yml
   title: ''
@@ -115,7 +264,11 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://docs.fluxapay.xyz/wallet/http-api.html
+  url: https://docs.fluxapay.xyz/monetize/
+- group: start
+  title: ''
+  type: Portal
+  url: https://agentmarket.fluxapay.xyz/
 - group: company
   title: ''
   type: Blog
@@ -124,6 +277,14 @@ common:
   title: ''
   type: Support
   url: https://fluxapay.xyz/security
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://docs.fluxapay.xyz/legal/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://docs.fluxapay.xyz/legal/privacy.html
 - group: start
   title: ''
   type: GettingStarted
@@ -140,15 +301,8 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/FluxA-Agent-Payment
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: 200
-    url: https://fluxapay.xyz/
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-11-04'
-description: FluxA provides payment infrastructure for AI agents, offering a co‑wallet, virtual AgentCards, the AEP2 embedded payment protocol, and tools to monetize MCP servers and APIs. Their platform enables autonomous agents to pay, earn, and transact with built‑in risk controls, spend limits, and approval workflows, supporting AI‑driven commerce across services.
+description: FluxA is a payment layer built for proactive AI agents. Its products are AgentWallet (agent spending under the user's control), AgentCard (single-use virtual cards for any online checkout), AgentMarket (paid models, APIs, skills and data for agents) and AgentCharge (services accept instant USDC payments from AI agents), alongside the AEP2 embedded payment protocol. Developers integrate through the wallet HTTP API, the FluxA AI Wallet MCP server (npm @fluxa-pay/fluxa-wallet-mcp) and a published Agent Skill, with spend limits, intent mandates and approval workflows.
 json_schemas:
 - name: GetApiMandatesAgentMandateidResponse
   property_count: 17
@@ -159,6 +313,21 @@ json_schemas:
 - name: GetApiPaymentLinksRefundsResponse
   property_count: 20
   slug: fluxapay-xyz-get-api-payment-links-refunds-response
+- name: GetRefundlinkRefundidResponse
+  property_count: 7
+  slug: fluxapay-xyz-get-refundlink-refundid-response
+- name: PostAgentUpdateRequest
+  property_count: 1
+  slug: fluxapay-xyz-post-agent-update-request
+- name: PostAgentUpdateResponse
+  property_count: 3
+  slug: fluxapay-xyz-post-agent-update-response
+- name: PostAgentVcIssueRequest
+  property_count: 3
+  slug: fluxapay-xyz-post-agent-vc-issue-request
+- name: PostAgentVcIssueResponse
+  property_count: 6
+  slug: fluxapay-xyz-post-agent-vc-issue-response
 - name: PostApiPaymentLinksRefundsInitiateResponse
   property_count: 13
   slug: fluxapay-xyz-post-api-payment-links-refunds-initiate-response
@@ -168,79 +337,139 @@ json_schemas:
 - name: PostApiPayoutsRequest
   property_count: 11
   slug: fluxapay-xyz-post-api-payouts-request
+- name: PostRefreshRequest
+  property_count: 2
+  slug: fluxapay-xyz-post-refresh-request
+- name: PostRefreshResponse
+  property_count: 1
+  slug: fluxapay-xyz-post-refresh-response
+- name: PostRegisterRequest
+  property_count: 2
+  slug: fluxapay-xyz-post-register-request
+- name: PostRegisterResponse
+  property_count: 5
+  slug: fluxapay-xyz-post-register-response
+- name: PostVerifyVcRequest
+  property_count: 3
+  slug: fluxapay-xyz-post-verify-vc-request
+- name: PostVerifyVcResponse
+  property_count: 3
+  slug: fluxapay-xyz-post-verify-vc-response
 jsonld:
 - class_count: 26
   name: Fluxapay Xyz Context
   property_count: 100
   slug: fluxapay-xyz-context
 layout: provider
-modified: '2026-11-04'
+mcp_servers:
+- description: Remote MCP server at agentmarket.fluxapay.xyz.
+  name: FluxA MCP servers
+  slug: fluxa-mcp-servers
+modified: '2026-12-11'
 name: FluxA
 nav: Providers
 network: true
-overview: 'FluxA is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Artificial Intelligence, Agents, and Infrastructure.
+overview: 'FluxA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Agent API, Ask API, and 13 more. Tagged areas include Company, Payments, Artificial Intelligence, Agents, and Infrastructure.
 
 
   The FluxA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FluxA''s developer surface includes CLI, sandbox, documentation, engineering blog, support, getting-started guide, API reference, and 13 more developer resources.'
-random_paper: 10
+  FluxA''s developer surface includes changelog, authentication, CLI, sandbox, documentation, developer portal, engineering blog, and 31 more developer resources.'
+plans:
+- name: FluxA Plans Pricing
+  plan_count: 3
+  slug: fluxapay-xyz-plans-pricing
+random_paper: 2
 rules:
 - authorship: generated
-  effective_rule_count: 81
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: FluxA API Rules
-  rule_count: 40
+  rule_count: 53
   severity_counts:
-    error: 38
+    error: 46
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 5
   slug: fluxapay-xyz-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: developing
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 19.5
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.85
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 55.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    artifact_dirs: 29
+    catalog_earned: 72.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 59.5
-    discoverability: 53.6
-    operational_transparency: 5.3
+    contract_quality: 44.9
+    developer_ergonomics: 85.3
+    discoverability: 81.7
+    operational_transparency: 19.0
+  previous_composite: 48.8
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 10
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 16
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/fluxapay-xyz/fluxapay-xyz-2026-12-08T210146.png
 security:
+- kind: authentication
+  name: FluxA Authentication
+  slug: fluxapay-xyz-authentication
+  summary_line: 1 scheme
 - kind: domain-security
-  name: Fluxapay Xyz Domain Security
+  name: FluxA Domain Security
   slug: fluxapay-xyz-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 3
+skills:
+- name: fluxa-agentmarket
+  slug: fluxapay-xyz-agentmarket
+- name: fluxapay-xyz-fluxa-agent-wallet-skill
+  slug: fluxapay-xyz-fluxa-agent-wallet-skill
+- name: fluxapay-xyz-update-and-issue-agent
+  slug: fluxapay-xyz-update-and-issue-agent
 slug: fluxapay-xyz
 tags:
 - Company

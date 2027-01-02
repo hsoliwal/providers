@@ -1,82 +1,194 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Xproapi Agentic Access
+  name: Xproapi.com Agentic Access
   operation_count: 19
   slug: xproapi-agentic-access
   summary_line: 19 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://xproapi.com/api
-  baseurl_source: spec
-  description: The default API from Xproapi — 2 operation(s) for default.
-  name: Xproapi Default API
-  slug: xproapi-default-api
-- baseURL: https://xproapi.com/api
-  baseurl_source: spec
-  description: The Follow, Followings API from Xproapi — 3 operation(s) for follow, followings.
-  name: Xproapi Follow, Followings API
-  slug: xproapi-follow-followings-api
-- baseURL: https://xproapi.com/api
-  baseurl_source: spec
-  description: The Tweet Activity API from Xproapi — 8 operation(s) for tweet activity.
-  name: Xproapi Tweet Activity API
+  baseurl_source: declared
+  description: Replies, quotes, retweeters, thread context and long-form articles for a tweet.
+  name: Xproapi.com Tweet Activity API
   slug: xproapi-tweet-activity-api
 - baseURL: https://xproapi.com/api
-  baseurl_source: spec
-  description: The Tweets API from Xproapi — 1 operation(s) for tweets.
-  name: Xproapi Tweets API
+  baseurl_source: declared
+  description: A user's latest tweets and full timeline, tweets by ID, and advanced tweet search with X search operators.
+  name: Xproapi.com Tweets API
   slug: xproapi-tweets-api
 - baseURL: https://xproapi.com/api
-  baseurl_source: spec
-  description: The Users API from Xproapi — 5 operation(s) for users.
-  name: Xproapi Users API
+  baseurl_source: declared
+  description: Look up public X user profiles by username or numeric ID, in batches, with the About panel, and search users.
+  name: Xproapi.com Users API
   slug: xproapi-users-api
-artifact_total: 9
+- baseURL: https://xproapi.com/api
+  baseurl_source: declared
+  description: Accounts that follow an X user, newest first, paged with a cursor.
+  name: Xproapi.com Followers API
+  slug: xproapi-followers-api
+- baseURL: https://xproapi.com/api
+  baseurl_source: declared
+  description: Accounts an X user follows, newest first, paged with a cursor.
+  name: Xproapi.com Following API
+  slug: xproapi-following-api
+- baseURL: https://xproapi.com/api
+  baseurl_source: declared
+  description: Tweets by others that mention an X user.
+  name: Xproapi.com Mentions API
+  slug: xproapi-mentions-api
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Xproapi Webhooks
   slug: xproapi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/xproapi/capabilities/xproapi-capability-edges.yml
+  title: Xproapi.com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/xproapi-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/xproapi/changelog/xproapi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/xproapi-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/xproapi/overlays/xproapi-tweet-activity-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/xproapi-tweet-activity-api-certification-overlay.yaml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://xproapi.com/changelog/
+- group: operate
+  href: https://artifacts.apis.io/xproapi/rate-limits/xproapi-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/xproapi-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/xproapi/plans/xproapi-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/xproapi-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/xproapi/json-ld/xproapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xproapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xproapi/vocabulary/xproapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xproapi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/xproapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xproapi/data-model/xproapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xproapi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/xproapi/conventions/xproapi-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/xproapi-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/xproapi/authentication/xproapi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/xproapi-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/xproapi/errors/xproapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xproapi-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/xproapi/well-known/xproapi-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xproapi-security.txt
+- group: agent
+  href: https://artifacts.apis.io/xproapi/well-known/xproapi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xproapi-well-known.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://xproapi.com/status/
+- group: auth
+  title: ''
+  type: Security
+  url: https://xproapi.com/security/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://xproapi.com/docs/reference/
+- group: auth
+  href: https://artifacts.apis.io/xproapi/security/xproapi-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/xproapi-vulnerability-disclosure.yml
 - group: agent
   href: https://artifacts.apis.io/xproapi/agentic-access/xproapi-agentic-access.yml
   title: ''
@@ -129,6 +241,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://xproapi.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://xproapi.com/pricing
 - group: start
   title: ''
   type: Login
@@ -158,81 +274,144 @@ common:
   title: ''
   type: Documentation
   url: https://xproapi.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/xproapi/terms/xproapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xproapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xproapi/privacy/xproapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xproapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xproapi/eligibility/xproapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xproapi-eligibility.yml
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://xproapi.com/faq/
 created: '2026-10-14'
-description: Xproapi provides a developer API that monitors X (formerly Twitter) accounts, tracking who they follow and who follows them. It offers daily checks, alerts via Telegram, Discord, or email, and delivers follower/following data through a RESTful API. The service includes pricing tiers, a blog with updates, and clear terms and privacy policies.
+description: 'Xproapi.com is an independent, developer-focused REST API for public X (formerly Twitter) data: user profiles by username or numeric ID, followers and following lists, user timelines, tweets by ID, mentions, advanced search, replies, quotes, retweeters, threads and articles, all as JSON, authenticated with an X-API-Key header and billed pay-as-you-go in credits per result returned. Its web app also tracks X accounts daily and alerts by email, Telegram or Discord when they gain followers or follow someone new. It reads public data only and is not affiliated with X Corp.'
+json_schemas:
+- name: Tweet
+  property_count: 25
+  slug: xproapi-tweet
+- name: User
+  property_count: 12
+  slug: xproapi-user
+jsonld:
+- class_count: 3
+  name: Xproapi Context
+  property_count: 38
+  slug: xproapi-context
 layout: provider
-modified: '2026-10-14'
-name: Xproapi
+modified: '2026-12-03'
+name: Xproapi.com
 nav: Providers
 network: true
-overview: 'Xproapi publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Default API, Follow, Followings API, Tweet Activity API, and 2 more. Tagged areas include Company, X, Social, Monitoring, and Data.
+overview: 'Xproapi.com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Tweet Activity API, Tweets API, Users API, and 3 more. Tagged areas include Company, X, Social, Monitoring, and Data.
 
 
-  The Xproapi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Xproapi.com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Xproapi''s developer surface includes engineering blog, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 3
+  Xproapi.com''s developer surface includes changelog, authentication, API reference, pricing, engineering blog, getting-started guide, documentation, and 35 more developer resources.'
+plans:
+- name: Xproapi.com Plans Pricing
+  plan_count: 9
+  slug: xproapi-plans-pricing
+random_paper: 11
+rate_limits:
+- limit_count: 2
+  name: Xproapi.com Rate Limits
+  slug: xproapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 116
   extends:
   - spectral:oas
-  name: Xproapi API Rules
-  rule_count: 10
+  name: Xproapi.com API Rules
+  rule_count: 75
   severity_counts:
-    error: 8
+    error: 71
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: xproapi-rules
 score:
-  band: thin
-  composite: 31.7
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 65.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.63
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 34.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
-    catalog_max: 100.0
+    artifact_dirs: 37
+    catalog_earned: 77.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 37.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.9
   facets:
-    access_clarity: 28.6
-    contract_governance: 18.2
-    contract_quality: 50.5
-    developer_ergonomics: 19.0
-    discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 40.7
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 80.5
+    developer_ergonomics: 55.1
+    discoverability: 80.4
+    operational_transparency: 69.0
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
 screenshot: https://apis.io/screenshots/xproapi/xproapi-2026-11-03T150311.png
 security:
+- kind: authentication
+  name: Xproapi.com Authentication
+  slug: xproapi-authentication
+  summary_line: 1 scheme
 - kind: domain-security
-  name: Xproapi Domain Security
+  name: Xproapi.com Domain Security
   slug: xproapi-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Xproapi.com Vulnerability Disclosure
+  slug: xproapi-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: userinfo
+  slug: xproapi-userinfo
 slug: xproapi
 tags:
 - Company

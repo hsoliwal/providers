@@ -12,33 +12,43 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST Product API (v2) to query marketing data from connected data sources, with synchronous and asynchronous query execution, plus a Management API for API keys, saved queries, teams, data-source logi
@@ -46,6 +56,11 @@ apis:
   slug: supermetrics-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/supermetrics/mcp/supermetrics-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/supermetrics-hosted-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -220,6 +235,48 @@ common:
   title: ''
   type: DataModel
   url: data-model/supermetrics-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/supermetrics/terms/supermetrics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supermetrics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supermetrics/privacy/supermetrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supermetrics-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/supermetrics/deprecation/supermetrics-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/supermetrics-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supermetrics/eligibility/supermetrics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supermetrics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/supermetrics/ai-preferences/supermetrics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/supermetrics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/supermetrics/data-license/supermetrics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supermetrics-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/supermetrics-public/supermetrics-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/supermetrics-public/claude-marketing-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/supermetrics-public/connector-builder-plugin
 created: '2026-07-17'
 description: Supermetrics is a marketing intelligence platform that automates the pipeline of marketing and advertising data from 100+ sources (Google Ads, Facebook/Meta Ads, TikTok, Google Analytics, LinkedIn Ads, and more) into spreadsheets, BI tools, and data warehouses. Its public Product API (v2) lets developers query that data programmatically over REST, run long-running extracts asynchronously, and manage teams, saved queries, data-source logins, and Data Warehouse backfills via a Management API. Authentication is by API key (Bearer) or a full OAuth2/OIDC flow, and Supermetrics also ships an official Python SDK, a Go CLI, an n8n node, and a hosted MCP server for connecting AI assistants to live marketing data.
 finops:
@@ -243,7 +300,7 @@ network: true
 overview: 'Supermetrics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Analytics, Advertising, and Data.
 
 
-  Supermetrics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Supermetrics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Supermetrics Plans Pricing
   plan_count: 5
@@ -251,7 +308,7 @@ plans:
 - name: Supermetrics Price Estimates
   plan_count: 0
   slug: supermetrics-price-estimates
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Supermetrics Rate Limits
@@ -263,9 +320,20 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.9
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    base: 53.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.26
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -273,30 +341,34 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.2
-    discoverability: 73.2
-    operational_transparency: 78.9
+    developer_ergonomics: 73.8
+    discoverability: 75.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.9
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

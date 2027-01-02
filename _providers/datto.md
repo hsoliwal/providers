@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://concord-api.centrastage.net/api
@@ -87,6 +97,7 @@ apis:
   slug: datto-v2-site-api
 - baseURL: https://concord-api.centrastage.net/api
   baseurl_source: declared
+  conformant_ops: 0
   description: RMM API System operations
   name: Datto /v2/system API
   slug: datto-v2-system-api
@@ -135,7 +146,7 @@ common:
   url: plans/datto-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/datto/capabilities/datto-capability-edges.yml
-  title: ''
+  title: Datto Business Capability Map
   type: CapabilityMap
   url: capabilities/datto-capability-edges.yml
 - group: company
@@ -175,6 +186,10 @@ common:
   title: ''
   type: Blog
   url: https://www.datto.com/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datto.com/integrations/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -256,6 +271,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/datto-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/datto/privacy/datto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datto/compliance/datto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datto-compliance.yml
 created: '2026-07-17'
 description: Datto is a data-protection and IT-management vendor for managed service providers (MSPs) and internal IT teams, now part of Kaseya. Its platform spans business continuity and disaster recovery (SIRIS, ALTO, Endpoint Backup), SaaS Protection for Microsoft 365 and Google Workspace, Remote Monitoring and Management (Datto RMM), Autotask professional services automation (PSA), networking (Wi-Fi, switches, firewalls, Secure Edge), and cybersecurity (Managed SOC, EDR, antivirus). Datto RMM publishes a versioned REST API (v2, OpenAPI 3.1) with platform-specific regional hosts on the CentraStage infrastructure, OAuth 2.0 access tokens, request-rate limiting, and paginated responses, letting partners programmatically manage sites, devices, alerts, jobs, audits, and account variables. Datto runs a formal Developer Program offering sandbox environments, technical enablement, and an integrations marketplace for vendors building on its solutions.
 finops:
@@ -272,18 +297,18 @@ modified: '2026-07-18'
 name: Datto
 nav: Providers
 network: true
-overview: 'Datto publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including /v2/account API, /v2/activity-logs API, /v2/alert API, and 7 more. Tagged areas include Company, Data Protection, Backup, Disaster Recovery, and Managed Service Providers.
+overview: 'Datto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including /v2/account API, /v2/activity-logs API, /v2/alert API, and 7 more. Tagged areas include Company, Data Protection, Backup, Disaster Recovery, and Managed Service Providers.
 
 
   The Datto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datto''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 21 more developer resources.'
+  Datto''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 24 more developer resources.'
 plans:
 - name: Datto Plans Pricing
   plan_count: 0
   slug: datto-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Datto Rate Limits
@@ -303,27 +328,44 @@ rules:
   slug: datto-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 37.1
-    developer_ergonomics: 54.2
+    contract_quality: 45.7
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 44.0
+    operational_transparency: 40.5
+  previous_composite: 47.5
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
@@ -334,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -350,7 +392,7 @@ security:
 - kind: domain-security
   name: Datto Domain Security
   slug: datto-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Datto RMM alert triage

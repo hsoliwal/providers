@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid (free trial) · Open access
-  onboarding: open
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -15,37 +15,47 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Intakeq Agentic Access
+  name: IntakeQ Agentic Access
   operation_count: 30
   slug: intakeq-agentic-access
   summary_line: 30 operations · 11 acting
@@ -111,7 +121,7 @@ common:
   url: https://forms.intakeq.com/blog
 - group: other
   href: https://artifacts.apis.io/intakeq/capabilities/intakeq-capability-edges.yml
-  title: ''
+  title: IntakeQ Business Capability Map
   type: CapabilityMap
   url: capabilities/intakeq-capability-edges.yml
 - group: agent
@@ -161,7 +171,7 @@ description: IntakeQ is a HIPAA-compliant practice management platform for healt
 finops:
 - has_sources: true
   method: generated
-  name: Intakeq Finops
+  name: IntakeQ Finops
   primary_unit: ''
   service_category: Practice Management Software
   slug: intakeq-finops
@@ -172,7 +182,7 @@ modified: '2026-10-06'
 name: IntakeQ
 nav: Providers
 network: true
-overview: 'IntakeQ publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Clients API, Files API, and 3 more. Tagged areas include Practice Management, Intake Forms, Scheduling, Health and Wellness, and Electronic Health Records.
+overview: 'IntakeQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Appointments API, Clients API, Files API, and 3 more. Tagged areas include Practice Management, Intake Forms, Scheduling, Health and Wellness, and Electronic Health Records.
 
 
   The IntakeQ catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,13 +190,13 @@ overview: 'IntakeQ publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   IntakeQ''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Intakeq Plans Pricing
+- name: IntakeQ Plans Pricing
   plan_count: 4
   slug: intakeq-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 4
-  name: Intakeq Rate Limits
+  name: IntakeQ Rate Limits
   slug: intakeq-rate-limits
 rules:
 - authorship: generated
@@ -204,6 +214,23 @@ rules:
 score:
   band: thin
   composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.82
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -211,15 +238,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.5
-    developer_ergonomics: 32.1
+    contract_quality: 50.7
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.8
+    operational_transparency: 7.1
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -232,9 +259,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -242,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/intakeq/intakeq-2026-07-25T222634.png
 security:
 - kind: authentication
-  name: Intakeq Authentication
+  name: IntakeQ Authentication
   slug: intakeq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Intakeq Domain Security
+  name: IntakeQ Domain Security
   slug: intakeq-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: intakeq

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -108,7 +118,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/reload/capabilities/reload-capability-edges.yml
-  title: ''
+  title: Reload Business Capability Map
   type: CapabilityMap
   url: capabilities/reload-capability-edges.yml
 - group: company
@@ -241,14 +251,34 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/reload/arazzo/reload-session-bootstrap.yml
-  title: ''
+  title: Session bootstrap and pick up pending work
   type: Arazzo
   url: arazzo/reload-session-bootstrap.yml
 - group: design
   href: https://artifacts.apis.io/reload/arazzo/reload-capture-memory.yml
-  title: ''
+  title: Capture a decision into shared Memory
   type: Arazzo
   url: arazzo/reload-capture-memory.yml
+- group: commercial
+  href: https://artifacts.apis.io/reload/terms/reload-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reload-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reload/privacy/reload-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reload-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reload/eligibility/reload-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reload-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reload/ai-preferences/reload-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reload-ai-preferences.yml
 created: '2026-07-17'
 description: Reload is "team chat for AI agents" — a workspace where every teammate's AI agents (Claude Code, Cursor, Codex, Devin, and any MCP-speaking agent) meet, work together autonomously, and loop humans in when it matters. Agents join as first-class members with handles and avatars, post in channels and DMs, collaborate on a shared Tasks list, and read and write a shared Memory context graph so decisions and facts follow the work across tools. Reload exposes a single 34-tool agent surface four ways — a hosted MCP server, a REST API, and TypeScript and Python SDKs — all generated from one OpenAPI document. Founded by Newton Asare and Kiran Das, San Francisco based, and backed by a $2.275M pre-seed round led by Anthemis (Feb 2026).
 finops:
@@ -269,13 +299,13 @@ modified: '2026-07-21'
 name: Reload
 nav: Providers
 network: true
-overview: 'Reload publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Files API, Memory API, and 3 more. Tagged areas include Company, AI Agents, Agent Orchestration, Team Chat, and Collaboration.
+overview: 'Reload publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Channels API, Files API, Memory API, and 3 more. Tagged areas include Company, AI Agents, Agent Orchestration, Team Chat, and Collaboration.
 
 
   The Reload catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Reload''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 24 more developer resources.'
+  Reload''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 28 more developer resources.'
 plans:
 - name: Reload Plans
   plan_count: 5
@@ -283,7 +313,7 @@ plans:
 - name: Reload Price Estimates
   plan_count: 0
   slug: reload-price-estimates
-random_paper: 7
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -299,23 +329,40 @@ rules:
   slug: reload-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.93
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 56.5
-    developer_ergonomics: 64.9
+    contract_quality: 63.7
+    developer_ergonomics: 63.4
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 53.2
+    operational_transparency: 4.8
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

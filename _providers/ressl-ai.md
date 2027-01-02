@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://simulation.ressl.ai
@@ -168,14 +178,14 @@ modified: '2026-07-20'
 name: Ressl
 nav: Providers
 network: true
-overview: 'Ressl publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Providers API and Snapshots API. Tagged areas include Mock APIs, API Testing, AI Agents, Agent Evaluation, and Sandbox.
+overview: 'Ressl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Providers API and Snapshots API. Tagged areas include Mock APIs, API Testing, AI Agents, Agent Evaluation, and Sandbox.
 
 
   The Ressl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Ressl''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, and 16 more developer resources.'
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -191,23 +201,40 @@ rules:
   slug: ressl-ai-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 15.0
-    developer_ergonomics: 61.9
+    contract_quality: 16.9
+    developer_ergonomics: 60.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 28.1
+    operational_transparency: 4.8
+  previous_composite: 27.2
   provenance:
     conformance: derived
     contracts:
@@ -222,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -232,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/ressl-ai/ressl-ai-2026-09-02T153606.png
 security:
 - kind: authentication
-  name: Ressl Ai Authentication
+  name: Ressl Authentication
   slug: ressl-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Ressl Ai Domain Security
+  name: Ressl Domain Security
   slug: ressl-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

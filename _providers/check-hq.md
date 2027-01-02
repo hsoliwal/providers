@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,37 +15,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 90
+- acting_count: 88
   human_in_the_loop: 0
-  name: Check Hq Agentic Access
+  name: Check Agentic Access
   operation_count: 188
   slug: check-hq-agentic-access
-  summary_line: 188 operations · 90 acting
+  summary_line: 188 operations · 88 acting
 api_count: 1
 apis:
 - description: The Check Payroll API is a comprehensive REST API for embedding end-to-end U.S. payroll inside another platform. It models companies, workplaces, employees, contractors, pay schedules, paydays, payrol
@@ -264,11 +275,44 @@ apis:
   description: The Workplaces API from Check — 2 operation(s) for workplaces.
   name: Check Workplaces API
   slug: check-hq-workplaces-api
-artifact_total: 60
+artifact_total: 64
 common:
+- group: operate
+  href: https://artifacts.apis.io/check-hq/rate-limits/check-hq-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/check-hq-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/check-hq/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/check-hq/cli/check-hq-cli.yml
+  title: ''
+  type: CLI
+  url: cli/check-hq-cli.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.checkhq.com/reference/versioning
+- group: design
+  href: https://artifacts.apis.io/check-hq/lifecycle/check-hq-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/check-hq-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/check-hq/integrations/check-hq-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/check-hq-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.checkhq.com/docs/employee-onboarding-api
 - group: other
   href: https://artifacts.apis.io/check-hq/capabilities/check-hq-capability-edges.yml
-  title: ''
+  title: Check Business Capability Map
   type: CapabilityMap
   url: capabilities/check-hq-capability-edges.yml
 - group: agent
@@ -422,13 +466,38 @@ common:
   type: Funding
   url: ''
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/check-technologies/mcp-server-check
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://docs.checkhq.com/docs/overview
+- group: commercial
+  href: https://artifacts.apis.io/check-hq/terms/check-hq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/check-hq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/check-hq/privacy/check-hq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/check-hq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/check-hq/eligibility/check-hq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/check-hq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/check-hq/ai-preferences/check-hq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/check-hq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/check-hq/data-license/check-hq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/check-hq-data-license.yml
 created: '2026-05-25'
 description: Check is an embedded payroll infrastructure platform that allows vertical SaaS, HR, workforce management, and financial services companies to natively offer payroll inside their own products. Check provides a comprehensive REST API, a library of white-labeled React components (Check Components and Check Onboard), a CLI, and a Model Context Protocol (MCP) server that together cover company and employee onboarding, pay schedules, payroll preview and approval, contractor payments, tax calculation, multi-state withholdings, tax filings, tax deposits, money movement, paystubs, garnishments, post-tax deductions, net pay splits, benefits (health, 401k, workers' comp), W-2 and 1099 generation, and webhook event delivery. Check operates in all 50 U.S. states plus D.C., has been incubated and led-funded by Stripe (Series B and Series C), and powers payroll for partners such as Homebase, ServiceTitan, 7shifts, Housecall Pro, Wave, Zoho, and Procare — collectively paying more than 1M employees
   across 35,000+ businesses and moving $15B+ annually.
@@ -457,46 +526,67 @@ modified: '2026-07-12'
 name: Check
 nav: Providers
 network: true
-overview: 'Check publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Agencies API, Bank Accounts API, and 42 more. Tagged areas include Payroll, Embedded Payroll, Payroll Infrastructure, Payroll API, and Tax Filing.
+overview: 'Check publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Addresses API, Agencies API, Bank Accounts API, and 42 more. Tagged areas include Payroll, Embedded Payroll, Payroll Infrastructure, Payroll API, and Tax Filing.
 
 
   The Check catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Check''s developer surface includes authentication, documentation, developer portal, developer console, sandbox, engineering blog, changelog, and 28 more developer resources.'
-random_paper: 4
+  Check''s developer surface includes CLI, getting-started guide, authentication, documentation, developer portal, developer console, sandbox, and 40 more developer resources.'
+random_paper: 12
+rate_limits:
+- limit_count: 8
+  name: Check Rate Limits
+  slug: check-hq-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Check API Rules
-  rule_count: 9
+  rule_count: 50
   severity_counts:
-    error: 6
+    error: 34
     hint: 0
-    info: 1
-    warn: 2
+    info: 4
+    warn: 12
   slug: check-hq-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 18.8
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.58
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    artifact_dirs: 38
+    catalog_earned: 63.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.0
+  delta: -2.5
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 70.3
-    developer_ergonomics: 64.3
-    discoverability: 67.5
-    operational_transparency: 52.6
-  previous_composite: 47.7
+    contract_quality: 69.9
+    developer_ergonomics: 69.2
+    discoverability: 68.3
+    operational_transparency: 85.7
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -506,32 +596,41 @@ score:
       marker_coverage: 100.0
       total: 41
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/check-hq/check-hq-2026-06-20T174239.png
 security:
 - kind: authentication
-  name: Check Hq Authentication
+  name: Check Authentication
   slug: check-hq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Check Hq Domain Security
+  name: Check Domain Security
   slug: check-hq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Check Hq Vulnerability Disclosure
+  name: Check Vulnerability Disclosure
   slug: check-hq-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: check-hq-create-and-approve-payroll
+  slug: check-hq-create-and-approve-payroll
+- name: check-hq-create-company-setup
+  slug: check-hq-create-company-setup
+- name: check-hq-webhook-delivery-retry
+  slug: check-hq-webhook-delivery-retry
 slug: check-hq
 solutions:
 - description: Drop-in Components let early-stage platforms launch payroll quickly without bespoke UI.

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -149,10 +159,26 @@ common:
   title: ''
   type: FinOps
   url: finops/voiceflow-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.voiceflow.com/integrations
 - group: company
   title: ''
   type: Blog
   url: https://www.voiceflow.com/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/voiceflow/agent-plugins
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.voiceflow.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://voiceflow.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: Voiceflow is a conversational AI design and orchestration platform for building chat and voice agents with no-code flows, knowledge bases, and tool integrations. The Voiceflow Conversations API (formerly Dialog Manager API) enables programmatic interaction with Voiceflow agents — running turns, managing session state, and modifying conversation variables. Authentication via API key.
 finops:
@@ -173,13 +199,13 @@ modified: '2026-05-08'
 name: Voiceflow
 nav: Providers
 network: true
-overview: 'Voiceflow publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Interact API, Session API, State API, and 2 more. Tagged areas include Artificial Intelligence, Conversational AI, Chat, Voice, and Agent Builder.
+overview: 'Voiceflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Interact API, Session API, State API, and 2 more. Tagged areas include Artificial Intelligence, Conversational AI, Chat, Voice, and Agent Builder.
 
 
   The Voiceflow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Voiceflow''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Voiceflow''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
 plans:
 - name: Voiceflow Plans Pricing
   plan_count: 3
@@ -204,7 +230,24 @@ rules:
   slug: voiceflow-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 17.9
+      score: 21.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.2
   coverage:
     artifact_dirs: 19
     catalog_earned: 46.5
@@ -212,15 +255,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 46.8
-    developer_ergonomics: 23.8
+    contract_quality: 53.7
+    developer_ergonomics: 29.5
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 35.6
+    operational_transparency: 19.0
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +277,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

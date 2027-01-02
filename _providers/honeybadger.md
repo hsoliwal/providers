@@ -15,30 +15,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -117,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/honeybadger/capabilities/honeybadger-capability-edges.yml
-  title: ''
+  title: Honeybadger Business Capability Map
   type: CapabilityMap
   url: capabilities/honeybadger-capability-edges.yml
 - group: agent
@@ -177,13 +187,22 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/honeybadger-industries
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/honeybadger-io/honeybadger-mcp-server
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.honeybadger.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/honeybadger/compliance/honeybadger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/honeybadger-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/honeybadger-io/skills
 created: '2026-05-11'
 description: Honeybadger is an application monitoring platform that combines exception tracking, uptime monitoring, cron and background job monitoring, and status pages into a single service for software developers and operations teams. The platform supports a wide range of languages and frameworks including Ruby, Rails, Python, Node.js, PHP, Elixir, Go, and JavaScript, and integrates with Slack, GitHub, PagerDuty, and other developer tools. Honeybadger exposes a Reporting API for ingesting errors, deploys, and check-ins, plus a Data API for accessing account data, both using HTTP Basic authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/honeybadger.png
@@ -199,14 +218,14 @@ modified: '2026-05-30'
 name: Honeybadger
 nav: Providers
 network: true
-overview: 'Honeybadger publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Outbound Webhook Notifications, Check In API, Deploys API, and 6 more. Tagged areas include Error Monitoring, Exception Tracking, Application Performance Monitoring, Uptime Monitoring, and Cron Monitoring.
+overview: 'Honeybadger publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Outbound Webhook Notifications, Check In API, Deploys API, and 6 more. Tagged areas include Error Monitoring, Exception Tracking, Application Performance Monitoring, Uptime Monitoring, and Cron Monitoring.
 
 
   The Honeybadger catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Honeybadger''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, and 10 more developer resources.'
-random_paper: 8
+  Honeybadger''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, and 12 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 35
@@ -222,23 +241,40 @@ rules:
   slug: honeybadger-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 11.4
-    contract_quality: 54.3
-    developer_ergonomics: 28.6
+    contract_quality: 55.9
+    developer_ergonomics: 34.2
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 34.4
+    operational_transparency: 4.8
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

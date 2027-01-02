@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.vehicles.dev
@@ -57,6 +67,7 @@ apis:
   slug: vehicles-dev-api-employment-api
 - baseURL: https://api.vehicles.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: The operations API from Vehicles.dev — 3 operation(s) for operations.
   name: Vehicles.dev Operations API
   slug: vehicles-dev-api-operations-api
@@ -79,7 +90,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/vehicles-dev-api/capabilities/vehicles-dev-api-capability-edges.yml
-  title: ''
+  title: Vehicles.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/vehicles-dev-api-capability-edges.yml
 - group: other
@@ -222,7 +233,7 @@ description: Automotive vehicle data platform offering a live REST API for VIN d
 finops:
 - has_sources: true
   method: derived
-  name: Vehicles Dev Api Finops
+  name: Vehicles.dev Finops
   primary_unit: platform tier
   service_category: ''
   slug: vehicles-dev-api-finops
@@ -236,7 +247,7 @@ modified: '2026-08-16'
 name: Vehicles.dev
 nav: Providers
 network: true
-overview: 'Vehicles.dev publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Control API, Employment API, Operations API, and 3 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Valuation, and Market Value.
+overview: 'Vehicles.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Control API, Employment API, Operations API, and 3 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Valuation, and Market Value.
 
 
   The Vehicles.dev catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -244,16 +255,16 @@ overview: 'Vehicles.dev publishes 6 API contracts indexed on the [APIs.io](https
 
   Vehicles.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 23 more developer resources.'
 plans:
-- name: Vehicles Dev Api Plans Pricing
+- name: Vehicles.dev Plans Pricing
   plan_count: 3
   slug: vehicles-dev-api-plans-pricing
-- name: Vehicles Dev Api Price Estimates
+- name: Vehicles.dev Price Estimates
   plan_count: 0
   slug: vehicles-dev-api-price-estimates
 random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Vehicles Dev Api Rate Limits
+  name: Vehicles.dev Rate Limits
   slug: vehicles-dev-api-rate-limits
 rules:
 - authorship: generated
@@ -270,9 +281,26 @@ rules:
   slug: vehicles-dev-api-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.74
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
@@ -280,17 +308,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 42.1
-    developer_ergonomics: 56.5
+    contract_quality: 51.2
+    developer_ergonomics: 55.2
     discoverability: 61.7
-    operational_transparency: 31.6
-  previous_composite: 45.2
+    operational_transparency: 28.6
+  previous_composite: 44.7
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
@@ -301,9 +329,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -311,13 +339,13 @@ score:
 screenshot: https://apis.io/screenshots/vehicles-dev-api/vehicles-dev-api-2026-08-17T082722.png
 security:
 - kind: authentication
-  name: Vehicles Dev Api Authentication
+  name: Vehicles.dev Authentication
   slug: vehicles-dev-api-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Vehicles Dev Api Domain Security
+  name: Vehicles.dev Domain Security
   slug: vehicles-dev-api-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 4
 skills:
 - name: Check safety recalls and running costs

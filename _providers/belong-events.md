@@ -17,36 +17,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.8
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Actions, parameters, response shapes, authentication, and payment headers for the LONG Events REST API.
   name: LONG Events API
   slug: long-events-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: design
   href: https://artifacts.apis.io/belong-events/rules/belong-events-rules.yml
@@ -151,6 +161,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://belong.events/privacy
+- group: other
+  href: https://artifacts.apis.io/belong-events/privacy/belong-events-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/belong-events-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: API documentation is served as a JavaScript-rendered site on belong.events, and the OpenAPI spec points to long.events, a separate domain, so no contract belongs to Belong Events.
@@ -178,7 +193,7 @@ overview: 'Belong Events publishes 1 API contract indexed on the [APIs.io](https
   The Belong Events catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Belong Events'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  Belong Events'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -193,28 +208,48 @@ rules:
     info: 1
     warn: 1
   slug: belong-events-rules
-scopes:
-- name: Belong Events Scopes
-  scope_count: 0
-  slug: belong-events-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 23.5
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.9
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
-    access_clarity: 22.4
+    access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 14.7
-    developer_ergonomics: 24.3
-    discoverability: 57.1
-    operational_transparency: 5.3
+    contract_quality: 17.5
+    developer_ergonomics: 34.2
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.6
   provenance:
     conformance: derived
     mcp: derived
@@ -224,13 +259,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Belong Events Authentication
@@ -239,7 +274,7 @@ security:
 - kind: domain-security
   name: Belong Events Domain Security
   slug: belong-events-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: belong-events-basic

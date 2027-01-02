@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: 'The Solera Integrations Public API portal for North America lists the Audatex/Solera claims services available to integrators, including the ClaimImage document-return API, with Swagger documentation '
@@ -73,8 +83,8 @@ apis:
   description: The Audio API from Audatex — 2 operation(s) for audio.
   name: Audatex Audio API
   slug: audatex-audio-api
-- baseURL: https://audaconnect.ax-aee.co.uk/AudaAPI.WebAPI
-  baseurl_source: declared
+- baseURL: https://audaconnect.ax-aee.co.uk/AudaAPI.BMSAPI
+  baseurl_source: contract
   description: The BMS API from Audatex — 1 operation(s) for bms.
   name: Audatex BMS API
   slug: audatex-bms-api
@@ -103,8 +113,8 @@ apis:
   description: The Company API from Audatex — 2 operation(s) for company.
   name: Audatex Company API
   slug: audatex-company-api
-- baseURL: https://audaconnect.ax-aee.co.uk/AudaAPI.WebAPI
-  baseurl_source: declared
+- baseURL: https://audaconnect.ax-aee.co.uk/AudaAPI.BMSAPI
+  baseurl_source: contract
   description: The Event API from Audatex — 10 operation(s) for event.
   name: Audatex Event API
   slug: audatex-event-api
@@ -305,7 +315,7 @@ common:
   url: https://audatex.co.uk/feed/
 - group: other
   href: https://artifacts.apis.io/audatex/capabilities/audatex-capability-edges.yml
-  title: ''
+  title: Audatex Business Capability Map
   type: CapabilityMap
   url: capabilities/audatex-capability-edges.yml
 - group: other
@@ -483,6 +493,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/audatex-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/audatex/privacy/audatex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audatex-privacy-policy.yml
 created: '2025-01-01'
 description: 'Audatex (a Solera company) provides automotive claims and repair solutions with data and technology services for the automotive insurance, collision repair, and fleet management industries. It publishes the AudaConnect API platform for third-party integration (Audatex UK: assessments, vehicle reference data, parts orders, images, total-loss quotes and notification subscriptions, plus a bodyshop-management BMS API), an Intelligent Vehicle Inspection API Gateway (image capture, AI triage, video assessment, webhooks), and North American GIC / Dashboard Assignment integration APIs. APIs are RESTful with JSON/XML support, secured with OAuth 2.0 (AudaConnect portal and an OpenID Connect identity server), and access is granted through the AudaConnect service desk rather than self-service sign-up.'
 features:
@@ -523,18 +538,18 @@ modified: '2026-10-06'
 name: Audatex
 nav: Providers
 network: true
-overview: 'Audatex publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Triage API, Assessment API, Assessment Export API, and 47 more. Tagged areas include Automotive, Claims Processing, Insurance, Repair Management, and Vehicle Data.
+overview: 'Audatex publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including AI Triage API, Assessment API, Assessment Export API, and 47 more. Tagged areas include Automotive, Claims Processing, Insurance, Repair Management, and Vehicle Data.
 
 
   The Audatex catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Audatex''s developer surface includes YouTube channel, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 34 more developer resources.'
+  Audatex''s developer surface includes YouTube channel, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 35 more developer resources.'
 plans:
 - name: Audatex Plans Pricing
   plan_count: 0
   slug: audatex-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Audatex Rate Limits
@@ -559,23 +574,46 @@ scopes:
   summary_line: 27 scopes · implicit/password
 score:
   band: developing
-  composite: 50.4
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 16.6
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 43.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.06
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 52.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 50.4
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.0
   provenance:
     conformance: derived
     contracts:
@@ -590,9 +628,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -606,7 +644,7 @@ security:
 - kind: domain-security
   name: Audatex Domain Security
   slug: audatex-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: Guided image capture and AI triage

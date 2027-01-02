@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for scheduling, payment, and notification management for children activities.
@@ -140,6 +150,31 @@ common:
   title: ''
   type: Website
   url: https://actikidz.com/
+- group: commercial
+  href: https://artifacts.apis.io/actikidz-com/terms/actikidz-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actikidz-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actikidz-com/privacy/actikidz-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actikidz-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actikidz-com/eligibility/actikidz-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actikidz-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/actikidz-com/ai-preferences/actikidz-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/actikidz-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/actikidz-com/data-license/actikidz-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actikidz-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages return HTML shells with no machine-readable spec.
@@ -161,27 +196,44 @@ network: true
 overview: 'ActiKidz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Platform, Children, Courses, and Activities.
 
 
-  ActiKidz''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
+  ActiKidz''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 18.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.24
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 58.0
-    operational_transparency: 13.2
-  previous_composite: 29.2
+    developer_ergonomics: 2.3
+    discoverability: 76.8
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.1
   provenance:
     mcp: derived
   regulatory:
@@ -189,25 +241,26 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/actikidz-com/actikidz-com-2026-12-08T090932.png
 security:
 - kind: domain-security
-  name: Actikidz Com Domain Security
+  name: ActiKidz Domain Security
   slug: actikidz-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Actikidz Com Vulnerability Disclosure
+  name: ActiKidz Vulnerability Disclosure
   slug: actikidz-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Actikidz Com Trust Center
+  name: ActiKidz Trust Center
   slug: actikidz-com-trust-center
   summary_line: SOC 2, ISO 27001
 slug: actikidz-com

@@ -15,35 +15,45 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: derived
+    agent_card: false
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
-  name: Agentline Cloud Agentic Access
+  name: AgentLine Agentic Access
   operation_count: 88
   slug: agentline-cloud-agentic-access
   summary_line: 88 operations · 44 acting · 2 human-in-the-loop
@@ -51,6 +61,7 @@ api_count: 2
 apis:
 - baseURL: https://api.agentline.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Integration API from AgentLine — 2 operation(s) for agent integration.
   name: AgentLine Agent Integration API
   slug: agentline-cloud-agent-integration-api
@@ -96,6 +107,7 @@ apis:
   slug: agentline-cloud-feedback-api
 - baseURL: https://api.agentline.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from AgentLine — 2 operation(s) for health.
   name: AgentLine Health API
   slug: agentline-cloud-health-api
@@ -116,6 +128,7 @@ apis:
   slug: agentline-cloud-usage-api
 - baseURL: https://api.agentline.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The Voice API from AgentLine — 2 operation(s) for voice.
   name: AgentLine Voice API
   slug: agentline-cloud-voice-api
@@ -126,6 +139,7 @@ apis:
   slug: agentline-cloud-webhooks-api
 - baseURL: https://api.agentline.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The x402 Discovery API from AgentLine — 2 operation(s) for x402 discovery.
   name: AgentLine x402 Discovery API
   slug: agentline-cloud-x402-discovery-api
@@ -134,12 +148,17 @@ apis:
   description: The x402 Keyless API from AgentLine — 9 operation(s) for x402 keyless.
   name: AgentLine x402 Keyless API
   slug: agentline-cloud-x402-keyless-api
-artifact_total: 35
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Agentline Cloud Webhooks
   slug: agentline-cloud-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agentline-cloud/capabilities/agentline-cloud-capability-edges.yml
+  title: AgentLine Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentline-cloud-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentline-cloud/agentic-access/agentline-cloud-agentic-access.yml
   title: ''
@@ -287,6 +306,46 @@ common:
   title: ''
   type: Website
   url: https://agentline.cloud/
+- group: commercial
+  href: https://artifacts.apis.io/agentline-cloud/terms/agentline-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentline-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentline-cloud/privacy/agentline-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentline-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentline-cloud/eligibility/agentline-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentline-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentline-cloud/ai-preferences/agentline-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentline-cloud-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agentlinehq/AgentLine
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agentlinehq/agentline-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agentlinehq/cursor-agentline-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.agentline.cloud/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.agentline.cloud/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -306,23 +365,70 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: AgentLine provides AI-native telephony APIs, offering US and Canada phone numbers for AI agents to make and receive calls, send and receive SMS, and access call transcripts. The platform integrates with popular AI runtimes like Claude, OpenAI, and custom MCP skill files, delivering ready‑made voice agent templates and SDKs for rapid development.
+finops:
+- has_sources: true
+  method: derived
+  name: AgentLine Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: agentline-cloud-finops
+  template: false
 image: https://agentline.cloud/twitter-banner.png
 json_schemas:
 - name: AgentCreate
   property_count: 9
   slug: agentline-cloud-agent-create
+- name: AgentIdPollRequest
+  property_count: 1
+  slug: agentline-cloud-agent-id-poll-request
+- name: AgentIdStartRequest
+  property_count: 1
+  slug: agentline-cloud-agent-id-start-request
 - name: AgentOut
   property_count: 12
   slug: agentline-cloud-agent-out
 - name: AgentUpdate
   property_count: 9
   slug: agentline-cloud-agent-update
+- name: CallRequest
+  property_count: 6
+  slug: agentline-cloud-call-request
+- name: ContactCreate
+  property_count: 3
+  slug: agentline-cloud-contact-create
+- name: ContactList
+  property_count: 5
+  slug: agentline-cloud-contact-list
+- name: ContactOut
+  property_count: 7
+  slug: agentline-cloud-contact-out
+- name: ContactUpdate
+  property_count: 3
+  slug: agentline-cloud-contact-update
 - name: FeedbackOut
   property_count: 10
   slug: agentline-cloud-feedback-out
 - name: KeylessBuyBody
   property_count: 10
   slug: agentline-cloud-keyless-buy-body
+- name: MessageSend
+  property_count: 5
+  slug: agentline-cloud-message-send
+- name: NumberProvision
+  property_count: 5
+  slug: agentline-cloud-number-provision
+- name: OtpRequest
+  property_count: 1
+  slug: agentline-cloud-otp-request
+- name: PayDiscoveryBody
+  property_count: 1
+  slug: agentline-cloud-pay-discovery-body
+- name: VerifyRequest
+  property_count: 2
+  slug: agentline-cloud-verify-request
+- name: VoiceSettingUpdate
+  property_count: 1
+  slug: agentline-cloud-voice-setting-update
 - name: WebhookConfig
   property_count: 6
   slug: agentline-cloud-webhook-config
@@ -336,18 +442,18 @@ modified: '2026-11-01'
 name: AgentLine
 nav: Providers
 network: true
-overview: 'AgentLine publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Integration API, Agent Recharge API, Agents API, and 14 more. Tagged areas include Artificial Intelligence, Telephony, Voice, SMS, and Agents.
+overview: 'AgentLine publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agent Integration API, Agent Recharge API, Agents API, and 14 more. Tagged areas include Artificial Intelligence, Telephony, Voice, SMS, and Agents.
 
 
   The AgentLine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AgentLine''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 26 more developer resources.'
+  AgentLine''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 36 more developer resources.'
 plans:
-- name: Agentline Cloud Plans Pricing
+- name: AgentLine Plans Pricing
   plan_count: 3
   slug: agentline-cloud-plans-pricing
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -362,24 +468,47 @@ rules:
     warn: 7
   slug: agentline-cloud-rules
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 20.4
+      score: 24.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.73
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 38
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 69.5
-    developer_ergonomics: 33.9
-    discoverability: 67.0
-    operational_transparency: 15.8
-  previous_composite: 56.6
+    contract_quality: 71.7
+    developer_ergonomics: 48.3
+    discoverability: 85.7
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,25 +524,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentline-cloud/agentline-cloud-2026-12-08T091732.png
 security:
 - kind: authentication
-  name: Agentline Cloud Authentication
+  name: AgentLine Authentication
   slug: agentline-cloud-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentline Cloud Domain Security
+  name: AgentLine Domain Security
   slug: agentline-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentline Cloud Vulnerability Disclosure
+  name: AgentLine Vulnerability Disclosure
   slug: agentline-cloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

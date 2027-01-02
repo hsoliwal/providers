@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,74 +20,211 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 0
+- acting_count: 22
+  human_in_the_loop: 1
   name: Amazon Data Exchange Agentic Access
-  operation_count: 27
+  operation_count: 37
   slug: amazon-data-exchange-agentic-access
-  summary_line: 27 operations · 16 acting
-api_count: 1
+  summary_line: 37 operations · 22 acting · 1 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data assets within revisions
   name: Amazon Data Exchange Assets API
+  phrasing_intents:
+  - id: DeleteAsset
+    intent: Delete an asset from a data set revision
+    question: How do I remove a file asset from a data set revision?
+  - id: GetAsset
+    intent: Get an asset in a data set revision
+    question: What are the details of a specific file asset in a data set revision?
+  - id: UpdateAsset
+    intent: Rename an asset in a data set revision
+    question: Can I rename a file asset in a data set revision?
+  - id: ListRevisionAssets
+    intent: List the assets in a data set revision
+    question: Which files are in a particular data set revision?
+  phrasing_ops: 4
   slug: amazon-data-exchange-assets-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing event-driven actions
   name: Amazon Data Exchange Event Actions API
+  phrasing_intents:
+  - id: CreateEventAction
+    intent: Create an event action
+    question: How do I get a notification when a new data set is added to an event source?
+  - id: ListEventActions
+    intent: List event actions
+    question: Which event actions have I set up for my event sources?
+  - id: DeleteEventAction
+    intent: Delete an event action
+    question: How do I stop an event action from firing?
+  - id: GetEventAction
+    intent: Get an event action
+    question: What action is configured for a specific event action?
+  - id: UpdateEventAction
+    intent: Update an event action
+    question: Can I change the action an event action performs?
+  phrasing_ops: 5
   slug: amazon-data-exchange-event-actions-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for import/export jobs
   name: Amazon Data Exchange Jobs API
+  phrasing_intents:
+  - id: CancelJob
+    intent: Cancel a data exchange job
+    question: Can I cancel a data exchange job that is still waiting?
+  - id: GetJob
+    intent: Get a data exchange job
+    question: How do I check the status of a data exchange job?
+  - id: StartJob
+    intent: Start a data exchange job
+    question: How do I kick off a data exchange job that is waiting?
+  - id: CreateJob
+    intent: Create a data exchange job
+    question: How do I create a data exchange job to download a dataset?
+  - id: ListJobs
+    intent: List my data exchange jobs
+    question: Which data exchange jobs have I run?
+  phrasing_ops: 5
   slug: amazon-data-exchange-jobs-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data set revisions
   name: Amazon Data Exchange Revisions API
+  phrasing_intents:
+  - id: CreateRevision
+    intent: Create a revision of a data set
+    question: How do I add a new revision to a data set?
+  - id: ListDataSetRevisions
+    intent: List a data set's revisions
+    question: What revisions exist for a data set?
+  - id: DeleteRevision
+    intent: Delete a data set revision
+    question: How do I remove a revision from a data set?
+  - id: GetRevision
+    intent: Get a data set revision
+    question: What's in a specific revision of a data set?
+  - id: UpdateRevision
+    intent: Update a data set revision
+    question: Can I finalize a revision so it can be published?
+  phrasing_ops: 5
   slug: amazon-data-exchange-revisions-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing resource tags
   name: Amazon Data Exchange Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to a Data Exchange product or subscription?
+  - id: TagResource
+    intent: Tag a resource with metadata
+    question: How do I add tags to a Data Exchange product?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a Data Exchange product?
+  phrasing_ops: 3
   slug: amazon-data-exchange-tags-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: The Data Exchange Data Grants API from Amazon Data Exchange — 2 operation(s) for data exchange data grants.
   name: Amazon Data Exchange Data Exchange Data Grants API
+  phrasing_intents:
+  - id: CreateDataGrant
+    intent: Grant access to a data set
+    question: How do I share a data set with another AWS account?
+  - id: ListDataGrants
+    intent: List data grants
+    question: Which data sets have I granted access to?
+  - id: DeleteDataGrant
+    intent: Revoke a data grant
+    question: How do I stop sharing a data set with another account?
+  - id: GetDataGrant
+    intent: Get a data grant
+    question: What does one of my data grants contain?
+  phrasing_ops: 4
   slug: amazon-data-exchange-data-grants-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: The Data Exchange Operations API from Amazon Data Exchange — 6 operation(s) for data exchange operations.
   name: Amazon Data Exchange Data Exchange Operations API
+  phrasing_intents:
+  - id: SendApiAsset
+    intent: Invoke an API Gateway API asset
+    question: How do I call an API asset published through Data Exchange?
+  - id: AcceptDataGrant
+    intent: Accept a received data grant
+    question: How do I accept a data grant I received from a provider?
+  - id: GetReceivedDataGrant
+    intent: Get a received data grant
+    question: What are the details of a data grant I received?
+  - id: ListReceivedDataGrants
+    intent: List received data grants
+    question: Which data grants have I received from providers?
+  - id: RevokeRevision
+    intent: Revoke subscribers' access to a data set revision
+    question: How do I stop subscribers from accessing a revision?
+  - id: SendDataSetNotification
+    intent: Send a notification about a data set
+    question: How do I alert subscribers about a change to a data set?
+  phrasing_ops: 6
   slug: amazon-data-exchange-operations-api
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data sets
   name: Amazon Data Exchange Datasets API
+  phrasing_intents:
+  - id: CreateDataSet
+    intent: Create a data set
+    question: How do I create a data set to share my data?
+  - id: ListDataSets
+    intent: List my data sets
+    question: Which data sets have I created?
+  - id: DeleteDataSet
+    intent: Delete a data set
+    question: How do I delete a data set I no longer need?
+  - id: GetDataSet
+    intent: Get a data set
+    question: What is the description of a data set?
+  - id: UpdateDataSet
+    intent: Update a data set
+    question: Can I rename a data set I already created?
+  phrasing_ops: 5
   slug: amazon-data-exchange-datasets-api
 arazzos:
 - description: Register a RevisionPublished event action, then create and finalize a revision to trigger it.
@@ -131,7 +269,7 @@ arazzos:
 - description: Find an existing event action, repoint its export destination, and verify the change.
   name: Amazon Data Exchange Update Event Action Destination
   slug: amazon-data-exchange-update-event-action-destination-workflow
-artifact_total: 119
+artifact_total: 145
 collections:
 - collection_type: postman
   name: AWS Data Exchange API
@@ -158,6 +296,112 @@ collections:
   name: AWS Data Exchange API
   slug: open-amazon-data-exchange
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/vocabulary/amazon-data-exchange-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-data-exchange-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/data-model/amazon-data-exchange-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-data-exchange-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/cli/amazon-data-exchange-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-data-exchange-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-data-exchange/changelog/amazon-data-exchange-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-data-exchange-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/lifecycle/amazon-data-exchange-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-data-exchange-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/errors/amazon-data-exchange-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-data-exchange-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/conformance/amazon-data-exchange-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-data-exchange-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-data-exchange/llms/amazon-data-exchange-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-data-exchange-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-data-exchange/well-known/amazon-data-exchange-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-data-exchange-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-data-exchange/well-known/amazon-data-exchange-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-data-exchange-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/hosts/amazon-data-exchange-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-data-exchange-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/integrations/amazon-data-exchange-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-data-exchange-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/vendors/amazon-data-exchange-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-data-exchange-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/packages/amazon-data-exchange-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-data-exchange-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/packages/amazon-data-exchange-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-data-exchange-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-data-exchange/plans/amazon-data-exchange-plans-pricing.yml
   title: ''
@@ -208,72 +452,72 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-data-exchange/overview
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-auto-export-on-publish-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Auto Export On Publish
   type: Arazzo
   url: arazzo/amazon-data-exchange-auto-export-on-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-browse-data-set-revisions-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Browse Data Set Revisions
   type: Arazzo
   url: arazzo/amazon-data-exchange-browse-data-set-revisions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-cancel-running-job-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Cancel Running Job
   type: Arazzo
   url: arazzo/amazon-data-exchange-cancel-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-delete-draft-revision-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Delete Draft Revision
   type: Arazzo
   url: arazzo/amazon-data-exchange-delete-draft-revision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-export-entitled-data-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Export Entitled Data
   type: Arazzo
   url: arazzo/amazon-data-exchange-export-entitled-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-export-revision-to-s3-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Export Revision To S3
   type: Arazzo
   url: arazzo/amazon-data-exchange-export-revision-to-s3-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-import-asset-from-signed-url-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Import Asset From Signed URL
   type: Arazzo
   url: arazzo/amazon-data-exchange-import-asset-from-signed-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-inspect-revision-assets-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Inspect Revision Assets
   type: Arazzo
   url: arazzo/amazon-data-exchange-inspect-revision-assets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-publish-data-set-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Publish Data Set
   type: Arazzo
   url: arazzo/amazon-data-exchange-publish-data-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-rename-revision-asset-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Rename Revision Asset
   type: Arazzo
   url: arazzo/amazon-data-exchange-rename-revision-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-tag-new-data-set-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Tag New Data Set
   type: Arazzo
   url: arazzo/amazon-data-exchange-tag-new-data-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-untag-resource-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Untag Resource
   type: Arazzo
   url: arazzo/amazon-data-exchange-untag-resource-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-update-data-set-metadata-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Update Data Set Metadata
   type: Arazzo
   url: arazzo/amazon-data-exchange-update-data-set-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-update-event-action-destination-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Update Event Action Destination
   type: Arazzo
   url: arazzo/amazon-data-exchange-update-event-action-destination-workflow.yml
 - group: start
@@ -338,6 +582,20 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-data-exchange-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-data-exchange/terms/amazon-data-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-data-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/privacy/amazon-data-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-data-exchange-privacy-policy.yml
 created: '2026-03-16'
 description: AWS Data Exchange makes it easy to find, subscribe to, and use third-party data in the cloud. Qualified data providers can publish data products consisting of data sets with versioned revisions and assets including S3 snapshots, Redshift data shares, API Gateway APIs, and Lake Formation permissions. Subscribers can find and subscribe to data products directly in the AWS Management Console and use the Data Exchange API to load data into Amazon S3 for analysis with AWS analytics and machine learning services.
 examples:
@@ -431,7 +689,76 @@ finops:
   slug: amazon-data-exchange-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-data-exchange.png
+integrations:
+- description: Primary storage integration for Data Exchange assets — used as both source for imports and destination for exports via job operations.
+  name: Amazon S3
+- description: Share Redshift tables and views directly through Data Exchange without copying data, enabling live query access for subscribers.
+  name: Amazon Redshift
+- description: Distribute Lake Formation data permissions through Data Exchange, giving subscribers governed access to data lake resources.
+  name: AWS Lake Formation
+- description: Expose API-based data products through Data Exchange, allowing subscribers to call APIs for real-time data access.
+  name: Amazon API Gateway
+- description: Catalog and transform Data Exchange S3 datasets using AWS Glue for ETL and data lake integration workflows.
+  name: AWS Glue
+- description: Query Data Exchange S3 snapshot data directly with SQL using Athena for serverless analytics on subscribed datasets.
+  name: Amazon Athena
+- description: Use third-party datasets from Data Exchange as training data for machine learning models in Amazon SageMaker.
+  name: Amazon SageMaker
 json_schemas:
+- name: AcceptDataGrantResponse
+  property_count: 13
+  slug: amazon-data-exchange-accept-data-grant-response
+- name: CreateDataGrantRequest
+  property_count: 7
+  slug: amazon-data-exchange-create-data-grant-request
+- name: CreateDataGrantResponse
+  property_count: 15
+  slug: amazon-data-exchange-create-data-grant-response
+- name: CreateDataSetRequest
+  property_count: 4
+  slug: amazon-data-exchange-create-data-set-request
+- name: CreateDataSetResponse
+  property_count: 11
+  slug: amazon-data-exchange-create-data-set-response
+- name: DeleteDataGrantRequest
+  property_count: 1
+  slug: amazon-data-exchange-delete-data-grant-request
+- name: GetDataGrantResponse
+  property_count: 15
+  slug: amazon-data-exchange-get-data-grant-response
+- name: GetDataSetResponse
+  property_count: 11
+  slug: amazon-data-exchange-get-data-set-response
+- name: GetReceivedDataGrantResponse
+  property_count: 13
+  slug: amazon-data-exchange-get-received-data-grant-response
+- name: ListDataGrantsRequest
+  property_count: 2
+  slug: amazon-data-exchange-list-data-grants-request
+- name: ListDataGrantsResponse
+  property_count: 2
+  slug: amazon-data-exchange-list-data-grants-response
+- name: ListDataSetsRequest
+  property_count: 3
+  slug: amazon-data-exchange-list-data-sets-request
+- name: ListDataSetsResponse
+  property_count: 2
+  slug: amazon-data-exchange-list-data-sets-response
+- name: RevokeRevisionRequest
+  property_count: 3
+  slug: amazon-data-exchange-revoke-revision-request
+- name: RevokeRevisionResponse
+  property_count: 11
+  slug: amazon-data-exchange-revoke-revision-response
+- name: SendApiAssetRequest
+  property_count: 8
+  slug: amazon-data-exchange-send-api-asset-request
+- name: SendDataSetNotificationRequest
+  property_count: 6
+  slug: amazon-data-exchange-send-data-set-notification-request
+- name: UpdateDataSetResponse
+  property_count: 10
+  slug: amazon-data-exchange-update-data-set-response
 - name: Asset
   property_count: 9
   slug: asset
@@ -571,22 +898,22 @@ jsonld:
   property_count: 49
   slug: amazon-data-exchange-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon Data Exchange
 nav: Providers
 network: true
-overview: 'Amazon Data Exchange publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Event Actions API, Jobs API, and 5 more. Tagged areas include Amazon Web Services, Data Exchange, Data Marketplace, Third-Party Data, and Analytics.
+overview: 'Amazon Data Exchange is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Assets API, Event Actions API, Jobs API, and 5 more. Tagged areas include Amazon Web Services, Data Exchange, Data Marketplace, Third-Party Data, and Analytics.
 
 
-  The Amazon Data Exchange catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Data Exchange catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Data Exchange''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 32 more developer resources.'
+  Amazon Data Exchange''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 57 more developer resources.'
 plans:
 - name: Amazon Data Exchange Plans Pricing
   plan_count: 2
   slug: amazon-data-exchange-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon Data Exchange Rate Limits
@@ -604,6 +931,18 @@ rules:
     warn: 4
   slug: amazon-data-exchange-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Data Exchange API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-data-exchange-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -616,39 +955,58 @@ rules:
     warn: 16
   slug: amazon-data-exchange-spectral-rules
 score:
-  band: strong
-  composite: 60.2
+  band: exemplar
+  composite: 77.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.54
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 38.0
+    artifact_dirs: 43
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 69.8
-    developer_ergonomics: 53.6
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.6
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 82.3
+    developer_ergonomics: 80.2
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
+      marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

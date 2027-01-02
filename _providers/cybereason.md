@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -149,7 +159,7 @@ common:
   url: finops/cybereason-finops.yml
 - group: other
   href: https://artifacts.apis.io/cybereason/capabilities/cybereason-capability-edges.yml
-  title: ''
+  title: Cybereason Business Capability Map
   type: CapabilityMap
   url: capabilities/cybereason-capability-edges.yml
 - group: agent
@@ -263,7 +273,7 @@ modified: '2026-05-23'
 name: Cybereason
 nav: Providers
 network: true
-overview: 'Cybereason publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, CustomDetectionRules API, IsolationRules API, and 7 more. Tagged areas include Cybersecurity, XDR, Endpoint Detection and Response, NGAV, and MDR.
+overview: 'Cybereason publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, CustomDetectionRules API, IsolationRules API, and 7 more. Tagged areas include Cybersecurity, XDR, Endpoint Detection and Response, NGAV, and MDR.
 
 
   The Cybereason catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -274,7 +284,7 @@ plans:
 - name: Cybereason Plans Pricing
   plan_count: 1
   slug: cybereason-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Cybereason Rate Limits
@@ -294,7 +304,24 @@ rules:
   slug: cybereason-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.31
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.5
@@ -302,15 +329,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 43.3
-    developer_ergonomics: 33.3
+    contract_quality: 49.5
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 38.4
+    operational_transparency: 14.3
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -323,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

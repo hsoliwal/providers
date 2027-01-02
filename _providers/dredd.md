@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Dredd is a language-agnostic command-line tool for validating an API description document against a backend implementation. It supports API Blueprint, OpenAPI 2.0, and OpenAPI 3.0, and provides hooks '
@@ -55,7 +65,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apiaryio/dredd/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/apiaryio/dredd/blob/master/LICENSE
 - group: auth
@@ -76,55 +86,55 @@ common:
   type: GitHubOrganization
   url: https://github.com/apiaryio
 - group: start
-  title: ''
+  title: Dredd quickstart
   type: GettingStarted
   url: https://dredd.org/en/latest/quickstart/
 - group: operate
-  title: ''
+  title: Bug tracker (GitHub issues, repository archived and read-only)
   type: Support
   url: https://github.com/apiaryio/dredd/issues
 - group: other
-  title: ''
+  title: apiaryio/dredd
   type: DockerImage
   url: https://hub.docker.com/r/apiaryio/dredd
 - group: build
   href: https://artifacts.apis.io/dredd/packages/dredd-packages.yml
-  title: ''
+  title: Dredd packages and hooks handlers
   type: Packages
   url: packages/dredd-packages.yml
 - group: build
   href: https://artifacts.apis.io/dredd/packages/dredd-packages.yml
-  title: ''
+  title: First-party hooks handler libraries
   type: SDKs
   url: packages/dredd-packages.yml
 - group: build
   href: https://artifacts.apis.io/dredd/cli/dredd-cli.yml
-  title: ''
+  title: Dredd command-line surface
   type: CLI
   url: cli/dredd-cli.yml
 - group: operate
   href: https://artifacts.apis.io/dredd/changelog/dredd-changelog.yml
-  title: ''
+  title: Dredd releases
   type: ChangeLog
   url: changelog/dredd-changelog.yml
 - group: design
   href: https://artifacts.apis.io/dredd/lifecycle/dredd-lifecycle.yml
-  title: ''
+  title: Versioning, maintenance state and archival
   type: Lifecycle
   url: lifecycle/dredd-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/dredd/conventions/dredd-conventions.yml
-  title: ''
+  title: Dredd operating conventions
   type: Conventions
   url: conventions/dredd-conventions.yml
 - group: design
   href: https://artifacts.apis.io/dredd/conformance/dredd-conformance.yml
-  title: ''
+  title: Supported description and validation standards
   type: Conformance
   url: conformance/dredd-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/dredd/llms/dredd-llms.txt
-  title: ''
+  title: Dredd llms.txt
   type: LLMsTxt
   url: llms/dredd-llms.txt
 - group: commercial
@@ -161,14 +171,30 @@ plans:
 - name: Dredd Plans Pricing
   plan_count: 0
   slug: dredd-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Dredd Rate Limits
   slug: dredd-rate-limits
 score:
   band: emerging
-  composite: 17.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 15.1
+      score: 4.6
+      weight: 0.15
+    - against: base
+      contribution: 3.13
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 18.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.29
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -181,10 +207,13 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 41.9
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 17.7
+    operational_transparency: 19.0
+  open_source:
+    applies: true
+    score: 50.0
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

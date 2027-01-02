@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,16 +63,34 @@ apis:
   baseurl_source: declared
   description: The Documents API from Scribe — 2 operation(s) for documents.
   name: Scribe Documents API
+  phrasing_intents:
+  - id: v1_get_documents
+    intent: List documents in the knowledge base
+    question: Which documents exist in our knowledge base?
+  - id: v1_retrieve_document
+    intent: Get a single document
+    question: How do I fetch one knowledge page by its UUID?
+  phrasing_ops: 2
   slug: scribe-documents-api
 - baseURL: https://public-api.scribehow.com
   baseurl_source: declared
   description: The Search API from Scribe — 1 operation(s) for search.
   name: Scribe Search API
+  phrasing_intents:
+  - id: v1_search_documents
+    intent: Search knowledge base documents
+    question: How do I search my knowledge base for a term?
+  phrasing_ops: 1
   slug: scribe-search-api
 - baseURL: https://public-api.scribehow.com
   baseurl_source: declared
   description: The Teams API from Scribe — 1 operation(s) for teams.
   name: Scribe Teams API
+  phrasing_intents:
+  - id: v1_teams_list
+    intent: List teams
+    question: Which teams can my API key access?
+  phrasing_ops: 1
   slug: scribe-teams-api
 artifact_total: 17
 collections:
@@ -83,7 +111,7 @@ common:
   url: plans/scribe-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/scribe/capabilities/scribe-capability-edges.yml
-  title: ''
+  title: Scribe Business Capability Map
   type: CapabilityMap
   url: capabilities/scribe-capability-edges.yml
 - group: other
@@ -209,6 +237,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/scribe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/scribe/terms/scribe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scribe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scribe/privacy/scribe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scribe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scribe/compliance/scribe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scribe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scribe/eligibility/scribe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scribe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scribe/ai-preferences/scribe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scribe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scribe/data-license/scribe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scribe-data-license.yml
 created: '2026-07-17'
 description: Scribe (scribehow) is an AI workflow-documentation platform founded in 2019 that automatically turns any process or software walkthrough into a step-by-step guide. Its products — Scribe Capture, the knowledge base, and the newer Scribe Optimize workflow-mapping platform — are used by more than five million people across a large share of the Fortune 500. For developers, Scribe publishes a read-only Search & Retrieval API (OpenAPI 3.1) that searches, lists, and retrieves an organization's Scribe Documents and Knowledge Pages for integration into custom applications and AI agents. Public API access is an Enterprise-plan feature authenticated with a static API key sent in the X-API-Key header. The company is backed by Amplify Partners, Redpoint Ventures, Tiger Global, StepStone, Morado Ventures, and New York Life Ventures, and reached a $1.3B valuation with its 2025 Series C.
 finops:
@@ -225,13 +283,13 @@ modified: '2026-07-21'
 name: Scribe
 nav: Providers
 network: true
-overview: 'Scribe publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Documents API, Search API, and Teams API. Tagged areas include Company, Artificial Intelligence, Documentation, Knowledge Management, and Search.
+overview: 'Scribe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Documents API, Search API, and Teams API. Tagged areas include Company, Artificial Intelligence, Documentation, Knowledge Management, and Search.
 
 
   The Scribe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Scribe''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Scribe''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Scribe Plans Pricing
   plan_count: 4
@@ -239,7 +297,7 @@ plans:
 - name: Scribe Price Estimates
   plan_count: 0
   slug: scribe-price-estimates
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Scribe Rate Limits
@@ -260,22 +318,33 @@ rules:
 score:
   band: strong
   composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    base: 59.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.78
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 52.7
-    developer_ergonomics: 49.4
+    contract_quality: 59.3
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 60.8
+    operational_transparency: 33.3
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://developers.opercredits.com/
@@ -469,7 +479,7 @@ common:
   url: https://www.opercredits.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/oper-credits/capabilities/oper-credits-capability-edges.yml
-  title: ''
+  title: Oper Credits Business Capability Map
   type: CapabilityMap
   url: capabilities/oper-credits-capability-edges.yml
 - group: company
@@ -586,6 +596,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/oper-credits-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/oper-credits/terms/oper-credits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oper-credits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oper-credits/privacy/oper-credits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oper-credits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oper-credits/compliance/oper-credits-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oper-credits-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/oper-credits/eligibility/oper-credits-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oper-credits-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oper-credits/ai-preferences/oper-credits-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oper-credits-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oper-credits/data-license/oper-credits-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oper-credits-data-license.yml
 created: '2026-07-17'
 description: Oper Credits is a Belgian digital mortgage origination platform (Brussels, founded 2019) that lets banks, lenders, insurers, and brokers offer and process end-to-end digital mortgages. Its white-labelled, multi-tenant Oper Connect platform exposes a JWT-authenticated REST API organized around the loan request as the central object, under which borrowers, properties, offers, documents, guarantees, and decisions are nested, plus a versioned loan-request webhook surface and an AI underwriting agent ("Herman") that automates document collection, extraction, verification, and policy analysis. The platform is ISO/IEC 27001 certified and GDPR compliant.
 image: https://cdn.prod.website-files.com/64f9bcce0d3210a55e4458ee/6530e0daf5885d89e8bf233f_Screenshot%202023-10-19%20at%2009.54.44.png
@@ -594,14 +634,14 @@ modified: '2026-10-06'
 name: Oper Credits
 nav: Providers
 network: true
-overview: 'Oper Credits publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Documents API, Appointment Booking Websites API, Approvals API, and 49 more. Tagged areas include Company, Mortgage, Lending, Credit, and Fintech.
+overview: 'Oper Credits publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Agent Documents API, Appointment Booking Websites API, Approvals API, and 49 more. Tagged areas include Company, Mortgage, Lending, Credit, and Fintech.
 
 
   The Oper Credits catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Oper Credits'' developer surface includes documentation, API reference, engineering blog, support, authentication, and 22 more developer resources.'
-random_paper: 9
+  Oper Credits'' developer surface includes documentation, API reference, engineering blog, support, authentication, and 28 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -617,28 +657,45 @@ rules:
   slug: oper-credits-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 16.6
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 51.8
-    developer_ergonomics: 20.8
+    contract_quality: 53.8
+    developer_ergonomics: 20.3
     discoverability: 78.6
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - belgium
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.2
+  previous_composite: 46.1
   provenance:
     conformance: first-party
     contracts:
@@ -657,13 +714,13 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/oper-credits/oper-credits-2026-08-07T190702.png
 security:
 - kind: authentication

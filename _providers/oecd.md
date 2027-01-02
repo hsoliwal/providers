@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Oecd Agentic Access
+  name: OECD Agentic Access
   operation_count: 6
   slug: oecd-agentic-access
   summary_line: 6 operations
@@ -72,6 +82,36 @@ collections:
   name: OECD SDMX REST API
   slug: open-oecd
 common:
+- group: design
+  href: https://artifacts.apis.io/oecd/rules/oecd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oecd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oecd/vocabulary/oecd-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oecd-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/oecd/conformance/oecd-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oecd-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oecd/hosts/oecd-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oecd-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oecd/integrations/oecd-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oecd-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oecd/vendors/oecd-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oecd-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/oecd/plans/oecd-plans-pricing.yml
   title: ''
@@ -113,12 +153,27 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.oecd.org/termsandconditions/
+- group: commercial
+  href: https://artifacts.apis.io/oecd/terms/oecd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oecd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oecd/eligibility/oecd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oecd-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/oecd/data-license/oecd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oecd-data-license.yml
 created: '2025-02-06'
-description: The OECD provides programmatic access to OECD data through an application programming interface (API) based on the SDMX standard. These APIs are free of charge and are offered subject to your acceptance of OECD Terms and Conditions.
+description: The Organisation for Economic Co‑operation and Development (OECD) offers a suite of public data APIs that expose a wide range of economic, social and environmental statistics collected from its member countries. These APIs follow the SDMX (Statistical Data and Metadata eXchange) standard, providing machine‑readable access to datasets such as GDP, employment, education, trade and many other indicators. Access is free of charge under the OECD Terms and Conditions, and developers can integrate the data into applications, research tools, and dashboards to support analysis and policy making. The service is hosted on the sd​mx.oecd.org domain and includes both data and structure endpoints for querying values and metadata respectively.
 finops:
 - has_sources: false
   method: generated
-  name: Oecd Finops
+  name: OECD Finops
   primary_unit: request
   service_category: API
   slug: oecd-finops
@@ -129,18 +184,18 @@ modified: '2026-04-28'
 name: OECD
 nav: Providers
 network: true
-overview: 'OECD publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Structure API, and 1 more. Tagged areas include Data, Statistics, Economics, and SDMX.
+overview: 'OECD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Data API, Structure API, and 1 more. Tagged areas include Data, Statistics, Economics, and SDMX.
 
 
   The OECD catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Oecd Plans Pricing
+- name: OECD Plans Pricing
   plan_count: 3
   slug: oecd-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Oecd Rate Limits
+  name: OECD Rate Limits
   slug: oecd-rate-limits
 rules:
 - authorship: generated
@@ -156,39 +211,52 @@ rules:
     warn: 1
   slug: oecd-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 15.1
+      score: 10.6
+      weight: 0.15
+    base: 28.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.94
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 42.5
+    artifact_dirs: 24
+    catalog_earned: 43.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 9.5
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 48.7
+    developer_ergonomics: 9.3
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 24.2
+    operational_transparency: 11.9
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -197,7 +265,7 @@ score:
 screenshot: https://apis.io/screenshots/oecd/oecd-2026-08-07T190012.png
 security:
 - kind: domain-security
-  name: Oecd Domain Security
+  name: OECD Domain Security
   slug: oecd-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: oecd

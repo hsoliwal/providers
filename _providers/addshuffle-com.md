@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 50.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Addshuffle Com Agentic Access
+  name: Shuffle Agentic Access
   operation_count: 17
   slug: addshuffle-com-agentic-access
   summary_line: 17 operations · 12 acting
@@ -77,8 +87,30 @@ apis:
   description: The Video Chain API from Shuffle — 4 operation(s) for video chain.
   name: Shuffle Video Chain API
   slug: addshuffle-com-video-chain-api
-artifact_total: 22
+- description: Hosted remote MCP server (Streamable HTTP, OAuth) that lets Claude, ChatGPT, Cursor, Codex and other agents run a business's Instagram, Facebook, TikTok, YouTube and Google Business accounts through S
+  name: Shuffle MCP Server
+  slug: addshuffle-com-mcp
+artifact_total: 23
 common:
+- group: build
+  href: https://artifacts.apis.io/addshuffle-com/mcp/addshuffle-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/addshuffle-com-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/addshuffle-com/well-known/addshuffle-com-clawhub-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/addshuffle-com-clawhub-security.txt
+- group: start
+  title: ''
+  type: Login
+  url: https://www.textshuffle.com/login
+- group: other
+  href: https://artifacts.apis.io/addshuffle-com/capabilities/addshuffle-com-capability-edges.yml
+  title: Shuffle Business Capability Map
+  type: CapabilityMap
+  url: capabilities/addshuffle-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/addshuffle-com/agentic-access/addshuffle-com-agentic-access.yml
   title: ''
@@ -169,8 +201,33 @@ common:
   title: ''
   type: Website
   url: https://www.textshuffle.com/
+- group: commercial
+  href: https://artifacts.apis.io/addshuffle-com/terms/addshuffle-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/addshuffle-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/addshuffle-com/privacy/addshuffle-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/addshuffle-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/addshuffle-com/eligibility/addshuffle-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/addshuffle-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/addshuffle-com/ai-preferences/addshuffle-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/addshuffle-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/addshuffle-com/data-license/addshuffle-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/addshuffle-com-data-license.yml
 created: '2026-10-31'
-description: Shuffle is an AI‑powered social media manager that creates, schedules, and publishes posts across multiple platforms, answers customer inquiries, and lets users approve content via text or a web interface. Positioned as a social media manager for AI agents, it helps brands automate their online presence while retaining human oversight, enabling efficient, AI‑driven engagement with audiences.
+description: Shuffle is an AI‑powered social media manager that creates, schedules, and publishes posts across multiple platforms, answers customer inquiries, and lets users approve content via text or a web interface. Positioned as a social media manager for AI agents, it helps brands automate their online presence while retaining human oversight, enabling efficient, AI‑driven engagement with audiences. Shuffle publishes a hosted OAuth-protected MCP server at app.addshuffle.com (registered as com.addshuffle/shuffle) so agents such as Claude, ChatGPT, Cursor and Codex can post, schedule and answer on connected accounts.
 image: https://www.textshuffle.com/showcase/selected-1.webp
 json_schemas:
 - name: ChainSettings
@@ -194,63 +251,85 @@ jsonld:
   property_count: 25
   slug: addshuffle-com-context
 layout: provider
-modified: '2026-10-31'
+mcp_servers:
+- description: Remote MCP server at app.addshuffle.com requiring OAuth; 20 tools listed.
+  name: Shuffle MCP Server
+  slug: shuffle-mcp-server
+modified: '2026-12-17'
 name: Shuffle
 nav: Providers
 network: true
-overview: 'Shuffle publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credits API, L402 API, Manual Mode API, and 2 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Marketing, and Software-as-a-Service.
+overview: 'Shuffle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Credits API, L402 API, Manual Mode API, and 3 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Marketing, and Software-as-a-Service.
 
 
   The Shuffle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Shuffle''s developer surface includes support, pricing, and 17 more developer resources.'
+  Shuffle''s developer surface includes support, pricing, and 26 more developer resources.'
 plans:
-- name: Addshuffle Com Plans Pricing
+- name: Shuffle Plans Pricing
   plan_count: 4
   slug: addshuffle-com-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Addshuffle Com Rate Limits
+  name: Shuffle Rate Limits
   slug: addshuffle-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Shuffle API Rules
-  rule_count: 14
+  rule_count: 53
   severity_counts:
-    error: 13
+    error: 51
     hint: 0
     info: 1
-    warn: 0
+    warn: 1
   slug: addshuffle-com-rules
-scopes:
-- name: Addshuffle Com Scopes
-  scope_count: 0
-  slug: addshuffle-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.15
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 74.0
+    artifact_dirs: 37
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 6.0
   facets:
-    access_clarity: 47.4
-    contract_governance: 19.7
-    contract_quality: 59.4
-    developer_ergonomics: 17.1
-    discoverability: 66.1
-    operational_transparency: 0.0
-  previous_composite: 44.5
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 64.7
+    developer_ergonomics: 27.2
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -259,30 +338,30 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/addshuffle-com/addshuffle-com-2026-12-08T091107.png
 security:
 - kind: authentication
-  name: Addshuffle Com Authentication
+  name: Shuffle Authentication
   slug: addshuffle-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Addshuffle Com Domain Security
+  name: Shuffle Domain Security
   slug: addshuffle-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: cancel-video-chain

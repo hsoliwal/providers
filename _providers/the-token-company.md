@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.thetokencompany.com
@@ -195,6 +205,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-token-company/terms/the-token-company-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-token-company-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-token-company/privacy/the-token-company-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-token-company-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-token-company/compliance/the-token-company-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/the-token-company-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/the-token-company/eligibility/the-token-company-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-token-company-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-token-company/ai-preferences/the-token-company-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-token-company-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-token-company/data-license/the-token-company-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-token-company-data-license.yml
 created: '2026-07-17'
 description: The Token Company builds LLM input-compression middleware. A single API call runs a prompt, a full chat conversation, or web-search results through their bear compression models (bear-2 latest, plus bear-1.2/1.1/1) to strip low-signal tokens before the text reaches a language model, cutting cost and latency while preserving output quality. It ships drop-in Python and Node.js SDKs that wrap the OpenAI, Anthropic, Vercel AI SDK, and OpenRouter clients so existing apps compress automatically, plus content-protection (ttc_safe) tags, per-app usage tagging, and a zero-data-retention policy. A Y Combinator (W26) company based in San Francisco.
 finops:
@@ -211,18 +251,18 @@ modified: '2026-07-21'
 name: The Token Company
 nav: Providers
 network: true
-overview: 'The Token Company publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Compression API and Search API. Tagged areas include Company, LLM, Artificial Intelligence, Prompt Compression, and Tokens.
+overview: 'The Token Company publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Compression API and Search API. Tagged areas include Company, LLM, Artificial Intelligence, Prompt Compression, and Tokens.
 
 
   The The Token Company catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Token Company''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 23 more developer resources.'
+  The Token Company''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: The Token Company Plans Pricing
   plan_count: 2
   slug: the-token-company-plans-pricing
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -238,22 +278,39 @@ rules:
   slug: the-token-company-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.35
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 81.6
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.6
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

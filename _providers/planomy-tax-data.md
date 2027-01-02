@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,6 +63,7 @@ api_count: 1
 apis:
 - baseURL: https://planomy.net
   baseurl_source: spec
+  conformant_ops: 1
   description: Dated, source-attributed US tax and retirement figures.
   name: Planomy Tax Data Tax Data API
   slug: planomy-tax-data-tax-data-api
@@ -160,6 +171,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/planomy-tax-data/terms/planomy-tax-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/planomy-tax-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/planomy-tax-data/privacy/planomy-tax-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/planomy-tax-data-privacy-policy.yml
 created: '2026-07-28'
 description: 'A free, keyless open-data JSON API publishing the 2026 US retirement and tax figures that drive the Planomy local-first personal-finance planner: federal income-tax brackets and the standard deduction, FICA rates and the Social Security wage base, the COLA and retirement earnings test, Medicare Part A/B/D premiums and deductibles with the full IRMAA tier tables, contribution limits for employer plans, IRA, SIMPLE, HSA, HDHP and health FSA, Roth and traditional-IRA phase-outs, Saver''s Credit thresholds, RMD applicable ages, and a set of state income-tax presets. Two static JSON endpoints — a year manifest and one document per tax year — served from a Cloudflare CDN with no key, no sign-up and no quota. Its distinguishing feature is provenance: every section carries a source key that resolves to a named IRS, SSA, CMS or Federal Register document with the date it was last verified, so any single figure can be cited back to the government publication it came from.'
 examples:
@@ -188,12 +209,12 @@ overview: 'Planomy Tax Data publishes 1 API contract indexed on the [APIs.io](ht
   The Planomy Tax Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Planomy Tax Data''s developer surface includes support, pricing, signup flow, authentication, and 17 more developer resources.'
+  Planomy Tax Data''s developer surface includes support, pricing, signup flow, authentication, and 19 more developer resources.'
 plans:
 - name: Planomy Tax Data Plans Pricing
   plan_count: 5
   slug: planomy-tax-data-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -209,9 +230,20 @@ rules:
   slug: planomy-tax-data-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 13.3
+      score: 18.7
+      weight: 0.15
+    base: 35.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.01
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 52.3
     catalog_earned_first_party: 12.0
     catalog_gap: 62.8
@@ -219,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 18.7
-    developer_ergonomics: 35.1
+    contract_quality: 20.9
+    developer_ergonomics: 34.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 37.7
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,9 +273,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

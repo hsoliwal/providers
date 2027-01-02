@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -19,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Hello Audio does not document a public REST API. Programmatic access is through its Zapier app (listener and feed triggers and actions), outbound generic webhooks, Make/Integromat webhooks and native '
@@ -47,7 +60,7 @@ apis:
 - description: Remote Model Context Protocol server that gives an AI assistant read-only access to the feeds on a signed-in Hello Audio account (downloads, listeners, retention and similar figures); it cannot upload
   name: Hello Audio MCP Server
   slug: hello-audio-mcp-server
-artifact_total: 10
+artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/hello-audio/a2a/hello-audio-a2a.yml
@@ -155,6 +168,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://help.helloaudio.fm/en/collections/14937853-getting-started
+- group: build
+  title: ''
+  type: Integrations
+  url: https://help.helloaudio.fm/en/collections/14937981-platform-integrations
 - group: other
   title: ''
   type: Zapier
@@ -195,6 +212,31 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/helloaudiofm/
+- group: commercial
+  href: https://artifacts.apis.io/hello-audio/terms/hello-audio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hello-audio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hello-audio/privacy/hello-audio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hello-audio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hello-audio/eligibility/hello-audio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hello-audio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hello-audio/ai-preferences/hello-audio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hello-audio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hello-audio/data-license/hello-audio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hello-audio-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Hello Audio publishes no REST, GraphQL or AsyncAPI contract; its one machine interface, the remote MCP server at mcp.helloaudio.fm/mcp, answers initialize and tools/list with 401 'Missing bearer token' and points to OAuth at auth.helloaudio.fm, so tool schemas are readable only after signing in to a Hello Audio account.
@@ -230,12 +272,12 @@ overview: 'Hello Audio is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Hello Audio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hello Audio''s developer surface includes API reference, authentication, documentation, getting-started guide, engineering blog, pricing, support, and 25 more developer resources.'
+  Hello Audio''s developer surface includes API reference, authentication, documentation, getting-started guide, engineering blog, pricing, support, and 31 more developer resources.'
 plans:
 - name: Hello Audio Plans Pricing
   plan_count: 7
   slug: hello-audio-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Hello Audio Rate Limits
@@ -253,36 +295,42 @@ rules:
     info: 1
     warn: 4
   slug: hello-audio-rules
-scopes:
-- name: Hello Audio Scopes
-  scope_count: 0
-  slug: hello-audio-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 15.1
+      score: 24.3
+      weight: 0.15
+    base: 41.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: -0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 20.4
-    developer_ergonomics: 33.3
-    discoverability: 64.3
-    operational_transparency: 18.4
+    contract_quality: 19.4
+    developer_ergonomics: 46.5
+    discoverability: 76.7
+    operational_transparency: 16.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.9
+  previous_composite: 43.4
   provenance:
     conformance: derived
     contracts:
@@ -296,13 +344,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hello-audio/hello-audio-2026-11-03T133339.png
 security:
 - kind: authentication

@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -141,7 +151,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tripleseat/capabilities/tripleseat-capability-edges.yml
-  title: ''
+  title: Tripleseat Business Capability Map
   type: CapabilityMap
   url: capabilities/tripleseat-capability-edges.yml
 - group: build
@@ -390,7 +400,7 @@ modified: '2026-06-03'
 name: Tripleseat
 nav: Providers
 network: true
-overview: 'Tripleseat publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Contacts API, Events API, and 4 more. Tagged areas include Restaurant, Event, Catering, Leads, and Webhook.
+overview: 'Tripleseat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Contacts API, Events API, and 4 more. Tagged areas include Restaurant, Event, Catering, Leads, and Webhook.
 
 
   The Tripleseat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -449,23 +459,40 @@ scopes:
   summary_line: 6 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 42.0
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.01
+      facet: regulatory
+      mean: 15.1
+      score: 28.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 74.9
-    developer_ergonomics: 25.0
+    contract_quality: 76.7
+    developer_ergonomics: 24.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 42.0
+    operational_transparency: 11.9
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
@@ -478,9 +505,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

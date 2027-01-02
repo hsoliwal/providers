@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fetcher Sh Agentic Access
+  name: fetcher-sh Agentic Access
   operation_count: 136
   slug: fetcher-sh-agentic-access
   summary_line: 136 operations
@@ -105,8 +115,13 @@ apis:
   description: Search videos, channels, and playlists; fetch video details, comments, shorts, live streams, and trending.
   name: fetcher-sh YouTube API
   slug: fetcher-sh-youtube-api
-artifact_total: 22
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/fetcher-sh/capabilities/fetcher-sh-capability-edges.yml
+  title: fetcher-sh Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fetcher-sh-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fetcher-sh/agentic-access/fetcher-sh-agentic-access.yml
   title: ''
@@ -221,6 +236,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://fetcher.sh/index.md
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://fetcher.sh/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://fetcher.sh/.well-known/skills/index.json
 created: '2026-10-29'
 description: fetcher.sh provides a unified web‑data API that aggregates public data from eleven major platforms—including Twitter, YouTube, TikTok, Instagram, Reddit, Google Search, Google Maps, Google News, Google Play, App Store, and Yelp—into a single, no‑account, pay‑per‑call interface. Users can retrieve up to 111 endpoints across these services without OAuth or subscription, paying only per request in USDC (≈ $0.002–$0.005). The service is built on an MCP server architecture, offers transparent pricing, and publishes full OpenAPI 3.1 specifications. Documentation, pricing, and a blog are openly available.
 image: https://fetcher.sh/og.png
@@ -242,21 +265,21 @@ modified: '2026-10-29'
 name: fetcher-sh
 nav: Providers
 network: true
-overview: 'fetcher-sh publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Store API, Google Maps API, Google News API, and 8 more. Tagged areas include Company, Web Data, API Aggregation, No Auth, and Pay-per-call.
+overview: 'fetcher-sh publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including App Store API, Google Maps API, Google News API, and 8 more. Tagged areas include Company, Web Data, API Aggregation, No Auth, and Pay-per-call.
 
 
   The fetcher-sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fetcher-sh''s developer surface includes CLI, documentation, API reference, engineering blog, pricing, getting-started guide, and 18 more developer resources.'
+  fetcher-sh''s developer surface includes CLI, documentation, API reference, engineering blog, pricing, getting-started guide, and 21 more developer resources.'
 plans:
-- name: Fetcher Sh Plans Pricing
+- name: fetcher-sh Plans Pricing
   plan_count: 0
   slug: fetcher-sh-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Fetcher Sh Rate Limits
+  name: fetcher-sh Rate Limits
   slug: fetcher-sh-rate-limits
 rules:
 - authorship: generated
@@ -271,28 +294,34 @@ rules:
     info: 1
     warn: 0
   slug: fetcher-sh-rules
-scopes:
-- name: Fetcher Sh Scopes
-  scope_count: 0
-  slug: fetcher-sh-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.0
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 37.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.57
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 55.4
     catalog_earned_first_party: 0.0
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 19.7
-    contract_quality: 54.2
-    developer_ergonomics: 31.5
-    discoverability: 80.0
+    contract_quality: 61.0
+    developer_ergonomics: 48.3
+    discoverability: 90.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -300,7 +329,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -327,11 +356,11 @@ score:
 screenshot: https://apis.io/screenshots/fetcher-sh/fetcher-sh-2026-11-03T131937.png
 security:
 - kind: authentication
-  name: Fetcher Sh Authentication
+  name: fetcher-sh Authentication
   slug: fetcher-sh-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fetcher Sh Domain Security
+  name: fetcher-sh Domain Security
   slug: fetcher-sh-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 1

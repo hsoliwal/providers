@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Inbound custom webhook triggers that start Rewst workflows. An external system sends an HTTP request (method configured per trigger) to a per-trigger URL; the normalized payload ({body, headers, metho
@@ -189,6 +199,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/rewst-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/rewst/terms/rewst-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rewst-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rewst/privacy/rewst-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rewst-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rewst/compliance/rewst-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rewst-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rewst/eligibility/rewst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rewst-eligibility.yml
 created: '2026-07-17'
 description: Rewst is a workflow automation and integration (iPaaS/RPA) platform built specifically for managed service providers (MSPs). It combines a visual workflow builder, a form builder, an app builder, 90+ managed MSP integrations (PSA, RMM, Microsoft 365, security tools), reusable automation packages called Crates, and RoboRewsty, an AI assistant, so MSP teams can automate repetitive operational tasks. Rewst's primary programmatic surface is inbound custom webhook triggers that start workflows, authenticated with an optional x-rewst-secret header and rate limited per trigger; it also offers a Generic GraphQL request action for calling external APIs from within workflows. Rewst is SOC 2 Type 2 compliant, publishes a live status page, and runs a Bugcrowd vulnerability-disclosure program. Backed by Sapphire Ventures.
 finops:
@@ -211,35 +241,46 @@ overview: 'Rewst is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Rewst catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Rewst''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, authentication, and 25 more developer resources.'
+  Rewst''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, authentication, and 29 more developer resources.'
 plans:
 - name: Rewst Plans Pricing
   plan_count: 0
   slug: rewst-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Rewst Rate Limits
   slug: rewst-rate-limits
 score:
   band: developing
-  composite: 49.6
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 47.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 49.6
+    operational_transparency: 47.6
+  previous_composite: 51.0
   provenance:
     conformance: first-party
   regulatory:
@@ -251,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

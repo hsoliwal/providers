@@ -1,48 +1,61 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 105
   human_in_the_loop: 4
-  name: Bentoml Agentic Access
+  name: BentoML Agentic Access
   operation_count: 222
   slug: bentoml-agentic-access
   summary_line: 222 operations · 105 acting · 4 human-in-the-loop
@@ -534,7 +547,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bentoml/capabilities/bentoml-capability-edges.yml
-  title: ''
+  title: BentoML Business Capability Map
   type: CapabilityMap
   url: capabilities/bentoml-capability-edges.yml
 - group: agent
@@ -616,12 +629,16 @@ common:
   title: ''
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/bentoml/refs/heads/main/examples/bentoml-api-examples.json
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bentoml/BentoML
 created: 2026-06-12
 description: BentoML is an open-source unified inference platform for building, packaging, and deploying machine learning models as scalable REST API services. Developers define services using Python class decorators that automatically expose model inference logic as HTTP endpoints. BentoCloud, the managed cloud offering, provides autoscaling infrastructure, GPU instance provisioning, scale-to-zero cost optimization, and a control-plane API for programmatic deployment lifecycle management. The platform supports all major ML frameworks including PyTorch, TensorFlow, Transformers, ONNX, XGBoost, and Scikit-Learn, and is licensed under Apache 2.0.
 finops:
 - has_sources: false
   method: generated
-  name: Bentoml Finops
+  name: BentoML Finops
   primary_unit: ''
   service_category: ''
   slug: bentoml-finops
@@ -637,25 +654,25 @@ jsonld:
   property_count: 24
   slug: bentoml-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: BentoML
 nav: Providers
 network: true
-overview: 'BentoML publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including admin api v1 API, admin deployment resource API, api token resource API, and 59 more. Tagged areas include Machine Learning, Model Serving, Inference, Artificial Intelligence, and REST API.
+overview: 'BentoML publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including admin api v1 API, admin deployment resource API, api token resource API, and 59 more. Tagged areas include Machine Learning, Model Serving, Inference, Artificial Intelligence, and REST API.
 
 
   The BentoML catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BentoML''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, and 14 more developer resources.'
+  BentoML''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, and 15 more developer resources.'
 plans:
-- name: Bentoml Plans Pricing
+- name: BentoML Plans Pricing
   plan_count: 3
   slug: bentoml-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 6
-  name: Bentoml Rate Limits
+  name: BentoML Rate Limits
   slug: bentoml-rate-limits
 rules:
 - authorship: generated
@@ -671,23 +688,40 @@ rules:
   slug: bentoml-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.82
   coverage:
     artifact_dirs: 20
-    catalog_earned: 56.8
+    catalog_earned: 52.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.3
+    catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
-    access_clarity: 13.2
-    contract_governance: 23.5
-    contract_quality: 54.1
-    developer_ergonomics: 31.0
+    access_clarity: 10.6
+    contract_governance: 9.8
+    contract_quality: 58.9
+    developer_ergonomics: 38.8
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 32.7
+    operational_transparency: 26.2
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -700,9 +734,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -710,13 +744,13 @@ score:
 screenshot: https://apis.io/screenshots/bentoml/bentoml-2026-06-20T173142.png
 security:
 - kind: authentication
-  name: Bentoml Authentication
+  name: BentoML Authentication
   slug: bentoml-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bentoml Domain Security
+  name: BentoML Domain Security
   slug: bentoml-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bentoml
 tags:
 - Machine Learning
@@ -728,6 +762,6 @@ tags:
 - Deployment
 - GPU
 - LLM
-- BentoCloud
+- Bento Cloud
 website: https://www.bentoml.com/
 ---

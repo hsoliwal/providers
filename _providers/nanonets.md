@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -53,51 +63,131 @@ apis:
   baseurl_source: spec
   description: List external integrations connected to a Nanonets account (Postgres, MySQL, MSSQL, MongoDB, and other databases) and execute generic SQL queries against them in the context of a Nanonets workflow. Us
   name: Nanonets External Integrations API
+  phrasing_intents:
+  - id: getExternalIntegrations
+    intent: List external database integrations
+    question: Which external databases are connected to my Nanonets account?
+  - id: executeQuery
+    intent: Run a SQL-style query against an external integration
+    question: Can I run a SQL-style query against a connected database integration?
+  phrasing_ops: 2
   slug: nanonets-external-integrations-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Assign files to reviewers.
   name: Nanonets File Assignment API
+  phrasing_intents:
+  - id: assignFiles
+    intent: Assign files to a reviewer
+    question: How do I send several files in a model to a teammate for review?
+  phrasing_ops: 1
   slug: nanonets-file-assignment-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Delete a processed file.
   name: Nanonets File Delete API
+  phrasing_intents:
+  - id: deleteFile
+    intent: Permanently delete a processed file from a model
+    question: How do I permanently remove a processed file from a model?
+  phrasing_ops: 1
   slug: nanonets-file-delete-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Retry exports to configured downstream destinations.
   name: Nanonets File Export API
+  phrasing_intents:
+  - id: retryAllExports
+    intent: Retry failed exports for files
+    question: How do I re-export files whose initial export failed?
+  phrasing_ops: 1
   slug: nanonets-file-export-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Approve and unapprove files post-extraction.
   name: Nanonets File Review API
+  phrasing_intents:
+  - id: verifyFile
+    intent: Approve a processed file
+    question: How do I mark a processed image as approved?
+  - id: unverifyFile
+    intent: Unapprove an approved file
+    question: How do I undo an approval on a file?
+  phrasing_ops: 2
   slug: nanonets-file-review-api
 - baseURL: https://app.nanonets.com
   baseurl_source: spec
   description: Update or add extracted field values on a file.
   name: Nanonets File Update API
+  phrasing_intents:
+  - id: updateFileFields
+    intent: Update fields on an image-level inference
+    question: How do I add or change fields on a file's image-level inference?
+  phrasing_ops: 1
   slug: nanonets-file-update-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Predict on uploaded images or image URLs against a classification model.
   name: Nanonets Image Classification Predict API
+  phrasing_intents:
+  - id: imageCategorizationLabelFilePost
+    intent: Classify an image file
+    question: How do I classify a photo with my image classification model?
+  - id: imageCategorizationLabelUrlsPost
+    intent: Classify images from URLs
+    question: Can I classify images by their public URLs instead of uploading files?
+  phrasing_ops: 2
   slug: nanonets-image-classification-predict-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Predict on uploaded files or file URLs against a Nanonets OCR model.
   name: Nanonets OCR Predict API
+  phrasing_intents:
+  - id: ocrModelLabelFileByModelIdPost
+    intent: Label an uploaded image file with OCR
+    question: How do I send a local PDF or image to my OCR model for prediction?
+  - id: ocrModelLabelFileAsyncByModelIdPost
+    intent: Label an uploaded image file with OCR asynchronously
+    question: Can I send a large local file to my OCR model and get results later?
+  - id: ocrModelLabelUrlsByModelIdPost
+    intent: Label images from public URLs with OCR
+    question: How do I send a public URL of an image to my OCR model?
+  - id: ocrModelLabelUrlsAsyncByModelIdPost
+    intent: Label image URLs with an OCR model
+    question: How do I send a batch of public image URLs to an OCR model?
+  phrasing_ops: 4
   slug: nanonets-ocr-predict-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Retrieve prediction results for a file, page, or batch.
   name: Nanonets OCR Retrieve API
+  phrasing_intents:
+  - id: ocrModelGetPredictionFileByFileId
+    intent: Get OCR predictions for a file
+    question: How do I get the OCR results for one uploaded file?
+  - id: ocrModelGetPredictionFileByPageId
+    intent: Get OCR predictions for one page
+    question: Can I get the OCR result for just a single page of a document?
+  - id: ocrModelListPredictionFiles
+    intent: List OCR predictions for a date range
+    question: Which documents did my OCR model process in a given timeframe?
+  phrasing_ops: 3
   slug: nanonets-ocr-retrieve-api
 - baseURL: https://app.nanonets.com/api/v2
   baseurl_source: spec
   description: Upload training images and train or retrain an OCR model.
   name: Nanonets OCR Train API
+  phrasing_intents:
+  - id: ocrModelUploadFileByModelIdPost
+    intent: Upload training images to a model
+    question: How do I upload local training images to a custom OCR model?
+  - id: ocrModelUploadUrlsByModelIdPost
+    intent: Upload training images by URL
+    question: Can I upload training images for a model using public URLs?
+  - id: ocrModelTrainByModelIdPost
+    intent: Train or retrain an OCR model
+    question: How do I train a custom OCR model after uploading training images?
+  phrasing_ops: 3
   slug: nanonets-ocr-train-api
 arazzos:
 - description: Submit a large document for async OCR, then poll until the file-level prediction is ready.
@@ -189,7 +279,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nanonets/capabilities/nanonets-capability-edges.yml
-  title: ''
+  title: Nanonets Business Capability Map
   type: CapabilityMap
   url: capabilities/nanonets-capability-edges.yml
 - group: company
@@ -217,62 +307,62 @@ common:
   url: https://www.postman.com/kinlaneapi/nanonets/overview
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-async-ocr-predict-and-poll-workflow.yml
-  title: ''
+  title: Nanonets Async OCR Predict and Poll
   type: Arazzo
   url: arazzo/nanonets-async-ocr-predict-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-async-url-predict-poll-approve-workflow.yml
-  title: ''
+  title: Nanonets Async URL Predict Poll and Approve
   type: Arazzo
   url: arazzo/nanonets-async-url-predict-poll-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-batch-review-pending-files-workflow.yml
-  title: ''
+  title: Nanonets Batch Review Pending Files
   type: Arazzo
   url: arazzo/nanonets-batch-review-pending-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-classify-image-and-branch-workflow.yml
-  title: ''
+  title: Nanonets Classify Image and Branch
   type: Arazzo
   url: arazzo/nanonets-classify-image-and-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-page-level-correct-and-approve-workflow.yml
-  title: ''
+  title: Nanonets Page-Level Correct and Approve
   type: Arazzo
   url: arazzo/nanonets-page-level-correct-and-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-and-assign-reviewer-workflow.yml
-  title: ''
+  title: Nanonets Predict and Assign Reviewer
   type: Arazzo
   url: arazzo/nanonets-predict-and-assign-reviewer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-and-enrich-with-database-workflow.yml
-  title: ''
+  title: Nanonets Predict and Enrich with Database
   type: Arazzo
   url: arazzo/nanonets-predict-and-enrich-with-database-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-correct-and-reexport-workflow.yml
-  title: ''
+  title: Nanonets Predict Correct and Re-export
   type: Arazzo
   url: arazzo/nanonets-predict-correct-and-reexport-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-resolve-integration-and-query-workflow.yml
-  title: ''
+  title: Nanonets Resolve Integration and Query
   type: Arazzo
   url: arazzo/nanonets-resolve-integration-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-sync-predict-and-review-workflow.yml
-  title: ''
+  title: Nanonets Sync Predict and Review
   type: Arazzo
   url: arazzo/nanonets-sync-predict-and-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-upload-training-images-and-train-workflow.yml
-  title: ''
+  title: Nanonets Upload Training Images and Train
   type: Arazzo
   url: arazzo/nanonets-upload-training-images-and-train-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-upload-training-urls-and-train-workflow.yml
-  title: ''
+  title: Nanonets Upload Training URLs and Train
   type: Arazzo
   url: arazzo/nanonets-upload-training-urls-and-train-workflow.yml
 - group: start
@@ -304,19 +394,19 @@ common:
   type: RateLimits
   url: https://docs.nanonets.com/reference/how-to-handle-429-error
 - group: docs
-  title: ''
+  title: Generate API Key
   type: Documentation
   url: https://docs.nanonets.com/docs/generate-api-key
 - group: docs
-  title: ''
+  title: Async and Sync File Processing
   type: Documentation
   url: https://docs.nanonets.com/docs/async-and-sync-file-processing
 - group: docs
-  title: ''
+  title: Supported File Formats
   type: Documentation
   url: https://docs.nanonets.com/docs/file-formats
 - group: docs
-  title: ''
+  title: Languages Supported
   type: Documentation
   url: https://docs.nanonets.com/docs/language-supported
 - group: design
@@ -340,7 +430,7 @@ common:
   type: PrivacyPolicy
   url: https://legal.nanonets.com/privacy
 - group: docs
-  title: ''
+  title: Data Processing Agreement
   type: Documentation
   url: https://legal.nanonets.com/dpa
 - group: build
@@ -348,71 +438,71 @@ common:
   type: GitHubOrganization
   url: https://github.com/NanoNets
 - group: docs
-  title: ''
+  title: Postman Workspace
   type: Documentation
   url: https://www.postman.com/nanonetsapi/nanonets
 - group: docs
-  title: ''
+  title: Hugging Face — Nanonets Open Models
   type: Documentation
   url: https://huggingface.co/nanonets
 - group: docs
-  title: ''
+  title: IDP Leaderboard
   type: Documentation
   url: https://www.idp-leaderboard.org/
 - group: build
-  title: ''
+  title: docext (on-prem OCR-free extraction)
   type: GitHubRepository
   url: https://github.com/NanoNets/docext
 - group: build
-  title: ''
+  title: docstrange (document conversion)
   type: GitHubRepository
   url: https://github.com/NanoNets/docstrange
 - group: build
-  title: ''
+  title: nanoindex (agentic RAG harness)
   type: GitHubRepository
   url: https://github.com/NanoNets/nanoindex
 - group: build
-  title: ''
+  title: Python client (pip)
   type: SDKs
   url: https://github.com/NanoNets/nanonets-python-client
 - group: build
-  title: ''
+  title: JavaScript / Node.js
   type: SDKs
   url: https://github.com/NanoNets/nanonets-javascript
 - group: build
-  title: ''
+  title: Go
   type: SDKs
   url: https://github.com/NanoNets/nanonets-go
 - group: build
-  title: ''
+  title: OCR Node.js SDK
   type: SDKs
   url: https://github.com/NanoNets/ocr-js-sdk
 - group: build
-  title: ''
+  title: Image Classification Node.js SDK
   type: SDKs
   url: https://github.com/NanoNets/ic-js-sdk
 - group: build
-  title: ''
+  title: Object Detection Python sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-python
 - group: build
-  title: ''
+  title: Object Detection Node.js sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-nodejs
 - group: build
-  title: ''
+  title: Object Detection Go sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-golang
 - group: build
-  title: ''
+  title: Object Detection PHP sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-php
 - group: build
-  title: ''
+  title: OCR Python sample
   type: CodeExamples
   url: https://github.com/NanoNets/nanonets-ocr-sample-python
 - group: build
-  title: ''
+  title: n8n nodes for Nanonets
   type: Tools
   url: https://github.com/NanoNets/n8n-nodes-nanonets
 - group: commercial
@@ -440,6 +530,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/nanonets-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/nanonets/terms/nanonets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nanonets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nanonets/privacy/nanonets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nanonets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nanonets/eligibility/nanonets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nanonets-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nanonets/ai-preferences/nanonets-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nanonets-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nanonets/data-license/nanonets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nanonets-data-license.yml
 created: '2026-05-25'
 description: Nanonets is a no-code document AI and OCR platform that combines a custom-model OCR API, pre-built document models (invoices, receipts, purchase orders, bills of lading, passports, driver's licenses, bank statements), image classification, and a visual workflow builder with imports, transformations, lookups, approvals, and ERP/CRM/database exports. The Nanonets OCR-3 model and the open-source docext toolkit power the IDP Leaderboard number-one ranking. Enterprise tier adds SAML SSO, SCIM, role-based access, on-prem and private-cloud deployment, HIPAA, SOC 2 Type II, and ISO 27001.
 examples:
@@ -584,13 +699,13 @@ modified: '2026-05-25'
 name: Nanonets
 nav: Providers
 network: true
-overview: 'Nanonets publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including External Integrations API, File Assignment API, File Delete API, and 7 more. Tagged areas include Artificial Intelligence, OCR, Document AI, Intelligent Document Processing, and Data Extraction.
+overview: 'Nanonets publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including External Integrations API, File Assignment API, File Delete API, and 7 more. Tagged areas include Artificial Intelligence, OCR, Document AI, Intelligent Document Processing, and Data Extraction.
 
 
   The Nanonets catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Nanonets'' developer surface includes authentication, developer portal, developer console, documentation, getting-started guide, engineering blog, signup flow, and 51 more developer resources.'
+  Nanonets'' developer surface includes authentication, developer portal, developer console, documentation, getting-started guide, engineering blog, signup flow, and 56 more developer resources.'
 plans:
 - name: Nanonets Plans Pricing
   plan_count: 6
@@ -598,7 +713,7 @@ plans:
 - name: Nanonets Price Estimates
   plan_count: 0
   slug: nanonets-price-estimates
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 3
   name: Nanonets Rate Limits
@@ -629,23 +744,40 @@ rules:
   slug: nanonets-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.72
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 75.4
     catalog_earned_first_party: 12.0
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.3
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 27.3
     contract_quality: 59.6
-    developer_ergonomics: 70.2
+    developer_ergonomics: 68.6
     discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 55.7
+    operational_transparency: 19.0
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     contracts:
@@ -659,9 +791,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

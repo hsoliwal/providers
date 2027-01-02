@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
-  name: Lambda Labs Agentic Access
+  name: Lambda Agentic Access
   operation_count: 37
   slug: lambda-labs-agentic-access
   summary_line: 37 operations · 21 acting · 1 human-in-the-loop
@@ -66,48 +76,171 @@ apis:
   baseurl_source: declared
   description: The Audit Events API from Lambda — 1 operation(s) for audit events.
   name: Lambda Audit Events API
+  phrasing_intents:
+  - id: getAuditEvents
+    intent: List audit events
+    question: Who changed resources in my account and when?
+  phrasing_ops: 1
   slug: lambda-labs-audit-events-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Fabric API from Lambda — 2 operation(s) for fabric.
   name: Lambda Fabric API
+  phrasing_intents:
+  - id: createFabricPartition
+    intent: Create a Fabric partition
+    question: How do I create a new partition in a region for my Fabric workspace?
+  - id: updateFabricPartition
+    intent: Rename a Fabric partition
+    question: How do I rename an existing Fabric partition?
+  - id: deleteFabricPartition
+    intent: Delete a Fabric partition
+    question: How do I delete a Fabric partition?
+  phrasing_ops: 3
   slug: lambda-labs-fabric-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Filesystems API from Lambda — 3 operation(s) for filesystems.
   name: Lambda Filesystems API
+  phrasing_intents:
+  - id: listFilesystems
+    intent: List my Lambda Cloud filesystems
+    question: Which filesystems do I have in Lambda Cloud?
+  - id: createFilesystem
+    intent: Create a filesystem
+    question: How do I create a new filesystem in a region?
+  - id: filesystemDelete
+    intent: Delete a filesystem
+    question: How do I delete a filesystem?
+  phrasing_ops: 3
   slug: lambda-labs-filesystems-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Firewalls API from Lambda — 4 operation(s) for firewalls.
   name: Lambda Firewalls API
+  phrasing_intents:
+  - id: firewallRulesList
+    intent: List inbound firewall rules
+    question: Which inbound firewall rules are currently active on my instances?
+  - id: firewallRulesSet
+    intent: Replace inbound firewall rules
+    question: How do I overwrite all inbound firewall rules at once?
+  - id: firewallRulesetsList
+    intent: List firewall rulesets
+    question: What firewall rulesets have I created?
+  - id: createFirewallRuleset
+    intent: Create a firewall ruleset
+    question: How do I create a firewall ruleset for a specific region?
+  - id: getGlobalFirewallRuleset
+    intent: Get the global firewall ruleset
+    question: What rules does the global firewall ruleset contain?
+  - id: updateGlobalFirewallRuleset
+    intent: Update the global firewall ruleset
+    question: How do I change the rules in the global firewall ruleset?
+  - id: getFirewallRuleset
+    intent: Get a firewall ruleset
+    question: What rules are in a particular firewall ruleset?
+  - id: updateFirewallRuleset
+    intent: Update a firewall ruleset
+    question: How do I change the rules in a firewall ruleset?
+  phrasing_ops: 9
   slug: lambda-labs-firewalls-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Images API from Lambda — 1 operation(s) for images.
   name: Lambda Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List available images by region
+    question: Which machine images can I launch instances from in a given region?
+  phrasing_ops: 1
   slug: lambda-labs-images-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Instances API from Lambda — 6 operation(s) for instances.
   name: Lambda Instances API
+  phrasing_intents:
+  - id: launchInstance
+    intent: Launch an on-demand cloud instance
+    question: How do I spin up a new Lambda Cloud instance in a specific region?
+  - id: restartInstance
+    intent: Restart instances
+    question: How do I reboot several instances at once?
+  - id: terminateInstance
+    intent: Terminate instances
+    question: How do I shut down and terminate instances I no longer need?
+  - id: listInstanceTypes
+    intent: List available instance types
+    question: Which instance types are available and what do they cost?
+  - id: listInstances
+    intent: List my running instances
+    question: Which instances am I running right now?
+  - id: getInstance
+    intent: Get an instance's details
+    question: Is a particular instance running?
+  - id: postInstance
+    intent: Rename an instance
+    question: Can I change the name of an instance?
+  phrasing_ops: 7
   slug: lambda-labs-instances-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Regions API from Lambda — 1 operation(s) for regions.
   name: Lambda Regions API
+  phrasing_intents:
+  - id: listRegions
+    intent: List available regions
+    question: Which regions can I launch instances into?
+  phrasing_ops: 1
   slug: lambda-labs-regions-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The SSH keys API from Lambda — 2 operation(s) for ssh keys.
   name: Lambda SSH keys API
+  phrasing_intents:
+  - id: listSSHKeys
+    intent: List my SSH keys
+    question: Which SSH keys are stored on my Lambda Cloud account?
+  - id: addSSHKey
+    intent: Add or generate an SSH key
+    question: How do I upload an existing public SSH key to my account?
+  - id: deleteSSHKey
+    intent: Delete an SSH key
+    question: How do I remove an SSH key I no longer use?
+  phrasing_ops: 3
   slug: lambda-labs-ssh-keys-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Lambda Support Ticketing API is currently in beta. Contact support to enable access.
   name: Lambda Support Tickets API
+  phrasing_intents:
+  - id: listTickets
+    intent: List support tickets
+    question: What support tickets do I have open?
+  - id: createTicket
+    intent: Open a support ticket
+    question: How do I open a support ticket for an issue?
+  - id: getTicket
+    intent: Get a support ticket
+    question: What is the status of a specific support ticket?
+  - id: updateTicket
+    intent: Update a support ticket
+    question: How do I change the status of an existing support ticket?
+  - id: listAttachments
+    intent: List attachments on a ticket
+    question: Which files have been attached to a support ticket?
+  - id: initiateAttachmentUpload
+    intent: Start an attachment upload
+    question: How do I upload a file to a support ticket?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I remove a file from a support ticket?
+  - id: completeAttachmentUpload
+    intent: Mark an attachment upload as complete
+    question: After uploading a file to a ticket, how do I mark it complete?
+  phrasing_ops: 9
   slug: lambda-labs-support-tickets-api
-artifact_total: 41
+artifact_total: 68
 asyncapis:
 - description: AsyncAPI 2.6 description of the Lambda (formerly Lambda Labs) **Inference API** chat completion streaming surface. The Lambda Inference API is an OpenAI-compatible REST gateway hosted at `https://api.
   name: Lambda Inference API Chat Completions Streaming (HTTP + SSE)
@@ -144,6 +277,93 @@ collections:
   name: Lambda Cloud API
   slug: open-lambda-labs
 common:
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/rules/lambda-labs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lambda-labs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/rules/lambda-labs-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lambda-labs-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/json-ld/lambda-labs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lambda-labs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/vocabulary/lambda-labs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lambda-labs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/data-model/lambda-labs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lambda-labs-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.lambda.com/
+- group: auth
+  href: https://artifacts.apis.io/lambda-labs/security/lambda-labs-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lambda-labs-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/errors/lambda-labs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lambda-labs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lambda-labs/conformance/lambda-labs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lambda-labs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/llms/lambda-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lambda-labs-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lambda-labs/well-known/lambda-labs-lambda-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lambda-labs-lambda-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lambda-labs/well-known/lambda-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lambda-labs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/hosts/lambda-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lambda-labs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lambda-labs/integrations/lambda-labs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lambda-labs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/vendors/lambda-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lambda-labs-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://lambda.com/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.lambda.com/hardware/servers/getting-started/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -165,7 +385,7 @@ common:
   url: plans/lambda-labs-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/lambda-labs/capabilities/lambda-labs-capability-edges.yml
-  title: ''
+  title: Lambda Business Capability Map
   type: CapabilityMap
   url: capabilities/lambda-labs-capability-edges.yml
 - group: agent
@@ -246,13 +466,38 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/lambda-labs
 - group: build
-  title: ''
+  title: Lambda Stack
   type: SDKs
   url: https://lambda.ai/lambda-stack-deep-learning-software
 - group: other
   title: ''
   type: GPUs
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/lambda-labs/terms/lambda-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lambda-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/privacy/lambda-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lambda-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lambda-labs/eligibility/lambda-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lambda-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lambda-labs/ai-preferences/lambda-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lambda-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lambda-labs/data-license/lambda-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lambda-labs-data-license.yml
 created: '2026-05-23'
 description: Lambda (formerly Lambda Labs) is a GPU cloud provider offering on-demand NVIDIA GPU instances, 1-Click Clusters of 16-2,000+ interconnected H100 and B200 GPUs, long-term reserved Hyperplane capacity, filesystems, firewalls, and SSH key management. Lambda Cloud is accessed via a REST control-plane API, the web console, and SDKs/CLI tooling.
 features:
@@ -269,7 +514,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Lambda Labs Finops
+  name: Lambda Finops
   primary_unit: gpu per hour
   service_category: ''
   slug: lambda-labs-finops
@@ -282,26 +527,104 @@ integrations:
   name: PyTorch
 - description: TensorFlow ships pre-installed via Lambda Stack on all instances.
   name: TensorFlow
+json_schemas:
+- name: AttachmentDownloadResponse
+  property_count: 2
+  slug: lambda-labs-attachment-download-response
+- name: AttachmentInitiateResponse
+  property_count: 5
+  slug: lambda-labs-attachment-initiate-response
+- name: Attachment
+  property_count: 7
+  slug: lambda-labs-attachment
+- name: AuditEvent
+  property_count: 11
+  slug: lambda-labs-audit-event
+- name: EmptyResponse
+  property_count: 0
+  slug: lambda-labs-empty-response
+- name: FabricPartition
+  property_count: 5
+  slug: lambda-labs-fabric-partition
+- name: FilesystemDeleteResponse
+  property_count: 1
+  slug: lambda-labs-filesystem-delete-response
+- name: Filesystem
+  property_count: 8
+  slug: lambda-labs-filesystem
+- name: FirewallRule
+  property_count: 4
+  slug: lambda-labs-firewall-rule
+- name: FirewallRuleset
+  property_count: 6
+  slug: lambda-labs-firewall-ruleset
+- name: GeneratedSSHKey
+  property_count: 4
+  slug: lambda-labs-generated-sshkey
+- name: GlobalFirewallRuleset
+  property_count: 3
+  slug: lambda-labs-global-firewall-ruleset
+- name: Image
+  property_count: 9
+  slug: lambda-labs-image
+- name: InstanceLaunchResponse
+  property_count: 1
+  slug: lambda-labs-instance-launch-response
+- name: Instance
+  property_count: 16
+  slug: lambda-labs-instance
+- name: InstanceTerminateResponse
+  property_count: 1
+  slug: lambda-labs-instance-terminate-response
+- name: InstanceTypes
+  property_count: 0
+  slug: lambda-labs-instance-types
+- name: Region
+  property_count: 2
+  slug: lambda-labs-region
+- name: RequestedFilesystemMountEntry
+  property_count: 2
+  slug: lambda-labs-requested-filesystem-mount-entry
+- name: RequestedTagEntry
+  property_count: 2
+  slug: lambda-labs-requested-tag-entry
+- name: SSHKey
+  property_count: 3
+  slug: lambda-labs-sshkey
+- name: TicketCreateResponse
+  property_count: 7
+  slug: lambda-labs-ticket-create-response
+- name: TicketListResponse
+  property_count: 2
+  slug: lambda-labs-ticket-list-response
+- name: Ticket
+  property_count: 12
+  slug: lambda-labs-ticket
+jsonld:
+- class_count: 69
+  name: Lambda Labs Context
+  property_count: 96
+  slug: lambda-labs-context
 layout: provider
 modified: '2026-05-29'
 name: Lambda
 nav: Providers
 network: true
-overview: 'Lambda publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inference API, Audit Events API, Fabric API, and 10 more. Tagged areas include Artificial Intelligence, Cloud, Cluster, Compute, and GPU.
+overview: 'Lambda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Inference API, Audit Events API, Fabric API, and 10 more. Tagged areas include Artificial Intelligence, Cloud, Cluster, Compute, and GPU.
 
 
-  The Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Lambda''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 17 more developer resources.'
+  Lambda''s developer surface includes getting-started guide, authentication, documentation, developer portal, signup flow, pricing, engineering blog, and 40 more developer resources.'
 plans:
-- name: Lambda Labs Plans Pricing
+- name: Lambda Plans Pricing
   plan_count: 16
   slug: lambda-labs-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 2
-  name: Lambda Labs Rate Limits
+  name: Lambda Rate Limits
   slug: lambda-labs-rate-limits
 rules:
 - authorship: generated
@@ -316,40 +639,72 @@ rules:
     info: 0
     warn: 4
   slug: lambda-labs-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Lambda API Rules
+  rule_count: 63
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 2
+    warn: 4
+  slug: lambda-labs-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 15.1
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.69
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 52.8
+    artifact_dirs: 41
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 85.5
-    contract_governance: 11.4
-    contract_quality: 58.1
-    developer_ergonomics: 46.4
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 51.6
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 72.1
+    developer_ergonomics: 58.7
+    discoverability: 76.8
+    operational_transparency: 19.0
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -357,21 +712,25 @@ score:
 screenshot: https://apis.io/screenshots/lambda-labs/lambda-labs-2026-06-20T184251.png
 security:
 - kind: authentication
-  name: Lambda Labs Authentication
+  name: Lambda Authentication
   slug: lambda-labs-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Lambda Labs Domain Security
+  name: Lambda Domain Security
   slug: lambda-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lambda Labs Vulnerability Disclosure
+  name: Lambda Vulnerability Disclosure
   slug: lambda-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Lambda Labs Trust Center
+  name: Lambda Trust Center
   slug: lambda-labs-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017
+skill_count: 1
+skills:
+- name: lambda-labs-filesystems-create-and-cleanup
+  slug: lambda-labs-filesystems-create-and-cleanup
 slug: lambda-labs
 tags:
 - Artificial Intelligence

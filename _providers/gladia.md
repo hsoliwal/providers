@@ -13,40 +13,51 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 10
+- acting_count: 11
+  human_in_the_loop: 0
   name: Gladia Agentic Access
-  operation_count: 21
+  operation_count: 22
   slug: gladia-agentic-access
-  summary_line: 21 operations · 10 acting · 10 human-in-the-loop
-api_count: 2
+  summary_line: 22 operations · 11 acting
+api_count: 1
 apis:
 - description: WebSocket API for real-time live audio transcription with sub-second latency, supporting multi-language detection, live speaker diarization, and streaming audio intelligence. Individual sessions are c
   name: Gladia Live (Real-time) API
@@ -86,12 +97,18 @@ apis:
   description: The Transcription V2 API from Gladia — 3 operation(s) for transcription v2.
   name: Gladia Transcription V2 API
   slug: gladia-transcription-v2-api
-- baseURL: wss://api.gladia.io/
+- baseURL: https://api.gladia.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Open Router API from Gladia — 1 operation(s) for open router.
   name: Gladia Open Router API
   slug: gladia-open-router-api
-artifact_total: 45
+- baseURL: https://api.gladia.io/
+  baseurl_source: declared
+  description: The Gladia Control API API from Gladia, for gladia control api.
+  name: Gladia Gladia Control API
+  slug: gladia-gladia-control-api-api
+artifact_total: 46
 collections:
 - collection_type: postman
   name: Gladia Control AudioToText API
@@ -144,7 +161,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gladia/capabilities/gladia-capability-edges.yml
-  title: ''
+  title: Gladia Business Capability Map
   type: CapabilityMap
   url: capabilities/gladia-capability-edges.yml
 - group: build
@@ -228,11 +245,6 @@ common:
   type: FinOps
   url: finops/gladia-finops.yml
 - group: docs
-  href: https://artifacts.apis.io/gladia/openapi/_original/gladia-control-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/gladia-control-api-openapi.yml
-- group: docs
   href: https://artifacts.apis.io/gladia/json-schema/gladia-init-transcription-request.json
   title: ''
   type: JSONSchema
@@ -267,6 +279,15 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/gladia-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/gladia/compliance/gladia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gladia-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/gladiaio/skills
 created: 2026-06-12
 description: Gladia is an AI audio infrastructure platform that offers speech-to-text transcription via both REST and WebSocket APIs, supporting asynchronous pre-recorded audio processing and real-time live transcription. The platform provides speaker diarization, automatic language detection across 100+ languages, word-level timestamps, and audio intelligence features powered by large language models. Authentication uses an API key passed via the x-gladia-key HTTP header against the base URL https://api.gladia.io/v2/. Gladia offers a free tier with 10 hours per month, metered paid plans starting at $0.61/hour for async and $0.75/hour for real-time, and custom enterprise pricing with zero data retention and SLA guarantees.
 examples:
@@ -313,17 +334,17 @@ jsonld:
   property_count: 30
   slug: gladia-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Gladia
 nav: Providers
 network: true
-overview: 'Gladia publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Live (Real-time) API, AudioToText API, File Management API, and 6 more. Tagged areas include Speech-to-Text, Transcription, Audio Intelligence, Real-Time, and Speaker Diarization.
+overview: 'Gladia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Live (Real-time) API, AudioToText API, File Management API, and 7 more. Tagged areas include Speech-to-Text, Transcription, Audio Intelligence, Real-Time, and Speaker Diarization.
 
 
   The Gladia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gladia''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 22 more developer resources.'
+  Gladia''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 23 more developer resources.'
 plans:
 - name: Gladia Plans Pricing
   plan_count: 8
@@ -350,38 +371,61 @@ rules:
   slug: gladia-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.54
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.4
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 64.8
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 49.6
+    contract_quality: 65.3
+    developer_ergonomics: 30.7
+    discoverability: 73.2
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
-      total: 18
+      marker_coverage: 88.9
+      total: 9
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

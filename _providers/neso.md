@@ -1,47 +1,59 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
+  confidence: high
+  label: Free - Open, no registration
   onboarding: open
-  pricing: unknown
+  pricing: free
   public: true
   source:
-  - authentication
-  - rate-limits
-  - security
+  - probe
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: National Energy System Operator (NESO) Agentic Access
+  operation_count: 9
+  slug: neso-agentic-access
+  summary_line: 9 operations
 api_count: 1
 apis:
 - description: The official Carbon Intensity API for Great Britain, developed by NESO, giving national and regional carbon intensity of GB electricity - actual, forecast up to 96+ hours ahead, half-hourly generation
@@ -51,27 +63,107 @@ apis:
   baseurl_source: declared
   description: Query tabular data with filters or PostgreSQL-style SQL.
   name: National Energy System Operator (NESO) Datastore API
+  phrasing_intents:
+  - id: datastoreSearch
+    intent: Query tabular datastore records
+    question: How do I query tabular data from a datastore resource?
+  - id: datastoreSearchSql
+    intent: Query the datastore with SQL
+    question: Can I run a PostgreSQL SQL query against the datastore?
+  phrasing_ops: 2
   slug: neso-datastore-api
 - baseURL: https://api.neso.energy/api/3/action
   baseurl_source: declared
+  conformant_ops: 3
   description: Discovery endpoints for organizations, datasets, and tags.
   name: National Energy System Operator (NESO) Discovery API
+  phrasing_intents:
+  - id: organizationList
+    intent: List data groups on the NESO Data Portal
+    question: Which data groups are available on the NESO Data Portal?
+  - id: packageList
+    intent: List datasets on the NESO Data Portal
+    question: What datasets are available on the NESO Data Portal?
+  - id: tagList
+    intent: List tags on the NESO Data Portal
+    question: Which tags are used on the NESO Data Portal?
+  phrasing_ops: 3
   slug: neso-discovery-api
 - baseURL: https://api.neso.energy/api/3/action
   baseurl_source: declared
   description: Retrieve metadata for datasets and resources.
   name: National Energy System Operator (NESO) Metadata API
+  phrasing_intents:
+  - id: packageShow
+    intent: Get a dataset's details
+    question: What are the details of a dataset on the NESO Data Portal?
+  - id: resourceShow
+    intent: Get a resource's metadata
+    question: When was a particular data resource last modified?
+  phrasing_ops: 2
   slug: neso-metadata-api
 - baseURL: https://api.neso.energy/api/3/action
   baseurl_source: declared
   description: Search endpoints for datasets and resources.
   name: National Energy System Operator (NESO) Search API
+  phrasing_intents:
+  - id: packageSearch
+    intent: Search energy system datasets
+    question: Which wind forecasts and demand predictions are available on the NESO portal?
+  - id: resourceSearch
+    intent: Search data files
+    question: Where can I find the actual data files behind a dataset?
+  phrasing_ops: 2
   slug: neso-search-api
-artifact_total: 14
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/neso/agentic-access/neso-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/neso-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/neso/rules/neso-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/neso-rules.yml
+- group: design
+  href: https://artifacts.apis.io/neso/json-ld/neso-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/neso-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/neso/vocabulary/neso-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/neso-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/neso/lifecycle/neso-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/neso-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/neso/overlays/neso-datastore-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/neso-datastore-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/neso/hosts/neso-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neso-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/neso/vendors/neso-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neso-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://api.neso.energy/user/login
 - group: other
   href: https://artifacts.apis.io/neso/capabilities/neso-capability-edges.yml
-  title: ''
+  title: National Energy System Operator (NESO) Business Capability Map
   type: CapabilityMap
   url: capabilities/neso-capability-edges.yml
 - group: operate
@@ -137,11 +229,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/neso-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/neso/packages/neso-packages.yml
-  title: ''
-  type: Packages
-  url: packages/neso-packages.yml
 - group: agent
   href: https://artifacts.apis.io/neso/mcp/neso-mcp.yml
   title: ''
@@ -152,11 +239,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/neso/llms/neso-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/neso-llms.txt
 - group: company
   title: ''
   type: Website
@@ -205,26 +287,60 @@ common:
   title: ''
   type: News
   url: https://www.neso.energy/news
+- group: commercial
+  href: https://artifacts.apis.io/neso/terms/neso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neso/privacy/neso-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neso-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neso/eligibility/neso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/neso/ai-preferences/neso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/neso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/neso/data-license/neso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/neso-data-license.yml
 created: '2026-07-27'
 description: The National Energy System Operator (NESO) is Great Britain's publicly owned, operationally independent electricity system operator and whole-energy system planner, created on 1 October 2024 when the UK government purchased National Grid Electricity System Operator Limited and folded in gas system planning from National Gas Transmission. NESO balances the GB electricity system in real time, runs the connections queue, publishes Future Energy Scenarios, and sits at the centre of the value chain between generators, interconnectors, transmission and distribution networks, and suppliers. Its API posture is the sector's classic split, and NESO lands firmly on the open side of that split. Market and system data is genuinely open and anonymous - the NESO Data Portal exposes 128 datasets over a public CKAN API at api.neso.energy with no key, no account and no application, all under the permissive NESO Open Data Licence, and the Carbon Intensity API for Great Britain that NESO develops
   is one of the most openly consumed public energy APIs in the world. There is no consumer data surface at all, and none is expected, because NESO holds no retail customer relationships, Britain has no consumer energy data-portability mandate comparable to the Australian Consumer Data Right, and smart-meter consumption data travels through the licensed Smart DCC monopoly rather than through the system operator. NESO's open-data obligation comes from Ofgem's Data Best Practice Guidance embedded in its RIIO-2 licence, and unlike most of the sector that obligation is visibly implemented rather than merely claimed.
 image: https://www.neso.energy/themes/custom/neso_theme/logo.svg
+json_schemas:
+- name: CkanResponse
+  property_count: 3
+  slug: neso-ckan-response
+jsonld:
+- class_count: 1
+  name: Neso Context
+  property_count: 3
+  slug: neso-context
 layout: provider
 modified: '2026-07-27'
 name: National Energy System Operator (NESO)
 nav: Providers
 network: true
-overview: 'National Energy System Operator (NESO) publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datastore API, Discovery API, Metadata API, and 2 more. Tagged areas include Energy, United Kingdom, Electricity, Energy Markets, and Grid.
+overview: 'National Energy System Operator (NESO) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Datastore API, Discovery API, Metadata API, and 2 more. Tagged areas include Energy, United Kingdom, Electricity, Energy Markets, and Grid.
 
 
-  The National Energy System Operator (NESO) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The National Energy System Operator (NESO) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  National Energy System Operator (NESO)''s developer surface includes authentication, documentation, developer portal, API reference, support, product news, and 24 more developer resources.'
-random_paper: 5
+  National Energy System Operator (NESO)''s developer surface includes authentication, documentation, developer portal, API reference, support, product news, and 36 more developer resources.'
+random_paper: 37
 rate_limits:
 - limit_count: 3
-  name: Neso Rate Limits
+  name: National Energy System Operator (NESO) Rate Limits
   slug: neso-rate-limits
 rules:
 - authorship: generated
@@ -241,22 +357,33 @@ rules:
   slug: neso-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 13.2
+      score: 26.1
+      weight: 0.15
+    base: 44.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 53.5
+    artifact_dirs: 39
+    catalog_earned: 65.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
-    access_clarity: 21.1
-    contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 44.6
-    discoverability: 67.0
-    operational_transparency: 44.7
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 55.0
+    developer_ergonomics: 43.6
+    discoverability: 67.9
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,8 +392,9 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.5
+  previous_composite: 47.6
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -280,9 +408,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -291,24 +419,24 @@ score:
 screenshot: https://apis.io/screenshots/neso/neso-2026-08-07T184913.png
 security:
 - kind: authentication
-  name: Neso Authentication
+  name: National Energy System Operator (NESO) Authentication
   slug: neso-authentication
-  summary_line: none · 0 schemes
+  summary_line: none · 1 scheme
 - kind: domain-security
-  name: Neso Domain Security
+  name: National Energy System Operator (NESO) Domain Security
   slug: neso-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Neso Vulnerability Disclosure
+  name: National Energy System Operator (NESO) Vulnerability Disclosure
   slug: neso-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4
 skills:
 - name: Read and forecast GB carbon intensity
   slug: neso-carbon-intensity-forecast
-- name: Run SQL analytics against a NESO data file
+- name: run-sql-analytics-against-a-neso-data-file
   slug: neso-datastore-sql-analytics
-- name: Find and query a NESO Data Portal dataset
+- name: find-and-query-a-neso-data-portal-dataset
   slug: neso-find-and-query-a-dataset
 - name: Get regional GB carbon intensity by postcode or DNO region
   slug: neso-regional-carbon-by-location

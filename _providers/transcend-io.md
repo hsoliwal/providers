@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL API and Developer Tools wrapper for non-personal data tasks such as creating data silos, account management, and other configuration operations on the Transcend platform.
@@ -132,7 +142,7 @@ common:
   url: finops/transcend-io-finops.yml
 - group: other
   href: https://artifacts.apis.io/transcend-io/capabilities/transcend-io-capability-edges.yml
-  title: ''
+  title: Transcend Business Capability Map
   type: CapabilityMap
   url: capabilities/transcend-io-capability-edges.yml
 - group: operate
@@ -250,6 +260,11 @@ common:
   title: ''
   type: Customers
   url: https://transcend.io/customers
+- group: other
+  href: https://artifacts.apis.io/transcend-io/compliance/transcend-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/transcend-io-compliance.yml
 created: '2026-05-23'
 description: Transcend is a privacy and data permissioning platform that helps enterprises decide in real time whether customer data can be used for a given purpose. The platform spans data discovery and inventory, data subject request automation, consent and preference management, privacy assessments, and an AI governance layer that enforces policies at the source. Transcend's Sombra security gateway runs inside customer environments so Transcend itself never accesses customer data or API keys. Developers integrate via a REST API documented with OpenAPI, a GraphQL API for non-personal data and configuration tasks, an official CLI distributed on npm, and a transcend.yml configuration file that lets teams manage their data map as code. The platform serves AI, consumer, healthcare, fintech, media, and B2B enterprises.
 examples:
@@ -280,7 +295,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Transcend Io Finops
+  name: Transcend Finops
   primary_unit: ''
   service_category: ''
   slug: transcend-io-finops
@@ -320,21 +335,21 @@ modified: '2026-09-16'
 name: Transcend
 nav: Providers
 network: true
-overview: 'Transcend publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consent API, Custom Integration API, Data Subject Request API, and 8 more. Tagged areas include Transcend, Privacy, Data Governance, Consent, and Preference Management.
+overview: 'Transcend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Consent API, Custom Integration API, Data Subject Request API, and 8 more. Tagged areas include Transcend, Privacy, Data Governance, Consent, and Preference Management.
 
 
   The Transcend catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Transcend''s developer surface includes documentation, status page, signup flow, CLI, tooling, code examples, engineering blog, and 25 more developer resources.'
+  Transcend''s developer surface includes documentation, status page, signup flow, CLI, tooling, code examples, engineering blog, and 26 more developer resources.'
 plans:
-- name: Transcend Io Plans Pricing
+- name: Transcend Plans Pricing
   plan_count: 0
   slug: transcend-io-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Transcend Io Rate Limits
+  name: Transcend Rate Limits
   slug: transcend-io-rate-limits
 rules:
 - authorship: generated
@@ -362,23 +377,40 @@ rules:
   slug: transcend-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.69
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 61.0
+    artifact_dirs: 27
+    catalog_earned: 56.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 31.6
-    contract_governance: 27.3
-    contract_quality: 60.3
-    developer_ergonomics: 26.2
-    discoverability: 65.2
-    operational_transparency: 28.9
-  previous_composite: 42.7
+    access_clarity: 29.8
+    contract_governance: 13.6
+    contract_quality: 62.2
+    developer_ergonomics: 27.9
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 41.5
   provenance:
     contracts:
       callable: 100.0
@@ -390,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -400,15 +432,15 @@ score:
 screenshot: https://apis.io/screenshots/transcend-io/transcend-io-2026-06-20T195548.png
 security:
 - kind: domain-security
-  name: Transcend Io Domain Security
+  name: Transcend Domain Security
   slug: transcend-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Transcend Io Vulnerability Disclosure
+  name: Transcend Vulnerability Disclosure
   slug: transcend-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Transcend Io Trust Center
+  name: Transcend Trust Center
   slug: transcend-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: transcend-io

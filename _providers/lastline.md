@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Web API for submitting files (PE, PDF, Office documents, Flash, Java applets, Android applications, archives) and URLs to the Lastline analysis cloud for high-resolution behavioral malware analysis, t
@@ -45,8 +55,18 @@ apis:
   slug: analyst-api
 artifact_total: 3
 common:
-- group: other
+- group: operate
+  href: https://artifacts.apis.io/lastline/lifecycle/lastline-lifecycle.yml
   title: ''
+  type: Deprecation
+  url: lifecycle/lastline-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/lastline/hosts/lastline-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lastline-hosts.yml
+- group: other
+  title: VMware
   type: ParentCompany
   url: https://apis.io/providers/vmware/
 - group: company
@@ -108,11 +128,18 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lastline-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/lastline/llms/lastline-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/lastline-llms.txt
+coverage:
+  checked: '2026-11-25'
+  detail: The surviving Lastline Analyst API reference on analysis.lastline.com is Sphinx HTML describing client functions (get_completed, get_result) with no OpenAPI or METHOD+path listing, and lastline.com itself no longer answers after the VMware/Broadcom acquisition.
+  evidence:
+  - status: 200
+    url: https://analysis.lastline.com/analysis/api-docs/html/api.html
+  - status: 404
+    url: https://analysis.lastline.com/openapi.json
+  - status: 404
+    url: https://analysis.lastline.com/llms.txt
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Lastline was a Santa Barbara, California cybersecurity company founded in 2011, building high-resolution malware analysis and network detection and response (NDR) technology based on full-system emulation sandboxing. Its developer-facing surface is the Lastline Analyst API (marketed in the company's earliest years as the Previct Analyst API), an asynchronous web API for submitting files and URLs to the Lastline analysis cloud and retrieving detailed behavioral analysis reports, indicators of compromise and analysis artifacts. Lastline was acquired by VMware in 2020 and the technology was folded into VMware NSX Network Detection and Response; VMware was subsequently acquired by Broadcom. The lastline.com marketing site is retired and no longer answers HTTP, but the customer portal at user.lastline.com is live and branded "NSX - Network Detection and Response" behind a Broadcom Inc. TLS certificate, and the full Analyst API reference plus its first-party Python client downloads
   remain served. This profile captures that surviving API surface from the live first-party documentation, together with probes recording what is no longer published.
@@ -125,26 +152,37 @@ network: true
 overview: 'Lastline is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Malware Analysis, Sandboxing, and Threat Intelligence.
 
 
-  Lastline''s developer surface includes developer portal, changelog, CLI, documentation, API reference, getting-started guide, support, and 8 more developer resources.'
+  Lastline''s developer surface includes developer portal, changelog, CLI, documentation, API reference, getting-started guide, support, and 9 more developer resources.'
 random_paper: 20
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 24.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.55
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 67.4
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 21.4
   previous_composite: 23.5
   provenance:
     conformance: derived
@@ -153,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

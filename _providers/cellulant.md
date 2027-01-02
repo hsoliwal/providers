@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,36 +9,47 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -52,31 +63,67 @@ apis:
   baseurl_source: spec
   description: Acknowledge successful or partial payments back to the platform.
   name: Cellulant Acknowledgement API
+  phrasing_intents:
+  - id: acknowledgePayment
+    intent: Acknowledge a checkout transaction
+    question: How do I tell Tingg the checkout transaction was delivered?
+  phrasing_ops: 1
   slug: cellulant-acknowledgement-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: OAuth 2.0 access token issuance for Tingg API calls.
   name: Cellulant Authentication API
+  phrasing_intents:
+  - id: requestAccessToken
+    intent: Get an access token for Tingg API calls
+    question: How do I get a bearer token to call the Tingg API?
+  phrasing_ops: 1
   slug: cellulant-authentication-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Host-to-host checkout flow for merchant-controlled UX.
   name: Cellulant Custom Checkout API
+  phrasing_intents:
+  - id: initiateCustomCheckout
+    intent: Start a host-to-host checkout
+    question: How do I collect a mobile money payment through my own checkout form?
+  - id: initiateChargeRequest
+    intent: Push a charge for an initiated checkout
+    question: How do I send the USSD prompt for a customer after the checkout form?
+  - id: queryRequestStatus
+    intent: Check a checkout or charge request
+    question: Has the customer paid for the checkout I started?
+  phrasing_ops: 3
   slug: cellulant-custom-checkout-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Outbound SMS notifications and OTPs.
   name: Cellulant Engagement API
+  phrasing_intents:
+  - id: sendEngagement
+    intent: Send an SMS notification
+    question: How do I send a one-time password to a customer by SMS?
+  phrasing_ops: 1
   slug: cellulant-engagement-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Create hosted checkout sessions returning short and long URLs.
   name: Cellulant Express Checkout API
+  phrasing_intents:
+  - id: createExpressCheckout
+    intent: Create a hosted checkout session
+    question: How do I collect a payment from a customer in Kenya through a hosted checkout?
+  phrasing_ops: 1
   slug: cellulant-express-checkout-api
 - baseURL: https://api.tingg.africa
   baseurl_source: spec
   description: Post payouts, queries, validations, balances, and refunds.
   name: Cellulant Payments API
+  phrasing_intents:
+  - id: postPayment
+    intent: Send a payment to a mobile money wallet or bank account
+    question: How do I pay a customer's mobile money wallet with a single global call?
+  phrasing_ops: 1
   slug: cellulant-payments-api
 arazzos:
 - description: Initiate a custom checkout, send the customer an OTP by SMS, then push the charge request.
@@ -148,6 +195,66 @@ collections:
   name: Cellulant Tingg Payouts API
   slug: open-cellulant-payouts-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cellulant/rules/cellulant-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cellulant-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/rules/cellulant-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cellulant-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/data-model/cellulant-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cellulant-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/cellulant/sandbox/cellulant-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/cellulant-sandbox.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/errors/cellulant-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/cellulant-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/errors/cellulant-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cellulant-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cellulant/conformance/cellulant-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cellulant-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cellulant/hosts/cellulant-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cellulant-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/integrations/cellulant-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cellulant-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cellulant/vendors/cellulant-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cellulant-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cellulant/packages/cellulant-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cellulant-packages.yml
+- group: other
+  href: https://artifacts.apis.io/cellulant/capabilities/cellulant-capability-edges.yml
+  title: Cellulant Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cellulant-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -177,52 +284,52 @@ common:
   url: https://www.postman.com/kinlaneapi/cellulant/overview
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-charge-with-otp-notification-workflow.yml
-  title: ''
+  title: Cellulant Charge with OTP Notification
   type: Arazzo
   url: arazzo/cellulant-charge-with-otp-notification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-check-balance-and-payout-workflow.yml
-  title: ''
+  title: Cellulant Check Balance and Payout
   type: Arazzo
   url: arazzo/cellulant-check-balance-and-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-checkout-poll-and-acknowledge-workflow.yml
-  title: ''
+  title: Cellulant Checkout, Poll, and Acknowledge
   type: Arazzo
   url: arazzo/cellulant-checkout-poll-and-acknowledge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-checkout-with-sms-notification-workflow.yml
-  title: ''
+  title: Cellulant Checkout with SMS Notification
   type: Arazzo
   url: arazzo/cellulant-checkout-with-sms-notification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-custom-checkout-charge-and-poll-workflow.yml
-  title: ''
+  title: Cellulant Custom Checkout, Charge, and Poll
   type: Arazzo
   url: arazzo/cellulant-custom-checkout-charge-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-express-checkout-and-poll-status-workflow.yml
-  title: ''
+  title: Cellulant Express Checkout and Poll Status
   type: Arazzo
   url: arazzo/cellulant-express-checkout-and-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-get-bill-and-pay-workflow.yml
-  title: ''
+  title: Cellulant Get Bill and Pay
   type: Arazzo
   url: arazzo/cellulant-get-bill-and-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-payout-query-and-refund-workflow.yml
-  title: ''
+  title: Cellulant Payout, Query, and Refund
   type: Arazzo
   url: arazzo/cellulant-payout-query-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-post-payout-and-query-status-workflow.yml
-  title: ''
+  title: Cellulant Post Payout and Query Status
   type: Arazzo
   url: arazzo/cellulant-post-payout-and-query-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-validate-and-post-payout-workflow.yml
-  title: ''
+  title: Cellulant Validate and Post Payout
   type: Arazzo
   url: arazzo/cellulant-validate-and-post-payout-workflow.yml
 - group: company
@@ -302,65 +409,57 @@ common:
   type: GitHubOrganization
   url: https://github.com/CellulantCorp
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://packagist.org/packages/tingg/checkout
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://pypi.org/project/Tingg/
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://www.npmjs.com/package/@tingg-sdk/checkout
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://www.nuget.org/packages/Tingg.Checkout.Net
 - group: build
-  title: ''
+  title: JavaScript Checkout Library
   type: SDKs
   url: https://cdn.cellulant.africa/js/tingg-checkout-library.js
 - group: build
-  title: ''
+  title: Express Checkout PHP Client (source)
   type: SDKs
   url: https://github.com/CellulantCorp/Express-Checkout-PHP-Client
 - group: build
-  title: ''
+  title: Express Checkout Python (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-python
 - group: build
-  title: ''
+  title: Express Checkout Node.js (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-nodejs
 - group: build
-  title: ''
+  title: Express Checkout C# (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-c-sharp
 - group: build
-  title: ''
+  title: Tingg WooCommerce Payment Gateway
   type: Plugin
   url: https://github.com/CellulantCorp/cellulant-tingg-payment-gateway
 - group: build
-  title: ''
+  title: Tingg WordPress Plugin (WordPress.org)
   type: Plugin
   url: https://wordpress.org/plugins/cellulant-tingg-checkout/
 - group: build
-  title: ''
+  title: Mula WordPress Plugin
   type: Plugin
   url: https://github.com/CellulantCorp/mula-wordpress-plugin
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/cellulant-corporation
-- group: company
-  title: ''
   type: Twitter
   url: https://twitter.com/cellulant
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@CellulantCorp
 - group: company
   title: ''
   type: Careers
@@ -440,13 +539,13 @@ modified: '2026-10-06'
 name: Cellulant
 nav: Providers
 network: true
-overview: 'Cellulant publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acknowledgement API, Authentication API, Custom Checkout API, and 3 more. Tagged areas include Payments, Mobile Money, Checkout, Payouts, and Disbursements.
+overview: 'Cellulant publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Acknowledgement API, Authentication API, Custom Checkout API, and 3 more. Tagged areas include Payments, Mobile Money, Checkout, Payouts, and Disbursements.
 
 
   The Cellulant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cellulant''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, sandbox, signup flow, and 52 more developer resources.'
+  Cellulant''s developer surface includes sandbox, engineering blog, authentication, developer portal, documentation, getting-started guide, signup flow, and 62 more developer resources.'
 plans:
 - name: Cellulant Plans Pricing
   plan_count: 1
@@ -482,22 +581,39 @@ rules:
   slug: cellulant-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 37
     catalog_earned: 69.0
     catalog_earned_first_party: 8.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
-    access_clarity: 65.8
-    contract_governance: 27.3
-    contract_quality: 62.9
-    developer_ergonomics: 57.1
-    discoverability: 63.4
-    operational_transparency: 14.5
+    access_clarity: 44.7
+    contract_governance: 31.8
+    contract_quality: 67.4
+    developer_ergonomics: 55.8
+    discoverability: 64.3
+    operational_transparency: 15.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -505,22 +621,24 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 50.6
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 16.7
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

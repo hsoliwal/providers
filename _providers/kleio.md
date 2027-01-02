@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Kleio platform API, served from api.kleio.ai behind a Google Cloud API Gateway and protected by OAuth 2.0 authorization-code + PKCE against an Auth0 tenant at auth.kleio.ai. Kleio publishes no pub
@@ -140,6 +150,21 @@ common:
   title: ''
   type: Packages
   url: packages/kleio-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/kleio/terms/kleio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kleio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kleio/privacy/kleio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kleio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kleio/eligibility/kleio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kleio-eligibility.yml
 coverage:
   checked: '2026-08-17'
   detail: Kleio runs a real OAuth-protected platform API at api.kleio.ai — its Google Cloud API Gateway serves RFC 8414 authorization-server metadata naming an Auth0 issuer and a defined dynamic client registration route — but publishes no developer portal, API reference, OpenAPI or auth guide anywhere, and kleio.ai/pricing and kleio.ai/docs both 404, so the only route to the API is the "Request a Demo" form at kleio.ai/contact.
@@ -170,12 +195,12 @@ network: true
 overview: 'Kleio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Data, Agentic Commerce, AI Agents, and Enterprise Sales.
 
 
-  Kleio''s developer surface includes engineering blog, support, authentication, and 17 more developer resources.'
+  Kleio''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
 plans:
 - name: Kleio Plans Pricing
   plan_count: 0
   slug: kleio-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Kleio Rate Limits
@@ -187,22 +212,33 @@ scopes:
   summary_line: 14 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.67
+      facet: regulatory
+      mean: 17.9
+      score: 35.7
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -211,7 +247,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 21.7
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -220,9 +256,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

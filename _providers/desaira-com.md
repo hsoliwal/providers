@@ -15,34 +15,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Desaira Com Agentic Access
+  name: DesAira Agentic Access
   operation_count: 15
   slug: desaira-com-agentic-access
   summary_line: 15 operations · 1 acting
@@ -70,6 +80,11 @@ apis:
   slug: desaira-com-videos-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/desaira-com/capabilities/desaira-com-capability-edges.yml
+  title: DesAira Business Capability Map
+  type: CapabilityMap
+  url: capabilities/desaira-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/desaira-com/agentic-access/desaira-com-agentic-access.yml
   title: ''
@@ -175,6 +190,10 @@ common:
   title: ''
   type: Support
   url: https://desaira.com/contact
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://desaira.com/.well-known/agent-skills/index.json
 created: '2026-11-05'
 description: DesAira is an AI-driven adult content platform offering AI-generated porn, AI girlfriends, and explicit AI sex videos. The service provides free browsing of AI porn, hentai, and anime-style NSFW content without paywalls or apps, positioning itself as a cutting-edge AI entertainment site.
 image: https://cdn.desaira.com/branding/og.jpg?v=1788027420
@@ -205,13 +224,13 @@ modified: '2026-11-05'
 name: DesAira
 nav: Providers
 network: true
-overview: 'DesAira publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Tags API, Users API, and 1 more. Tagged areas include Adult, Artificial Intelligence, Pornography, Video, and Platform.
+overview: 'DesAira publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agents API, Tags API, Users API, and 1 more. Tagged areas include Adult, Artificial Intelligence, Pornography, Video, and Platform.
 
 
   The DesAira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DesAira''s developer surface includes authentication, support, and 20 more developer resources.'
+  DesAira''s developer surface includes authentication, support, and 22 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -228,21 +247,46 @@ rules:
   slug: desaira-com-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 56.6
-    developer_ergonomics: 16.7
-    discoverability: 65.0
-    operational_transparency: 10.5
+    contract_quality: 63.6
+    developer_ergonomics: 22.6
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,24 +301,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Desaira Com Authentication
+  name: DesAira Authentication
   slug: desaira-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Desaira Com Domain Security
+  name: DesAira Domain Security
   slug: desaira-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Desaira Com Vulnerability Disclosure
+  name: DesAira Vulnerability Disclosure
   slug: desaira-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: desaira-com

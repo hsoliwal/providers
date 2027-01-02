@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Otter.ai REST API enables Enterprise customers to programmatically upload audio and video files for transcription, retrieve speaker-identified transcripts, receive webhook notifications when speec
@@ -115,7 +125,7 @@ description: Otter.ai is an AI-powered meeting transcription and conversational 
 finops:
 - has_sources: false
   method: generated
-  name: Otter Ai Finops
+  name: Otter.ai Finops
   primary_unit: ''
   service_category: ''
   slug: otter-ai-finops
@@ -143,17 +153,28 @@ overview: 'Otter.ai is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   Otter.ai''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Otter Ai Plans Pricing
+- name: Otter.ai Plans Pricing
   plan_count: 4
   slug: otter-ai-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 9
-  name: Otter Ai Rate Limits
+  name: Otter.ai Rate Limits
   slug: otter-ai-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 17.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.61
   coverage:
     artifact_dirs: 12
     catalog_earned: 51.0
@@ -161,15 +182,15 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 10.7
-    developer_ergonomics: 2.4
-    discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 18.9
+    contract_quality: 12.7
+    developer_ergonomics: 0.0
+    discoverability: 75.0
+    operational_transparency: 31.0
+  previous_composite: 16.4
   provenance:
     mcp: first-party
   regulatory:
@@ -177,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/otter-ai/otter-ai-2026-06-20T191223.png
 security:
 - kind: domain-security
-  name: Otter Ai Domain Security
+  name: Otter.ai Domain Security
   slug: otter-ai-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Otter Ai Trust Center
+  name: Otter.ai Trust Center
   slug: otter-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: otter-ai

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Stockholm University operates its own Shibboleth Identity Provider and publishes its SAML 2.0 entity metadata anonymously on its registrable domain. The document declares entityID https://idp.it.su.se
@@ -141,6 +151,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/stockholm/privacy/stockholm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stockholm-privacy-policy.yml
 coverage:
   checked: '2026-08-30'
   detail: 'Stockholm University publishes no public, documented API of its own, and this profile now says so. The operator axis is the entire finding. Everything the June 2026 pass credited to SU — eleven per-tag OpenAPIs titled "Figshare altmetric ... API", all with servers[0] https://api.figshare.com/v2 and info.contact "Figshare Support" — was one vendor contract that twelve other institutions in this cohort also ship. Those 48 files (10 refined specs, the pristine Figshare source in openapi/_original, the refine report, 3 JSON Schemas, 2 JSON Structures, 2 examples, a JSON-LD context, 2 rulesets, a vocabulary, scopes, an authentication summary, an agentic-access card, a capability map and 21 collection files) have been removed file by file with git rm. Two tenant relationships were kept rather than deleted, because they are real institutional facts: the DiVA OAI-PMH endpoint (operated by the DiVA consortium at Uppsala University Library) and su.figshare.com. Two institution-operated
@@ -203,7 +218,7 @@ description: 'Stockholm University (Stockholms universitet) is a public research
 finops:
 - has_sources: true
   method: generated
-  name: Stockholm Finops
+  name: Stockholm University Finops
   primary_unit: ''
   service_category: Education
   slug: stockholm-finops
@@ -217,34 +232,45 @@ network: true
 overview: 'Stockholm University is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Research, and Research Data.
 
 
-  Stockholm University''s developer surface includes engineering blog, support, and 18 more developer resources.'
+  Stockholm University''s developer surface includes engineering blog, support, and 19 more developer resources.'
 plans:
-- name: Stockholm Plans Pricing
+- name: Stockholm University Plans Pricing
   plan_count: 2
   slug: stockholm-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Stockholm Rate Limits
+  name: Stockholm University Rate Limits
   slug: stockholm-rate-limits
 score:
   band: emerging
-  composite: 17.5
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.5
+      facet: regulatory
+      mean: 18.4
+      score: 21.7
+      weight: 0.15
+    base: 17.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.07
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 4.4
-    developer_ergonomics: 16.7
+    contract_quality: 5.2
+    developer_ergonomics: 16.3
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,7 +279,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 17.5
+  previous_composite: 17.9
   provenance:
     conformance: first-party
   regulatory:
@@ -261,9 +287,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -272,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/stockholm/stockholm-2026-06-20T194559.png
 security:
 - kind: domain-security
-  name: Stockholm Domain Security
+  name: Stockholm University Domain Security
   slug: stockholm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Stockholm Vulnerability Disclosure
+  name: Stockholm University Vulnerability Disclosure
   slug: stockholm-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: stockholm

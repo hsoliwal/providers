@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Business REST APIs over the GRC Foundation object model — Area of Compliance, Asset, Asset Class, Control, Evidence, Exception, Financial Accounts, Function, Framework/Model Reference, Objectives, Pro
@@ -200,6 +210,16 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/metricstream-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/metricstream/privacy/metricstream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metricstream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metricstream/compliance/metricstream-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metricstream-compliance.yml
 created: '2026-08-25'
 description: MetricStream is a San Jose, California based enterprise software company and a market leader in integrated Governance, Risk, and Compliance (GRC) management, serving large regulated organizations across banking and financial services, insurance, healthcare, life sciences, energy, utilities, telecom, technology and manufacturing. Its AI-first Connected GRC platform unifies enterprise and operational risk, regulatory and corporate compliance, policy and document management, internal audit and SOX, IT and cyber risk, third-party and vendor risk, operational resilience and business continuity, ESG, and case and incident management on one data core. MetricStream publishes a public API developer portal describing its Business REST APIs — a family of OpenAPI-derived REST modules covering GRC Foundation objects, Issues, Loss Event Management, Metrics, Risk Assessments, Regulatory Engagements, Surveys and Self Assessment & Testing — that customers, partners and internal developers use
   to move GRC data in and out of a MetricStream instance over HTTPS.
@@ -212,35 +232,46 @@ network: true
 overview: 'MetricStream is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Governance, Risk Management, Compliance, and GRC.
 
 
-  MetricStream''s developer surface includes pricing, API reference, documentation, engineering blog, support, signup flow, changelog, and 22 more developer resources.'
+  MetricStream''s developer surface includes pricing, API reference, documentation, engineering blog, support, signup flow, changelog, and 24 more developer resources.'
 plans:
-- name: Metricstream Plans Pricing
+- name: MetricStream Plans Pricing
   plan_count: 0
   slug: metricstream-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Metricstream Rate Limits
+  name: MetricStream Rate Limits
   slug: metricstream-rate-limits
 score:
   band: thin
-  composite: 34.3
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 15.1
+      score: 22.2
+      weight: 0.15
+    base: 33.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.44
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.7
   facets:
-    access_clarity: 55.3
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.3
-    discoverability: 79.5
-    operational_transparency: 26.3
-  previous_composite: 35.5
+    developer_ergonomics: 41.3
+    discoverability: 80.4
+    operational_transparency: 26.2
+  previous_composite: 33.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -254,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -265,19 +296,19 @@ score:
 screenshot: https://apis.io/screenshots/metricstream/metricstream-2026-09-02T150529.png
 security:
 - kind: authentication
-  name: Metricstream Authentication
+  name: MetricStream Authentication
   slug: metricstream-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Metricstream Domain Security
+  name: MetricStream Domain Security
   slug: metricstream-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Metricstream Vulnerability Disclosure
+  name: MetricStream Vulnerability Disclosure
   slug: metricstream-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Metricstream Trust Center
+  name: MetricStream Trust Center
   slug: metricstream-trust-center
   summary_line: PCI DSS, HIPAA, GDPR
 skill_count: 4

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -63,6 +73,7 @@ apis:
   slug: quandoo-customers-api
 - baseURL: https://public-api.prod.quandoo.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Merchants API from Quandoo — 5 operation(s) for merchants.
   name: Quandoo Merchants API
   slug: quandoo-merchants-api
@@ -166,7 +177,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/quandoo/capabilities/quandoo-capability-edges.yml
-  title: ''
+  title: Quandoo Business Capability Map
   type: CapabilityMap
   url: capabilities/quandoo-capability-edges.yml
 - group: build
@@ -251,6 +262,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://restaurants.quandoo.com/en-gb/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/quandoo/terms/quandoo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quandoo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quandoo/eligibility/quandoo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quandoo-eligibility.yml
 created: '2026-06-02'
 description: 'Quandoo is a restaurant reservations marketplace that connects diners with thousands of restaurants and gives merchants table, reservation, and reputation management tooling. Quandoo publishes the Public Partner API, a multi-purpose REST API (host public-api.prod.quandoo.com, authenticated with the X-Quandoo-AuthToken header) that lets partners check merchant availability, search merchants, read merchant reservation and enquiry settings, create and manage reservations and reservation enquiries, manage customers and reviews, handle reservation tags, and validate phone numbers. Reservation and enquiry creation is idempotent via agent-supplied unique identifiers, and returns HTTP 409 when a slot is no longer bookable. Quandoo offers widget, portal, discovery-widget, and direct integration paths plus an interactive API explorer. Note: Quandoo announced in March 2026 that it will wind down operations, with new bookings ending 30 September 2026; this profile documents the still-live
   Public Partner API as published.'
@@ -831,18 +852,18 @@ modified: '2026-06-03'
 name: Quandoo
 nav: Providers
 network: true
-overview: 'Quandoo publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availabilities API, Customers API, Merchants API, and 7 more. Tagged areas include Restaurant, Reservations, Booking, Availability, and Merchants.
+overview: 'Quandoo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Availabilities API, Customers API, Merchants API, and 7 more. Tagged areas include Restaurant, Reservations, Booking, Availability, and Merchants.
 
 
   The Quandoo catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Quandoo''s developer surface includes authentication, documentation, API reference, support, pricing, and 14 more developer resources.'
+  Quandoo''s developer surface includes authentication, documentation, API reference, support, pricing, and 16 more developer resources.'
 plans:
 - name: Quandoo Plans Pricing
   plan_count: 3
   slug: quandoo-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Quandoo Rate Limits
@@ -884,27 +905,44 @@ rules:
   slug: quandoo-spectral-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 19.5
+      score: 24.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 71.7
-    developer_ergonomics: 46.4
+    contract_quality: 81.8
+    developer_ergonomics: 45.3
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 43.9
+    operational_transparency: 19.0
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 10
@@ -913,9 +951,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -929,7 +967,7 @@ security:
 - kind: domain-security
   name: Quandoo Domain Security
   slug: quandoo-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
   name: Quandoo Vulnerability Disclosure
   slug: quandoo-vulnerability-disclosure

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.6
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -51,11 +61,13 @@ api_count: 1
 apis:
 - baseURL: https://api.mem.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The CoreApi__service-info API from Mem — 1 operation(s) for coreapi__service-info.
   name: Mem CoreApi__service-info API
   slug: mem-coreapi-service-info-api
 - baseURL: https://api.mem.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The external API from Mem — 53 operation(s) for external.
   name: Mem External API
   slug: mem-external-api
@@ -227,6 +239,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/mem/compliance/mem-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mem-compliance.yml
 created: '2026-07-17'
 description: Mem is an AI-native note-taking and knowledge workspace that captures notes, meetings, and ideas and keeps them instantly searchable and discoverable. It pairs a Workspace (notes, collections, projects, calendar, meeting transcription) with an Agent that tracks priorities and surfaces timely reminders. Mem exposes a REST API (the Mem Public Client API at https://api.mem.ai) for creating, reading, searching, and organizing notes and collections, plus semantic search, attachments, audio recordings, calendar, sessions, and tasks. It also ships an official hosted Model Context Protocol (MCP) server so AI tools like Claude, ChatGPT, and CLI agents can work with a user's Mem knowledge natively over OAuth. Mem is backed by a16z.
 image: https://storage.googleapis.com/mem-public-assets/sq-f.jpg
@@ -239,14 +256,14 @@ modified: '2026-07-20'
 name: Mem
 nav: Providers
 network: true
-overview: 'Mem publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: CoreApi__service-info API and External API. Tagged areas include Company, Notes, Knowledge Management, Productivity, and Artificial Intelligence.
+overview: 'Mem publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: CoreApi__service-info API and External API. Tagged areas include Company, Notes, Knowledge Management, Productivity, and Artificial Intelligence.
 
 
   The Mem catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mem''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
-random_paper: 7
+  Mem''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
+random_paper: 39
 rate_limits:
 - limit_count: 4
   name: Mem Rate Limits
@@ -271,9 +288,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 44.2
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 15.1
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.55
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -281,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 44.1
-    developer_ergonomics: 58.9
+    contract_quality: 54.0
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 44.2
+    operational_transparency: 47.6
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -319,7 +353,7 @@ security:
 - kind: domain-security
   name: Mem Domain Security
   slug: mem-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Capture a note and file it into a collection

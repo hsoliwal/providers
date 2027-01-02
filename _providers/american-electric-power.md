@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: American Electric Power operates an Azure API Management instance (apim-aep-prod-use2-001) fronted by the "AEP API Management" developer portal at developer.aep.com and the gateway host api.aep.com. T
@@ -69,35 +79,35 @@ common:
   type: Website
   url: https://www.aep.com
 - group: company
-  title: ''
+  title: About AEP
   type: About
   url: https://www.aep.com/about/
 - group: start
-  title: ''
+  title: AEP API Management developer portal
   type: DeveloperPortal
   url: https://developer.aep.com/
 - group: start
-  title: ''
+  title: Developer portal sign up
   type: SignUp
   url: https://developer.aep.com/signup
 - group: start
-  title: ''
+  title: Developer portal sign in
   type: Login
   url: https://developer.aep.com/signin
 - group: operate
-  title: ''
+  title: Contact AEP
   type: Support
   url: https://www.aep.com/contact/
 - group: company
-  title: ''
+  title: AEP News
   type: Blog
   url: https://www.aep.com/news/
 - group: commercial
-  title: ''
+  title: Terms & Conditions
   type: TermsOfService
   url: https://www.aep.com/terms/
 - group: commercial
-  title: ''
+  title: Privacy Notice
   type: PrivacyPolicy
   url: https://www.aep.com/privacy/
 - group: agent
@@ -105,6 +115,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/american-electric-power-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/american-electric-power/terms/american-electric-power-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-electric-power-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-electric-power/privacy/american-electric-power-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/american-electric-power-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-electric-power/data-license/american-electric-power-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-electric-power-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: AEP runs a live Azure API Management program — portal at developer.aep.com, gateway at api.aep.com — but its anonymous catalog call GET /developer/apis?api-version=2022-04-01-preview returns an empty {"value":[]} list, so every API, operation and specification is invisible until a developer-portal account is created and approved.
@@ -154,7 +179,7 @@ network: true
 overview: 'American Electric Power is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Electric Utility, Power, Electricity, and Transmission.
 
 
-  American Electric Power''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
+  American Electric Power''s developer surface includes signup flow, support, engineering blog, and 14 more developer resources.'
 plans:
 - name: American Electric Power Plans Pricing
   plan_count: 0
@@ -175,27 +200,38 @@ press:
 - date: ''
   title: AEP Receives U.S. Department of Energy Loan Guarantee ...
   url: https://www.aep.com/news/stories/view/10501/
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: American Electric Power Rate Limits
   slug: american-electric-power-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 13.2
+      score: 8.1
+      weight: 0.15
+    base: 18.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.48
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -203,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.2
+  previous_composite: 17.3
   provenance:
     mcp: derived
   regulatory:
@@ -211,9 +247,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

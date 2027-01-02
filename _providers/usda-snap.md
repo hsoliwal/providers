@@ -20,30 +20,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Usda Snap Agentic Access
+  name: USDA SNAP Retailer Locator Agentic Access
   operation_count: 3
   slug: usda-snap-agentic-access
   summary_line: 3 operations
@@ -108,17 +118,17 @@ modified: '2026-07-03'
 name: USDA SNAP Retailer Locator
 nav: Providers
 network: true
-overview: 'USDA SNAP Retailer Locator publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Retailers API and Service API. Tagged areas include SNAP, USDA, Food and Nutrition Administration, FNA, and FNS.
+overview: 'USDA SNAP Retailer Locator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Retailers API and Service API. Tagged areas include SNAP, USDA, Food and Nutrition Administration, FNA, and FNS.
 
 
   The USDA SNAP Retailer Locator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   USDA SNAP Retailer Locator''s developer surface includes documentation and 5 more developer resources.'
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 3
-  name: Usda Snap Rate Limits
+  name: USDA SNAP Retailer Locator Rate Limits
   slug: usda-snap-rate-limits
 rules:
 - authorship: generated
@@ -135,23 +145,34 @@ rules:
   slug: usda-snap-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.16
+      facet: regulatory
+      mean: 13.3
+      score: 5.6
+      weight: 0.15
+    base: 24.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.77
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 43.5
-    developer_ergonomics: 16.7
+    contract_quality: 50.0
+    developer_ergonomics: 16.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 22.4
+    operational_transparency: 7.1
+  previous_composite: 22.9
   provenance:
     agentic_access: derived
     contracts:
@@ -164,9 +185,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +196,7 @@ score:
 screenshot: https://apis.io/screenshots/usda-snap/usda-snap-2026-09-02T165228.png
 security:
 - kind: domain-security
-  name: Usda Snap Domain Security
+  name: USDA SNAP Retailer Locator Domain Security
   slug: usda-snap-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: usda-snap

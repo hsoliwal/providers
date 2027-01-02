@@ -11,36 +11,51 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/supernova/mcp/supernova-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/supernova-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -156,6 +171,44 @@ common:
   title: ''
   type: DomainSecurity
   url: security/supernova-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/supernova/terms/supernova-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supernova-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supernova/privacy/supernova-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supernova-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supernova/compliance/supernova-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/supernova-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/supernova/eligibility/supernova-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supernova-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/supernova/ai-preferences/supernova-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/supernova-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/supernova/data-license/supernova-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supernova-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/supernova-studio/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/supernova-studio/agent-skills
 created: '2026-07-17'
 description: Supernova is an AI-powered platform for product teams that unifies design system management, documentation, code automation, and collaborative prototyping around a single source of truth for design tokens, components, and brand. Its "Context Intelligence" layer feeds AI coding and design agents scoped, governed context via Model Context Protocol (MCP) endpoints, while an official JS/TS SDK, a command-line interface, and an exporter framework let engineering teams automate design-to-code pipelines. Supernova is backed by EQT Ventures and serves enterprise teams with SOC 2, ISO 27001, GDPR, CCPA, and SSO/SCIM support.
 image: https://www.supernova.io/favicon.svg
@@ -171,27 +224,38 @@ network: true
 overview: 'Supernova is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design Tech, Design Systems, Design Tokens, and Documentation.
 
 
-  Supernova''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, CLI, and 19 more developer resources.'
-random_paper: 11
+  Supernova''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, CLI, and 28 more developer resources.'
+random_paper: 35
 score:
   band: thin
-  composite: 31.6
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    base: 32.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.09
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 5.3
-    developer_ergonomics: 40.5
-    discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 31.6
+    contract_quality: 6.3
+    developer_ergonomics: 41.9
+    discoverability: 58.3
+    operational_transparency: 33.3
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -207,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

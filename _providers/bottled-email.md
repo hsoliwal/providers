@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for sending transactional email, managing contacts and campaigns.
@@ -49,6 +59,11 @@ apis:
   slug: bottled-email-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/bottled-email/capabilities/bottled-email-capability-edges.yml
+  title: Bottled Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bottled-email-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/bottled-email/plans/bottled-email-plans-pricing.yml
   title: ''
@@ -151,6 +166,16 @@ common:
   title: ''
   type: Website
   url: https://bottled.email/
+- group: commercial
+  href: https://artifacts.apis.io/bottled-email/terms/bottled-email-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bottled-email-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bottled-email/privacy/bottled-email-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bottled-email-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: API documentation is rendered via a JavaScript SPA, preventing machine‑readable spec discovery.
@@ -197,12 +222,12 @@ overview: 'Bottled is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Bottled catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bottled''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 17 more developer resources.'
+  Bottled''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 20 more developer resources.'
 plans:
-- name: Bottled Email Plans Pricing
+- name: Bottled Plans Pricing
   plan_count: 3
   slug: bottled-email-plans-pricing
-random_paper: 19
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -218,21 +243,40 @@ rules:
   slug: bottled-email-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 36.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.95
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 22.7
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 5.3
+    contract_quality: 25.2
+    developer_ergonomics: 34.9
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.9
   provenance:
     conformance: derived
     contracts:
@@ -246,24 +290,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bottled Email Authentication
+  name: Bottled Authentication
   slug: bottled-email-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bottled Email Domain Security
+  name: Bottled Domain Security
   slug: bottled-email-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bottled Email Vulnerability Disclosure
+  name: Bottled Vulnerability Disclosure
   slug: bottled-email-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bottled-email
@@ -273,6 +318,6 @@ tags:
 - Software-as-a-Service
 - Cloud
 - Productivity
-- CustomDomain
+- Custom-Domain
 website: https://bottled.email/
 ---

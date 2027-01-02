@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Use /.well-known/x402-listing for the complete endpoint catalog, including each resource's schema, example, use cases, freshness, and accepted payment options. This OpenAPI document describes the prim
@@ -59,7 +69,7 @@ apis:
   description: Use /.well-known/x402-listing for the complete endpoint catalog, including each resource's schema, example, use cases, freshness, price, and accepted payment options. This OpenAPI document describes t
   name: Saylor Innovations Agent API API
   slug: saylor-innovations-agent-api-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/saylorinnovations-com/rate-limits/saylorinnovations-com-rate-limits.yml
@@ -169,7 +179,7 @@ modified: '2026-10-30'
 name: saylorinnovations-com
 nav: Providers
 network: true
-overview: 'saylorinnovations-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Saylor Innovations Agent API API, and 3 more. Tagged areas include Web Development, Automation, AI Integration, Small Business, and Digital Services.
+overview: 'saylorinnovations-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Saylor Innovations Agent API API, and 3 more. Tagged areas include Web Development, Automation, AI Integration, Small Business, and Digital Services.
 
 
   The saylorinnovations-com catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,13 +187,13 @@ overview: 'saylorinnovations-com publishes 4 API contracts indexed on the [APIs.
 
   saylorinnovations-com''s developer surface includes authentication, pricing, documentation, API reference, and 16 more developer resources.'
 plans:
-- name: Saylorinnovations Com Plans Pricing
+- name: saylorinnovations-com Plans Pricing
   plan_count: 11
   slug: saylorinnovations-com-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 1
-  name: Saylorinnovations Com Rate Limits
+  name: saylorinnovations-com Rate Limits
   slug: saylorinnovations-com-rate-limits
 rules:
 - authorship: generated
@@ -198,36 +208,48 @@ rules:
     info: 1
     warn: 0
   slug: saylorinnovations-com-rules
-scopes:
-- name: Saylorinnovations Com Scopes
-  scope_count: 0
-  slug: saylorinnovations-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.0
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.62
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 20.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 38.3
     contract_governance: 19.7
-    contract_quality: 24.0
-    developer_ergonomics: 26.7
+    contract_quality: 28.6
+    developer_ergonomics: 26.0
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.9
+  previous_composite: 31.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -237,21 +259,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/saylorinnovations-com/saylorinnovations-com-2026-11-03T142744.png
 security:
 - kind: authentication
-  name: Saylorinnovations Com Authentication
+  name: saylorinnovations-com Authentication
   slug: saylorinnovations-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Saylorinnovations Com Domain Security
+  name: saylorinnovations-com Domain Security
   slug: saylorinnovations-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

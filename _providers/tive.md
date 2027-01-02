@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Tive Agentic Access
   operation_count: 15
   slug: tive-agentic-access
-  summary_line: 15 operations · 7 acting · 1 human-in-the-loop
+  summary_line: 15 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://api.tive.com/public/v3
@@ -104,7 +114,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tive/capabilities/tive-capability-edges.yml
-  title: ''
+  title: Tive Business Capability Map
   type: CapabilityMap
   url: capabilities/tive-capability-edges.yml
 - group: agent
@@ -169,7 +179,7 @@ modified: '2026-06-21'
 name: Tive
 nav: Providers
 network: true
-overview: 'Tive publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Authentication API, Devices API, and 3 more. Tagged areas include Supply Chain, Shipment Visibility, Logistics, IoT, and Trackers.
+overview: 'Tive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Alerts API, Authentication API, Devices API, and 3 more. Tagged areas include Supply Chain, Shipment Visibility, Logistics, IoT, and Trackers.
 
 
   The Tive catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,7 +190,7 @@ plans:
 - name: Tive Plans Pricing
   plan_count: 1
   slug: tive-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Tive Rate Limits
@@ -200,7 +210,24 @@ rules:
   slug: tive-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.77
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -208,15 +235,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 46.3
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.2
+    contract_quality: 51.2
+    developer_ergonomics: 30.2
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -229,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

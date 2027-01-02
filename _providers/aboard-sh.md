@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for Aboard platform as described in the documentation.
@@ -50,6 +60,11 @@ apis:
   slug: aboard-sh-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/aboard-sh/capabilities/aboard-sh-capability-edges.yml
+  title: Aboard Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aboard-sh-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/aboard-sh/rate-limits/aboard-sh-rate-limits.yml
   title: ''
@@ -162,6 +177,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aboard.sh/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aboard-sh/terms/aboard-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aboard-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aboard-sh/privacy/aboard-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aboard-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aboard-sh/eligibility/aboard-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aboard-sh-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Public documentation exists but no machine‑readable OpenAPI, GraphQL, or AsyncAPI spec is published.
@@ -208,15 +238,15 @@ overview: 'Aboard is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Aboard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aboard''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 19 more developer resources.'
+  Aboard''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 23 more developer resources.'
 plans:
-- name: Aboard Sh Plans Pricing
+- name: Aboard Plans Pricing
   plan_count: 0
   slug: aboard-sh-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 9
-  name: Aboard Sh Rate Limits
+  name: Aboard Rate Limits
   slug: aboard-sh-rate-limits
 rules:
 - authorship: generated
@@ -232,29 +262,46 @@ rules:
     warn: 1
   slug: aboard-sh-rules
 scopes:
-- name: Aboard Sh Scopes
+- name: Aboard Scopes
   scope_count: 4
   slug: aboard-sh-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 15.1
+      score: 27.1
+      weight: 0.15
+    base: 38.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.29
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.1
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 25.2
-    developer_ergonomics: 32.7
-    discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 40.1
+    contract_quality: 28.9
+    developer_ergonomics: 45.9
+    discoverability: 64.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     conformance: first-party
     contracts:
@@ -269,23 +316,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aboard-sh/aboard-sh-2026-12-08T090822.png
 security:
 - kind: authentication
-  name: Aboard Sh Authentication
+  name: Aboard Authentication
   slug: aboard-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aboard Sh Domain Security
+  name: Aboard Domain Security
   slug: aboard-sh-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: aboard-sh-skill

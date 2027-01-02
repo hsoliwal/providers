@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The OpenCTI platform exposes a full GraphQL API on the /graphql endpoint for programmatic access to cyber threat intelligence knowledge modeled on STIX 2.1. Authentication uses a per-user bearer API t
@@ -175,6 +185,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/filigran-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/filigran/terms/filigran-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/filigran-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/filigran/privacy/filigran-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/filigran-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/filigran/deprecation/filigran-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/filigran-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/filigran/eligibility/filigran-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/filigran-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/filigran/ai-preferences/filigran-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/filigran-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/filigran/data-license/filigran-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/filigran-data-license.yml
 created: '2026-07-17'
 description: Filigran is a cybersecurity company founded in 2022 that builds the eXtended Threat Management (XTM) suite of open-source and enterprise products for cyber threat intelligence, adversary simulation, and crisis management. Its flagship OpenCTI platform exposes a full GraphQL API for structuring, storing, and disseminating STIX 2.1 threat-intelligence knowledge, while OpenAEV (formerly OpenBAS) provides a RESTful API for breach-and-attack simulation and adversarial exposure validation. Filigran maintains official Python clients (pycti, pyobas), a native embedded Model Context Protocol (MCP) server, TAXII 2.1 and SSE live-stream data sharing, webhooks, and a React component / design-system library. The company is SOC 2 Type 2 and ISO/IEC 27001:2022 certified and is backed by Accel and Insight Partners.
 image: https://avatars.githubusercontent.com/u/91369524?v=4
@@ -193,27 +233,38 @@ overview: 'Filigran is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Filigran catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Filigran''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 20 more developer resources.'
+  Filigran''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 26 more developer resources.'
 random_paper: 4
 score:
   band: developing
-  composite: 46.8
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 47.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.92
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 46.8
+    operational_transparency: 50.0
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -222,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -22,30 +22,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 60.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -163,13 +173,41 @@ common:
   url: https://cogny.com/pricing
 - group: other
   href: https://artifacts.apis.io/cogny/capabilities/cogny-capability-edges.yml
-  title: ''
+  title: Cogny Business Capability Map
   type: CapabilityMap
   url: capabilities/cogny-capability-edges.yml
 - group: company
   title: ''
   type: Website
   url: https://www.cogny.com/
+- group: commercial
+  href: https://artifacts.apis.io/cogny/terms/cogny-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cogny-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cogny/privacy/cogny-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cogny-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cogny/eligibility/cogny-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cogny-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cogny/data-license/cogny-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cogny-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cognyai/claude-code-marketing-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cognyai/cogny-plugin
 - group: start
   title: ''
   type: DeveloperPortal
@@ -369,13 +407,13 @@ modified: '2026-08-13'
 name: Cogny
 nav: Providers
 network: true
-overview: 'Cogny publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reports API, Tickets API, Warehouses API, and 1 more. Tagged areas include Company, Ai Enterprise Software, Marketing, Marketing Analytics, and Marketing Automation.
+overview: 'Cogny publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Reports API, Tickets API, Warehouses API, and 1 more. Tagged areas include Company, Ai Enterprise Software, Marketing, Marketing Analytics, and Marketing Automation.
 
 
   The Cogny catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cogny''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 36 more developer resources.'
+  Cogny''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 42 more developer resources.'
 plans:
 - name: Cogny Plans Pricing
   plan_count: 5
@@ -383,7 +421,7 @@ plans:
 - name: Cogny Price Estimates
   plan_count: 0
   slug: cogny-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Cogny Rate Limits
@@ -408,22 +446,39 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.0
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.29
+      facet: regulatory
+      mean: 15.1
+      score: 43.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.92
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 55.6
-    developer_ergonomics: 85.7
+    contract_quality: 54.4
+    developer_ergonomics: 86.0
     discoverability: 75.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -432,12 +487,12 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 73.0
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -448,9 +503,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

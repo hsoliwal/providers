@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'JSON over HTTP(S) service exposed by the Geneos Gateway so third-party applications can run commands, list available commands and command targets, resolve XPath targets, snapshot a dataview, read the '
@@ -61,12 +71,32 @@ apis:
   baseurl_source: declared
   description: REST API plug-in
   name: Geneos REST API
+  phrasing_intents:
+  - id: putManagedEntityByMeSampler{sampler}(type)DataviewByDataview
+    intent: Create or update a dataview
+    question: How do I create a dataview that outputs JSON from a REST API sampler?
+  - id: deleteManagedEntityByMeSampler{sampler}(type)DataviewByDataview
+    intent: Delete a dataview
+    question: How do I delete a dataview created by a REST API sampler?
+  - id: putManagedEntityByMeSampler{sampler}(type)DataviewByDataviewRowByRow
+    intent: Create or update a row in a dataview
+    question: How do I add a row of data to a dataview from a REST API sampler?
+  - id: deleteManagedEntityByMeSampler{sampler}(type)DataviewByDataviewRowByRow
+    intent: Delete a row from a dataview
+    question: How do I delete a row from a dataview created by a REST API sampler?
+  - id: putManagedEntityByMeSampler{sampler}(type)StreamByStream
+    intent: Publish data to a Netprobe stream
+    question: How do I send messages to a Netprobe stream from a REST API sampler?
+  - id: getHealthcheck
+    intent: Check the REST API server
+    question: Is the REST API server up and accepting messages?
+  phrasing_ops: 6
   slug: geneos-rest-api-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/geneos/capabilities/geneos-capability-edges.yml
-  title: ''
+  title: Geneos Business Capability Map
   type: CapabilityMap
   url: capabilities/geneos-capability-edges.yml
 - group: other
@@ -253,6 +283,31 @@ common:
   title: ''
   type: FinOps
   url: finops/geneos-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/geneos/terms/geneos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geneos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geneos/privacy/geneos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geneos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geneos/compliance/geneos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/geneos-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/geneos/eligibility/geneos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geneos-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/geneos/data-license/geneos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geneos-data-license.yml
 created: '2024-01-15'
 description: 'Geneos is ITRS Group''s real-time monitoring and observability platform for trading systems, applications and infrastructure, deployed across investment banks, hedge funds, exchanges, telcos and government. It is customer-deployed software rather than a hosted API: Netprobes collect high-frequency telemetry at the edge, Gateways aggregate and rule over it, and each tier exposes its own programmable surface. The Netprobe ships a published OpenAPI 3.0 REST plug-in for pushing dataviews and streams into monitoring, an XML-RPC Instrumentation API for in-house applications to publish custom dataviews, and the Gateway exposes a JSON/Server-Sent-Events REST command service for running commands, snoozing entities, snapshotting dataviews and validating setup. ITRS also publishes first-party Go tooling (cordial, including the geneos CLI) and a Rust toolkit library on GitHub.'
 finops:
@@ -269,18 +324,18 @@ modified: '2026-09-12'
 name: Geneos
 nav: Providers
 network: true
-overview: 'Geneos publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, and 4 more. Tagged areas include APM, Capital Markets, Infrastructure, ITRS, and Monitoring.
+overview: 'Geneos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including REST API, and 4 more. Tagged areas include APM, Capital Markets, Infrastructure, ITRS, and Monitoring.
 
 
   The Geneos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Geneos'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, training material, signup flow, and 34 more developer resources.'
+  Geneos'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, training material, signup flow, and 39 more developer resources.'
 plans:
 - name: Geneos Plans Pricing
   plan_count: 0
   slug: geneos-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Geneos Rate Limits
@@ -300,23 +355,40 @@ rules:
   slug: geneos-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.67
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 41.8
-    developer_ergonomics: 80.4
+    contract_quality: 45.6
+    developer_ergonomics: 80.8
     discoverability: 64.3
-    operational_transparency: 68.4
-  previous_composite: 61.3
+    operational_transparency: 64.3
+  previous_composite: 63.3
   provenance:
     conformance: first-party
     contracts:
@@ -331,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -347,7 +419,7 @@ security:
 - kind: domain-security
   name: Geneos Domain Security
   slug: geneos-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Geneos Vulnerability Disclosure
   slug: geneos-vulnerability-disclosure

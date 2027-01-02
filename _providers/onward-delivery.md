@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Versioned (v1) REST API for Onward Delivery's final-mile logistics platform, documented on Theneo. Covers orders, draft manifests, partners, subscriptions, routes, jobs, activity ingest, events, and w
@@ -110,6 +120,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/onward-delivery-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/onward-delivery/terms/onward-delivery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onward-delivery-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onward-delivery/privacy/onward-delivery-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onward-delivery-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onward-delivery/eligibility/onward-delivery-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onward-delivery-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onward-delivery/ai-preferences/onward-delivery-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onward-delivery-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onward-delivery/data-license/onward-delivery-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onward-delivery-data-license.yml
 created: '2026-07-17'
 description: 'Onward Delivery is a Denver, Colorado final-mile logistics platform, backed by Techstars, that specializes in "big and bulky" deliveries by smart-matching shippers and brokers with a nationwide network of 1,000+ box-truck carriers to better utilize otherwise-empty truck capacity. The company operates a real developer surface: a Theneo-hosted API reference at docs.onwarddelivery.com documenting a versioned (v1) REST API at api.onwarddelivery.com, organized into demand, supply, and WMS surfaces. Documented operations cover orders (create, list, update, cancel, price, order status, and manifest submission), draft manifests (create, get, list), partners (create, get, list, update, delete), subscriptions (create, get, list, update, delete), routes, jobs, activity ingest, events, and webhook management. Shipper and carrier applications run at app.onwarddelivery.com, and the platform advertises 100+ live integrations with final-mile TMS and dispatch partners.'
 image: https://cdn.prod.website-files.com/64402c2c8413960fc3e268ed/64402c2c8413961d0ce26927_Logo-new-green.png
@@ -121,35 +156,47 @@ network: true
 overview: 'Onward Delivery is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Final Mile, Last Mile Delivery, and Freight.
 
 
-  Onward Delivery''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  Onward Delivery''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, pricing, signup flow, and 14 more developer resources.'
 random_paper: 4
 score:
-  band: thin
-  composite: 27.8
+  band: emerging
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 20.4
+      score: 12.1
+      weight: 0.15
+    base: 20.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.55
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 7.0
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 27.8
+    operational_transparency: 14.3
+  previous_composite: 19.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fred Agentic Access
+  name: FRED Agentic Access
   operation_count: 35
   slug: fred-agentic-access
   summary_line: 35 operations
@@ -61,8 +71,8 @@ apis:
   description: The underlying time-series data values, with frequency aggregation and unit transformations.
   name: FRED Observations API
   slug: fred-observations-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Regional data values for a series group across a geography.
   name: FRED Regional Data API
   slug: fred-regional-data-api
@@ -76,18 +86,18 @@ apis:
   description: Economic data series metadata, search, categorization, release linkage, tags, updates, and vintages.
   name: FRED Series API
   slug: fred-series-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Regional data values attached to a specific FRED series.
   name: FRED Series Data API
   slug: fred-series-data-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: Series-group metadata — the regional identifier and supported region types for a series.
   name: FRED Series Group API
   slug: fred-series-group-api
-- baseURL: https://api.stlouisfed.org/fred
-  baseurl_source: declared
+- baseURL: https://api.stlouisfed.org/geofred
+  baseurl_source: contract
   description: GeoJSON shape files for state, county, MSA, country, and census-tract geographies.
   name: FRED Shapes API
   slug: fred-shapes-api
@@ -101,7 +111,7 @@ apis:
   description: Faceted classification across FRED — tag listings, related tags, and tag-matched series.
   name: FRED Tags API
   slug: fred-tags-api
-artifact_total: 95
+artifact_total: 107
 collections:
 - collection_type: open
   name: FRED Maps API (GeoFRED) Categories API
@@ -140,6 +150,56 @@ collections:
   name: FRED API
   slug: open-fred
 common:
+- group: design
+  href: https://artifacts.apis.io/fred/rules/fred-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fred-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fred/rules/fred-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fred-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fred/data-model/fred-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fred-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fred/errors/fred-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fred-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fred/conformance/fred-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fred-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fred/llms/fred-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fred-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fred/hosts/fred-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fred-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fred/integrations/fred-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fred-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fred/vendors/fred-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fred-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fred/packages/fred-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fred-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -175,10 +235,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://fred.stlouisfed.org/legal/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.stlouisfed.org/privacy-notice-and-terms-of-use
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -191,10 +247,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/stlouisfed
-- group: build
-  title: ''
-  type: GitHub
-  url: https://github.com/stlouisfed
 - group: build
   title: MCP Server (stefanoamorelli)
   type: Tools
@@ -313,6 +365,34 @@ common:
   title: Example payloads directory (21 examples)
   type: Examples
   url: examples/
+- group: commercial
+  href: https://artifacts.apis.io/fred/terms/fred-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fred-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fred/eligibility/fred-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fred-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fred/ai-preferences/fred-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fred-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fred/data-license/fred-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fred-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Documentation is HTML only and no OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://fred.stlouisfed.org/docs/api/fred/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: The Federal Reserve Economic Data (FRED) API is a public web service operated by the Research Division of the Federal Reserve Bank of St. Louis. It provides programmatic access to more than 800,000 economic time series drawn from 100+ data sources (BLS, BEA, OECD, World Bank, Census, Treasury, Eurostat, Federal Reserve Board, and others). The API exposes five primary endpoint families — Categories, Releases, Series, Sources, and Tags — plus an Observations endpoint that returns the underlying data values for any series, with optional frequency aggregation, unit transformations, and real-time / ALFRED vintage support. A companion Maps (GeoFRED) API surfaces regional data and GeoJSON shape files. All endpoints are HTTPS, return XML or JSON (CSV / Excel for observations), and require a free API key.
 examples:
@@ -429,6 +509,42 @@ json_schemas:
 - name: VintageDateList
   property_count: 8
   slug: api-vintage-date-list
+- name: CategoryList
+  property_count: 1
+  slug: fred-category-list
+- name: ObservationList
+  property_count: 13
+  slug: fred-observation-list
+- name: RegionalDataResult
+  property_count: 1
+  slug: fred-regional-data-result
+- name: ReleaseDateList
+  property_count: 8
+  slug: fred-release-date-list
+- name: ReleaseList
+  property_count: 8
+  slug: fred-release-list
+- name: ReleaseTable
+  property_count: 4
+  slug: fred-release-table
+- name: SeriesGroup
+  property_count: 8
+  slug: fred-series-group
+- name: SeriesList
+  property_count: 8
+  slug: fred-series-list
+- name: ShapeCollection
+  property_count: 2
+  slug: fred-shape-collection
+- name: SourceList
+  property_count: 8
+  slug: fred-source-list
+- name: TagList
+  property_count: 8
+  slug: fred-tag-list
+- name: VintageDateList
+  property_count: 8
+  slug: fred-vintage-date-list
 - name: RegionalDataResult
   property_count: 1
   slug: geofred-api-regional-data-result
@@ -532,15 +648,15 @@ overview: 'FRED is listed with 10 APIs on the [APIs.io](https://apis.io/) networ
   The FRED catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  FRED''s developer surface includes authentication, documentation, engineering blog, GitHub presence, tooling, code examples, and 34 more developer resources.'
+  FRED''s developer surface includes authentication, documentation, engineering blog, tooling, code examples, and 47 more developer resources.'
 plans:
-- name: Fred Plans Pricing
+- name: FRED Plans Pricing
   plan_count: 1
   slug: fred-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Fred Rate Limits
+  name: FRED Rate Limits
   slug: fred-rate-limits
 rules:
 - authorship: generated
@@ -568,38 +684,57 @@ rules:
   slug: fred-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 13.3
+      score: 16.1
+      weight: 0.15
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.98
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 65.0
+    artifact_dirs: 34
+    catalog_earned: 74.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
-    contract_governance: 27.3
-    contract_quality: 24.1
-    developer_ergonomics: 41.7
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 34.4
+    developer_ergonomics: 38.4
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 12
       marker_coverage: 100.0
       total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -608,11 +743,11 @@ score:
 screenshot: https://apis.io/screenshots/fred/fred-2026-06-20T181515.png
 security:
 - kind: authentication
-  name: Fred Authentication
+  name: FRED Authentication
   slug: fred-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fred Domain Security
+  name: FRED Domain Security
   slug: fred-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fred

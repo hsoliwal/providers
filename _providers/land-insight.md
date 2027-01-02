@@ -12,94 +12,242 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details of sites from Homes England Land Hub
   name: Land Insight Additional Opportunities API
+  phrasing_intents:
+  - id: getAdditionalOpportunity
+    intent: Get details of one additional opportunity
+    question: What does a single Homes England Land Hub site offer?
+  - id: getAdditionalOpportunities
+    intent: Get bulk details of additional opportunities
+    question: Can I fetch several Homes England Land Hub sites in one request?
+  - id: getAdditionalOpportunitiesLite
+    intent: Get bulk details without geometry
+    question: Is there a lightweight version of bulk opportunity lookup without geometry?
+  phrasing_ops: 3
   slug: land-insight-additional-opportunities-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details of various development constraints. Includes airport, HS2, rail and building (wharf) safeguarding. Also includes article 4 and national landscape data.
   name: Land Insight Development Constraints API
+  phrasing_intents:
+  - id: getDevelopmentConstraint
+    intent: Get one development constraint
+    question: What does a single development constraint cover?
+  - id: getDevelopmentConstraints
+    intent: Get several development constraints
+    question: Can I fetch many development constraints in one request?
+  - id: getDevelopmentConstraintsLite
+    intent: Get several constraints without geometry
+    question: Can I fetch development constraints without the geometry?
+  phrasing_ops: 3
   slug: land-insight-development-constraints-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details of Named Regeneration Areas and Area Action Plans
   name: Land Insight Development Opportunities API
+  phrasing_intents:
+  - id: getDevelopmentOpportunity
+    intent: Get details of one development opportunity
+    question: What does one development opportunity site include?
+  - id: getDevelopmentOpportunities
+    intent: Get bulk details of several development opportunities
+    question: Can I fetch several development opportunities in one request?
+  - id: getDevelopmentOpportunitiesLite
+    intent: Get bulk development opportunities without geometry
+    question: Can I get development opportunity details without the geometry?
+  phrasing_ops: 3
   slug: land-insight-development-opportunities-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoints to help you understand how to interact with the API.
   name: Land Insight Getting Started API
+  phrasing_intents:
+  - id: getAuthStatus
+    intent: Check API authentication
+    question: Is my API key still valid?
+  phrasing_ops: 1
   slug: land-insight-getting-started-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details about Land Availability Assessment sites
   name: Land Insight Land Availability Assessment API
+  phrasing_intents:
+  - id: getShlaa
+    intent: Get one land availability assessment
+    question: What does a single SHLAA contain about a site's availability?
+  - id: getShlaas
+    intent: Get several land availability assessments
+    question: Can I fetch many land availability assessments at once by ID?
+  - id: getShlaasLite
+    intent: Get several land availability assessments without geometry
+    question: Can I get bulk availability assessments without the geometry?
+  phrasing_ops: 3
   slug: land-insight-land-availability-assessment-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details of local plan policies
   name: Land Insight Local Policy API
+  phrasing_intents:
+  - id: getLocalPlanPolicy
+    intent: Get one local plan policy
+    question: What does a single local plan policy cover?
+  - id: getLocalPlanPolicies
+    intent: Get several local plan policies
+    question: Can I fetch many local plan policies in one request?
+  - id: getLocalPlanPoliciesLite
+    intent: Get local plan policies without geometry
+    question: Can I get local plan policies without the geometry data?
+  phrasing_ops: 3
   slug: land-insight-local-policy-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoints to get details about land ownership and property information.
   name: Land Insight Ownership API
+  phrasing_intents:
+  - id: getTitleDetails
+    intent: Get details of a registered title
+    question: What does HM Land Registry show for a given title number?
+  - id: getTitlesBulk
+    intent: Look up many registered titles at once
+    question: Can I fetch details for up to 200 titles in one request?
+  - id: getPropertyDetails
+    intent: Get details of a property
+    question: What does the Land Registry show about a property with a given UPRN?
+  - id: getPropertiesBulk
+    intent: Look up many properties at once
+    question: Can I fetch details for up to 200 properties in one request?
+  phrasing_ops: 4
   slug: land-insight-ownership-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoints to search for parcels and associated attributes.
   name: Land Insight Parcels API
+  phrasing_intents:
+  - id: getRegions
+    intent: List regions for parcel searches
+    question: Which local authority regions can I search parcels in?
+  - id: searchParcels
+    intent: Find parcels by region and size
+    question: How do I find freehold parcels in a region?
+  - id: searchParcelsAdvanced
+    intent: Advanced parcel search
+    question: Can I filter parcels by tenure and other criteria in one search?
+  - id: getParcel
+    intent: Get details of one parcel
+    question: What titles and planning applications are on a parcel?
+  - id: getParcelsBulk
+    intent: Look up details for up to 50 parcels at once
+    question: Can I fetch details for fifty land parcels in one parcel details request?
+  phrasing_ops: 5
   slug: land-insight-parcels-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoints to search for planning applications and get details on individual applications.
   name: Land Insight Planning Applications API
+  phrasing_intents:
+  - id: searchPlanningApplications
+    intent: Search planning applications by geometry
+    question: Which planning applications are in a given area?
+  - id: getPlanningApplication
+    intent: Get a planning application's details
+    question: What are the details of a planning application?
+  - id: getPlanningApplicationById
+    intent: Get a planning application by its app ID
+    question: Can I look up a planning application using its app ID?
+  - id: getPlanningApplicationByIds
+    intent: Get several planning applications by app ID
+    question: Can I fetch many planning applications at once by app ID?
+  phrasing_ops: 4
   slug: land-insight-planning-applications-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details of substations, lines, cables and towers
   name: Land Insight Power API
+  phrasing_intents:
+  - id: getPower
+    intent: Get details about one power infrastructure unit
+    question: What does a single power line or substation unit look like in the data?
+  - id: getPowers
+    intent: Get several power infrastructure units in bulk
+    question: Can I fetch details for many power lines or substations in one request?
+  - id: getPowersLite
+    intent: Get power infrastructure without geometry
+    question: Is there a lighter version of the bulk power lookup that omits geometry?
+  phrasing_ops: 3
   slug: land-insight-power-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint to get details on sites from the Renewable Energy Planning Database
   name: Land Insight Renewable Energy Planning DB API
+  phrasing_intents:
+  - id: getRepd
+    intent: Get one renewable energy planning site
+    question: What does a single Renewable Energy Planning DB site contain?
+  - id: getRepds
+    intent: Get several renewable energy planning sites
+    question: Can I fetch details for many renewable energy planning sites at once?
+  - id: getRepdsLite
+    intent: Get several renewable energy planning sites without geometry
+    question: Can I get bulk planning site details without the geometry?
+  phrasing_ops: 3
   slug: land-insight-renewable-energy-planning-db-api
 - baseURL: https://app.land.tech/api
   baseurl_source: declared
   description: Endpoint for details on strategic industrial location
   name: Land Insight Strategic Industrial Location API
+  phrasing_intents:
+  - id: getSil
+    intent: Get a strategic industrial location
+    question: What is the status of a single strategic industrial location?
+  - id: getSils
+    intent: Get several strategic industrial locations
+    question: Can I fetch details for a batch of strategic industrial locations at once?
+  - id: getSilsLite
+    intent: Get industrial locations without geometry
+    question: Is there a lightweight version of the bulk industrial location lookup that omits geometry?
+  phrasing_ops: 3
   slug: land-insight-strategic-industrial-location-api
 artifact_total: 34
 collections:
@@ -147,7 +295,7 @@ common:
   url: plans/land-insight-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/land-insight/capabilities/land-insight-capability-edges.yml
-  title: ''
+  title: Land Insight Business Capability Map
   type: CapabilityMap
   url: capabilities/land-insight-capability-edges.yml
 - group: other
@@ -272,6 +420,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/land-insight/compliance/land-insight-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/land-insight-compliance.yml
 created: '2026-07-17'
 description: LandTech (land.tech) is a UK property technology company whose LandInsight platform is used by developers, land agents, planners and investors to source and assess development sites. It combines HM Land Registry ownership and title data, planning applications, local plan policy, development constraints (Green Belt, flood zones, Article 4 directions, heritage designations), Land Availability Assessments, brownfield and regeneration opportunities, EPC and property attributes, and electricity network / renewable energy infrastructure into a single map-based product. Alongside LandInsight the company ships LandFund for development finance appraisal and Give My View for community engagement. The LandTech API exposes the same UK land and planning datasets as a paid HTTP product so customers can feed parcel search, ownership, planning application and constraint data into their own internal or customer-facing systems.
 finops:
@@ -288,13 +441,13 @@ modified: '2026-07-19'
 name: Land Insight
 nav: Providers
 network: true
-overview: 'Land Insight publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional Opportunities API, Development Constraints API, Development Opportunities API, and 9 more. Tagged areas include Company, Real Estate, Property, Land, and Planning.
+overview: 'Land Insight publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Additional Opportunities API, Development Constraints API, Development Opportunities API, and 9 more. Tagged areas include Company, Real Estate, Property, Land, and Planning.
 
 
   The Land Insight catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Land Insight''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Land Insight''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: Land Insight Plans Pricing
   plan_count: 3
@@ -318,22 +471,39 @@ rules:
   slug: land-insight-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.06
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.6
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 56.9
-    developer_ergonomics: 58.9
+    contract_quality: 62.8
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -342,7 +512,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.9
+  previous_composite: 54.5
   provenance:
     conformance: derived
     contracts:
@@ -361,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

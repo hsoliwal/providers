@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.substructure.ai
@@ -55,6 +65,11 @@ asyncapis:
   name: Substructure Webhooks
   slug: substructure-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/substructure/capabilities/substructure-capability-edges.yml
+  title: Substructure Business Capability Map
+  type: CapabilityMap
+  url: capabilities/substructure-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/substructure/plans/substructure-plans-pricing.yml
   title: ''
@@ -155,14 +170,43 @@ common:
   title: ''
   type: Support
   url: https://app.substructure.ai/login
+- group: commercial
+  href: https://artifacts.apis.io/substructure/terms/substructure-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/substructure-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/substructure/privacy/substructure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/substructure-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/substructure/eligibility/substructure-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/substructure-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/substructure/ai-preferences/substructure-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/substructure-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/substructure/data-license/substructure-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/substructure-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/substructureai/subs
 coverage:
   checked: '2026-10-19'
   detail: The API host https://api.substructure.ai returns HTML login page instead of a machine‑readable OpenAPI document.
   evidence:
   - status: 200
     url: https://api.substructure.ai/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-10-18'
 description: Substructure provides a cloud‑native agent harness called subs that enables developers to run unprivileged agents locally or as a client‑server system. It offers a hosted deployment, integrates with MCP servers for tool access, and supports a variety of LLM back‑ends. The platform includes extensive documentation, pricing details, llms.txt configuration, and open‑source tooling on GitHub. Substructure aims to simplify building AI‑driven workflows with secure, sandboxed execution.
 image: https://substructure.ai/og.png?t=subs%2C+the+cloud+native+agent+harness.&v=6
@@ -201,7 +245,7 @@ overview: 'Substructure is listed with 1 API on the [APIs.io](https://apis.io/) 
   The Substructure catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Substructure''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, support, and 16 more developer resources.'
+  Substructure''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, support, and 23 more developer resources.'
 plans:
 - name: Substructure Plans Pricing
   plan_count: 2
@@ -221,23 +265,34 @@ rules:
     warn: 1
   slug: substructure-rules
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 41.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 36.1
-    developer_ergonomics: 31.0
+    contract_quality: 36.8
+    developer_ergonomics: 45.8
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 41.7
   provenance:
     conformance: derived
@@ -252,13 +307,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/substructure/substructure-2026-11-03T143953.png
 security:
 - kind: authentication

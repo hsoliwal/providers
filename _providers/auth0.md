@@ -20,38 +20,48 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 269
+- acting_count: 291
   human_in_the_loop: 11
   name: Auth0 Agentic Access
-  operation_count: 458
+  operation_count: 495
   slug: auth0-agentic-access
-  summary_line: 458 operations · 269 acting · 11 human-in-the-loop
-api_count: 4
+  summary_line: 495 operations · 291 acting · 11 human-in-the-loop
+api_count: 5
 apis:
 - description: User self-service endpoints for managing authentication factors and account settings. Recently extended with ACR enforcement for sensitive scopes.
   name: Auth0 My Account API
@@ -1455,22 +1465,109 @@ apis:
   baseurl_source: declared
   description: The agents API from Auth0 — 2 operation(s) for agents.
   name: Auth0 Agents API
+  phrasing_intents:
+  - id: get_agents
+    intent: List agents
+    question: Which agents are registered in my tenant?
+  - id: post_agent
+    intent: Create an agent
+    question: How do I register a new agent?
+  - id: get_agent
+    intent: Get an agent
+    question: What client ID and metadata does a given agent have?
+  - id: delete_agent
+    intent: Delete an agent
+    question: How do I remove an agent?
+  - id: patch_agent
+    intent: Update an agent
+    question: Can I rename an existing agent?
+  phrasing_ops: 5
   slug: auth0-agents-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The client-profiles API from Auth0 — 2 operation(s) for client-profiles.
   name: Auth0 Client Profiles API
+  phrasing_intents:
+  - id: get_client_profiles
+    intent: List client profiles
+    question: Which client profiles exist in my tenant?
+  - id: post_client_profile
+    intent: Create a client profile
+    question: How do I govern a fleet of Dynamic CIMD clients with a profile?
+  - id: get_client_profile
+    intent: Get a client profile
+    question: What apply policy does a particular client profile use?
+  - id: delete_client_profile
+    intent: Delete a client profile
+    question: How do I stop a client profile from governing any Dynamic CIMD clients?
+  - id: patch_client_profile
+    intent: Update a client profile
+    question: Can I change the apply policy of an existing client profile?
+  phrasing_ops: 5
   slug: auth0-client-profiles-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The experimentation API from Auth0 — 10 operation(s) for experimentation.
   name: Auth0 Experimentation API
+  phrasing_intents:
+  - id: get_experiments
+    intent: List A/B testing experiments
+    question: Which A/B experiments are running on my tenant?
+  - id: create_experiment
+    intent: Create an A/B experiment
+    question: How do I set up an A/B test for a new login flow?
+  - id: get_experiment
+    intent: Get an A/B experiment
+    question: What allocations does a particular experiment have?
+  - id: delete_experiment
+    intent: Delete an A/B experiment
+    question: How do I permanently delete an A/B experiment?
+  - id: update_experiment
+    intent: Update an A/B experiment
+    question: Can I change the description or status of an existing experiment?
+  - id: advance_experiment_ramp
+    intent: Advance a ramp experiment
+    question: How do I move a ramp experiment to the next exposure level?
+  - id: validate_experiment
+    intent: Check an experiment is ready to activate
+    question: Is an experiment valid and ready to activate?
+  - id: get_feature_flags
+    intent: List feature flags for experiments
+    question: Which feature flags exist for A/B testing?
+  phrasing_ops: 22
   slug: auth0-experimentation-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The rate-limit-policies API from Auth0 — 2 operation(s) for rate-limit-policies.
   name: Auth0 Rate Limit Policies API
+  phrasing_intents:
+  - id: get_rate-limit-policies
+    intent: List rate limit policies
+    question: Which rate limit policies are configured for my API?
+  - id: post_rate-limit-policies
+    intent: Create a rate limit policy
+    question: How do I cap how many requests a client can make to my API?
+  - id: get_rate-limit-policies_by_id
+    intent: Get a rate limit policy
+    question: What are the settings of one rate limit policy?
+  - id: delete_rate-limit-policies_by_id
+    intent: Delete a rate limit policy
+    question: How do I remove a rate limit policy?
+  - id: patch_rate-limit-policies_by_id
+    intent: Update a rate limit policy
+    question: Can I change the rate limit on an existing policy?
+  phrasing_ops: 5
   slug: auth0-rate-limit-policies-api
+- baseURL: https://your-tenant.auth0.com
+  baseurl_source: declared
+  description: The portals API from Auth0, for portals.
+  name: Auth0 Portals API
+  slug: auth0-portals-api
+- baseURL: https://your-tenant.auth0.com
+  baseurl_source: declared
+  description: The workload-identity-issuers API from Auth0, for workload-identity-issuers.
+  name: Auth0 Workload Identity Issuers API
+  slug: auth0-workload-identity-issuers-api
 arazzos:
 - description: Create a client application, create a connection, and enable the connection for the new client.
   name: Auth0 Create Client, Create Connection and Enable
@@ -1529,7 +1626,7 @@ arazzos:
 - description: Create an API (resource server), create a non-interactive client, and grant the client access to the API.
   name: Auth0 Provision Machine-to-Machine Application
   slug: auth0-provision-m2m-app-workflow
-artifact_total: 2804
+artifact_total: 3048
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Auth0''s two primary outbound event-delivery surfaces: 1. Log Streams — Custom Webhook (HTTP) destination Auth0 streams tenant log events to a customer-hosted HTTPS endpoint'
   name: Auth0 Log Streams and Actions Event Delivery
@@ -1773,6 +1870,121 @@ collections:
   name: Auth0 Authentication actions WS-Federation API
   slug: open-auth0-ws-federation-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/auth0/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/auth0/cli/auth0-cli.yml
+  title: ''
+  type: CLI
+  url: cli/auth0-cli.yml
+- group: build
+  href: https://artifacts.apis.io/auth0/packages/auth0-packages.yml
+  title: ''
+  type: Packages
+  url: packages/auth0-packages.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-management-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-management-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-fga-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-fga-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-authentication-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-authentication-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/rules/auth0-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/auth0-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/data-model/auth0-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/auth0-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.okta.com/
+- group: design
+  href: https://artifacts.apis.io/auth0/errors/auth0-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/auth0-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/auth0/conformance/auth0-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/auth0-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/auth0/overlays/auth0-actions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/auth0-actions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/auth0/llms/auth0-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/auth0-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/auth0/well-known/auth0-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/auth0-security.txt
+- group: agent
+  href: https://artifacts.apis.io/auth0/well-known/auth0-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/auth0-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/auth0/hosts/auth0-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/auth0-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/auth0/integrations/auth0-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/auth0-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/auth0/vendors/auth0-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/auth0-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://auth0.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://auth0.com/press
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.auth0.com
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://auth0.com/docs
 - group: other
   href: https://artifacts.apis.io/auth0/vendor-facets/auth0-vendor-facets.yml
   title: ''
@@ -1780,7 +1992,7 @@ common:
   url: vendor-facets/auth0-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/auth0/capabilities/auth0-capability-edges.yml
-  title: ''
+  title: Auth0 Business Capability Map
   type: CapabilityMap
   url: capabilities/auth0-capability-edges.yml
 - group: operate
@@ -1800,7 +2012,7 @@ common:
   type: ContributionGuide
   url: https://github.com/openfga/openfga/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/openfga/openfga/blob/main/LICENSE
 - group: agent
@@ -1839,97 +2051,97 @@ common:
   url: https://www.postman.com/kinlaneapi/auth0/overview
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-client-create-connection-enable-workflow.yml
-  title: ''
+  title: Auth0 Create Client, Create Connection and Enable
   type: Arazzo
   url: arazzo/auth0-create-client-create-connection-enable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-client-grant-to-api-workflow.yml
-  title: ''
+  title: Auth0 Create Client and Grant Access to an Existing API
   type: Arazzo
   url: arazzo/auth0-create-client-grant-to-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-connection-enable-client-workflow.yml
-  title: ''
+  title: Auth0 Create Connection and Enable for a Client
   type: Arazzo
   url: arazzo/auth0-create-connection-enable-client-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-org-add-connection-workflow.yml
-  title: ''
+  title: Auth0 Create Organization and Add Connection
   type: Arazzo
   url: arazzo/auth0-create-org-add-connection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-org-add-members-workflow.yml
-  title: ''
+  title: Auth0 Create Organization and Add Members
   type: Arazzo
   url: arazzo/auth0-create-org-add-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-org-assign-member-roles-workflow.yml
-  title: ''
+  title: Auth0 Create Organization, Add Member and Assign Member Roles
   type: Arazzo
   url: arazzo/auth0-create-org-assign-member-roles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-org-connection-and-invite-workflow.yml
-  title: ''
+  title: Auth0 Create Organization, Attach Connection and Invite a User
   type: Arazzo
   url: arazzo/auth0-create-org-connection-and-invite-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-resource-server-role-permissions-workflow.yml
-  title: ''
+  title: Auth0 Create API, Role and Bind Permissions
   type: Arazzo
   url: arazzo/auth0-create-resource-server-role-permissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-role-add-permissions-workflow.yml
-  title: ''
+  title: Auth0 Create Role and Add Permissions
   type: Arazzo
   url: arazzo/auth0-create-role-add-permissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-role-assign-to-user-workflow.yml
-  title: ''
+  title: Auth0 Create Role and Assign to a User
   type: Arazzo
   url: arazzo/auth0-create-role-assign-to-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-user-add-to-org-with-roles-workflow.yml
-  title: ''
+  title: Auth0 Create User, Add to Organization with Roles
   type: Arazzo
   url: arazzo/auth0-create-user-add-to-org-with-roles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-user-assign-permissions-workflow.yml
-  title: ''
+  title: Auth0 Create User and Assign Direct Permissions
   type: Arazzo
   url: arazzo/auth0-create-user-assign-permissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-create-user-assign-roles-workflow.yml
-  title: ''
+  title: Auth0 Create User and Assign Roles
   type: Arazzo
   url: arazzo/auth0-create-user-assign-roles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-find-role-assign-users-workflow.yml
-  title: ''
+  title: Auth0 Find Role by Name and Assign Users
   type: Arazzo
   url: arazzo/auth0-find-role-assign-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-find-user-add-to-org-workflow.yml
-  title: ''
+  title: Auth0 Find User by Email and Add to an Organization
   type: Arazzo
   url: arazzo/auth0-find-user-add-to-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-find-user-assign-role-workflow.yml
-  title: ''
+  title: Auth0 Find User by Email and Assign Role
   type: Arazzo
   url: arazzo/auth0-find-user-assign-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-invite-user-to-org-workflow.yml
-  title: ''
+  title: Auth0 Create Organization and Invite a User
   type: Arazzo
   url: arazzo/auth0-invite-user-to-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-offboard-user-revoke-grants-workflow.yml
-  title: ''
+  title: Auth0 Offboard User and Revoke Grants
   type: Arazzo
   url: arazzo/auth0-offboard-user-revoke-grants-workflow.yml
 - group: design
   href: https://artifacts.apis.io/auth0/arazzo/auth0-provision-m2m-app-workflow.yml
-  title: ''
+  title: Auth0 Provision Machine-to-Machine Application
   type: Arazzo
   url: arazzo/auth0-provision-m2m-app-workflow.yml
 - group: company
@@ -1997,10 +2209,6 @@ common:
   url: https://support.auth0.com/
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://auth0.com/legal/tos
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://auth0.com/privacy
 - group: build
@@ -2037,6 +2245,15 @@ common:
   title: ''
   type: SDKLanguages
   url: ''
+- group: other
+  href: https://artifacts.apis.io/auth0/privacy/auth0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auth0-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/auth0/auth0-evals
 created: '2024-04-14'
 description: Auth0 (now part of Okta) is a leading identity-as-a-service platform providing authentication and authorization for applications, APIs, and AI agents. It implements OpenID Connect, OAuth 2.0, SAML 2.0, WS-Federation, and SCIM, and exposes a Management API (OpenAPI 3.1, 221 paths, 2,567 schemas), an Authentication API, a My Account API, a My Organization API, FGA (Fine-Grained Authorization, OpenFGA / Zanzibar-based), and Auth0 for AI Agents — covering Token Vault, asynchronous authorization, Auth for MCP, and FGA for RAG.
 examples:
@@ -2267,6 +2484,9 @@ json_schemas:
 - name: AculRenderingModeEnum
   property_count: 0
   slug: auth0-aculrenderingmodeenum
+- name: AddRolePermissionsRequestContent
+  property_count: 1
+  slug: auth0-add-role-permissions-request-content
 - name: AddOrganizationConnectionRequestContent
   property_count: 4
   slug: auth0-addorganizationconnectionrequestcontent
@@ -2282,9 +2502,18 @@ json_schemas:
 - name: AppMetadata
   property_count: 0
   slug: auth0-appmetadata
+- name: Assertion
+  property_count: 4
+  slug: auth0-assertion
 - name: AssessorsTypeEnum
   property_count: 0
   slug: auth0-assessorstypeenum
+- name: AssignGroupRolesRequestContent
+  property_count: 1
+  slug: auth0-assign-group-roles-request-content
+- name: AssignRoleGroupsRequestContent
+  property_count: 1
+  slug: auth0-assign-role-groups-request-content
 - name: AssignOrganizationMemberRolesRequestContent
   property_count: 1
   slug: auth0-assignorganizationmemberrolesrequestcontent
@@ -2347,6 +2576,9 @@ json_schemas:
   slug: auth0-attackprotectionupdatecaptcharecaptchav2
 - name: AuthenticateUserWithVerificationCode
   property_count: 11
+  slug: auth0-authenticate-user-with-verification-code
+- name: AuthenticateUserWithVerificationCode
+  property_count: 11
   slug: auth0-authenticateuserwithverificationcode
 - name: AuthenticationMethodTypeEnum
   property_count: 0
@@ -2360,6 +2592,12 @@ json_schemas:
 - name: AuthorizationCodePKCE
   property_count: 5
   slug: auth0-authorizationcodepkce
+- name: BatchCheckItem
+  property_count: 4
+  slug: auth0-batch-check-item
+- name: BatchCheckResponse
+  property_count: 1
+  slug: auth0-batch-check-response
 - name: BotDetectionAllowlist
   property_count: 0
   slug: auth0-botdetectionallowlist
@@ -2519,6 +2757,12 @@ json_schemas:
 - name: CertificateSubjectDNCredentialTypeEnum
   property_count: 0
   slug: auth0-certificatesubjectdncredentialtypeenum
+- name: ChangePasswordTicketRequestContent
+  property_count: 10
+  slug: auth0-change-password-ticket-request-content
+- name: ChangePasswordTicketResponseContent
+  property_count: 1
+  slug: auth0-change-password-ticket-response-content
 - name: ChangePasswordTicketIdentity
   property_count: 3
   slug: auth0-changepasswordticketidentity
@@ -2528,6 +2772,9 @@ json_schemas:
 - name: ChangePasswordTicketResponseContent
   property_count: 1
   slug: auth0-changepasswordticketresponsecontent
+- name: CheckRequestTupleKey
+  property_count: 3
+  slug: auth0-check-request-tuple-key
 - name: CimdMappedClientAuthenticationMethods
   property_count: 1
   slug: auth0-cimdmappedclientauthenticationmethods
@@ -2858,6 +3105,9 @@ json_schemas:
 - name: ClientTokenExchangeTypeEnum
   property_count: 0
   slug: auth0-clienttokenexchangetypeenum
+- name: Condition
+  property_count: 4
+  slug: auth0-condition
 - name: ConnectedAccount
   property_count: 9
   slug: auth0-connectedaccount
@@ -4259,6 +4509,186 @@ json_schemas:
 - name: ConnectionWaadProtocolEnumAzureAD
   property_count: 0
   slug: auth0-connectionwaadprotocolenumazuread
+- name: ConsistencyPreference
+  property_count: 0
+  slug: auth0-consistency-preference
+- name: CreateActionResponseContent
+  property_count: 17
+  slug: auth0-create-action-response-content
+- name: CreateBrandingPhoneProviderResponseContent
+  property_count: 8
+  slug: auth0-create-branding-phone-provider-response-content
+- name: CreateBrandingThemeResponseContent
+  property_count: 8
+  slug: auth0-create-branding-theme-response-content
+- name: CreateClientGrantRequestContent
+  property_count: 9
+  slug: auth0-create-client-grant-request-content
+- name: CreateClientGrantResponseContent
+  property_count: 11
+  slug: auth0-create-client-grant-response-content
+- name: CreateClientRequestContent
+  property_count: 60
+  slug: auth0-create-client-request-content
+- name: CreateClientResponseContent
+  property_count: 70
+  slug: auth0-create-client-response-content
+- name: CreateConnectionProfileRequestContent
+  property_count: 8
+  slug: auth0-create-connection-profile-request-content
+- name: CreateConnectionProfileResponseContent
+  property_count: 9
+  slug: auth0-create-connection-profile-response-content
+- name: CreateConnectionRequestContent
+  property_count: 13
+  slug: auth0-create-connection-request-content
+- name: CreateConnectionResponseContent
+  property_count: 14
+  slug: auth0-create-connection-response-content
+- name: CreateCustomDomainResponseContent
+  property_count: 12
+  slug: auth0-create-custom-domain-response-content
+- name: CreateDirectoryProvisioningResponseContent
+  property_count: 11
+  slug: auth0-create-directory-provisioning-response-content
+- name: CreateEmailProviderRequestContent
+  property_count: 5
+  slug: auth0-create-email-provider-request-content
+- name: CreateEmailProviderResponseContent
+  property_count: 5
+  slug: auth0-create-email-provider-response-content
+- name: CreateEmailTemplateRequestContent
+  property_count: 9
+  slug: auth0-create-email-template-request-content
+- name: CreateEmailTemplateResponseContent
+  property_count: 9
+  slug: auth0-create-email-template-response-content
+- name: CreateEventStreamEventBridgeRequestContent
+  property_count: 4
+  slug: auth0-create-event-stream-event-bridge-request-content
+- name: CreateEventStreamRedeliveryRequestContent
+  property_count: 4
+  slug: auth0-create-event-stream-redelivery-request-content
+- name: CreateEventStreamRedeliveryResponseContent
+  property_count: 4
+  slug: auth0-create-event-stream-redelivery-response-content
+- name: CreateEventStreamTestEventResponseContent
+  property_count: 6
+  slug: auth0-create-event-stream-test-event-response-content
+- name: CreateEventStreamWebHookRequestContent
+  property_count: 4
+  slug: auth0-create-event-stream-web-hook-request-content
+- name: CreateExportUsersResponseContent
+  property_count: 8
+  slug: auth0-create-export-users-response-content
+- name: CreateFlowResponseContent
+  property_count: 6
+  slug: auth0-create-flow-response-content
+- name: CreateFlowsVaultConnectionRequestContent
+  property_count: 0
+  slug: auth0-create-flows-vault-connection-request-content
+- name: CreateFlowsVaultConnectionResponseContent
+  property_count: 10
+  slug: auth0-create-flows-vault-connection-response-content
+- name: CreateFormRequestContent
+  property_count: 8
+  slug: auth0-create-form-request-content
+- name: CreateFormResponseContent
+  property_count: 13
+  slug: auth0-create-form-response-content
+- name: CreateGuardianEnrollmentTicketRequestContent
+  property_count: 6
+  slug: auth0-create-guardian-enrollment-ticket-request-content
+- name: CreateHookRequestContent
+  property_count: 5
+  slug: auth0-create-hook-request-content
+- name: CreateHookResponseContent
+  property_count: 6
+  slug: auth0-create-hook-response-content
+- name: CreateHookSecretRequestContent
+  property_count: 0
+  slug: auth0-create-hook-secret-request-content
+- name: CreateImportUsersRequestContent
+  property_count: 5
+  slug: auth0-create-import-users-request-content
+- name: CreateImportUsersResponseContent
+  property_count: 6
+  slug: auth0-create-import-users-response-content
+- name: CreateLogStreamRequestContent
+  property_count: 0
+  slug: auth0-create-log-stream-request-content
+- name: CreateLogStreamResponseContent
+  property_count: 0
+  slug: auth0-create-log-stream-response-content
+- name: CreateNetworkAclRequestContent
+  property_count: 4
+  slug: auth0-create-network-acl-request-content
+- name: CreateOrganizationAllConnectionResponseContent
+  property_count: 8
+  slug: auth0-create-organization-all-connection-response-content
+- name: CreateOrganizationInvitationRequestContent
+  property_count: 9
+  slug: auth0-create-organization-invitation-request-content
+- name: CreateOrganizationInvitationResponseContent
+  property_count: 13
+  slug: auth0-create-organization-invitation-response-content
+- name: CreatePublicKeyDeviceCredentialRequestContent
+  property_count: 5
+  slug: auth0-create-public-key-device-credential-request-content
+- name: CreatePublicKeyDeviceCredentialResponseContent
+  property_count: 1
+  slug: auth0-create-public-key-device-credential-response-content
+- name: CreateResourceServerRequestContent
+  property_count: 17
+  slug: auth0-create-resource-server-request-content
+- name: CreateResourceServerResponseContent
+  property_count: 21
+  slug: auth0-create-resource-server-response-content
+- name: CreateRoleResponseContent
+  property_count: 3
+  slug: auth0-create-role-response-content
+- name: CreateRuleRequestContent
+  property_count: 4
+  slug: auth0-create-rule-request-content
+- name: CreateRuleResponseContent
+  property_count: 6
+  slug: auth0-create-rule-response-content
+- name: CreateSelfServiceProfileRequestContent
+  property_count: 6
+  slug: auth0-create-self-service-profile-request-content
+- name: CreateSelfServiceProfileResponseContent
+  property_count: 9
+  slug: auth0-create-self-service-profile-response-content
+- name: CreateSelfServiceProfileSsoTicketRequestContent
+  property_count: 9
+  slug: auth0-create-self-service-profile-sso-ticket-request-content
+- name: CreateStoreRequest
+  property_count: 1
+  slug: auth0-create-store-request
+- name: CreateStoreResponse
+  property_count: 4
+  slug: auth0-create-store-response
+- name: CreateTokenExchangeProfileRequestContent
+  property_count: 4
+  slug: auth0-create-token-exchange-profile-request-content
+- name: CreateTokenExchangeProfileResponseContent
+  property_count: 7
+  slug: auth0-create-token-exchange-profile-response-content
+- name: CreateUserAttributeProfileRequestContent
+  property_count: 3
+  slug: auth0-create-user-attribute-profile-request-content
+- name: CreateUserAttributeProfileResponseContent
+  property_count: 4
+  slug: auth0-create-user-attribute-profile-response-content
+- name: CreateUserRequestContent
+  property_count: 17
+  slug: auth0-create-user-request-content
+- name: CreateUserResponseContent
+  property_count: 21
+  slug: auth0-create-user-response-content
+- name: CreateVerificationEmailRequestContent
+  property_count: 4
+  slug: auth0-create-verification-email-request-content
 - name: CreateActionModuleRequestContent
   property_count: 6
   slug: auth0-createactionmodulerequestcontent
@@ -5038,6 +5468,9 @@ json_schemas:
   slug: auth0-customsigningkeyuseenum
 - name: DailyStats
   property_count: 6
+  slug: auth0-daily-stats
+- name: DailyStats
+  property_count: 6
   slug: auth0-dailystats
 - name: DefaultMethodEmailIdentifierEnum
   property_count: 0
@@ -5045,6 +5478,15 @@ json_schemas:
 - name: DefaultTokenQuota
   property_count: 2
   slug: auth0-defaulttokenquota
+- name: DeleteGroupRolesRequestContent
+  property_count: 1
+  slug: auth0-delete-group-roles-request-content
+- name: DeleteRoleGroupsRequestContent
+  property_count: 1
+  slug: auth0-delete-role-groups-request-content
+- name: DeleteRolePermissionsRequestContent
+  property_count: 1
+  slug: auth0-delete-role-permissions-request-content
 - name: DeleteHookSecretRequestContent
   property_count: 0
   slug: auth0-deletehooksecretrequestcontent
@@ -5066,6 +5508,12 @@ json_schemas:
 - name: DeleteUserRolesRequestContent
   property_count: 1
   slug: auth0-deleteuserrolesrequestcontent
+- name: DeployActionResponseContent
+  property_count: 16
+  slug: auth0-deploy-action-response-content
+- name: DeployActionVersionResponseContent
+  property_count: 16
+  slug: auth0-deploy-action-version-response-content
 - name: DeployActionResponseContent
   property_count: 16
   slug: auth0-deployactionresponsecontent
@@ -5162,6 +5610,9 @@ json_schemas:
 - name: EncryptionKeyType
   property_count: 0
   slug: auth0-encryptionkeytype
+- name: EventStreamSubscribeEventsResponseContent
+  property_count: 0
+  slug: auth0-event-stream-subscribe-events-response-content
 - name: Auth0 EventStream
   property_count: 1
   slug: auth0-eventstream
@@ -7409,6 +7860,162 @@ json_schemas:
 - name: FormWidgetTypeRecaptchaConst
   property_count: 0
   slug: auth0-formwidgettyperecaptchaconst
+- name: GetActionResponseContent
+  property_count: 17
+  slug: auth0-get-action-response-content
+- name: GetActionVersionResponseContent
+  property_count: 16
+  slug: auth0-get-action-version-response-content
+- name: GetActiveUsersCountStatsResponseContent
+  property_count: 0
+  slug: auth0-get-active-users-count-stats-response-content
+- name: GetAculResponseContent
+  property_count: 9
+  slug: auth0-get-acul-response-content
+- name: GetBrandingDefaultThemeResponseContent
+  property_count: 8
+  slug: auth0-get-branding-default-theme-response-content
+- name: GetBrandingPhoneProviderResponseContent
+  property_count: 8
+  slug: auth0-get-branding-phone-provider-response-content
+- name: GetBrandingThemeResponseContent
+  property_count: 8
+  slug: auth0-get-branding-theme-response-content
+- name: GetBreachedPasswordDetectionSettingsResponseContent
+  property_count: 5
+  slug: auth0-get-breached-password-detection-settings-response-content
+- name: GetBruteForceSettingsResponseContent
+  property_count: 6
+  slug: auth0-get-brute-force-settings-response-content
+- name: GetClientGrantResponseContent
+  property_count: 11
+  slug: auth0-get-client-grant-response-content
+- name: GetClientResponseContent
+  property_count: 70
+  slug: auth0-get-client-response-content
+- name: GetConfiguration response - PDP metadata per AuthZEN spec
+  property_count: 8
+  slug: auth0-get-configuration-response
+- name: GetConnectionProfileResponseContent
+  property_count: 9
+  slug: auth0-get-connection-profile-response-content
+- name: GetConnectionProfileTemplateResponseContent
+  property_count: 3
+  slug: auth0-get-connection-profile-template-response-content
+- name: GetConnectionResponseContent
+  property_count: 14
+  slug: auth0-get-connection-response-content
+- name: GetCustomDomainResponseContent
+  property_count: 13
+  slug: auth0-get-custom-domain-response-content
+- name: GetEmailProviderResponseContent
+  property_count: 5
+  slug: auth0-get-email-provider-response-content
+- name: GetEmailTemplateResponseContent
+  property_count: 9
+  slug: auth0-get-email-template-response-content
+- name: GetEventStreamDeliveryHistoryResponseContent
+  property_count: 6
+  slug: auth0-get-event-stream-delivery-history-response-content
+- name: GetFlowExecutionResponseContent
+  property_count: 9
+  slug: auth0-get-flow-execution-response-content
+- name: GetFlowsVaultConnectionResponseContent
+  property_count: 10
+  slug: auth0-get-flows-vault-connection-response-content
+- name: GetFormResponseContent
+  property_count: 13
+  slug: auth0-get-form-response-content
+- name: GetGroupMembersResponseContent
+  property_count: 2
+  slug: auth0-get-group-members-response-content
+- name: GetGroupResponseContent
+  property_count: 7
+  slug: auth0-get-group-response-content
+- name: GetGuardianFactorsProviderSnsResponseContent
+  property_count: 5
+  slug: auth0-get-guardian-factors-provider-sns-response-content
+- name: GetGuardianSettingsResponseContent
+  property_count: 4
+  slug: auth0-get-guardian-settings-response-content
+- name: GetHookResponseContent
+  property_count: 6
+  slug: auth0-get-hook-response-content
+- name: GetJobGenericErrorResponseContent
+  property_count: 6
+  slug: auth0-get-job-generic-error-response-content
+- name: GetJobResponseContent
+  property_count: 11
+  slug: auth0-get-job-response-content
+- name: GetLogResponseContent
+  property_count: 21
+  slug: auth0-get-log-response-content
+- name: GetLogStreamResponseContent
+  property_count: 0
+  slug: auth0-get-log-stream-response-content
+- name: GetNetworkAclsResponseContent
+  property_count: 7
+  slug: auth0-get-network-acls-response-content
+- name: GetOrganizationAllConnectionResponseContent
+  property_count: 8
+  slug: auth0-get-organization-all-connection-response-content
+- name: GetOrganizationInvitationResponseContent
+  property_count: 13
+  slug: auth0-get-organization-invitation-response-content
+- name: GetRefreshTokenResponseContent
+  property_count: 12
+  slug: auth0-get-refresh-token-response-content
+- name: GetRefreshTokensPaginatedResponseContent
+  property_count: 2
+  slug: auth0-get-refresh-tokens-paginated-response-content
+- name: GetResourceServerResponseContent
+  property_count: 21
+  slug: auth0-get-resource-server-response-content
+- name: GetRiskAssessmentsSettingsNewDeviceResponseContent
+  property_count: 1
+  slug: auth0-get-risk-assessments-settings-new-device-response-content
+- name: GetRiskAssessmentsSettingsResponseContent
+  property_count: 1
+  slug: auth0-get-risk-assessments-settings-response-content
+- name: GetRuleResponseContent
+  property_count: 6
+  slug: auth0-get-rule-response-content
+- name: GetSelfServiceProfileResponseContent
+  property_count: 9
+  slug: auth0-get-self-service-profile-response-content
+- name: GetSessionResponseContent
+  property_count: 13
+  slug: auth0-get-session-response-content
+- name: GetSettingsResponseContent
+  property_count: 3
+  slug: auth0-get-settings-response-content
+- name: GetSigningKeysResponseContent
+  property_count: 12
+  slug: auth0-get-signing-keys-response-content
+- name: GetStoreResponse
+  property_count: 5
+  slug: auth0-get-store-response
+- name: GetSupplementalSignalsResponseContent
+  property_count: 1
+  slug: auth0-get-supplemental-signals-response-content
+- name: GetTenantSettingsResponseContent
+  property_count: 37
+  slug: auth0-get-tenant-settings-response-content
+- name: GetTokenExchangeProfileResponseContent
+  property_count: 7
+  slug: auth0-get-token-exchange-profile-response-content
+- name: GetUserAttributeProfileResponseContent
+  property_count: 4
+  slug: auth0-get-user-attribute-profile-response-content
+- name: GetUserAttributeProfileTemplateResponseContent
+  property_count: 3
+  slug: auth0-get-user-attribute-profile-template-response-content
+- name: GetUserAuthenticationMethodResponseContent
+  property_count: 20
+  slug: auth0-get-user-authentication-method-response-content
+- name: GetUserResponseContent
+  property_count: 21
+  slug: auth0-get-user-response-content
 - name: GetActionExecutionResponseContent
   property_count: 6
   slug: auth0-getactionexecutionresponsecontent
@@ -7820,6 +8427,51 @@ json_schemas:
 - name: LinkUserIdentityRequestContent
   property_count: 4
   slug: auth0-linkuseridentityrequestcontent
+- name: ListDeviceCredentialsResponseContent
+  property_count: 0
+  slug: auth0-list-device-credentials-response-content
+- name: ListDirectoryProvisioningsResponseContent
+  property_count: 2
+  slug: auth0-list-directory-provisionings-response-content
+- name: ListFormsResponseContent
+  property_count: 0
+  slug: auth0-list-forms-response-content
+- name: ListGroupRolesResponseContent
+  property_count: 2
+  slug: auth0-list-group-roles-response-content
+- name: ListGroupsResponseContent
+  property_count: 0
+  slug: auth0-list-groups-response-content
+- name: ListLogResponseContent
+  property_count: 0
+  slug: auth0-list-log-response-content
+- name: ListRoleGroupsResponseContent
+  property_count: 2
+  slug: auth0-list-role-groups-response-content
+- name: ListRulesResponseContent
+  property_count: 0
+  slug: auth0-list-rules-response-content
+- name: ListSCIMConfigurationsResponseContent
+  property_count: 2
+  slug: auth0-list-scimconfigurations-response-content
+- name: ListStoresResponse
+  property_count: 2
+  slug: auth0-list-stores-response
+- name: ListTokenExchangeProfileResponseContent
+  property_count: 2
+  slug: auth0-list-token-exchange-profile-response-content
+- name: ListUserAttributeProfilesPaginatedResponseContent
+  property_count: 2
+  slug: auth0-list-user-attribute-profiles-paginated-response-content
+- name: ListUserBlocksByIdentifierResponseContent
+  property_count: 1
+  slug: auth0-list-user-blocks-by-identifier-response-content
+- name: ListUserBlocksResponseContent
+  property_count: 1
+  slug: auth0-list-user-blocks-response-content
+- name: ListUserGrantsResponseContent
+  property_count: 0
+  slug: auth0-list-user-grants-response-content
 - name: ListActionBindingsPaginatedResponseContent
   property_count: 4
   slug: auth0-listactionbindingspaginatedresponsecontent
@@ -8135,6 +8787,9 @@ json_schemas:
 - name: Log
   property_count: 21
   slug: auth0-log
+- name: LogStreamResponseSchema
+  property_count: 0
+  slug: auth0-log-stream-response-schema
 - name: LogDate
   property_count: 0
   slug: auth0-logdate
@@ -8285,6 +8940,9 @@ json_schemas:
 - name: MFAPolicyEnum
   property_count: 0
   slug: auth0-mfapolicyenum
+- name: NativeSocialTokenExchange
+  property_count: 7
+  slug: auth0-native-social-token-exchange
 - name: NativeSocialLogin
   property_count: 3
   slug: auth0-nativesociallogin
@@ -8339,6 +8997,9 @@ json_schemas:
 - name: NetworkAclsResponseContent
   property_count: 7
   slug: auth0-networkaclsresponsecontent
+- name: Object
+  property_count: 2
+  slug: auth0-object
 - name: OOB
   property_count: 8
   slug: auth0-oob
@@ -8402,6 +9063,9 @@ json_schemas:
 - name: OTP
   property_count: 7
   slug: auth0-otp
+- name: Pagination request parameters for search operations
+  property_count: 2
+  slug: auth0-page-request
 - name: PartialGroupsEnum
   property_count: 0
   slug: auth0-partialgroupsenum
@@ -8426,6 +9090,9 @@ json_schemas:
 - name: PasswordSequentialCharactersPolicyEnum
   property_count: 0
   slug: auth0-passwordsequentialcharacterspolicyenum
+- name: PatchSupplementalSignalsResponseContent
+  property_count: 1
+  slug: auth0-patch-supplemental-signals-response-content
 - name: PatchClientCredentialRequestContent
   property_count: 1
   slug: auth0-patchclientcredentialrequestcontent
@@ -8513,6 +9180,27 @@ json_schemas:
 - name: PublicKeyCredentialTypeEnum
   property_count: 0
   slug: auth0-publickeycredentialtypeenum
+- name: ReadAssertionsResponse
+  property_count: 2
+  slug: auth0-read-assertions-response
+- name: ReadAuthorizationModelResponse
+  property_count: 1
+  slug: auth0-read-authorization-model-response
+- name: ReadAuthorizationModelsResponse
+  property_count: 2
+  slug: auth0-read-authorization-models-response
+- name: ReadChangesResponse
+  property_count: 2
+  slug: auth0-read-changes-response
+- name: ReadRequestTupleKey
+  property_count: 3
+  slug: auth0-read-request-tuple-key
+- name: ReadResponse
+  property_count: 2
+  slug: auth0-read-response
+- name: RecoveryCode
+  property_count: 7
+  slug: auth0-recovery-code
 - name: RecoveryCode
   property_count: 7
   slug: auth0-recoverycode
@@ -8564,6 +9252,15 @@ json_schemas:
 - name: ResetPhoneTemplateResponseContent
   property_count: 7
   slug: auth0-resetphonetemplateresponsecontent
+- name: ResourceFilter is used for search operations where only type is required
+  property_count: 3
+  slug: auth0-resource-filter
+- name: ResourceOwnerPassword
+  property_count: 8
+  slug: auth0-resource-owner-password
+- name: ResourceSearchResponse
+  property_count: 2
+  slug: auth0-resource-search-response
 - name: ResourceOwnerPassword
   property_count: 8
   slug: auth0-resourceownerpassword
@@ -8624,6 +9321,9 @@ json_schemas:
 - name: ResourceServerVerificationKeyPemCertificate
   property_count: 0
   slug: auth0-resourceserververificationkeypemcertificate
+- name: RevokeRefreshTokensRequestContent
+  property_count: 3
+  slug: auth0-revoke-refresh-tokens-request-content
 - name: RevokedSigningKeysResponseContent
   property_count: 2
   slug: auth0-revokedsigningkeysresponsecontent
@@ -8646,6 +9346,9 @@ json_schemas:
   property_count: 11
   slug: auth0-rollbackactionmoduleresponsecontent
 - name: RotateClientSecretResponseContent
+  property_count: 70
+  slug: auth0-rotate-client-secret-response-content
+- name: RotateClientSecretResponseContent
   property_count: 61
   slug: auth0-rotateclientsecretresponsecontent
 - name: RotateConnectionKeysRequestContent
@@ -8665,6 +9368,9 @@ json_schemas:
   slug: auth0-rule
 - name: RulesConfig
   property_count: 1
+  slug: auth0-rules-config
+- name: RulesConfig
+  property_count: 1
   slug: auth0-rulesconfig
 - name: ScimConfiguration
   property_count: 8
@@ -8678,6 +9384,12 @@ json_schemas:
 - name: ScreenGroupNameEnum
   property_count: 0
   slug: auth0-screengroupnameenum
+- name: SearchClientGrantsResponseContent
+  property_count: 2
+  slug: auth0-search-client-grants-response-content
+- name: SearchResourceServersResponseContent
+  property_count: 2
+  slug: auth0-search-resource-servers-response-content
 - name: SearchEngineVersionsEnum
   property_count: 0
   slug: auth0-searchengineversionsenum
@@ -8783,6 +9495,33 @@ json_schemas:
 - name: SessionResponseContent
   property_count: 13
   slug: auth0-sessionresponsecontent
+- name: SetEmailTemplateRequestContent
+  property_count: 9
+  slug: auth0-set-email-template-request-content
+- name: SetEmailTemplateResponseContent
+  property_count: 9
+  slug: auth0-set-email-template-response-content
+- name: SetGuardianFactorsProviderPushNotificationSnsRequestContent
+  property_count: 5
+  slug: auth0-set-guardian-factors-provider-push-notification-sns-request-content
+- name: SetGuardianSettingsRequestContent
+  property_count: 4
+  slug: auth0-set-guardian-settings-request-content
+- name: SetGuardianSettingsResponseContent
+  property_count: 4
+  slug: auth0-set-guardian-settings-response-content
+- name: SetNetworkAclRequestContent
+  property_count: 4
+  slug: auth0-set-network-acl-request-content
+- name: SetNetworkAclsResponseContent
+  property_count: 7
+  slug: auth0-set-network-acls-response-content
+- name: SetRulesConfigRequestContent
+  property_count: 1
+  slug: auth0-set-rules-config-request-content
+- name: SetRulesConfigResponseContent
+  property_count: 2
+  slug: auth0-set-rules-config-response-content
 - name: SetCustomSigningKeysRequestContent
   property_count: 1
   slug: auth0-setcustomsigningkeysrequestcontent
@@ -8921,6 +9660,9 @@ json_schemas:
 - name: SetUserAuthenticationMethodsRequestContent
   property_count: 0
   slug: auth0-setuserauthenticationmethodsrequestcontent
+- name: SigningKeys
+  property_count: 12
+  slug: auth0-signing-keys
 - name: SigningAlgorithmEnum
   property_count: 0
   slug: auth0-signingalgorithmenum
@@ -8942,6 +9684,12 @@ json_schemas:
 - name: SignupVerified
   property_count: 2
   slug: auth0-signupverified
+- name: SubjectFilter is used for search operations where only type is required
+  property_count: 3
+  slug: auth0-subject-filter
+- name: SubjectSearchResponse
+  property_count: 2
+  slug: auth0-subject-search-response
 - name: SupportedLocales
   property_count: 0
   slug: auth0-supportedlocales
@@ -9041,6 +9789,9 @@ json_schemas:
 - name: TokenQuotaConfiguration
   property_count: 1
   slug: auth0-tokenquotaconfiguration
+- name: TupleKey
+  property_count: 4
+  slug: auth0-tuple-key
 - name: TwilioProviderConfiguration
   property_count: 4
   slug: auth0-twilioproviderconfiguration
@@ -9050,9 +9801,168 @@ json_schemas:
 - name: TwilioProviderDeliveryMethodEnum
   property_count: 0
   slug: auth0-twilioproviderdeliverymethodenum
+- name: TypeDefinition
+  property_count: 3
+  slug: auth0-type-definition
 - name: UniversalLoginExperienceEnum
   property_count: 0
   slug: auth0-universalloginexperienceenum
+- name: UpdateActionResponseContent
+  property_count: 17
+  slug: auth0-update-action-response-content
+- name: UpdateAculRequestContent
+  property_count: 6
+  slug: auth0-update-acul-request-content
+- name: UpdateAculResponseContent
+  property_count: 6
+  slug: auth0-update-acul-response-content
+- name: UpdateBrandingPhoneProviderResponseContent
+  property_count: 8
+  slug: auth0-update-branding-phone-provider-response-content
+- name: UpdateBreachedPasswordDetectionSettingsRequestContent
+  property_count: 5
+  slug: auth0-update-breached-password-detection-settings-request-content
+- name: UpdateBreachedPasswordDetectionSettingsResponseContent
+  property_count: 5
+  slug: auth0-update-breached-password-detection-settings-response-content
+- name: UpdateBruteForceSettingsRequestContent
+  property_count: 6
+  slug: auth0-update-brute-force-settings-request-content
+- name: UpdateBruteForceSettingsResponseContent
+  property_count: 6
+  slug: auth0-update-brute-force-settings-response-content
+- name: UpdateClientGrantRequestContent
+  property_count: 5
+  slug: auth0-update-client-grant-request-content
+- name: UpdateClientGrantResponseContent
+  property_count: 11
+  slug: auth0-update-client-grant-response-content
+- name: UpdateClientResponseContent
+  property_count: 70
+  slug: auth0-update-client-response-content
+- name: UpdateConnectionProfileRequestContent
+  property_count: 8
+  slug: auth0-update-connection-profile-request-content
+- name: UpdateConnectionProfileResponseContent
+  property_count: 9
+  slug: auth0-update-connection-profile-response-content
+- name: UpdateConnectionRequestContent
+  property_count: 11
+  slug: auth0-update-connection-request-content
+- name: UpdateConnectionResponseContent
+  property_count: 14
+  slug: auth0-update-connection-response-content
+- name: UpdateCustomDomainResponseContent
+  property_count: 12
+  slug: auth0-update-custom-domain-response-content
+- name: UpdateEmailProviderRequestContent
+  property_count: 5
+  slug: auth0-update-email-provider-request-content
+- name: UpdateEmailProviderResponseContent
+  property_count: 5
+  slug: auth0-update-email-provider-response-content
+- name: UpdateEmailTemplateRequestContent
+  property_count: 9
+  slug: auth0-update-email-template-request-content
+- name: UpdateFlowsVaultConnectionResponseContent
+  property_count: 10
+  slug: auth0-update-flows-vault-connection-response-content
+- name: UpdateFormRequestContent
+  property_count: 8
+  slug: auth0-update-form-request-content
+- name: UpdateFormResponseContent
+  property_count: 13
+  slug: auth0-update-form-response-content
+- name: UpdateHookRequestContent
+  property_count: 4
+  slug: auth0-update-hook-request-content
+- name: UpdateHookResponseContent
+  property_count: 6
+  slug: auth0-update-hook-response-content
+- name: UpdateLogStreamRequestContent
+  property_count: 6
+  slug: auth0-update-log-stream-request-content
+- name: UpdateLogStreamResponseContent
+  property_count: 0
+  slug: auth0-update-log-stream-response-content
+- name: UpdateNetworkAclRequestContent
+  property_count: 4
+  slug: auth0-update-network-acl-request-content
+- name: UpdateNetworkAclResponseContent
+  property_count: 7
+  slug: auth0-update-network-acl-response-content
+- name: UpdateOrganizationAllConnectionResponseContent
+  property_count: 8
+  slug: auth0-update-organization-all-connection-response-content
+- name: UpdateRefreshTokenRequestContent
+  property_count: 1
+  slug: auth0-update-refresh-token-request-content
+- name: UpdateRefreshTokenResponseContent
+  property_count: 12
+  slug: auth0-update-refresh-token-response-content
+- name: UpdateResourceServerRequestContent
+  property_count: 16
+  slug: auth0-update-resource-server-request-content
+- name: UpdateResourceServerResponseContent
+  property_count: 21
+  slug: auth0-update-resource-server-response-content
+- name: UpdateRiskAssessmentsSettingsNewDeviceRequestContent
+  property_count: 1
+  slug: auth0-update-risk-assessments-settings-new-device-request-content
+- name: UpdateRiskAssessmentsSettingsNewDeviceResponseContent
+  property_count: 1
+  slug: auth0-update-risk-assessments-settings-new-device-response-content
+- name: UpdateRiskAssessmentsSettingsRequestContent
+  property_count: 1
+  slug: auth0-update-risk-assessments-settings-request-content
+- name: UpdateRiskAssessmentsSettingsResponseContent
+  property_count: 1
+  slug: auth0-update-risk-assessments-settings-response-content
+- name: UpdateRuleRequestContent
+  property_count: 4
+  slug: auth0-update-rule-request-content
+- name: UpdateRuleResponseContent
+  property_count: 6
+  slug: auth0-update-rule-response-content
+- name: UpdateSelfServiceProfileRequestContent
+  property_count: 6
+  slug: auth0-update-self-service-profile-request-content
+- name: UpdateSelfServiceProfileResponseContent
+  property_count: 9
+  slug: auth0-update-self-service-profile-response-content
+- name: UpdateSessionRequestContent
+  property_count: 1
+  slug: auth0-update-session-request-content
+- name: UpdateSessionResponseContent
+  property_count: 13
+  slug: auth0-update-session-response-content
+- name: UpdateSettingsRequestContent
+  property_count: 3
+  slug: auth0-update-settings-request-content
+- name: UpdateSettingsResponseContent
+  property_count: 3
+  slug: auth0-update-settings-response-content
+- name: UpdateSupplementalSignalsRequestContent
+  property_count: 1
+  slug: auth0-update-supplemental-signals-request-content
+- name: UpdateTenantSettingsRequestContent
+  property_count: 36
+  slug: auth0-update-tenant-settings-request-content
+- name: UpdateTenantSettingsResponseContent
+  property_count: 37
+  slug: auth0-update-tenant-settings-response-content
+- name: UpdateTokenExchangeProfileRequestContent
+  property_count: 2
+  slug: auth0-update-token-exchange-profile-request-content
+- name: UpdateUserAttributeProfileResponseContent
+  property_count: 4
+  slug: auth0-update-user-attribute-profile-response-content
+- name: UpdateUserRequestContent
+  property_count: 18
+  slug: auth0-update-user-request-content
+- name: UpdateUserResponseContent
+  property_count: 21
+  slug: auth0-update-user-response-content
 - name: UpdateActionBindingItem
   property_count: 0
   slug: auth0-updateactionbindingitem
@@ -9590,6 +10500,9 @@ json_schemas:
 - name: UpdateVerifiableCredentialTemplateResponseContent
   property_count: 9
   slug: auth0-updateverifiablecredentialtemplateresponsecontent
+- name: UserResponseSchema
+  property_count: 21
+  slug: auth0-user-response-schema
 - name: Auth0 User
   property_count: 0
   slug: auth0-user
@@ -9731,6 +10644,12 @@ json_schemas:
 - name: VerificationMethodEnum
   property_count: 0
   slug: auth0-verificationmethodenum
+- name: VerifyEmailTicketRequestContent
+  property_count: 7
+  slug: auth0-verify-email-ticket-request-content
+- name: VerifyEmailTicketResponseContent
+  property_count: 1
+  slug: auth0-verify-email-ticket-response-content
 - name: VerifyCustomDomainResponseContent
   property_count: 12
   slug: auth0-verifycustomdomainresponsecontent
@@ -9740,6 +10659,15 @@ json_schemas:
 - name: VerifyEmailTicketResponseContent
   property_count: 1
   slug: auth0-verifyemailticketresponsecontent
+- name: WriteAuthorizationModelResponse
+  property_count: 1
+  slug: auth0-write-authorization-model-response
+- name: WriteRequestDeletes
+  property_count: 2
+  slug: auth0-write-request-deletes
+- name: WriteRequestWrites
+  property_count: 2
+  slug: auth0-write-request-writes
 - name: X509CertificateCredential
   property_count: 3
   slug: auth0-x509certificatecredential
@@ -9800,13 +10728,13 @@ modified: '2026-09-16'
 name: Auth0
 nav: Providers
 network: true
-overview: 'Auth0 publishes 79 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Anomaly API, Assertions API, and 76 more. Tagged areas include Auth0, AI Agents, Authentication, Authorization, and FGA.
+overview: 'Auth0 publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including Actions API, Anomaly API, Assertions API, and 78 more. Tagged areas include Auth0, AI Agents, Authentication, Authorization, and FGA.
 
 
-  The Auth0 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
+  The Auth0 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 6 Spectral governance rulesets.
 
 
-  Auth0''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, pricing, support, and 50 more developer resources.'
+  Auth0''s developer surface includes CLI, API reference, authentication, documentation, getting-started guide, engineering blog, signup flow, and 75 more developer resources.'
 plans:
 - name: Auth0 Plans Pricing
   plan_count: 4
@@ -9879,6 +10807,18 @@ rules:
     info: 0
     warn: 3
   slug: auth0-management-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Auth0 API Rules
+  rule_count: 64
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 3
+    warn: 20
+  slug: auth0-rules
 scopes:
 - name: Auth0 Scopes
   scope_count: 221
@@ -9886,46 +10826,77 @@ scopes:
   summary_line: 221 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 72.1
+  composite: 85.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.07
+      facet: regulatory
+      mean: 15.1
+      score: 42.2
+      weight: 0.15
+    - against: base
+      contribution: 2.72
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 72.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.02
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 79.0
+    artifact_dirs: 49
+    catalog_earned: 88.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 36.0
+    catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 64.8
-    developer_ergonomics: 60.0
-    discoverability: 61.7
-    operational_transparency: 76.3
+    access_clarity: 76.6
+    contract_governance: 45.5
+    contract_quality: 77.6
+    developer_ergonomics: 72.7
+    discoverability: 82.1
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
-    score: 65.0
-  previous_composite: 71.8
+    score: 100.0
+  previous_composite: 84.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 92.3
       derived: 0
-      marker_coverage: 0.0
-      total: 124
+      marker_coverage: 66.7
+      total: 78
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -9948,6 +10919,16 @@ security:
   name: Auth0 Trust Center
   slug: auth0-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR, FIPS 140
+skill_count: 4
+skills:
+- name: auth0-create-and-retrieve-user
+  slug: auth0-create-and-retrieve-user
+- name: auth0-create-client-and-rotate-secret
+  slug: auth0-create-client-and-rotate-secret
+- name: auth0-create-org-and-add-connection
+  slug: auth0-create-org-and-add-connection
+- name: auth0-manage-role-permissions
+  slug: auth0-manage-role-permissions
 slug: auth0
 solutions:
 - description: Comprehensive CIAM solution for customer-facing applications with self-service registration, social login, and adaptive MFA.

@@ -19,37 +19,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Regal Ai Agentic Access
-  operation_count: 9
+  name: Regal Agentic Access
+  operation_count: 13
   slug: regal-ai-agentic-access
-  summary_line: 9 operations · 5 acting
+  summary_line: 13 operations · 5 acting
 api_count: 6
 apis:
 - description: Regal publishes 40+ reporting webhook event types covering agent activity, call lifecycle (placed, completed, IVR triggered, wrapup), call recording and transcript availability, AI call analysis, task
@@ -248,7 +258,7 @@ common:
   url: https://www.regal.ai/
 - group: other
   href: https://artifacts.apis.io/regal-ai/capabilities/regal-ai-capability-edges.yml
-  title: ''
+  title: Regal Business Capability Map
   type: CapabilityMap
   url: capabilities/regal-ai-capability-edges.yml
 - group: build
@@ -402,36 +412,156 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@regalio
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://developer.regal.ai/docs/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://developer.regal.ai/docs/hubspot
+- group: build
+  title: Segment
+  type: Integrations
+  url: https://developer.regal.ai/docs/segment
+- group: build
+  title: mParticle
+  type: Integrations
+  url: https://developer.regal.ai/docs/mparticle
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/zendesk
+- group: build
+  title: Kustomer
+  type: Integrations
+  url: https://developer.regal.ai/docs/kustomer
+- group: build
+  title: Klaviyo
+  type: Integrations
+  url: https://developer.regal.ai/docs/klaviyo
+- group: build
+  title: Braze
+  type: Integrations
+  url: https://developer.regal.ai/docs/braze
+- group: build
+  title: Marketo
+  type: Integrations
+  url: https://developer.regal.ai/docs/marketo
+- group: build
+  title: Customer.io
+  type: Integrations
+  url: https://developer.regal.ai/docs/customerio
+- group: build
+  title: Iterable
+  type: Integrations
+  url: https://developer.regal.ai/docs/iterable
+- group: build
+  title: Microsoft Dynamics 365
+  type: Integrations
+  url: https://developer.regal.ai/docs/microsoft-dynamics-365
+- group: build
+  title: Zoho
+  type: Integrations
+  url: https://developer.regal.ai/docs/zoho
+- group: build
+  title: Hightouch
+  type: Integrations
+  url: https://developer.regal.ai/docs/hightouch
+- group: build
+  title: Cal.com
+  type: Integrations
+  url: https://developer.regal.ai/docs/calcom
+- group: build
+  title: Calendly
+  type: Integrations
+  url: https://developer.regal.ai/docs/calendly
+- group: build
+  title: Zapier
+  type: Integrations
+  url: https://developer.regal.ai/docs/zapier
+- group: build
+  title: SendGrid
+  type: Integrations
+  url: https://developer.regal.ai/docs/sendgrid
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://developer.regal.ai/docs/slack
+- group: build
+  title: Microsoft Teams
+  type: Integrations
+  url: https://developer.regal.ai/docs/microsoft-teams
+- group: build
+  title: 8x8
+  type: Integrations
+  url: https://developer.regal.ai/docs/8x8
+- group: build
+  title: Five9
+  type: Integrations
+  url: https://developer.regal.ai/docs/five9
+- group: build
+  title: Talkdesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/talkdesk
+- group: build
+  title: Snowflake Data Share
+  type: Integrations
+  url: https://developer.regal.ai/docs/snowflake-data-share
+- group: build
+  title: Amazon S3
+  type: Integrations
+  url: https://developer.regal.ai/docs/amazon-s3
+- group: build
+  title: Freshdesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/freshdesk
+- group: build
+  title: Assembled
+  type: Integrations
+  url: https://developer.regal.ai/docs/assembled
+- group: build
+  title: Gong
+  type: Integrations
+  url: https://developer.regal.ai/docs/gong
+- group: build
+  title: Balto
+  type: Integrations
+  url: https://developer.regal.ai/docs/balto
+- group: build
+  title: Kindly
+  type: Integrations
+  url: https://developer.regal.ai/docs/kindlyai
 - group: other
-  title: ''
+  title: Salesforce Embed
   type: Embed
   url: https://developer.regal.ai/docs/salesforce-embed
 - group: other
-  title: ''
+  title: Kustomer Embed
   type: Embed
   url: https://developer.regal.ai/docs/kustomer-embed
 - group: other
-  title: ''
+  title: Retool Embed
   type: Embed
   url: https://developer.regal.ai/docs/retool
 - group: other
-  title: ''
+  title: Chrome Extension
   type: Embed
   url: https://developer.regal.ai/docs/chrome-extension
 - group: other
-  title: ''
+  title: Google SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/google-sso
 - group: other
-  title: ''
+  title: Okta SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/okta-sso
 - group: other
-  title: ''
+  title: Azure SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/azure-sso
 - group: other
-  title: ''
+  title: Okta SCIM
   type: SCIM
   url: https://developer.regal.ai/docs/okta-scim
 - group: design
@@ -441,7 +571,7 @@ common:
   url: vocabulary/regal-ai-vocabulary.yml
 - group: agent
   href: https://artifacts.apis.io/regal-ai/mcp/regal-ai-mcp.yml
-  title: ''
+  title: Regal MCP
   type: MCPServer
   url: mcp/regal-ai-mcp.yml
 - group: build
@@ -450,7 +580,7 @@ common:
   type: ToolCrosswalk
   url: mcp/regal-ai-tool-crosswalk.yml
 - group: docs
-  title: ''
+  title: Regal MCP
   type: Documentation
   url: https://developer.regal.ai/docs/regal-mcp
 - group: agent
@@ -475,7 +605,7 @@ common:
   url: packages/regal-ai-packages.yml
 - group: build
   href: https://artifacts.apis.io/regal-ai/packages/regal-ai-packages.yml
-  title: ''
+  title: Regal Conversations SDK
   type: SDKs
   url: packages/regal-ai-packages.yml
 - group: design
@@ -513,7 +643,7 @@ common:
   type: ChangeLog
   url: changelog/regal-ai-changelog.yml
 - group: operate
-  title: ''
+  title: What's New
   type: ChangeLog
   url: https://www.regal.io/category/whats-new
 - group: start
@@ -550,22 +680,22 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-ingest-contact-and-event.md
-  title: ''
+  title: Ingest a Regal contact and event
   type: AgentSkill
   url: skills/regal-ai-ingest-contact-and-event.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-register-branded-phone-number.md
-  title: ''
+  title: Register a branded phone number with carriers
   type: AgentSkill
   url: skills/regal-ai-register-branded-phone-number.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-send-sms.md
-  title: ''
+  title: Send an SMS through Regal
   type: AgentSkill
   url: skills/regal-ai-send-sms.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-resolve-call-handoff.md
-  title: ''
+  title: Resolve a Regal AI call handoff
   type: AgentSkill
   url: skills/regal-ai-resolve-call-handoff.md
 - group: start
@@ -589,7 +719,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/regal-ai
 - group: build
-  title: ''
+  title: Regal Public Workspace
   type: Postman
   url: https://app.getpostman.com/run-collection/17258986-81c59f40-7e22-480e-bb40-aa29250b0e35
 - group: build
@@ -617,6 +747,31 @@ common:
   title: ''
   type: Examples
   url: examples/regal-call-completed-webhook-example.json
+- group: commercial
+  href: https://artifacts.apis.io/regal-ai/terms/regal-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/regal-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/regal-ai/compliance/regal-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/regal-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/regal-ai/eligibility/regal-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/regal-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/regal-ai/ai-preferences/regal-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/regal-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/regal-ai/data-license/regal-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/regal-ai-data-license.yml
 created: '2026-05-24'
 description: Regal is a New York City-based AI Agent Platform purpose-built for contact center operations. The Regal platform lets enterprises design, test, deploy, monitor, and continuously improve AI Phone Agents, SMS Agents, Chat Agents, and WebRTC Voice Agents for inbound and outbound use cases including sales, customer support, scheduling, collections, and lead qualification. The product surface includes an Agent Builder (no-code prompts, actions, knowledge base, variants, languages, LLM models), a Sales Dialer, Journey Builder for orchestrating multi-channel customer experiences, Conversation Intelligence for QA and analytics, and a Copilot that automates agent design. Regal exposes a public REST API spanning a Custom Events ingest endpoint (events.regalvoice.com/events) for contact and event ingestion plus a v1 management API (api.regal.ai/v1) covering Branded Phone Numbers, Business Profiles, Active Phone Numbers, Campaigns, Dispositions, and outbound SMS message sending. The platform
   also publishes 40+ reporting webhook event types covering calls, SMS, MMS, email, voicemail, agent activity, contacts, and journey state, plus a Custom Actions framework that lets voice agents call out to customer-owned HTTP endpoints during conversations. Regal integrates natively with Segment, mParticle, HubSpot, Salesforce, Zendesk, Kustomer, Klaviyo, Braze, Marketo, Customer.io, Iterable, Microsoft Dynamics 365, Zoho, Hightouch, Cal.com, Calendly, Snowflake, S3, Slack, Microsoft Teams, Five9, Talkdesk, and 8x8.
@@ -656,7 +811,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Regal Ai Finops
+  name: Regal Finops
   primary_unit: ''
   service_category: ''
   slug: regal-ai-finops
@@ -696,21 +851,21 @@ modified: '2026-10-06'
 name: Regal
 nav: Providers
 network: true
-overview: 'Regal publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reporting Webhooks, Campaigns API, Dispositions API, and 7 more. Tagged areas include Artificial Intelligence, AI Agents, Voice AI, Contact Center, and Outbound Calling.
+overview: 'Regal publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Reporting Webhooks, Campaigns API, Dispositions API, and 7 more. Tagged areas include Artificial Intelligence, AI Agents, Voice AI, Contact Center, and Outbound Calling.
 
 
   The Regal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 83 more developer resources.'
+  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 118 more developer resources.'
 plans:
-- name: Regal Ai Plans Pricing
+- name: Regal Plans Pricing
   plan_count: 1
   slug: regal-ai-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 8
-  name: Regal Ai Rate Limits
+  name: Regal Rate Limits
   slug: regal-ai-rate-limits
 rules:
 - authorship: generated
@@ -749,28 +904,45 @@ rules:
     warn: 2
   slug: regal-rules
 scopes:
-- name: Regal Ai Scopes
+- name: Regal Scopes
   scope_count: 4
   slug: regal-ai-scopes
   summary_line: 4 scopes · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 72.8
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.98
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: -1.3
   facets:
-    access_clarity: 64.5
+    access_clarity: 61.7
     contract_governance: 45.5
-    contract_quality: 72.8
-    developer_ergonomics: 78.0
+    contract_quality: 77.4
+    developer_ergonomics: 76.2
     discoverability: 71.7
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -778,7 +950,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 70.0
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -794,9 +966,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -804,19 +976,19 @@ score:
 screenshot: https://apis.io/screenshots/regal-ai/regal-ai-2026-06-20T192753.png
 security:
 - kind: authentication
-  name: Regal Ai Authentication
+  name: Regal Authentication
   slug: regal-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Regal Ai Domain Security
+  name: Regal Domain Security
   slug: regal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Regal Ai Vulnerability Disclosure
+  name: Regal Vulnerability Disclosure
   slug: regal-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Regal Ai Trust Center
+  name: Regal Trust Center
   slug: regal-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR, CCPA
 skill_count: 4

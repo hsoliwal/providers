@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public GraphQL API for the Glue workspace — send messages (sendMessage), read workspaces, threads, and groups, with Relay cursor-connection pagination and OAuth2 bearer auth.
@@ -185,6 +195,40 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/apiglue/talks/blob/3b4fb169d32eac883f17ae215a73995488750eb4/api-design/rulesets/api-design-standards-ruleset-extended.json
+- group: commercial
+  href: https://artifacts.apis.io/glue/terms/glue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glue/privacy/glue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glue-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glue/compliance/glue-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/glue-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/glue/eligibility/glue-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glue-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glue/ai-preferences/glue-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glue-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glue/data-license/glue-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glue-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apiglue/claude-marketplace-api-governance
 created: '2026-07-17'
 description: Glue is a team communication platform that replaces channel-based chat with structured, named threads so decisions stay organized and don't get lost, with AI agents (@Glue, @Cursor) that can be mentioned inside threads to summarize, add context, and generate work. For developers, Glue exposes a public GraphQL API at api.gluegroups.com for sending messages and reading workspaces, threads, and groups; OAuth 2.0 authentication (client-credentials for the GraphQL API, plus an authorization-code flow with dynamic client registration and PKCE for a hosted remote MCP server at mcp.glue.ai); outbound webhooks (message.created, thread.created) signed with HMAC-SHA256; and idempotent upsert keys on message and thread creation. Glue is SOC 2 compliant, supports SSO (Google, Okta), and is backed by Craft Ventures and Y Combinator.
 finops:
@@ -211,7 +255,7 @@ overview: 'Glue is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Glue catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Glue''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 22 more developer resources.'
+  Glue''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 29 more developer resources.'
 plans:
 - name: Glue Plans Pricing
   plan_count: 3
@@ -219,7 +263,7 @@ plans:
 - name: Glue Price Estimates
   plan_count: 0
   slug: glue-price-estimates
-random_paper: 21
+random_paper: 29
 rules:
 - authorship: provider
   effective_rule_count: 56
@@ -240,23 +284,34 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 60.5
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 56.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 67.0
     catalog_earned_first_party: 27.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 63.6
     contract_quality: 39.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 60.5
+    operational_transparency: 26.2
+  previous_composite: 59.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -266,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

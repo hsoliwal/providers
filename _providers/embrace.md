@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 53.6
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: A Prometheus-compatible read API for querying Embrace metrics with PromQL. Standard Embrace metrics and any Custom Metrics an organization has created are queryable across one app, several apps, or ev
@@ -220,6 +230,15 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/embrace-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/embrace/privacy/embrace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/embrace-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/embrace-io/cortex-xcor-rum-claude-plugin
 created: '2026-08-12'
 description: Embrace is a user-focused observability platform for mobile and web applications, built on OpenTelemetry. Its SDKs for iOS, Android, React Native, Flutter, Unity and the browser capture full-fidelity session, crash, exception, log, trace and network telemetry from real users, and the platform turns that into crash-free rates, user journeys, synthetics and custom dashboards. For programmatic access Embrace publishes a Prometheus-compatible Metrics API queried with PromQL, a Custom Metrics API for creating and managing derived metrics, OTLP forwarding to third-party destinations such as Datadog, Grafana Cloud, New Relic, Honeycomb, Elastic, Splunk, Chronosphere and Observe, outgoing alert webhooks, and a hosted Model Context Protocol server that exposes 21 read tools over crash, exception, log, span, session and network data to AI assistants using OAuth 2.0 or service-account bearer tokens.
 finops:
@@ -246,12 +265,12 @@ overview: 'Embrace is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Embrace catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Embrace''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  Embrace''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Embrace Plans Pricing
   plan_count: 3
   slug: embrace-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 14
   name: Embrace Rate Limits
@@ -262,24 +281,35 @@ scopes:
   slug: embrace-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 69.3
+  band: strong
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    base: 60.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
-    access_clarity: 92.1
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 45.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.3
-    operational_transparency: 84.2
-  previous_composite: 68.0
+    operational_transparency: 83.3
+  previous_composite: 64.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -289,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

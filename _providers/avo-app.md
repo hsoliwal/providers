@@ -13,32 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.avo.app
@@ -46,8 +57,13 @@ apis:
   description: 'Avo API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Avo API
   slug: avo-app-api
-artifact_total: 11
+artifact_total: 12
 common:
+- group: agent
+  href: https://artifacts.apis.io/avo-app/mcp/avo-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/avo-app-hosted-mcp.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -180,8 +196,41 @@ common:
   title: ''
   type: APIReference
   url: https://www.avo.app/docs
+- group: commercial
+  href: https://artifacts.apis.io/avo-app/terms/avo-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avo-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avo-app/compliance/avo-app-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/avo-app-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/avo-app/eligibility/avo-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avo-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avo-app/ai-preferences/avo-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avo-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avo-app/data-license/avo-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avo-app-data-license.yml
 created: '2026-10-29'
 description: Avo provides a data governance platform that helps product teams design, implement, and monitor analytics tracking plans. Their solution enables unified tracking across teams, automated review workflows, and real‑time data quality monitoring, ensuring that every event is defined correctly, implemented accurately, and trusted everywhere. Avo’s AI‑assisted tools simplify schema management, observability, and integration with major analytics stacks, making data governance scalable and reliable for modern product organizations.
+finops:
+- has_sources: true
+  method: derived
+  name: Avo Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: avo-app-finops
+  template: false
 image: https://cdn.prod.website-files.com/65b671b80c07b825f14b65c6/693af61123c92524b2dc37fb_UPDATED%20Opengraph%20image.png
 json_schemas:
 - name: GetWorkspacesWorkspaceidInspectorIssuesIssueidVariationsResp
@@ -212,12 +261,12 @@ overview: 'Avo is listed with 1 API on the [APIs.io](https://apis.io/) network. 
   The Avo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Avo''s developer surface includes getting-started guide, CLI, authentication, sandbox, documentation, pricing, engineering blog, and 22 more developer resources.'
+  Avo''s developer surface includes getting-started guide, CLI, authentication, sandbox, documentation, pricing, engineering blog, and 28 more developer resources.'
 plans:
-- name: Avo App Plans Pricing
+- name: Avo Plans Pricing
   plan_count: 3
   slug: avo-app-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -233,23 +282,34 @@ rules:
   slug: avo-app-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    base: 50.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.77
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 71.8
+    artifact_dirs: 33
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 23.6
-    developer_ergonomics: 45.2
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 50.0
+    contract_quality: 26.1
+    developer_ergonomics: 65.1
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 52.5
   provenance:
     conformance: derived
     contracts:
@@ -257,31 +317,32 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/avo-app/avo-app-2026-11-03T121429.png
 security:
 - kind: authentication
-  name: Avo App Authentication
+  name: Avo Authentication
   slug: avo-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Avo App Domain Security
+  name: Avo Domain Security
   slug: avo-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Avo App Trust Center
+  name: Avo Trust Center
   slug: avo-app-trust-center
   summary_line: SOC 2, GDPR
 slug: avo-app

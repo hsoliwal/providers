@@ -14,38 +14,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 56.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Threadsnoop Com Agentic Access
+  name: threadsnoop-com Agentic Access
   operation_count: 7
   slug: threadsnoop-com-agentic-access
   summary_line: 7 operations
@@ -55,29 +64,65 @@ apis:
   baseurl_source: declared
   description: The Account API from threadsnoop-com — 1 operation(s) for account.
   name: threadsnoop-com Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my credit balance and rate limit
+    question: How many credits do I have left on my ThreadSnoop account?
+  phrasing_ops: 1
   slug: threadsnoop-com-account-api
 - baseURL: https://api.threadsnoop.com
   baseurl_source: declared
   description: The Comments API from threadsnoop-com — 2 operation(s) for comments.
   name: threadsnoop-com Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments from a subreddit or author
+    question: How do I pull every comment from a subreddit?
+  - id: getCommentTree
+    intent: Get the full comment tree of a post
+    question: Can I get every nested comment on a post in one call?
+  phrasing_ops: 2
   slug: threadsnoop-com-comments-api
 - baseURL: https://api.threadsnoop.com
   baseurl_source: declared
   description: The Posts API from threadsnoop-com — 1 operation(s) for posts.
   name: threadsnoop-com Posts API
+  phrasing_intents:
+  - id: listPosts
+    intent: List or fetch Reddit posts
+    question: How do I list the newest posts from a subreddit?
+  phrasing_ops: 1
   slug: threadsnoop-com-posts-api
 - baseURL: https://api.threadsnoop.com
   baseurl_source: declared
   description: The Subreddits API from threadsnoop-com — 2 operation(s) for subreddits.
   name: threadsnoop-com Subreddits API
+  phrasing_intents:
+  - id: searchSubreddits
+    intent: Search subreddits by name
+    question: How do I find a subreddit whose name starts with a word?
+  - id: getSubredditRules
+    intent: Read a subreddit's rules
+    question: What are the rules of a subreddit?
+  phrasing_ops: 2
   slug: threadsnoop-com-subreddits-api
 - baseURL: https://api.threadsnoop.com
   baseurl_source: declared
   description: The Users API from threadsnoop-com — 1 operation(s) for users.
   name: threadsnoop-com Users API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get a Reddit user's karma and activity
+    question: How much karma does a Reddit user have and when did they last post?
+  phrasing_ops: 1
   slug: threadsnoop-com-users-api
-artifact_total: 21
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/threadsnoop-com/capabilities/threadsnoop-com-capability-edges.yml
+  title: threadsnoop-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/threadsnoop-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/threadsnoop-com/agentic-access/threadsnoop-com-agentic-access.yml
   title: ''
@@ -225,6 +270,35 @@ common:
   title: ''
   type: SignUp
   url: https://threadsnoop.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/threadsnoop-com/terms/threadsnoop-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/threadsnoop-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/threadsnoop-com/privacy/threadsnoop-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/threadsnoop-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/threadsnoop-com/eligibility/threadsnoop-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/threadsnoop-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/threadsnoop-com/ai-preferences/threadsnoop-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/threadsnoop-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/threadsnoop-com/data-license/threadsnoop-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/threadsnoop-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/threadsnoop/reddit-skills
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -242,6 +316,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: ThreadSnoop provides a pay‑per‑read Reddit API designed for AI agents and developers. It offers read‑only access to Reddit posts, comments, comment trees, subreddit searches, subreddit rules, and user profiles via a simple REST or MCP interface. The service is built for Claude, Claude Desktop, claude.ai, and any AI agent needing reliable Reddit data without authentication or write capabilities. Pricing is usage‑based, starting at $0.0015 per read, with free credits on signup. Documentation includes quick‑start guides, authentication details, rate limits, error handling, and pagination conventions.
+finops:
+- has_sources: true
+  method: derived
+  name: threadsnoop-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: threadsnoop-com-finops
+  template: true
 image: https://threadsnoop.com/logo.png
 json_schemas:
 - name: AccountEnvelope
@@ -253,6 +335,9 @@ json_schemas:
 - name: CommentTreeEnvelope
   property_count: 2
   slug: threadsnoop-com-comment-tree-envelope
+- name: PostListEnvelope
+  property_count: 2
+  slug: threadsnoop-com-post-list-envelope
 - name: SubredditRulesEnvelope
   property_count: 2
   slug: threadsnoop-com-subreddit-rules-envelope
@@ -272,21 +357,21 @@ modified: '2026-10-31'
 name: threadsnoop-com
 nav: Providers
 network: true
-overview: 'threadsnoop-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Comments API, Posts API, and 2 more. Tagged areas include Reddit, Artificial Intelligence, MCP, and Read Only.
+overview: 'threadsnoop-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Comments API, Posts API, and 2 more. Tagged areas include Reddit, Artificial Intelligence, MCP, and Read Only.
 
 
   The threadsnoop-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  threadsnoop-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  threadsnoop-com''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 32 more developer resources.'
 plans:
-- name: Threadsnoop Com Plans Pricing
+- name: threadsnoop-com Plans Pricing
   plan_count: 1
   slug: threadsnoop-com-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 1
-  name: Threadsnoop Com Rate Limits
+  name: threadsnoop-com Rate Limits
   slug: threadsnoop-com-rate-limits
 rules:
 - authorship: generated
@@ -301,30 +386,42 @@ rules:
     info: 1
     warn: 1
   slug: threadsnoop-com-rules
-scopes:
-- name: Threadsnoop Com Scopes
-  scope_count: 0
-  slug: threadsnoop-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.6
+  band: strong
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    base: 59.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.22
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 45
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 67.5
-    developer_ergonomics: 42.1
-    discoverability: 58.0
-    operational_transparency: 34.2
-  previous_composite: 60.8
+    contract_quality: 75.5
+    developer_ergonomics: 64.4
+    discoverability: 76.8
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,26 +437,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/threadsnoop-com/threadsnoop-com-2026-11-03T144709.png
 security:
 - kind: authentication
-  name: Threadsnoop Com Authentication
+  name: threadsnoop-com Authentication
   slug: threadsnoop-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Threadsnoop Com Domain Security
+  name: threadsnoop-com Domain Security
   slug: threadsnoop-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Threadsnoop Com Vulnerability Disclosure
+  name: threadsnoop-com Vulnerability Disclosure
   slug: threadsnoop-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

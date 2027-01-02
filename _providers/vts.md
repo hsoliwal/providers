@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Vts Agentic Access
+  name: VTS Agentic Access
   operation_count: 91
   slug: vts-agentic-access
   summary_line: 91 operations · 6 acting
@@ -313,7 +323,7 @@ common:
   url: https://www.vts.com/feed
 - group: other
   href: https://artifacts.apis.io/vts/capabilities/vts-capability-edges.yml
-  title: ''
+  title: VTS Business Capability Map
   type: CapabilityMap
   url: capabilities/vts-capability-edges.yml
 - group: company
@@ -344,6 +354,10 @@ common:
   title: ''
   type: Support
   url: https://readme.vts.com/docs/faqs
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vts.com/cre-technology-partners
 - group: start
   title: ''
   type: SignUp
@@ -450,6 +464,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/vts/privacy/vts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vts-privacy-policy.yml
 created: '2026-07-17'
 description: VTS (View The Space) is the commercial real estate leasing, asset management, and tenant-experience platform used by landlords, property managers, and brokers to run their leasing pipeline and operate their buildings. The VTS Lease REST API exposes portfolio data — assets, spaces, leases, deals, deal terms, lease terms, financials, budgets, tenants, buildings, and listings — plus a Leasing Availability API for publishing real-time building/listing availability, and VTS Activate (OIDC/SAML SSO and bulk data export) for the tenant-experience product. Authentication is HTTP Basic (API Key + Secret) for the Lease API and OAuth 2.0 Authorization Code with PKCE / OpenID Connect for Activate. The developer portal, reference, sandbox, and changelog are public at readme.vts.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vts.png
@@ -458,14 +477,14 @@ modified: '2026-10-06'
 name: VTS
 nav: Providers
 network: true
-overview: 'VTS publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Admin API, Appraisals API, Approvals API, and 29 more. Tagged areas include Company, Commercial Real Estate, PropTech, Real Estate, and Leasing.
+overview: 'VTS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account Admin API, Appraisals API, Approvals API, and 29 more. Tagged areas include Company, Commercial Real Estate, PropTech, Real Estate, and Leasing.
 
 
   The VTS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VTS''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 24 more developer resources.'
-random_paper: 13
+  VTS''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 26 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -480,29 +499,46 @@ rules:
     warn: 12
   slug: vts-rules
 scopes:
-- name: Vts Scopes
+- name: VTS Scopes
   scope_count: 4
   slug: vts-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.3
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.78
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.7
+  delta: 0.4
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 57.3
-    developer_ergonomics: 63.7
+    contract_quality: 62.6
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 43.6
+    operational_transparency: 21.4
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -518,21 +554,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/vts/vts-2026-08-17T082832.png
 security:
 - kind: authentication
-  name: Vts Authentication
+  name: VTS Authentication
   slug: vts-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Vts Domain Security
+  name: VTS Domain Security
   slug: vts-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

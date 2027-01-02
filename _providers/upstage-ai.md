@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-12-20'
 api_count: 12
 apis:
 - description: POST /chat/completions for Solar models (OpenAI-compatible).
@@ -224,11 +234,11 @@ common:
   url: https://console.upstage.ai/docs/resources/changelog
 - group: agent
   href: https://artifacts.apis.io/upstage-ai/mcp/upstage-ai-mcp.yml
-  title: ''
+  title: MCP server manifest
   type: MCPServer
   url: mcp/upstage-ai-mcp.yml
 - group: agent
-  title: ''
+  title: MCP server guide
   type: MCPServer
   url: https://console.upstage.ai/docs/guides/mcp-server
 - group: build
@@ -247,6 +257,14 @@ common:
   title: ''
   type: SLA
   url: https://console.upstage.ai/docs/terms/sla
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upstageai/eduteam-ai-edu-day
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/upstageai/studio-demo-kit-public
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -289,11 +307,11 @@ overview: 'Upstage is listed with 12 APIs on the [APIs.io](https://apis.io/) net
   The Upstage catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Upstage''s developer surface includes authentication, support, sandbox, engineering blog, documentation, API reference, changelog, and 30 more developer resources.'
-random_paper: 0
+  Upstage''s developer surface includes authentication, support, sandbox, engineering blog, documentation, API reference, changelog, and 32 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 150
-  name: Upstage Ai Rate Limits
+  name: Upstage Rate Limits
   slug: upstage-ai-rate-limits
 rules:
 - authorship: generated
@@ -309,29 +327,46 @@ rules:
     warn: 1
   slug: upstage-ai-rules
 score:
-  band: thin
-  composite: 34.7
+  band: developing
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.56
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 27.7
-    developer_ergonomics: 34.5
-    discoverability: 78.3
-    operational_transparency: 64.5
+    contract_quality: 32.4
+    developer_ergonomics: 55.1
+    discoverability: 90.0
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - south-korea
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.5
+  previous_composite: 45.4
   provenance:
     conformance: derived
     contracts:
@@ -345,21 +380,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/upstage-ai/upstage-ai-2026-11-03T145504.png
 security:
 - kind: authentication
-  name: Upstage Ai Authentication
+  name: Upstage Authentication
   slug: upstage-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Upstage Ai Domain Security
+  name: Upstage Domain Security
   slug: upstage-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: upstage-ai

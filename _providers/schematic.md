@@ -12,41 +12,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-06'
+  score: 62.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 97
+- acting_count: 96
   human_in_the_loop: 3
   name: Schematic Agentic Access
   operation_count: 218
   slug: schematic-agentic-access
-  summary_line: 218 operations · 97 acting · 3 human-in-the-loop
+  summary_line: 218 operations · 96 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.schematichq.com
@@ -235,7 +244,7 @@ common:
   url: finops/schematic-finops.yml
 - group: other
   href: https://artifacts.apis.io/schematic/capabilities/schematic-capability-edges.yml
-  title: ''
+  title: Schematic Business Capability Map
   type: CapabilityMap
   url: capabilities/schematic-capability-edges.yml
 - group: agent
@@ -294,7 +303,7 @@ common:
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/schematic/refs/heads/main/examples/schematic-check-flag-example.json
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/SchematicHQ/schematic-mcp
 - group: agent
@@ -305,6 +314,10 @@ common:
   title: ''
   type: X-OpenAPI-Source
   url: https://docs.schematichq.com/openapi.json
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/schematichq/schematic-ai-tools
 created: '2026-03-27'
 description: 'Schematic is a monetization platform that lets developers implement pricing once so that go-to-market teams can control pricing, packaging and entitlements without code changes. It decouples pricing from code: engineering integrates the entitlement and metering layer, and product, sales and finance then define plans, feature access and usage limits without shipping a release. The platform covers feature flags and entitlement checks, plan and package definition, usage metering and billing integration, with an official Stripe App for entitlement management. Schematic raised $6.5M in April 2026.'
 examples:
@@ -360,13 +373,13 @@ modified: '2026-08-04'
 name: Schematic
 nav: Providers
 network: true
-overview: 'Schematic publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Billing API, Checkout API, and 17 more. Tagged areas include Billing, Entitlements, Feature Flags, Feature Management, and FinOps.
+overview: 'Schematic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Billing API, Checkout API, and 17 more. Tagged areas include Billing, Entitlements, Feature Flags, Feature Management, and FinOps.
 
 
   The Schematic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Schematic''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, changelog, code examples, and 13 more developer resources.'
+  Schematic''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, changelog, code examples, and 14 more developer resources.'
 plans:
 - name: Schematic Plans Pricing
   plan_count: 3
@@ -374,7 +387,7 @@ plans:
 - name: Schematic Price Estimates
   plan_count: 0
   slug: schematic-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Schematic Rate Limits
@@ -405,23 +418,40 @@ rules:
   slug: schematic-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 46.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.2
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 78.0
+    artifact_dirs: 29
+    catalog_earned: 73.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 50.0
-    contract_governance: 33.3
-    contract_quality: 66.3
-    developer_ergonomics: 42.9
+    access_clarity: 40.4
+    contract_governance: 19.7
+    contract_quality: 72.1
+    developer_ergonomics: 48.1
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 50.9
+    operational_transparency: 11.9
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     contracts:
@@ -435,9 +465,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

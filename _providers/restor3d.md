@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The machine-readable surface served by restor3d's corporate website. It is a stock WordPress REST API (namespaces wp/v2, wp-abilities/v1, mcp, plus SEO/caching plugin namespaces) covering site content
@@ -120,6 +130,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/restor3d-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/restor3d/terms/restor3d-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/restor3d-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/restor3d/privacy/restor3d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/restor3d-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/restor3d/eligibility/restor3d-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/restor3d-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/restor3d/ai-preferences/restor3d-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/restor3d-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/restor3d/data-license/restor3d-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/restor3d-data-license.yml
 created: '2026-08-26'
 description: restor3d is a Durham, North Carolina medical device manufacturer, founded in 2017 as a Duke University spinout, that designs and 3D-prints personalized musculoskeletal implants and the single-use instrumentation that goes with them. The company unites additive manufacturing of osseointegrative titanium and cobalt-chrome lattices, biomechanics research, and AI-driven planning and design-automation software to produce patient-matched total ankle, total knee, total hip and shoulder reconstruction systems, plus foot-and-ankle and spine fixation devices. Manufacturing and design are vertically integrated in-house, and the company sponsors device performance research at Duke. restor3d is a regulated device maker rather than a software vendor - it publishes no developer portal, no product or clinical API, no SDKs and no public OpenAPI. The only machine-readable surface it serves is its own corporate WordPress site, which exposes the standard WordPress REST API and an OAuth-protected
   Model Context Protocol endpoint over site content.
@@ -136,40 +171,51 @@ network: true
 overview: 'restor3d is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Medical Devices, Health, Orthopedics, 3D Printing, and Implants.
 
 
-  restor3d''s developer surface includes support, engineering blog, authentication, and 13 more developer resources.'
+  restor3d''s developer surface includes support, engineering blog, authentication, and 18 more developer resources.'
 plans:
-- name: Restor3D Plans Pricing
+- name: restor3d Plans Pricing
   plan_count: 0
   slug: restor3d-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Restor3D Rate Limits
+  name: restor3d Rate Limits
   slug: restor3d-rate-limits
 scopes:
-- name: Restor3D Scopes
+- name: restor3d Scopes
   scope_count: 1
   slug: restor3d-scopes
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 20.2
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 12.1
+      score: 22.1
+      weight: 0.15
+    base: 19.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.24
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 20.2
+    operational_transparency: 4.8
+  previous_composite: 21.9
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -178,9 +224,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -189,13 +235,13 @@ score:
 screenshot: https://apis.io/screenshots/restor3d/restor3d-2026-09-02T153605.png
 security:
 - kind: authentication
-  name: Restor3D Authentication
+  name: restor3d Authentication
   slug: restor3d-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Restor3D Domain Security
+  name: restor3d Domain Security
   slug: restor3d-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: restor3d
 tags:
 - Medical Devices

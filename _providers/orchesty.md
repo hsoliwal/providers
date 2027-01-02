@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Orchesty.io 2.0 API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -143,6 +153,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://orchesty.io/legal/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/orchesty/privacy/orchesty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orchesty-privacy-policy.yml
 coverage:
   checked: '2026-10-18'
   detail: Documentation pages are JavaScript-rendered and no machine-readable OpenAPI spec was found.
@@ -204,12 +219,12 @@ overview: 'Orchesty.io is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Orchesty.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Orchesty.io''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 13 more developer resources.'
+  Orchesty.io''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 14 more developer resources.'
 plans:
-- name: Orchesty Plans Pricing
+- name: Orchesty.io Plans Pricing
   plan_count: 3
   slug: orchesty-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -224,29 +239,40 @@ rules:
     warn: 2
   slug: orchesty-rules
 scopes:
-- name: Orchesty Scopes
+- name: Orchesty.io Scopes
   scope_count: 2
   slug: orchesty-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.9
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.64
+      facet: regulatory
+      mean: 15.1
+      score: 26.0
+      weight: 0.15
+    base: 36.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 32.8
-    developer_ergonomics: 26.2
+    contract_quality: 33.2
+    developer_ergonomics: 39.5
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 42.7
+    operational_transparency: 7.1
+  previous_composite: 38.2
   provenance:
     conformance: derived
     contracts:
@@ -260,21 +286,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/orchesty/orchesty-2026-11-03T140731.png
 security:
 - kind: authentication
-  name: Orchesty Authentication
+  name: Orchesty.io Authentication
   slug: orchesty-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Orchesty Domain Security
+  name: Orchesty.io Domain Security
   slug: orchesty-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: orchesty

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-12-20'
 api_count: 27
 apis:
 - description: Workday is a cloud HCM, payroll, and finance suite with a Web Services / REST API catalog spanning Human Capital Management, Payroll, Recruiting, Talent, and Time Tracking.
@@ -171,14 +181,19 @@ common:
   title: ''
   type: Examples
   url: examples/hr-and-people-employment-example.json
+- group: other
+  href: https://artifacts.apis.io/hr-and-people/compliance/hr-and-people-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hr-and-people-compliance.yml
 created: '2026-05-23'
 description: API and integration profile for the HR and people-operations landscape. This topic repo catalogs the API surface of HRIS systems, unified HR APIs, payroll providers, talent acquisition platforms, performance and engagement tools, and people-data services. The focus is a portable Employee record schema (JSON Schema), schema.org/Person aligned semantics (JSON-LD), and a shared vocabulary for the people-operations domain.
 examples:
 - key_count: 35
-  name: Hr And People Employee Example
+  name: HR & People Employee Example
   slug: hr-and-people-employee-example
 - key_count: 21
-  name: Hr And People Employment Example
+  name: HR & People Employment Example
   slug: hr-and-people-employment-example
 features:
 - description: Portable JSON Schema for an Employee record covering identity, employment, compensation, and lifecycle fields shared across HRIS systems
@@ -211,7 +226,7 @@ json_schemas:
   property_count: 21
   slug: hr-and-people-employment
 json_structures:
-- name: Hr And People Employee Structure
+- name: HR & People Employee Structure
   property_count: 0
   slug: hr-and-people-employee-structure
 jsonld:
@@ -230,8 +245,8 @@ overview: 'HR & People is listed with 27 APIs on the [APIs.io](https://apis.io/)
   The HR & People catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HR & People''s developer surface includes code examples and 9 more developer resources.'
-random_paper: 12
+  HR & People''s developer surface includes code examples and 10 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -246,31 +261,43 @@ rules:
   slug: hr-and-people-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.5
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 18.8
+      score: 12.6
+      weight: 0.15
+    base: 17.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.56
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 23.5
-    contract_quality: 21.2
+    contract_quality: 25.2
     developer_ergonomics: 0.0
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 15.5
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -279,11 +306,11 @@ score:
 screenshot: https://apis.io/screenshots/hr-and-people/hr-and-people-2026-06-20T182901.png
 security:
 - kind: domain-security
-  name: Hr And People Domain Security
+  name: HR & People Domain Security
   slug: hr-and-people-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Hr And People Trust Center
+  name: HR & People Trust Center
   slug: hr-and-people-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
 slug: hr-and-people

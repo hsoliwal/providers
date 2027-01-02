@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Talkpush Agentic Access
+  name: TalkPush Agentic Access
   operation_count: 44
   slug: talkpush-agentic-access
   summary_line: 44 operations · 23 acting
@@ -164,7 +174,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/talkpush/capabilities/talkpush-capability-edges.yml
-  title: ''
+  title: TalkPush Business Capability Map
   type: CapabilityMap
   url: capabilities/talkpush-capability-edges.yml
 - group: other
@@ -235,6 +245,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/talkpush
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.talkpush.com/integrations
 - group: auth
   href: https://artifacts.apis.io/talkpush/authentication/talkpush-authentication.yml
   title: ''
@@ -270,6 +284,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/talkpush/terms/talkpush-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/talkpush-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/talkpush/privacy/talkpush-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/talkpush-privacy-policy.yml
 created: '2026-07-17'
 description: 'TalkPush is a conversational recruiting and recruitment-automation CRM that helps high-volume employers source, screen, and engage job candidates across messaging channels (WhatsApp, SMS, Messenger, email) and AI voice agents. Its public REST API — the Talkpush API v2.0 — lets you plug external lead sources and HR/ATS technology into the platform: create and search leads (campaign invitations), manage recruiting campaigns and folders, run and complete interviews, send quick-reply and message templates, configure AI calling agents, and manage company labels, candidate attributes, movement reasons, and managers. Authentication is via an api_key query parameter, and the docs are published on a ReadMe developer hub with an llms.txt index for AI agents. Surfaced as a Seedcamp portfolio company and enriched by the API Evangelist pipeline from TalkPush''s own published developer documentation.'
 image: https://files.readme.io/2a5f3f7-small-logov1.png
@@ -278,14 +302,14 @@ modified: '2026-09-16'
 name: TalkPush
 nav: Providers
 network: true
-overview: 'TalkPush publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Calls API, Campaigns API, and 11 more. Tagged areas include Company, Recruiting, Recruitment Automation, Human Resources, and Hiring.
+overview: 'TalkPush publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Calls API, Campaigns API, and 11 more. Tagged areas include Company, Recruiting, Recruitment Automation, Human Resources, and Hiring.
 
 
   The TalkPush catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TalkPush''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 17 more developer resources.'
-random_paper: 12
+  TalkPush''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 20 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -301,23 +325,40 @@ rules:
   slug: talkpush-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 18.8
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 45.8
-    developer_ergonomics: 20.8
+    contract_quality: 50.3
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 35.7
+    operational_transparency: 4.8
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -333,9 +374,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -343,11 +384,11 @@ score:
 screenshot: https://apis.io/screenshots/talkpush/talkpush-2026-09-02T162500.png
 security:
 - kind: authentication
-  name: Talkpush Authentication
+  name: TalkPush Authentication
   slug: talkpush-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Talkpush Domain Security
+  name: TalkPush Domain Security
   slug: talkpush-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

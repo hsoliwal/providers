@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 53.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Kapa Ai Agentic Access
+  name: kapa.ai Agentic Access
   operation_count: 20
   slug: kapa-ai-agentic-access
   summary_line: 20 operations · 7 acting
@@ -112,7 +122,7 @@ common:
   url: https://www.kapa.ai/pricing
 - group: other
   href: https://artifacts.apis.io/kapa-ai/capabilities/kapa-ai-capability-edges.yml
-  title: ''
+  title: kapa.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/kapa-ai-capability-edges.yml
 - group: agent
@@ -165,12 +175,20 @@ common:
   title: ''
   type: Blog
   url: https://www.kapa.ai/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kapa-ai/kapa-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kapa-ai/kapa-plugin
 created: '2026-06-20'
 description: kapa.ai is an AI assistant and answer platform that turns technical documentation, GitHub content, forums, and developer products into a retrieval-augmented chat experience. The kapa.ai Query API lets teams ask questions, run threaded conversations with streaming answers, perform semantic retrieval and search, and pull analytics over projects and threads via a REST interface authenticated with an X-API-KEY header.
 finops:
 - has_sources: true
   method: generated
-  name: Kapa Ai Finops
+  name: kapa.ai Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: kapa-ai-finops
@@ -185,21 +203,21 @@ modified: '2026-06-20'
 name: kapa.ai
 nav: Providers
 network: true
-overview: 'kapa.ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Chat API, Feedback API, and 3 more. Tagged areas include Artificial Intelligence, Answer Engine, RAG, Documentation, and Developer Tools.
+overview: 'kapa.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Chat API, Feedback API, and 3 more. Tagged areas include Artificial Intelligence, Answer Engine, RAG, Documentation, and Developer Tools.
 
 
   The kapa.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  kapa.ai''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  kapa.ai''s developer surface includes pricing, authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Kapa Ai Plans Pricing
+- name: kapa.ai Plans Pricing
   plan_count: 3
   slug: kapa-ai-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Kapa Ai Rate Limits
+  name: kapa.ai Rate Limits
   slug: kapa-ai-rate-limits
 rules:
 - authorship: generated
@@ -216,7 +234,24 @@ rules:
   slug: kapa-ai-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 15.1
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.35
   coverage:
     artifact_dirs: 19
     catalog_earned: 56.5
@@ -224,15 +259,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 50.8
-    developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 38.3
+    contract_quality: 56.0
+    developer_ergonomics: 37.7
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     contracts:
@@ -246,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -256,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/kapa-ai/kapa-ai-2026-06-20T183921.png
 security:
 - kind: authentication
-  name: Kapa Ai Authentication
+  name: kapa.ai Authentication
   slug: kapa-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kapa Ai Domain Security
+  name: kapa.ai Domain Security
   slug: kapa-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kapa-ai

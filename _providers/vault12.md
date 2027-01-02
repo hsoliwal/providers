@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Open-source NaCl-based cryptographic relay operated as asynchronous "dead drops" for end-to-end-encrypted device-to-device communication. Clients establish anonymous session keys via a proof-of-work h
@@ -63,7 +73,7 @@ common:
   type: ContributionGuide
   url: https://github.com/vault12/zax/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/vault12/zax/blob/main/LICENSE
 - group: auth
@@ -153,6 +163,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/vault12-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/vault12/terms/vault12-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vault12-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vault12/privacy/vault12-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vault12-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vault12/eligibility/vault12-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vault12-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vault12/ai-preferences/vault12-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vault12-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vault12/data-license/vault12-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vault12-data-license.yml
 created: '2026-07-17'
 description: Vault12 is a non-custodial crypto asset security company whose Vault12 Guard mobile app backs up wallet seed phrases and private keys using Shamir's Secret Sharing across a decentralized network of appointed Guardians, with designated legacy contacts for crypto inheritance — no cloud storage and no custody of funds. Its developer surface is open source, centered on the Zax NaCl-based cryptographic relay (asynchronous end-to-end-encrypted device-to-device messaging and file exchange), the glow.ts client library, and native Shamir's Secret Sharing implementations, plus RFC 8414 OAuth 2.0 authorization-server metadata published on vault12.com and a public Zax test relay at zt.vault12.com.
 image: https://assets.rbl.ms/27528763/origin.png
@@ -164,8 +199,8 @@ network: true
 overview: 'Vault12 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Security, Backup, and Inheritance.
 
 
-  Vault12''s developer surface includes engineering blog, support, pricing, authentication, sandbox, changelog, and 17 more developer resources.'
-random_paper: 7
+  Vault12''s developer surface includes engineering blog, support, pricing, authentication, sandbox, changelog, and 22 more developer resources.'
+random_paper: 15
 scopes:
 - name: Vault12 Scopes
   scope_count: 4
@@ -173,26 +208,42 @@ scopes:
   summary_line: 4 scopes · authorizationCode/implicit/password/refresh_token
 score:
   band: thin
-  composite: 33.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 19.5
+      score: 29.7
+      weight: 0.15
+    - against: base
+      contribution: 1.86
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 31.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.77
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.1
+  previous_composite: 34.2
   provenance:
     conformance: first-party
   regulatory:
@@ -200,9 +251,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

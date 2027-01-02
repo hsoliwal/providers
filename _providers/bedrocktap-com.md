@@ -1,18 +1,15 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -21,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://bedrocktap.com
@@ -100,6 +107,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bedrocktap.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/bedrocktap-com/terms/bedrocktap-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bedrocktap-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bedrocktap-com/privacy/bedrocktap-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bedrocktap-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bedrocktap-com/eligibility/bedrocktap-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bedrocktap-com-eligibility.yml
 created: '2026-11-02'
 description: BedrockTap provides a unified MCP server aggregating data from over 250 sources, offering agents a single schema and credential set to access diverse marketing and analytics data. It supports free tier access with no credit card, and paid plans for higher usage. The platform includes tools for SEO, social media, market research, and more, all accessible via a consistent API.
 image: https://bedrocktap.com/opengraph-image.png?opengraph-image.10d2ypv12qwrr.png
@@ -115,29 +137,48 @@ network: true
 overview: 'BedrockTap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, Data Aggregation, Marketing, and Analytics.
 
 
-  BedrockTap''s developer surface includes API reference, pricing, and 9 more developer resources.'
+  BedrockTap''s developer surface includes API reference, pricing, and 12 more developer resources.'
 plans:
-- name: Bedrocktap Com Plans Pricing
+- name: BedrockTap Plans Pricing
   plan_count: 3
   slug: bedrocktap-com-plans-pricing
-random_paper: 3
+random_paper: 19
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    base: 29.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.78
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 0.0
-    contract_quality: 28.2
-    developer_ergonomics: 3.6
-    discoverability: 65.0
+    contract_quality: 34.1
+    developer_ergonomics: 7.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.7
   provenance:
     contracts:
       callable: 0.0
@@ -150,18 +191,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bedrocktap Com Domain Security
+  name: BedrockTap Domain Security
   slug: bedrocktap-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: bedrocktap-com
 tags:
 - Company

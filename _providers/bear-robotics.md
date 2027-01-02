@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -262,6 +272,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bear-robotics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bear-robotics/terms/bear-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bear-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bear-robotics/privacy/bear-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bear-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bear-robotics/eligibility/bear-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bear-robotics-eligibility.yml
 created: '2026-08-06'
 description: 'Bear Robotics builds AI-driven autonomous mobile robots for hospitality and service environments — the Servi family (Servi, Servi Plus, Servi Q, Servi Clean) for restaurants, senior living, hotels and hospitals, the Carti cargo line for warehouses and factories, and Kinisi — all managed through the Bear Universe cloud fleet platform. Founded in 2017 by former Google engineer John Ha, headquartered in Redwood City, California, and now majority-owned by LG Electronics. Bear publishes a genuinely open, gRPC-first third-party developer surface: the Bear Cloud API (39 RPCs, 27 unary and 12 server-streaming) for creating missions, streaming robot state and managing fleets, plus an on-robot Bear Base API for direct local control. The Protobuf definitions are published under MPL-2.0 in a public GitHub organization, an OpenAPI 3.0.3 document covers the transcoded REST projection, and v1.3 added outbound webhooks. API keys are issued through an account manager rather than self-serve
   signup.'
@@ -271,13 +296,13 @@ modified: '2026-10-06'
 name: Bear Robotics
 nav: Providers
 network: true
-overview: 'Bear Robotics publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carti API, Fleet Management API, Localization & Navigation API, and 6 more. Tagged areas include Robotics, Autonomous Mobile Robots, Fleet Management, Hospitality, and Food Service.
+overview: 'Bear Robotics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Carti API, Fleet Management API, Localization & Navigation API, and 6 more. Tagged areas include Robotics, Autonomous Mobile Robots, Fleet Management, Hospitality, and Food Service.
 
 
   The Bear Robotics catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bear Robotics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, changelog, and 24 more developer resources.'
+  Bear Robotics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, changelog, and 27 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -294,22 +319,39 @@ rules:
   slug: bear-robotics-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.04
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 58.1
-    developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 34.2
+    contract_quality: 61.4
+    developer_ergonomics: 64.5
+    discoverability: 73.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -317,12 +359,12 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.0
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 8
@@ -333,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -349,7 +391,7 @@ security:
 - kind: domain-security
   name: Bear Robotics Domain Security
   slug: bear-robotics-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: Dispatch a Servi delivery mission

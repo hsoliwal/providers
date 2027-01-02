@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
@@ -86,7 +96,7 @@ apis:
   description: The Embed Tenants API from Cube Dev — 2 operation(s) for embed tenants.
   name: Cube Dev Embed Tenants API
   slug: cube-dev-embed-tenants-api
-artifact_total: 31
+artifact_total: 32
 common:
 - group: operate
   href: https://artifacts.apis.io/cube-dev/rate-limits/cube-dev-rate-limits.yml
@@ -212,6 +222,44 @@ common:
   title: ''
   type: Website
   url: https://cube.dev/
+- group: commercial
+  href: https://artifacts.apis.io/cube-dev/terms/cube-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cube-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cube-dev/privacy/cube-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cube-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cube-dev/compliance/cube-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cube-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cube-dev/eligibility/cube-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cube-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cube-dev/ai-preferences/cube-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cube-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cube-dev/data-license/cube-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cube-dev-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.cube.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.cube.dev/.well-known/skills/index.json
 coverage:
   checked: '2026-10-11'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
@@ -226,7 +274,7 @@ finops:
 - has_sources: true
   method: derived
   name: Cube Dev Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: cube-dev-finops
   template: false
@@ -235,6 +283,9 @@ json_schemas:
 - name: GetApiV1DeploymentsDeploymentidIdResponse
   property_count: 4
   slug: cube-dev-get-api-v1-deployments-deploymentid-id-response
+- name: GetApiV1EmbedTenantsEmbedtenantnameIdResponse
+  property_count: 1
+  slug: cube-dev-get-api-v1-embed-tenants-embedtenantname-id-response
 - name: GetDashboardPublicidCommentsMentionableUsersResponse
   property_count: 2
   slug: cube-dev-get-dashboard-publicid-comments-mentionable-users-response
@@ -291,12 +342,12 @@ overview: 'Cube Dev is listed with 9 APIs on the [APIs.io](https://apis.io/) net
   The Cube Dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cube Dev''s developer surface includes CLI, pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
+  Cube Dev''s developer surface includes CLI, pricing, changelog, engineering blog, API reference, getting-started guide, documentation, and 28 more developer resources.'
 plans:
 - name: Cube Dev Plans Pricing
   plan_count: 3
   slug: cube-dev-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Cube Dev Rate Limits
@@ -316,23 +367,40 @@ rules:
   slug: cube-dev-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.89
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: -2.4
   facets:
-    access_clarity: 67.1
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 22.6
+    contract_quality: 28.4
+    developer_ergonomics: 45.8
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 51.9
+    operational_transparency: 42.9
+  previous_composite: 54.3
   provenance:
     conformance: derived
     contracts:
@@ -346,19 +414,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/cube-dev/cube-dev-2026-11-03T125732.png
 security:
 - kind: domain-security
   name: Cube Dev Domain Security
   slug: cube-dev-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Cube Dev Vulnerability Disclosure
   slug: cube-dev-vulnerability-disclosure

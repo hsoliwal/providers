@@ -14,30 +14,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -84,7 +94,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gentrace/capabilities/gentrace-capability-edges.yml
-  title: ''
+  title: Gentrace Business Capability Map
   type: CapabilityMap
   url: capabilities/gentrace-capability-edges.yml
 - group: auth
@@ -181,7 +191,7 @@ modified: '2026-07-19'
 name: Gentrace
 nav: Providers
 network: true
-overview: 'Gentrace publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Experiments API, Pipelines API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Evaluation, and Testing.
+overview: 'Gentrace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Datasets API, Experiments API, Pipelines API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Evaluation, and Testing.
 
 
   The Gentrace catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -206,7 +216,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

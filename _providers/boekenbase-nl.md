@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Read-only access to the Dutch books catalogue.
@@ -44,6 +54,7 @@ apis:
   slug: boekenbase-api
 - baseURL: https://nhjisqchpvhuelilkoen.supabase.co/functions/v1/api
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Read-only toegang tot de boekenbase: de catalogus van de Nederlandse'
   name: Boekenbase API V1 API
   slug: boekenbase-api-v1-api
@@ -138,14 +149,14 @@ modified: '2026-11-02'
 name: BoekenBase
 nav: Providers
 network: true
-overview: 'BoekenBase publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Books, Catalog, Netherlands, and Library.
+overview: 'BoekenBase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Books, Catalog, Netherlands, and Library.
 
 
   The BoekenBase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   BoekenBase''s developer surface includes documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 6
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -161,21 +172,48 @@ rules:
   slug: boekenbase-nl-rules
 score:
   band: emerging
-  composite: 21.4
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.07
+      facet: regulatory
+      mean: 18.4
+      score: 4.6
+      weight: 0.15
+    base: 27.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.57
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 46.9
-    developer_ergonomics: 14.3
-    discoverability: 53.6
+    contract_quality: 53.4
+    developer_ergonomics: 27.9
+    discoverability: 60.7
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - netherlands
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - benelux
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.5
   provenance:
     conformance: derived
     mcp: derived
@@ -184,16 +222,17 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Boekenbase Nl Domain Security
+  name: BoekenBase Domain Security
   slug: boekenbase-nl-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: boekenbase-nl

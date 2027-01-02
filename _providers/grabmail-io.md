@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Grabmail Io Agentic Access
+  name: grabmail-io Agentic Access
   operation_count: 6
   slug: grabmail-io-agentic-access
   summary_line: 6 operations · 1 acting
@@ -56,16 +66,45 @@ apis:
   slug: grabmail-api
 - baseURL: https://grabmail.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'What an API key opens. A key follows its account''s plan on every call: on the free plan it counts the free allowance per account instead of per IP address; on a paid plan it removes the caps and opens'
   name: grabmail-io Account API
+  phrasing_intents:
+  - id: whoAmI
+    intent: Check an API key's plan and limits
+    question: How do I check the plan and allowance of my API key?
+  - id: listDomains
+    intent: List public and premium mail domains
+    question: Which public domains can I use for disposable mailboxes?
+  phrasing_ops: 2
   slug: grabmail-io-account-api
 - baseURL: https://grabmail.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Read and empty a disposable inbox.
   name: grabmail-io Mailbox API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages waiting at an address
+    question: What emails are waiting at a grabmail address?
+  - id: readMessage
+    intent: Read a full message
+    question: How do I read the full body and headers of one email?
+  - id: deleteMessage
+    intent: Delete a message
+    question: Can I delete an email from a grabmail address right away?
+  - id: downloadAttachment
+    intent: Download an attachment
+    question: How do I download an attachment from an email?
+  phrasing_ops: 4
   slug: grabmail-io-mailbox-api
-artifact_total: 10
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/grabmail-io/capabilities/grabmail-io-capability-edges.yml
+  title: grabmail-io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/grabmail-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/grabmail-io/agentic-access/grabmail-io-agentic-access.yml
   title: ''
@@ -172,8 +211,31 @@ common:
   title: ''
   type: Blog
   url: https://grabmail.io/guides
+- group: commercial
+  href: https://artifacts.apis.io/grabmail-io/terms/grabmail-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grabmail-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grabmail-io/privacy/grabmail-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grabmail-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grabmail-io/eligibility/grabmail-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grabmail-io-eligibility.yml
 created: '2026-10-30'
 description: GrabMail.io provides free disposable email addresses with a simple REST API. Users can generate temporary inboxes, read messages, and delete them without registration. The service auto‑deletes emails after five days, offers custom domain support, and includes rate limits of 60 requests per minute for free users. It targets developers needing quick email verification in CI pipelines or testing environments.
+finops:
+- has_sources: true
+  method: derived
+  name: grabmail-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: grabmail-io-finops
+  template: true
 image: https://grabmail.io/assets/img/og-card.png
 jsonld:
 - class_count: 5
@@ -189,15 +251,15 @@ modified: '2026-10-30'
 name: grabmail-io
 nav: Providers
 network: true
-overview: 'grabmail-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Mailbox API, and 1 more. Tagged areas include Company, Email, and Developer Tools.
+overview: 'grabmail-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Account API, Mailbox API, and 1 more. Tagged areas include Company, Email, and Developer Tools.
 
 
   The grabmail-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  grabmail-io''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 16 more developer resources.'
+  grabmail-io''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Grabmail Io Plans Pricing
+- name: grabmail-io Plans Pricing
   plan_count: 4
   slug: grabmail-io-plans-pricing
 random_paper: 12
@@ -216,23 +278,40 @@ rules:
   slug: grabmail-io-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 48.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.02
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 32
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 59.2
-    developer_ergonomics: 29.8
-    discoverability: 56.7
+    contract_quality: 68.8
+    developer_ergonomics: 46.5
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 47.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -247,22 +326,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/grabmail-io/grabmail-io-2026-11-03T133005.png
 security:
 - kind: authentication
-  name: Grabmail Io Authentication
+  name: grabmail-io Authentication
   slug: grabmail-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Grabmail Io Domain Security
+  name: grabmail-io Domain Security
   slug: grabmail-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: grabmail-io

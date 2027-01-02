@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hanyang University's own Open API platform, built and run by the university rather than bought from a vendor. REST endpoints under https://api.hanyang.ac.kr/rs/ return XML or JSON, selected by file ex
@@ -149,6 +159,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/hanyang/terms/hanyang-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hanyang-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hanyang/privacy/hanyang-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hanyang-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hanyang/eligibility/hanyang-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hanyang-eligibility.yml
 coverage:
   detail: Hanyang runs a real, institution-built Open API programme, but its API catalogue is behind a developer-center member account. /api/search.page returns HTTP 200 with the detail template rendered and no rows; /develop/console.page, /notice/list.page and /board/list.page all return the login form instead of content; app keys require manual administrator approval. The public documentation pages (getting started, authentication, error codes, app registration, Android/iOS SDKs, terms of service) are readable and were the source for the authentication, errors and rate-limit artifacts in this repo, but no endpoint, no scope name and no machine-readable contract can be enumerated from outside. The one openly callable institution-operated API found is the OAI-PMH interface on the university's own DSpace host, and it returns noRecordsMatch to every harvest request. Nothing here is blocked at our end; every probe below ran and returned.
   evidence:
@@ -180,7 +205,7 @@ description: 'Hanyang University is a private research university in Seoul and A
 finops:
 - has_sources: true
   method: derived
-  name: Hanyang Finops
+  name: Hanyang University Finops
   primary_unit: ''
   service_category: Education
   slug: hanyang-finops
@@ -196,21 +221,21 @@ modified: '2026-09-16'
 name: Hanyang University
 nav: Providers
 network: true
-overview: 'Hanyang University publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, and 6 more. Tagged areas include Education, Higher Education, University, South Korea, and Seoul.
+overview: 'Hanyang University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including OAI PMH API, and 6 more. Tagged areas include Education, Higher Education, University, South Korea, and Seoul.
 
 
   The Hanyang University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hanyang University''s developer surface includes documentation, authentication, engineering blog, and 15 more developer resources.'
+  Hanyang University''s developer surface includes documentation, authentication, engineering blog, and 18 more developer resources.'
 plans:
-- name: Hanyang Plans Pricing
+- name: Hanyang University Plans Pricing
   plan_count: 2
   slug: hanyang-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Hanyang Rate Limits
+  name: Hanyang University Rate Limits
   slug: hanyang-rate-limits
 rules:
 - authorship: generated
@@ -227,22 +252,33 @@ rules:
   slug: hanyang-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 18.4
+      score: 18.7
+      weight: 0.15
+    base: 29.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.23
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 21.1
-    developer_ergonomics: 33.3
+    contract_quality: 23.5
+    developer_ergonomics: 32.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,9 +299,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -274,13 +310,13 @@ score:
 screenshot: https://apis.io/screenshots/hanyang/hanyang-2026-06-20T182515.png
 security:
 - kind: authentication
-  name: Hanyang Open Api Authentication
+  name: Hanyang University Open Api Authentication
   slug: hanyang-open-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hanyang Domain Security
+  name: Hanyang University Domain Security
   slug: hanyang-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3 · HSTS
 slug: hanyang
 tags:
 - Education

@@ -21,29 +21,48 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/evertune/vendors/evertune-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/evertune-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.evertune.ai/en/articles/17340782-evertune-onboarding-guide-starter-plan
 - group: operate
   href: https://artifacts.apis.io/evertune/rate-limits/evertune-rate-limits.yml
   title: ''
@@ -56,6 +75,14 @@ common:
 - group: docs
   title: ''
   type: Documentation
+  url: https://docs.evertune.ai/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.evertune.ai/
+- group: start
+  title: ''
+  type: DeveloperPortal
   url: https://docs.evertune.ai/
 - group: operate
   title: ''
@@ -132,6 +159,31 @@ common:
   title: ''
   type: Plans
   url: plans/evertune-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/evertune/terms/evertune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evertune-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evertune/privacy/evertune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evertune-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evertune/eligibility/evertune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/evertune-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/evertune/ai-preferences/evertune-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/evertune-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/evertune/data-license/evertune-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evertune-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: 'Evertune is a consumer of the model providers'' APIs rather than a publisher of one — its own FAQ says base-model data is "reachable only through direct API integration with the model provider" — and it ships no developer surface of its own: the pricing page''s two demo-led tiers name no API access, the Intercom help center holds three end-user articles, and app.evertune.ai is a closed SPA whose backend is undocumented; the only machine-readable thing Evertune serves is the Auth0 OIDC discovery document on auth.evertune.ai, which signs users in to that app.'
@@ -160,12 +212,12 @@ network: true
 overview: 'Evertune is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Generative Engine Optimization, AI Search, Brand Monitoring, and Marketing Intelligence.
 
 
-  Evertune''s developer surface includes documentation, pricing, engineering blog, signup flow, YouTube channel, authentication, and 14 more developer resources.'
+  Evertune''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Evertune Plans Pricing
-  plan_count: 2
+  plan_count: 3
   slug: evertune-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Evertune Rate Limits
@@ -177,34 +229,46 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: thin
-  composite: 29.4
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.78
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 35.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 80.0
+    artifact_dirs: 22
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 55.8
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 29.4
+    operational_transparency: 4.8
+  previous_composite: 31.6
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

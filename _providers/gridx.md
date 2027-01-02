@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Gridx Agentic Access
+  name: GridX Agentic Access
   operation_count: 8
   slug: gridx-agentic-access
   summary_line: 8 operations · 2 acting
@@ -140,7 +150,7 @@ description: GridX Inc. (Walnut Creek, California) is the Enterprise Rate Platfo
 finops:
 - has_sources: true
   method: generated
-  name: Gridx Finops
+  name: GridX Finops
   primary_unit: ''
   service_category: Energy and Utilities Software
   slug: gridx-finops
@@ -151,7 +161,7 @@ modified: '2026-10-06'
 name: GridX
 nav: Providers
 network: true
-overview: 'GridX publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Customer API, OpenADR API, and 1 more. Tagged areas include Energy, Utilities, Rate Engine, Billing, and Rate Analytics.
+overview: 'GridX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Customer API, OpenADR API, and 1 more. Tagged areas include Energy, Utilities, Rate Engine, Billing, and Rate Analytics.
 
 
   The GridX catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -159,13 +169,13 @@ overview: 'GridX publishes 4 API contracts indexed on the [APIs.io](https://apis
 
   GridX''s developer surface includes engineering blog, authentication, documentation, and 7 more developer resources.'
 plans:
-- name: Gridx Plans Pricing
+- name: GridX Plans Pricing
   plan_count: 1
   slug: gridx-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Gridx Rate Limits
+  name: GridX Rate Limits
   slug: gridx-rate-limits
 rules:
 - authorship: generated
@@ -182,7 +192,24 @@ rules:
   slug: gridx-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.61
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.5
@@ -190,15 +217,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 32.1
+    contract_quality: 52.0
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    operational_transparency: 7.1
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -211,9 +238,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -221,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/gridx/gridx-2026-06-20T182406.png
 security:
 - kind: authentication
-  name: Gridx Authentication
+  name: GridX Authentication
   slug: gridx-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gridx Domain Security
+  name: GridX Domain Security
   slug: gridx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gridx

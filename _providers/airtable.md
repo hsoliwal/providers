@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -19,78 +21,209 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 1
+- acting_count: 23
+  human_in_the_loop: 0
   name: Airtable Agentic Access
-  operation_count: 56
+  operation_count: 35
   slug: airtable-agentic-access
-  summary_line: 56 operations · 36 acting · 1 human-in-the-loop
+  summary_line: 35 operations · 23 acting
 api_count: 3
 apis:
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: List and create bases, retrieve base schemas
   name: Airtable Bases API
+  phrasing_intents:
+  - id: listBases
+    intent: List the bases I can access
+    question: Which Airtable bases can I access with my API key?
+  - id: createBase
+    intent: Create a base with tables and fields
+    question: How do I create a new base with its first table and fields?
+  - id: getBaseSchema
+    intent: Get a base's table and field schema
+    question: What tables and fields does a base have?
+  - id: whoami
+    intent: Check my authenticated user and scopes
+    question: Which user and scopes does my API key have?
+  phrasing_ops: 4
   slug: airtable-bases-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage comments on individual records
   name: Airtable Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments on a record
+    question: What comments have been left on a record in Airtable?
+  - id: createComment
+    intent: Comment on a record
+    question: How do I add a comment to a record?
+  - id: updateComment
+    intent: Edit a comment on a record
+    question: How do I edit a comment I already posted on a record?
+  - id: deleteComment
+    intent: Delete a comment from a record
+    question: Can I delete a comment I wrote on a record?
+  phrasing_ops: 4
   slug: airtable-comments-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create and update field definitions within a table
   name: Airtable Fields API
+  phrasing_intents:
+  - id: createField
+    intent: Create a field in a table
+    question: How do I add a new column to a table in Airtable?
+  - id: updateField
+    intent: Update a field's name or options
+    question: How do I rename an existing field?
+  phrasing_ops: 2
   slug: airtable-fields-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage user groups within the enterprise
   name: Airtable Groups API
+  phrasing_intents:
+  - id: listScimGroups
+    intent: List SCIM groups
+    question: Which groups exist in my Airtable enterprise account?
+  - id: createScimGroup
+    intent: Create a SCIM group
+    question: How do I create a new group for provisioning users?
+  - id: getScimGroup
+    intent: Get a SCIM group
+    question: What members belong to a particular SCIM group?
+  - id: replaceScimGroup
+    intent: Replace a SCIM group
+    question: How do I overwrite a group's members entirely?
+  - id: updateScimGroup
+    intent: Add or remove members from a SCIM group
+    question: How do I add a user to a group without replacing it?
+  - id: deleteScimGroup
+    intent: Delete a SCIM group
+    question: How do I remove a group from my enterprise account?
+  phrasing_ops: 6
   slug: airtable-groups-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create, read, update, and delete records in a table
   name: Airtable Records API
+  phrasing_intents:
+  - id: listRecords
+    intent: List records in a table
+    question: How do I pull all the records from an Airtable table?
+  - id: createRecords
+    intent: Create records in a table
+    question: How do I add new records to an Airtable table?
+  - id: getRecord
+    intent: Retrieve a record
+    question: How do I fetch one record by its ID?
+  - id: updateRecord
+    intent: Update selected fields of a record
+    question: How do I change just some fields of an existing record?
+  - id: replaceRecord
+    intent: Replace a record's fields
+    question: How do I overwrite every field of a record at once?
+  - id: deleteRecord
+    intent: Delete a record
+    question: How do I permanently delete a record from a table?
+  phrasing_ops: 6
   slug: airtable-records-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create and update table definitions within a base
   name: Airtable Tables API
+  phrasing_intents:
+  - id: createTable
+    intent: Create a table in a base
+    question: How do I add a new table to an existing Airtable base?
+  - id: updateTable
+    intent: Rename or redescribe a table
+    question: Can I rename an existing table without touching its fields?
+  phrasing_ops: 2
   slug: airtable-tables-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage enterprise users, permissions, and access
   name: Airtable Users API
+  phrasing_intents:
+  - id: listScimUsers
+    intent: List SCIM users
+    question: Which users are provisioned in Airtable through SCIM?
+  - id: createScimUser
+    intent: Provision a SCIM user
+    question: How do I add a new user to Airtable through SCIM?
+  - id: getScimUser
+    intent: Get a SCIM user
+    question: What is the status of a provisioned SCIM user?
+  - id: replaceScimUser
+    intent: Replace a SCIM user
+    question: How do I overwrite a SCIM user's profile entirely?
+  - id: updateScimUser
+    intent: Patch a SCIM user
+    question: How do I deactivate a provisioned user without deleting them?
+  - id: deleteScimUser
+    intent: Delete a SCIM user
+    question: How do I remove a user from my Airtable enterprise?
+  phrasing_ops: 6
   slug: airtable-users-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Subscribe to real-time change notifications on bases
   name: Airtable Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks on a base
+    question: Which webhooks are registered on my Airtable base?
+  - id: createWebhook
+    intent: Subscribe a URL to base changes
+    question: How do I get notified when records change in my base?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: Can I stop a webhook from sending notifications?
+  - id: refreshWebhook
+    intent: Extend a webhook's expiration
+    question: How do I keep an existing webhook active?
+  - id: listWebhookPayloads
+    intent: List payloads a webhook has generated
+    question: What payloads has a webhook already generated?
+  phrasing_ops: 5
   slug: airtable-webhooks-api
 arazzos:
 - description: Add a new table to an existing base and then add a field to that table.
@@ -156,7 +289,7 @@ arazzos:
 - description: Confirm the token's identity and scopes, then list the bases it can reach.
   name: Airtable Verify Token Access
   slug: airtable-verify-token-access-workflow
-artifact_total: 162
+artifact_total: 170
 asyncapis:
 - description: The Airtable Webhooks API delivers lightweight change notifications to a subscriber's notification URL whenever data within a base or table changes. Airtable sends a small "ping" via HTTP POST identif
   name: Airtable Webhooks API
@@ -226,6 +359,123 @@ collections:
   name: Airtable Audit Logs Workspaces API
   slug: open-airtable-workspaces-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/airtable/rate-limits/airtable-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/airtable-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/rules/airtable-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airtable-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/vocabulary/airtable-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airtable-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/airtable/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/asyncapi/airtable-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/airtable-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/data-model/airtable-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airtable-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/cli/airtable-cli.yml
+  title: ''
+  type: CLI
+  url: cli/airtable-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/airtable/changelog/airtable-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/airtable-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/airtable/scopes/airtable-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/airtable-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/errors/airtable-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airtable-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airtable/conformance/airtable-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airtable-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/overlays/airtable-bases-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airtable-bases-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/airtable/llms/airtable-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/airtable-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/airtable/well-known/airtable-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/airtable-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/hosts/airtable-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airtable-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/integrations/airtable-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/airtable-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/vendors/airtable-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airtable-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/airtable/packages/airtable-packages.yml
+  title: ''
+  type: Packages
+  url: packages/airtable-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.airtable.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.airtable.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://airtable.com/login
 - group: commercial
   href: https://artifacts.apis.io/airtable/plans/airtable-plans-pricing.yml
   title: ''
@@ -238,7 +488,7 @@ common:
   url: finops/airtable-finops.yml
 - group: other
   href: https://artifacts.apis.io/airtable/capabilities/airtable-capability-edges.yml
-  title: ''
+  title: Airtable Business Capability Map
   type: CapabilityMap
   url: capabilities/airtable-capability-edges.yml
 - group: company
@@ -271,122 +521,107 @@ common:
   url: https://www.postman.com/kinlaneapi/airtable/overview
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-add-table-with-fields-workflow.yml
-  title: ''
+  title: Add a Table with Fields
   type: Arazzo
   url: arazzo/airtable-add-table-with-fields-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-archive-stale-records-workflow.yml
-  title: ''
+  title: Archive Stale Records
   type: Arazzo
   url: arazzo/airtable-archive-stale-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-audit-base-schemas-workflow.yml
-  title: ''
+  title: Audit Enterprise Users
   type: Arazzo
   url: arazzo/airtable-audit-base-schemas-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-audit-enterprise-users-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-audit-enterprise-users-workflow.yml
-- group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-bulk-import-records-workflow.yml
-  title: ''
+  title: Bulk Import Records
   type: Arazzo
   url: arazzo/airtable-bulk-import-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-comment-on-record-workflow.yml
-  title: ''
+  title: Comment on Record
   type: Arazzo
   url: arazzo/airtable-comment-on-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-consume-webhook-payloads-workflow.yml
-  title: ''
+  title: Consume Webhook Payloads
   type: Arazzo
   url: arazzo/airtable-consume-webhook-payloads-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-deprovision-scim-user-workflow.yml
-  title: ''
+  title: Deprovision a SCIM User
   type: Arazzo
   url: arazzo/airtable-deprovision-scim-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-enrich-records-workflow.yml
-  title: ''
+  title: Enrich Records
   type: Arazzo
   url: arazzo/airtable-enrich-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-evolve-table-schema-workflow.yml
-  title: ''
+  title: Evolve a Table Schema
   type: Arazzo
   url: arazzo/airtable-evolve-table-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-export-audit-logs-workflow.yml
-  title: ''
+  title: Export Audit Logs
   type: Arazzo
   url: arazzo/airtable-export-audit-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-manage-comment-thread-workflow.yml
-  title: ''
+  title: Manage Comment Thread
   type: Arazzo
   url: arazzo/airtable-manage-comment-thread-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-manage-share-links-workflow.yml
-  title: ''
+  title: Onboard an Enterprise User
   type: Arazzo
   url: arazzo/airtable-manage-share-links-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-offboard-enterprise-user-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-offboard-enterprise-user-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airtable/arazzo/airtable-onboard-enterprise-user-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airtable-onboard-enterprise-user-workflow.yml
-- group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-paginate-all-records-workflow.yml
-  title: ''
+  title: Paginate All Records
   type: Arazzo
   url: arazzo/airtable-paginate-all-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-provision-base-workflow.yml
-  title: ''
+  title: Provision a Base
   type: Arazzo
   url: arazzo/airtable-provision-base-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-provision-scim-user-workflow.yml
-  title: ''
+  title: Provision a SCIM User
   type: Arazzo
   url: arazzo/airtable-provision-scim-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-provision-webhook-workflow.yml
-  title: ''
+  title: Provision a Webhook
   type: Arazzo
   url: arazzo/airtable-provision-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-provision-workspace-workflow.yml
-  title: ''
+  title: Provision a Workspace
   type: Arazzo
   url: arazzo/airtable-provision-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-refresh-webhook-workflow.yml
-  title: ''
+  title: Refresh a Webhook
   type: Arazzo
   url: arazzo/airtable-refresh-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-teardown-webhook-workflow.yml
-  title: ''
+  title: Teardown a Webhook
   type: Arazzo
   url: arazzo/airtable-teardown-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-upsert-record-workflow.yml
-  title: ''
+  title: Upsert a Record
   type: Arazzo
   url: arazzo/airtable-upsert-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/airtable/arazzo/airtable-verify-token-access-workflow.yml
-  title: ''
+  title: Verify Token Access
   type: Arazzo
   url: arazzo/airtable-verify-token-access-workflow.yml
 - group: start
@@ -557,12 +792,16 @@ common:
   title: Airtable Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/airtable/refs/heads/main/vocabulary/airtable-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.airtable.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Airtable/airtable-mcp-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/Airtable/skills
 - group: other
@@ -570,8 +809,41 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/airtable-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtable/terms/airtable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airtable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/privacy/airtable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airtable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/eligibility/airtable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airtable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airtable/ai-preferences/airtable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airtable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtable/data-license/airtable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airtable-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/airtable/gemini-airtable-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/airtable/airtable-mcp-cli
 created: '2023-11-21T00:00:00.000Z'
-description: Airtable is a cloud-based collaboration service that combines the simplicity of a spreadsheet with the complexity of a database. It provides APIs for managing bases, tables, records, and more.
+description: Airtable provides a no‑code app‑building platform that enables teams to create AI‑powered workflows, automations, and agents using their data. The service includes databases, interfaces, reporting, and governance tools for enterprises and other organizations seeking to integrate data, tools, and AI without programming.
 examples:
 - key_count: 9
   name: Airtable Audit Log Event Example
@@ -632,6 +904,21 @@ finops:
   slug: airtable-finops
   template: false
 image: https://www.airtable.com/images/logo.png
+integrations:
+- description: Connect Airtable to 5000+ apps via Zapier automations.
+  name: Zapier
+- description: Visual automation builder for complex Airtable workflows.
+  name: Make (Integromat)
+- description: Send Airtable notifications and updates to Slack channels.
+  name: Slack
+- description: Sync Airtable data with Salesforce CRM.
+  name: Salesforce
+- description: Link Airtable records to GitHub issues and pull requests.
+  name: GitHub
+- description: Enterprise SSO and SCIM provisioning via Okta.
+  name: Okta
+- description: Import from Google Sheets and sync with Google Drive.
+  name: Google Workspace
 json_schemas:
 - name: Airtable Audit Log Event
   property_count: 9
@@ -834,13 +1121,13 @@ modified: '2026-05-19'
 name: Airtable
 nav: Providers
 network: true
-overview: 'Airtable publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bases API, Comments API, Fields API, and 5 more. Tagged areas include Application, Collaboration, Data, Database, and Low-Code.
+overview: 'Airtable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bases API, Comments API, Fields API, and 5 more. Tagged areas include Application, Collaboration, Data, Database, and Low-Code.
 
 
-  The Airtable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Airtable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Airtable''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, support, and 71 more developer resources.'
+  Airtable''s developer surface includes CLI, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 100 more developer resources.'
 plans:
 - name: Airtable Plans Pricing
   plan_count: 4
@@ -848,9 +1135,9 @@ plans:
 - name: Airtable Price Estimates
   plan_count: 0
   slug: airtable-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
-- limit_count: 3
+- limit_count: 2
   name: Airtable Rate Limits
   slug: airtable-rate-limits
 rules:
@@ -878,6 +1165,18 @@ rules:
     warn: 3
   slug: airtable-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Airtable API Rules
+  rule_count: 77
+  severity_counts:
+    error: 69
+    hint: 0
+    info: 1
+    warn: 7
+  slug: airtable-rules
+- authorship: generated
   effective_rule_count: 79
   extends:
   - spectral:oas
@@ -891,44 +1190,63 @@ rules:
   slug: airtable-spectral-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.91
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 79.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    artifact_dirs: 51
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 77.6
-    developer_ergonomics: 71.9
-    discoverability: 65.0
-    operational_transparency: 55.3
+    access_clarity: 83.0
+    contract_governance: 31.8
+    contract_quality: 80.5
+    developer_ergonomics: 75.0
+    discoverability: 81.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.2
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 8
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

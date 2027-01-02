@@ -21,32 +21,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AnySkills platform provides online school services, courses, student management, video hosting, and integration features.
   name: AnySkills API
   slug: anyskills-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/anyskills-ru/llms/anyskills-ru-llms.txt
@@ -104,38 +114,50 @@ overview: 'AnySkills is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   AnySkills'' developer surface includes signup flow, pricing, and 6 more developer resources.'
 plans:
-- name: Anyskills Ru Plans Pricing
+- name: AnySkills Plans Pricing
   plan_count: 0
   slug: anyskills-ru-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Anyskills Ru Rate Limits
+  name: AnySkills Rate Limits
   slug: anyskills-ru-rate-limits
-scopes:
-- name: Anyskills Ru Scopes
-  scope_count: 0
-  slug: anyskills-ru-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 8.6
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 18.4
+      score: 2.2
+      weight: 0.15
+    base: 11.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.84
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.3
   facets:
-    access_clarity: 11.8
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 57.1
+    developer_ergonomics: 9.3
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 8.5
   provenance:
     conformance: unknown
     mcp: derived
@@ -144,23 +166,24 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/anyskills-ru/anyskills-ru-2026-12-08T192346.png
 security:
 - kind: authentication
-  name: Anyskills Ru Authentication
+  name: AnySkills Authentication
   slug: anyskills-ru-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anyskills Ru Domain Security
+  name: AnySkills Domain Security
   slug: anyskills-ru-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: anyskills-ru
 tags:
 - Education

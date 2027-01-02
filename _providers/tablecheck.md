@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Tablecheck Agentic Access
+  name: TableCheck Agentic Access
   operation_count: 46
   slug: tablecheck-agentic-access
   summary_line: 46 operations · 20 acting
@@ -53,8 +63,8 @@ apis:
   description: The availability API from TableCheck — 1 operation(s) for availability.
   name: TableCheck Availability API
   slug: tablecheck-availability-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/booking/v1
+  baseurl_source: contract
   description: The blockages API from TableCheck — 2 operation(s) for blockages.
   name: TableCheck Blockages API
   slug: tablecheck-blockages-api
@@ -63,38 +73,38 @@ apis:
   description: The calendar API from TableCheck — 1 operation(s) for calendar.
   name: TableCheck Calendar API
   slug: tablecheck-calendar-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/crm/v1
+  baseurl_source: contract
   description: The customers API from TableCheck — 3 operation(s) for customers.
   name: TableCheck Customers API
   slug: tablecheck-customers-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/crm/v1
+  baseurl_source: contract
   description: The franchises API from TableCheck — 2 operation(s) for franchises.
   name: TableCheck Franchises API
   slug: tablecheck-franchises-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/crm/v1
+  baseurl_source: contract
   description: The membership_programs API from TableCheck — 2 operation(s) for membership_programs.
   name: TableCheck Membership Programs API
   slug: tablecheck-membership-programs-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/crm/v1
+  baseurl_source: contract
   description: The memberships API from TableCheck — 2 operation(s) for memberships.
   name: TableCheck Memberships API
   slug: tablecheck-memberships-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/pos/v1
+  baseurl_source: contract
   description: The pos_journals API from TableCheck — 3 operation(s) for pos_journals.
   name: TableCheck Pos Journals API
   slug: tablecheck-pos-journals-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/booking/v1
+  baseurl_source: contract
   description: The reservation_flags API from TableCheck — 2 operation(s) for reservation_flags.
   name: TableCheck Reservation Flags API
   slug: tablecheck-reservation-flags-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/booking/v1
+  baseurl_source: contract
   description: The reservations API from TableCheck — 6 operation(s) for reservations.
   name: TableCheck Reservations API
   slug: tablecheck-reservations-api
@@ -103,13 +113,13 @@ apis:
   description: The shops API from TableCheck — 3 operation(s) for shops.
   name: TableCheck Shops API
   slug: tablecheck-shops-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/pos/v1
+  baseurl_source: contract
   description: The table_status API from TableCheck — 2 operation(s) for table_status.
   name: TableCheck Table Status API
   slug: tablecheck-table-status-api
-- baseURL: https://api.tablecheck.com/api/availability/v1
-  baseurl_source: declared
+- baseURL: https://api.tablecheck.com/api/pos/v1
+  baseurl_source: contract
   description: The tables API from TableCheck — 1 operation(s) for tables.
   name: TableCheck Tables API
   slug: tablecheck-tables-api
@@ -168,7 +178,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tablecheck/capabilities/tablecheck-capability-edges.yml
-  title: ''
+  title: TableCheck Business Capability Map
   type: CapabilityMap
   url: capabilities/tablecheck-capability-edges.yml
 - group: agent
@@ -226,7 +236,7 @@ description: TableCheck is a restaurant booking and guest-experience platform (f
 finops:
 - has_sources: true
   method: generated
-  name: Tablecheck Finops
+  name: TableCheck Finops
   primary_unit: ''
   service_category: Restaurant Reservation and Guest Management
   slug: tablecheck-finops
@@ -237,7 +247,7 @@ modified: '2026-07-05'
 name: TableCheck
 nav: Providers
 network: true
-overview: 'TableCheck publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Blockages API, Calendar API, and 11 more. Tagged areas include Restaurant, Reservations, Booking, Hospitality, and Availability.
+overview: 'TableCheck publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Availability API, Blockages API, Calendar API, and 11 more. Tagged areas include Restaurant, Reservations, Booking, Hospitality, and Availability.
 
 
   The TableCheck catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -245,13 +255,13 @@ overview: 'TableCheck publishes 14 API contracts indexed on the [APIs.io](https:
 
   TableCheck''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Tablecheck Plans Pricing
+- name: TableCheck Plans Pricing
   plan_count: 2
   slug: tablecheck-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 2
-  name: Tablecheck Rate Limits
+  name: TableCheck Rate Limits
   slug: tablecheck-rate-limits
 rules:
 - authorship: generated
@@ -268,7 +278,24 @@ rules:
   slug: tablecheck-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.28
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.5
@@ -276,14 +303,14 @@ score:
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 48.3
-    developer_ergonomics: 32.1
+    contract_quality: 54.4
+    developer_ergonomics: 31.4
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -291,7 +318,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 28.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -314,11 +347,11 @@ score:
 screenshot: https://apis.io/screenshots/tablecheck/tablecheck-2026-09-02T161720.png
 security:
 - kind: authentication
-  name: Tablecheck Authentication
+  name: TableCheck Authentication
   slug: tablecheck-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Tablecheck Domain Security
+  name: TableCheck Domain Security
   slug: tablecheck-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: tablecheck

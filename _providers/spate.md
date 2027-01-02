@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Spate API surface is reached at api.spate.nyc. Its only publicly discoverable contract is a remote Model Context Protocol server at https://api.spate.nyc/mcp, which answers anonymous initialize an
@@ -187,6 +197,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/spate/terms/spate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spate/privacy/spate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spate/compliance/spate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spate/eligibility/spate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spate/data-license/spate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spate-data-license.yml
 created: '2026-07-17'
 description: 'Spate is an AI-powered consumer trend forecasting and market intelligence platform for beauty, wellness, and food and beverage brands. It analyzes hundreds of billions of search signals and hundreds of millions of social posts across TikTok, Instagram, Reddit, and Google to predict emerging trends, benchmark competitors, surface whitespace opportunities, and track viral content and sentiment. Used by 200+ brands including Sephora, L''Oreal, P&G, Unilever, and e.l.f. Beauty across marketing, R&D, sales, and retail teams. Spate operates a live remote Model Context Protocol server at https://api.spate.nyc/mcp that exposes four trend-intelligence tools to AI agents, plus a sales-provisioned Brand Data and Trend Data API sold as a subscription add-on. Neither surface has a published OpenAPI, developer portal, SDK, or self-serve API key: Spate states that API integrations are manually configured by its technical team.'
 image: https://cdn.prod.website-files.com/687007b9a91ba29ace417424/68f11383d3f1743e47db90d4_OGImage.png
@@ -202,12 +237,12 @@ network: true
 overview: 'Spate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, Market Intelligence, Trend Forecasting, and Consumer Insights.
 
 
-  Spate''s developer surface includes engineering blog, documentation, pricing, signup flow, authentication, and 26 more developer resources.'
+  Spate''s developer surface includes engineering blog, documentation, pricing, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: Spate Plans Pricing
   plan_count: 0
   slug: spate-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Spate Rate Limits
@@ -219,9 +254,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 35.1
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    base: 32.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -229,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 30.4
+    developer_ergonomics: 29.7
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 35.1
+    operational_transparency: 26.2
+  previous_composite: 36.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -245,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

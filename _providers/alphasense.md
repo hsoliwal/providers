@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Alphasense Agentic Access
+  name: AlphaSense Agentic Access
   operation_count: 5
   slug: alphasense-agentic-access
   summary_line: 5 operations · 4 acting
@@ -84,7 +94,7 @@ apis:
   description: Document search across the AlphaSense corpus (500M+ documents).
   name: AlphaSense Search API
   slug: alphasense-search-api
-artifact_total: 109
+artifact_total: 111
 collections:
 - collection_type: postman
   name: AlphaSense Agent Authentication API
@@ -171,6 +181,95 @@ collections:
   name: AlphaSense Agent Authentication Workflow Agents API
   slug: open-alphasense-workflow-agents-api
 common:
+- group: design
+  href: https://artifacts.apis.io/alphasense/rules/alphasense-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alphasense-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alphasense/rules/alphasense-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alphasense-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/alphasense/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/alphasense/data-model/alphasense-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alphasense-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/alphasense/conventions/alphasense-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/alphasense-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.alpha-sense.com/
+- group: design
+  href: https://artifacts.apis.io/alphasense/errors/alphasense-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/alphasense-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/alphasense/conformance/alphasense-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/alphasense-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/alphasense/llms/alphasense-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/alphasense-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/alphasense/mcp/alphasense-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/alphasense-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/alphasense/well-known/alphasense-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/alphasense-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/alphasense/hosts/alphasense-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alphasense-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alphasense/integrations/alphasense-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alphasense-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alphasense/vendors/alphasense-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alphasense-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.alpha-sense.com/terms/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.alpha-sense.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.alpha-sense.com/privacy-notice/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.alpha-sense.com/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.alpha-sense.com/newsroom/
 - group: company
   title: ''
   type: Blog
@@ -277,39 +376,47 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.alpha-sense.com/llms.txt
+coverage:
+  checked: '2026-12-07'
+  detail: Developer portal provides only HTML documentation without a downloadable OpenAPI or GraphQL schema.
+  evidence:
+  - status: 200
+    url: https://developer.alpha-sense.com/api/getting-started
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: 'AlphaSense is an AI-powered market intelligence and search platform used by hedge funds, banks, corporates, consulting firms, and law firms to accelerate research and decision-making. The platform unifies 500M+ public and private documents - SEC filings, broker research from 1,500+ firms, news, earnings call transcripts, internal company content, and 260,000+ Tegus expert call transcripts (Tegus was acquired in December 2023 for ~$930M) - behind a generative search and agent layer (GenSearch, Deep Research, Workflow Agents). The developer surface is gated, enterprise-only, and is split across two contracts: an Agent API for embedding GenSearch / Deep Research / MCP tools into customer AI agents, and a set of Utility APIs (Search, Brokers, Companies, Watchlist, Trends, User, Download, Ingestion) for direct programmatic access. Both are exposed over a single OAuth 2.0-protected GraphQL endpoint at https://api.alpha-sense.com/gql, with a companion REST Ingestion API for Enterprise
   Intelligence customers. AlphaSense Enterprise Intelligence Private Cloud ships with a public Go CLI (AlphaSense-Engineering/privatecloud-cli) for installing and validating the Kubernetes-hosted environment in a customer''s own VPC.'
 examples:
 - key_count: 4
-  name: Alphasense Auth Token Example
+  name: AlphaSense Auth Token Example
   slug: alphasense-auth-token-example
 - key_count: 4
-  name: Alphasense Broker Example
+  name: AlphaSense Broker Example
   slug: alphasense-broker-example
 - key_count: 5
-  name: Alphasense Citation Example
+  name: AlphaSense Citation Example
   slug: alphasense-citation-example
 - key_count: 7
-  name: Alphasense Company Example
+  name: AlphaSense Company Example
   slug: alphasense-company-example
 - key_count: 6
-  name: Alphasense Document Example
+  name: AlphaSense Document Example
   slug: alphasense-document-example
 - key_count: 5
-  name: Alphasense Gensearch Conversation Example
+  name: AlphaSense Gensearch Conversation Example
   slug: alphasense-gensearch-conversation-example
 - key_count: 4
-  name: Alphasense Ingestion Job Example
+  name: AlphaSense Ingestion Job Example
   slug: alphasense-ingestion-job-example
 - key_count: 6
-  name: Alphasense Tegus Document Example
+  name: AlphaSense Tegus Document Example
   slug: alphasense-tegus-document-example
 - key_count: 3
-  name: Alphasense Watchlist Example
+  name: AlphaSense Watchlist Example
   slug: alphasense-watchlist-example
 - key_count: 5
-  name: Alphasense Workflow Agent Example
+  name: AlphaSense Workflow Agent Example
   slug: alphasense-workflow-agent-example
 features:
 - description: Multi-agent search-and-answer layer over 500M+ documents with auto, fast, ThinkLonger, and Deep Research reasoning modes.
@@ -333,7 +440,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Alphasense Finops
+  name: AlphaSense Finops
   primary_unit: ''
   service_category: Market Intelligence
   slug: alphasense-finops
@@ -388,28 +495,28 @@ json_schemas:
   property_count: 5
   slug: alphasense-workflow-agent
 json_structures:
-- name: Alphasense Broker Structure
+- name: AlphaSense Broker Structure
   property_count: 4
   slug: alphasense-broker-structure
-- name: Alphasense Citation Structure
+- name: AlphaSense Citation Structure
   property_count: 5
   slug: alphasense-citation-structure
-- name: Alphasense Company Structure
+- name: AlphaSense Company Structure
   property_count: 7
   slug: alphasense-company-structure
-- name: Alphasense Document Structure
+- name: AlphaSense Document Structure
   property_count: 6
   slug: alphasense-document-structure
-- name: Alphasense Gensearch Conversation Structure
+- name: AlphaSense Gensearch Conversation Structure
   property_count: 5
   slug: alphasense-gensearch-conversation-structure
-- name: Alphasense Ingestion Job Structure
+- name: AlphaSense Ingestion Job Structure
   property_count: 4
   slug: alphasense-ingestion-job-structure
-- name: Alphasense Watchlist Structure
+- name: AlphaSense Watchlist Structure
   property_count: 3
   slug: alphasense-watchlist-structure
-- name: Alphasense Workflow Agent Structure
+- name: AlphaSense Workflow Agent Structure
   property_count: 5
   slug: alphasense-workflow-agent-structure
 jsonld:
@@ -426,21 +533,21 @@ modified: '2026-10-06'
 name: AlphaSense
 nav: Providers
 network: true
-overview: 'AlphaSense publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, GenSearch API, Ingestion API, and 6 more. Tagged areas include Market Intelligence, Financial Research, Search, Generative AI, and AI Agents.
+overview: 'AlphaSense publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, GenSearch API, Ingestion API, and 6 more. Tagged areas include Market Intelligence, Financial Research, Search, Generative AI, and AI Agents.
 
 
   The AlphaSense catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AlphaSense''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, and 19 more developer resources.'
+  AlphaSense''s developer surface includes pricing, engineering blog, authentication, documentation, getting-started guide, support, and 37 more developer resources.'
 plans:
-- name: Alphasense Plans Pricing
+- name: AlphaSense Plans Pricing
   plan_count: 6
   slug: alphasense-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Alphasense Rate Limits
+  name: AlphaSense Rate Limits
   slug: alphasense-rate-limits
 rules:
 - authorship: generated
@@ -467,9 +574,26 @@ rules:
   slug: alphasense-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 17.9
+      score: 27.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.75
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 37
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
@@ -477,29 +601,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
-    contract_governance: 23.5
-    contract_quality: 64.3
-    developer_ergonomics: 51.2
-    discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 42.8
+    access_clarity: 44.7
+    contract_governance: 28.0
+    contract_quality: 72.0
+    developer_ergonomics: 51.7
+    discoverability: 76.7
+    operational_transparency: 35.7
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -507,17 +633,23 @@ score:
 screenshot: https://apis.io/screenshots/alphasense/alphasense-2026-06-20T171557.png
 security:
 - kind: authentication
-  name: Alphasense Authentication
+  name: AlphaSense Authentication
   slug: alphasense-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Alphasense Domain Security
+  name: AlphaSense Domain Security
   slug: alphasense-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Alphasense Trust Center
+  name: AlphaSense Trust Center
   slug: alphasense-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: alphasense-ingest-document-and-check-status
+  slug: alphasense-ingest-document-and-check-status
+- name: search
+  slug: alphasense-search-skill
 slug: alphasense
 solutions:
 - description: Core SaaS search and intelligence product for the full customer base.

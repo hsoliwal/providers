@@ -11,33 +11,43 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.usepomo.ai
@@ -548,7 +558,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/pomo/capabilities/pomo-capability-edges.yml
-  title: ''
+  title: Pomo Business Capability Map
   type: CapabilityMap
   url: capabilities/pomo-capability-edges.yml
 - group: other
@@ -567,7 +577,7 @@ common:
   url: https://usepomo.ai/
 - group: agent
   href: https://artifacts.apis.io/pomo/llms/pomo-llms.txt
-  title: ''
+  title: Pomo llms.txt (AI discovery)
   type: LLMsTxt
   url: llms/pomo-llms.txt
 - group: commercial
@@ -590,23 +600,23 @@ common:
   type: Blog
   url: https://usepomo.ai/blog
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://usepomo.ai/contact
 - group: operate
-  title: ''
+  title: FAQ
   type: HelpCenter
   url: https://usepomo.ai/faq
 - group: commercial
-  title: ''
+  title: Plans and pricing (homepage subscriptions section)
   type: Pricing
   url: https://usepomo.ai/
 - group: start
-  title: ''
+  title: Sign up (route named in https://usepomo.ai/robots.txt)
   type: SignUp
   url: https://usepomo.ai/sign-up
 - group: start
-  title: ''
+  title: Sign in (route named in https://usepomo.ai/robots.txt)
   type: Login
   url: https://usepomo.ai/sign-in
 - group: commercial
@@ -621,6 +631,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/pomohq/
+- group: commercial
+  href: https://artifacts.apis.io/pomo/terms/pomo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pomo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pomo/privacy/pomo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pomo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pomo/eligibility/pomo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pomo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pomo/ai-preferences/pomo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pomo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pomo/data-license/pomo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pomo-data-license.yml
 created: '2026-07-17'
 description: Pomo is an AI marketing platform that runs an always-on AI marketing team, turning continuous market, competitor, brand, and trend intelligence into strategy, creative direction, ad-placement planning, and launch-ready campaign workflows for lean growth, brand, and performance teams. It monitors signals daily, surfaces opportunity and whitespace, drafts approval-ready campaigns, briefs, and creatives, and supports AEO/GEO AI-search visibility and Marketing Mix Modeling. Pomo is also offered as a managed service where in-house marketing experts operate the platform on a customer's behalf. The platform runs on a public FastAPI backend at api.usepomo.ai that publishes an OpenAPI 3.1 contract covering 924 paths and 994 operations across campaigns, competitor tracking, market intelligence, earned media, influencer discovery, a unified data model, and connectors to Meta, Google, TikTok, LinkedIn, Shopify, Square, Stripe, QuickBooks, Klaviyo, HubSpot, and Slack, plus a bearer-gated
   programmatic API with self-service API keys and an internal MCP tool broker. The legal entity is MachFlow, Inc. dba Pomo. Founded in 2025 and based in Palo Alto, California, Pomo raised a $4.5M seed round led by Kindred Ventures with Databricks Ventures, SV Angel, and angel investors.
@@ -638,13 +673,13 @@ modified: '2026-08-13'
 name: Pomo
 nav: Providers
 network: true
-overview: 'Pomo publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ab Groups API, Agent Jobs API, Agentic Chat API, and 97 more. Tagged areas include Company, Marketing, Artificial Intelligence, Market Intelligence, and Competitive Intelligence.
+overview: 'Pomo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Ab Groups API, Agent Jobs API, Agentic Chat API, and 97 more. Tagged areas include Company, Marketing, Artificial Intelligence, Market Intelligence, and Competitive Intelligence.
 
 
   The Pomo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pomo''s developer surface includes engineering blog, support, pricing, signup flow, and 13 more developer resources.'
+  Pomo''s developer surface includes engineering blog, support, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: Pomo Plans Pricing
   plan_count: 5
@@ -652,7 +687,7 @@ plans:
 - name: Pomo Price Estimates
   plan_count: 0
   slug: pomo-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Pomo Rate Limits
@@ -672,9 +707,26 @@ rules:
   slug: pomo-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 17.9
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 50.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -682,12 +734,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 51.3
-    developer_ergonomics: 37.5
+    contract_quality: 53.2
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -695,7 +747,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.1
+  previous_composite: 59.3
   provenance:
     conformance: derived
     contracts:
@@ -710,9 +762,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

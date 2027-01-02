@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -49,13 +59,13 @@ agentic_access:
   summary_line: 52 operations · 21 acting
 api_count: 2
 apis:
-- baseURL: https://api.safello.com
-  baseurl_source: declared
+- baseURL: https://app.safello.com
+  baseurl_source: contract
   description: Account management
   name: Safello Account API
   slug: safello-account-api
-- baseURL: https://api.safello.com
-  baseurl_source: declared
+- baseURL: https://app.safello.com
+  baseurl_source: contract
   description: Authentication flow
   name: Safello Auth API
   slug: safello-auth-api
@@ -69,18 +79,18 @@ apis:
   description: Market endpoints
   name: Safello Market API
   slug: safello-market-api
-- baseURL: https://api.safello.com
-  baseurl_source: declared
+- baseURL: https://app.safello.com
+  baseurl_source: contract
   description: Buy and sell crypto
   name: Safello Orders API
   slug: safello-orders-api
-- baseURL: https://api.safello.com
-  baseurl_source: declared
+- baseURL: https://app.safello.com
+  baseurl_source: contract
   description: Price endpoints
   name: Safello Prices API
   slug: safello-prices-api
-- baseURL: https://api.safello.com
-  baseurl_source: declared
+- baseURL: https://app.safello.com
+  baseurl_source: contract
   description: User's wallet
   name: Safello Wallet API
   slug: safello-wallet-api
@@ -117,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/safello/capabilities/safello-capability-edges.yml
-  title: ''
+  title: Safello Business Capability Map
   type: CapabilityMap
   url: capabilities/safello-capability-edges.yml
 - group: other
@@ -255,14 +265,19 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/safello/arazzo/safello-onboard-customer.yml
-  title: ''
+  title: Onboard a customer with BankID
   type: Arazzo
   url: arazzo/safello-onboard-customer.yml
 - group: design
   href: https://artifacts.apis.io/safello/arazzo/safello-buy-crypto.yml
-  title: ''
+  title: Buy cryptocurrency
   type: Arazzo
   url: arazzo/safello-buy-crypto.yml
+- group: other
+  href: https://artifacts.apis.io/safello/privacy/safello-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/safello-privacy-policy.yml
 created: '2026-07-17'
 description: Safello is a Swedish cryptocurrency brokerage founded in 2013, registered with the Swedish Financial Supervisory Authority (Finansinspektionen) and listed on Nasdaq First North Growth Market since 2021. It lets people buy, sell, trade, and store digital assets, and exposes a "Cryptocurrency as a Service" (CaaS) Institutional API so third-party organisations can embed crypto buying/selling, BankID customer onboarding, KYC and compliance verification, market data, order management, and wallet balances. The v2 Institutional API (base https://api.safello.com) uses OAuth2 with client-credentials, authorization-code, and a custom Swedish BankID grant, plus a staging environment at api.s4f3.io for testing.
 image: https://framerusercontent.com/images/vWXBsKx9A6eh2AJFSk6wXzmHYNo.png
@@ -271,13 +286,13 @@ modified: '2026-07-21'
 name: Safello
 nav: Providers
 network: true
-overview: 'Safello publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Auth API, Compliance API, and 4 more. Tagged areas include Company, Fintech, Cryptocurrency, Bitcoin, and Brokerage.
+overview: 'Safello publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Auth API, Compliance API, and 4 more. Tagged areas include Company, Fintech, Cryptocurrency, Bitcoin, and Brokerage.
 
 
   The Safello catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Safello''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 25 more developer resources.'
+  Safello''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 26 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -299,9 +314,26 @@ scopes:
   summary_line: 8 scopes · urn:safello:params:oauth:grant-type:bankid/clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 51.7
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 19.5
+      score: 36.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.22
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -309,12 +341,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 52.3
-    developer_ergonomics: 63.7
+    contract_quality: 58.4
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,7 +355,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 51.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,9 +377,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

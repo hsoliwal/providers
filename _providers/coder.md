@@ -18,37 +18,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 165
-  human_in_the_loop: 8
+- acting_count: 217
+  human_in_the_loop: 7
   name: Coder Agentic Access
-  operation_count: 378
+  operation_count: 482
   slug: coder-agentic-access
-  summary_line: 378 operations · 165 acting · 8 human-in-the-loop
+  summary_line: 482 operations · 217 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: Endpoints for creating, retrieving, updating, and managing workspace lifecycle including autostart schedules, time-to-live settings, dormancy controls, ACLs, and real-time monitoring via server-sent e
@@ -292,7 +302,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/coder/capabilities/coder-capability-edges.yml
-  title: ''
+  title: Coder Business Capability Map
   type: CapabilityMap
   url: capabilities/coder-capability-edges.yml
 - group: agent
@@ -371,6 +381,54 @@ common:
   title: ''
   type: FinOps
   url: finops/coder-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/coder
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/claudecode.nvim
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/xum
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/acp-go-sdk
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/agent-tty
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/cursor-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/registry
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/ai-tokenizer
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/messaging-and-positioning
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/ai-sdk
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coder/superblink-events
 created: '2026-06-12'
 description: Coder is a self-hosted and cloud platform for remote cloud development environments (CDEs) and AI coding agents, where workspaces are defined using Terraform and connected via a secure WireGuard tunnel. It serves individual developers and enterprises in industries such as automotive, finance, government, and technology, providing governed, reproducible workspaces with IDE integrations for VS Code, JetBrains, Cursor, and others. Coder exposes a comprehensive REST API (v2) covering workspaces, templates, users, organizations, agents, and enterprise management, with a published Swagger 2.0 specification. SDKs include a built-in Go client (codersdk) and a Terraform provider; a CLI with 40+ subcommands is also available for full programmatic control.
 examples:
@@ -433,18 +491,18 @@ modified: '2026-06-12'
 name: Coder
 nav: Providers
 network: true
-overview: 'Coder publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, AI Providers API, Applications API, and 30 more. Tagged areas include Developer Tools, Remote Development, Cloud Development Environments, AI Agents, and Infrastructure.
+overview: 'Coder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Agents API, AI Providers API, Applications API, and 30 more. Tagged areas include Developer Tools, Remote Development, Cloud Development Environments, AI Agents, and Infrastructure.
 
 
   The Coder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coder''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, CLI, and 12 more developer resources.'
+  Coder''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, CLI, and 24 more developer resources.'
 plans:
 - name: Coder Plans Pricing
   plan_count: 2
   slug: coder-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Coder Rate Limits
@@ -462,8 +520,25 @@ rules:
     warn: 4
   slug: coder-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 15.1
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.9
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.3
@@ -471,30 +546,30 @@ score:
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.3
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 9.8
-    contract_quality: 50.7
-    developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 38.1
+    contract_quality: 57.7
+    developer_ergonomics: 38.8
+    discoverability: 64.3
+    operational_transparency: 35.7
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 50.0
-      total: 56
+      marker_coverage: 100.0
+      total: 28
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

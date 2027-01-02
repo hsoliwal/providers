@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: partial
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 47.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 27
+- acting_count: 54
   human_in_the_loop: 0
   name: Eigenpal Agentic Access
-  operation_count: 60
+  operation_count: 108
   slug: eigenpal-agentic-access
-  summary_line: 60 operations · 27 acting
+  summary_line: 108 operations · 54 acting
 api_count: 1
 apis:
 - baseURL: https://studio.eigenpal.com
@@ -130,7 +140,7 @@ common:
   url: https://www.eigenpal.com/blog
 - group: other
   href: https://artifacts.apis.io/eigenpal/capabilities/eigenpal-capability-edges.yml
-  title: ''
+  title: Eigenpal Business Capability Map
   type: CapabilityMap
   url: capabilities/eigenpal-capability-edges.yml
 - group: agent
@@ -259,6 +269,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/eigenpal-llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eigenpal/docx-template-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eigenpal/docx-editor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eigenpal/docx-editor-mcp-app
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eigenpal/cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eigenpal/automations
 created: '2026-07-17'
 description: EigenPal is an AI document-automation platform that replaces manual document reading and data entry for enterprises. Teams build directed graphs of typed steps (workflows) or Git-backed agents that parse, extract, classify, transform, and route data from messy scans, handwritten forms, invoices, KYC documents, claims, shipping forms, contracts, and receipts. Workflows are authored as plain files, evaluated against datasets with automated scoring before going live, and deployed on-prem or in the cloud. A public REST API, TypeScript and Python SDKs, and a CLI let developers start and monitor runs, manage files and datasets, collect human reviews, run evaluation experiments, and receive signed run-lifecycle webhooks.
 image: https://www.eigenpal.com/og-image.png
@@ -267,14 +297,14 @@ modified: '2026-10-06'
 name: Eigenpal
 nav: Providers
 network: true
-overview: 'Eigenpal publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Evaluation API, Files API, and 8 more. Tagged areas include Company, Document Processing, Artificial Intelligence, Workflow Automation, and Machine Learning.
+overview: 'Eigenpal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Automations API, Evaluation API, Files API, and 8 more. Tagged areas include Company, Document Processing, Artificial Intelligence, Workflow Automation, and Machine Learning.
 
 
   The Eigenpal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Eigenpal''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, CLI, changelog, and 22 more developer resources.'
-random_paper: 21
+  Eigenpal''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, CLI, changelog, and 27 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -290,31 +320,48 @@ rules:
   slug: eigenpal-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.99
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 67.4
-    developer_ergonomics: 68.5
+    contract_quality: 71.7
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 43.0
+    operational_transparency: 38.1
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 61.1
-      total: 18
+      marker_coverage: 100.0
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -322,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

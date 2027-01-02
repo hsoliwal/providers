@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Every Condé Nast brand site serves a top-level RSS 2.0 feed at `/feed/rss` covering the brand's most recent published articles, with Dublin Core (`dc:creator`, `dc:publisher`, `dc:subject`), Media RSS
@@ -61,7 +71,7 @@ common:
   type: IssueTracker
   url: https://github.com/CondeNast/copilot-util/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/CondeNast/copilot-util/blob/master/LICENSE
 - group: auth
@@ -137,6 +147,31 @@ common:
   title: ''
   type: Scale
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/conde-nast/terms/conde-nast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conde-nast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/conde-nast/privacy/conde-nast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conde-nast-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conde-nast/eligibility/conde-nast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/conde-nast-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/conde-nast/ai-preferences/conde-nast-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/conde-nast-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/conde-nast/data-license/conde-nast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conde-nast-data-license.yml
 created: '2026-05-23'
 description: Condé Nast is a global media company owned by Advance Publications that produces editorial content across more than two dozen iconic brands — Vogue, GQ, The New Yorker, Wired, Vanity Fair, Bon Appétit, Architectural Digest, Pitchfork, Allure, Glamour, Self, Teen Vogue, Condé Nast Traveler, Epicurious, Tatler, House & Garden, The World of Interiors, Ars Technica, Vogue Business, La Cucina Italiana and Johansens. Public content surfaces are not a developer API but a federated set of brand-level RSS feeds, schema.org NewsArticle JSON-LD on every article, monthly XML sitemaps, syndicated video on YouTube and OTT, and a private editorial CMS (internally known as Copilot) that powers all sites.
 examples:
@@ -167,8 +202,8 @@ overview: 'Condé Nast is listed with 5 APIs on the [APIs.io](https://apis.io/) 
   The Condé Nast catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Condé Nast''s developer surface includes engineering blog and 15 more developer resources.'
-random_paper: 20
+  Condé Nast''s developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -183,31 +218,51 @@ rules:
   slug: conde-nast-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 15.1
+      score: 15.4
+      weight: 0.15
+    - against: base
+      contribution: -2.01
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 20.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 10.7
-    developer_ergonomics: 11.9
-    discoverability: 63.4
-    operational_transparency: 2.6
+    contract_quality: 12.7
+    developer_ergonomics: 11.6
+    discoverability: 64.3
+    operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 17.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -215,7 +270,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Conde Nast Domain Security
+  name: Condé Nast Domain Security
   slug: conde-nast-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: conde-nast

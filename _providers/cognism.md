@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -203,10 +213,34 @@ common:
   title: ''
   type: FinOps
   url: finops/cognism-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cognism.com/integrations
 - group: company
   title: ''
   type: Blog
   url: https://www.cognism.com/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/cognism/terms/cognism-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cognism-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/privacy/cognism-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognism-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/compliance/cognism-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cognism-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cognism/eligibility/cognism-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cognism-eligibility.yml
 created: '2026-05-08'
 description: 'Cognism is a B2B sales intelligence platform selling verified emails, mobile numbers, direct dials, firmographic and technographic data, buying-intent signals and contact enrichment to sales, marketing and RevOps teams, with a compliance-first posture built around GDPR and CCPA. Its API is a three-service REST contract published as a Postman collection at developers.cognism.com — a Search API for finding contacts and companies by filter, an Enrich API for matching records you already hold, and a Redeem API for exchanging the resulting redeem ID for the full profile. Search and Enrich return preview records and cost nothing; credits are consumed only when a contact is redeemed for the first time. A Compliance API exposes the opt-out suppression list, and an Entitlement API reports which fields the account is licensed to receive. API access is sales-gated: it must be enabled on the subscription, field-level entitlements provisioned by Cognism, and a six-month bearer token generated
   in the application.'
@@ -333,12 +367,12 @@ overview: 'Cognism is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
   The Cognism catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cognism''s developer surface includes authentication, support, pricing, signup flow, engineering blog, and 23 more developer resources.'
+  Cognism''s developer surface includes authentication, support, pricing, signup flow, engineering blog, and 28 more developer resources.'
 plans:
 - name: Cognism Plans Pricing
   plan_count: 4
   slug: cognism-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Cognism Rate Limits
@@ -358,23 +392,40 @@ rules:
   slug: cognism-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 15.1
+      score: 38.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 17.4
-    developer_ergonomics: 63.7
+    contract_quality: 20.5
+    developer_ergonomics: 62.2
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 53.7
+    operational_transparency: 42.9
+  previous_composite: 51.7
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -396,9 +447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

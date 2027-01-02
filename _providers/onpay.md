@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Onpay Agentic Access
+  name: OnPay Agentic Access
   operation_count: 58
   slug: onpay-agentic-access
   summary_line: 58 operations · 28 acting
@@ -54,31 +64,130 @@ apis:
   baseurl_source: declared
   description: The Company API from OnPay — 17 operation(s) for company.
   name: OnPay Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get company information
+    question: What company information does OnPay hold for my business?
+  - id: getCompanyPaySchedules
+    intent: List company pay schedules
+    question: What pay schedules are set up for my company?
+  - id: getCompanyDeductions
+    intent: List company deductions
+    question: What deductions are set up for my company?
+  - id: postCompanyDeductions
+    intent: Create a company deduction
+    question: How do I add a new 401(k) or FSA deduction for my company?
+  - id: patchCompanyDeductionsByDeductionId
+    intent: Update a company deduction
+    question: Can I change the company match on an existing deduction?
+  - id: deleteCompanyDeductionsByDeductionId
+    intent: Delete a company deduction
+    question: How do I remove a deduction I no longer offer?
+  - id: getCompanyDeductionGroupings
+    intent: List deduction groupings
+    question: What deduction groupings exist for my company?
+  - id: postCompanyDeductionGroupings
+    intent: Create a deduction grouping
+    question: How do I cap the nonelective contribution for a deduction grouping?
+  phrasing_ops: 30
   slug: onpay-company-api
 - baseURL: https://api.onpay.com/v2
   baseurl_source: declared
   description: The Deductions API from OnPay — 7 operation(s) for deductions.
   name: OnPay Deductions API
+  phrasing_intents:
+  - id: getEmployeesByEmployeeIdDeductions
+    intent: List an employee's deduction batches
+    question: What deduction batches are set up for a particular employee?
+  - id: patchEmployeesByEmployeeIdDeductionsByDeductionId
+    intent: Update an employee deduction batch
+    question: Can I change the amount or active status of an existing employee deduction?
+  - id: postEmployeesByEmployeeIdDeductionsByDeductionId
+    intent: Insert a deduction batch for an employee
+    question: How do I add a new deduction batch to an employee's payroll?
+  - id: getEmployeesByEmployeeIdDeductionsByDeductionIdSchedule
+    intent: List scheduled changes to an employee deduction
+    question: When is a scheduled change to an employee deduction set to take effect?
+  - id: postEmployeesByEmployeeIdDeductionsByDeductionIdSchedule
+    intent: Schedule a change to an employee deduction
+    question: How do I schedule a change to an employee's deduction, like a raise?
+  - id: getCompanyDeductions
+    intent: List the company's deduction types
+    question: What deduction types are set up company-wide?
+  - id: postCompanyDeductions
+    intent: Create a company deduction type
+    question: How do I add a new deduction type for the company?
+  - id: patchCompanyDeductionsByDeductionId
+    intent: Update a company deduction type
+    question: Can I change the name or type of an existing company deduction?
+  phrasing_ops: 12
   slug: onpay-deductions-api
 - baseURL: https://api.onpay.com/v2
   baseurl_source: declared
   description: The Employees API from OnPay — 14 operation(s) for employees.
   name: OnPay Employees API
+  phrasing_intents:
+  - id: getEmployees
+    intent: List employees
+    question: Who are all the employees in my OnPay account?
+  - id: postEmployees
+    intent: Add an employee
+    question: How do I add a new employee with their wages and deductions?
+  - id: getEmployeesByEmployeeId
+    intent: Get an employee
+    question: What are the details of one employee?
+  - id: patchEmployeesByEmployeeId
+    intent: Update an employee
+    question: How do I change an employee's address or phone number?
+  - id: getEmployeesByEmployeeIdDeductions
+    intent: List an employee's deductions
+    question: What deductions are set up for a particular employee?
+  - id: patchEmployeesByEmployeeIdDeductionsByDeductionId
+    intent: Update an employee deduction batch
+    question: How do I change the amount of an existing deduction batch?
+  - id: postEmployeesByEmployeeIdDeductionsByDeductionId
+    intent: Add a deduction batch to an employee
+    question: How do I add a new deduction batch to an employee?
+  - id: getEmployeesByEmployeeIdDeductionsByDeductionIdSchedule
+    intent: List scheduled changes to an employee deduction
+    question: When is a deduction batch on an employee scheduled to change?
+  phrasing_ops: 23
   slug: onpay-employees-api
 - baseURL: https://api.onpay.com/v2
   baseurl_source: declared
   description: The Pay-runs API from OnPay — 2 operation(s) for pay-runs.
   name: OnPay Pay Runs API
+  phrasing_intents:
+  - id: getReportsApprovedPayRuns
+    intent: Get approved pay runs for a period
+    question: Which pay runs were approved between two dates?
+  - id: getReportsRetirementSummary
+    intent: Summarize retirement contributions for a period
+    question: How much did employees contribute to retirement plans in a period?
+  phrasing_ops: 2
   slug: onpay-pay-runs-api
 - baseURL: https://api.onpay.com/v2
   baseurl_source: declared
   description: The Reports API from OnPay — 2 operation(s) for reports.
   name: OnPay Reports API
+  phrasing_intents:
+  - id: getReportsListing
+    intent: List payroll reports for a date range
+    question: How do I get a list of payroll reports for a company between two dates?
+  - id: getReportsPaginationListing
+    intent: Paginate payroll reports for a date range
+    question: Can I page through payroll reports for a company over a date range?
+  phrasing_ops: 2
   slug: onpay-reports-api
 - baseURL: https://api.onpay.com/v2
   baseurl_source: declared
   description: The User API from OnPay — 1 operation(s) for user.
   name: OnPay User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get the current user
+    question: Which user is my bearer token authenticated as?
+  phrasing_ops: 1
   slug: onpay-user-api
 artifact_total: 24
 collections:
@@ -108,7 +217,7 @@ common:
   url: plans/onpay-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/onpay/capabilities/onpay-capability-edges.yml
-  title: ''
+  title: OnPay Business Capability Map
   type: CapabilityMap
   url: capabilities/onpay-capability-edges.yml
 - group: agent
@@ -187,6 +296,10 @@ common:
   title: ''
   type: Compliance
   url: https://onpay.com/security/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://onpay.com/app-directory/
 - group: agent
   href: https://artifacts.apis.io/onpay/llms/onpay-llms.txt
   title: ''
@@ -237,12 +350,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/onpay/terms/onpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/privacy/onpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/compliance/onpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onpay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onpay/eligibility/onpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onpay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/onpay/data-license/onpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onpay-data-license.yml
 created: '2026-08-04'
 description: OnPay is an Atlanta, Georgia based provider of full-service online payroll, HR, and employee benefits software for small and mid-size US businesses, founded in 2011 and funded by Carrick Capital Partners. The platform runs payroll and direct deposit, files federal, state, and local payroll taxes, and handles onboarding, PTO, org charts, health insurance, 401(k), and workers' compensation. For developers, OnPay publishes a partner-only REST API (v2) documented on a public ReadMe hub, covering employees, employee deductions, wages, leave, tax fields, bank accounts, terminations and rehires, company worksites, locations, departments and positions, pay schedules, and payroll reporting. Access is limited to approved partners, authorized with OAuth 2.0 authorization-code grants against app.onpay.com and role-scoped bearer tokens.
 finops:
 - has_sources: true
   method: derived
-  name: Onpay Finops
+  name: OnPay Finops
   primary_unit: base + per worker
   service_category: ''
   slug: onpay-finops
@@ -253,21 +391,21 @@ modified: '2026-08-04'
 name: OnPay
 nav: Providers
 network: true
-overview: 'OnPay publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Deductions API, Employees API, and 3 more. Tagged areas include Payroll, Human Resources, Employee Benefits, payroll-tax, and Small Business.
+overview: 'OnPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Company API, Deductions API, Employees API, and 3 more. Tagged areas include Payroll, Human Resources, Employee Benefits, Payroll Tax, and Small Business.
 
 
   The OnPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OnPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  OnPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Onpay Plans Pricing
+- name: OnPay Plans Pricing
   plan_count: 9
   slug: onpay-plans-pricing
-- name: Onpay Price Estimates
+- name: OnPay Price Estimates
   plan_count: 0
   slug: onpay-price-estimates
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -282,29 +420,46 @@ rules:
     warn: 1
   slug: onpay-rules
 scopes:
-- name: Onpay Scopes
+- name: OnPay Scopes
   scope_count: 6
   slug: onpay-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.5
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.74
+      facet: regulatory
+      mean: 18.8
+      score: 43.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.81
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: -0.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 44.9
-    developer_ergonomics: 58.9
+    contract_quality: 48.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 51.7
+    operational_transparency: 9.5
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +475,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -330,15 +485,15 @@ score:
 screenshot: https://apis.io/screenshots/onpay/onpay-2026-08-07T190403.png
 security:
 - kind: authentication
-  name: Onpay Authentication
+  name: OnPay Authentication
   slug: onpay-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Onpay Domain Security
+  name: OnPay Domain Security
   slug: onpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Onpay Vulnerability Disclosure
+  name: OnPay Vulnerability Disclosure
   slug: onpay-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3
@@ -354,11 +509,11 @@ tags:
 - Payroll
 - Human Resources
 - Employee Benefits
-- payroll-tax
+- Payroll Tax
 - Small Business
 - Workforce Management
 - Fintech
 - Time and Attendance
-- retirement-401k
+- Retirement 401k
 website: https://onpay.com/
 ---

@@ -22,30 +22,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -90,8 +100,8 @@ apis:
 - description: Snap's first-party hosted Model Context Protocol server for the Snapchat Ads API. A supported agent connects over streamable HTTP to https://mcp.snapchat.com/ads and authenticates with OAuth 2.0 (auth
   name: Snapchat Ads MCP Server
   slug: snapchat-ads-mcp
-- baseURL: https://tr.snapchat.com/v3
-  baseurl_source: declared
+- baseURL: https://accounts.snapchat.com
+  baseurl_source: contract
   description: OAuth 2.0 authorization and token management endpoints for authenticating users via their Snapchat account.
   name: Snapchat O Auth API
   phrasing_intents:
@@ -163,7 +173,7 @@ common:
   url: overlays/snapchat-oauth-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/snapchat/capabilities/snapchat-capability-edges.yml
-  title: ''
+  title: Snapchat Business Capability Map
   type: CapabilityMap
   url: capabilities/snapchat-capability-edges.yml
 - group: other
@@ -414,6 +424,31 @@ common:
   title: ''
   type: ChangeLog
   url: https://developers.snap.com/marketing-api/Ads-API/changelog
+- group: commercial
+  href: https://artifacts.apis.io/snapchat/terms/snapchat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapchat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapchat/privacy/snapchat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapchat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapchat/eligibility/snapchat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapchat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapchat/ai-preferences/snapchat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapchat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapchat/data-license/snapchat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snapchat-data-license.yml
 created: '2026-05-02'
 description: Snap Inc. operates Snapchat, a visual messaging app and camera platform with developer tools including the Marketing API for programmatic advertising, Conversions API for server-side conversion tracking, Login Kit for OAuth-based user authentication, Creative Kit for content sharing to Snapchat, Camera Kit for embedding Snap AR technology into third-party apps, and Lens Studio for building augmented reality experiences.
 examples:
@@ -427,10 +462,10 @@ finops:
 - has_sources: true
   method: derived
   name: Snapchat Finops
-  primary_unit: ''
+  primary_unit: varies
   service_category: ''
   slug: snapchat-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/snapchat.png
 json_schemas:
 - name: Snapchat Ad Campaign
@@ -523,13 +558,13 @@ modified: '2026-08-13'
 name: Snapchat
 nav: Providers
 network: true
-overview: 'Snapchat publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion Events API, User Profile API, O Auth API, and 4 more. Tagged areas include Advertising, Augmented Reality, Marketing, Messaging, and Social Media.
+overview: 'Snapchat publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Conversion Events API, User Profile API, O Auth API, and 4 more. Tagged areas include Advertising, Augmented Reality, Marketing, Messaging, and Social Media.
 
 
   The Snapchat catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Snapchat''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 49 more developer resources.'
+  Snapchat''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 54 more developer resources.'
 plans:
 - name: Snapchat Plans Pricing
   plan_count: 1
@@ -570,28 +605,51 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit
 score:
   band: strong
-  composite: 65.7
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.03
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 60.5
+    artifact_dirs: 45
+    catalog_earned: 63.5
     catalog_earned_first_party: 16.0
-    catalog_gap: 54.5
+    catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
-    access_clarity: 63.2
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 55.2
-    developer_ergonomics: 73.2
+    contract_quality: 63.0
+    developer_ergonomics: 71.5
     discoverability: 66.7
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -599,7 +657,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -607,13 +665,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/snapchat/snapchat-2026-06-20T194106.png
 security:
 - kind: authentication

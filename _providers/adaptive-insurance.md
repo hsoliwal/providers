@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -116,6 +126,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/adaptive-insurance-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-insurance/terms/adaptive-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptive-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-insurance/privacy/adaptive-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-insurance/eligibility/adaptive-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptive-insurance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adaptive-insurance/ai-preferences/adaptive-insurance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adaptive-insurance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-insurance/data-license/adaptive-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adaptive-insurance-data-license.yml
 coverage:
   checked: '2026-09-07'
   detail: Adaptive Insurance runs a live application backend at api.adaptiveinsurance.com that answers only its own agent portal - every probed path returns the same JSON 404 envelope and there is no /docs, /openapi.json or discovery document - and the public site never uses the word API, offering embedded and white-label partnership only through a contact form.
@@ -144,12 +179,12 @@ network: true
 overview: 'Adaptive Insurance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Parametric Insurance, Specialty Insurance, and Climate Risk.
 
 
-  Adaptive Insurance''s developer surface includes engineering blog, support, signup flow, authentication, and 12 more developer resources.'
+  Adaptive Insurance''s developer surface includes engineering blog, support, signup flow, authentication, and 17 more developer resources.'
 plans:
 - name: Adaptive Insurance Plans Pricing
   plan_count: 0
   slug: adaptive-insurance-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Adaptive Insurance Rate Limits
@@ -162,22 +197,33 @@ scopes:
 score:
   band: emerging
   composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 16.6
+      score: 26.2
+      weight: 0.15
+    base: 19.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.4
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 21.4
+  previous_composite: 22.2
   provenance:
     conformance: first-party
   regulatory:
@@ -185,9 +231,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

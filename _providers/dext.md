@@ -13,46 +13,117 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Dext Agentic Access
+  operation_count: 3
+  slug: dext-agentic-access
+  summary_line: 3 operations
 api_count: 1
 apis:
 - baseURL: https://api.precision.dext.com
   baseurl_source: declared
   description: Practice client data-health metrics and activity statistics
   name: Dext Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List clients
+    question: Which clients does my API token have access to?
+  - id: getClient
+    intent: Get a client's data-health metrics
+    question: How healthy is a particular client's data?
+  - id: getClientActivityStats
+    intent: Get a client's activity statistics
+    question: How much activity does a client have on average?
+  phrasing_ops: 3
   slug: dext-clients-api
-artifact_total: 12
+artifact_total: 18
 collections:
 - collection_type: open
   name: Dext Data Health & Insights Clients API
   slug: open-dext-clients-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/dext/agentic-access/dext-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/dext-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/dext/finops/dext-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/dext-finops.yml
+- group: design
+  href: https://artifacts.apis.io/dext/rules/dext-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dext-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dext/vocabulary/dext-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dext-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/dext/hosts/dext-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dext-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dext/integrations/dext-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dext-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dext/vendors/dext-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dext-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://dext.com/us/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://dext.com/us/resources/whats-new
 - group: commercial
   href: https://artifacts.apis.io/dext/plans/dext-plans-pricing.yml
   title: ''
@@ -193,6 +264,43 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/dext-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/dext/terms/dext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dext/privacy/dext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dext-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dext/compliance/dext-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dext-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dext/eligibility/dext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dext-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dext/data-license/dext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dext-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://dext.com/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://help.dext.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Dext is bookkeeping automation software for businesses, accountants and bookkeepers (formerly Receipt Bank / Dext Precision / Dext Commerce). It captures receipts, invoices and bank statements, extracts and validates the data with high accuracy, and publishes it into accounting software such as Xero, QuickBooks, Sage, Zoho and MYOB. Dext serves over 700,000 customers worldwide across the UK, US, Canada, Australia, France and South Africa. For accounting practices, Dext exposes a read-only Data Health & Insights REST API that returns client data-health metrics and rolling activity statistics, authenticated with practice-scoped bearer tokens and rate limited to 60 requests per minute.
 finops:
@@ -204,6 +312,16 @@ finops:
   slug: dext-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dext.png
+json_schemas:
+- name: ActivityStats
+  property_count: 0
+  slug: dext-activity-stats
+- name: ClientDetail
+  property_count: 0
+  slug: dext-client-detail
+- name: ClientSummary
+  property_count: 0
+  slug: dext-client-summary
 layout: provider
 modified: '2026-07-18'
 name: Dext
@@ -215,7 +333,7 @@ overview: 'Dext publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Dext catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dext''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Dext''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Dext Plans Pricing
   plan_count: 9
@@ -223,45 +341,57 @@ plans:
 - name: Dext Price Estimates
   plan_count: 0
   slug: dext-price-estimates
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Dext Rate Limits
   slug: dext-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Dext API Rules
-  rule_count: 56
+  rule_count: 57
   severity_counts:
-    error: 54
+    error: 55
     hint: 0
     info: 1
     warn: 1
   slug: dext-rules
 score:
-  band: strong
-  composite: 60.8
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 12.1
+      score: 28.7
+      weight: 0.15
+    base: 64.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.87
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 64.5
+    artifact_dirs: 45
+    catalog_earned: 74.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 100.0
-    contract_governance: 18.2
-    contract_quality: 50.2
-    developer_ergonomics: 49.4
-    discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 60.8
+    access_clarity: 97.9
+    contract_governance: 35.6
+    contract_quality: 61.3
+    developer_ergonomics: 48.3
+    discoverability: 75.0
+    operational_transparency: 61.9
+  previous_composite: 67.4
   provenance:
-    conformance: derived
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
@@ -271,12 +401,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: EU
+      standard: psd2
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -295,15 +431,19 @@ security:
 - kind: vulnerability-disclosure
   name: Dext Vulnerability Disclosure
   slug: dext-vulnerability-disclosure
-  summary_line: contact published
+  summary_line: no policy recorded
 - kind: trust-center
   name: Dext Trust Center
   slug: dext-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
-skill_count: 1
+skill_count: 3
 skills:
-- name: Pull client data-health and activity stats from Dext
+- name: dext-api
+  slug: dext-api-skill
+- name: pull-client-data-health-and-activity-stats-from-dext
   slug: dext-client-data-health
+- name: data-health
+  slug: dext-data-health
 slug: dext
 tags:
 - Company

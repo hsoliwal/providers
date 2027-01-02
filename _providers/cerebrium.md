@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -130,6 +140,26 @@ common:
   title: ''
   type: FinOps
   url: finops/cerebrium-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cerebriumai/cerebrium-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.cerebrium.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.cerebrium.ai/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cerebrium.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://cerebrium.ai/.well-known/skills/index.json
 created: '2026-06-20'
 description: Cerebrium is a serverless GPU infrastructure platform for real-time AI and ML workloads. Developers package code with the Cortex framework and Cerebrium CLI, then deploy each function as an authenticated REST endpoint on autoscaling GPU/CPU compute billed per second, with streaming, WebSocket, async, and OpenAI-compatible invocation patterns.
 finops:
@@ -146,18 +176,18 @@ modified: '2026-10-06'
 name: Cerebrium
 nav: Providers
 network: true
-overview: 'Cerebrium publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inference API, OpenAI Compatible API, and 1 more. Tagged areas include Artificial Intelligence, GPU, Serverless, Inference, and ML Infrastructure.
+overview: 'Cerebrium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Inference API, OpenAI Compatible API, and 1 more. Tagged areas include Artificial Intelligence, GPU, Serverless, Inference, and ML Infrastructure.
 
 
   The Cerebrium catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cerebrium''s developer surface includes pricing, engineering blog, authentication, documentation, and 8 more developer resources.'
+  Cerebrium''s developer surface includes pricing, engineering blog, authentication, documentation, and 13 more developer resources.'
 plans:
 - name: Cerebrium Plans Pricing
   plan_count: 16
   slug: cerebrium-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Cerebrium Rate Limits
@@ -177,23 +207,40 @@ rules:
   slug: cerebrium-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 15.1
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.11
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 50.2
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.7
+    contract_quality: 54.7
+    developer_ergonomics: 37.7
+    discoverability: 73.2
+    operational_transparency: 31.0
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     contracts:
@@ -206,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

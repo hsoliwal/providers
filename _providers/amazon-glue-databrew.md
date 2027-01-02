@@ -15,93 +15,258 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
-  name: Amazon Glue Databrew Agentic Access
+  name: Amazon Glue DataBrew Agentic Access
   operation_count: 44
   slug: amazon-glue-databrew-agentic-access
   summary_line: 44 operations · 28 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 10
 apis:
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Datasets API from Amazon Glue DataBrew — 2 operation(s) for datasets.
   name: Amazon Glue DataBrew Datasets API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create a DataBrew dataset
+    question: How do I create a dataset from an S3 file in DataBrew?
+  - id: ListDatasets
+    intent: List DataBrew datasets
+    question: Which datasets exist in my DataBrew project?
+  - id: DeleteDataset
+    intent: Delete a DataBrew dataset
+    question: How do I delete a dataset I no longer need?
+  - id: DescribeDataset
+    intent: Describe a DataBrew dataset
+    question: What input and format does a particular dataset use?
+  - id: UpdateDataset
+    intent: Update a DataBrew dataset
+    question: How do I change the input of an existing dataset?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-datasets-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon Glue DataBrew — 6 operation(s) for jobs.
   name: Amazon Glue DataBrew Jobs API
+  phrasing_intents:
+  - id: DeleteJob
+    intent: Delete a DataBrew job
+    question: How do I delete a DataBrew job I no longer need?
+  - id: DescribeJob
+    intent: Get a DataBrew job definition
+    question: What does a specific DataBrew job do and what recipe does it use?
+  - id: ListJobs
+    intent: List DataBrew jobs
+    question: Which DataBrew jobs are defined in my project?
+  - id: DescribeJobRun
+    intent: Get a DataBrew job run
+    question: What happened during a particular run of a DataBrew job?
+  - id: ListJobRuns
+    intent: List previous runs of a job
+    question: What runs have been done for a DataBrew job in the past?
+  - id: StartJobRun
+    intent: Run a DataBrew job
+    question: How do I kick off a DataBrew job to process a dataset?
+  - id: StopJobRun
+    intent: Stop a running DataBrew job run
+    question: How do I stop a DataBrew job run that is still running?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-jobs-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Projects API from Amazon Glue DataBrew — 4 operation(s) for projects.
   name: Amazon Glue DataBrew Projects API
+  phrasing_intents:
+  - id: CreateProject
+    intent: Create a DataBrew project
+    question: How do I create a DataBrew project from an existing dataset?
+  - id: ListProjects
+    intent: List DataBrew projects
+    question: Which DataBrew projects have I created?
+  - id: DeleteProject
+    intent: Delete a DataBrew project
+    question: How do I delete a DataBrew project I no longer need?
+  - id: DescribeProject
+    intent: Describe a DataBrew project
+    question: What dataset and recipe is a DataBrew project using?
+  - id: UpdateProject
+    intent: Update a DataBrew project
+    question: Can I change the sample size of an existing DataBrew project?
+  - id: SendProjectSessionAction
+    intent: Apply a recipe step in a session
+    question: Can I apply a single recipe step to a project in an open session?
+  - id: StartProjectSession
+    intent: Start an interactive DataBrew session
+    question: How do I open an interactive session on a DataBrew project?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-projects-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Recipes API from Amazon Glue DataBrew — 5 operation(s) for recipes.
   name: Amazon Glue DataBrew Recipes API
+  phrasing_intents:
+  - id: CreateRecipe
+    intent: Create a DataBrew recipe
+    question: How do I create a recipe that cleans my dataset?
+  - id: ListRecipes
+    intent: List DataBrew recipes
+    question: Which DataBrew recipes have I defined?
+  - id: DescribeRecipe
+    intent: Describe a recipe version
+    question: What steps does a specific recipe version contain?
+  - id: UpdateRecipe
+    intent: Update a recipe's latest working version
+    question: How do I change the steps in a recipe I'm still working on?
+  - id: BatchDeleteRecipeVersion
+    intent: Delete several recipe versions at once
+    question: Can I remove multiple old recipe versions in one request?
+  - id: DeleteRecipeVersion
+    intent: Delete one recipe version
+    question: How do I delete a single old version of a recipe?
+  - id: PublishRecipe
+    intent: Publish a recipe version
+    question: How do I publish my latest working recipe so others can use it?
+  phrasing_ops: 7
   slug: amazon-glue-databrew-recipes-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Rulesets API from Amazon Glue DataBrew — 2 operation(s) for rulesets.
   name: Amazon Glue DataBrew Rulesets API
+  phrasing_intents:
+  - id: CreateRuleset
+    intent: Create a data quality ruleset
+    question: How do I create a ruleset to validate a dataset's data quality?
+  - id: ListRulesets
+    intent: List data quality rulesets
+    question: Which data quality rulesets exist in my account?
+  - id: DeleteRuleset
+    intent: Delete a ruleset
+    question: How do I delete a ruleset I no longer need?
+  - id: DescribeRuleset
+    intent: Get a ruleset's details
+    question: What rules are in a particular ruleset?
+  - id: UpdateRuleset
+    intent: Update a ruleset's rules
+    question: How do I change the rules in an existing ruleset?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-rulesets-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Schedules API from Amazon Glue DataBrew — 2 operation(s) for schedules.
   name: Amazon Glue DataBrew Schedules API
+  phrasing_intents:
+  - id: CreateSchedule
+    intent: Schedule DataBrew jobs to run
+    question: How do I run a DataBrew job on a recurring schedule?
+  - id: ListSchedules
+    intent: List DataBrew schedules
+    question: Which DataBrew jobs are scheduled to run?
+  - id: DeleteSchedule
+    intent: Delete a DataBrew schedule
+    question: How do I stop a scheduled job from running?
+  - id: DescribeSchedule
+    intent: Get a DataBrew schedule
+    question: What jobs and cron expression does a given schedule use?
+  - id: UpdateSchedule
+    intent: Change a DataBrew schedule
+    question: Can I change the cron expression of an existing schedule?
+  phrasing_ops: 5
   slug: amazon-glue-databrew-schedules-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Glue DataBrew — 2 operation(s) for tags.
   name: Amazon Glue DataBrew Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a DataBrew resource
+    question: Which tags are attached to a DataBrew dataset or job?
+  - id: TagResource
+    intent: Add tags to a DataBrew resource
+    question: How do I add tags to a DataBrew dataset or job?
+  - id: UntagResource
+    intent: Remove tags from a DataBrew resource
+    question: How do I remove tags from a DataBrew dataset or job?
+  phrasing_ops: 3
   slug: amazon-glue-databrew-tags-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The RecipeVersions API from Amazon Glue DataBrew — 1 operation(s) for recipeversions.
   name: Amazon Glue DataBrew Recipe Versions API
+  phrasing_intents:
+  - id: DeleteRecipeVersion
+    intent: Delete a recipe version
+    question: How do I delete an old version of a DataBrew recipe?
+  - id: ListRecipeVersions
+    intent: List a recipe's versions
+    question: What versions exist for a DataBrew recipe?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-recipeversions-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Profile Jobs API from Amazon Glue DataBrew — 2 operation(s) for profile jobs.
   name: Amazon Glue DataBrew Profile Jobs API
+  phrasing_intents:
+  - id: CreateProfileJob
+    intent: Create a profile job
+    question: How do I profile a dataset to get its data profile?
+  - id: UpdateProfileJob
+    intent: Update a profile job
+    question: How do I change the output location of an existing profile job?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-profile-jobs-api
 - baseURL: https://databrew.amazonaws.com
   baseurl_source: declared
   description: The Recipe Jobs API from Amazon Glue DataBrew — 2 operation(s) for recipe jobs.
   name: Amazon Glue DataBrew Recipe Jobs API
+  phrasing_intents:
+  - id: CreateRecipeJob
+    intent: Create a recipe job
+    question: How do I run a DataBrew recipe on a dataset?
+  - id: UpdateRecipeJob
+    intent: Update a recipe job
+    question: How do I change the role a recipe job runs under?
+  phrasing_ops: 2
   slug: amazon-glue-databrew-recipe-jobs-api
-artifact_total: 735
+artifact_total: 788
 collections:
 - collection_type: postman
   name: AWS Glue DataBrew Datasets API
@@ -164,6 +329,101 @@ collections:
   name: AWS Glue DataBrew Datasets Tags API
   slug: open-amazon-glue-databrew-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/rules/amazon-glue-databrew-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-glue-databrew-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/rules/amazon-glue-databrew-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-glue-databrew-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/rules/amazon-glue-databrew-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-glue-databrew-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/vocabulary/amazon-glue-databrew-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-glue-databrew-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/data-model/amazon-glue-databrew-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-glue-databrew-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-glue-databrew/cli/amazon-glue-databrew-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-glue-databrew-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/errors/amazon-glue-databrew-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-glue-databrew-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-glue-databrew/conformance/amazon-glue-databrew-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-glue-databrew-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-glue-databrew/llms/amazon-glue-databrew-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-glue-databrew-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-glue-databrew/well-known/amazon-glue-databrew-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-glue-databrew-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-glue-databrew/well-known/amazon-glue-databrew-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-glue-databrew-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-glue-databrew/hosts/amazon-glue-databrew-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-glue-databrew-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-glue-databrew/vendors/amazon-glue-databrew-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-glue-databrew-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-glue-databrew/packages/amazon-glue-databrew-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-glue-databrew-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-glue-databrew/packages/amazon-glue-databrew-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-glue-databrew-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -185,7 +445,7 @@ common:
   url: plans/amazon-glue-databrew-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-glue-databrew/capabilities/amazon-glue-databrew-capability-edges.yml
-  title: ''
+  title: Amazon Glue DataBrew Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-glue-databrew-capability-edges.yml
 - group: company
@@ -241,10 +501,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/big-data/tag/aws-glue-databrew/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -275,6 +531,25 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-glue-databrew-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-glue-databrew/terms/amazon-glue-databrew-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-glue-databrew-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-glue-databrew/compliance/amazon-glue-databrew-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-glue-databrew-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-glue-databrew/eligibility/amazon-glue-databrew-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-glue-databrew-eligibility.yml
 created: '2026-03-16'
 description: AWS Glue DataBrew is a visual data preparation tool that makes it easy for data analysts and data scientists to clean and normalize data to prepare it for analytics and machine learning. It provides over 250 pre-built transformations to automate data preparation tasks.
 examples:
@@ -708,13 +983,165 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Glue Databrew Finops
+  name: Amazon Glue DataBrew Finops
   primary_unit: dpu-hour
   service_category: ''
   slug: amazon-glue-databrew-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-glue-databrew.png
+integrations:
+- description: Read input datasets from and write transformed output to S3 buckets.
+  name: Amazon S3
+- description: Connect to Glue Data Catalog tables as data sources.
+  name: AWS Glue Data Catalog
+- description: Connect to Redshift databases as data sources for preparation.
+  name: Amazon Redshift
+- description: Use RDS databases as input sources for DataBrew transformation.
+  name: Amazon RDS
+- description: Integrate with Lake Formation for secure data lake access.
+  name: AWS Lake Formation
 json_schemas:
+- name: BatchDeleteRecipeVersionResponse
+  property_count: 2
+  slug: amazon-glue-databrew-batch-delete-recipe-version-response
+- name: ColumnStatisticsConfigurationList
+  property_count: 0
+  slug: amazon-glue-databrew-column-statistics-configuration-list
+- name: CreateProfileJobResponse
+  property_count: 1
+  slug: amazon-glue-databrew-create-profile-job-response
+- name: CreateRecipeJobResponse
+  property_count: 1
+  slug: amazon-glue-databrew-create-recipe-job-response
+- name: CreateRulesetResponse
+  property_count: 1
+  slug: amazon-glue-databrew-create-ruleset-response
+- name: CreateScheduleResponse
+  property_count: 1
+  slug: amazon-glue-databrew-create-schedule-response
+- name: DataCatalogOutput
+  property_count: 6
+  slug: amazon-glue-databrew-data-catalog-output
+- name: DatabaseOutput
+  property_count: 3
+  slug: amazon-glue-databrew-database-output
+- name: DeleteRecipeVersionResponse
+  property_count: 2
+  slug: amazon-glue-databrew-delete-recipe-version-response
+- name: DeleteRulesetResponse
+  property_count: 1
+  slug: amazon-glue-databrew-delete-ruleset-response
+- name: DeleteScheduleResponse
+  property_count: 1
+  slug: amazon-glue-databrew-delete-schedule-response
+- name: DescribeJobResponse
+  property_count: 24
+  slug: amazon-glue-databrew-describe-job-response
+- name: DescribeJobRunResponse
+  property_count: 19
+  slug: amazon-glue-databrew-describe-job-run-response
+- name: DescribeProjectResponse
+  property_count: 14
+  slug: amazon-glue-databrew-describe-project-response
+- name: DescribeRecipeResponse
+  property_count: 13
+  slug: amazon-glue-databrew-describe-recipe-response
+- name: DescribeRulesetResponse
+  property_count: 10
+  slug: amazon-glue-databrew-describe-ruleset-response
+- name: DescribeScheduleResponse
+  property_count: 9
+  slug: amazon-glue-databrew-describe-schedule-response
+- name: EntityDetectorConfiguration
+  property_count: 2
+  slug: amazon-glue-databrew-entity-detector-configuration
+- name: JobName
+  property_count: 0
+  slug: amazon-glue-databrew-job-name
+- name: ListJobRunsResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-job-runs-response
+- name: ListJobsResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-jobs-response
+- name: ListProjectsResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-projects-response
+- name: ListRecipeVersionsResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-recipe-versions-response
+- name: ListRecipesResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-recipes-response
+- name: ListRulesetsResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-rulesets-response
+- name: ListSchedulesResponse
+  property_count: 2
+  slug: amazon-glue-databrew-list-schedules-response
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-glue-databrew-list-tags-for-resource-response
+- name: Output
+  property_count: 7
+  slug: amazon-glue-databrew-output
+- name: PublishRecipeResponse
+  property_count: 1
+  slug: amazon-glue-databrew-publish-recipe-response
+- name: RecipeAction
+  property_count: 2
+  slug: amazon-glue-databrew-recipe-action
+- name: RecipeName
+  property_count: 0
+  slug: amazon-glue-databrew-recipe-name
+- name: RecipeStep
+  property_count: 2
+  slug: amazon-glue-databrew-recipe-step
+- name: Rule
+  property_count: 6
+  slug: amazon-glue-databrew-rule
+- name: SendProjectSessionActionResponse
+  property_count: 3
+  slug: amazon-glue-databrew-send-project-session-action-response
+- name: StartJobRunResponse
+  property_count: 1
+  slug: amazon-glue-databrew-start-job-run-response
+- name: StartProjectSessionResponse
+  property_count: 2
+  slug: amazon-glue-databrew-start-project-session-response
+- name: StatisticsConfiguration
+  property_count: 2
+  slug: amazon-glue-databrew-statistics-configuration
+- name: StopJobRunResponse
+  property_count: 1
+  slug: amazon-glue-databrew-stop-job-run-response
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-glue-databrew-tag-resource-response
+- name: TagValue
+  property_count: 0
+  slug: amazon-glue-databrew-tag-value
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-glue-databrew-untag-resource-response
+- name: UpdateProfileJobResponse
+  property_count: 1
+  slug: amazon-glue-databrew-update-profile-job-response
+- name: UpdateProjectResponse
+  property_count: 2
+  slug: amazon-glue-databrew-update-project-response
+- name: UpdateRecipeJobResponse
+  property_count: 1
+  slug: amazon-glue-databrew-update-recipe-job-response
+- name: UpdateRulesetResponse
+  property_count: 1
+  slug: amazon-glue-databrew-update-ruleset-response
+- name: UpdateScheduleResponse
+  property_count: 1
+  slug: amazon-glue-databrew-update-schedule-response
+- name: ValidationConfiguration
+  property_count: 2
+  slug: amazon-glue-databrew-validation-configuration
 - name: AccessDeniedException
   property_count: 0
   slug: glue-databrew-access-denied-exception
@@ -2364,21 +2791,21 @@ modified: '2026-09-16'
 name: Amazon Glue DataBrew
 nav: Providers
 network: true
-overview: 'Amazon Glue DataBrew publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Jobs API, Projects API, and 7 more. Tagged areas include Amazon Web Services, Data Analytics, Data Preparation, ETL, and Machine Learning.
+overview: 'Amazon Glue DataBrew is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Datasets API, Jobs API, Projects API, and 7 more. Tagged areas include Amazon Web Services, Data Analytics, Data Preparation, ETL, and Machine Learning.
 
 
-  The Amazon Glue DataBrew catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Glue DataBrew catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Glue DataBrew''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 18 more developer resources.'
+  Amazon Glue DataBrew''s developer surface includes CLI, signup flow, getting-started guide, pricing, authentication, developer portal, documentation, and 41 more developer resources.'
 plans:
-- name: Amazon Glue Databrew Plans Pricing
+- name: Amazon Glue DataBrew Plans Pricing
   plan_count: 10
   slug: amazon-glue-databrew-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Amazon Glue Databrew Rate Limits
+  name: Amazon Glue DataBrew Rate Limits
   slug: amazon-glue-databrew-rate-limits
 rules:
 - authorship: generated
@@ -2393,6 +2820,18 @@ rules:
     warn: 4
   slug: amazon-glue-databrew-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon Glue DataBrew API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-glue-databrew-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -2405,44 +2844,63 @@ rules:
     warn: 8
   slug: amazon-glue-databrew-spectral-rules
 score:
-  band: strong
-  composite: 66.0
+  band: exemplar
+  composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 72.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.0
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
+    artifact_dirs: 42
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 69.0
-    developer_ergonomics: 63.1
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 85.2
+    developer_ergonomics: 77.9
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.1
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2450,19 +2908,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-glue-databrew/amazon-glue-databrew-2026-06-20T171658.png
 security:
 - kind: authentication
-  name: Amazon Glue Databrew Authentication
+  name: Amazon Glue DataBrew Authentication
   slug: amazon-glue-databrew-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Glue Databrew Domain Security
+  name: Amazon Glue DataBrew Domain Security
   slug: amazon-glue-databrew-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Glue Databrew Vulnerability Disclosure
+  name: Amazon Glue DataBrew Vulnerability Disclosure
   slug: amazon-glue-databrew-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Glue Databrew Trust Center
+  name: Amazon Glue DataBrew Trust Center
   slug: amazon-glue-databrew-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-glue-databrew

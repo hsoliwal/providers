@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +101,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kangarootime.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/kangarootime/terms/kangarootime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kangarootime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kangarootime/privacy/kangarootime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kangarootime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kangarootime/eligibility/kangarootime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kangarootime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kangarootime/ai-preferences/kangarootime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kangarootime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kangarootime/data-license/kangarootime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kangarootime-data-license.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -102,7 +137,7 @@ common:
   url: data-model/kangarootime-data-model.yml
 - group: operate
   href: https://artifacts.apis.io/kangarootime/changelog/kangarootime-changelog.yml
-  title: ''
+  title: Kangarootime release notes (harvested)
   type: ChangeLog
   url: changelog/kangarootime-changelog.yml
 - group: design
@@ -140,6 +175,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kangarootime-llms.txt
+- group: build
+  href: https://artifacts.apis.io/kangarootime/integrations/_index.yml
+  title: ''
+  type: Integrations
+  url: integrations/_index.yml
 coverage:
   checked: '2026-08-23'
   detail: Kangarootime runs no developer program at all - api., developer. and docs. subdomains are NXDOMAIN, the 311-URL sitemap contains no developer or API page, the help centre returns zero articles for "webhook", and six package registries return zero results; its only originating integration surface is Data Feeds, a daily bulk file export to a customer-owned S3/Azure/GCS bucket configured inside the app rather than any callable API.
@@ -167,35 +207,46 @@ network: true
 overview: 'Kangarootime is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Childcare, Early Childhood Education, Education, and Child Care Management.
 
 
-  Kangarootime''s developer surface includes documentation, support, engineering blog, changelog, and 18 more developer resources.'
+  Kangarootime''s developer surface includes documentation, support, engineering blog, changelog, and 24 more developer resources.'
 plans:
 - name: Kangarootime Plans Pricing
   plan_count: 0
   slug: kangarootime-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Kangarootime Rate Limits
   slug: kangarootime-rate-limits
 score:
   band: emerging
-  composite: 20.7
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 19.5
+      score: 13.1
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.87
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 20.7
+    operational_transparency: 33.3
+  previous_composite: 22.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -204,9 +255,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

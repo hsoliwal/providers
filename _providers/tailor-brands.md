@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Tailor Embedded gives partner platforms programmatic access to Tailor Brands' business formation and compliance engine — LLC formation, EIN issuance, registered agent service and annual reports — so S
@@ -116,6 +126,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tailor-brands-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tailor-brands/terms/tailor-brands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tailor-brands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tailor-brands/privacy/tailor-brands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tailor-brands-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tailor-brands/compliance/tailor-brands-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tailor-brands-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tailor-brands/eligibility/tailor-brands-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tailor-brands-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tailor-brands/ai-preferences/tailor-brands-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tailor-brands-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tailor-brands/data-license/tailor-brands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tailor-brands-data-license.yml
 coverage:
   checked: '2026-08-29'
   detail: 'Tailor Brands ships a live API at api.tailorbrands.com — every /v1/ path answers HTTP 401 demanding an Authorization or X-API-Key header — but the Tailor Embedded reference is published nowhere: developers., developer., docs., embedded. and partners..tailorbrands.com do not resolve, and both www.tailorbrands.com/embedded and /mcp are early-access application forms standing in for a developer portal.'
@@ -147,7 +187,7 @@ overview: 'Tailor Brands is listed with 1 API on the [APIs.io](https://apis.io/)
   The Tailor Brands catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tailor Brands'' developer surface includes pricing, signup flow, support, engineering blog, and 11 more developer resources.'
+  Tailor Brands'' developer surface includes pricing, signup flow, support, engineering blog, and 17 more developer resources.'
 plans:
 - name: Tailor Brands Plans Pricing
   plan_count: 0
@@ -159,22 +199,33 @@ rate_limits:
   slug: tailor-brands-rate-limits
 score:
   band: thin
-  composite: 34.5
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 35.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -182,7 +233,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.5
+  previous_composite: 35.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -191,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

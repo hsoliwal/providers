@@ -22,32 +22,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Tenant Turner lead scheduling software and rental automation API (documentation gated behind login).
   name: Tenant Turner API
   slug: tenant-turner-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: auth
   href: https://artifacts.apis.io/tenant-turner/well-known/tenant-turner-status-security.txt
@@ -132,6 +142,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tenantturner.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/tenant-turner/terms/tenant-turner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenant-turner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenant-turner/privacy/tenant-turner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenant-turner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenant-turner/eligibility/tenant-turner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenant-turner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tenant-turner/ai-preferences/tenant-turner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tenant-turner-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tenant-turner/data-license/tenant-turner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tenant-turner-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: API documentation at https://api.tenantturner.com/docs redirects to an authentication flow requiring login.
@@ -151,46 +186,52 @@ network: true
 overview: 'Tenant Turner is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Leasing, Property Management, Automation, Artificial Intelligence, and Software-as-a-Service.
 
 
-  Tenant Turner''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
+  Tenant Turner''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: Tenant Turner Plans Pricing
   plan_count: 2
   slug: tenant-turner-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Tenant Turner Rate Limits
   slug: tenant-turner-rate-limits
-scopes:
-- name: Tenant Turner Scopes
-  scope_count: 0
-  slug: tenant-turner-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 29.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 57.1
-    operational_transparency: 28.9
+    developer_ergonomics: 27.9
+    discoverability: 67.9
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.6
+  previous_composite: 29.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -199,10 +240,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

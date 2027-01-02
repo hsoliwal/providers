@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Kimetsu Dev Agentic Access
+  name: Kimetsu Agentic Access
   operation_count: 15
   slug: kimetsu-dev-agentic-access
   summary_line: 15 operations · 1 acting
@@ -56,16 +66,19 @@ apis:
   slug: kimetsu-mcp-server
 - baseURL: https://agents.kimetsu.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Deterministic guidance; no delegated actions or writes.
   name: Kimetsu A2A API
   slug: kimetsu-dev-a2a-api
 - baseURL: https://agents.kimetsu.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Static, anonymous machine-discovery documents.
   name: Kimetsu Discovery API
   slug: kimetsu-dev-discovery-api
 - baseURL: https://agents.kimetsu.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Read-only Sidequest Commons public data.
   name: Kimetsu Sidequest API
   slug: kimetsu-dev-sidequest-api
@@ -123,15 +136,15 @@ common:
   url: https://kimetsu.dev/docs/changelog/
 - group: operate
   href: https://artifacts.apis.io/kimetsu-dev/changelog/kimetsu-dev-changelog.yml
-  title: ''
+  title: Structured recent entries
   type: ChangeLog
   url: changelog/kimetsu-dev-changelog.yml
 - group: commercial
-  title: ''
+  title: MIT OR Apache-2.0 (LICENSE-MIT / LICENSE-APACHE)
   type: License
   url: https://github.com/RodCor/kimetsu/blob/main/LICENSE-MIT
 - group: auth
-  title: ''
+  title: Security policy (private GitHub advisory reporting; agent gateway threat model)
   type: Security
   url: https://github.com/RodCor/kimetsu.dev/blob/main/SECURITY.md
 - group: other
@@ -144,7 +157,7 @@ common:
   type: LLMsTxt
   url: llms/kimetsu-dev-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://kimetsu.dev/llms.txt
 - group: agent
@@ -154,7 +167,7 @@ common:
   url: well-known/kimetsu-dev-well-known.yml
 - group: docs
   href: https://artifacts.apis.io/kimetsu-dev/json-schema/kimetsu-dev-well-known-agent-directory-v1.schema.json
-  title: ''
+  title: well-known-agent-directory-v1 (/.well-known/kimetsu-agents.json)
   type: JSONSchema
   url: json-schema/kimetsu-dev-well-known-agent-directory-v1.schema.json
 - group: other
@@ -194,7 +207,7 @@ common:
   url: packages/kimetsu-dev-packages.yml
 - group: build
   href: https://artifacts.apis.io/kimetsu-dev/packages/kimetsu-dev-packages.yml
-  title: ''
+  title: '@kimetsu-ai/sdk (TypeScript) and kimetsu (Python) clients for Kimetsu Remote'
   type: SDKs
   url: packages/kimetsu-dev-packages.yml
 - group: build
@@ -262,13 +275,23 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/kimetsu-dev-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/kimetsu-dev/terms/kimetsu-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kimetsu-dev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/kimetsu-dev/data-license/kimetsu-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kimetsu-dev-data-license.yml
 created: '2026-09-19'
 description: Kimetsu (kimetsu.dev) is Rodrigo Córdoba's open-source infrastructure for coding agents. Kimetsu itself is a local, model-free memory sidecar — one Rust binary and one SQLite brain per project — that Claude Code, Codex, Cursor, Pi and OpenClaw load as a local-stdio MCP server (~28 kimetsu_* tools), with a CLI, npm/cargo/PyPI packages, a self-hostable Kimetsu Remote HTTP MCP server and published benchmark numbers. The domain also operates agents.kimetsu.dev, a credential-free, read-only Agent Gateway with a published OpenAPI 3.1.0 (15 operations), an A2A Agent Card served at the RFC 8615 path (0.3 by default, 1.0 negotiated with the A2A-Version header) and a live JSON-RPC guide for Sidequest Commons — the maintainer's daily public project-selection loop run through GitHub issues and reactions — plus llms.txt on two hosts, a /.well-known/kimetsu-agents.json discovery pointer and JSON Schemas for its discovery documents. Everything is MIT OR Apache-2.0. Seeded from the A2A Registry
   listing dev.kimetsu.sidequest_commons_guide under the harvest name "Sidequest Commons".
 finops:
 - has_sources: true
   method: derived
-  name: Kimetsu Dev Finops
+  name: Kimetsu Finops
   primary_unit: ''
   service_category: ''
   slug: kimetsu-dev-finops
@@ -293,21 +316,21 @@ modified: '2026-09-19'
 name: Kimetsu
 nav: Providers
 network: true
-overview: 'Kimetsu publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Discovery API, Sidequest API, and 2 more. Tagged areas include Company, AI Agents, Agent Memory, Coding Agents, and MCP.
+overview: 'Kimetsu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including A2A API, Discovery API, Sidequest API, and 2 more. Tagged areas include Company, AI Agents, Agent Memory, Coding Agents, and MCP.
 
 
   The Kimetsu catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kimetsu''s developer surface includes documentation, API reference, getting-started guide, support, changelog, CLI, authentication, and 33 more developer resources.'
+  Kimetsu''s developer surface includes documentation, API reference, getting-started guide, support, changelog, CLI, authentication, and 35 more developer resources.'
 plans:
-- name: Kimetsu Dev Plans Pricing
+- name: Kimetsu Plans Pricing
   plan_count: 0
   slug: kimetsu-dev-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 6
-  name: Kimetsu Dev Rate Limits
+  name: Kimetsu Rate Limits
   slug: kimetsu-dev-rate-limits
 rules:
 - authorship: generated
@@ -324,23 +347,40 @@ rules:
   slug: kimetsu-dev-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.82
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 53.9
     catalog_earned_first_party: 12.0
     catalog_gap: 61.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 54.8
+    contract_quality: 60.3
+    developer_ergonomics: 76.7
     discoverability: 63.3
-    operational_transparency: 47.4
-  previous_composite: 46.1
+    operational_transparency: 57.1
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,25 +396,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kimetsu-dev/kimetsu-dev-2026-10-11T110127.png
 security:
 - kind: authentication
-  name: Kimetsu Dev Authentication
+  name: Kimetsu Authentication
   slug: kimetsu-dev-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Kimetsu Dev Domain Security
+  name: Kimetsu Domain Security
   slug: kimetsu-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: Kimetsu Dev Vulnerability Disclosure
+  name: Kimetsu Vulnerability Disclosure
   slug: kimetsu-dev-vulnerability-disclosure
   summary_line: contact published
 skill_count: 2

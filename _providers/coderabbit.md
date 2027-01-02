@@ -13,39 +13,50 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1
+- acting_count: 9
   human_in_the_loop: 0
-  name: Coderabbit Agentic Access
-  operation_count: 1
+  name: CodeRabbit Agentic Access
+  operation_count: 22
   slug: coderabbit-agentic-access
-  summary_line: 1 operation · 1 acting
+  summary_line: 22 operations · 9 acting
 api_count: 1
 apis:
 - description: CodeRabbit installs as a Git application on GitHub, GitLab, Bitbucket, and Azure DevOps, subscribing to pull/merge request events to post AI reviews, summaries, and chat replies. Integration is event-
@@ -103,6 +114,11 @@ collections:
   name: CodeRabbit API
   slug: open-coderabbit
 common:
+- group: other
+  href: https://artifacts.apis.io/coderabbit/capabilities/coderabbit-capability-edges.yml
+  title: CodeRabbit Business Capability Map
+  type: CapabilityMap
+  url: capabilities/coderabbit-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -162,14 +178,22 @@ common:
   title: ''
   type: Blog
   url: https://www.coderabbit.ai/feed
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coderabbitai/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/coderabbitai/cursor-plugin
 created: '2026-06-21'
 description: CodeRabbit is an AI-powered code review platform that installs as a Git app (GitHub, GitLab, Bitbucket, Azure DevOps) to deliver line-by-line, context-aware reviews and summaries on pull requests, plus IDE and CLI reviews. It exposes a REST API for on-demand developer activity report generation and is configured per-repository with a .coderabbit.yaml file.
 finops:
 - has_sources: true
-  method: generated
-  name: Coderabbit Finops
-  primary_unit: ''
-  service_category: Developer Tools
+  method: derived
+  name: CodeRabbit Finops
+  primary_unit: developer
+  service_category: ''
   slug: coderabbit-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coderabbit.png
@@ -178,21 +202,21 @@ modified: '2026-06-21'
 name: CodeRabbit
 nav: Providers
 network: true
-overview: 'CodeRabbit publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Logs API, Learnings API, Metrics API, and 7 more. Tagged areas include Artificial Intelligence, Code Review, Developer Tools, Pull Requests, and DevOps.
+overview: 'CodeRabbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Audit Logs API, Learnings API, Metrics API, and 7 more. Tagged areas include Artificial Intelligence, Code Review, Developer Tools, Pull Requests, and DevOps.
 
 
   The CodeRabbit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CodeRabbit''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  CodeRabbit''s developer surface includes pricing, authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Coderabbit Plans Pricing
+- name: CodeRabbit Plans Pricing
   plan_count: 9
   slug: coderabbit-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 4
-  name: Coderabbit Rate Limits
+  name: CodeRabbit Rate Limits
   slug: coderabbit-rate-limits
 rules:
 - authorship: generated
@@ -209,38 +233,55 @@ rules:
   slug: coderabbit-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.87
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.5
+    artifact_dirs: 21
+    catalog_earned: 59.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 40.4
+    contract_quality: 61.5
+    developer_ergonomics: 49.3
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 10
+      marker_coverage: 100.0
+      total: 8
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -248,15 +289,15 @@ score:
 screenshot: https://apis.io/screenshots/coderabbit/coderabbit-2026-07-25T205926.png
 security:
 - kind: authentication
-  name: Coderabbit Authentication
+  name: CodeRabbit Authentication
   slug: coderabbit-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Coderabbit Domain Security
+  name: CodeRabbit Domain Security
   slug: coderabbit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coderabbit Vulnerability Disclosure
+  name: CodeRabbit Vulnerability Disclosure
   slug: coderabbit-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: coderabbit

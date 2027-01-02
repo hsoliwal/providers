@@ -17,29 +17,63 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.duolingo.com/privacy
+- group: other
+  href: https://artifacts.apis.io/duolingo/hosts/duolingo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/duolingo-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/duolingo/vendors/duolingo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/duolingo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/duolingo/packages/duolingo-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/duolingo-packages.yml
+- group: build
+  href: https://artifacts.apis.io/duolingo/packages/duolingo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/duolingo-packages.yml
 - group: auth
   href: https://artifacts.apis.io/duolingo/security/duolingo-vulnerability-disclosure.yml
   title: ''
@@ -134,6 +168,14 @@ common:
   title: ''
   type: Blog
   url: https://blog.duolingo.com/rss/
+coverage:
+  checked: '2026-12-08'
+  detail: Developer pages are served as a JavaScript single‑page app with no static spec endpoints.
+  evidence:
+  - status: 200
+    url: https://www.duolingo.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: 'Duolingo (NASDAQ: DUOL) is a Pittsburgh, Pennsylvania based learning technology company best known for the Duolingo language-learning app, the world''s most-downloaded education app, offering courses in more than 40 languages including Spanish, English, French, German, Italian, Portuguese, Japanese, and Chinese. Founded in 2011 by Luis von Ahn and Severin Hacker, Duolingo has expanded its consumer learning footprint beyond languages with Duolingo Math, Duolingo Music, a newly rolled-out Chess course, and Duolingo ABC for early literacy, all delivered through the same gamified, streak- driven mobile experience. The Company also operates the Duolingo English Test, a digital English-proficiency exam accepted by thousands of higher- education institutions, certification programs, and government agencies worldwide as an alternative to TOEFL and IELTS. Duolingo monetizes through Super Duolingo and Duolingo Max subscriptions, in-app advertising, in-app purchases, and Duolingo English
   Test fees. The company surpassed 50 million daily active users in Q3 2025 and reported 41% revenue growth in Q2 2025. Duolingo does not publish an official public developer API, SDK, or developer portal; integrations with the Duolingo English Test (score-send to institutional CRMs such as Slate) are handled through a private API-key program negotiated directly with accepting institutions. Community- maintained reverse-engineered clients exist against the unofficial https://www.duolingo.com/api/1 surface but are not endorsed by Duolingo.'
@@ -146,35 +188,47 @@ network: true
 overview: 'Duolingo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Language Learning, Education, EdTech, Mobile Learning, and Gamification.
 
 
-  Duolingo''s developer surface includes GitHub presence, support, YouTube channel, engineering blog, and 19 more developer resources.'
-random_paper: 1
+  Duolingo''s developer surface includes GitHub presence, support, YouTube channel, engineering blog, and 24 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 6.5
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 18.4
+      score: 13.3
+      weight: 0.15
+    base: 8.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.95
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 15.8
-  previous_composite: 6.5
+    developer_ergonomics: 9.3
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 7.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

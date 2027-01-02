@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -101,6 +111,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.changeengine.com/demo
+- group: commercial
+  href: https://artifacts.apis.io/changeengine/terms/changeengine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/changeengine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/changeengine/privacy/changeengine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/changeengine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/changeengine/compliance/changeengine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/changeengine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/changeengine/eligibility/changeengine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/changeengine-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/changeengine/data-license/changeengine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/changeengine-data-license.yml
 created: '2026-07-17'
 description: ChangeEngine is an AI-enabled internal communications and employee engagement platform for HR, People, and Internal Comms teams. Founded in 2020 and headquartered in the United States, it combines marketing technology with people operations to automate, personalize, and measure internal messages across email, Slack, Microsoft Teams, SMS, and digital signage. Core products include a Workforce Communication Orchestrator, Employee Journey Builder, AI Content Creation Studio, Rewards & Recognition Automation, a Two-Way SMS Text Agent, Surveys & Listening Intelligence, and Engagement Analytics. ChangeEngine integrates with 50+ HRIS systems (Workday, BambooHR, UKG), Active Directory/Okta, and Microsoft 365/Google Workspace to enrich messaging with real-time employee data. It publishes an llms.txt and a Security & Trust Center, and is SOC 2 certified and GDPR compliant, but exposes no public first-party developer API.
 image: https://www.changeengine.com/logo.svg
@@ -112,31 +147,42 @@ network: true
 overview: 'ChangeEngine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Human Resources, Internal Communications, and Employee Engagement.
 
 
-  ChangeEngine''s developer surface includes pricing, engineering blog, support, signup flow, and 10 more developer resources.'
+  ChangeEngine''s developer surface includes pricing, engineering blog, support, signup flow, and 15 more developer resources.'
 plans:
-- name: Changeengine Plans Pricing
+- name: ChangeEngine Plans Pricing
   plan_count: 3
   slug: changeengine-plans-pricing
-random_paper: 20
+random_paper: 4
 score:
   band: thin
-  composite: 29.1
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 18.8
+      score: 24.5
+      weight: 0.15
+    base: 27.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.28
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 29.1
+  previous_composite: 28.1
   provenance:
     conformance: first-party
   regulatory:
@@ -148,9 +194,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -159,11 +205,11 @@ score:
 screenshot: https://apis.io/screenshots/changeengine/changeengine-2026-07-25T205054.png
 security:
 - kind: domain-security
-  name: Changeengine Domain Security
+  name: ChangeEngine Domain Security
   slug: changeengine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Changeengine Trust Center
+  name: ChangeEngine Trust Center
   slug: changeengine-trust-center
   summary_line: SOC 2, GDPR
 slug: changeengine

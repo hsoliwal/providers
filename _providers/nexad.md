@@ -17,32 +17,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 132
   human_in_the_loop: 124
@@ -61,7 +72,7 @@ apis:
 artifact_total: 12
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/About-Intelligence/soku-cli/blob/main/LICENSE
 - group: company
@@ -113,6 +124,10 @@ common:
   type: Support
   url: https://join.slack.com/t/soku-talk/shared_invite/zt-3s9i1a4w7-AWlkU3GAiar3wJM4ToYLEg
 - group: build
+  title: ''
+  type: Integrations
+  url: https://soku.ai/integrations
+- group: build
   href: https://artifacts.apis.io/nexad/packages/nexad-packages.yml
   title: ''
   type: Packages
@@ -159,12 +174,12 @@ common:
   url: changelog/nexad-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/nexad/llms/nexad-soku-llms.txt
-  title: ''
+  title: llms.txt (provider-published, verbatim)
   type: LLMsTxt
   url: llms/nexad-soku-llms.txt
 - group: agent
   href: https://artifacts.apis.io/nexad/llms/nexad-llms.txt
-  title: ''
+  title: llms.txt (API Evangelist generated, company-wide)
   type: LLMsTxt
   url: llms/nexad-llms.txt
 - group: auth
@@ -173,7 +188,7 @@ common:
   type: DomainSecurity
   url: security/nexad-domain-security.yml
 - group: auth
-  title: ''
+  title: Security policy (SECURITY.md)
   type: Security
   url: https://github.com/About-Intelligence/soku-cli/blob/main/SECURITY.md
 - group: auth
@@ -186,7 +201,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/About-Intelligence
 - group: build
-  title: ''
+  title: Soku CLI (MIT)
   type: SourceCode
   url: https://github.com/About-Intelligence/soku-cli
 - group: agent
@@ -226,9 +241,34 @@ common:
   url: rate-limits/nexad-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/nexad/cli/nexad-capabilities.json
-  title: ''
+  title: Soku CLI capability registry (281 actions)
   type: Capabilities
   url: cli/nexad-capabilities.json
+- group: commercial
+  href: https://artifacts.apis.io/nexad/terms/nexad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexad/privacy/nexad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexad/eligibility/nexad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nexad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nexad/ai-preferences/nexad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nexad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexad/data-license/nexad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexad-data-license.yml
 created: '2026-07-17'
 description: 'Nexad (About Intelligence, Inc.) is an AI-native advertising company backed by Andreessen Horowitz, Point72 and Prosus. It ships the Nexad Android Ads SDK — a Java/Kotlin library for embedding contextual, native, WebView, chat-message, and modal-overlay ads directly into mobile and AI-chat applications — and operates Soku AI, an autonomous marketing agent (the NexStudio API at api.soku.ai) that runs and optimizes ad campaigns across Google, Meta, TikTok, and ChatGPT Ads on a 24/7 perceive–decide–act loop with human-in-the-loop approvals. Developers integrate via the Android SDK, the Soku CLI (@soku-ai/cli) for shell-based AI agents such as Claude Code, Codex, and Cursor, an authenticated MCP endpoint at api.soku.ai/mcp, and an open-source marketing skills hub. Nexad publishes no OpenAPI, but it does ship an unusually complete machine-readable substitute: a 281-action capability registry (18 namespaces) in its public MIT-licensed soku-cli repository, where every action declares
   typed inputs, an output shape, a read/write/risk mode and a requires_review flag — 124 of the 281 actions are human-approval-gated at runtime.'
@@ -253,7 +293,7 @@ network: true
 overview: 'Nexad is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Advertising, Marketing, and Marketing Automation.
 
 
-  Nexad''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 30 more developer resources.'
+  Nexad''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Nexad Plans Pricing
   plan_count: 10
@@ -261,30 +301,41 @@ plans:
 - name: Nexad Price Estimates
   plan_count: 0
   slug: nexad-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Nexad Rate Limits
   slug: nexad-rate-limits
 score:
   band: developing
-  composite: 47.1
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 15.1
+      score: 27.8
+      weight: 0.15
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.9
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 66.7
-    operational_transparency: 28.9
-  previous_composite: 47.1
+    operational_transparency: 28.6
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -295,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

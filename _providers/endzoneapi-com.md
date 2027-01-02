@@ -19,34 +19,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Endzoneapi Com Agentic Access
+  name: endzoneapi-com Agentic Access
   operation_count: 20
   slug: endzoneapi-com-agentic-access
   summary_line: 20 operations
@@ -56,29 +66,104 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from endzoneapi-com — 5 operation(s) for basic lookup.
   name: endzoneapi-com Basic lookup API
+  phrasing_intents:
+  - id: get_standings
+    intent: Get regular-season standings and playoff seeding
+    question: What is the current NFL standings record and win percentage for each team?
+  - id: get_schedule
+    intent: Get upcoming games and lines
+    question: Which games are coming up in the next week?
+  - id: search_players
+    intent: Find a player by name
+    question: How do I find a player's GSIS id by typing part of their name?
+  - id: get_injuries
+    intent: Get the official injury report
+    question: Who is out, doubtful or questionable this week?
+  - id: get_depth_chart
+    intent: Get a team's depth chart
+    question: Who is the starting quarterback and backup for a team this week?
+  phrasing_ops: 5
   slug: endzoneapi-com-basic-lookup-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Multi-table API from endzoneapi-com — 7 operation(s) for multi-table.
   name: endzoneapi-com Multi Table API
+  phrasing_intents:
+  - id: get_game_detail
+    intent: Get full game detail
+    question: How do I get both teams, box scores, odds and weather for one game?
+  - id: get_head_to_head
+    intent: Compare two teams' history
+    question: What is the head-to-head record between two teams?
+  - id: get_plays
+    intent: Get play-by-play with advanced metrics
+    question: How do I get every play from a game with EPA and win probability?
+  - id: get_odds
+    intent: Get betting lines for a game
+    question: What is the closing spread and total for a game?
+  - id: get_player_props
+    intent: Get player prop lines
+    question: What are the player prop lines for a game?
+  - id: get_prop_history
+    intent: See a player's prop history
+    question: How has a player performed against his prop line over time?
+  - id: get_alt_lines
+    intent: Get alternate spreads and totals
+    question: What alternate lines and prices does each book offer for a game?
+  phrasing_ops: 7
   slug: endzoneapi-com-multi-table-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Static reference API from endzoneapi-com — 1 operation(s) for static reference.
   name: endzoneapi-com Static reference API
+  phrasing_intents:
+  - id: list_teams
+    intent: List NFL teams
+    question: What are the 32 current NFL team codes?
+  phrasing_ops: 1
   slug: endzoneapi-com-static-reference-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from endzoneapi-com — 6 operation(s) for stats + aggregation.
   name: endzoneapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_team_stats
+    intent: Get a team's season stats
+    question: How many passing yards did a team have this season?
+  - id: get_games
+    intent: Look up past or future games
+    question: What is the closing spread and total for a game?
+  - id: get_player_stats
+    intent: Get a player's season stats
+    question: How many fantasy points did a player score this season?
+  - id: get_player_leaders
+    intent: Rank players by a stat
+    question: Who leads the league in receiving yards this season?
+  - id: get_snap_counts
+    intent: Get offensive, defensive and special teams snaps
+    question: How many snaps did a player get on offense, defense and special teams?
+  - id: get_advanced_stats
+    intent: Get advanced player stats for tracking
+    question: How far ahead of the box score are next-gen stats?
+  phrasing_ops: 6
   slug: endzoneapi-com-stats-aggregation-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Time-series API from endzoneapi-com — 1 operation(s) for time-series.
   name: endzoneapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: Get a game's line movement over time
+    question: How did the spread move hour by hour in a game?
+  phrasing_ops: 1
   slug: endzoneapi-com-time-series-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/endzoneapi-com/capabilities/endzoneapi-com-capability-edges.yml
+  title: endzoneapi-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/endzoneapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/endzoneapi-com/agentic-access/endzoneapi-com-agentic-access.yml
   title: ''
@@ -213,8 +298,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://endzoneapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/endzoneapi-com/terms/endzoneapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/endzoneapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/endzoneapi-com/privacy/endzoneapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/endzoneapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/endzoneapi-com/eligibility/endzoneapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/endzoneapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/endzoneapi-com/ai-preferences/endzoneapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/endzoneapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/endzoneapi-com/data-license/endzoneapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/endzoneapi-com-data-license.yml
 created: '2026-10-30'
 description: EndzoneAPI provides comprehensive NFL data including player props, play‑by‑play, EPA, stats, odds, and related college football data via REST and MCP endpoints. It offers over 1.2 million plays, 470 k weekly player stats, injury reports, depth charts, snap counts, and betting odds, with a free tier of 500 credits per month.
+finops:
+- has_sources: true
+  method: derived
+  name: endzoneapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: endzoneapi-com-finops
+  template: true
 image: https://endzoneapi.com/opengraph-image?8a6b7f7b7786f567
 layout: provider
 mcp_servers:
@@ -225,21 +343,21 @@ modified: '2026-10-30'
 name: endzoneapi-com
 nav: Providers
 network: true
-overview: 'endzoneapi-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Basic lookup API, Multi Table API, Static reference API, and 2 more. Tagged areas include Sports, Football, NFL, Data API, and Odds.
+overview: 'endzoneapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Basic lookup API, Multi Table API, Static reference API, and 2 more. Tagged areas include Sports, Football, NFL, Data API, and Odds.
 
 
   The endzoneapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  endzoneapi-com''s developer surface includes changelog, authentication, support, sandbox, documentation, API reference, pricing, and 22 more developer resources.'
+  endzoneapi-com''s developer surface includes changelog, authentication, support, sandbox, documentation, API reference, pricing, and 28 more developer resources.'
 plans:
-- name: Endzoneapi Com Plans Pricing
+- name: endzoneapi-com Plans Pricing
   plan_count: 4
   slug: endzoneapi-com-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 2
-  name: Endzoneapi Com Rate Limits
+  name: endzoneapi-com Rate Limits
   slug: endzoneapi-com-rate-limits
 rules:
 - authorship: generated
@@ -254,30 +372,48 @@ rules:
     info: 1
     warn: 1
   slug: endzoneapi-com-rules
-scopes:
-- name: Endzoneapi Com Scopes
-  scope_count: 0
-  slug: endzoneapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 38.6
-    discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 58.7
+    contract_quality: 58.0
+    developer_ergonomics: 57.4
+    discoverability: 75.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,24 +429,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/endzoneapi-com/endzoneapi-com-2026-11-03T131517.png
 security:
 - kind: authentication
-  name: Endzoneapi Com Authentication
+  name: endzoneapi-com Authentication
   slug: endzoneapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Endzoneapi Com Domain Security
+  name: endzoneapi-com Domain Security
   slug: endzoneapi-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: list-teams

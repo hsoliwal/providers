@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 1
-  name: Stakpak Agentic Access
+  name: StakPak Agentic Access
   operation_count: 99
   slug: stakpak-agentic-access
   summary_line: 99 operations · 51 acting · 1 human-in-the-loop
@@ -212,7 +222,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/stakpak/capabilities/stakpak-capability-edges.yml
-  title: ''
+  title: StakPak Business Capability Map
   type: CapabilityMap
   url: capabilities/stakpak-capability-edges.yml
 - group: operate
@@ -233,7 +243,7 @@ common:
   type: Overlay
   url: overlays/stakpak-openapi-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stakpak/agent/blob/main/LICENSE
 - group: start
@@ -336,6 +346,10 @@ common:
   title: ''
   type: Website
   url: https://stakpak.dev
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stakpak/agent-board
 created: '2026-07-17'
 description: Stakpak is an open-source autonomous DevOps AI agent, distributed as a single Rust binary, that runs 24/7 on your machines to keep applications running — performing health checks, auto-healing failures, monitoring cloud cost, rotating secrets, renewing certificates, and alerting teams only when human intervention is needed ("all the upside of a PaaS, none of the lock-in"). It ships as a CLI with an interactive TUI, an autopilot daemon, an MCP server, and an ACP endpoint, backed by a hosted REST API (apiv2.stakpak.dev) covering accounts, organizations, agent sessions and checkpoints, a knowledge/memory store, rulebooks, the Paks knowledge registry, and an OpenAI-compatible chat-completion endpoint. Surfaced originally as a 500 Global portfolio company.
 image: https://stakpak.dev/favicon.png
@@ -348,14 +362,14 @@ modified: '2026-07-21'
 name: StakPak
 nav: Providers
 network: true
-overview: 'StakPak publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account (V2) API, Agents API, and 17 more. Tagged areas include Company, DevOps, Infrastructure, AI Agents, and MCP.
+overview: 'StakPak publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account API, Account (V2) API, Agents API, and 17 more. Tagged areas include Company, DevOps, Infrastructure, AI Agents, and MCP.
 
 
   The StakPak catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StakPak''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 21 more developer resources.'
-random_paper: 7
+  StakPak''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 22 more developer resources.'
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -371,26 +385,48 @@ rules:
   slug: stakpak-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: base
+      contribution: 2.22
+      facet: open_source
+      score: 64.7
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 42.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.81
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 46.4
-    developer_ergonomics: 70.8
+    contract_quality: 52.5
+    developer_ergonomics: 66.9
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 45.1
+    score: 64.7
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -406,9 +442,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -416,11 +452,11 @@ score:
 screenshot: https://apis.io/screenshots/stakpak/stakpak-2026-08-17T082102.png
 security:
 - kind: authentication
-  name: Stakpak Authentication
+  name: StakPak Authentication
   slug: stakpak-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Stakpak Domain Security
+  name: StakPak Domain Security
   slug: stakpak-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Restroworks platform, documented at the developer portal.
@@ -106,6 +116,16 @@ common:
   title: ''
   type: Website
   url: https://www.restroworks.com
+- group: other
+  href: https://artifacts.apis.io/restroworks/privacy/restroworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/restroworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/restroworks/compliance/restroworks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/restroworks-compliance.yml
 coverage:
   checked: '2026-10-13'
   detail: Developer portal at https://dev.restroworks.com provides documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL files were found.
@@ -125,27 +145,38 @@ network: true
 overview: 'Restroworks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Management, Point-of-Sale, and Software-as-a-Service.
 
 
-  Restroworks'' developer surface includes pricing, engineering blog, documentation, and 11 more developer resources.'
-random_paper: 13
+  Restroworks'' developer surface includes pricing, engineering blog, documentation, and 13 more developer resources.'
+random_paper: 37
 score:
   band: emerging
-  composite: 13.3
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 18.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.44
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 65.2
+    developer_ergonomics: 20.9
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 19.1
+  previous_composite: 18.4
   provenance:
     mcp: unknown
   regulatory:
@@ -153,10 +184,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -166,7 +197,7 @@ security:
 - kind: domain-security
   name: Restroworks Domain Security
   slug: restroworks-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Restroworks Trust Center
   slug: restroworks-trust-center

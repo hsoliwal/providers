@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://platform.vectra.ai/api/v3.3
@@ -188,7 +198,7 @@ common:
   url: https://www.vectra.ai/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/vectranetworks/capabilities/vectranetworks-capability-edges.yml
-  title: ''
+  title: Vectra AI Business Capability Map
   type: CapabilityMap
   url: capabilities/vectranetworks-capability-edges.yml
 - group: other
@@ -311,6 +321,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectranetworks/terms/vectranetworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vectranetworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vectranetworks/privacy/vectranetworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vectranetworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vectranetworks/eligibility/vectranetworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vectranetworks-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectranetworks/data-license/vectranetworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vectranetworks-data-license.yml
 created: '2026-07-17'
 description: Vectra AI (founded as Vectra Networks, a Khosla Ventures portfolio company) is an AI-native network detection and response (NDR) platform that correlates attacker behavior across network, identity, cloud, and SaaS domains. Its Attack Signal Intelligence prioritizes real threats for SOC teams, and the platform exposes REST APIs — the OAuth2-secured Vectra Platform API (RUX) and the token-based Vectra Detect API — for pulling detections, entities, and health data into SIEM, SOAR, EDR, and ITSM workflows.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vectranetworks.png
@@ -319,14 +349,14 @@ modified: '2026-10-06'
 name: Vectra AI
 nav: Providers
 network: true
-overview: 'Vectra AI publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Assignment Outcomes API, Assignments API, and 15 more. Tagged areas include Company, Cybersecurity, Network Detection and Response, Threat Detection, and Security Operations.
+overview: 'Vectra AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Assignment Outcomes API, Assignments API, and 15 more. Tagged areas include Company, Cybersecurity, Network Detection and Response, Threat Detection, and Security Operations.
 
 
   The Vectra AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vectra AI''s developer surface includes authentication, engineering blog, support, pricing, documentation, changelog, and 22 more developer resources.'
-random_paper: 2
+  Vectra AI''s developer surface includes authentication, engineering blog, support, pricing, documentation, changelog, and 26 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -341,33 +371,50 @@ rules:
     warn: 11
   slug: vectranetworks-rules
 scopes:
-- name: Vectranetworks Scopes
+- name: Vectra AI Scopes
   scope_count: 0
   slug: vectranetworks-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.7
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.99
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 46.0
-    developer_ergonomics: 54.2
+    contract_quality: 54.7
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 44.9
+    operational_transparency: 26.2
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 64.7
       total: 17
@@ -378,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -388,15 +435,15 @@ score:
 screenshot: https://apis.io/screenshots/vectranetworks/vectranetworks-2026-09-02T165546.png
 security:
 - kind: authentication
-  name: Vectranetworks Authentication
+  name: Vectra AI Authentication
   slug: vectranetworks-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Vectranetworks Domain Security
+  name: Vectra AI Domain Security
   slug: vectranetworks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Vectranetworks Trust Center
+  name: Vectra AI Trust Center
   slug: vectranetworks-trust-center
   summary_line: trust center published
 skill_count: 3

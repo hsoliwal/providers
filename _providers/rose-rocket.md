@@ -17,57 +17,122 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Boards API from Rose Rocket — 1 operation(s) for boards.
   name: Rose Rocket Boards API
+  phrasing_intents:
+  - id: getBoardsNav
+    intent: List boards
+    question: Which boards exist in my Rose Rocket account?
+  phrasing_ops: 1
   slug: rose-rocket-boards-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Events API from Rose Rocket — 1 operation(s) for events.
   name: Rose Rocket Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List events for a record
+    question: What happened on a record in a board, in order?
+  - id: postEvents
+    intent: Record an event on a record
+    question: How do I log an event on a record in a board?
+  phrasing_ops: 2
   slug: rose-rocket-events-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Object Records API from Rose Rocket — 6 operation(s) for object records.
   name: Rose Rocket Object Records API
+  phrasing_intents:
+  - id: getObjectsByRecordId
+    intent: Get an object record by ID
+    question: How do I fetch a single object record when I know its record ID?
+  - id: putObjectsByRecordId
+    intent: Update an object record
+    question: How do I change the values of an existing object record?
+  - id: deleteObjectsByRecordId
+    intent: Delete an object record
+    question: How do I delete an object record by its ID?
+  - id: patchObjects
+    intent: Upsert an object record by external ID
+    question: How do I create or update an object record using its external ID?
+  - id: postObjects
+    intent: Create an object record
+    question: How do I create a new object record of a given type?
+  - id: patchObjectsByObjectKeyByExternalIdExternal
+    intent: Upsert an object record by type and external ID
+    question: How do I create or update an object record using both its type and external ID?
+  - id: deleteObjectsByObjectKeyByExternalIdExternal
+    intent: Delete a record by external ID
+    question: How do I delete a record when I know its external ID?
+  - id: getObjectsByObjectKeyByExternalIdExternal
+    intent: Get an object record by external ID
+    question: How do I look up an object record when I only have its external ID?
+  phrasing_ops: 11
   slug: rose-rocket-object-records-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The User Groups API from Rose Rocket — 3 operation(s) for user groups.
   name: Rose Rocket User Groups API
+  phrasing_intents:
+  - id: listUserGroups
+    intent: List user groups
+    question: Which user groups exist in my org?
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a user group for a team?
+  - id: listUserGroupMembers
+    intent: List members of a user group
+    question: Who belongs to a particular user group?
+  - id: addUserGroupMembers
+    intent: Add or remove users from a group
+    question: How do I add a user to a user group?
+  - id: postUserGroupsSearch
+    intent: Search user groups
+    question: Can I find user groups by name?
+  phrasing_ops: 5
   slug: rose-rocket-user-groups-api
-artifact_total: 18
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Rose Rocket Webhooks
@@ -249,6 +314,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/rose-rocket/terms/rose-rocket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rose-rocket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rose-rocket/privacy/rose-rocket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rose-rocket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rose-rocket/eligibility/rose-rocket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rose-rocket-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rose-rocket/ai-preferences/rose-rocket-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rose-rocket-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rose-rocket/data-license/rose-rocket-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rose-rocket-data-license.yml
 created: '2026-08-26'
 description: 'Rose Rocket is a Toronto-based transportation management system (TMS) for freight brokers, carriers and 3PLs, sold as an AI-native, configurable operations platform rather than an off-the-shelf template. The product covers order intake, dispatch, tendering, tracking, documents, invoicing and billing, with no-code custom fields, boards and workflows, in-product AI agents (TED, Rosie, Rocky) and role-based access control down to the widget. Its developer surface is the Platform Model API, a single generic object-CRUD REST API served at network.roserocket.com/api/v2/platformModel that reads and writes every domain object — customer, order, task, stop, manifest, commodity, partner, quote, invoice, bill, asset, tag, contact, document — through one set of /objects operations keyed by objectKey, plus user groups, boards, events and webhook destinations. Authentication is OAuth 2.0 (authorization code or client-credentials service account) against an Auth0-hosted authorization server
   at a.roserocket.com. API access is not self-serve: credentials come from an account representative or the partnership team, and the pricing page lists "unlimited API access" as an Enterprise tier feature.'
@@ -266,13 +356,13 @@ modified: '2026-08-26'
 name: Rose Rocket
 nav: Providers
 network: true
-overview: 'Rose Rocket publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boards API, Events API, Object Records API, and 1 more. Tagged areas include Transportation, Logistics, Freight, Trucking, and Transportation Management System.
+overview: 'Rose Rocket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Boards API, Events API, Object Records API, and 1 more. Tagged areas include Transportation, Logistics, Freight, Trucking, and Transportation Management System.
 
 
   The Rose Rocket catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rose Rocket''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 31 more developer resources.'
+  Rose Rocket''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 36 more developer resources.'
 plans:
 - name: Rose Rocket Plans Pricing
   plan_count: 2
@@ -280,7 +370,7 @@ plans:
 - name: Rose Rocket Price Estimates
   plan_count: 0
   slug: rose-rocket-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Rose Rocket Rate Limits
@@ -298,29 +388,41 @@ rules:
     info: 1
     warn: 2
   slug: rose-rocket-rules
-scopes:
-- name: Rose Rocket Scopes
-  scope_count: 0
-  slug: rose-rocket-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.6
+  composite: 70.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 60.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.96
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.3
   facets:
-    access_clarity: 75.0
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 48.7
-    developer_ergonomics: 73.2
+    contract_quality: 49.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -328,7 +430,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.8
+  previous_composite: 69.7
   provenance:
     conformance: first-party
     contracts:
@@ -343,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

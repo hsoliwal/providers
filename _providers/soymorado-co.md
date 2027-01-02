@@ -18,28 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/soymorado-co/hosts/soymorado-co-hosts.yml
@@ -78,22 +88,28 @@ nav: Providers
 network: true
 overview: Morado is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Gambling, Slots, Entertainment, and Online.
 plans:
-- name: Soymorado Co Plans Pricing
+- name: Morado Plans Pricing
   plan_count: 0
   slug: soymorado-co-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Soymorado Co Rate Limits
+  name: Morado Rate Limits
   slug: soymorado-co-rate-limits
-scopes:
-- name: Soymorado Co Scopes
-  scope_count: 0
-  slug: soymorado-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 4.9
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -115,7 +131,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 4.9
+  previous_composite: 2.6
   provenance:
     conformance: unknown
     mcp: derived
@@ -124,9 +140,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -135,11 +151,11 @@ score:
 screenshot: https://apis.io/screenshots/soymorado-co/soymorado-co-2026-11-03T143558.png
 security:
 - kind: authentication
-  name: Soymorado Co Authentication
+  name: Morado Authentication
   slug: soymorado-co-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Soymorado Co Domain Security
+  name: Morado Domain Security
   slug: soymorado-co-domain-security
   summary_line: TLSv1.3
 slug: soymorado-co

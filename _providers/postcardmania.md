@@ -18,28 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 2.3
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 11
+artifact_total: 10
 common:
 - group: auth
   title: ''
@@ -110,6 +120,11 @@ common:
   title: ''
   type: Support
   url: https://www.pcmintegrations.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/postcardmania/privacy/postcardmania-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postcardmania-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Provider documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found.
@@ -147,15 +162,15 @@ overview: 'PostcardMania is profiled on the [APIs.io](https://apis.io/) network.
   The PostcardMania catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PostcardMania''s developer surface includes documentation, API reference, engineering blog, pricing, support, and 11 more developer resources.'
+  PostcardMania''s developer surface includes documentation, API reference, engineering blog, pricing, support, and 12 more developer resources.'
 plans:
-- name: Postcardmania Plans Pricing
+- name: PostcardMania Plans Pricing
   plan_count: 0
   slug: postcardmania-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Postcardmania Rate Limits
+  name: PostcardMania Rate Limits
   slug: postcardmania-rate-limits
 rules:
 - authorship: generated
@@ -170,30 +185,36 @@ rules:
     info: 1
     warn: 0
   slug: postcardmania-rules
-scopes:
-- name: Postcardmania Scopes
-  scope_count: 0
-  slug: postcardmania-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.7
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 15.1
+      score: 16.3
+      weight: 0.15
+    base: 23.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.33
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 30.8
     catalog_earned_first_party: 0.0
     catalog_gap: 84.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.4
   facets:
-    access_clarity: 22.4
+    access_clarity: 34.0
     contract_governance: 15.9
-    contract_quality: 8.3
-    developer_ergonomics: 16.7
-    discoverability: 47.3
-    operational_transparency: 2.6
-  previous_composite: 25.8
+    contract_quality: 9.9
+    developer_ergonomics: 32.6
+    discoverability: 48.2
+    operational_transparency: 4.8
+  previous_composite: 22.9
   provenance:
     conformance: derived
     contracts:
@@ -207,25 +228,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/postcardmania/postcardmania-2026-11-03T141421.png
 security:
 - kind: authentication
-  name: Postcardmania Authentication
+  name: PostcardMania Authentication
   slug: postcardmania-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Postcardmania Domain Security
+  name: PostcardMania Domain Security
   slug: postcardmania-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Postcardmania Trust Center
+  name: PostcardMania Trust Center
   slug: postcardmania-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: postcardmania

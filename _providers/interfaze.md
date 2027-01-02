@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -52,6 +62,11 @@ apis:
   baseurl_source: declared
   description: The Chat Completions API from Interfaze — 1 operation(s) for chat completions.
   name: Interfaze Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat completion
+    question: How do I get a model response to a conversation?
+  phrasing_ops: 1
   slug: interfaze-chat-completions-api
 artifact_total: 14
 collections:
@@ -61,7 +76,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/interfaze/capabilities/interfaze-capability-edges.yml
-  title: ''
+  title: Interfaze Business Capability Map
   type: CapabilityMap
   url: capabilities/interfaze-capability-edges.yml
 - group: commercial
@@ -75,7 +90,7 @@ common:
   url: https://www.interfaze.ai/
 - group: other
   href: https://artifacts.apis.io/interfaze/a2a/interfaze-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/interfaze-a2a.yml
 - group: start
@@ -205,6 +220,55 @@ common:
   title: ''
   type: Contact
   url: mailto:support@interfaze.ai
+- group: commercial
+  href: https://artifacts.apis.io/interfaze/terms/interfaze-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/interfaze-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/interfaze/privacy/interfaze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/interfaze-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/interfaze/eligibility/interfaze-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/interfaze-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/interfaze/ai-preferences/interfaze-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/interfaze-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/interfaze/data-license/interfaze-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/interfaze-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/interfazeai/interfaze-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/interfazeai/interfaze-agent-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.interfaze.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.interfaze.ai/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://interfaze.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://interfaze.ai/.well-known/skills/index.json
 created: '2026-07-17'
 description: Interfaze is a Y Combinator (P26) startup building a new model architecture for deterministic developer tasks. Interfaze-beta is a multimodal, OpenAI-compatible Chat Completion API (a hybrid Mixture-of-Architecture combining specialized DNN/CNN vision and audio models with a transformer layer) tuned for high accuracy, precision, and consistency on jobs like OCR, speech-to-text, strict structured/JSON output, object detection with bounding boxes, web search, and web scraping through a single endpoint. It exposes a 1M-token context window, 32k max output, verifiable outputs with confidence scores, built-in sandboxed compute and headless browser tools, and works with the OpenAI, Vercel AI, and LangChain SDKs by swapping the base URL. Founded in 2025 by Yoeven D Khemlani and Harsha Vardhan Khurdula (evolved from JigsawStack) and based in San Francisco.
 finops:
@@ -227,7 +291,7 @@ overview: 'Interfaze publishes 1 API contract indexed on the [APIs.io](https://a
   The Interfaze catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Interfaze''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 25 more developer resources.'
+  Interfaze''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 36 more developer resources.'
 plans:
 - name: Interfaze Plans Pricing
   plan_count: 5
@@ -248,22 +312,39 @@ rules:
   slug: interfaze-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 17.9
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.59
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 56.5
-    developer_ergonomics: 64.3
+    contract_quality: 66.7
+    developer_ergonomics: 62.8
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +352,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.3
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,9 +368,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

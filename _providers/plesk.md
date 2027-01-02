@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Plesk simplifies the lives of web developers thanks to its integrated platform with full development and deployment capabilities.
@@ -52,7 +62,7 @@ apis:
   description: 'Plesk API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Plesk API
   slug: plesk-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/plesk/plans/plesk-plans-pricing.yml
@@ -177,6 +187,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.plesk.com/legal/
+- group: commercial
+  href: https://artifacts.apis.io/plesk/terms/plesk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plesk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plesk/privacy/plesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plesk/eligibility/plesk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plesk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plesk/ai-preferences/plesk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plesk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plesk/data-license/plesk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plesk-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable spec is published; attempts to fetch common spec URLs returned 404 or HTML pages.
@@ -214,12 +249,12 @@ overview: 'Plesk is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Plesk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Plesk''s developer surface includes changelog, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 20 more developer resources.'
+  Plesk''s developer surface includes changelog, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
 plans:
 - name: Plesk Plans Pricing
   plan_count: 3
   slug: plesk-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Plesk Rate Limits
@@ -237,30 +272,36 @@ rules:
     info: 1
     warn: 1
   slug: plesk-rules
-scopes:
-- name: Plesk Scopes
-  scope_count: 0
-  slug: plesk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.7
+  band: developing
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.46
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 23.5
-    developer_ergonomics: 29.8
+    contract_quality: 26.1
+    developer_ergonomics: 51.2
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 44.3
+    operational_transparency: 28.6
+  previous_composite: 44.2
   provenance:
     conformance: derived
     contracts:
@@ -274,13 +315,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/plesk/plesk-2026-11-03T141316.png
 security:
 - kind: authentication

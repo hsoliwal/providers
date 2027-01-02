@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Local HTTP/LSP API exposed by the Rust `refact-lsp` engine that runs inside the user''s IDE or as a standalone server. Implements the agent runtime: provider/model capabilities, chat command queueing, '
@@ -113,39 +123,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/smallcloudai
 - group: build
-  title: ''
+  title: Refact (monorepo — engine, GUI, plugins, docs)
   type: SourceCode
   url: https://github.com/smallcloudai/refact
 - group: build
-  title: ''
+  title: refact-vscode (archived — now in monorepo)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-vscode
 - group: build
-  title: ''
+  title: refact-intellij (archived — now in monorepo)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-intellij
 - group: build
-  title: ''
+  title: refact-bench (SWE-Bench benchmarking harness)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-bench
 - group: build
-  title: ''
+  title: rust-sdk (MCP Rust SDK fork)
   type: SourceCode
   url: https://github.com/smallcloudai/rust-sdk
 - group: build
-  title: ''
+  title: litellm (proxy fork)
   type: SourceCode
   url: https://github.com/smallcloudai/litellm
 - group: commercial
-  title: ''
+  title: BSD-3-Clause (Refact open-source components)
   type: License
   url: https://github.com/smallcloudai/refact/blob/main/LICENSE
 - group: build
-  title: ''
+  title: Refact for VS Code
   type: IDEExtension
   url: https://marketplace.visualstudio.com/items?itemName=smallcloud.codify
 - group: build
-  title: ''
+  title: Refact for JetBrains
   type: IDEExtension
   url: https://plugins.jetbrains.com/plugin/20647-refact-ai
 - group: other
@@ -168,6 +178,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@refactai
+- group: commercial
+  href: https://artifacts.apis.io/refact-ai/data-license/refact-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/refact-ai-data-license.yml
 created: '2026-05-25'
 description: 'Refact.ai is an open-source, local-first AI coding assistant and autonomous software-engineering agent built by Small Magellanic Cloud Ai Ltd. ("SmallCloud"). The product combines an IDE-integrated chat experience (Ask / Explore / Debug / Review / Plan modes), accurate code completion powered by Qwen2.5-Coder with RAG over the workspace, and the Refact Agent — an autonomous mode that plans, executes, and iterates on engineering tasks end-to-end, integrating with Git hosts, databases, shells, browsers, and MCP servers. The full agent stack — a Rust HTTP/LSP engine (`refact-lsp`), a React/Vite chat GUI, and VS Code + JetBrains plugins — is open source under BSD-3-Clause at github.com/smallcloudai/refact and ranked #1 open-source agent on SWE-bench Lite (60.0%) and 93.3% on Aider''s Polyglot benchmark with thinking mode. Refact supports a cloud SaaS tier (Free / Pro / Enterprise) — though Refact Cloud is being wound down in favor of BYOK + self-hosting — plus enterprise on-premise
   deployment with LLM fine-tuning, AWS Marketplace listings, and bring-your-own-key access to Anthropic, OpenAI, Google, xAI, DeepSeek, Groq, Ollama, LM Studio, vLLM, GitHub Copilot, and any OpenAI-compatible endpoint. Refact is positioned as a privacy-preserving, self-hostable alternative to closed cloud coding agents — workspace context, checkpoints, knowledge graphs, and trajectories are stored locally; no code is sent to the vendor''s servers in self-hosted mode.'
@@ -204,35 +219,47 @@ network: true
 overview: 'Refact.ai is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Coding Assistant, AI Agents, Autonomous Agents, and Code Completion.
 
 
-  Refact.ai''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, signup flow, YouTube channel, and 23 more developer resources.'
-random_paper: 12
+  Refact.ai''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, signup flow, YouTube channel, and 24 more developer resources.'
+random_paper: 36
 score:
   band: emerging
-  composite: 14.8
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 16.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 27.4
+    developer_ergonomics: 26.7
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 12.6
+    operational_transparency: 19.0
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -241,9 +268,9 @@ score:
 screenshot: https://apis.io/screenshots/refact-ai/refact-ai-2026-06-20T192744.png
 security:
 - kind: domain-security
-  name: Refact Ai Domain Security
+  name: Refact.ai Domain Security
   slug: refact-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: refact-ai
 tags:
 - Artificial Intelligence

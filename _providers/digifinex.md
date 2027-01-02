@@ -19,45 +19,58 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - baseURL: https://openapi.digifinex.com/v3
   baseurl_source: declared
+  conformant_ops: 8
   description: The Account API from DigiFinex — 16 operation(s) for account.
   name: DigiFinex Account API
   slug: digifinex-account-api
-- baseURL: https://openapi.digifinex.com/v3
-  baseurl_source: declared
+- baseURL: https://openapi.digifinex.com/swap/v2
+  baseurl_source: contract
   description: The Copy Trading API from DigiFinex — 11 operation(s) for copy trading.
   name: DigiFinex Copy Trading API
   slug: digifinex-copy-trading-api
 - baseURL: https://openapi.digifinex.com/v3
   baseurl_source: declared
+  conformant_ops: 4
   description: The Margin API from DigiFinex — 5 operation(s) for margin.
   name: DigiFinex Margin API
   slug: digifinex-margin-api
 - baseURL: https://openapi.digifinex.com/v3
   baseurl_source: declared
+  conformant_ops: 11
   description: The Market Data API from DigiFinex — 21 operation(s) for market data.
   name: DigiFinex Market Data API
   slug: digifinex-market-data-api
@@ -66,8 +79,8 @@ apis:
   description: The Orders API from DigiFinex — 9 operation(s) for orders.
   name: DigiFinex Orders API
   slug: digifinex-orders-api
-- baseURL: https://openapi.digifinex.com/v3
-  baseurl_source: declared
+- baseURL: https://openapi.digifinex.com/swap/v2
+  baseurl_source: contract
   description: The Trading API from DigiFinex — 8 operation(s) for trading.
   name: DigiFinex Trading API
   slug: digifinex-trading-api
@@ -156,11 +169,11 @@ common:
   type: About
   url: https://www.digifinex.com/en-ww/about
 - group: docs
-  title: ''
+  title: Spot WebSocket API
   type: Documentation
   url: https://docs.digifinex.com/en-ww/spot/v1/websocket.html
 - group: docs
-  title: ''
+  title: Swap WebSocket API
   type: Documentation
   url: https://docs.digifinex.com/en-ww/swap/v2/websocket.html
 coverage:
@@ -189,10 +202,10 @@ overview: 'DigiFinex is listed with 6 APIs on the [APIs.io](https://apis.io/) ne
 
 
   DigiFinex''s developer surface includes authentication, documentation, API reference, support, signup flow, and 15 more developer resources.'
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 4
-  name: Digifinex Rate Limits
+  name: DigiFinex Rate Limits
   slug: digifinex-rate-limits
 rules:
 - authorship: generated
@@ -209,23 +222,46 @@ rules:
   slug: digifinex-rules
 score:
   band: emerging
-  composite: 21.6
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.6
+      score: 12.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.47
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.4
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 11.8
-    developer_ergonomics: 22.6
+    contract_quality: 14.4
+    developer_ergonomics: 32.6
     discoverability: 71.4
-    operational_transparency: 34.2
-  previous_composite: 25.4
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.1
   provenance:
     conformance: derived
     contracts:
@@ -239,9 +275,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -249,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/digifinex/digifinex-2026-11-03T130655.png
 security:
 - kind: authentication
-  name: Digifinex Authentication
+  name: DigiFinex Authentication
   slug: digifinex-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Digifinex Domain Security
+  name: DigiFinex Domain Security
   slug: digifinex-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: digifinex

@@ -20,34 +20,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Affitor Com Agentic Access
+  name: Affitor Agentic Access
   operation_count: 1
   slug: affitor-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -58,7 +68,7 @@ apis:
   description: Click, lead, sale, and refund tracking
   name: Affitor Tracking API
   slug: affitor-com-tracking-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/affitor-com/data-model/affitor-com-data-model.yml
@@ -184,6 +194,25 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://affitor.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/affitor-com/terms/affitor-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affitor-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affitor-com/privacy/affitor-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affitor-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affitor-com/eligibility/affitor-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affitor-com-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://affitor.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -199,6 +228,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Affitor is an AI‑native affiliate network designed for SaaS companies. It enables brands to run affiliate programs where partners can promote their products and get paid based on actual sales, not just clicks. The platform integrates with Stripe for real‑time tracking, supports payouts via Wise or bank transfers, and offers a suite of APIs and SDKs for developers to embed affiliate functionality directly into their applications. Affitor provides comprehensive documentation, a developer portal, and tools for partners to manage campaigns, track performance, and handle tax compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: Affitor Finops
+  primary_unit: seat
+  service_category: ''
+  slug: affitor-com-finops
+  template: false
 image: https://affitor.com/api/og?title=Affitor&description=AI-Native%20Affiliate%20Network%20for%20SaaS&path=/
 json_schemas:
 - name: ClickRequest
@@ -221,12 +258,12 @@ overview: 'Affitor publishes 1 API contract indexed on the [APIs.io](https://api
   The Affitor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Affitor''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 20 more developer resources.'
+  Affitor''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Affitor Com Plans Pricing
+- name: Affitor Plans Pricing
   plan_count: 2
   slug: affitor-com-plans-pricing
-random_paper: 7
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -241,24 +278,47 @@ rules:
     warn: 1
   slug: affitor-com-rules
 score:
-  band: developing
-  composite: 44.6
+  band: strong
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.34
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 59.8
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 53.3
-    developer_ergonomics: 50.5
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 54.2
+    contract_quality: 60.0
+    developer_ergonomics: 69.1
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -280,21 +340,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/affitor-com/affitor-com-2026-12-08T091446.png
 security:
 - kind: authentication
-  name: Affitor Com Authentication
+  name: Affitor Authentication
   slug: affitor-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Affitor Com Domain Security
+  name: Affitor Domain Security
   slug: affitor-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: affitor-com

@@ -17,32 +17,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -79,7 +90,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dimensions/capabilities/dimensions-capability-edges.yml
-  title: ''
+  title: Dimensions Business Capability Map
   type: CapabilityMap
   url: capabilities/dimensions-capability-edges.yml
 - group: operate
@@ -91,7 +102,7 @@ common:
   type: Releases
   url: https://github.com/digital-science/dimcli/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/digital-science/dimcli/blob/master/LICENSE
 - group: agent
@@ -252,6 +263,31 @@ common:
   title: ''
   type: FinOps
   url: finops/dimensions-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/dimensions/terms/dimensions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dimensions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dimensions/privacy/dimensions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dimensions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dimensions/eligibility/dimensions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dimensions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dimensions/ai-preferences/dimensions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dimensions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dimensions/data-license/dimensions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dimensions-data-license.yml
 created: '2025-02-06'
 description: Dimensions is a research data platform from Digital Science providing access to publications, grants, patents, clinical trials, datasets, and policy documents. The Dimensions Analytics API offers programmatic access to this research data via the Dimensions Search Language (DSL), enabling citation analysis, researcher discovery, organization benchmarking, and topic identification. The API is subscription-only and is not intended for bulk data extraction or to power dashboards or other derivative products.
 finops:
@@ -272,13 +308,13 @@ modified: '2026-09-06'
 name: Dimensions
 nav: Providers
 network: true
-overview: 'Dimensions publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Query API, and 1 more. Tagged areas include Analytics, Research, Publications, Grants, and Patents.
+overview: 'Dimensions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Authentication API, Query API, and 1 more. Tagged areas include Analytics, Research, Publications, Grants, and Patents.
 
 
   The Dimensions catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dimensions'' developer surface includes authentication, documentation, support, engineering blog, API reference, getting-started guide, changelog, and 31 more developer resources.'
+  Dimensions'' developer surface includes authentication, documentation, support, engineering blog, API reference, getting-started guide, changelog, and 36 more developer resources.'
 plans:
 - name: Dimensions Plans Pricing
   plan_count: 0
@@ -308,26 +344,48 @@ scopes:
   summary_line: 1 scope · authorization_code/refresh_token
 score:
   band: developing
-  composite: 48.0
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: base
+      contribution: -2.7
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.27
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 42.9
-    developer_ergonomics: 63.7
+    contract_quality: 48.7
+    developer_ergonomics: 64.5
     discoverability: 68.3
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 48.0
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,9 +401,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

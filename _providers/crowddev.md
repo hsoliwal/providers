@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
-  name: Crowddev Agentic Access
+  name: Crowd.dev Agentic Access
   operation_count: 56
   slug: crowddev-agentic-access
   summary_line: 56 operations · 24 acting · 1 human-in-the-loop
@@ -52,81 +62,263 @@ apis:
   baseurl_source: declared
   description: 'Security advisories for a package, split out of package detail. The draft contract gates these behind a dedicated read:advisories scope; until Auth0 issues it, the implementation reuses read:packages '
   name: Crowd.dev Advisories API
+  phrasing_intents:
+  - id: getAdvisoryDetail
+    intent: Look up advisories for a package
+    question: What advisories exist for a given package?
+  - id: getAdvisoryDetailBatch
+    intent: Look up advisories for many packages
+    question: Can I check a batch of packages for advisories at once?
+  phrasing_ops: 2
   slug: crowddev-advisories-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Bulk contributor affiliation lookups by GitHub handle.
   name: Crowd.dev Affiliations API
+  phrasing_intents:
+  - id: getBulkAffiliations
+    intent: Look up affiliations for many GitHub handles
+    question: How do I get affiliation data for a batch of developers at once?
+  - id: getAffiliationByHandle
+    intent: Look up one developer's affiliation
+    question: How do I see a single developer's affiliation data by GitHub handle?
+  phrasing_ops: 2
   slug: crowddev-affiliations-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: 'Security contacts for a package — includes contact PII (e.g. reporter emails). The contract gates these behind a dedicated cdp:maintainers:read scope and forbids reaching them via the packages scope; '
   name: Crowd.dev Contacts API
+  phrasing_intents:
+  - id: getContactDetail
+    intent: Look up a package's security contact
+    question: Who is the security contact for a given package?
+  - id: getContactDetailBatch
+    intent: Look up security contacts for several packages
+    question: Can I get security contact details for a list of packages at once?
+  phrasing_ops: 2
   slug: crowddev-contacts-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: KPI bar metrics and activity feed.
   name: Crowd.dev Dashboard API
+  phrasing_intents:
+  - id: getAkritesMetrics
+    intent: Get the OSSPREY KPI bar metrics
+    question: What does the OSSPREY KPI bar show?
+  - id: getAkritesActivity
+    intent: List stewardship activity events
+    question: Who assigned packages to stewards recently?
+  - id: getOsspreyMetrics
+    intent: Get the global KPI bar metrics
+    question: What seven metrics are in the sticky KPI bar?
+  - id: listStewardshipActivity
+    intent: List stewardship events
+    question: Which packages changed status recently?
+  phrasing_ops: 4
   slug: crowddev-dashboard-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Retrieve maintainer roles for a member.
   name: Crowd.dev Maintainer Roles API
+  phrasing_intents:
+  - id: getMemberMaintainerRoles
+    intent: List a member's maintainer roles
+    question: Which projects has a member served as maintainer on?
+  phrasing_ops: 1
   slug: crowddev-maintainer-roles-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: API endpoints for managing project affiliations, including listing and bulk updating affiliation relationships within a profile.
   name: Crowd.dev Member Affiliations API
+  phrasing_intents:
+  - id: getMemberByMemberIdAffiliation
+    intent: List a member's project affiliations
+    question: Which projects is a given member affiliated with?
+  - id: patchMemberByMemberIdAffiliation
+    intent: Update a member's project affiliations
+    question: How do I change which projects a member is affiliated with?
+  phrasing_ops: 2
   slug: crowddev-member-affiliations-api-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Manage and verify member identities across platforms.
   name: Crowd.dev Member Identities API
+  phrasing_intents:
+  - id: getMemberIdentities
+    intent: List a member's identities
+    question: What identities are on a member's profile?
+  - id: createMemberIdentity
+    intent: Add an identity to a member
+    question: How do I add a GitHub username to a member's profile?
+  - id: verifyMemberIdentity
+    intent: Verify or reject a member identity
+    question: How do I mark a member's identity as verified?
+  phrasing_ops: 3
   slug: crowddev-member-identities-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: API endpoints for managing work history organizations, including creating, reading, updating, and deleting organization relationships for profiles.
   name: Crowd.dev Member Organizations API
+  phrasing_intents:
+  - id: getMemberByMemberIdOrganization
+    intent: List a member's work history organizations
+    question: Which organizations has a member worked for?
+  - id: postMemberByMemberIdOrganization
+    intent: Add an organization to a member's work history
+    question: How do I add an organization to a member's work history?
+  - id: patchMemberByMemberIdOrganizationByWorkHistoryId
+    intent: Update a member's work history organization
+    question: How do I change the title or dates of an organization in a member's work history?
+  - id: deleteMemberByMemberIdOrganizationByWorkHistoryId
+    intent: Delete a member's work history organization
+    question: Can I remove an organization from a member's work history?
+  phrasing_ops: 4
   slug: crowddev-member-organizations-api-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Resolve member profiles by identity.
   name: Crowd.dev Members API
+  phrasing_intents:
+  - id: createMember
+    intent: Create a member profile with identities
+    question: How do I add a new member to CDP with their GitHub and email?
+  - id: resolveMember
+    intent: Find a member from LFX IDs or emails
+    question: How do I find the CDP member ID for a contributor?
+  phrasing_ops: 2
   slug: crowddev-members-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Look up and create organizations.
   name: Crowd.dev Organizations API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Look up an organization by domain or name
+    question: How do I find an organization's details from its domain?
+  - id: createOrganization
+    intent: Create an organization with a verified domain
+    question: How do I create a new organization with a verified primary domain?
+  phrasing_ops: 2
   slug: crowddev-organizations-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Package detail — requires read:packages and read:stewardships (see TODO above).
   name: Crowd.dev Packages API
+  phrasing_intents:
+  - id: getPackageDetail
+    intent: Get package detail from a package URL (PURL)
+    question: How do I look up a package's details from its PURL?
+  - id: getPackageDetailBatch
+    intent: Look up many packages by PURL in one request
+    question: Can I fetch full details for a batch of packages in a single request?
+  - id: listAkritesPackages
+    intent: List packages with stewardship data
+    question: Which critical packages have stewardship data and how are they ranked?
+  - id: getAkritesPackagesScatter
+    intent: Get risk matrix scatter data
+    question: Where are all critical packages plotted on the risk matrix scatter?
+  - id: getAkritesPackagesMetrics
+    intent: Get package count metrics
+    question: How many critical packages are there in total?
+  - id: getAkritesPackageDetail
+    intent: Get full package detail
+    question: How do I see risk signals, advisories and stewardship for one package?
+  - id: getAkritesPackageAdvisories
+    intent: List security advisories for a package
+    question: What security advisories affect a given package?
+  - id: getAkritesPackageHistory
+    intent: Get stewardship history for a package
+    question: Who has stewardship of a package and what have they done?
+  phrasing_ops: 14
   slug: crowddev-packages-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: View and override per-project affiliation data for a member.
   name: Crowd.dev Project Affiliations API
+  phrasing_intents:
+  - id: getMemberProjectAffiliations
+    intent: List a member's project affiliations
+    question: Which projects has a member been affiliated with?
+  - id: patchMemberProjectAffiliation
+    intent: Override a member's project affiliations
+    question: How do I set a member's affiliations on one project?
+  phrasing_ops: 2
   slug: crowddev-project-affiliations-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Admin-initiated stewardship mutations.
   name: Crowd.dev Stewardship Actions API
+  phrasing_intents:
+  - id: openStewardship
+    intent: Open a package for stewardship
+    question: How do I make a package available for stewardship?
+  - id: assignSteward
+    intent: Assign a steward to a stewardship
+    question: How do I assign a steward to a package stewardship?
+  - id: escalateStewardship
+    intent: Escalate a stewardship
+    question: How do I escalate a stewardship to a resolution path?
+  - id: updateStewardshipStatus
+    intent: Change a stewardship's status
+    question: How do I mark a stewardship as active or inactive?
+  phrasing_ops: 4
   slug: crowddev-stewardship-actions-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Stewardship state — individual and batch.
   name: Crowd.dev Stewardship API
+  phrasing_intents:
+  - id: batchGetStewardship
+    intent: Look up stewardship state for many packages
+    question: Which packages in my list are assigned a steward?
+  phrasing_ops: 1
   slug: crowddev-stewardship-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Open, assign, escalate, and update stewardship status.
   name: Crowd.dev Stewardships API
+  phrasing_intents:
+  - id: getMyPackages
+    intent: List packages I steward
+    question: Which open-source packages am I currently stewarded on?
+  - id: getMyActivity
+    intent: Show my stewardship activity feed
+    question: What's the latest activity across the packages I steward?
+  - id: openStewardship
+    intent: Open a stewardship for a package
+    question: How do I take stewardship of a package I've never managed before?
+  - id: assignSteward
+    intent: Assign a steward to a stewardship
+    question: How do I add a co-steward to an existing stewardship?
+  - id: escalateStewardship
+    intent: Escalate a stewardship
+    question: How do I escalate a stewardship to a resolution path?
+  - id: updateStewardshipStatus
+    intent: Update a stewardship's status
+    question: How do I mark a stewardship as inactive?
+  phrasing_ops: 6
   slug: crowddev-stewardships-api
 - baseURL: https://cm.lfx.dev/api/v1
   baseurl_source: declared
   description: Manage and verify member work experiences (organization affiliations).
   name: Crowd.dev Work Experiences API
+  phrasing_intents:
+  - id: getMemberWorkExperiences
+    intent: List a member's work experiences
+    question: What jobs has a member held over their career?
+  - id: createMemberWorkExperience
+    intent: Add a work experience to a member
+    question: How do I add a past job to a member's profile?
+  - id: updateMemberWorkExperience
+    intent: Replace a member's work experience
+    question: How do I correct the dates on a member's existing job?
+  - id: verifyMemberWorkExperience
+    intent: Verify or reject a work experience
+    question: How do I approve a member's submitted job?
+  - id: deleteMemberWorkExperience
+    intent: Remove a member's work experience
+    question: How do I delete a job from a member's profile?
+  phrasing_ops: 5
   slug: crowddev-work-experiences-api
 artifact_total: 42
 collections:
@@ -185,7 +377,7 @@ common:
   url: https://docs.linuxfoundation.org/lfx/community-management
 - group: other
   href: https://artifacts.apis.io/crowddev/capabilities/crowddev-capability-edges.yml
-  title: ''
+  title: Crowd.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/crowddev-capability-edges.yml
 - group: operate
@@ -350,12 +542,22 @@ common:
   title: ''
   type: CLI
   url: cli/crowddev-cli.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowddev/terms/crowddev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crowddev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowddev/data-license/crowddev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crowddev-data-license.yml
 created: '2026-07-17'
 description: Crowd.dev is an open-source developer data platform that centralizes community, product, and commercial data to unify contributor identities, resolve who is engaging with an open-source project, and activate that data for developer relations and community-led growth. Founded in Berlin and backed by Seedcamp, crowd.dev was acquired by the Linux Foundation in April 2024 and now powers the LFX Community Data Platform (CDP). The codebase is Apache-2.0 open source at github.com/CrowdDotDev (now linuxfoundation/crowd.dev), and the CDP Public API exposes transactional REST endpoints for member and organization profiles, identity verification, work-experience and project-affiliation management, contributor affiliation lookups, and open-source package/stewardship intelligence.
 finops:
 - has_sources: true
   method: derived
-  name: Crowddev Finops
+  name: Crowd.dev Finops
   primary_unit: ''
   service_category: ''
   slug: crowddev-finops
@@ -366,21 +568,21 @@ modified: '2026-09-16'
 name: Crowd.dev
 nav: Providers
 network: true
-overview: 'Crowd.dev publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advisories API, Affiliations API, Contacts API, and 13 more. Tagged areas include Company, Community, Developer Relations, Developer Data Platform, and Identity Resolution.
+overview: 'Crowd.dev publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Advisories API, Affiliations API, Contacts API, and 13 more. Tagged areas include Company, Community, Developer Relations, Developer Data Platform, and Identity Resolution.
 
 
   The Crowd.dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crowd.dev''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, support, signup flow, and 31 more developer resources.'
+  Crowd.dev''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, support, signup flow, and 33 more developer resources.'
 plans:
-- name: Crowddev Plans Pricing
+- name: Crowd.dev Plans Pricing
   plan_count: 1
   slug: crowddev-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Crowddev Rate Limits
+  name: Crowd.dev Rate Limits
   slug: crowddev-rate-limits
 rules:
 - authorship: generated
@@ -396,29 +598,46 @@ rules:
     warn: 6
   slug: crowddev-rules
 scopes:
-- name: Crowddev Scopes
+- name: Crowd.dev Scopes
   scope_count: 17
   slug: crowddev-scopes
   summary_line: 17 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.1
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 15.1
+      score: 28.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.67
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 52.1
-    developer_ergonomics: 70.8
+    contract_quality: 58.0
+    developer_ergonomics: 71.5
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 58.1
+    operational_transparency: 47.6
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,9 +653,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -444,11 +663,11 @@ score:
 screenshot: https://apis.io/screenshots/crowddev/crowddev-2026-07-25T210805.png
 security:
 - kind: authentication
-  name: Crowddev Authentication
+  name: Crowd.dev Authentication
   slug: crowddev-authentication
   summary_line: http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Crowddev Domain Security
+  name: Crowd.dev Domain Security
   slug: crowddev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

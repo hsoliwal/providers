@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Telefonica Agentic Access
+  name: Telefónica Agentic Access
   operation_count: 11
   slug: telefonica-agentic-access
   summary_line: 11 operations · 6 acting
@@ -149,7 +159,7 @@ common:
   url: finops/telefonica-finops.yml
 - group: other
   href: https://artifacts.apis.io/telefonica/capabilities/telefonica-capability-edges.yml
-  title: ''
+  title: Telefónica Business Capability Map
   type: CapabilityMap
   url: capabilities/telefonica-capability-edges.yml
 - group: agent
@@ -168,39 +178,39 @@ common:
   type: Authentication
   url: authentication/telefonica-authentication.yml
 - group: company
-  title: ''
+  title: Telefónica Open Gateway
   type: Website
   url: https://opengateway.telefonica.com/en
 - group: start
-  title: ''
+  title: Telefónica Open Gateway Developer Hub
   type: DeveloperPortal
   url: https://opengateway.telefonica.com/en/developer-hub
 - group: docs
-  title: ''
+  title: Open Gateway Initiative Documentation
   type: Documentation
   url: https://developers.opengateway.telefonica.com/docs/initiative
 - group: build
-  title: ''
+  title: Telefónica GitHub
   type: GitHub
   url: https://github.com/Telefonica
 - group: build
-  title: ''
+  title: CAMARA Project GitHub
   type: GitHub
   url: https://github.com/camaraproject
 - group: other
-  title: ''
+  title: Telefónica Open Gateway APIs
   type: APIs
   url: https://opengateway.telefonica.com/en/apis
 - group: start
-  title: ''
+  title: Join Telefónica Developer Hub
   type: Signup
   url: https://opengateway.telefonica.com/en/developer-hub/join
 - group: company
-  title: ''
+  title: Telefónica on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/telefonica
 - group: other
-  title: ''
+  title: Telefónica on X
   type: X
   url: https://x.com/Telefonica
 - group: agent
@@ -211,25 +221,33 @@ common:
   title: ''
   type: Blog
   url: https://www.telefonica.com/en/feed/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/telefonica/mistica-web
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/telefonica/mistica-design
 created: '2025-03-01'
 description: Telefónica is one of the world's leading telecommunications companies, operating in Europe and Latin America. Through its Open Gateway initiative, Telefónica exposes standardized network capabilities as APIs following the CAMARA (Cloud and Edge for Mobile Access and Real-time Execution) open standards developed by the GSMA. The Open Gateway APIs enable developers and enterprises to build applications leveraging Telefónica's network infrastructure for authentication, fraud prevention, location services, quality of service, and device management. APIs are available in Spain, Germany, Brazil, and the United Kingdom through the Telefónica Open Gateway sandbox and partner program.
 examples:
 - key_count: 2
-  name: Telefonica Kyc Match Example
+  name: Telefónica Kyc Match Example
   slug: telefonica-kyc-match-example
 - key_count: 2
-  name: Telefonica Location Verification Example
+  name: Telefónica Location Verification Example
   slug: telefonica-location-verification-example
 - key_count: 2
-  name: Telefonica Number Verification Example
+  name: Telefónica Number Verification Example
   slug: telefonica-number-verification-example
 - key_count: 2
-  name: Telefonica Sim Swap Check Example
+  name: Telefónica Sim Swap Check Example
   slug: telefonica-sim-swap-check-example
 finops:
 - has_sources: true
   method: generated
-  name: Telefonica Finops
+  name: Telefónica Finops
   primary_unit: ''
   service_category: Telecommunications / Network APIs
   slug: telefonica-finops
@@ -285,10 +303,10 @@ json_schemas:
   property_count: 1
   slug: telefonica-simswapcheckresponse
 json_structures:
-- name: Telefonica Device Structure
+- name: Telefónica Device Structure
   property_count: 0
   slug: telefonica-device-structure
-- name: Telefonica Structure
+- name: Telefónica Structure
   property_count: 0
   slug: telefonica-structure
 jsonld:
@@ -301,21 +319,21 @@ modified: '2026-05-19'
 name: Telefónica
 nav: Providers
 network: true
-overview: 'Telefónica publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Device Roaming API, KYC Match API, Location Verification API, and 7 more. Tagged areas include Telecommunications, Mobile Network, CAMARA, Open Gateway, and Authentication.
+overview: 'Telefónica publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Device Roaming API, KYC Match API, Location Verification API, and 7 more. Tagged areas include Telecommunications, Mobile Network, CAMARA, Open Gateway, and Authentication.
 
 
   The Telefónica catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Telefónica''s developer surface includes authentication, documentation, GitHub presence, signup flow, engineering blog, and 13 more developer resources.'
+  Telefónica''s developer surface includes authentication, documentation, GitHub presence, signup flow, engineering blog, and 15 more developer resources.'
 plans:
-- name: Telefonica Plans Pricing
+- name: Telefónica Plans Pricing
   plan_count: 2
   slug: telefonica-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Telefonica Rate Limits
+  name: Telefónica Rate Limits
   slug: telefonica-rate-limits
 rules:
 - authorship: generated
@@ -343,7 +361,24 @@ rules:
   slug: telefonica-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 20.4
+      score: 14.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.11
   coverage:
     artifact_dirs: 22
     catalog_earned: 60.5
@@ -351,15 +386,15 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 62.6
-    developer_ergonomics: 33.3
+    contract_quality: 68.6
+    developer_ergonomics: 38.8
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 34.3
+    operational_transparency: 9.5
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -372,9 +407,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +417,11 @@ score:
 screenshot: https://apis.io/screenshots/telefonica/telefonica-2026-06-20T195129.png
 security:
 - kind: authentication
-  name: Telefonica Authentication
+  name: Telefónica Authentication
   slug: telefonica-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Telefonica Domain Security
+  name: Telefónica Domain Security
   slug: telefonica-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: telefonica

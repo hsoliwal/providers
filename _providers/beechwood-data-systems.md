@@ -16,28 +16,46 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: beechwooddata.com does not respond and no other company site was found.'
+  evidence:
+  - status: no response
+    url: https://beechwooddata.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Beechwood Data Systems is an IT and software services company historically focused on the telecommunications sector, providing systems that enable telecom companies to exchange and integrate data. It was surfaced as a portfolio company associated with Insight Partners and added to the API Evangelist network as a lead. The enrichment pipeline found no live developer portal, documentation host, public API, or machine-readable API specification for this provider, so no API artifacts could be searched, generated, or derived without fabrication. This profile remains an identity-only stub pending a confirmed active developer surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/beechwood-data-systems.png
@@ -47,10 +65,21 @@ name: Beechwood Data Systems
 nav: Providers
 network: true
 overview: Beechwood Data Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Telecommunications, Systems Integration, and Enterprise Software.
-random_paper: 4
+random_paper: 36
 score:
   band: minimal
   composite: 1.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.76
   coverage:
     artifact_dirs: 0
     catalog_earned: 27.0
@@ -75,14 +104,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 1.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

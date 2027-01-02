@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -56,23 +66,23 @@ apis:
   description: Linked brokerage accounts, balances, and positions
   name: Charles Schwab Accounts API
   slug: charles-schwab-accounts-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Instrument metadata search
   name: Charles Schwab Instruments API
   slug: charles-schwab-instruments-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Market hours by product
   name: Charles Schwab Market Hours API
   slug: charles-schwab-market-hours-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Top movers within indexes
   name: Charles Schwab Movers API
   slug: charles-schwab-movers-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Option chain and expiration data
   name: Charles Schwab Options API
   slug: charles-schwab-options-api
@@ -81,13 +91,13 @@ apis:
   description: Place, retrieve, and cancel orders
   name: Charles Schwab Orders API
   slug: charles-schwab-orders-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Historical price candles
   name: Charles Schwab Price History API
   slug: charles-schwab-price-history-api
-- baseURL: https://api.schwabapi.com/trader/v1
-  baseurl_source: declared
+- baseURL: https://api.schwabapi.com/marketdata/v1
+  baseurl_source: contract
   description: Real-time and delayed quote data
   name: Charles Schwab Quotes API
   slug: charles-schwab-quotes-api
@@ -101,7 +111,7 @@ apis:
   description: User account preferences and metadata
   name: Charles Schwab User Preferences API
   slug: charles-schwab-user-preferences-api
-artifact_total: 35
+artifact_total: 37
 collections:
 - collection_type: open
   name: Charles Schwab Market Data Accounts API
@@ -140,6 +150,65 @@ collections:
   name: Charles Schwab Market Data Accounts User Preferences API
   slug: open-charles-schwab-user-preferences-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/charles-schwab/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://client.schwab.com/Login/SignOn/CustomerCenterLogin.aspx
+- group: design
+  href: https://artifacts.apis.io/charles-schwab/rules/charles-schwab-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/charles-schwab-rules.yml
+- group: design
+  href: https://artifacts.apis.io/charles-schwab/rules/charles-schwab-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/charles-schwab-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/charles-schwab/vocabulary/charles-schwab-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/charles-schwab-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/charles-schwab/data-model/charles-schwab-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/charles-schwab-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/charles-schwab/security/charles-schwab-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/charles-schwab-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/charles-schwab/conformance/charles-schwab-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/charles-schwab-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/charles-schwab/well-known/charles-schwab-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/charles-schwab-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/charles-schwab/hosts/charles-schwab-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/charles-schwab-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/charles-schwab/integrations/charles-schwab-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/charles-schwab-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/charles-schwab/vendors/charles-schwab-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/charles-schwab-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -161,7 +230,7 @@ common:
   url: finops/charles-schwab-finops.yml
 - group: other
   href: https://artifacts.apis.io/charles-schwab/capabilities/charles-schwab-capability-edges.yml
-  title: ''
+  title: Charles Schwab Business Capability Map
   type: CapabilityMap
   url: capabilities/charles-schwab-capability-edges.yml
 - group: agent
@@ -284,13 +353,13 @@ modified: '2026-05-19'
 name: Charles Schwab
 nav: Providers
 network: true
-overview: 'Charles Schwab publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Instruments API, Market Hours API, and 7 more. Tagged areas include Account, Banking, Brokerage, Financial Services, and Investing.
+overview: 'Charles Schwab publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Instruments API, Market Hours API, and 7 more. Tagged areas include Account, Banking, Brokerage, Financial Services, and Investing.
 
 
-  The Charles Schwab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Charles Schwab catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Charles Schwab''s developer surface includes authentication, documentation, signup flow, support, and 21 more developer resources.'
+  Charles Schwab''s developer surface includes authentication, documentation, signup flow, support, and 33 more developer resources.'
 plans:
 - name: Charles Schwab Plans Pricing
   plan_count: 2
@@ -311,7 +380,7 @@ press:
 - date: ''
   title: What to Know About Artificial Intelligence (AI)
   url: https://www.schwab.com/learn/story/what-to-know-about-artificial-intelligence-ai
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Charles Schwab Rate Limits
@@ -328,6 +397,18 @@ rules:
     info: 2
     warn: 3
   slug: charles-schwab-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Charles Schwab API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: charles-schwab-rules
 scopes:
 - name: Charles Schwab Scopes
   scope_count: 1
@@ -335,38 +416,64 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 40.0
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 20.4
+      score: 29.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 50.3
+    artifact_dirs: 35
+    catalog_earned: 58.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 56.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 48.7
-    developer_ergonomics: 48.8
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 59.0
+    developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 40.0
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -385,6 +492,10 @@ security:
   name: Charles Schwab Vulnerability Disclosure
   slug: charles-schwab-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: charles-schwab-place-order
+  slug: charles-schwab-place-order
 slug: charles-schwab
 tags:
 - Account

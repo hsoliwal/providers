@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Human Api Agentic Access
+  name: Human API Agentic Access
   operation_count: 15
   slug: human-api-agentic-access
   summary_line: 15 operations · 6 acting
@@ -53,40 +63,99 @@ apis:
 - description: The consumer-mediated Data API (legacy v2.1) for querying a user's normalized health data - wellness data from wearable devices and apps, and medical data (records, labs, medications, encounters) from
   name: Human API Data API
   slug: human-api-data-api
-- baseURL: https://admin.humanapi.co
-  baseurl_source: declared
+- baseURL: https://auth.humanapi.co
+  baseurl_source: contract
   description: API endpoints to authorize a client app for the Admin API
   name: Human API Admin API
+  phrasing_intents:
+  - id: postV1AdminToken
+    intent: Create an admin API client token
+    question: How do I get an admin token for my client?
+  phrasing_ops: 1
   slug: human-api-admin-api
-- baseURL: https://admin.humanapi.co
-  baseurl_source: declared
+- baseURL: https://auth.humanapi.co
+  baseurl_source: contract
   description: API endpoints to generate tokens for Connect App
   name: Human API Connect API
+  phrasing_intents:
+  - id: postV1ConnectToken
+    intent: Generate a connect token for a user
+    question: How do I get a connect token for a user from an external auth system?
+  phrasing_ops: 1
   slug: human-api-connect-api
 - baseURL: https://admin.humanapi.co
   baseurl_source: declared
   description: API endpoints to get orders
   name: Human API Orders API
+  phrasing_intents:
+  - id: getOrderTypes
+    intent: List order types
+    question: What order types can I create?
+  phrasing_ops: 1
   slug: human-api-orders-api
 - baseURL: https://admin.humanapi.co
   baseurl_source: declared
   description: API endpoints to manage user resports
   name: Human API Reports API
+  phrasing_intents:
+  - id: getReportById
+    intent: Get a user report by ID
+    question: How do I fetch the content of one user report?
+  - id: getUserReports
+    intent: List a user's reports
+    question: Which reports are available to a user?
+  phrasing_ops: 2
   slug: human-api-reports-api
 - baseURL: https://admin.humanapi.co
   baseurl_source: declared
   description: API endpoints to request different resources
   name: Human API Resources API
+  phrasing_intents:
+  - id: getTasksLiistLink
+    intent: Get a link to a consumer's tasks
+    question: How do I get a link to see the tasks for a consumer's order?
+  phrasing_ops: 1
   slug: human-api-resources-api
 - baseURL: https://admin.humanapi.co
   baseurl_source: declared
   description: API endpoints to manage subscriptions
   name: Human API Subscriptions API
+  phrasing_intents:
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I sign a user up for a subscription?
+  - id: getUsersSubscriptions
+    intent: Find a user's subscription
+    question: Which subscription is a given user signed up for?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I cancel a user's subscription?
+  - id: getSubscriptionDetails
+    intent: Get a subscription's details
+    question: What are the details of a specific subscription?
+  phrasing_ops: 4
   slug: human-api-subscriptions-api
 - baseURL: https://admin.humanapi.co
   baseurl_source: declared
   description: API endpoints to manage users
   name: Human API Users API
+  phrasing_intents:
+  - id: performActionForUser
+    intent: Perform an action for a user
+    question: How do I trigger an action for a specific user?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to the system?
+  - id: getUsersList
+    intent: List active users
+    question: Which users are currently active?
+  - id: getUserDetails
+    intent: Get a user's details
+    question: What are the details of a specific user?
+  - id: userProviders
+    intent: List a user's providers
+    question: Which providers are linked to a user?
+  phrasing_ops: 5
   slug: human-api-users-api
 artifact_total: 25
 asyncapis:
@@ -341,12 +410,22 @@ common:
   title: ''
   type: Overlay
   url: overlays/human-api-admin-consumer-link-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/human-api/privacy/human-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/human-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/human-api/compliance/human-api-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/human-api-compliance.yml
 created: '2026-07-24'
 description: Human API is a United States health data platform, founded in 2013 and now part of LexisNexis Risk Solutions, that aggregates, normalizes, and delivers digital and clinical health data from providers, hospitals, labs, pharmacies, wearables, and apps through a single API. Its consumer-mediated Data API returns normalized wellness and medical records via user access tokens (Human Connect single sign-on), while its Health Intelligence Platform (HIP) Admin API lets enterprises order electronic health record (EHR) retrievals, manage users and subscriptions, and receive condensed clinical summary reports - primarily to accelerate life insurance underwriting by reaching 30,000+ data sources across roughly 270 million lives. The surface is a proprietary REST/JSON API secured with OAuth2-style client credentials and Bearer JWT tokens; it is not a HL7 FHIR or SMART-on-FHIR API. Access is gated behind a developer portal and partner agreement.
 finops:
 - has_sources: true
   method: derived
-  name: Human Api Finops
+  name: Human API Finops
   primary_unit: ''
   service_category: ''
   slug: human-api-finops
@@ -357,21 +436,21 @@ modified: '2026-08-15'
 name: Human API
 nav: Providers
 network: true
-overview: 'Human API publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Connect API, Orders API, and 5 more. Tagged areas include Healthcare, United States, Health Data, Electronic Health Records, and Interoperability.
+overview: 'Human API publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Admin API, Connect API, Orders API, and 5 more. Tagged areas include Healthcare, United States, Health Data, Electronic Health Records, and Interoperability.
 
 
   The Human API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Human API''s developer surface includes authentication, documentation, API reference, getting-started guide, CLI, support, and 43 more developer resources.'
+  Human API''s developer surface includes authentication, documentation, API reference, getting-started guide, CLI, support, and 45 more developer resources.'
 plans:
-- name: Human Api Plans Pricing
+- name: Human API Plans Pricing
   plan_count: 0
   slug: human-api-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Human Api Rate Limits
+  name: Human API Rate Limits
   slug: human-api-rate-limits
 rules:
 - authorship: generated
@@ -388,22 +467,39 @@ rules:
   slug: human-api-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 12.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.92
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: -2.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 39.4
     contract_governance: 31.8
-    contract_quality: 56.2
-    developer_ergonomics: 70.8
+    contract_quality: 57.5
+    developer_ergonomics: 71.5
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -411,12 +507,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 71.4
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
@@ -431,9 +533,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -441,11 +543,11 @@ score:
 screenshot: https://apis.io/screenshots/human-api/human-api-2026-07-25T221654.png
 security:
 - kind: authentication
-  name: Human Api Authentication
+  name: Human API Authentication
   slug: human-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Human Api Domain Security
+  name: Human API Domain Security
   slug: human-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

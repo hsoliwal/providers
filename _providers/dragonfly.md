@@ -13,30 +13,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +93,10 @@ common:
   url: https://www.dragonflydb.io/docs/category/command-reference
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.dragonflydb.io/docs/integrations
+- group: build
+  title: ''
   type: SDKs
   url: https://www.dragonflydb.io/docs/development/sdks
 - group: other
@@ -117,6 +131,15 @@ common:
   title: ''
   type: License
   url: https://www.dragonflydb.io/docs/about/license
+- group: commercial
+  href: https://artifacts.apis.io/dragonfly/data-license/dragonfly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dragonfly-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dragonflydb/redis-audit-skill
 created: '2025-01-01'
 description: Dragonfly is a modern in-memory datastore built for performance and scalability, designed as a drop-in replacement for Redis and Memcached with improved efficiency and throughput. Dragonfly uses a multi-threaded, shared-nothing architecture to deliver significantly higher throughput with lower latency than Redis. It is fully compatible with Redis and Memcached APIs, requiring no code changes to migrate existing workloads.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dragonfly.png
@@ -128,35 +151,47 @@ network: true
 overview: 'Dragonfly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cache, Database, In-Memory, Key-Value Store, and Redis.
 
 
-  Dragonfly''s developer surface includes documentation, getting-started guide, pricing, engineering blog, FAQ, and 14 more developer resources.'
+  Dragonfly''s developer surface includes documentation, getting-started guide, pricing, engineering blog, FAQ, and 17 more developer resources.'
 random_paper: 6
 score:
   band: emerging
-  composite: 15.8
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.6
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 10.5
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 15.8
+    operational_transparency: 19.0
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Botkeeper''s partner platform API. The company does not publish a reference, a portal or a specification for it; the only public evidence of its shape is Botkeeper''s own status page, which lists three '
@@ -169,6 +179,11 @@ common:
   title: ''
   type: Packages
   url: packages/botkeeper-packages.yml
+- group: build
+  href: https://artifacts.apis.io/botkeeper/integrations/botkeeper-zapier.yml
+  title: ''
+  type: Integrations
+  url: integrations/botkeeper-zapier.yml
 - group: agent
   href: https://artifacts.apis.io/botkeeper/llms/botkeeper-llms.txt
   title: ''
@@ -178,6 +193,36 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/botkeeper_stock/
+- group: commercial
+  href: https://artifacts.apis.io/botkeeper/terms/botkeeper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/botkeeper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/botkeeper/privacy/botkeeper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botkeeper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/botkeeper/compliance/botkeeper-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/botkeeper-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/botkeeper/eligibility/botkeeper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/botkeeper-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/botkeeper/ai-preferences/botkeeper-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/botkeeper-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/botkeeper/data-license/botkeeper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/botkeeper-data-license.yml
 created: '2026-08-08'
 description: 'Botkeeper is an AI-powered accounting automation platform built specifically for accounting firms. Founded in 2015 and headquartered in Boston, the company''s Botkeeper Infinite product combines machine learning with optional skilled accountants to automate bookkeeping at practice scale: Smart Connect pulls read-only bank and credit-card transactions and statements from thousands of financial institutions, Transaction Manager and Auto Bank Rec categorize and reconcile them against QuickBooks Online, QuickBooks Desktop and Xero, and Documents, Work, Close Tracker, JE Automation and Firm Insights carry the surrounding practice workflow. Botkeeper operates APIs — its own status page lists a User API, a Bookkeeping API and a Tasks API — and ships a first-party Zapier app, but it publishes no developer portal, no API reference and no machine-readable specification of any kind.'
 finops:
@@ -197,7 +242,7 @@ network: true
 overview: 'Botkeeper is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Bookkeeping, Financial Services, and Artificial Intelligence.
 
 
-  Botkeeper''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 21 more developer resources.'
+  Botkeeper''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 28 more developer resources.'
 plans:
 - name: Botkeeper Plans Pricing
   plan_count: 8
@@ -213,22 +258,33 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 46.3
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.08
+      facet: regulatory
+      mean: 20.4
+      score: 34.3
+      weight: 0.15
+    base: 42.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.07
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -236,7 +292,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.3
+  previous_composite: 45.8
   provenance:
     conformance: first-party
   regulatory:
@@ -244,9 +300,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

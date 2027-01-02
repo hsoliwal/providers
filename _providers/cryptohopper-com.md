@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API documentation for Cryptohopper platform
@@ -48,7 +58,7 @@ apis:
   description: 'Cryptohopper API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Cryptohopper API
   slug: cryptohopper-com-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/cryptohopper-com/plans/cryptohopper-com-plans-pricing.yml
@@ -187,6 +197,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Cryptohopper is the world’s leading cryptocurrency trading bot platform, enabling automated trading across 10 exchanges with AI‑powered strategies, copy trading, DCA, and advanced tools for traders of all levels. Founded in 2017 in Amsterdam, it serves worldwide users.
+finops:
+- has_sources: true
+  method: derived
+  name: Cryptohopper Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: cryptohopper-com-finops
+  template: false
 image: https://cdn.sanity.io/images/oxjt6901/production/a98f54631cf3114cc407140890e1e208cb850873-2400x1260.jpg?w=1200&h=630
 json_schemas:
 - name: GetHopperIdResponse
@@ -219,7 +237,7 @@ overview: 'Cryptohopper is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
   Cryptohopper''s developer surface includes CLI, support, pricing, engineering blog, API reference, documentation, and 22 more developer resources.'
 plans:
-- name: Cryptohopper Com Plans Pricing
+- name: Cryptohopper Plans Pricing
   plan_count: 3
   slug: cryptohopper-com-plans-pricing
 random_paper: 11
@@ -238,21 +256,40 @@ rules:
   slug: cryptohopper-com-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 20.6
+      score: 27.2
+      weight: 0.15
+    base: 41.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.21
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 61.8
+    artifact_dirs: 25
+    catalog_earned: 64.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.3
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 47.6
-    discoverability: 57.1
-    operational_transparency: 23.7
+    contract_quality: 22.5
+    developer_ergonomics: 48.8
+    discoverability: 67.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     conformance: derived
     contracts:
@@ -266,16 +303,17 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cryptohopper Com Domain Security
+  name: Cryptohopper Domain Security
   slug: cryptohopper-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cryptohopper-com

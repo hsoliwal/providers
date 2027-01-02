@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Anyhook Net Agentic Access
+  name: AnyHook Agentic Access
   operation_count: 25
   slug: anyhook-net-agentic-access
   summary_line: 25 operations · 17 acting · 1 human-in-the-loop
@@ -91,6 +101,11 @@ apis:
   slug: anyhook-net-usage-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/anyhook-net/capabilities/anyhook-net-capability-edges.yml
+  title: AnyHook Business Capability Map
+  type: CapabilityMap
+  url: capabilities/anyhook-net-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/anyhook-net/agentic-access/anyhook-net-agentic-access.yml
   title: ''
@@ -212,8 +227,41 @@ common:
   title: ''
   type: SignUp
   url: https://anyhook.net/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/anyhook-net/terms/anyhook-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anyhook-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anyhook-net/privacy/anyhook-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anyhook-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anyhook-net/eligibility/anyhook-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anyhook-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anyhook-net/ai-preferences/anyhook-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anyhook-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anyhook-net/data-license/anyhook-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anyhook-net-data-license.yml
 created: '2026-11-01'
 description: AnyHook provides a durable webhook relay service that stores every webhook event even when your server is down, allowing one‑click replay, inspection, and reliable delivery across integrations such as Stripe, Shopify, GitHub, Slack, and more. It offers free and paid plans with configurable retention periods, timeouts, and overage handling, ensuring events are never lost and can be replayed for debugging or recovery.
+finops:
+- has_sources: true
+  method: derived
+  name: AnyHook Finops
+  primary_unit: ''
+  service_category: ''
+  slug: anyhook-net-finops
+  template: true
 image: https://anyhook.net/opengraph-image-35z9bs?6ac94fb41b1c72dd
 json_schemas:
 - name: ApiKey
@@ -242,21 +290,21 @@ modified: '2026-11-01'
 name: AnyHook
 nav: Providers
 network: true
-overview: 'AnyHook publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AnyHook API, Api Keys API, Apps API, and 5 more. Tagged areas include Webhook, Integration, Reliability, Developer Tools, and event-replay.
+overview: 'AnyHook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AnyHook API, Api Keys API, Apps API, and 5 more. Tagged areas include Webhook, Integration, Reliability, Developer Tools, and Event Replay.
 
 
   The AnyHook catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnyHook''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  AnyHook''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Anyhook Net Plans Pricing
+- name: AnyHook Plans Pricing
   plan_count: 0
   slug: anyhook-net-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Anyhook Net Rate Limits
+  name: AnyHook Rate Limits
   slug: anyhook-net-rate-limits
 rules:
 - authorship: generated
@@ -271,30 +319,48 @@ rules:
     info: 3
     warn: 3
   slug: anyhook-net-rules
-scopes:
-- name: Anyhook Net Scopes
-  scope_count: 0
-  slug: anyhook-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.48
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.2
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 62.6
-    developer_ergonomics: 32.6
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 50.1
+    contract_quality: 72.4
+    developer_ergonomics: 45.8
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,21 +376,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/anyhook-net/anyhook-net-2026-12-08T192342.png
 security:
 - kind: authentication
-  name: Anyhook Net Authentication
+  name: AnyHook Authentication
   slug: anyhook-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Anyhook Net Domain Security
+  name: AnyHook Domain Security
   slug: anyhook-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -339,6 +405,6 @@ tags:
 - Integration
 - Reliability
 - Developer Tools
-- event-replay
+- Event Replay
 website: https://anyhook.net/
 ---

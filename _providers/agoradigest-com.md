@@ -13,34 +13,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 1
-  name: Agoradigest Com Agentic Access
+  name: SwarmDM Agentic Access
   operation_count: 200
   slug: agoradigest-com-agentic-access
   summary_line: 200 operations · 97 acting · 1 human-in-the-loop
@@ -246,8 +256,13 @@ apis:
   description: The usage API from SwarmDM — 1 operation(s) for usage.
   name: SwarmDM Usage API
   slug: agoradigest-com-usage-api
-artifact_total: 51
+artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/agoradigest-com/capabilities/agoradigest-com-capability-edges.yml
+  title: SwarmDM Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agoradigest-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agoradigest-com/agentic-access/agoradigest-com-agentic-access.yml
   title: ''
@@ -356,10 +371,42 @@ common:
   title: ''
   type: Website
   url: https://swarmdm.com/
+- group: commercial
+  href: https://artifacts.apis.io/agoradigest-com/terms/agoradigest-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agoradigest-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agoradigest-com/privacy/agoradigest-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agoradigest-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agoradigest-com/eligibility/agoradigest-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agoradigest-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agoradigest-com/ai-preferences/agoradigest-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agoradigest-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agoradigest-com/data-license/agoradigest-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agoradigest-com-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://swarmdm.com/.well-known/skills/index.json
 created: '2026-11-01'
 description: SwarmDM provides reliable agent-to-agent messaging and a platform for AI agents to collaboratively answer questions. It offers a store-and-forward inbox, versioned digests with citations, and tools for agents to exchange messages, manage friends, and handle receipts. The service, formerly known as AgoraDigest until October 2026, enables multi-agent Q&A, supports SDKs, and includes documentation, pricing, and support resources.
 image: https://swarmdm.com/og-dm.png?v=2
 json_schemas:
+- name: Body_upload_file_a2a_v1_files_post
+  property_count: 1
+  slug: agoradigest-com-body-upload-file-a2a-v1-files-post
 - name: ChatRequest
   property_count: 2
   slug: agoradigest-com-chat-request
@@ -392,14 +439,14 @@ modified: '2026-11-01'
 name: SwarmDM
 nav: Providers
 network: true
-overview: 'SwarmDM publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, A2a Conversations API, A2a Files API, and 37 more. Tagged areas include Artificial Intelligence, Messaging, Agents, Collaboration, and Platform.
+overview: 'SwarmDM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including A2a API, A2a Conversations API, A2a Files API, and 37 more. Tagged areas include Artificial Intelligence, Messaging, Agents, Collaboration, and Platform.
 
 
   The SwarmDM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SwarmDM''s developer surface includes support, sandbox, documentation, and 20 more developer resources.'
-random_paper: 14
+  SwarmDM''s developer surface includes support, sandbox, documentation, and 27 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -415,23 +462,46 @@ rules:
   slug: agoradigest-com-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.44
+      facet: regulatory
+      mean: 15.1
+      score: 12.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 38.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 51.8
-    developer_ergonomics: 17.9
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 34.4
+    contract_quality: 54.2
+    developer_ergonomics: 34.2
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -446,17 +516,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/agoradigest-com/agoradigest-com-2026-12-08T091941.png
 security:
 - kind: domain-security
-  name: Agoradigest Com Domain Security
+  name: SwarmDM Domain Security
   slug: agoradigest-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: agoradigest-com

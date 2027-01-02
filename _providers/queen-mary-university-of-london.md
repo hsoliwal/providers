@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 11
 apis:
 - description: Queen Mary's open-access institutional repository runs DSpace 8.4 and exposes the standard DSpace REST API on the university's own host. The HAL service document at /server/api answers unauthenticated
@@ -187,17 +197,22 @@ common:
   title: ''
   type: x-json-ld
   url: json-ld/queen-mary-university-of-london-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/queen-mary-university-of-london/privacy/queen-mary-university-of-london-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/queen-mary-university-of-london-privacy-policy.yml
 created: '2026-06-03'
 description: 'Queen Mary University of London (QMUL) is a public research university in London and a member of the Russell Group. It runs no developer portal, publishes no OpenAPI, and offers no self-service API credentials — but the claim that it therefore has no programmable surface is wrong, and this profile replaces it. Four surfaces are institution-operated and were verified live: Queen Mary Research Online (QMRO) runs DSpace 8.4 and answers an unauthenticated HAL service document at qmro.qmul.ac.uk/server/api advertising 79 endpoint families; QMplus, the university''s Moodle learning platform, is an LTI 1.3 Advantage tool platform publishing its own RSA key set, OIDC auth, token and services endpoints; the QMplus Moodle web-services REST entry point is live and token-gated; and Apocrita, the university''s own HPC service, publishes machine-readable documentation at docs.hpc.qmul.ac.uk on Queen Mary''s own address space. Two more are federated identity the institution genuinely owns:
   a Shibboleth Identity Provider registered in the Jisc UK Access Management Federation with the scope qmul.ac.uk, and a Microsoft Entra ID tenant whose OpenID Connect discovery document resolves from the qmul.ac.uk domain. Two are tenant relationships on suppliers'' platforms and are recorded as relationships, not as Queen Mary''s engineering: the Ex Libris Primo VE / Alma library discovery deployment behind librarysearch.qmul.ac.uk, whose public configuration API and SRU endpoint both answer, and the SearchStax Solr index that powers site and course search. Three are registry memberships — a DataCite provider record, a Crossref member id with its own DOI prefix, and a ROR identifier. Student-facing systems (MySIS, timetables, MyQMUL) are authentication-gated, no open-data portal exists, and the institution''s public dataset publishing amounts to CSV files under the Freedom of Information publication scheme.'
 examples:
 - key_count: 6
-  name: Queen Mary University Of London Qmro Dspace Api Root
+  name: Queen Mary University of London Qmro Dspace Api Root
   slug: queen-mary-university-of-london-qmro-dspace-api-root
 finops:
 - has_sources: true
   method: generated
-  name: Queen Mary University Of London Finops
+  name: Queen Mary University of London Finops
   primary_unit: ''
   service_category: Education
   slug: queen-mary-university-of-london-finops
@@ -219,34 +234,45 @@ overview: 'Queen Mary University of London is listed with 11 APIs on the [APIs.i
   The Queen Mary University of London catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Queen Mary University of London''s developer surface includes support, engineering blog, authentication, and 23 more developer resources.'
+  Queen Mary University of London''s developer surface includes support, engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Queen Mary University Of London Plans Pricing
+- name: Queen Mary University of London Plans Pricing
   plan_count: 2
   slug: queen-mary-university-of-london-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 1
-  name: Queen Mary University Of London Rate Limits
+  name: Queen Mary University of London Rate Limits
   slug: queen-mary-university-of-london-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 18.4
+      score: 16.1
+      weight: 0.15
+    base: 21.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.21
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 14.3
-    developer_ergonomics: 28.6
+    contract_quality: 16.8
+    developer_ergonomics: 27.9
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,9 +289,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -274,13 +300,13 @@ score:
 screenshot: https://apis.io/screenshots/queen-mary-university-of-london/queen-mary-university-of-london-2026-10-11T113033.png
 security:
 - kind: authentication
-  name: Queen Mary University Of London Authentication
+  name: Queen Mary University of London Authentication
   slug: queen-mary-university-of-london-authentication
   summary_line: saml2/openid_connect/jwt_bearer/none · 5 schemes
 - kind: domain-security
-  name: Queen Mary University Of London Domain Security
+  name: Queen Mary University of London Domain Security
   slug: queen-mary-university-of-london-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: queen-mary-university-of-london
 tags:
 - University

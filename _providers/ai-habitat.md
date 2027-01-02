@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AI Habitat simulation framework for embodied AI research, including Habitat-Sim (high-performance 3D simulator) and Habitat-Lab (modular training library). Supports navigation, manipulation, and human
@@ -65,31 +75,31 @@ common:
   type: DomainSecurity
   url: security/ai-habitat-domain-security.yml
 - group: build
-  title: ''
+  title: AI Habitat GitHub Organization
   type: GitHubOrganization
   url: https://github.com/facebookresearch
 - group: build
-  title: ''
+  title: Habitat-Sim Repository
   type: GitHubRepository
   url: https://github.com/facebookresearch/habitat-sim
 - group: build
-  title: ''
+  title: Habitat-Lab Repository
   type: GitHubRepository
   url: https://github.com/facebookresearch/habitat-lab
 - group: docs
-  title: ''
+  title: Habitat Documentation
   type: Documentation
   url: https://aihabitat.org/docs/
 - group: start
-  title: ''
+  title: Habitat Challenge
   type: Portal
   url: https://aihabitat.org/challenge/
 - group: operate
-  title: ''
+  title: Habitat Discussions
   type: Forums
   url: https://github.com/facebookresearch/habitat-lab/discussions
 - group: start
-  title: ''
+  title: Habitat HuggingFace
   type: Portal
   url: https://huggingface.co/ai-habitat
 - group: build
@@ -101,144 +111,144 @@ common:
   type: SDKs
   url: https://pypi.org/project/habitat-lab/
 - group: build
-  title: ''
+  title: PARTNR Planner
   type: Tools
   url: https://github.com/facebookresearch/partnr-planner
 - group: build
   href: https://artifacts.apis.io/ai-habitat/packages/ai-habitat-packages.yml
-  title: ''
+  title: AI Habitat Packages and SDKs
   type: Packages
   url: packages/ai-habitat-packages.yml
 - group: build
   href: https://artifacts.apis.io/ai-habitat/packages/ai-habitat-packages.yml
-  title: ''
+  title: AI Habitat SDK Inventory
   type: SDKs
   url: packages/ai-habitat-packages.yml
 - group: agent
   href: https://artifacts.apis.io/ai-habitat/llms/ai-habitat-llms.txt
-  title: ''
+  title: AI Habitat llms.txt
   type: LLMsTxt
   url: llms/ai-habitat-llms.txt
 - group: design
   href: https://artifacts.apis.io/ai-habitat/lifecycle/ai-habitat-lifecycle.yml
-  title: ''
+  title: AI Habitat Lifecycle
   type: Lifecycle
   url: lifecycle/ai-habitat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/lifecycle/ai-habitat-lifecycle.yml
-  title: ''
+  title: AI Habitat End-of-Maintenance Notice
   type: Deprecation
   url: lifecycle/ai-habitat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/changelog/ai-habitat-changelog.yml
-  title: ''
+  title: AI Habitat Release History
   type: ChangeLog
   url: changelog/ai-habitat-changelog.yml
 - group: build
   href: https://artifacts.apis.io/ai-habitat/cli/ai-habitat-cli.yml
-  title: ''
+  title: AI Habitat Command Line
   type: CLI
   url: cli/ai-habitat-cli.yml
 - group: start
   href: https://artifacts.apis.io/ai-habitat/sandbox/ai-habitat-sandbox.yml
-  title: ''
+  title: AI Habitat Sandbox and Test Fixtures
   type: Sandbox
   url: sandbox/ai-habitat-sandbox.yml
 - group: other
-  title: ''
+  title: Habitat Browser Demo
   type: Playground
   url: https://aihabitat.org/demo
 - group: design
   href: https://artifacts.apis.io/ai-habitat/conformance/ai-habitat-conformance.yml
-  title: ''
+  title: AI Habitat Conformance
   type: Conformance
   url: conformance/ai-habitat-conformance.yml
 - group: design
   href: https://artifacts.apis.io/ai-habitat/data-model/ai-habitat-data-model.yml
-  title: ''
+  title: AI Habitat Data Model
   type: DataModel
   url: data-model/ai-habitat-data-model.yml
 - group: auth
   href: https://artifacts.apis.io/ai-habitat/security/ai-habitat-vulnerability-disclosure.yml
-  title: ''
+  title: AI Habitat Vulnerability Disclosure
   type: VulnerabilityDisclosure
   url: security/ai-habitat-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/ai-habitat/security/ai-habitat-vulnerability-disclosure.yml
-  title: ''
+  title: AI Habitat Security Policy
   type: Security
   url: security/ai-habitat-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/ai-habitat/plans/ai-habitat-plans-pricing.yml
-  title: ''
+  title: AI Habitat Plans and Pricing
   type: Plans
   url: plans/ai-habitat-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/rate-limits/ai-habitat-rate-limits.yml
-  title: ''
+  title: AI Habitat Rate Limits
   type: RateLimits
   url: rate-limits/ai-habitat-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/ai-habitat/vocabulary/ai-habitat-vocabulary.yaml
-  title: ''
+  title: AI Habitat Vocabulary
   type: Vocabulary
   url: vocabulary/ai-habitat-vocabulary.yaml
 - group: docs
   href: https://artifacts.apis.io/ai-habitat/json-schema/ai-habitat-simulator-config-schema.json
-  title: ''
+  title: AI Habitat JSON Schemas
   type: JSONSchema
   url: json-schema/ai-habitat-simulator-config-schema.json
 - group: design
   href: https://artifacts.apis.io/ai-habitat/rules/ai-habitat-jsonschema-spectral-rules.yml
-  title: ''
+  title: AI Habitat Spectral Rules
   type: Rules
   url: rules/ai-habitat-jsonschema-spectral-rules.yml
 - group: docs
-  title: ''
+  title: Habitat-Sim API Reference
   type: APIReference
   url: https://aihabitat.org/docs/habitat-sim/
 - group: docs
-  title: ''
+  title: Habitat-Lab API Reference
   type: APIReference
   url: https://aihabitat.org/docs/habitat-lab/
 - group: start
-  title: ''
+  title: Habitat Installation Guide
   type: GettingStarted
   url: https://github.com/facebookresearch/habitat-sim#installation
 - group: operate
-  title: ''
+  title: Habitat Community Support
   type: Support
   url: https://github.com/facebookresearch/habitat-lab/discussions
 - group: other
-  title: ''
+  title: AI Habitat Cookie Policy
   type: CookiePolicy
   url: https://aihabitat.org/cookie-policy/
 created: '2025-02-17'
 description: AI Habitat is an open-source simulation platform from Meta AI Research for embodied AI research. It provides high-performance 3D simulated environments for training and evaluating AI agents on navigation, manipulation, and human-robot collaboration tasks. Habitat-Sim delivers 10,000+ FPS simulation and Habitat-Lab provides a modular library for defining tasks, training agents, and running benchmarks.
 examples:
 - key_count: 5
-  name: Ai Habitat Agent Config Example
+  name: AI Habitat Agent Config Example
   slug: ai-habitat-agent-config-example
 - key_count: 4
-  name: Ai Habitat Agent Observation Example
+  name: AI Habitat Agent Observation Example
   slug: ai-habitat-agent-observation-example
 - key_count: 6
-  name: Ai Habitat Episode Example
+  name: AI Habitat Episode Example
   slug: ai-habitat-episode-example
 - key_count: 2
-  name: Ai Habitat Navigation Goal Example
+  name: AI Habitat Navigation Goal Example
   slug: ai-habitat-navigation-goal-example
 - key_count: 5
-  name: Ai Habitat Observation Example
+  name: AI Habitat Observation Example
   slug: ai-habitat-observation-example
 - key_count: 6
-  name: Ai Habitat Sensor Spec Example
+  name: AI Habitat Sensor Spec Example
   slug: ai-habitat-sensor-spec-example
 - key_count: 7
-  name: Ai Habitat Simulator Config Example
+  name: AI Habitat Simulator Config Example
   slug: ai-habitat-simulator-config-example
 - key_count: 5
-  name: Ai Habitat Task Config Example
+  name: AI Habitat Task Config Example
   slug: ai-habitat-task-config-example
 features:
 - description: Habitat-Sim achieves 10,000+ FPS on a single GPU and 8,000+ steps/second for robot simulation, enabling fast RL training.
@@ -264,7 +274,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Ai Habitat Finops
+  name: AI Habitat Finops
   primary_unit: request
   service_category: API
   slug: ai-habitat-finops
@@ -309,28 +319,28 @@ json_schemas:
   property_count: 5
   slug: ai-habitat-task-config
 json_structures:
-- name: Ai Habitat Agent Config Structure
+- name: AI Habitat Agent Config Structure
   property_count: 5
   slug: ai-habitat-agent-config-structure
-- name: Ai Habitat Agent Observation Structure
+- name: AI Habitat Agent Observation Structure
   property_count: 4
   slug: ai-habitat-agent-observation-structure
-- name: Ai Habitat Episode Structure
+- name: AI Habitat Episode Structure
   property_count: 6
   slug: ai-habitat-episode-structure
-- name: Ai Habitat Navigation Goal Structure
+- name: AI Habitat Navigation Goal Structure
   property_count: 2
   slug: ai-habitat-navigation-goal-structure
-- name: Ai Habitat Observation Structure
+- name: AI Habitat Observation Structure
   property_count: 5
   slug: ai-habitat-observation-structure
-- name: Ai Habitat Sensor Spec Structure
+- name: AI Habitat Sensor Spec Structure
   property_count: 6
   slug: ai-habitat-sensor-spec-structure
-- name: Ai Habitat Simulator Config Structure
+- name: AI Habitat Simulator Config Structure
   property_count: 7
   slug: ai-habitat-simulator-config-structure
-- name: Ai Habitat Task Config Structure
+- name: AI Habitat Task Config Structure
   property_count: 5
   slug: ai-habitat-task-config-structure
 jsonld:
@@ -351,13 +361,13 @@ overview: 'AI Habitat is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   AI Habitat''s developer surface includes documentation, developer portal, tooling, changelog, CLI, sandbox, API reference, and 29 more developer resources.'
 plans:
-- name: Ai Habitat Plans Pricing
+- name: AI Habitat Plans Pricing
   plan_count: 0
   slug: ai-habitat-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Ai Habitat Rate Limits
+  name: AI Habitat Rate Limits
   slug: ai-habitat-rate-limits
 rules:
 - authorship: generated
@@ -373,7 +383,18 @@ rules:
   slug: ai-habitat-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 33.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.39
   coverage:
     artifact_dirs: 22
     catalog_earned: 50.8
@@ -381,15 +402,15 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 14.7
-    developer_ergonomics: 73.8
+    contract_quality: 17.5
+    developer_ergonomics: 74.4
     discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 32.9
+    operational_transparency: 35.7
+  previous_composite: 33.2
   provenance:
     conformance: first-party
   regulatory:
@@ -397,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -408,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/ai-habitat/ai-habitat-2026-06-20T170703.png
 security:
 - kind: domain-security
-  name: Ai Habitat Domain Security
+  name: AI Habitat Domain Security
   slug: ai-habitat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ai Habitat Vulnerability Disclosure
+  name: AI Habitat Vulnerability Disclosure
   slug: ai-habitat-vulnerability-disclosure
   summary_line: disclosure policy published
 slug: ai-habitat

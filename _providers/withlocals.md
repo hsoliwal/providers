@@ -12,34 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -82,7 +91,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/withlocals/capabilities/withlocals-capability-edges.yml
-  title: ''
+  title: Withlocals Business Capability Map
   type: CapabilityMap
   url: capabilities/withlocals-capability-edges.yml
 - group: agent
@@ -265,6 +274,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.withlocals.com/info/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/withlocals/terms/withlocals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/withlocals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/withlocals/privacy/withlocals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/withlocals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/withlocals/eligibility/withlocals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/withlocals-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/withlocals/data-license/withlocals-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/withlocals-data-license.yml
 created: '2026-10-09'
 description: Withlocals is an experiential travel platform that connects travelers with verified local hosts for private, personalized tours, food experiences and home dinners — over 2,500 experiences in more than 250 destinations (per withlocals.com). It publishes a Withlocals Partner API for distribution partners, documented at developers.withlocals.com, and maintains the WithlocalsDev GitHub organization.
 image: https://withlocals-com-res.cloudinary.com/image/upload/w_800,h_600,c_fill,g_auto,q_auto,f_auto/441436ac4b7884bfc389f46739606bf8
@@ -297,13 +326,13 @@ modified: '2026-10-09'
 name: Withlocals
 nav: Providers
 network: true
-overview: 'Withlocals publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Products API, and 2 more. Tagged areas include Company, Travel, Tours, Experience, and Tourism.
+overview: 'Withlocals publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Availability API, Bookings API, Products API, and 2 more. Tagged areas include Company, Travel, Tours, Experience, and Tourism.
 
 
   The Withlocals catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Withlocals'' developer surface includes sandbox, authentication, API reference, signup flow, and 35 more developer resources.'
+  Withlocals'' developer surface includes sandbox, authentication, API reference, signup flow, and 39 more developer resources.'
 plans:
 - name: Withlocals Plans Pricing
   plan_count: 0
@@ -321,7 +350,7 @@ rules:
   name: Withlocals — partner api doc rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 5
     hint: 0
     info: 0
     warn: 0
@@ -339,24 +368,41 @@ rules:
     warn: 0
   slug: withlocals-rules
 score:
-  band: developing
-  composite: 46.5
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.8
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 62.0
+    artifact_dirs: 38
+    catalog_earned: 59.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.2
   facets:
-    access_clarity: 17.1
-    contract_governance: 19.7
-    contract_quality: 83.9
-    developer_ergonomics: 43.5
-    discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 52.5
+    access_clarity: 40.4
+    contract_governance: 12.1
+    contract_quality: 87.0
+    developer_ergonomics: 57.6
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,10 +418,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -388,7 +434,7 @@ security:
 - kind: domain-security
   name: Withlocals Domain Security
   slug: withlocals-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Withlocals Vulnerability Disclosure
   slug: withlocals-vulnerability-disclosure

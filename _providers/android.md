@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -118,21 +128,89 @@ apis:
   baseurl_source: declared
   description: Refund orders placed through Google Play for in-app products and subscriptions.
   name: Android Orders API
+  phrasing_intents:
+  - id: refundOrder
+    intent: Refund a subscription or in-app purchase
+    question: How do I refund a user's subscription purchase?
+  phrasing_ops: 1
   slug: android-orders-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Manage in-app product and subscription purchases, including verification, acknowledgment, and consumption of purchase tokens.
   name: Android Purchases API
+  phrasing_intents:
+  - id: getPurchaseProduct
+    intent: Check an in-app purchase's status
+    question: Has a user's in-app purchase been consumed yet?
+  - id: acknowledgePurchaseProduct
+    intent: Acknowledge an in-app purchase
+    question: What happens if I don't acknowledge an in-app purchase?
+  - id: consumePurchaseProduct
+    intent: Consume an in-app purchase
+    question: How do I mark an in-app purchase as consumed so it can be bought again?
+  - id: getPurchaseSubscription
+    intent: Check a subscription purchase's status
+    question: Is a user's subscription still valid and when does it expire?
+  - id: acknowledgePurchaseSubscription
+    intent: Acknowledge a subscription purchase
+    question: How long do I have to acknowledge a subscription purchase before it is refunded?
+  - id: cancelPurchaseSubscription
+    intent: Cancel a subscription purchase
+    question: How do I cancel a user's subscription purchase?
+  - id: deferPurchaseSubscription
+    intent: Defer a subscription purchase
+    question: Can I pause a subscription and renew it later?
+  - id: revokePurchaseSubscription
+    intent: Revoke a subscription purchase
+    question: Can I immediately revoke a subscription and refund it?
+  phrasing_ops: 10
   slug: android-purchases-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Retrieve user reviews from the Google Play Store and post developer replies to those reviews.
   name: Android Reviews API
+  phrasing_intents:
+  - id: listReviews
+    intent: List user reviews for an app
+    question: What do users say about my app on Google Play?
+  - id: getReview
+    intent: Get one user review
+    question: What did a specific user say in their review?
+  - id: replyToReview
+    intent: Reply to a user review
+    question: How do I respond to a negative review from a user?
+  phrasing_ops: 3
   slug: android-reviews-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Create, manage, and query subscription products and their base plans, offers, and purchase entitlements.
   name: Android Subscriptions API
+  phrasing_intents:
+  - id: getPurchaseSubscription
+    intent: Check a subscription purchase's validity
+    question: Is a user's subscription purchase still valid and when does it expire?
+  - id: acknowledgePurchaseSubscription
+    intent: Acknowledge a subscription purchase
+    question: What happens if I don't acknowledge a subscription purchase within three days?
+  - id: cancelPurchaseSubscription
+    intent: Cancel a subscription purchase
+    question: Does a canceled subscription still renew automatically?
+  - id: deferPurchaseSubscription
+    intent: Defer a subscription purchase
+    question: Can I pause a subscription and resume it later at a set date?
+  - id: revokePurchaseSubscription
+    intent: Refund and revoke a subscription
+    question: Can I immediately revoke a subscription and issue a refund?
+  - id: getSubscriptionPurchaseV2
+    intent: Get a subscription purchase with v2
+    question: Can I get the latest subscription purchase state using the v2 API?
+  - id: listSubscriptions
+    intent: List an app's subscriptions
+    question: Which subscriptions are defined for my app?
+  - id: createSubscription
+    intent: Create a subscription product
+    question: How do I add a new subscription to my app?
+  phrasing_ops: 13
   slug: android-subscriptions-api
 arazzos:
 - description: Find a subscription in the catalog, read its current configuration, patch it with a field mask, and verify the change.
@@ -171,7 +249,7 @@ arazzos:
 - description: Validate a new subscription purchase with the Subscriptions v2 API and acknowledge it before the three-day auto-refund window closes.
   name: Android Verify and Acknowledge a Subscription Purchase
   slug: android-verify-acknowledge-subscription-purchase-workflow
-artifact_total: 240
+artifact_total: 241
 collections:
 - collection_type: postman
   name: Google Play Developer Orders API
@@ -198,6 +276,74 @@ collections:
   name: Google Play Developer API
   slug: open-google-play-developer-api
 common:
+- group: design
+  href: https://artifacts.apis.io/android/rules/android-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/android-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/android/rules/android-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/android-rules.yml
+- group: design
+  href: https://artifacts.apis.io/android/rules/android-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/android-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/android/json-ld/google-play-developer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-play-developer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/android/vocabulary/android-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/android-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.android.com/google/play/billing/play-developer-apis-release-notes
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://www.google.com/appsstatus/dashboard/
+- group: other
+  href: https://artifacts.apis.io/android/hosts/android-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/android-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/android/integrations/android-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/android-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/android/packages/android-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/android-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.android.com/enterprise/essentials/terms/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.android.com/safety/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://developer.android.com/privacy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.android.com/enterprise/management/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.android.com/
 - group: commercial
   href: https://artifacts.apis.io/android/plans/android-plans-pricing.yml
   title: ''
@@ -219,7 +365,7 @@ common:
   url: https://www.android.com/
 - group: other
   href: https://artifacts.apis.io/android/capabilities/android-capability-edges.yml
-  title: ''
+  title: Android Business Capability Map
   type: CapabilityMap
   url: capabilities/android-capability-edges.yml
 - group: build
@@ -266,11 +412,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/android-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/android/llms/android-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/android-llms.txt
 - group: other
   href: https://artifacts.apis.io/android/overlays/android-google-play-developer-api-overlay.yaml
   title: ''
@@ -362,69 +503,77 @@ common:
   type: ReleaseNotes
   url: https://developer.android.com/about/versions
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/android/skills
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-audit-update-subscription-workflow.yml
-  title: ''
+  title: Android Audit and Update a Subscription Product
   type: Arazzo
   url: arazzo/android-audit-update-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-cancel-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Cancel a Subscription Purchase
   type: Arazzo
   url: arazzo/android-cancel-subscription-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-defer-subscription-renewal-workflow.yml
-  title: ''
+  title: Android Defer a Subscription Renewal
   type: Arazzo
   url: arazzo/android-defer-subscription-renewal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-grant-consumable-purchase-workflow.yml
-  title: ''
+  title: Android Grant and Consume a Consumable Purchase
   type: Arazzo
   url: arazzo/android-grant-consumable-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-launch-subscription-product-workflow.yml
-  title: ''
+  title: Android Launch a Subscription Product with an Introductory Offer
   type: Arazzo
   url: arazzo/android-launch-subscription-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-reconcile-voided-purchases-workflow.yml
-  title: ''
+  title: Android Reconcile Voided Purchases
   type: Arazzo
   url: arazzo/android-reconcile-voided-purchases-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-refund-order-workflow.yml
-  title: ''
+  title: Android Refund a Play Order
   type: Arazzo
   url: arazzo/android-refund-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-retire-subscription-product-workflow.yml
-  title: ''
+  title: Android Retire an Unpublished Subscription Product
   type: Arazzo
   url: arazzo/android-retire-subscription-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-review-triage-reply-workflow.yml
-  title: ''
+  title: Android Triage and Reply to App Reviews
   type: Arazzo
   url: arazzo/android-review-triage-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-revoke-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Revoke and Refund a Subscription Purchase
   type: Arazzo
   url: arazzo/android-revoke-subscription-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-verify-acknowledge-product-purchase-workflow.yml
-  title: ''
+  title: Android Verify and Acknowledge an In-App Product Purchase
   type: Arazzo
   url: arazzo/android-verify-acknowledge-product-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-verify-acknowledge-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Verify and Acknowledge a Subscription Purchase
   type: Arazzo
   url: arazzo/android-verify-acknowledge-subscription-purchase-workflow.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/android/android-cli-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/android/ai-samples
 created: '2024-01-01'
 description: Collection of APIs and services available in the Android ecosystem.
 examples:
@@ -596,6 +745,7 @@ finops:
   service_category: ''
   slug: android-finops
   template: false
+image: https://lh3.googleusercontent.com/LYUDWiiqyTSiwzbPsJnYhfTzA3kUAoYgRy_1mpKTZOuLtpaMTaNdPKm8Xesm5mxA_zUSIGy6RO4PxhUnIDgTgbmroxgVpudnc0XKWW0cByZXppI2WGo=n-w1440-h810-fcrop64=1,000011c8ffffef1c-rw
 integrations:
 - description: Integrate cloud backend services including authentication, real-time database, cloud messaging, and analytics.
   name: Firebase
@@ -924,13 +1074,13 @@ modified: '2026-06-20'
 name: Android
 nav: Providers
 network: true
-overview: 'Android publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Orders API, Purchases API, Reviews API, and 21 more. Tagged areas include Artificial Intelligence, Android, Automotive, Google, and Machine Learning.
+overview: 'Android publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Orders API, Purchases API, Reviews API, and 21 more. Tagged areas include Artificial Intelligence, Android, Automotive, Google, and Machine Learning.
 
 
-  The Android catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Android catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Android''s developer surface includes authentication, sandbox, changelog, CLI, developer portal, engineering blog, Stack Overflow tag, and 41 more developer resources.'
+  Android''s developer surface includes documentation, authentication, sandbox, changelog, CLI, developer portal, engineering blog, and 57 more developer resources.'
 plans:
 - name: Android Plans Pricing
   plan_count: 4
@@ -956,6 +1106,18 @@ rules:
     warn: 3
   slug: android-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Android API Rules
+  rule_count: 72
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 4
+  slug: android-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -974,23 +1136,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 56.1
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.49
+      facet: regulatory
+      mean: 15.1
+      score: 38.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.15
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 65.9
+    artifact_dirs: 45
+    catalog_earned: 72.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.1
+    catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 50.0
-    contract_governance: 18.2
-    contract_quality: 66.8
-    developer_ergonomics: 74.3
-    discoverability: 60.7
-    operational_transparency: 36.8
-  previous_composite: 56.1
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 75.1
+    developer_ergonomics: 74.9
+    discoverability: 58.9
+    operational_transparency: 57.1
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1005,9 +1184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

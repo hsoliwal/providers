@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Snapapi Agentic Access
+  name: SnapAPI Agentic Access
   operation_count: 6
   slug: snapapi-agentic-access
   summary_line: 6 operations · 5 acting
@@ -122,7 +132,7 @@ common:
   url: finops/snapapi-finops.yml
 - group: other
   href: https://artifacts.apis.io/snapapi/capabilities/snapapi-capability-edges.yml
-  title: ''
+  title: SnapAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/snapapi-capability-edges.yml
 - group: agent
@@ -164,24 +174,24 @@ created: '2026-05-27'
 description: REST API for website screenshots, metadata extraction, text extraction, and PDF generation. Powered by headless Chromium. Free tier with 50 requests/month, no credit card required. API key issued via self-service signup.
 examples:
 - key_count: 2
-  name: Snapapi Metadata Example
+  name: SnapAPI Metadata Example
   slug: snapapi-metadata-example
 - key_count: 2
-  name: Snapapi Pdf Example
+  name: SnapAPI Pdf Example
   slug: snapapi-pdf-example
 - key_count: 2
-  name: Snapapi Screenshot Example
+  name: SnapAPI Screenshot Example
   slug: snapapi-screenshot-example
 - key_count: 2
-  name: Snapapi Signup Example
+  name: SnapAPI Signup Example
   slug: snapapi-signup-example
 - key_count: 2
-  name: Snapapi Text Example
+  name: SnapAPI Text Example
   slug: snapapi-text-example
 finops:
 - has_sources: false
   method: generated
-  name: Snapapi Finops
+  name: SnapAPI Finops
   primary_unit: request
   service_category: API
   slug: snapapi-finops
@@ -216,7 +226,7 @@ modified: '2026-05-27'
 name: SnapAPI
 nav: Providers
 network: true
-overview: 'SnapAPI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Pdf API, Screenshot API, and 3 more. Tagged areas include Screenshots, Website Screenshots, Metadata Extraction, Text Extraction, and PDF Generation.
+overview: 'SnapAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Metadata API, Pdf API, Screenshot API, and 3 more. Tagged areas include Screenshots, Website Screenshots, Metadata Extraction, Text Extraction, and PDF Generation.
 
 
   The SnapAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -224,13 +234,13 @@ overview: 'SnapAPI publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   SnapAPI''s developer surface includes authentication, documentation, signup flow, engineering blog, and 8 more developer resources.'
 plans:
-- name: Snapapi Plans Pricing
+- name: SnapAPI Plans Pricing
   plan_count: 5
   slug: snapapi-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 5
-  name: Snapapi Rate Limits
+  name: SnapAPI Rate Limits
   slug: snapapi-rate-limits
 rules:
 - authorship: generated
@@ -258,7 +268,24 @@ rules:
   slug: snapapi-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.3
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -266,15 +293,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.8
-    developer_ergonomics: 23.8
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 31.3
+    contract_quality: 59.7
+    developer_ergonomics: 23.3
+    discoverability: 57.1
+    operational_transparency: 7.1
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -287,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -297,13 +324,13 @@ score:
 screenshot: https://apis.io/screenshots/snapapi/snapapi-2026-06-20T194100.png
 security:
 - kind: authentication
-  name: Snapapi Authentication
+  name: SnapAPI Authentication
   slug: snapapi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Snapapi Domain Security
+  name: SnapAPI Domain Security
   slug: snapapi-domain-security
-  summary_line: TLSv1.3 · DNSSEC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: snapapi
 tags:
 - Screenshots

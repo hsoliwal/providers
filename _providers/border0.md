@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 4
@@ -172,7 +182,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/border0/capabilities/border0-capability-edges.yml
-  title: ''
+  title: Border0 Business Capability Map
   type: CapabilityMap
   url: capabilities/border0-capability-edges.yml
 - group: other
@@ -316,6 +326,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/border0/terms/border0-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/border0-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/border0/privacy/border0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/border0-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/border0/eligibility/border0-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/border0-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/border0/data-license/border0-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/border0-data-license.yml
 created: '2026-07-17'
 description: Border0 is an identity-aware Zero Trust network access platform for securing access to infrastructure — SSH and RDP servers, PostgreSQL/MySQL/MSSQL/MongoDB/Elasticsearch databases, Kubernetes clusters, AWS consoles and S3 buckets, and any internal HTTP or TCP service. Instead of VPNs and shared credentials, Border0 publishes each resource as a policy-gated "socket," authenticates users through their existing SSO/identity provider, and records every session for audit. Its REST admin API (api.border0.com/api/v1) manages sockets, access policies, connectors, organizations, identity providers, service accounts, tokens, sessions, and audit logs, and is complemented by an official Go SDK, a Terraform provider, a CLI, and GitHub Actions. Border0 was acquired by Tailscale in March 2026.
 image: https://cdn.prod.website-files.com/6329655518c5f56d63ac0eb8/673ac517dcc68218bae5a42d_img-border0-opengraph.png
@@ -324,14 +354,14 @@ modified: '2026-07-18'
 name: Border0
 nav: Providers
 network: true
-overview: 'Border0 publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Actions API, Client API, Connect API, and 12 more. Tagged areas include Zero Trust, Network Access, Security, Identity and Access Management, and Infrastructure.
+overview: 'Border0 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Audit Actions API, Client API, Connect API, and 12 more. Tagged areas include Zero Trust, Network Access, Security, Identity and Access Management, and Infrastructure.
 
 
   The Border0 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Border0''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 25 more developer resources.'
-random_paper: 14
+  Border0''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 29 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -347,23 +377,40 @@ rules:
   slug: border0-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: -2.7
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 49.4
-    developer_ergonomics: 58.9
+    contract_quality: 53.8
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 47.6
+    operational_transparency: 47.6
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,13 +426,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/border0/border0-2026-07-25T203633.png
 security:
 - kind: authentication
@@ -395,7 +442,7 @@ security:
 - kind: domain-security
   name: Border0 Domain Security
   slug: border0-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Border0 Vulnerability Disclosure
   slug: border0-vulnerability-disclosure

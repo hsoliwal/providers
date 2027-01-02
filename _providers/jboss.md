@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: RESTful management API for JBoss Enterprise Application Platform (EAP) administration and monitoring of server configuration, deployments, and runtime state.
@@ -115,7 +125,7 @@ description: JBoss is a division of Red Hat providing open source middleware and
 finops:
 - has_sources: false
   method: generated
-  name: Jboss Finops
+  name: JBoss Finops
   primary_unit: request
   service_category: API
   slug: jboss-finops
@@ -131,17 +141,28 @@ overview: 'JBoss is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
 
   JBoss'' developer surface includes engineering blog, developer portal, getting-started guide, support, and 8 more developer resources.'
 plans:
-- name: Jboss Plans Pricing
+- name: JBoss Plans Pricing
   plan_count: 3
   slug: jboss-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Jboss Rate Limits
+  name: JBoss Rate Limits
   slug: jboss-rate-limits
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 28.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.36
   coverage:
     artifact_dirs: 7
     catalog_earned: 41.0
@@ -149,23 +170,24 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 45.2
+    contract_quality: 28.6
+    developer_ergonomics: 55.8
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 26.0
+    operational_transparency: 21.4
+  previous_composite: 29.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -174,11 +196,11 @@ score:
 screenshot: https://apis.io/screenshots/jboss/jboss-2026-06-20T183710.png
 security:
 - kind: domain-security
-  name: Jboss Domain Security
+  name: JBoss Domain Security
   slug: jboss-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jboss Vulnerability Disclosure
+  name: JBoss Vulnerability Disclosure
   slug: jboss-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: jboss

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,6 +64,11 @@ apis:
   baseurl_source: declared
   description: Project live insights data export
   name: Microsoft Clarity Data Export API
+  phrasing_intents:
+  - id: getProjectLiveInsights
+    intent: Export live dashboard insights
+    question: How do I download the last 3 days of live dashboard data for my project?
+  phrasing_ops: 1
   slug: microsoft-clarity-data-export-api
 artifact_total: 18
 collections:
@@ -110,7 +125,7 @@ common:
   url: finops/microsoft-clarity-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-clarity/capabilities/microsoft-clarity-capability-edges.yml
-  title: ''
+  title: Microsoft Clarity Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-clarity-capability-edges.yml
 - group: other
@@ -283,6 +298,26 @@ common:
   title: ''
   type: Blog
   url: https://clarity.microsoft.com/blog/feed
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-clarity/terms/microsoft-clarity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-clarity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-clarity/eligibility/microsoft-clarity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-clarity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-clarity/ai-preferences/microsoft-clarity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-clarity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-clarity/data-license/microsoft-clarity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-clarity-data-license.yml
 created: '2026-03-13'
 description: Microsoft Clarity is a free behavioral analytics service from Microsoft that captures heatmaps, session recordings and frustration signals — rage clicks, dead clicks, excessive scroll, quickback clicks and script errors — for websites and mobile apps. Instrumentation is a client-side tracking tag or a first-party SDK for Android, iOS, Flutter, React Native and Cordova. Data comes back out through the Data Export API, a single JWT-authenticated GET that returns dashboard metrics for the last one to three days broken down by up to three dimensions, and through a first-party Model Context Protocol server that wraps the same endpoint for AI agents. Clarity is free forever with no paid tier; the binding constraint on any integration is a quota of ten API requests per project per day.
 finops:
@@ -312,18 +347,18 @@ modified: '2026-08-13'
 name: Microsoft Clarity
 nav: Providers
 network: true
-overview: 'Microsoft Clarity publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Export API, and 1 more. Tagged areas include Analytics, Heatmaps, Session Recording, Web Analytics, and Behavioral Analytics.
+overview: 'Microsoft Clarity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Data Export API, and 1 more. Tagged areas include Analytics, Heatmaps, Session Recording, Web Analytics, and Behavioral Analytics.
 
 
   The Microsoft Clarity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Clarity''s developer surface includes authentication, changelog, developer portal, documentation, API reference, getting-started guide, pricing, and 40 more developer resources.'
+  Microsoft Clarity''s developer surface includes authentication, changelog, developer portal, documentation, API reference, getting-started guide, pricing, and 44 more developer resources.'
 plans:
 - name: Microsoft Clarity Plans Pricing
   plan_count: 1
   slug: microsoft-clarity-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Microsoft Clarity Rate Limits
@@ -342,24 +377,35 @@ rules:
     warn: 1
   slug: microsoft-clarity-rules
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 63.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.88
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 73.2
     catalog_earned_first_party: 20.0
     catalog_gap: 41.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.9
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 58.5
-    developer_ergonomics: 66.1
-    discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 61.3
+    contract_quality: 68.4
+    developer_ergonomics: 64.5
+    discoverability: 83.3
+    operational_transparency: 57.1
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -375,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

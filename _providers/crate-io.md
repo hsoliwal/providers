@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The CrateDB Cloud REST API manages CrateDB Cloud resources — organizations, regions, projects, clusters, products, users, roles, subscriptions, and audit logs. Authentication uses HTTP Basic auth with
@@ -192,6 +202,39 @@ common:
   title: ''
   type: TrustCenter
   url: security/crate-io-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/crate-io/terms/crate-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crate-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crate-io/privacy/crate-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crate-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crate-io/compliance/crate-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/crate-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/crate-io/eligibility/crate-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crate-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crate-io/data-license/crate-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crate-io-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crate/agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crate/cratedb-grafana-datasource
 created: '2026-07-17'
 description: Crate.io is the company behind CrateDB, a distributed SQL database engineered for real-time analytics on large volumes of operational data. CrateDB unifies time-series, JSON/document, full-text search, vector, geospatial, and relational data behind standard SQL, is PostgreSQL wire-protocol compatible, and is built on Lucene for horizontal scalability and sub-second queries over billions of rows. Developers interact with CrateDB through an HTTP SQL endpoint (POST /_sql on port 4200) and with the managed CrateDB Cloud service through the CrateDB Cloud REST API (https://console.cratedb.cloud/api/v2), which manages organizations, projects, clusters, users, roles, subscriptions, and audit logs. Crate.io is a Speedinvest portfolio company; CrateDB Cloud is certified to ISO 27001 and SOC 2 Type II.
 finops:
@@ -215,31 +258,42 @@ network: true
 overview: 'Crate Io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, SQL, Distributed Database, and Analytics.
 
 
-  Crate Io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Crate Io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Crate Io Plans Pricing
   plan_count: 3
   slug: crate-io-plans-pricing
-random_paper: 20
+random_paper: 28
 score:
   band: developing
-  composite: 47.9
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    base: 44.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 62.1
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 47.9
+    operational_transparency: 42.9
+  previous_composite: 47.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

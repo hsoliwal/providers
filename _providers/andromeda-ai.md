@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://business-api.andromedacluster.xyz
@@ -47,6 +57,11 @@ apis:
   slug: andromeda-ai-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/andromeda-ai/capabilities/andromeda-ai-capability-edges.yml
+  title: Andromeda Business Capability Map
+  type: CapabilityMap
+  url: capabilities/andromeda-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/andromeda-ai/rules/andromeda-ai-rules.yml
   title: ''
@@ -163,6 +178,39 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.andromeda.ai/
+- group: commercial
+  href: https://artifacts.apis.io/andromeda-ai/terms/andromeda-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/andromeda-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/andromeda-ai/privacy/andromeda-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/andromeda-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/andromeda-ai/compliance/andromeda-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/andromeda-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/andromeda-ai/eligibility/andromeda-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/andromeda-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/andromeda-ai/data-license/andromeda-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/andromeda-ai-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.andromeda.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.andromeda.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-10-28'
   detail: The provider's documentation is available as markdown pages but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found.
@@ -209,8 +257,8 @@ overview: 'Andromeda is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Andromeda catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Andromeda''s developer surface includes authentication, documentation, API reference, getting-started guide, and 21 more developer resources.'
-random_paper: 10
+  Andromeda''s developer surface includes authentication, documentation, API reference, getting-started guide, and 29 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -225,30 +273,41 @@ rules:
     warn: 1
   slug: andromeda-ai-rules
 score:
-  band: thin
-  composite: 27.6
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    base: 38.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.2
   facets:
-    access_clarity: 14.5
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 26.2
+    contract_quality: 28.9
+    developer_ergonomics: 45.8
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.6
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -262,23 +321,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/andromeda-ai/andromeda-ai-2026-11-03T120934.png
 security:
 - kind: authentication
-  name: Andromeda Ai Authentication
+  name: Andromeda Authentication
   slug: andromeda-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Andromeda Ai Domain Security
+  name: Andromeda Domain Security
   slug: andromeda-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: andromeda-ai
 tags:
 - Company

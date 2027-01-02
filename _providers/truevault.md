@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: TrueVault Safe is a REST API and secure datastore for sensitive personal data. Resources include Users, Groups (with policy-based Access Grid permissions), Vaults, BLOBs, Documents, Schemas, Search (f
@@ -151,7 +161,7 @@ common:
   url: conformance/truevault-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/truevault/mcp/truevault-mcp.yml
-  title: ''
+  title: TrueVault MCP Server manifest (candidate)
   type: X-MCPServerCandidate
   url: mcp/truevault-mcp.yml
 - group: agent
@@ -169,6 +179,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/truevault-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/truevault/terms/truevault-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truevault-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truevault/privacy/truevault-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truevault-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truevault/eligibility/truevault-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truevault-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truevault/ai-preferences/truevault-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truevault-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/truevault/data-license/truevault-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/truevault-data-license.yml
 created: '2026-07-17'
 description: TrueVault provides developer infrastructure for storing and managing sensitive personal data in a compliant way. Its original product, TrueVault Safe, is a HIPAA-oriented REST API and secure datastore that lets applications create Vaults and store encrypted Documents, BLOBs, Users, and Schemas, with group-based access control (the Access Grid), full-text and geospatial Search, transactional Email/SMS messaging, password-reset flows, and scoped access tokens. Authentication is via API keys or user access tokens passed in an HTTP Basic header. TrueVault's newer Polaris product is privacy-compliance software that helps ecommerce brands comply with US state privacy laws, the GDPR, and the CCPA. TrueVault is a Y Combinator-backed company.
 image: https://github.com/truevault.png
@@ -180,27 +215,38 @@ network: true
 overview: 'TrueVault is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Privacy, Security, Compliance, and HIPAA.
 
 
-  TrueVault''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 21 more developer resources.'
-random_paper: 20
+  TrueVault''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 26 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 32.6
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 32.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.52
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 32.6
+    operational_transparency: 31.0
+  previous_composite: 33.3
   provenance:
     conformance: derived
     mcp: derived
@@ -209,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/truevault/truevault-2026-09-02T164359.png
 security:
 - kind: authentication
-  name: Truevault Authentication
+  name: TrueVault Authentication
   slug: truevault-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Truevault Domain Security
+  name: TrueVault Domain Security
   slug: truevault-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: truevault

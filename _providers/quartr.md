@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.quartr.com
@@ -186,6 +196,11 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/quartr/workspace/quartr-api
+- group: other
+  href: https://artifacts.apis.io/quartr/privacy/quartr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quartr-privacy-policy.yml
 coverage:
   checked: '2026-10-15'
   detail: The OpenAPI endpoint https://api.quartr.com/openapi.json returned HTTP 200 but an empty body, providing no machine‑readable contract.
@@ -231,12 +246,12 @@ overview: 'Quartr is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Quartr catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Quartr''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  Quartr''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: Quartr Plans Pricing
   plan_count: 2
   slug: quartr-plans-pricing
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -251,28 +266,39 @@ rules:
     warn: 1
   slug: quartr-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 44.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.13
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 64.8
     catalog_earned_first_party: 8.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 29.0
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 48.7
+    contract_quality: 30.5
+    developer_ergonomics: 46.5
+    discoverability: 83.9
+    operational_transparency: 54.8
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 2
       marker_coverage: 100.0
       total: 2
@@ -282,10 +308,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

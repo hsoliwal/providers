@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -52,23 +62,23 @@ common:
   type: Website
   url: https://www.catalent.com
 - group: company
-  title: ''
+  title: Catalent News
   type: Blog
   url: https://www.catalent.com/news
 - group: operate
-  title: ''
+  title: Contact Catalent
   type: Support
   url: https://www.catalent.com/contact
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.catalent.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.catalent.com/privacy-policy
 - group: build
-  title: ''
+  title: Catalent Data Science Community (3 tutorial repos, last push 2023)
   type: GitHubOrganization
   url: https://github.com/catalent-data-science-community
 - group: company
@@ -81,11 +91,11 @@ common:
   url: https://x.com/Catalent_
 - group: agent
   href: https://artifacts.apis.io/catalent/llms/catalent-llms.txt
-  title: ''
+  title: llms.txt (served at https://www.catalent.com/llms.txt, saved verbatim)
   type: LLMsTxt
   url: llms/catalent-llms.txt
 - group: other
-  title: ''
+  title: Privacy Request form — harvest record in regulatory/catalent-regulatory-posture.yml
   type: DataSubjectRequest
   url: https://www.catalent.com/privacy-request
 - group: other
@@ -95,12 +105,12 @@ common:
   url: regulatory/catalent-regulatory-posture.yml
 - group: commercial
   href: https://artifacts.apis.io/catalent/plans/catalent-plans-pricing.yml
-  title: ''
+  title: Plans (none published — enterprise services contracts only)
   type: Plans
   url: plans/catalent-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/catalent/rate-limits/catalent-rate-limits.yml
-  title: ''
+  title: Rate limits (none published — no public API)
   type: RateLimits
   url: rate-limits/catalent-rate-limits.yml
 - group: auth
@@ -108,6 +118,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/catalent-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/catalent/terms/catalent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catalent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catalent/privacy/catalent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catalent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catalent/eligibility/catalent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/catalent-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/catalent/data-license/catalent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/catalent-data-license.yml
 coverage:
   checked: '2026-09-19'
   detail: Catalent is a pharmaceutical CDMO whose only software surface is the login-gated OneHub clinical-supply portal on Salesforce Experience Cloud; the developer.catalent.com and api.catalent.com hosts the prior record named do not exist in DNS, the 1,352-URL sitemap and first-party llms.txt list no developer, API or integration page, every OpenAPI, .well-known, agent-card and APIs.json discovery path 404s on www, apex and clinical.catalent.com, and no package registry or first-party GitHub repo ships a client library.
@@ -149,7 +179,7 @@ network: true
 overview: 'Catalent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Pharmaceutical Services, Drug Delivery, CDMO, Biologics, and Cell and Gene Therapy.
 
 
-  Catalent''s developer surface includes engineering blog, support, and 13 more developer resources.'
+  Catalent''s developer surface includes engineering blog, support, and 17 more developer resources.'
 plans:
 - name: Catalent Plans Pricing
   plan_count: 0
@@ -161,22 +191,33 @@ rate_limits:
   slug: catalent-rate-limits
 score:
   band: emerging
-  composite: 12.2
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 12.1
+      score: 11.6
+      weight: 0.15
+    base: 13.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -184,15 +225,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.2
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -213,6 +255,5 @@ tags:
 - Cell and Gene Therapy
 - Clinical Supply
 - Consumer Health
-- No Developer Program
 website: https://www.catalent.com
 ---

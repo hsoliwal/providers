@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 0
-  name: Lianlian Global Agentic Access
+  name: LianLian Global Agentic Access
   operation_count: 316
   slug: lianlian-global-agentic-access
   summary_line: 316 operations · 154 acting
@@ -424,7 +434,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lianlian-global/capabilities/lianlian-global-capability-edges.yml
-  title: ''
+  title: LianLian Global Business Capability Map
   type: CapabilityMap
   url: capabilities/lianlian-global-capability-edges.yml
 - group: agent
@@ -572,124 +582,156 @@ common:
   url: data-model/lianlian-global-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/_index.yml
-  title: ''
+  title: LianLian Global Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-b2c-openapi-integration.md
-  title: ''
+  title: LianLian B2C OpenAPI — Docs Search & Integration Skill
   type: AgentSkill
   url: skills/lianlian-global-b2c-openapi-integration.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-vcc-openapi-integration.md
-  title: ''
+  title: LianLian VCC OpenAPI Integration Skill
   type: AgentSkill
   url: skills/lianlian-global-vcc-openapi-integration.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-lppe-payout.md
-  title: ''
+  title: Create and track a cross-border payout
   type: AgentSkill
   url: skills/lianlian-global-lppe-payout.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-lppe-receive.md
-  title: ''
+  title: Open a receiving account and settle a deposit
   type: AgentSkill
   url: skills/lianlian-global-lppe-receive.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-b2c-collection.md
-  title: ''
+  title: Collect marketplace settlements and withdraw (B2C Services API)
   type: AgentSkill
   url: skills/lianlian-global-b2c-collection.md
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-b2b-inflow-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for B2B-inflow-payout
   type: Overlay
   url: overlays/lianlian-global-b2b-inflow-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-b2b-cross-border-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for b2b-cross-border
   type: Overlay
   url: overlays/lianlian-global-b2b-cross-border-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-cards-open-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for cards-open-api
   type: Overlay
   url: overlays/lianlian-global-cards-open-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-connect-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for connect
   type: Overlay
   url: overlays/lianlian-global-connect-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-connect-ota-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for connect-ota
   type: Overlay
   url: overlays/lianlian-global-connect-ota-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-e-wallet-openapi-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for e-wallet-openapi
   type: Overlay
   url: overlays/lianlian-global-e-wallet-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout
   type: Overlay
   url: overlays/lianlian-global-global-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-fx-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout-fx
   type: Overlay
   url: overlays/lianlian-global-global-payout-fx-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-tuition-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout-tuition
   type: Overlay
   url: overlays/lianlian-global-global-payout-tuition-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-llg-payments-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for llg-payments
   type: Overlay
   url: overlays/lianlian-global-llg-payments-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-llp-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for llp-api
   type: Overlay
   url: overlays/lianlian-global-llp-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-lppe-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for lppe
   type: Overlay
   url: overlays/lianlian-global-lppe-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-ka-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-ka
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-ka-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-service-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-service
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-service-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-verification-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-verification
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-verification-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-standard-remittance-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for standard-remittance
   type: Overlay
   url: overlays/lianlian-global-standard-remittance-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-triplink-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for triplink
   type: Overlay
   url: overlays/lianlian-global-triplink-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/lianlian-global/terms/lianlian-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lianlian-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lianlian-global/privacy/lianlian-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lianlian-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lianlian-global/eligibility/lianlian-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lianlian-global-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lianlian-global/data-license/lianlian-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lianlian-global-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/llglobal/lianlian-docs-search-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/llglobal/vcc-openapi-integration
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/llglobal/b2c-openapi-integration
 created: '2026-07-17'
 description: LianLian Global (连连国际) is the cross-border payments arm of LianLian DigiTech, providing licensed collection, disbursement, foreign exchange and card issuing rails for e-commerce sellers, marketplaces, travel platforms and B2B traders moving money between China and the rest of the world. Its developer platform publishes 18 distinct API products on a Stoplight portal at developer.lianlianglobal.com — covering B2C marketplace collection, multi-currency e-wallets, global payout, B2B import/export settlement, standard remittance, tuition and travel payments, embedded Connect accounts, virtual and physical card issuing, and the OAuth 2.0 LPPE platform surface — backed by 173 published OpenAPI/Swagger specifications describing more than 550 operations. LianLian authenticates with API keys and OAuth 2.0, signs every request and webhook with RSA SHA-256 via the LLPAY-Signature header, and ships first-party Java and TypeScript SDKs, a Python sandbox CLI and three published AI agent skills
   from its LLGlobal GitHub organization.
@@ -699,14 +741,14 @@ modified: '2026-07-19'
 name: LianLian Global
 nav: Providers
 network: true
-overview: 'LianLian Global publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Agreement API, and 42 more. Tagged areas include Payments, Cross-Border Payments, Foreign Exchange, E-Commerce, and Card Issuing.
+overview: 'LianLian Global publishes 173 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Account API, Accounts API, Agreement API, and 42 more. Tagged areas include Payments, Cross-Border Payments, Foreign Exchange, E-Commerce, and Card Issuing.
 
 
   The LianLian Global catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 49 more developer resources.'
-random_paper: 22
+  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 56 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -721,28 +763,45 @@ rules:
     warn: 15
   slug: lianlian-global-rules
 scopes:
-- name: Lianlian Global Scopes
+- name: LianLian Global Scopes
   scope_count: 1
   slug: lianlian-global-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.1
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 6.6
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 52.6
-    developer_ergonomics: 85.7
+    contract_quality: 54.1
+    developer_ergonomics: 86.0
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -750,7 +809,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 45.1
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -766,9 +825,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -776,11 +835,11 @@ score:
 screenshot: https://apis.io/screenshots/lianlian-global/lianlian-global-2026-07-25T225015.png
 security:
 - kind: authentication
-  name: Lianlian Global Authentication
+  name: LianLian Global Authentication
   slug: lianlian-global-authentication
   summary_line: apiKey/http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Lianlian Global Domain Security
+  name: LianLian Global Domain Security
   slug: lianlian-global-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

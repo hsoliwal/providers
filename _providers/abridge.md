@@ -18,29 +18,72 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 17
 common:
+- group: operate
+  href: https://artifacts.apis.io/abridge/changelog/abridge-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/abridge-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/abridge/lifecycle/abridge-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/abridge-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/abridge/hosts/abridge-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abridge-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/abridge/integrations/abridge-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/abridge-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/abridge/vendors/abridge-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abridge-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.abridge.com/platform/assistant-for-clinicians/get-started
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.abridge.com/whats-new
 - group: auth
   href: https://artifacts.apis.io/abridge/security/abridge-trust-center.yml
   title: ''
@@ -75,11 +118,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/abridge-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/abridge/llms/abridge-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/abridge-llms.txt
 - group: build
   title: ''
   type: GitHubOrganization
@@ -104,10 +142,6 @@ common:
   title: ''
   type: Blog
   url: https://www.abridge.com/blog
-- group: other
-  title: ''
-  type: Research
-  url: https://www.abridge.com/research
 - group: operate
   title: ''
   type: Contact
@@ -148,22 +182,11 @@ common:
   title: ''
   type: Recognition
   url: ''
-coverage:
-  checked: '2026-08-15'
-  detail: Abridge ships ambient clinical documentation as an in-EHR end-user product — abridge.com has no developer, API or docs section at all (every /api, /developers and /openapi.json path returns the Webflow 404 page, and the 544-URL sitemap contains none), no api./developer./docs host serves a spec (docs.abridge.com is only a Google Workspace redirect for staff), and the only /.well-known/ 200s on Abridge hosts belong to its vendors Atlassian and SafeBase, not to Abridge; third-party integration is brokered by Epic's Partners and Pals program instead.
-  evidence:
-  - status: 404
-    url: https://www.abridge.com/developers
-  - status: 404
-    url: https://www.abridge.com/openapi.json
-  - status: 404
-    url: https://www.abridge.com/.well-known/agent-card.json
-  - status: 302
-    url: http://docs.abridge.com/
-  - status: 401
-    url: https://hub.abridge.com/
-  reason: no-developer-program
-  state: none
+- group: other
+  href: https://artifacts.apis.io/abridge/privacy/abridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abridge-privacy-policy.yml
 created: '2026-05-23'
 description: Abridge provides enterprise-grade generative AI for clinical conversations, transforming patient-clinician interactions into contextually aware, clinically useful, and billable AI-generated notes. Its Contextual Reasoning Engine powers ambient documentation embedded directly in the Epic EHR (Abridge Inside), with deployments across more than 100 health systems including Mayo Clinic, UPMC, Kaiser Permanente, Johns Hopkins, and Duke Health. Abridge reaches third-party developers and EHR partners through Epic's Partners and Pals program rather than a public, self-service developer API.
 features:
@@ -193,45 +216,63 @@ network: true
 overview: 'Abridge is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Ambient AI, Clinical Documentation, Generative AI, and Revenue Cycle.
 
 
-  Abridge''s developer surface includes support, engineering blog, and 19 more developer resources.'
+  Abridge''s developer surface includes changelog, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Abridge Plans Pricing
   plan_count: 0
   slug: abridge-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Abridge Rate Limits
   slug: abridge-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 12.1
+      score: 16.1
+      weight: 0.15
+    base: 22.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.57
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 49.1
-    operational_transparency: 18.4
-  previous_composite: 19.1
+    developer_ergonomics: 18.6
+    discoverability: 50.0
+    operational_transparency: 40.5
+  previous_composite: 23.1
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +287,7 @@ security:
 - kind: trust-center
   name: Abridge Trust Center
   slug: abridge-trust-center
-  summary_line: SOC 2 Type 1, SOC 2 Type 2, HIPAA, CCPA, TX-RAMP, WCAG
+  summary_line: SOC 2, HIPAA
 slug: abridge
 tags:
 - Healthcare

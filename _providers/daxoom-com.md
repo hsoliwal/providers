@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Daxoom Com Agentic Access
+  name: Daxoom Agentic Access
   operation_count: 23
   slug: daxoom-com-agentic-access
   summary_line: 23 operations · 4 acting · 1 human-in-the-loop
@@ -77,7 +87,7 @@ apis:
   description: Health checks and status
   name: Daxoom System API
   slug: daxoom-com-system-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/daxoom-com/agentic-access/daxoom-com-agentic-access.yml
@@ -189,6 +199,12 @@ json_schemas:
 - name: BusinessSummary
   property_count: 17
   slug: daxoom-com-business-summary
+- name: CategoryListResponse
+  property_count: 1
+  slug: daxoom-com-category-list-response
+- name: Meta
+  property_count: 3
+  slug: daxoom-com-meta
 - name: OfferingsResponse
   property_count: 1
   slug: daxoom-com-offerings-response
@@ -208,14 +224,14 @@ modified: '2026-11-05'
 name: Daxoom
 nav: Providers
 network: true
-overview: 'Daxoom publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API Keys API, Businesses API, and 3 more. Tagged areas include Local Business Data, AI Agents, Verified Profiles, POS Integration, and Analytics.
+overview: 'Daxoom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, API Keys API, Businesses API, and 3 more. Tagged areas include Local Business Data, AI Agents, Verified Profiles, POS Integration, and Analytics.
 
 
   The Daxoom catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Daxoom''s developer surface includes signup flow, API reference, authentication, documentation, pricing, engineering blog, and 15 more developer resources.'
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -230,22 +246,47 @@ rules:
     warn: 8
   slug: daxoom-com-rules
 score:
-  band: developing
-  composite: 43.3
+  band: thin
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.28
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 64.8
-    developer_ergonomics: 37.4
-    discoverability: 66.1
+    contract_quality: 73.0
+    developer_ergonomics: 34.2
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,20 +302,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Daxoom Com Authentication
+  name: Daxoom Authentication
   slug: daxoom-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Daxoom Com Domain Security
+  name: Daxoom Domain Security
   slug: daxoom-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

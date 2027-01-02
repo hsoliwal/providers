@@ -25,26 +25,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 14
 apis:
 - description: The authorization endpoints provide a token that will allow your service or application to call Kroger APIs.
@@ -114,116 +124,136 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kroger
 - group: start
-  title: ''
+  title: Home | Kroger Developers
   type: Portal
   url: https://developer.kroger.com/
 - group: auth
   href: https://artifacts.apis.io/kroger/authentication/kroger-authentication.yml
-  title: ''
+  title: Kroger Authentication Profile
   type: Authentication
   url: authentication/kroger-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/kroger/scopes/kroger-scopes.yml
-  title: ''
+  title: Kroger OAuth Scopes
   type: OAuthScopes
   url: scopes/kroger-scopes.yml
 - group: operate
   href: https://artifacts.apis.io/kroger/rate-limits/kroger-rate-limits.yml
-  title: ''
+  title: Kroger Rate Limits
   type: RateLimits
   url: rate-limits/kroger-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/kroger/plans/kroger-plans-pricing.yml
-  title: ''
+  title: Kroger Access Tiers
   type: Plans
   url: plans/kroger-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/kroger/errors/kroger-problem-types.yml
-  title: ''
+  title: Kroger Error Catalog
   type: ErrorCatalog
   url: errors/kroger-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/kroger/conventions/kroger-conventions.yml
-  title: ''
+  title: Kroger API Conventions
   type: Conventions
   url: conventions/kroger-conventions.yml
 - group: design
   href: https://artifacts.apis.io/kroger/lifecycle/kroger-lifecycle.yml
-  title: ''
+  title: Kroger API Lifecycle
   type: Lifecycle
   url: lifecycle/kroger-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/kroger/sandbox/kroger-sandbox.yml
-  title: ''
+  title: Kroger Certification Environment
   type: Sandbox
   url: sandbox/kroger-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/kroger/data-model/kroger-data-model.yml
-  title: ''
+  title: Kroger Data Model
   type: DataModel
   url: data-model/kroger-data-model.yml
 - group: design
   href: https://artifacts.apis.io/kroger/conformance/kroger-conformance.yml
-  title: ''
+  title: Kroger Conformance
   type: Conformance
   url: conformance/kroger-conformance.yml
 - group: build
   href: https://artifacts.apis.io/kroger/packages/kroger-packages.yml
-  title: ''
+  title: Kroger Client Libraries
   type: Packages
   url: packages/kroger-packages.yml
 - group: agent
   href: https://artifacts.apis.io/kroger/mcp/kroger-mcp.yml
-  title: ''
+  title: Kroger MCP Candidate
   type: X-MCPServerCandidate
   url: mcp/kroger-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/kroger/well-known/kroger-well-known.yml
-  title: ''
+  title: Kroger Well-Known Probe
   type: WellKnown
   url: well-known/kroger-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/kroger/well-known/kroger-security.txt
-  title: ''
+  title: Kroger security.txt
   type: SecurityTxt
   url: well-known/kroger-security.txt
 - group: auth
   href: https://artifacts.apis.io/kroger/security/kroger-vulnerability-disclosure.yml
-  title: ''
+  title: The Kroger Co - Vulnerability Disclosure Program
   type: VulnerabilityDisclosure
   url: security/kroger-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Kroger Security Disclosure
   type: Security
   url: https://bugcrowd.com/engagements/kroger-vdp
 - group: docs
-  title: ''
+  title: Kroger API Basics
   type: Documentation
   url: https://developer.kroger.com/documentation/public/getting-started/apis
 - group: start
-  title: ''
+  title: Kroger Quick Start
   type: GettingStarted
   url: https://developer.kroger.com/documentation/public/getting-started/quick-start
 - group: docs
-  title: ''
+  title: Kroger API Reference
   type: APIReference
   url: https://developer.kroger.com/reference
 - group: operate
-  title: ''
+  title: Kroger API Troubleshooting
   type: Support
   url: https://developer.kroger.com/documentation/support/api-troubleshooting/troubleshooting
 - group: commercial
-  title: ''
+  title: Acceptable Use of Public APIs
   type: TermsOfService
   url: https://developer.kroger.com/documentation/public/getting-started/acceptable-use
 - group: commercial
-  title: ''
+  title: Kroger Privacy Policy
   type: PrivacyPolicy
   url: https://www.kroger.com/i/privacy-policy
 - group: build
-  title: ''
+  title: Kroger Public APIs Postman Collection
   type: Postman
   url: https://developer.kroger.com/documentation/public/getting-started/postman
+- group: commercial
+  href: https://artifacts.apis.io/kroger/terms/kroger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kroger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kroger/privacy/kroger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kroger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kroger/eligibility/kroger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kroger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kroger/ai-preferences/kroger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kroger-ai-preferences.yml
 created: '2024-11-14'
 description: The Kroger Co. is the largest supermarket operator in the United States and runs a two-tier developer programme from developer.kroger.com. The Public tier is self-service after account and application registration and covers Products, Locations, Identity and Cart, each with a published daily call quota. The Partner tier — Carts, Catalog, Catalog V2, Identity, Locations, Products, Seamless Delivery and Locker Integration — is not self-service and requires a signed contractual agreement with Kroger. Every API is protected by OAuth 2.0 at api.kroger.com, with client-credentials access for catalogue and store data and authorization-code access, with explicit customer consent, for anything that touches a shopper's profile or cart. A separate certification environment runs at api-ce.kroger.com.
 finops:
@@ -243,7 +273,7 @@ network: true
 overview: 'Kroger is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Groceries, Grocery Retail, Retail, E-Commerce, and Product Catalog.
 
 
-  Kroger''s developer surface includes developer portal, authentication, sandbox, documentation, getting-started guide, API reference, support, and 22 more developer resources.'
+  Kroger''s developer surface includes developer portal, authentication, sandbox, documentation, getting-started guide, API reference, support, and 26 more developer resources.'
 plans:
 - name: Kroger Plans Pricing
   plan_count: 2
@@ -264,7 +294,7 @@ press:
 - date: ''
   title: Kroger and Instacart Announce Expanded Relationship ...
   url: https://ir.kroger.com/news/news-details/2025/Kroger-and-Instacart-Announce-Expanded-Relationship-Investing-in-AI-to-Simplify-Customer-Experience-Improve-Efficiency/default.aspx
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Kroger Rate Limits
@@ -276,9 +306,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 38.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.77
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -286,13 +327,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.7
+    developer_ergonomics: 65.1
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 41.4
+    operational_transparency: 42.9
+  previous_composite: 41.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -302,8 +343,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

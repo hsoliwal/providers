@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -54,6 +64,7 @@ apis:
   slug: eventzilla-attendees-api
 - baseURL: https://www.eventzillaapi.net/api/v2/
   baseurl_source: declared
+  conformant_ops: 1
   description: Event category operations
   name: Eventzilla Categories API
   slug: eventzilla-categories-api
@@ -180,6 +191,21 @@ common:
   title: ''
   type: About
   url: https://www.eventzilla.net/about/
+- group: commercial
+  href: https://artifacts.apis.io/eventzilla/terms/eventzilla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eventzilla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eventzilla/eligibility/eventzilla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eventzilla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eventzilla/ai-preferences/eventzilla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eventzilla-ai-preferences.yml
 description: Eventzilla is an event registration and ticketing platform that provides a REST API for managing events, ticket types, registrations, discounts, and attendee check-in workflows. The API uses predictable, resource-oriented URLs organized around the JSON format, enabling integrations for event creation, attendee management, order processing, and check-in operations.
 examples:
 - key_count: 2
@@ -232,13 +258,13 @@ modified: '2026-06-13'
 name: Eventzilla
 nav: Providers
 network: true
-overview: 'Eventzilla publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Categories API, Checkout API, and 4 more. Tagged areas include Event, Ticketing, Registration, Attendees, and Event Management.
+overview: 'Eventzilla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Attendees API, Categories API, Checkout API, and 4 more. Tagged areas include Event, Ticketing, Registration, Attendees, and Event Management.
 
 
   The Eventzilla catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Eventzilla''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, signup flow, and 10 more developer resources.'
+  Eventzilla''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, signup flow, and 13 more developer resources.'
 plans:
 - name: Basic
   plan_count: 0
@@ -271,23 +297,40 @@ rules:
   slug: eventzilla-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.51
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 54.2
-    developer_ergonomics: 38.1
+    contract_quality: 59.6
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 35.3
+    operational_transparency: 4.8
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -316,7 +359,7 @@ security:
 - kind: domain-security
   name: Eventzilla Domain Security
   slug: eventzilla-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: eventzilla
 tags:
 - Event

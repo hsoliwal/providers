@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 5
+- acting_count: 4
   human_in_the_loop: 0
-  name: Greenly Earth Agentic Access
+  name: Greenly Agentic Access
   operation_count: 14
   slug: greenly-earth-agentic-access
-  summary_line: 14 operations · 5 acting
+  summary_line: 14 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.greenly.earth/v1.5
@@ -111,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/greenly-earth/capabilities/greenly-earth-capability-edges.yml
-  title: ''
+  title: Greenly Business Capability Map
   type: CapabilityMap
   url: capabilities/greenly-earth-capability-edges.yml
 - group: agent
@@ -325,6 +335,11 @@ common:
   title: ''
   type: Signup
   url: https://greenly.earth/en-us/products/demo-steps
+- group: other
+  href: https://artifacts.apis.io/greenly-earth/privacy/greenly-earth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greenly-earth-privacy-policy.yml
 created: '2026-05-25'
 description: Greenly is a Paris-headquartered (with offices in London and New York) carbon accounting platform focused on small and mid-sized businesses, helping companies measure, reduce, and report their greenhouse-gas emissions across Scope 1, 2, and 3. The platform automates carbon footprint calculations from accounting, expense, supplier, energy, and cloud data; produces regulator-aligned Bilan Carbone, GHG Protocol, CSRD, CBAM, EUDR, SBTi, CDP, TCFD/IFRS, EcoVadis, and California climate disclosure deliverables; supports product-level LCA; recommends supplier alternatives; and offers a marketplace for verified carbon-offset projects. Greenly also exposes a developer-facing Carbon Analytics REST API (v1.5, hosted at api.greenly.earth) historically built by Offspend, which banks and fintechs use to enrich bank-card transactions with per-purchase CO2 emissions, classify spend into purchase categories, surface lower-carbon alternatives, and book offset volumes against vetted projects —
   sandbox and production environments are available with API-key authentication on request to contact@greenly.earth.
@@ -356,13 +371,13 @@ modified: '2026-05-25'
 name: Greenly
 nav: Providers
 network: true
-overview: 'Greenly publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alternatives API, Live API, Offset Projects API, and 4 more. Tagged areas include Carbon Accounting, Carbon Footprint, Carbon Analytics, Greenhouse Gas, and GHG Protocol.
+overview: 'Greenly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Alternatives API, Live API, Offset Projects API, and 4 more. Tagged areas include Carbon Accounting, Carbon Footprint, Carbon Analytics, Greenhouse Gas, and GHG Protocol.
 
 
   The Greenly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Greenly''s developer surface includes authentication, developer portal, pricing, documentation, support, engineering blog, tooling, and 46 more developer resources.'
+  Greenly''s developer surface includes authentication, developer portal, pricing, documentation, support, engineering blog, tooling, and 47 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -379,20 +394,37 @@ rules:
   slug: greenly-earth-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 13.2
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.06
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 49.6
-    developer_ergonomics: 35.7
+    contract_quality: 59.3
+    developer_ergonomics: 34.9
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -403,7 +435,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 33.9
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -416,9 +448,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -426,11 +458,11 @@ score:
 screenshot: https://apis.io/screenshots/greenly-earth/greenly-earth-2026-06-20T182359.png
 security:
 - kind: authentication
-  name: Greenly Earth Authentication
+  name: Greenly Authentication
   slug: greenly-earth-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Greenly Earth Domain Security
+  name: Greenly Domain Security
   slug: greenly-earth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: greenly-earth

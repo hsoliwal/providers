@@ -15,37 +15,47 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 41
+- acting_count: 32
   human_in_the_loop: 2
   name: Athenian Agentic Access
   operation_count: 79
   slug: athenian-agentic-access
-  summary_line: 79 operations · 41 acting · 2 human-in-the-loop
+  summary_line: 79 operations · 32 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.athenian.co/v1
@@ -176,7 +186,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/athenian/capabilities/athenian-capability-edges.yml
-  title: ''
+  title: Athenian Business Capability Map
   type: CapabilityMap
   url: capabilities/athenian-capability-edges.yml
 - group: other
@@ -189,7 +199,7 @@ common:
   type: IssueTracker
   url: https://github.com/athenianco/athenian-api-open/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/athenianco/athenian-api-open/blob/master/LICENSE
 - group: agent
@@ -239,6 +249,11 @@ common:
   title: ''
   type: Website
   url: https://athenian.com
+- group: commercial
+  href: https://artifacts.apis.io/athenian/data-license/athenian-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/athenian-data-license.yml
 created: '2026-07-17'
 description: 'Athenian was a full-cycle software-development analytics platform founded in 2019 by Eiso Kant, with a seed round led by Point Nine. It integrated GitHub, JIRA, and CI/CD tooling to give engineering leaders end-to-end visibility into their delivery pipeline — lead time, cycle time, deployment frequency, PR review dynamics, and goal alignment — deliberately measuring teams and events rather than ranking individuals. The company has since wound down: athenian.com and athenian.co now redirect to github.com/athenianco and the production API host api.athenian.co no longer resolves. However, the OpenAPI specification (athenianco/api-spec, 79 operations, 218 schemas) and the open-source API implementation (athenian-api-open, MIT) remain publicly published on GitHub, which is why this profile is enriched from the real, still-available API contract.'
 image: https://avatars.githubusercontent.com/u/58329504?v=4
@@ -247,13 +262,13 @@ modified: '2026-07-18'
 name: Athenian
 nav: Providers
 network: true
-overview: 'Athenian publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Align API, Events API, Filter API, and 12 more. Tagged areas include Company, Engineering Intelligence, Software Development Analytics, Developer Productivity, and DevOps.
+overview: 'Athenian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Align API, Events API, Filter API, and 12 more. Tagged areas include Company, Engineering Intelligence, Software Development Analytics, Developer Productivity, and DevOps.
 
 
   The Athenian catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Athenian''s developer surface includes authentication and 13 more developer resources.'
+  Athenian''s developer surface includes authentication and 14 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -272,7 +287,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,6 +302,9 @@ score:
     discoverability: 0.0
     operational_transparency: 0.0
   lifecycle: defunct
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 0.0
   provenance:
     agentic_access: derived
@@ -303,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

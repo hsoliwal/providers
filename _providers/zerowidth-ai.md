@@ -18,34 +18,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Zerowidth Ai Agentic Access
+  name: zerowidth-ai Agentic Access
   operation_count: 26
   slug: zerowidth-ai-agentic-access
   summary_line: 26 operations · 12 acting
@@ -58,6 +68,7 @@ apis:
   slug: zerowidth-ai-caliper-api
 - baseURL: https://api.zerowidth.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Flows API from zerowidth-ai — 5 operation(s) for flows.
   name: zerowidth-ai Flows API
   slug: zerowidth-ai-flows-api
@@ -81,7 +92,7 @@ apis:
   description: The Tasks API from zerowidth-ai — 3 operation(s) for tasks.
   name: zerowidth-ai Tasks API
   slug: zerowidth-ai-tasks-api
-artifact_total: 25
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/zerowidth-ai/agentic-access/zerowidth-ai-agentic-access.yml
@@ -198,6 +209,40 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://zerowidth.ai/for/developers
+- group: commercial
+  href: https://artifacts.apis.io/zerowidth-ai/terms/zerowidth-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zerowidth-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zerowidth-ai/privacy/zerowidth-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zerowidth-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zerowidth-ai/compliance/zerowidth-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zerowidth-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zerowidth-ai/eligibility/zerowidth-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zerowidth-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zerowidth-ai/ai-preferences/zerowidth-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zerowidth-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zerowidth-ai/data-license/zerowidth-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zerowidth-ai-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zerowidth-ai/zerowidth-mcp
 created: '2026-10-29'
 description: ZeroWidth helps businesses discover where AI can add value, builds custom software to implement those AI solutions, and provides measurement tools to verify impact. Their platform offers a suite of AI‑enabled services, from data pipelines to model deployment, enabling teams to integrate intelligence into existing workflows and track outcomes against business goals.
 image: https://zerowidth.ai/opengraph-image.jpg?opengraph-image.0zq.x6kfs~.1r.jpg
@@ -252,15 +297,15 @@ overview: 'zerowidth-ai is listed with 6 APIs on the [APIs.io](https://apis.io/)
   The zerowidth-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  zerowidth-ai''s developer surface includes pricing, support, getting-started guide, and 22 more developer resources.'
+  zerowidth-ai''s developer surface includes pricing, support, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Zerowidth Ai Plans Pricing
+- name: zerowidth-ai Plans Pricing
   plan_count: 0
   slug: zerowidth-ai-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Zerowidth Ai Rate Limits
+  name: zerowidth-ai Rate Limits
   slug: zerowidth-ai-rate-limits
 rules:
 - authorship: generated
@@ -275,36 +320,48 @@ rules:
     info: 1
     warn: 2
   slug: zerowidth-ai-rules
-scopes:
-- name: Zerowidth Ai Scopes
-  scope_count: 0
-  slug: zerowidth-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 15.1
+      score: 26.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: -0.1
   facets:
-    access_clarity: 19.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 25.6
-    developer_ergonomics: 20.2
-    discoverability: 80.0
-    operational_transparency: 21.1
+    contract_quality: 29.4
+    developer_ergonomics: 29.5
+    discoverability: 90.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.1
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,21 +376,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/zerowidth-ai/zerowidth-ai-2026-11-03T150523.png
 security:
 - kind: authentication
-  name: Zerowidth Ai Authentication
+  name: zerowidth-ai Authentication
   slug: zerowidth-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Zerowidth Ai Domain Security
+  name: zerowidth-ai Domain Security
   slug: zerowidth-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: zerowidth-ai

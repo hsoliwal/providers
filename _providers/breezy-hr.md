@@ -16,48 +16,63 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 22.6
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
-- baseURL: https://api.breezy.hr
-  baseurl_source: spec
-  description: Breezy HR provides a hiring software API documented at the Guides page.
-  name: Breezy HR API
-  slug: breezy-hr-api
 - baseURL: https://api.breezy.hr
   baseurl_source: declared
   description: The Breezy HR API API from Breezy HR — 1 operation(s) for breezy hr api.
   name: Breezy HR Breezy HR API
+  phrasing_intents:
+  - id: get_v3_v3id
+    intent: Get a company's details
+    question: How do I look up a company's details by its v3 ID?
+  phrasing_ops: 1
   slug: breezy-hr-breezy-hr-api-api
 - baseURL: https://api.breezy.hr
   baseurl_source: declared
   description: The Sign In API from Breezy HR — 1 operation(s) for sign in.
   name: Breezy HR Sign In API
+  phrasing_intents:
+  - id: post_v3_signin
+    intent: Sign in to Breezy HR
+    question: How do I authenticate to the Breezy HR API?
+  phrasing_ops: 1
   slug: breezy-hr-sign-in-api
-artifact_total: 12
+artifact_total: 11
 asyncapis:
 - description: ''
   name: Breezy Hr Webhooks
@@ -177,6 +192,26 @@ common:
   title: ''
   type: Website
   url: https://breezy.hr
+- group: commercial
+  href: https://artifacts.apis.io/breezy-hr/terms/breezy-hr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/breezy-hr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/breezy-hr/eligibility/breezy-hr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/breezy-hr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/breezy-hr/ai-preferences/breezy-hr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/breezy-hr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/breezy-hr/data-license/breezy-hr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/breezy-hr-data-license.yml
 coverage:
   checked: '2026-10-15'
   detail: Guides page returns 403, preventing access to API documentation.
@@ -190,7 +225,7 @@ description: Breezy HR provides modern hiring software and an applicant tracking
 finops:
 - has_sources: true
   method: derived
-  name: Breezy Hr Finops
+  name: Breezy HR Finops
   primary_unit: seat
   service_category: ''
   slug: breezy-hr-finops
@@ -201,24 +236,24 @@ modified: '2026-10-14'
 name: Breezy HR
 nav: Providers
 network: true
-overview: 'Breezy HR is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Breezy HR API, Sign In API, and 1 more. Tagged areas include Hiring, Applicant Tracking, Recruiting, Software-as-a-Service, and Human Resources.
+overview: 'Breezy HR is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Breezy HR API and Sign In API. Tagged areas include Hiring, Applicant Tracking, Recruiting, Software-as-a-Service, and Human Resources.
 
 
   The Breezy HR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Breezy HR''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, getting-started guide, and 18 more developer resources.'
+  Breezy HR''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Breezy Hr Plans Pricing
+- name: Breezy HR Plans Pricing
   plan_count: 3
   slug: breezy-hr-plans-pricing
-- name: Breezy Hr Price Estimates
+- name: Breezy HR Price Estimates
   plan_count: 0
   slug: breezy-hr-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Breezy Hr Rate Limits
+  name: Breezy HR Rate Limits
   slug: breezy-hr-rate-limits
 rules:
 - authorship: generated
@@ -235,23 +270,40 @@ rules:
   slug: breezy-hr-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 18.8
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.42
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 62.5
+    artifact_dirs: 30
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.1
   facets:
-    access_clarity: 73.7
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 19.8
-    developer_ergonomics: 26.2
-    discoverability: 70.5
-    operational_transparency: 55.3
-  previous_composite: 52.1
+    contract_quality: 21.1
+    developer_ergonomics: 34.9
+    discoverability: 85.7
+    operational_transparency: 50.0
+  previous_composite: 50.3
   provenance:
     conformance: first-party
     contracts:
@@ -269,25 +321,25 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/breezy-hr/breezy-hr-2026-11-03T122545.png
 security:
 - kind: authentication
-  name: Breezy Hr Authentication
+  name: Breezy HR Authentication
   slug: breezy-hr-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Breezy Hr Domain Security
+  name: Breezy HR Domain Security
   slug: breezy-hr-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Breezy Hr Trust Center
+  name: Breezy HR Trust Center
   slug: breezy-hr-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: breezy-hr

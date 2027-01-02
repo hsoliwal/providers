@@ -18,37 +18,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 357
-  human_in_the_loop: 7
+- acting_count: 356
+  human_in_the_loop: 6
   name: Cohesity Agentic Access
   operation_count: 687
   slug: cohesity-agentic-access
-  summary_line: 687 operations · 357 acting · 7 human-in-the-loop
+  summary_line: 687 operations · 356 acting · 6 human-in-the-loop
 api_count: 6
 apis:
 - baseURL: https://helios.cohesity.com/irisservices/api/v1/public/
@@ -2009,7 +2019,7 @@ common:
   url: finops/cohesity-finops.yml
 - group: other
   href: https://artifacts.apis.io/cohesity/capabilities/cohesity-capability-edges.yml
-  title: ''
+  title: Cohesity Business Capability Map
   type: CapabilityMap
   url: capabilities/cohesity-capability-edges.yml
 - group: other
@@ -2078,6 +2088,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cohesity.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cohesity.com/marketplace/
 - group: agent
   title: ''
   type: LlmsText
@@ -2116,22 +2130,22 @@ common:
   url: https://www.postman.com/cohesity/
 - group: docs
   href: https://artifacts.apis.io/cohesity/openapi/_original/cohesity-cluster-v1-openapi.yml
-  title: ''
+  title: Cohesity REST API v1
   type: OpenAPI
   url: openapi/_original/cohesity-cluster-v1-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/cohesity/openapi/_original/cohesity-cluster-v2-openapi.yml
-  title: ''
+  title: Cohesity REST API v2
   type: OpenAPI
   url: openapi/_original/cohesity-cluster-v2-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/cohesity/openapi/_original/cohesity-helios-reporting-openapi.yml
-  title: ''
+  title: Helios Reporting API
   type: OpenAPI
   url: openapi/_original/cohesity-helios-reporting-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/cohesity/openapi/_original/cohesity-site-continuity-openapi.yml
-  title: ''
+  title: Site Continuity API
   type: OpenAPI
   url: openapi/_original/cohesity-site-continuity-openapi.yml
 - group: build
@@ -2246,6 +2260,30 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cohesity-rate-limits.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Recoverability-Evidence-Report
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Protection-Inventory
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Protection-Coverage-Audit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Fleet-Health
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Data-Protect-Health-Dashboard
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohesity/Cohesity-Chargeback-Report
 created: '2025-03-01'
 description: Cohesity is a data security and management company providing backup, disaster recovery, archive, and cyber resilience capabilities across on-premises, cloud, and SaaS workloads. Following the merger with Veritas, the combined company protects enterprise data while powering automation, orchestration, and AI- driven recovery. The Cohesity developer surface centers on the Cohesity REST API, exposed both per-cluster (DataProtect/cluster API) and via the Helios global control plane, with versioned v1 and v2 endpoints, API-key authentication, and SDKs for Python, PowerShell, Ansible, Terraform, and ServiceNow.
 finops:
@@ -2266,18 +2304,18 @@ modified: '2026-09-16'
 name: Cohesity
 nav: Providers
 network: true
-overview: 'Cohesity publishes 91 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Analytics API, Antivirus Service Group API, and 88 more. Tagged areas include Automation, Backup, Cyber Resilience, Data Management, and Data Protection.
+overview: 'Cohesity publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Alerts API, Analytics API, Antivirus Service Group API, and 88 more. Tagged areas include Automation, Backup, Cyber Resilience, Data Management, and Data Protection.
 
 
   The Cohesity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cohesity''s developer surface includes authentication, developer portal, API reference, GitHub presence, documentation, support, engineering blog, and 46 more developer resources.'
+  Cohesity''s developer surface includes authentication, developer portal, API reference, GitHub presence, documentation, support, engineering blog, and 53 more developer resources.'
 plans:
 - name: Cohesity Plans Pricing
   plan_count: 2
   slug: cohesity-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Cohesity Rate Limits
@@ -2301,29 +2339,46 @@ scopes:
   slug: cohesity-scopes
   summary_line: 6 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 70.1
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.06
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 50.4
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 76.7
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.1
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2339,9 +2394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2382,7 +2437,7 @@ tags:
 - Data Management
 - Data Protection
 - Data Security
-- DataProtect
+- Data Protect
 - Disaster Recovery
 - Helios
 - Orchestration

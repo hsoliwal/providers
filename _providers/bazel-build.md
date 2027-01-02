@@ -10,37 +10,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bazel Build Agentic Access
+  name: Bazel Agentic Access
   operation_count: 5
   slug: bazel-build-agentic-access
   summary_line: 5 operations
@@ -65,6 +75,7 @@ apis:
   slug: bazel-build-modules-api
 - baseURL: https://bcr.bazel.build
   baseurl_source: declared
+  conformant_ops: 1
   description: Registry-wide metadata
   name: Bazel Registry API
   slug: bazel-build-registry-api
@@ -82,7 +93,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bazel-build/capabilities/bazel-build-capability-edges.yml
-  title: ''
+  title: Bazel Business Capability Map
   type: CapabilityMap
   url: capabilities/bazel-build-capability-edges.yml
 - group: company
@@ -196,87 +207,87 @@ common:
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/bazel
 - group: build
-  title: ''
+  title: Bazelisk (Bazel version launcher)
   type: Tools
   url: https://github.com/bazelbuild/bazelisk
 - group: build
-  title: ''
+  title: Buildifier, Buildozer, Unused_deps formatters
   type: Tools
   url: https://github.com/bazelbuild/buildtools
 - group: build
-  title: ''
+  title: Gazelle BUILD file generator
   type: Tools
   url: https://github.com/bazelbuild/bazel-gazelle
 - group: build
-  title: ''
+  title: rules_java
   type: SDKs
   url: https://github.com/bazelbuild/rules_java
 - group: build
-  title: ''
+  title: rules_cc
   type: SDKs
   url: https://github.com/bazelbuild/rules_cc
 - group: build
-  title: ''
+  title: rules_python
   type: SDKs
   url: https://github.com/bazelbuild/rules_python
 - group: build
-  title: ''
+  title: rules_go
   type: SDKs
   url: https://github.com/bazelbuild/rules_go
 - group: build
-  title: ''
+  title: rules_rust
   type: SDKs
   url: https://github.com/bazelbuild/rules_rust
 - group: build
-  title: ''
+  title: rules_swift
   type: SDKs
   url: https://github.com/bazelbuild/rules_swift
 - group: build
-  title: ''
+  title: rules_apple
   type: SDKs
   url: https://github.com/bazelbuild/rules_apple
 - group: build
-  title: ''
+  title: rules_kotlin
   type: SDKs
   url: https://github.com/bazelbuild/rules_kotlin
 - group: build
-  title: ''
+  title: rules_scala
   type: SDKs
   url: https://github.com/bazelbuild/rules_scala
 - group: build
-  title: ''
+  title: rules_nodejs
   type: SDKs
   url: https://github.com/bazelbuild/rules_nodejs
 - group: build
-  title: ''
+  title: rules_docker
   type: SDKs
   url: https://github.com/bazelbuild/rules_docker
 - group: build
-  title: ''
+  title: rules_oci
   type: SDKs
   url: https://github.com/bazelbuild/rules_oci
 - group: build
-  title: ''
+  title: rules_proto
   type: SDKs
   url: https://github.com/bazelbuild/rules_proto
 - group: build
-  title: ''
+  title: rules_pkg
   type: SDKs
   url: https://github.com/bazelbuild/rules_pkg
 - group: build
-  title: ''
+  title: bazel-skylib (common Starlark functions)
   type: SDKs
   url: https://github.com/bazelbuild/bazel-skylib
 - group: build
-  title: ''
+  title: IntelliJ / CLion / Android Studio plugin
   type: Plugins
   url: https://github.com/bazelbuild/intellij
 - group: build
-  title: ''
+  title: VS Code Bazel extension
   type: Plugins
   url: https://github.com/bazelbuild/vscode-bazel
 - group: build
-  title: ''
+  title: Bazel examples repository
   type: CodeExamples
   url: https://github.com/bazelbuild/examples
 - group: design
@@ -295,9 +306,27 @@ common:
   type: SpectralRules
   url: rules/bazel-build-rules.yml
 - group: commercial
-  title: ''
+  title: Apache License 2.0
   type: License
   url: https://github.com/bazelbuild/bazel/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/bazel-build/terms/bazel-build-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bazel-build-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bazel-build/data-license/bazel-build-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bazel-build-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bazel.build/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bazel.build/.well-known/skills/index.json
 created: '2026-05-25'
 description: Bazel is a fast, scalable, multi-language and extensible build tool open-sourced by Google. It supports software projects of any size across Java, C++, Go, Python, Rust, Swift, Kotlin, Scala, Android, iOS, and many other languages and platforms. Bazel uses a hermetic, sandboxed execution model with content-addressable caching, parallel builds, and remote execution. The project ships the `bazel` CLI, the Starlark extension language for build rules, the MODULE.bazel external-dependency system (Bzlmod), and the Bazel Central Registry — a public HTTP index registry that hosts community-maintained Bazel modules.
 examples:
@@ -357,13 +386,13 @@ modified: '2026-05-25'
 name: Bazel
 nav: Providers
 network: true
-overview: 'Bazel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Modules API, Registry API, and 4 more. Tagged areas include Build Systems, Build Tools, Bzlmod, CI/CD, and Developer Tools.
+overview: 'Bazel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Modules API, Registry API, and 4 more. Tagged areas include Build Systems, Build Tools, Bzlmod, CI/CD, and Developer Tools.
 
 
   The Bazel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 46 more developer resources.'
+  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 50 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -391,23 +420,34 @@ rules:
   slug: bazel-build-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 15.1
+      score: 17.2
+      weight: 0.15
+    base: 48.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 28.6
+    access_clarity: 30.4
     contract_governance: 27.3
-    contract_quality: 62.3
-    developer_ergonomics: 61.9
-    discoverability: 60.0
-    operational_transparency: 23.7
-  previous_composite: 46.0
+    contract_quality: 67.9
+    developer_ergonomics: 66.7
+    discoverability: 66.7
+    operational_transparency: 19.0
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     contracts:
@@ -421,9 +461,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -432,7 +472,7 @@ score:
 screenshot: https://apis.io/screenshots/bazel-build/bazel-build-2026-06-20T173055.png
 security:
 - kind: domain-security
-  name: Bazel Build Domain Security
+  name: Bazel Domain Security
   slug: bazel-build-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bazel-build

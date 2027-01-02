@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 2
@@ -49,7 +59,7 @@ agentic_access:
   operation_count: 101
   slug: roku-agentic-access
   summary_line: 101 operations · 39 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 27
 apis:
 - description: BrightScript is Roku's scripting language used to build apps for the Roku platform. The SDK provides a comprehensive component library with over 100 built-in objects covering UI, networking, media pla
   name: Roku BrightScript SDK
@@ -165,16 +175,16 @@ apis:
   name: Roku Validation API
   slug: roku-validation-api
 - baseURL: https://api.cloud.roku.dev
-  baseurl_source: spec
-  description: The Async API API from Roku — 3 operation(s) for async api.
+  baseurl_source: declared
+  description: The Async API API from Roku, for async api.
   name: Roku Async API
   slug: roku-async-api-api
 - baseURL: https://api.cloud.roku.dev
-  baseurl_source: spec
-  description: The Service Accounts API from Roku — 1 operation(s) for service accounts.
+  baseurl_source: declared
+  description: The Service Accounts API from Roku, for service accounts.
   name: Roku Service Accounts API
   slug: roku-service-accounts-api
-artifact_total: 206
+artifact_total: 245
 collections:
 - collection_type: open
   name: Roku External Control Protocol (ECP) Apps API
@@ -240,6 +250,103 @@ collections:
   name: Roku External Control Protocol (ECP) Apps Validation API
   slug: open-roku-validation-api
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.roku.com
+- group: design
+  href: https://artifacts.apis.io/roku/rules/roku-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/roku-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/roku/rules/roku-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/roku-rules.yml
+- group: design
+  href: https://artifacts.apis.io/roku/rules/roku-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/roku-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/roku/json-ld/roku-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/roku-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/roku/vocabulary/roku-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/roku-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/roku/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/roku/data-model/roku-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/roku-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/roku/errors/roku-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/roku-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/roku/conformance/roku-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/roku-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/roku/llms/roku-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/roku-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/roku/well-known/roku-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/roku-security.txt
+- group: agent
+  href: https://artifacts.apis.io/roku/well-known/roku-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/roku-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/roku/hosts/roku-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/roku-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/roku/integrations/roku-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/roku-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/roku/vendors/roku-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/roku-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/roku/packages/roku-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/roku-packages.yml
+- group: build
+  href: https://artifacts.apis.io/roku/packages/roku-packages.yml
+  title: ''
+  type: Packages
+  url: packages/roku-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://my.roku.com/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.roku.com/about/security
 - group: commercial
   href: https://artifacts.apis.io/roku/plans/roku-plans-pricing.yml
   title: ''
@@ -307,14 +414,6 @@ common:
   title: ''
   type: Courses
   url: https://developer.roku.com/en-gb/videos/courses
-- group: build
-  title: ''
-  type: SDKs
-  url: https://developer.roku.com/en-gb/docs/developer-program/dev-tools/dev-tools-overview.md
-- group: operate
-  title: ''
-  type: Support
-  url: https://developer.roku.com/en-gb/support
 - group: company
   title: ''
   type: Blog
@@ -395,12 +494,13 @@ common:
   url: vocabulary/roku-vocabulary.yaml
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://developer.roku.com/en-gb/docs/developer-program/agreements/registered-developer-agreement.md
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://docs.roku.com/published/userprivacypolicy/en/us
+- group: other
+  href: https://artifacts.apis.io/roku/privacy/roku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roku-privacy-policy.yml
 created: '2026-05-04'
 description: Roku is the leading TV streaming platform in the U.S., Canada, and Mexico, offering a comprehensive operating system that powers smart TVs, streaming players, and audio devices. Roku provides a robust developer program for building channel apps, monetizing through Roku Pay, integrating analytics, and controlling devices via the External Control Protocol. The platform supports both BrightScript and SceneGraph frameworks for app development, and the Nabu Cloud developer cloud for managing remote test devices and channel builds.
 examples:
@@ -643,6 +743,108 @@ json_schemas:
 - name: UpdateBillCycleRequest
   property_count: 5
   slug: pay-web-services-update-bill-cycle-request
+- name: Body_serviceaccounts-login_token
+  property_count: 3
+  slug: roku-body-serviceaccounts-login-token
+- name: BuildOut
+  property_count: 8
+  slug: roku-build-out
+- name: DeviceCreate
+  property_count: 6
+  slug: roku-device-create
+- name: DeviceHistoryOut
+  property_count: 17
+  slug: roku-device-history-out
+- name: DeviceOut
+  property_count: 14
+  slug: roku-device-out
+- name: DeviceStart
+  property_count: 7
+  slug: roku-device-start
+- name: DeviceUpdate
+  property_count: 5
+  slug: roku-device-update
+- name: GroupAddMember
+  property_count: 2
+  slug: roku-group-add-member
+- name: GroupCreate
+  property_count: 1
+  slug: roku-group-create
+- name: GroupMemberOut
+  property_count: 6
+  slug: roku-group-member-out
+- name: GroupOut
+  property_count: 2
+  slug: roku-group-out
+- name: GroupRoleOut
+  property_count: 3
+  slug: roku-group-role-out
+- name: GroupUpdate
+  property_count: 1
+  slug: roku-group-update
+- name: OIDCTokenResponseModel
+  property_count: 6
+  slug: roku-oidctoken-response-model
+- name: OrganisationMemberOut
+  property_count: 4
+  slug: roku-organisation-member-out
+- name: OrganisationOut
+  property_count: 11
+  slug: roku-organisation-out
+- name: OrganisationRegionOut
+  property_count: 5
+  slug: roku-organisation-region-out
+- name: OrganisationRoleOut
+  property_count: 3
+  slug: roku-organisation-role-out
+- name: PersonalAccessTokenCreate
+  property_count: 4
+  slug: roku-personal-access-token-create
+- name: PersonalAccessTokenCreated
+  property_count: 2
+  slug: roku-personal-access-token-created
+- name: PersonalAccessTokenOut
+  property_count: 10
+  slug: roku-personal-access-token-out
+- name: PersonalAccessTokenRefresh
+  property_count: 1
+  slug: roku-personal-access-token-refresh
+- name: ProjectCreate
+  property_count: 8
+  slug: roku-project-create
+- name: ProjectGroupOut
+  property_count: 4
+  slug: roku-project-group-out
+- name: ProjectMemberAdd
+  property_count: 2
+  slug: roku-project-member-add
+- name: ProjectMemberOut
+  property_count: 4
+  slug: roku-project-member-out
+- name: ProjectOut
+  property_count: 13
+  slug: roku-project-out
+- name: ProjectRoleOut
+  property_count: 3
+  slug: roku-project-role-out
+- name: ProjectUpdate
+  property_count: 8
+  slug: roku-project-update
+- name: ScopeOut
+  property_count: 3
+  slug: roku-scope-out
+- name: SnapshotCreate
+  property_count: 6
+  slug: roku-snapshot-create
+- name: SnapshotOut
+  property_count: 10
+  slug: roku-snapshot-out
+- name: SnapshotUpdate
+  property_count: 3
+  slug: roku-snapshot-update
+- name: UserOut
+  property_count: 4
+  slug: roku-user-out
 - name: Search Feed
   property_count: 5
   slug: search-feed
@@ -822,6 +1024,10 @@ json_structures:
   property_count: 5
   slug: roku-search-feed-structure
 jsonld:
+- class_count: 60
+  name: Roku Context
+  property_count: 160
+  slug: roku-context
 - class_count: 5
   name: Roku External Control Protocol Context
   property_count: 53
@@ -843,18 +1049,18 @@ modified: '2026-10-06'
 name: Roku
 nav: Providers
 network: true
-overview: 'Roku publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Billing API, Builds API, and 24 more. Tagged areas include Streaming, Television, Media, Entertainment, and Connected TV.
+overview: 'Roku is listed with 27 APIs on the [APIs.io](https://apis.io/) network, including Apps API, Billing API, Builds API, and 24 more. Tagged areas include Streaming, Television, Media, Entertainment, and Connected TV.
 
 
-  The Roku catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Roku catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Roku''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, tooling, code examples, and 31 more developer resources.'
+  Roku''s developer surface includes support, signup flow, engineering blog, authentication, documentation, getting-started guide, tooling, and 49 more developer resources.'
 plans:
 - name: Roku Plans Pricing
   plan_count: 1
   slug: roku-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Roku Rate Limits
@@ -872,6 +1078,18 @@ rules:
     warn: 3
   slug: roku-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Roku API Rules
+  rule_count: 57
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 3
+    warn: 11
+  slug: roku-rules
+- authorship: generated
   effective_rule_count: 73
   extends:
   - spectral:oas
@@ -884,39 +1102,59 @@ rules:
     warn: 17
   slug: roku-spectral-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.46
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 62.0
+    artifact_dirs: 33
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
-    access_clarity: 15.8
-    contract_governance: 27.3
-    contract_quality: 47.0
-    developer_ergonomics: 59.5
-    discoverability: 51.8
-    operational_transparency: 18.4
-  previous_composite: 38.7
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 55.5
+    developer_ergonomics: 59.9
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 11
-      marker_coverage: 47.8
-      total: 23
+      marker_coverage: 45.8
+      total: 24
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -935,6 +1173,14 @@ security:
   name: Roku Vulnerability Disclosure
   slug: roku-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: roku-create-group-with-members
+  slug: roku-create-group-with-members
+- name: roku-create-project-with-members
+  slug: roku-create-project-with-members
+- name: roku-launch-app
+  slug: roku-launch-app
 slug: roku
 tags:
 - Streaming

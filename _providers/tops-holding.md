@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 17
 common:
@@ -50,43 +60,43 @@ common:
   type: DomainSecurity
   url: security/tops-holding-domain-security.yml
 - group: company
-  title: ''
+  title: Tops Friendly Markets Website
   type: Website
   url: https://www.topsmarkets.com
 - group: other
-  title: ''
+  title: Tops Mobile App
   type: MobileApp
   url: https://www.topsmarkets.com/MobileApp
 - group: other
-  title: ''
+  title: BonusPlus Loyalty Program
   type: LoyaltyProgram
   url: https://www.topsmarkets.com/BonusPlus
 - group: other
-  title: ''
+  title: Online Grocery Shopping
   type: ECommerce
   url: https://www.topsmarkets.com/ShopOnline
 - group: other
-  title: ''
+  title: Weekly Ad
   type: WeeklyAd
   url: https://www.topsmarkets.com/WeeklyAd
 - group: other
-  title: ''
+  title: Tops Pharmacy
   type: Pharmacy
   url: https://www.topsmarkets.com/Pharmacy
 - group: other
-  title: ''
+  title: Gift Cards
   type: GiftCards
   url: https://www.topsmarkets.com/GiftCards
 - group: other
-  title: ''
+  title: Northeast Grocery Inc
   type: ParentCompany
   url: https://www.northeastgrocery.com
 - group: start
-  title: ''
+  title: Northeast Shared Services
   type: VendorPortal
   url: https://www.northeastsharedservices.com
 - group: other
-  title: ''
+  title: Tops Friendly Markets Wikipedia
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Tops_Friendly_Markets
 created: '2026-03-24'
@@ -129,10 +139,21 @@ press:
 - date: ''
   title: Tops parent narrows net loss in second quarter
   url: https://rbj.net/2014/08/26/tops-parent-narrows-net-loss-in-second-quarter/
-random_paper: 16
+random_paper: 0
 score:
   band: minimal
-  composite: 3.9
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 5.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.18
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -140,12 +161,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -155,15 +176,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.9
+  previous_composite: 3.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,9 +194,9 @@ score:
 screenshot: https://apis.io/screenshots/tops-holding/tops-holding-2026-06-20T195456.png
 security:
 - kind: domain-security
-  name: Tops Holding Domain Security
+  name: Tops Friendly Markets Domain Security
   slug: tops-holding-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: tops-holding
 tags:
 - Grocery

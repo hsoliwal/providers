@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Leadsquared Agentic Access
+  name: LeadSquared Agentic Access
   operation_count: 4
   slug: leadsquared-agentic-access
   summary_line: 4 operations · 2 acting
@@ -58,11 +68,27 @@ apis:
   baseurl_source: declared
   description: Activity events on leads
   name: LeadSquared Activities API
+  phrasing_intents:
+  - id: postActivity
+    intent: Log an activity on a lead
+    question: How do I record a phone call or email on a lead?
+  phrasing_ops: 1
   slug: leadsquared-activities-api
 - baseURL: https://api.leadsquared.com
   baseurl_source: declared
   description: Lead create, get, and search
   name: LeadSquared Leads API
+  phrasing_intents:
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a new person to my CRM as a lead?
+  - id: getLeadById
+    intent: Get a lead by ID
+    question: How do I look up one lead by its ProspectID?
+  - id: quickSearchLeads
+    intent: Search leads by name or contact
+    question: Can I find leads by first name, last name or email?
+  phrasing_ops: 3
   slug: leadsquared-leads-api
 artifact_total: 19
 asyncapis:
@@ -82,7 +108,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/leadsquared/capabilities/leadsquared-capability-edges.yml
-  title: ''
+  title: LeadSquared Business Capability Map
   type: CapabilityMap
   url: capabilities/leadsquared-capability-edges.yml
 - group: agent
@@ -257,12 +283,42 @@ common:
   title: ''
   type: Security
   url: https://www.leadsquared.com/security/
+- group: commercial
+  href: https://artifacts.apis.io/leadsquared/terms/leadsquared-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadsquared-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadsquared/privacy/leadsquared-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadsquared-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadsquared/compliance/leadsquared-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/leadsquared-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/leadsquared/eligibility/leadsquared-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadsquared-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leadsquared/ai-preferences/leadsquared-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leadsquared-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadsquared/data-license/leadsquared-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadsquared-data-license.yml
 created: '2026-05-11'
 description: LeadSquared is a marketing automation and CRM platform that helps businesses capture, manage, nurture, and convert leads across sales, marketing, and service workflows. It offers Sales CRM, Service CRM, marketing automation, field force automation, and a no-code/low-code platform for building industry-specific customer experiences. The LeadSquared REST API provides access to core platform resources like leads, opportunities, activities, tasks, and users using API key authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Leadsquared Finops
+  name: LeadSquared Finops
   primary_unit: account
   service_category: ''
   slug: leadsquared-finops
@@ -273,21 +329,21 @@ modified: '2026-08-13'
 name: LeadSquared
 nav: Providers
 network: true
-overview: 'LeadSquared publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, Activities API, Leads API, and 1 more. Tagged areas include Marketing Automation, CRM, Sales Automation, Lead Management, and Customer Engagement.
+overview: 'LeadSquared publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including REST API, Activities API, Leads API, and 1 more. Tagged areas include Marketing Automation, CRM, Sales Automation, Lead Management, and Customer Engagement.
 
 
   The LeadSquared catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeadSquared''s developer surface includes authentication, documentation, pricing, signup flow, API reference, getting-started guide, support, and 32 more developer resources.'
+  LeadSquared''s developer surface includes authentication, documentation, pricing, signup flow, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Leadsquared Plans Pricing
+- name: LeadSquared Plans Pricing
   plan_count: 2
   slug: leadsquared-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 10
-  name: Leadsquared Rate Limits
+  name: LeadSquared Rate Limits
   slug: leadsquared-rate-limits
 rules:
 - authorship: generated
@@ -303,29 +359,46 @@ rules:
     warn: 1
   slug: leadsquared-rules
 score:
-  band: strong
-  composite: 55.5
+  band: exemplar
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.35
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 50.7
-    developer_ergonomics: 73.2
+    contract_quality: 55.6
+    developer_ergonomics: 76.2
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 55.5
+    operational_transparency: 78.6
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
@@ -340,9 +413,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -350,19 +423,19 @@ score:
 screenshot: https://apis.io/screenshots/leadsquared/leadsquared-2026-06-20T184350.png
 security:
 - kind: authentication
-  name: Leadsquared Authentication
+  name: LeadSquared Authentication
   slug: leadsquared-authentication
   summary_line: apiKey · 5 schemes
 - kind: domain-security
-  name: Leadsquared Domain Security
+  name: LeadSquared Domain Security
   slug: leadsquared-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Leadsquared Vulnerability Disclosure
+  name: LeadSquared Vulnerability Disclosure
   slug: leadsquared-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Leadsquared Trust Center
+  name: LeadSquared Trust Center
   slug: leadsquared-trust-center
   summary_line: ISO 27001:2022, GDPR
 skill_count: 2

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.newswhip.com/v1
@@ -78,6 +88,7 @@ apis:
   slug: newswhip-region-api
 - baseURL: https://api.newswhip.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from NewsWhip — 1 operation(s) for search.
   name: NewsWhip Search API
   slug: newswhip-search-api
@@ -280,12 +291,37 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/newswhip-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/newswhip/terms/newswhip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newswhip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newswhip/privacy/newswhip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newswhip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newswhip/eligibility/newswhip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newswhip-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newswhip/ai-preferences/newswhip-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newswhip-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/newswhip/data-license/newswhip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/newswhip-data-license.yml
 created: '2026-07-17'
 description: NewsWhip is a media intelligence and predictive analytics company whose API gives programmatic access to the world's largest human-engagement database — real-time and predicted social engagement metrics, aggregated statistics, publisher and regional rankings, and top influencers for hundreds of millions of articles and social posts it has tracked across the web, Facebook and Twitter since 2014. Developers query trending and predicted content, look up engagement for specific URLs, and surface the pages and accounts driving a story via a JSON HTTPS API documented on the NewsWhip Developer Hub. Added to the API Evangelist network as a portfolio company of 500 Global and enriched by the API Evangelist pipeline from NewsWhip's public developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Newswhip Finops
+  name: NewsWhip Finops
   primary_unit: ''
   service_category: ''
   slug: newswhip-finops
@@ -300,21 +336,21 @@ modified: '2026-10-06'
 name: NewsWhip
 nav: Providers
 network: true
-overview: 'NewsWhip publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, ArticlesByHrefs API, FbInfluencers API, and 7 more. Tagged areas include Company, Media Intelligence, Social Media Analytics, News, and Content Analytics.
+overview: 'NewsWhip publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Articles API, ArticlesByHrefs API, FbInfluencers API, and 7 more. Tagged areas include Company, Media Intelligence, Social Media Analytics, News, and Content Analytics.
 
 
   The NewsWhip catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NewsWhip''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 24 more developer resources.'
+  NewsWhip''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 29 more developer resources.'
 plans:
-- name: Newswhip Plans Pricing
+- name: NewsWhip Plans Pricing
   plan_count: 0
   slug: newswhip-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Newswhip Rate Limits
+  name: NewsWhip Rate Limits
   slug: newswhip-rate-limits
 rules:
 - authorship: generated
@@ -331,23 +367,40 @@ rules:
   slug: newswhip-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.7
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.2
   facets:
-    access_clarity: 32.9
+    access_clarity: 41.5
     contract_governance: 18.2
-    contract_quality: 44.1
-    developer_ergonomics: 58.9
+    contract_quality: 50.0
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 42.5
+    operational_transparency: 45.2
+  previous_composite: 47.5
   provenance:
     conformance: derived
     contracts:
@@ -362,9 +415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -372,11 +425,11 @@ score:
 screenshot: https://apis.io/screenshots/newswhip/newswhip-2026-08-07T185140.png
 security:
 - kind: authentication
-  name: Newswhip Authentication
+  name: NewsWhip Authentication
   slug: newswhip-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Newswhip Domain Security
+  name: NewsWhip Domain Security
   slug: newswhip-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

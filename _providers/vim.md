@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -59,46 +69,94 @@ apis:
   baseurl_source: declared
   description: Obtaining a Bearer service token to make API requests
   name: Vim Access Token Retrieval API
+  phrasing_intents:
+  - id: post-oauth-token
+    intent: Get an access token for the API
+    question: How do I authenticate my client to the Vim API?
+  phrasing_ops: 1
   slug: vim-access-token-retrieval-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: The Applications API from Vim — 2 operation(s) for applications.
   name: Vim Applications API
+  phrasing_intents:
+  - id: getApplicationOrganizations
+    intent: List organizations using an app
+    question: Which organizations are using my application?
+  - id: getApplicationUsersForOrganization
+    intent: List users of an app in an organization
+    question: Who are the users of my application within one organization?
+  phrasing_ops: 2
   slug: vim-applications-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: The Appointments API from Vim — 1 operation(s) for appointments.
   name: Vim Appointments API
+  phrasing_intents:
+  - id: getFutureAppointments
+    intent: Get future appointments for a clinic
+    question: What appointments are scheduled at a clinic over the next 10 days?
+  phrasing_ops: 1
   slug: vim-appointments-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: The Authentication API from Vim — 1 operation(s) for authentication.
   name: Vim Authentication API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Vim API?
+  phrasing_ops: 1
   slug: vim-authentication-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: The Chart Retrieval API from Vim — 1 operation(s) for chart retrieval.
   name: Vim Chart Retrieval API
+  phrasing_intents:
+  - id: getChartRetrievalDownloadURL
+    intent: Get a download URL for a chart retrieval request
+    question: How do I download the chart data for a chart retrieval request?
+  phrasing_ops: 1
   slug: vim-chart-retrieval-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: Retrieving patient care insights such as diagnosis gaps and care insights
   name: Vim Get Patient Care Insights API
+  phrasing_intents:
+  - id: post-insights-fetch
+    intent: Get care insights for a patient
+    question: How do I get care insights for a patient I already identified?
+  phrasing_ops: 1
   slug: vim-get-patient-care-insights-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: The Invitations API from Vim — 1 operation(s) for invitations.
   name: Vim Invitations API
+  phrasing_intents:
+  - id: postInvitations
+    intent: Invite users to access applications
+    question: How do I invite a new user to access my applications on Vim?
+  phrasing_ops: 1
   slug: vim-invitations-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: Sending feedback about the care insights
   name: Vim Patient Care Insights Feedback API
+  phrasing_intents:
+  - id: post-insights-feedback
+    intent: Send feedback about an insight
+    question: How do I give feedback on a patient insight?
+  phrasing_ops: 1
   slug: vim-patient-care-insights-feedback-api
 - baseURL: https://api.getvim.com/v1
   baseurl_source: declared
   description: Identify the patient based on personal information
   name: Vim Patient Identification API
+  phrasing_intents:
+  - id: post-patient-identify
+    intent: Identify an eligible patient
+    question: How do I check whether a patient is eligible for the service?
+  phrasing_ops: 1
   slug: vim-patient-identification-api
 artifact_total: 25
 asyncapis:
@@ -116,7 +174,7 @@ common:
   url: https://getvim.com/feed/
 - group: other
   href: https://artifacts.apis.io/vim/capabilities/vim-capability-edges.yml
-  title: ''
+  title: Vim Business Capability Map
   type: CapabilityMap
   url: capabilities/vim-capability-edges.yml
 - group: docs
@@ -332,6 +390,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getvim.com/legal/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/vim/terms/vim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vim/privacy/vim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vim/compliance/vim-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vim-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/vim/ai-preferences/vim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vim/data-license/vim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vim-data-license.yml
 created: '2026-07-24'
 description: Vim is a United States healthcare technology company (getvim.com) that operates a clinical workflow and point-of-care integration platform connecting health plans, provider organizations, and digital-health applications to physicians inside their existing electronic health records. Through the Vim Canvas developer platform and the VimOS.js JavaScript SDK, applications embed actionable clinical insights - diagnosis gaps, risk, quality, and social determinants of health - directly into supported ambulatory EHR workflows and can read and write EHR resources (Patient, Encounter, Orders, Referral, Claim) at the point of care. Vim also exposes a REST API at api.getvim.com/v1 for provisioning applications, organizations, invitations, appointment lookups, and chart retrieval, authenticated with OAuth 2.0 client credentials via an Auth0-backed authorization server (auth.getvim.com). Vim is HIPAA, SOC 2, and HITRUST certified. The platform is proprietary REST and SDK based; it is not
   an HL7 FHIR API and publishes no FHIR CapabilityStatement. The API is available only to application servers hosted within the United States.
@@ -349,18 +432,18 @@ modified: '2026-10-06'
 name: Vim
 nav: Providers
 network: true
-overview: 'Vim publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token Retrieval API, Applications API, Appointments API, and 7 more. Tagged areas include Healthcare, United States, Clinical AI, EHR Integration, and Point of Care.
+overview: 'Vim publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Access Token Retrieval API, Applications API, Appointments API, and 7 more. Tagged areas include Healthcare, United States, Clinical AI, EHR Integration, and Point of Care.
 
 
   The Vim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vim''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
+  Vim''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 46 more developer resources.'
 plans:
 - name: Vim Plans Pricing
   plan_count: 0
   slug: vim-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Vim Rate Limits
@@ -385,22 +468,39 @@ scopes:
   summary_line: 4 scopes · implicit/clientCredentials
 score:
   band: strong
-  composite: 62.9
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.93
+      facet: regulatory
+      mean: 12.1
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.88
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: -0.7
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 57.7
-    developer_ergonomics: 78.0
+    contract_quality: 57.9
+    developer_ergonomics: 76.2
     discoverability: 64.3
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -408,7 +508,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.2
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -428,9 +528,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

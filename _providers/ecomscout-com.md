@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Ecomscout Com Agentic Access
+  name: EcomScout Agentic Access
   operation_count: 72
   slug: ecomscout-com-agentic-access
   summary_line: 72 operations · 14 acting · 1 human-in-the-loop
@@ -96,8 +106,13 @@ apis:
   description: 'Merchant search, profile, compare, contacts. Subresources: traffic, products, apps, history, changes, contacts.'
   name: EcomScout Stores API
   slug: ecomscout-com-stores-api
-artifact_total: 24
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/ecomscout-com/capabilities/ecomscout-com-capability-edges.yml
+  title: EcomScout Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ecomscout-com-capability-edges.yml
 - group: auth
   title: ''
   type: Security
@@ -221,6 +236,14 @@ common:
   url: https://app.ecomscout.com/
 created: '2026-11-06'
 description: EcomScout provides a Shopify store database and analytics platform that tracks competitor revenue, discovers trending products, and offers tools, reports, and an API for e‑commerce intelligence. Founded in 2025, the service aggregates data from over 1 million stores, delivering insights to help merchants outsmart competition and optimize their Shopify stores.
+finops:
+- has_sources: true
+  method: derived
+  name: EcomScout Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ecomscout-com-finops
+  template: true
 image: https://ecomscout.com/opengraph-image?d2ca908f3e140500
 json_schemas:
 - name: AudienceDefinition
@@ -245,15 +268,15 @@ modified: '2026-11-06'
 name: EcomScout
 nav: Providers
 network: true
-overview: 'EcomScout publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Apps API, Audiences API, and 6 more. Tagged areas include Company, Shopify, Analytics, E-Commerce, and Data.
+overview: 'EcomScout publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analytics API, Apps API, Audiences API, and 6 more. Tagged areas include Company, Shopify, Analytics, E-Commerce, and Data.
 
 
   The EcomScout catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EcomScout''s developer surface includes authentication, documentation, API reference, pricing, and 22 more developer resources.'
+  EcomScout''s developer surface includes authentication, documentation, API reference, pricing, and 23 more developer resources.'
 plans:
-- name: Ecomscout Com Plans Pricing
+- name: EcomScout Plans Pricing
   plan_count: 3
   slug: ecomscout-com-plans-pricing
 random_paper: 22
@@ -272,21 +295,46 @@ rules:
   slug: ecomscout-com-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.61
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 53.5
-    developer_ergonomics: 39.9
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 63.2
+    developer_ergonomics: 29.7
+    discoverability: 83.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,24 +350,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ecomscout Com Authentication
+  name: EcomScout Authentication
   slug: ecomscout-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Ecomscout Com Domain Security
+  name: EcomScout Domain Security
   slug: ecomscout-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ecomscout Com Vulnerability Disclosure
+  name: EcomScout Vulnerability Disclosure
   slug: ecomscout-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

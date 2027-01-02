@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -198,7 +208,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/orum/capabilities/orum-capability-edges.yml
-  title: ''
+  title: Orum Business Capability Map
   type: CapabilityMap
   url: capabilities/orum-capability-edges.yml
 - group: company
@@ -345,14 +355,14 @@ modified: '2026-07-20'
 name: Orum
 nav: Providers
 network: true
-overview: 'Orum publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Balance API, Book Transfers API, and 14 more. Tagged areas include Company, Payments, Fintech, Banking, and Instant Payments.
+overview: 'Orum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authentication API, Balance API, Book Transfers API, and 14 more. Tagged areas include Company, Payments, Fintech, Banking, and Instant Payments.
 
 
   The Orum catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Orum''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, sandbox, and 22 more developer resources.'
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -373,23 +383,40 @@ scopes:
   summary_line: 29 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.5
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 20.4
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 58.0
-    developer_ergonomics: 63.7
+    contract_quality: 59.1
+    developer_ergonomics: 62.2
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 43.5
+    operational_transparency: 33.3
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,9 +432,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -421,7 +448,7 @@ security:
 - kind: domain-security
   name: Orum Domain Security
   slug: orum-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Orum Trust Center
   slug: orum-trust-center

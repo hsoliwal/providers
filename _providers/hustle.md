@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -56,51 +66,140 @@ apis:
   baseurl_source: declared
   description: The Access Token API from Hustle — 1 operation(s) for access token.
   name: Hustle Access Token API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How does my backend get an access token to read and write Hustle resources?
+  phrasing_ops: 1
   slug: hustle-access-token-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Agents API from Hustle — 2 operation(s) for agents.
   name: Hustle Agents API
+  phrasing_intents:
+  - id: getAgents
+    intent: List agents
+    question: Which agents are in my Hustle account?
+  - id: postAgents
+    intent: Invite an agent
+    question: How do I invite a new agent to Hustle?
+  - id: putAgentsById
+    intent: Update an agent
+    question: Can I change an existing agent's name?
+  phrasing_ops: 3
   slug: hustle-agents-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Custom Fields API from Hustle — 1 operation(s) for custom fields.
   name: Hustle Custom Fields API
+  phrasing_intents:
+  - id: getCustomFields
+    intent: List custom fields
+    question: What custom fields exist in my account?
+  - id: postCustomFields
+    intent: Create a custom field
+    question: How do I add a custom field to an organization?
+  phrasing_ops: 2
   slug: hustle-custom-fields-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Groups API from Hustle — 1 operation(s) for groups.
   name: Hustle Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List groups
+    question: Which groups exist in my organization?
+  - id: postGroups
+    intent: Create a group
+    question: How do I create a new group for my organization?
+  phrasing_ops: 2
   slug: hustle-groups-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Integrations API from Hustle — 1 operation(s) for integrations.
   name: Hustle Integrations API
+  phrasing_intents:
+  - id: patchIntegrations
+    intent: Update an integration
+    question: Can I change the settings of an existing integration?
+  - id: postIntegrations
+    intent: Create an integration
+    question: How do I connect a new integration to Hustle?
+  - id: getIntegrations
+    intent: List integrations
+    question: Which integrations are connected to my organization?
+  phrasing_ops: 3
   slug: hustle-integrations-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Leads API from Hustle — 1 operation(s) for leads.
   name: Hustle Leads API
+  phrasing_intents:
+  - id: getLeads
+    intent: Find a lead by phone number
+    question: How do I look up a lead by phone number?
+  - id: patchLeads
+    intent: Update leads with a JSON patch
+    question: How do I apply a JSON patch to a lead?
+  - id: postLeads
+    intent: Create or update a lead
+    question: How do I add a new lead to my organization?
+  phrasing_ops: 3
   slug: hustle-leads-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Messages API from Hustle — 1 operation(s) for message delivery status.
   name: Hustle Messages API
+  phrasing_intents:
+  - id: getMessagesById
+    intent: Check a message's delivery status
+    question: Has my message been delivered yet?
+  phrasing_ops: 1
   slug: hustle-messages-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Organizations API from Hustle — 1 operation(s) for organizations.
   name: Hustle Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: List organizations in my Hustle account
+    question: Which organizations are in my Hustle account?
+  phrasing_ops: 1
   slug: hustle-organizations-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Tags API from Hustle — 1 operation(s) for tags.
   name: Hustle Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List tags
+    question: What tags exist in my Hustle account?
+  - id: postTags
+    intent: Create a tag
+    question: How do I create a new tag for my organization?
+  phrasing_ops: 2
   slug: hustle-tags-api
 - baseURL: https://api.hustle.com/v3
   baseurl_source: declared
   description: The Webhooks API from Hustle — 3 operation(s) for webhooks.
   name: Hustle Webhooks API
+  phrasing_intents:
+  - id: getWebhookRegistrations
+    intent: List webhook registrations
+    question: Which webhooks are set up to receive events?
+  - id: postWebhookRegistrations
+    intent: Create a webhook registration
+    question: How do I start receiving webhook events for my account?
+  - id: putWebhookRegistrationsById
+    intent: Update a webhook registration
+    question: Can I change the URL a webhook sends to?
+  - id: deleteWebhookRegistrationsById
+    intent: Delete a webhook registration
+    question: How do I stop a webhook from receiving events?
+  - id: postWebhookRegistrationsMockEvent
+    intent: Send a mock webhook event
+    question: Can I test my webhook URL without waiting for a real event?
+  phrasing_ops: 5
   slug: hustle-webhooks-api
 artifact_total: 34
 asyncapis:
@@ -138,7 +237,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hustle/capabilities/hustle-capability-edges.yml
-  title: ''
+  title: Hustle Business Capability Map
   type: CapabilityMap
   url: capabilities/hustle-capability-edges.yml
 - group: agent
@@ -287,6 +386,26 @@ common:
   title: ''
   type: AcceptableUsePolicy
   url: https://hustle.com/acceptable-use-policy/
+- group: commercial
+  href: https://artifacts.apis.io/hustle/terms/hustle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hustle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/privacy/hustle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hustle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/compliance/hustle-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hustle-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/eligibility/hustle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hustle-eligibility.yml
 created: '2026-07-17'
 description: Hustle is an employee-owned text, video, and voice communications platform that lets organizations engage audiences at scale from a single interface. It combines broadcast texting, peer-to-peer 1:1 conversational texting, video messaging (Hustle Clips, Personalized Clips, and Hustle Stories), and an outbound dialer, and is used by nonprofits, educational institutions, commercial businesses, political campaigns, government agencies, and labor unions to reach people over the channels they already use. The Hustle Public API (v3) exposes a RESTful, OAuth2 client-credentials interface for managing agents, groups, leads, custom fields, tags, organizations, CRM integrations, message delivery status, and webhook registrations. Hustle was added to the API Evangelist network as a portfolio company of GV and Insight Partners and enriched from its public developer surface.
 finops:
@@ -303,13 +422,13 @@ modified: '2026-08-13'
 name: Hustle
 nav: Providers
 network: true
-overview: 'Hustle publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, Agents API, Custom Fields API, and 7 more. Tagged areas include Company, Enterprise, Messaging, SMS, and Peer-to-Peer Texting.
+overview: 'Hustle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Access Token API, Agents API, Custom Fields API, and 7 more. Tagged areas include Company, Enterprise, Messaging, SMS, and Peer-to-Peer Texting.
 
 
   The Hustle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hustle''s developer surface includes documentation, API reference, signup flow, pricing, changelog, getting-started guide, engineering blog, and 27 more developer resources.'
+  Hustle''s developer surface includes documentation, API reference, signup flow, pricing, changelog, getting-started guide, engineering blog, and 31 more developer resources.'
 plans:
 - name: Hustle Plans Pricing
   plan_count: 2
@@ -317,7 +436,7 @@ plans:
 - name: Hustle Price Estimates
   plan_count: 0
   slug: hustle-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Hustle Rate Limits
@@ -341,24 +460,41 @@ scopes:
   slug: hustle-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 67.3
+  band: strong
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 20.4
+      score: 28.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.52
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -0.8
   facets:
-    access_clarity: 82.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 56.6
-    developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 65.8
-  previous_composite: 66.1
+    contract_quality: 58.8
+    developer_ergonomics: 64.5
+    discoverability: 73.2
+    operational_transparency: 66.7
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -374,9 +510,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

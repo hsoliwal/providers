@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -157,7 +167,7 @@ common:
   url: finops/secure-code-warrior-finops.yml
 - group: other
   href: https://artifacts.apis.io/secure-code-warrior/capabilities/secure-code-warrior-capability-edges.yml
-  title: ''
+  title: Secure Code Warrior Business Capability Map
   type: CapabilityMap
   url: capabilities/secure-code-warrior-capability-edges.yml
 - group: agent
@@ -181,31 +191,31 @@ common:
   type: Authentication
   url: authentication/secure-code-warrior-authentication.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.securecodewarrior.com
 - group: docs
-  title: ''
+  title: Portal API Documentation
   type: Documentation
   url: https://portal-api.securecodewarrior.com/api/docs/v2/
 - group: docs
-  title: ''
+  title: Help Center API Section
   type: Documentation
   url: https://help.securecodewarrior.com/hc/en-us/sections/360006026452-API
 - group: docs
-  title: ''
+  title: Direct Linking API
   type: Documentation
   url: https://help.securecodewarrior.com/hc/en-us/articles/900005309583-Direct-Linking-API-Documentation
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/SecureCodeWarrior
 - group: build
-  title: ''
+  title: GitHub App
   type: GitHubApp
   url: https://github.com/marketplace/secure-code-warrior-for-github
 - group: start
-  title: ''
+  title: How to Enable API Access
   type: GettingStarted
   url: https://help.securecodewarrior.com/hc/en-us/articles/360036036512-How-to-enable-API-access
 - group: docs
@@ -238,6 +248,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/secure-code-warrior-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.securecodewarrior.com/product/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -246,6 +260,11 @@ common:
   title: ''
   type: Blog
   url: https://www.securecodewarrior.com/blog
+- group: other
+  href: https://artifacts.apis.io/secure-code-warrior/compliance/secure-code-warrior-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/secure-code-warrior-compliance.yml
 created: '2026-05-02'
 description: Secure Code Warrior is a developer-first security platform that provides security training, coaching, and assessments to help developers write secure code from the start. The platform offers over 50 programming language and framework combinations, covering OWASP Top 10 and CWE vulnerability categories through interactive challenges, assessments, tournaments, and guided learning courses. Secure Code Warrior exposes a REST API supporting user management, training progress reporting, assessment assignment and tracking, tournament management, metrics, and audit logging, with GitHub and CI/CD pipeline integrations for contextual in-workflow security coaching.
 examples:
@@ -279,13 +298,13 @@ modified: '2026-05-19'
 name: Secure Code Warrior
 nav: Providers
 network: true
-overview: 'Secure Code Warrior publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessments API, Audit API, Courses API, and 8 more. Tagged areas include Application Security, Developer Training, Security Education, AppSec, and Secure Coding.
+overview: 'Secure Code Warrior publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Assessments API, Audit API, Courses API, and 8 more. Tagged areas include Application Security, Developer Training, Security Education, AppSec, and Secure Coding.
 
 
   The Secure Code Warrior catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Secure Code Warrior''s developer surface includes authentication, documentation, getting-started guide, code examples, engineering blog, and 18 more developer resources.'
+  Secure Code Warrior''s developer surface includes authentication, documentation, getting-started guide, code examples, engineering blog, and 20 more developer resources.'
 plans:
 - name: Secure Code Warrior Plans Pricing
   plan_count: 3
@@ -321,23 +340,40 @@ rules:
   slug: secure-code-warrior-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 18.4
+      score: 20.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 38.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.43
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 60.4
-    developer_ergonomics: 35.7
+    contract_quality: 65.7
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 39.4
+    operational_transparency: 11.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -350,9 +386,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

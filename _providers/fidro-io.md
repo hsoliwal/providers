@@ -24,26 +24,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Fraud detection API offering email, IP, VPN, and domain risk checks.
@@ -52,7 +62,7 @@ apis:
 - description: 'fidro-io API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: fidro-io API
   slug: fidro-io-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/fidro-io/rate-limits/fidro-io-rate-limits.yml
@@ -156,6 +166,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://fidro.io/
+- group: commercial
+  href: https://artifacts.apis.io/fidro-io/terms/fidro-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fidro-io-terms-of-service.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation is publicly available but provides no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -202,15 +217,15 @@ overview: 'fidro-io is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The fidro-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fidro-io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 15 more developer resources.'
+  fidro-io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Fidro Io Plans Pricing
+- name: fidro-io Plans Pricing
   plan_count: 4
   slug: fidro-io-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 4
-  name: Fidro Io Rate Limits
+  name: fidro-io Rate Limits
   slug: fidro-io-rate-limits
 rules:
 - authorship: generated
@@ -225,30 +240,42 @@ rules:
     info: 1
     warn: 1
   slug: fidro-io-rules
-scopes:
-- name: Fidro Io Scopes
-  scope_count: 0
-  slug: fidro-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.3
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.02
+      facet: regulatory
+      mean: 19.5
+      score: 12.7
+      weight: 0.15
+    base: 39.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 76.8
     catalog_earned_first_party: 24.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: -0.1
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 34.5
-    discoverability: 48.2
-    operational_transparency: 31.6
-  previous_composite: 43.0
+    contract_quality: 27.4
+    developer_ergonomics: 48.8
+    discoverability: 55.4
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.1
   provenance:
     conformance: derived
     contracts:
@@ -262,10 +289,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -273,11 +300,11 @@ score:
 screenshot: https://apis.io/screenshots/fidro-io/fidro-io-2026-11-03T132002.png
 security:
 - kind: authentication
-  name: Fidro Io Authentication
+  name: fidro-io Authentication
   slug: fidro-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fidro Io Domain Security
+  name: fidro-io Domain Security
   slug: fidro-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fidro-io

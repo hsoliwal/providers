@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Amica Mutual Insurance provides a full range of personal insurance products including auto, home, life, condo, renters, marine, motorcycle, umbrella, and flood insurance. The company does not currentl
@@ -117,6 +127,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/amica-mutual-insurance-company
+- group: other
+  href: https://artifacts.apis.io/amica-mutual-insurance/privacy/amica-mutual-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amica-mutual-insurance-privacy-policy.yml
 coverage:
   checked: '2026-09-02'
   detail: Amica's own site map enumerates the entire public site — products, claims, billing, legal, careers — and contains no developer, API, integration or partner page; the only programmatic surface is the authenticated consumer portal at /customers, which robots.txt disallows and which ships no published contract.
@@ -178,7 +193,7 @@ network: true
 overview: 'Amica Mutual Insurance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Auto Insurance, Home Insurance, Life Insurance, and Mutual Insurance.
 
 
-  Amica Mutual Insurance''s developer surface includes engineering blog, pricing, support, and 13 more developer resources.'
+  Amica Mutual Insurance''s developer surface includes engineering blog, pricing, support, and 14 more developer resources.'
 plans:
 - name: Amica Mutual Insurance Plans Pricing
   plan_count: 0
@@ -199,30 +214,41 @@ press:
 - date: ''
   title: Amica Mutual Insurance Expands Partnership With ZestyAI ...
   url: https://www.prnewswire.com/news-releases/amica-mutual-insurance-expands-partnership-with-zestyai-to-enhance-property-risk-assessment-in-the-face-of-increasing-climate-risks-302208765.html
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Amica Mutual Insurance Rate Limits
   slug: amica-mutual-insurance-rate-limits
 score:
   band: emerging
-  composite: 15.8
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 16.6
+      score: 13.8
+      weight: 0.15
+    base: 14.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.41
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 38.2
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 15.8
+    operational_transparency: 4.8
+  previous_composite: 14.1
   provenance:
     conformance: derived
   regulatory:
@@ -230,9 +256,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

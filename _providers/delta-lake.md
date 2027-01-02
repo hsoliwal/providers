@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: documented
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Delta Lake storage framework defines the on-disk transaction log and protocol that adds ACID transactions, schema enforcement, and time travel to Parquet-based data lakes. Delta Lake exposes Spark
@@ -106,7 +116,7 @@ common:
   type: ContributionGuide
   url: https://github.com/delta-io/delta/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/delta-io/delta/blob/master/LICENSE.txt
 - group: auth
@@ -147,6 +157,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/delta-lake-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://delta.io/integrations/
 - group: build
   href: https://artifacts.apis.io/delta-lake/packages/delta-lake-packages.yml
   title: ''
@@ -236,6 +250,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://lfprojects.org/policies/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/delta-lake/terms/delta-lake-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delta-lake-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/delta-lake/data-license/delta-lake-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delta-lake-data-license.yml
 created: '2026-03-16'
 description: Delta Lake is a graduated project of the Linux Foundation AI & Data Foundation providing an open source storage framework for building Lakehouse architectures. Originally contributed by Databricks, it adds reliability, quality, and performance to data lakes with ACID transactions, schema enforcement, time travel, and Iceberg/Hudi interoperability via UniForm. Delta Lake projects also include Delta Sharing (an open protocol for secure data sharing) and catalog-managed tables built on the Iceberg REST Catalog protocol.
 finops:
@@ -252,13 +276,13 @@ modified: '2026-09-05'
 name: Delta Lake
 nav: Providers
 network: true
-overview: 'Delta Lake publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Schemas API, Shares API, Tables API, and 2 more. Tagged areas include Data, Data Lake, Lakehouse, Linux Foundation, and Open Source.
+overview: 'Delta Lake publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Schemas API, Shares API, Tables API, and 2 more. Tagged areas include Data, Data Lake, Lakehouse, Linux Foundation, and Open Source.
 
 
   The Delta Lake catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Delta Lake''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 30 more developer resources.'
+  Delta Lake''s developer surface includes authentication, documentation, engineering blog, changelog, sandbox, API reference, getting-started guide, and 33 more developer resources.'
 plans:
 - name: Delta Lake Plans Pricing
   plan_count: 0
@@ -283,9 +307,25 @@ rules:
   slug: delta-lake-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 15.1
+      score: 19.0
+      weight: 0.15
+    - against: base
+      contribution: 2.02
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 44.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.42
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -293,20 +333,20 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 45.5
-    contract_quality: 45.5
-    developer_ergonomics: 63.7
+    contract_quality: 47.1
+    developer_ergonomics: 62.2
     discoverability: 64.3
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 48.1
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
@@ -317,9 +357,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

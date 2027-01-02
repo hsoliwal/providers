@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Liquidonate Agentic Access
+  name: LiquiDonate Agentic Access
   operation_count: 10
   slug: liquidonate-agentic-access
   summary_line: 10 operations · 9 acting
@@ -53,29 +63,69 @@ apis:
   baseurl_source: declared
   description: Bulky, multi-package and pickup-scheduled donations.
   name: LiquiDonate Donate API
+  phrasing_intents:
+  - id: donate
+    intent: Donate a bulky or multi-package item
+    question: How do I donate an oversized item that needs special handling?
+  phrasing_ops: 1
   slug: liquidonate-donate-api
 - baseURL: https://api.liquidonate.com
   baseurl_source: declared
   description: Match items to nonprofits.
   name: LiquiDonate Match API
+  phrasing_intents:
+  - id: estimateMatchAndShip
+    intent: Estimate a nonprofit match and shipping rate
+    question: What nonprofit will receive my returned items and what will shipping cost before I commit?
+  - id: matchAndShip
+    intent: Match items to a nonprofit and buy a shipping label
+    question: How do I send returned items to a charity and buy the donation label in one step?
+  - id: match
+    intent: Match items to a nonprofit without shipping
+    question: Can I find a charity for my items without buying a shipping label?
+  phrasing_ops: 3
   slug: liquidonate-match-api
-- baseURL: https://api.liquidonate.com
-  baseurl_source: declared
+- baseURL: https://returns.liquidonate.com
+  baseurl_source: contract
   description: Push order data into ReturnsDirect.
   name: LiquiDonate Orders API
+  phrasing_intents:
+  - id: pushExternalOrder
+    intent: Push an order to ReturnsDirect
+    question: How do I send an order from my system to ReturnsDirect?
+  phrasing_ops: 1
   slug: liquidonate-orders-api
 - baseURL: https://api.liquidonate.com
   baseurl_source: declared
   description: Retailer account setup and lookup.
   name: LiquiDonate Retailer API
+  phrasing_intents:
+  - id: setupRetailer
+    intent: Register a retailer account
+    question: How do I get an API key and secret for my retailer account?
+  - id: getRetailer
+    intent: Get the retailer account profile
+    question: Which retailer profile belongs to my API key and secret?
+  phrasing_ops: 2
   slug: liquidonate-retailer-api
 - baseURL: https://api.liquidonate.com
   baseurl_source: declared
   description: Purchase donation shipping labels.
   name: LiquiDonate Ship API
+  phrasing_intents:
+  - id: matchAndShip
+    intent: Match items to a nonprofit and buy a label
+    question: How do I match a returned parcel to a nearby nonprofit and buy the donation shipping label in one step?
+  - id: attachLabelsToMatch
+    intent: Attach your own labels to a match
+    question: How do I tell the nonprofit I bought the shipping labels myself?
+  - id: ship
+    intent: Ship a parcel between two fixed addresses
+    question: How do I ship a returned parcel from my warehouse to a nonprofit without matching?
+  phrasing_ops: 3
   slug: liquidonate-ship-api
-- baseURL: https://api.liquidonate.com
-  baseurl_source: declared
+- baseURL: https://returns.liquidonate.com
+  baseurl_source: contract
   description: The ReturnsDirect By LiquiDonate (Beta) API from LiquiDonate — 0 operation(s) for returnsdirect by liquidonate (beta).
   name: LiquiDonate ReturnsDirect By LiquiDonate (Beta) API
   slug: liquidonate-returnsdirect-by-liquidonate-beta-api
@@ -101,6 +151,11 @@ collections:
   name: MagicMatch by LiquiDonate Donate Ship API
   slug: open-liquidonate-ship-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/liquidonate/security/liquidonate-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/liquidonate-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/liquidonate/plans/liquidonate-plans-pricing.yml
   title: ''
@@ -108,7 +163,7 @@ common:
   url: plans/liquidonate-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/liquidonate/capabilities/liquidonate-capability-edges.yml
-  title: ''
+  title: LiquiDonate Business Capability Map
   type: CapabilityMap
   url: capabilities/liquidonate-capability-edges.yml
 - group: agent
@@ -190,6 +245,10 @@ common:
   title: ''
   type: CaseStudies
   url: https://www.liquidonate.com/case-studies
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.liquidonate.com/integrations
 - group: other
   title: ''
   type: Marketplace
@@ -219,7 +278,7 @@ common:
   type: Facebook
   url: https://www.facebook.com/liquidonate
 - group: build
-  title: ''
+  title: MagicMatch published Postman collection
   type: Postman
   url: https://documenter.getpostman.com/view/21205794/2sA3QteBZu
 - group: design
@@ -296,13 +355,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/liquidonate/terms/liquidonate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liquidonate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liquidonate/privacy/liquidonate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liquidonate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liquidonate/eligibility/liquidonate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liquidonate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/liquidonate/ai-preferences/liquidonate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/liquidonate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/liquidonate/data-license/liquidonate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liquidonate-data-license.yml
 created: '2026-07-17'
 description: 'LiquiDonate is a San Francisco based reverse-logistics and donation-disposition platform that turns retail returns, excess inventory and unsellable goods into local nonprofit donations instead of landfill or liquidation. Its matching engine pairs items with nearby nonprofits that want them, buys the shipping label, routes the parcel and generates the donation receipt, so retailers recover tax value and meet extended-producer-responsibility and sustainability obligations. The company sells three product lines - ReturnsDirect (customer-direct returns), WarehouseDirect (warehouse and 3PL excess inventory) and BoxDrop (donation boxes) - and exposes two public developer APIs: MagicMatch, a donation-as-a-service API that accepts parcel and item details and returns a nonprofit match plus a donation shipping label, and ReturnsDirect, a beta returns-management integration for non-Shopify ecommerce platforms built on pushed order data plus HMAC-signed return and refund webhooks. LiquiDonate
   integrates with Shopify, Loop, EasyPost, FedEx, Bungii, SendGrid and Rise AI, and has been recognized on TIME Best Inventions 2025 and Fast Company World Changing Ideas.'
 finops:
 - has_sources: true
   method: derived
-  name: Liquidonate Finops
+  name: LiquiDonate Finops
   primary_unit: pound
   service_category: ''
   slug: liquidonate-finops
@@ -313,18 +397,18 @@ modified: '2026-07-19'
 name: LiquiDonate
 nav: Providers
 network: true
-overview: 'LiquiDonate publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Donate API, Match API, Orders API, and 3 more. Tagged areas include Reverse Logistics, Returns Management, Donations, Non-Profit, and Retail.
+overview: 'LiquiDonate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Donate API, Match API, Orders API, and 3 more. Tagged areas include Reverse Logistics, Returns Management, Donations, Non-Profit, and Retail.
 
 
   The LiquiDonate catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LiquiDonate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  LiquiDonate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Liquidonate Plans Pricing
+- name: LiquiDonate Plans Pricing
   plan_count: 4
   slug: liquidonate-plans-pricing
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -340,23 +424,46 @@ rules:
   slug: liquidonate-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.1
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 61.5
     catalog_earned_first_party: 17.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 33.3
-    contract_quality: 61.9
-    developer_ergonomics: 70.8
+    contract_quality: 63.7
+    developer_ergonomics: 69.2
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 64.5
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,23 +479,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/liquidonate/liquidonate-2026-07-25T225320.png
 security:
 - kind: authentication
-  name: Liquidonate Authentication
+  name: LiquiDonate Authentication
   slug: liquidonate-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Liquidonate Domain Security
+  name: LiquiDonate Domain Security
   slug: liquidonate-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: Donate a bulky, multi-package or pickup-scheduled item

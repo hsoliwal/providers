@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 3
@@ -52,8 +62,34 @@ apis:
   baseurl_source: declared
   description: The AWS Device Farm API from Amazon Device Farm — 77 operation(s) for aws device farm.
   name: Amazon Device Farm AWS Device Farm API
+  phrasing_intents:
+  - id: CreateDevicePool
+    intent: Create a device pool
+    question: How do I group devices into a pool for testing?
+  - id: DeleteDevicePool
+    intent: Delete a device pool
+    question: How do I remove a device pool I no longer need?
+  - id: GetDevicePool
+    intent: Get a device pool
+    question: What rules and max devices does a device pool have?
+  - id: ListDevicePools
+    intent: List a project's device pools
+    question: Which device pools exist in my project?
+  - id: UpdateDevicePool
+    intent: Update a device pool
+    question: How do I change the rules of an existing device pool?
+  - id: CreateInstanceProfile
+    intent: Create an instance profile
+    question: How do I create a profile for private fleet device instances?
+  - id: DeleteInstanceProfile
+    intent: Delete an instance profile
+    question: How do I delete an instance profile I created for private devices?
+  - id: GetInstanceProfile
+    intent: Get an instance profile
+    question: What cleanup and reboot settings does an instance profile have?
+  phrasing_ops: 77
   slug: amazon-device-farm-aws-device-farm-api
-artifact_total: 258
+artifact_total: 265
 collections:
 - collection_type: postman
   name: 'AWS Device Farm #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.CreateDevicePool API'
@@ -518,6 +554,92 @@ collections:
   name: 'AWS Device Farm #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.UpdateVPCEConfiguration API'
   slug: open-amazon-device-farm-x-amz-target-devicefarm-20150623-updatevpceconfiguration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/rules/amazon-device-farm-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-device-farm-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/rules/amazon-device-farm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-device-farm-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/rules/amazon-device-farm-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-device-farm-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/vocabulary/amazon-device-farm-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-device-farm-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/data-model/amazon-device-farm-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-device-farm-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/errors/amazon-device-farm-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-device-farm-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-device-farm/conformance/amazon-device-farm-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-device-farm-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-device-farm/llms/amazon-device-farm-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-device-farm-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-device-farm/well-known/amazon-device-farm-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-device-farm-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-device-farm/well-known/amazon-device-farm-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-device-farm-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-device-farm/hosts/amazon-device-farm-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-device-farm-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-device-farm/vendors/amazon-device-farm-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-device-farm-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-device-farm/packages/amazon-device-farm-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-device-farm-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-device-farm/packages/amazon-device-farm-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-device-farm-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-device-farm/plans/amazon-device-farm-plans-pricing.yml
   title: ''
@@ -535,7 +657,7 @@ common:
   url: finops/amazon-device-farm-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-device-farm/capabilities/amazon-device-farm-capability-edges.yml
-  title: ''
+  title: Amazon Device Farm Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-device-farm-capability-edges.yml
 - group: build
@@ -629,6 +751,25 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-device-farm-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-device-farm/terms/amazon-device-farm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-device-farm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-device-farm/compliance/amazon-device-farm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-device-farm-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-device-farm/ai-preferences/amazon-device-farm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-device-farm-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Device Farm is an application testing service that lets you improve the quality of your web and mobile apps by testing them across an extensive range of desktop browsers and real mobile devices without having to provision and manage any testing infrastructure.
 examples:
@@ -736,6 +877,19 @@ finops:
   slug: amazon-device-farm-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Integrate Device Farm tests as a stage in your CodePipeline CI/CD pipelines for automated testing.
+  name: AWS CodePipeline
+- description: Trigger Device Farm test runs from CodeBuild projects as part of build and deploy workflows.
+  name: AWS CodeBuild
+- description: Run Device Farm tests from Jenkins CI using the AWS Device Farm plugin for Jenkins.
+  name: Jenkins
+- description: Supports Appium test scripts for both Android and iOS cross-platform mobile testing.
+  name: Appium
+- description: Integrates with Selenium RemoteWebDriver for automated desktop browser testing.
+  name: Selenium
+- description: Trigger Device Farm test runs using the AWS Device Farm GitHub Action in your workflows.
+  name: GitHub Actions
 json_schemas:
 - name: AccountSettings
   property_count: 8
@@ -904,13 +1058,13 @@ modified: '2026-05-19'
 name: Amazon Device Farm
 nav: Providers
 network: true
-overview: 'Amazon Device Farm publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: AWS Device Farm API. Tagged areas include Application Testing, Amazon Web Services, Device Testing, Mobile Testing, and Quality Assurance.
+overview: 'Amazon Device Farm is listed with 1 API on the [APIs.io](https://apis.io/) network: AWS Device Farm API. Tagged areas include Application Testing, Amazon Web Services, Device Testing, Mobile Testing, and Quality Assurance.
 
 
-  The Amazon Device Farm catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Device Farm catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Device Farm''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 18 more developer resources.'
+  Amazon Device Farm''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 40 more developer resources.'
 plans:
 - name: Amazon Device Farm Plans Pricing
   plan_count: 4
@@ -918,7 +1072,7 @@ plans:
 - name: Amazon Device Farm Price Estimates
   plan_count: 0
   slug: amazon-device-farm-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Amazon Device Farm Rate Limits
@@ -936,6 +1090,18 @@ rules:
     warn: 3
   slug: amazon-device-farm-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Device Farm API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-device-farm-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -948,39 +1114,58 @@ rules:
     warn: 10
   slug: amazon-device-farm-spectral-rules
 score:
-  band: strong
-  composite: 62.0
+  band: exemplar
+  composite: 72.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.66
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 41
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 69.0
-    developer_ergonomics: 49.5
-    discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 61.1
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 85.6
+    developer_ergonomics: 67.0
+    discoverability: 85.7
+    operational_transparency: 35.7
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

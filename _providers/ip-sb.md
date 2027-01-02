@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Free REST API for IP address information, providing endpoints for caller IP, GeoIP lookup, DNS queries, WHOIS, speed tests, and more. No authentication or API key required.
@@ -53,7 +63,7 @@ apis:
   description: 'IP.SB API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: IP.SB API
   slug: ip-sb-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: operate
   href: https://artifacts.apis.io/ip-sb/rate-limits/ip-sb-rate-limits.yml
@@ -139,6 +149,21 @@ common:
   title: ''
   type: Support
   url: https://ip.sb/contact/
+- group: commercial
+  href: https://artifacts.apis.io/ip-sb/terms/ip-sb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ip-sb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ip-sb/privacy/ip-sb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ip-sb-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ip-sb/ai-preferences/ip-sb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ip-sb-ai-preferences.yml
 coverage:
   checked: '2026-10-28'
   detail: The public API documentation at https://ip.sb/api/ describes endpoints but provides no OpenAPI or other machine‑readable specification.
@@ -170,15 +195,15 @@ overview: 'IP.SB is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The IP.SB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IP.SB''s developer surface includes documentation, pricing, support, and 15 more developer resources.'
+  IP.SB''s developer surface includes documentation, pricing, support, and 18 more developer resources.'
 plans:
-- name: Ip Sb Plans Pricing
+- name: IP.SB Plans Pricing
   plan_count: 2
   slug: ip-sb-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 1
-  name: Ip Sb Rate Limits
+  name: IP.SB Rate Limits
   slug: ip-sb-rate-limits
 rules:
 - authorship: generated
@@ -193,36 +218,42 @@ rules:
     info: 1
     warn: 1
   slug: ip-sb-rules
-scopes:
-- name: Ip Sb Scopes
-  scope_count: 0
-  slug: ip-sb-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.5
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 15.1
+      score: 16.5
+      weight: 0.15
+    base: 29.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.17
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 64.2
     catalog_earned_first_party: 16.0
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.6
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 17.8
-    developer_ergonomics: 7.1
+    contract_quality: 19.9
+    developer_ergonomics: 14.0
     discoverability: 64.3
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.5
+  previous_composite: 29.6
   provenance:
     conformance: derived
     contracts:
@@ -236,22 +267,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ip-sb/ip-sb-2026-11-03T134021.png
 security:
 - kind: authentication
-  name: Ip Sb Authentication
+  name: IP.SB Authentication
   slug: ip-sb-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ip Sb Domain Security
+  name: IP.SB Domain Security
   slug: ip-sb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ip-sb

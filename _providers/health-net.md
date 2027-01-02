@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +67,14 @@ common:
   title: ''
   type: Parent Company
   url: https://www.centene.com
+coverage:
+  checked: 2026-12-19
+  detail: Health Net provides health insurance services and does not expose a public API.
+  evidence:
+  - status: 200
+    url: https://www.healthnet.com
+  reason: not-a-software-company
+  state: none
 created: '2024-12-03'
 description: Health Net is a managed care organization offering health benefits to individuals, families, businesses, and beneficiaries of government sponsored programs. Health Net is a wholly owned subsidiary of Centene Corporation, one of the largest managed care companies in the United States.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/health-net.png
@@ -82,18 +100,29 @@ press:
 - date: ''
   title: Health promotion and prevention in the digital era
   url: https://eurohealthnet.eu/publication/eurohealthnet-annual-seminar-2026-health-promotion-and-prevention-in-the-digital-era/
-random_paper: 18
+random_paper: 2
 score:
   band: minimal
-  composite: 3.1
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.04
+      facet: regulatory
+      mean: 16.6
+      score: 3.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.78
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -101,15 +130,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.1
+  previous_composite: 2.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

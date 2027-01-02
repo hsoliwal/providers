@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -46,44 +56,210 @@ agentic_access:
   operation_count: 31
   slug: copper-agentic-access
   summary_line: 31 operations · 19 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: Activity log entries
-  name: Copper Activities API
-  slug: copper-activities-api
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: Company records management
-  name: Copper Companies API
-  slug: copper-companies-api
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: Lead records and conversion
-  name: Copper Leads API
-  slug: copper-leads-api
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: Sales opportunity pipelines
-  name: Copper Opportunities API
-  slug: copper-opportunities-api
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: People (contacts) management
-  name: Copper People API
-  slug: copper-people-api
-- baseURL: https://api.copper.com/developer_api/v1
-  baseurl_source: declared
-  description: Task records management
-  name: Copper Tasks API
-  slug: copper-tasks-api
 - baseURL: https://api.copper.com/developer_api/v1
   baseurl_source: declared
   description: Event subscription webhooks
   name: Copper Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up on my Copper account?
+  - id: createWebhook
+    intent: Subscribe a URL to a webhook event
+    question: How do I get a webhook sent to my server when a deal is won?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending to my server?
+  phrasing_ops: 3
   slug: copper-webhooks-api
-artifact_total: 65
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Account and user information operations
+  name: Copper Account API
+  phrasing_intents:
+  - id: listUsers
+    intent: Search users
+    question: How do I find a user by name or email?
+  - id: getUser
+    intent: Get a user
+    question: How do I look up a user by ID?
+  phrasing_ops: 2
+  slug: copper-account-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Custom field definitions and operations
+  name: Copper Custom Fields API
+  phrasing_intents:
+  - id: listCustomActivityTypes
+    intent: List custom activity types
+    question: What custom activity types are defined in my account?
+  - id: listCustomFieldDefinitions
+    intent: List custom field definitions
+    question: Which custom field definitions exist in my account?
+  phrasing_ops: 2
+  slug: copper-custom-fields-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Field layout configuration for entity types
+  name: Copper Field Layouts API
+  phrasing_intents:
+  - id: listFieldLayoutByEntityType
+    intent: Get the field layout for an entity type
+    question: Which fields are shown on deals and in what order?
+  phrasing_ops: 1
+  slug: copper-field-layouts-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Related items and relationship operations
+  name: Copper Related Items API
+  phrasing_intents:
+  - id: getRelatedItems
+    intent: List all records related to an entity
+    question: Which leads, people and opportunities are related to a company?
+  - id: getRelatedItemsByType
+    intent: List one related entity type for an entity
+    question: Which opportunities are related to a person?
+  phrasing_ops: 2
+  slug: copper-related-items-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Tag management operations
+  name: Copper Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List all tags
+    question: What tags exist in Copper?
+  phrasing_ops: 1
+  slug: copper-tags-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Activity tracking operations
+  name: Copper Activities API
+  phrasing_intents:
+  - id: searchActivities
+    intent: Search calls, emails and meetings
+    question: Which meetings, calls and emails did a contact have?
+  - id: createActivity
+    intent: Log a call or email as an activity
+    question: How do I log a phone call or email as an activity?
+  phrasing_ops: 2
+  slug: copper-activities-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Company management operations
+  name: Copper Companies API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: Search company records
+    question: How do I find companies by name or tag?
+  - id: createCompany
+    intent: Create a company record
+    question: How do I add a new company to Copper?
+  - id: getCompany
+    intent: Get a company record
+    question: How do I look up one company by ID?
+  - id: updateCompany
+    intent: Update a company record
+    question: How do I change a company's name or address?
+  - id: deleteCompany
+    intent: Delete a company record
+    question: How do I delete a company I no longer track?
+  phrasing_ops: 5
+  slug: copper-companies-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Lead management operations
+  name: Copper Leads API
+  phrasing_intents:
+  - id: searchLeads
+    intent: Search leads by name or email
+    question: How do I find leads named Smith?
+  - id: createLead
+    intent: Create a new lead
+    question: How do I add a new lead to Copper?
+  - id: getLead
+    intent: Get a lead
+    question: What details are stored for one lead?
+  - id: updateLead
+    intent: Update a lead
+    question: How do I change a lead's status?
+  - id: deleteLead
+    intent: Delete a lead
+    question: How do I remove a lead?
+  - id: convertLead
+    intent: Convert a lead into a person, company and opportunity
+    question: How do I turn a lead into a person and company?
+  phrasing_ops: 6
+  slug: copper-leads-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Sales opportunity operations
+  name: Copper Opportunities API
+  phrasing_intents:
+  - id: getOpportunity
+    intent: Get an opportunity
+    question: What are the details of a specific opportunity?
+  - id: updateOpportunity
+    intent: Update an opportunity
+    question: How do I change the stage of an existing opportunity?
+  - id: deleteOpportunity
+    intent: Delete an opportunity
+    question: How do I remove an opportunity from a pipeline?
+  - id: searchOpportunities
+    intent: Search opportunities
+    question: How do I find opportunities in a pipeline stage?
+  - id: createOpportunity
+    intent: Create an opportunity
+    question: How do I create a new opportunity for a company?
+  phrasing_ops: 5
+  slug: copper-opportunities-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: People/contact management operations
+  name: Copper People API
+  phrasing_intents:
+  - id: searchPeople
+    intent: Search people by name or email
+    question: How do I find a contact by name or email address?
+  - id: createPerson
+    intent: Create a person contact
+    question: How do I add a new contact to Copper?
+  - id: getPerson
+    intent: Get a person contact
+    question: How do I look up one contact by ID?
+  - id: updatePerson
+    intent: Update a person contact
+    question: How do I change a contact's email or phone number?
+  - id: deletePerson
+    intent: Delete a person contact
+    question: How do I remove a contact from Copper?
+  phrasing_ops: 5
+  slug: copper-people-api
+- baseURL: https://api.copper.com/developer_api/v1
+  baseurl_source: declared
+  description: Task management operations
+  name: Copper Tasks API
+  phrasing_intents:
+  - id: searchTasks
+    intent: Search tasks
+    question: How do I search my tasks for a keyword or assignee?
+  - id: createTask
+    intent: Create a task
+    question: How do I create a follow-up task on a lead?
+  - id: getTask
+    intent: Get a task
+    question: How do I read one task by its ID?
+  - id: updateTask
+    intent: Update a task
+    question: How do I mark a task as completed?
+  - id: deleteTask
+    intent: Delete a task
+    question: How do I delete a task?
+  phrasing_ops: 5
+  slug: copper-tasks-api
+artifact_total: 76
 asyncapis:
 - description: AsyncAPI definition for the Copper CRM webhook surface. Copper webhooks are HTTP POST deliveries from Copper to a subscriber-defined `target` URL that was registered via the Copper Developer API (`POS
   name: Copper CRM Webhooks
@@ -147,7 +323,7 @@ common:
   url: finops/copper-finops.yml
 - group: other
   href: https://artifacts.apis.io/copper/capabilities/copper-capability-edges.yml
-  title: ''
+  title: Copper Business Capability Map
   type: CapabilityMap
   url: capabilities/copper-capability-edges.yml
 - group: build
@@ -238,6 +414,19 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/CopperCRM
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.copper.com/integrations
+- group: other
+  href: https://artifacts.apis.io/copper/compliance/copper-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/copper-compliance.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.copper.com/resources
 created: '2025-01-07'
 description: Copper is a CRM platform built natively for Google Workspace, designed to help teams cultivate enduring client relationships through purposeful collaboration. Copper offers a RESTful Developer API providing programmatic access to People, Companies, Leads, Opportunities, Projects, Tasks, Activities, Webhooks, and related resources for CRM integration and automation.
 features:
@@ -279,6 +468,12 @@ json_schemas:
 - name: CompanySearchRequest
   property_count: 6
   slug: copper-companysearchrequest
+- name: CustomActivityType
+  property_count: 6
+  slug: copper-custom-activity-type
+- name: CustomFieldDefinition
+  property_count: 7
+  slug: copper-custom-field-definition
 - name: CustomFieldValue
   property_count: 2
   slug: copper-customfieldvalue
@@ -294,15 +489,27 @@ json_schemas:
 - name: Opportunity
   property_count: 18
   slug: copper-opportunity
+- name: PaginationEnvelope
+  property_count: 3
+  slug: copper-pagination-envelope
 - name: PeopleSearchRequest
   property_count: 8
   slug: copper-peoplesearchrequest
 - name: Person
   property_count: 21
   slug: copper-person
+- name: RelatedItem
+  property_count: 2
+  slug: copper-related-item
+- name: Tag
+  property_count: 8
+  slug: copper-tag
 - name: Task
   property_count: 12
   slug: copper-task
+- name: User
+  property_count: 4
+  slug: copper-user
 - name: Webhook
   property_count: 5
   slug: copper-webhook
@@ -320,13 +527,13 @@ modified: '2026-05-30'
 name: Copper
 nav: Providers
 network: true
-overview: 'Copper publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Companies API, Leads API, and 4 more. Tagged areas include Activities, Companies, Contact Relationship Management, Contacts, and CRM.
+overview: 'Copper publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Webhooks API, Account API, Custom Fields API, and 9 more. Tagged areas include Activities, Companies, Contact Relationship Management, Contacts, and CRM.
 
 
   The Copper catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Copper''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, YouTube channel, and 18 more developer resources.'
+  Copper''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, YouTube channel, and 21 more developer resources.'
 plans:
 - name: Copper Plans Pricing
   plan_count: 6
@@ -334,7 +541,7 @@ plans:
 - name: Copper Price Estimates
   plan_count: 0
   slug: copper-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Copper Rate Limits
@@ -377,38 +584,55 @@ rules:
   slug: copper-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.94
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 71.0
+    artifact_dirs: 31
+    catalog_earned: 80.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 61.0
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 47.7
+    contract_quality: 75.4
+    developer_ergonomics: 37.2
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 12
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -422,7 +646,7 @@ security:
 - kind: domain-security
   name: Copper Domain Security
   slug: copper-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Copper Trust Center
   slug: copper-trust-center
@@ -441,5 +665,7 @@ tags:
 - Project
 - Sales
 - Task
+- Software-as-a-Service
+- Marketing
 website: https://www.copper.com
 ---

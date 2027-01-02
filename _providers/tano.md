@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -64,6 +74,7 @@ apis:
   slug: tano-creator-signups-api
 - baseURL: https://tano.ai
   baseurl_source: spec
+  conformant_ops: 0
   description: Static discovery files for AI agents (llms.txt, manifests, sitemap).
   name: Tano Discovery API
   slug: tano-discovery-api
@@ -90,13 +101,18 @@ collections:
   name: Tano Public Brand Signups Events API
   slug: open-tano-events-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/tano/security/tano-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tano-domain-security.yml
 - group: company
   title: ''
   type: Blog
   url: https://www.tano.ai/blog/
 - group: other
   href: https://artifacts.apis.io/tano/capabilities/tano-capability-edges.yml
-  title: ''
+  title: Tano Business Capability Map
   type: CapabilityMap
   url: capabilities/tano-capability-edges.yml
 - group: agent
@@ -116,7 +132,7 @@ common:
   url: overlays/tano-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/tano/a2a/tano-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/tano-a2a.yml
 - group: company
@@ -127,6 +143,10 @@ common:
   title: ''
   type: Support
   url: https://tano.ai/contact
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://tano.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Tano is a company surfaced as a portfolio company of seedcamp and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 layout: provider
@@ -138,14 +158,14 @@ modified: '2026-10-06'
 name: Tano
 nav: Providers
 network: true
-overview: 'Tano publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand Signups API, Contact API, Creator Signups API, and 2 more. Tagged areas include Company and A2A.
+overview: 'Tano publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Brand Signups API, Contact API, Creator Signups API, and 2 more. Tagged areas include Company and A2A.
 
 
   The Tano catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tano''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 2
+  Tano''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -161,23 +181,40 @@ rules:
   slug: tano-rules
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 20.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.48
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 95.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 46.6
-    developer_ergonomics: 4.2
+    contract_quality: 52.7
+    developer_ergonomics: 4.1
     discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 18.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -193,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

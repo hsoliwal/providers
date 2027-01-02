@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Goodflag API as documented publicly: 14 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
@@ -48,6 +58,11 @@ asyncapis:
   name: Goodflag Webhooks
   slug: goodflag-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/goodflag/capabilities/goodflag-capability-edges.yml
+  title: Goodflag Business Capability Map
+  type: CapabilityMap
+  url: capabilities/goodflag-capability-edges.yml
 - group: operate
   title: ''
   type: Support
@@ -204,8 +219,8 @@ overview: 'Goodflag is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Goodflag catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Goodflag''s developer surface includes support, documentation, changelog, API reference, engineering blog, pricing, signup flow, and 17 more developer resources.'
-random_paper: 19
+  Goodflag''s developer surface includes support, documentation, changelog, API reference, engineering blog, pricing, signup flow, and 18 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -220,30 +235,41 @@ rules:
     warn: 1
   slug: goodflag-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.3
   facets:
-    access_clarity: 11.8
+    access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 30.9
-    developer_ergonomics: 14.3
-    discoverability: 55.4
-    operational_transparency: 23.7
+    developer_ergonomics: 25.6
+    discoverability: 66.1
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.0
+  previous_composite: 29.0
   provenance:
     conformance: derived
     contracts:
@@ -257,13 +283,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/goodflag/goodflag-2026-11-03T132929.png
 security:
 - kind: domain-security

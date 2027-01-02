@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Trade Desk Agentic Access
+  name: The Trade Desk Agentic Access
   operation_count: 8
   slug: trade-desk-agentic-access
   summary_line: 8 operations · 8 acting
@@ -68,16 +78,37 @@ apis:
   baseurl_source: declared
   description: The Advertiser API from The Trade Desk — 1 operation(s) for advertiser.
   name: The Trade Desk Advertiser API
+  phrasing_intents:
+  - id: IngestAdvertiserData
+    intent: Upload first-party data for audience targeting
+    question: How do I send my own customer data so it can be used in audience targeting?
+  phrasing_ops: 1
   slug: trade-desk-advertiser-api
 - baseURL: https://usw-data.adsrvr.org
   baseurl_source: declared
   description: The DeletionOptOut API from The Trade Desk — 3 operation(s) for deletionoptout.
   name: The Trade Desk DeletionOptOut API
+  phrasing_intents:
+  - id: DataSubjectRequestAdvertiserData
+    intent: Delete advertiser IDs shared with Trade Desk
+    question: How do I delete the IDs an advertiser shared with Trade Desk?
+  - id: DataSubjectRequestMerchantData
+    intent: Delete merchant IDs shared with Trade Desk
+    question: How do I delete IDs a merchant shared with Trade Desk?
+  - id: DataSubjectRequestThirdPartyData
+    intent: Delete IDs shared with Trade Desk for a data provider
+    question: How do I delete IDs shared with Trade Desk for a data provider?
+  phrasing_ops: 3
   slug: trade-desk-deletionoptout-api
 - baseURL: https://offlineattrib.adsrvr.org
   baseurl_source: declared
   description: The OfflineConversion API from The Trade Desk — 1 operation(s) for offlineconversion.
   name: The Trade Desk OfflineConversion API
+  phrasing_intents:
+  - id: IngestOfflineConversionData
+    intent: Upload offline conversions
+    question: How do I upload offline conversions from a store?
+  phrasing_ops: 1
   slug: trade-desk-offlineconversion-api
 - description: The Trade Desk Real-Time Conversions API (formerly the Real-Time Conversion Events API) allows advertisers to send conversion events server-side in real time, enabling more accurate attribution, cross
   name: The Trade Desk Real-Time Conversions API
@@ -89,11 +120,24 @@ apis:
   baseurl_source: declared
   description: The IP Address API from The Trade Desk — 2 operation(s) for ip address.
   name: The Trade Desk IP Address API
+  phrasing_intents:
+  - id: IngestFirstPartyIPAddressData
+    intent: Upload first-party IP address data
+    question: How do I send my own IP address data to Trade Desk for targeting?
+  - id: IngestThirdPartyIPAddressData
+    intent: Upload third-party IP address data
+    question: How do I send third-party IP data to Trade Desk?
+  phrasing_ops: 2
   slug: trade-desk-ip-address-api
 - baseURL: https://api.thetradedesk.com/v3
   baseurl_source: declared
   description: The Third Party API from The Trade Desk — 1 operation(s) for third party.
   name: The Trade Desk Third Party API
+  phrasing_intents:
+  - id: IngestThirdPartyData
+    intent: Upload third-party data for audience targeting
+    question: How do I send third-party data from a data provider into Trade Desk for audience targeting?
+  phrasing_ops: 1
   slug: trade-desk-third-party-api
 artifact_total: 33
 collections:
@@ -118,7 +162,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/trade-desk/capabilities/trade-desk-capability-edges.yml
-  title: ''
+  title: The Trade Desk Business Capability Map
   type: CapabilityMap
   url: capabilities/trade-desk-capability-edges.yml
 - group: other
@@ -127,29 +171,29 @@ common:
   type: Overlay
   url: overlays/trade-desk-ipaddress-api-overlay.yaml
 - group: auth
-  title: ''
+  title: The Trade Desk Trust Center
   type: TrustCenter
   url: https://www.thetradedesk.com/trust
 - group: start
-  title: ''
+  title: OpenTTD developer portal
   type: DeveloperPortal
   url: https://open.thetradedesk.com
 - group: docs
-  title: ''
+  title: Platform API reference (Partner Portal, authenticated)
   type: APIReference
   url: https://partner.thetradedesk.com/v3/portal/api/doc/ApiReferencePlatform
 - group: operate
-  title: ''
+  title: Platform API upcoming changes and schedules
   type: Roadmap
   url: https://open.thetradedesk.com/advertiser/docsApp/AdvertiserNews/news/doc/UpgradeSupport
 - group: build
   href: https://artifacts.apis.io/trade-desk/packages/trade-desk-packages.yml
-  title: ''
+  title: First-party client library inventory
   type: SDKs
   url: packages/trade-desk-packages.yml
 - group: docs
   href: https://artifacts.apis.io/trade-desk/openapi/_original/trade-desk-data-api-swagger.json
-  title: ''
+  title: TTD Data API — verbatim provider Swagger (8 operations)
   type: OpenAPI
   url: openapi/_original/trade-desk-data-api-swagger.json
 - group: docs
@@ -299,7 +343,7 @@ common:
   type: Documentation
   url: https://open.thetradedesk.com
 - group: docs
-  title: ''
+  title: TTD Partner Portal (auth)
   type: Documentation
   url: https://partner.thetradedesk.com
 - group: start
@@ -307,31 +351,31 @@ common:
   type: GettingStarted
   url: https://partner.thetradedesk.com/v3/portal/api/doc/ApiPlatformGetStarted
 - group: other
-  title: ''
+  title: Our Platform (Kokai)
   type: Product
   url: https://www.thetradedesk.com/us/our-platform
 - group: other
-  title: ''
+  title: DSP
   type: Product
   url: https://www.thetradedesk.com/us/our-platform/dsp-demand-side-platform
 - group: other
-  title: ''
+  title: OpenPath
   type: Product
   url: https://www.thetradedesk.com/us/openpath
 - group: other
-  title: ''
+  title: Koa AI
   type: Product
   url: https://www.thetradedesk.com/us/our-platform/koa-ai-artificial-intelligence
 - group: other
-  title: ''
+  title: Galileo
   type: Product
   url: https://www.thetradedesk.com/us/news/introducing-galileo
 - group: other
-  title: ''
+  title: Unified ID 2.0
   type: Identity
   url: https://unifiedid.com
 - group: other
-  title: ''
+  title: EUID
   type: Identity
   url: https://euid.eu
 - group: build
@@ -339,31 +383,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/TheTradeDesk
 - group: build
-  title: ''
+  title: IAB Tech Lab (UID2 governance)
   type: GitHubOrganization
   url: https://github.com/IABTechLab
 - group: build
-  title: ''
+  title: Workflows Python SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-python
 - group: build
-  title: ''
+  title: Workflows Go SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-go
 - group: build
-  title: ''
+  title: Workflows Java SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-java
 - group: build
-  title: ''
+  title: Data API Python SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-data-python
 - group: build
-  title: ''
+  title: TTD Databricks Python
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-databricks-python
 - group: build
-  title: ''
+  title: Platform helper scripts
   type: CodeExamples
   url: https://github.com/TheTradeDesk/Platform
 - group: company
@@ -391,7 +435,7 @@ common:
   type: InvestorRelations
   url: https://investors.thetradedesk.com
 - group: commercial
-  title: ''
+  title: The Trade Desk Advertising Terms (April 7, 2026)
   type: TermsOfService
   url: https://www.thetradedesk.com/legal/trade-desk-advertising-terms-4-7-26
 - group: commercial
@@ -414,13 +458,23 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@thetradedesk
+- group: other
+  href: https://artifacts.apis.io/trade-desk/privacy/trade-desk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trade-desk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trade-desk/compliance/trade-desk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trade-desk-compliance.yml
 created: '2026-05-25'
 description: 'The Trade Desk is an independent, omnichannel demand-side platform (DSP) for programmatic advertising, headquartered in Ventura, California. Its cloud-based platform — Kokai (the current flagship, succeeding Solimar) — lets agencies, brands, and trading desks buy and optimize digital ad inventory across connected TV (CTV), audio, mobile, video, native, display, and digital out-of-home. The Trade Desk positions itself as the buy-side counterweight to the walled gardens by championing the open internet through OpenPath (direct publisher integrations that bypass SSPs) and Unified ID 2.0 (UID2), an open-source, deterministic identity framework governed by the IAB Tech Lab. The company also stewards EUID (UID2''s European equivalent), the Galileo first-party data activation framework, and Koa — its in-platform AI used for forecasting, bidding optimization, and audience modeling. Programmatic developers integrate via the TTD Workflows API (REST + GraphQL for campaign, ad group, and
   creative management), the Data API (advertiser/third-party data ingestion, offline conversions, deletion/opt-out), the Real-Time Conversion Events API (RTCE), and the OpenSincera data-quality APIs (acquired May 2024). Official SDKs are published in Python, Go, and Java and are Speakeasy-generated from OpenAPI specs. Most documentation lives behind the Partner Portal (partner.thetradedesk.com) but a public docs surface is exposed at open.thetradedesk.com. The Trade Desk is publicly traded (NASDAQ: TTD).'
 finops:
 - has_sources: true
   method: derived
-  name: Trade Desk Finops
+  name: The Trade Desk Finops
   primary_unit: ''
   service_category: ''
   slug: trade-desk-finops
@@ -439,21 +493,21 @@ modified: '2026-08-13'
 name: The Trade Desk
 nav: Providers
 network: true
-overview: 'The Trade Desk publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advertiser API, DeletionOptOut API, OfflineConversion API, and 8 more. Tagged areas include Advertising, Programmatic Advertising, DSP, AdTech, and Connected TV.
+overview: 'The Trade Desk publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Advertiser API, DeletionOptOut API, OfflineConversion API, and 8 more. Tagged areas include Advertising, Programmatic Advertising, DSP, AdTech, and Connected TV.
 
 
   The The Trade Desk catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Trade Desk''s developer surface includes API reference, signup flow, support, changelog, sandbox, authentication, developer portal, and 61 more developer resources.'
+  The Trade Desk''s developer surface includes API reference, signup flow, support, changelog, sandbox, authentication, developer portal, and 63 more developer resources.'
 plans:
-- name: Trade Desk Plans Pricing
+- name: The Trade Desk Plans Pricing
   plan_count: 0
   slug: trade-desk-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Trade Desk Rate Limits
+  name: The Trade Desk Rate Limits
   slug: trade-desk-rate-limits
 rules:
 - authorship: generated
@@ -469,34 +523,51 @@ rules:
     warn: 1
   slug: trade-desk-rules
 scopes:
-- name: Trade Desk Scopes
+- name: The Trade Desk Scopes
   scope_count: 91
   slug: trade-desk-scopes
   summary_line: 91 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 57.8
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.01
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.1
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 44.2
-    developer_ergonomics: 80.4
-    discoverability: 75.8
-    operational_transparency: 42.1
+    contract_quality: 48.1
+    developer_ergonomics: 78.5
+    discoverability: 76.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.8
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -516,9 +587,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -526,19 +597,19 @@ score:
 screenshot: https://apis.io/screenshots/trade-desk/trade-desk-2026-06-20T195532.png
 security:
 - kind: authentication
-  name: Trade Desk Authentication
+  name: The Trade Desk Authentication
   slug: trade-desk-authentication
   summary_line: apiKey/oauth2/openIdConnect/http · 7 schemes
 - kind: domain-security
-  name: Trade Desk Domain Security
+  name: The Trade Desk Domain Security
   slug: trade-desk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Trade Desk Vulnerability Disclosure
+  name: The Trade Desk Vulnerability Disclosure
   slug: trade-desk-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 - kind: trust-center
-  name: Trade Desk Trust Center
+  name: The Trade Desk Trust Center
   slug: trade-desk-trust-center
   summary_line: SSAE18 SOC 2 Type 2, SSAE18 SOC 1, Sarbanes-Oxley (SOX) Section 404, PCI DSS SAQ A (self-attestation)
 skill_count: 4

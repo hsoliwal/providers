@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://voice.getprosperapp.com
@@ -173,10 +183,39 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.getprosper.ai/faq
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.getprosper.ai/integrations
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/prospertechnologies
+- group: commercial
+  href: https://artifacts.apis.io/prosper-ai/terms/prosper-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prosper-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prosper-ai/privacy/prosper-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prosper-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prosper-ai/eligibility/prosper-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prosper-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prosper-ai/ai-preferences/prosper-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prosper-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prosper-ai/data-license/prosper-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prosper-ai-data-license.yml
 created: '2026-07-17'
 description: 'Prosper AI is an AI-native voice automation platform for healthcare operations, founded in 2023 and backed by Andreessen Horowitz (a16z), Emergence Capital, Base10, Company Ventures and Y Combinator. Prosper runs the voice-heavy work of clinic and revenue-cycle operations end-to-end: answering and placing patient phone calls, appointment scheduling directly into the EHR, insurance eligibility and benefits verification, prior authorization, and patient billing follow-up. The platform integrates with 80+ EHR, practice-management and clearinghouse systems (Epic, athenahealth, Cerner, MEDITECH, NextGen, Nextech, Allscripts/Altera, Availity, Healthie). Prosper exposes a public REST API (Prosper Voice, /api/v1) for driving campaigns, targets, live calls and call-log export, plus a hosted, OAuth-protected Model Context Protocol (MCP) server for agent access. Prosper is HIPAA compliant and SOC 2 Type II attested and signs Business Associate Agreements.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/prosper-ai.png
@@ -189,14 +228,14 @@ modified: '2026-07-20'
 name: Prosper AI
 nav: Providers
 network: true
-overview: 'Prosper AI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Call Logs API, Campaigns API, and 3 more. Tagged areas include Company, Healthcare, Voice AI, Revenue Cycle Management, and Patient Access.
+overview: 'Prosper AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including API Keys API, Call Logs API, Campaigns API, and 3 more. Tagged areas include Company, Healthcare, Voice AI, Revenue Cycle Management, and Patient Access.
 
 
   The Prosper AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Prosper AI''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, and 13 more developer resources.'
-random_paper: 18
+  Prosper AI''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, and 19 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -211,29 +250,46 @@ rules:
     warn: 4
   slug: prosper-ai-rules
 scopes:
-- name: Prosper Ai Scopes
+- name: Prosper AI Scopes
   scope_count: 1
   slug: prosper-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 46.9
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.34
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.5
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 38.5
-    developer_ergonomics: 58.9
+    contract_quality: 44.1
+    developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 46.9
+  previous_composite: 46.8
   provenance:
     conformance: first-party
     contracts:
@@ -252,21 +308,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/prosper-ai/prosper-ai-2026-08-17T081402.png
 security:
 - kind: authentication
-  name: Prosper Ai Authentication
+  name: Prosper AI Authentication
   slug: prosper-ai-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Prosper Ai Domain Security
+  name: Prosper AI Domain Security
   slug: prosper-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

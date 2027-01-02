@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: partial
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 17
+- acting_count: 37
   human_in_the_loop: 0
   name: Langbase Agentic Access
-  operation_count: 23
+  operation_count: 55
   slug: langbase-agentic-access
-  summary_line: 23 operations · 17 acting
+  summary_line: 55 operations · 37 acting
 api_count: 1
 apis:
 - baseURL: https://api.langbase.com/v1
@@ -162,7 +172,7 @@ common:
   url: https://langbase.com/pricing
 - group: other
   href: https://artifacts.apis.io/langbase/capabilities/langbase-capability-edges.yml
-  title: ''
+  title: Langbase Business Capability Map
   type: CapabilityMap
   url: capabilities/langbase-capability-edges.yml
 - group: agent
@@ -236,7 +246,7 @@ modified: '2026-07-01'
 name: Langbase
 nav: Providers
 network: true
-overview: 'Langbase publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Chunker API, Embed API, and 12 more. Tagged areas include Artificial Intelligence, Agents, RAG, LLM, and Serverless.
+overview: 'Langbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agent API, Chunker API, Embed API, and 12 more. Tagged areas include Artificial Intelligence, Agents, RAG, LLM, and Serverless.
 
 
   The Langbase catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,7 +257,7 @@ plans:
 - name: Langbase Plans Pricing
   plan_count: 4
   slug: langbase-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 6
   name: Langbase Rate Limits
@@ -267,38 +277,55 @@ rules:
   slug: langbase-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 31.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 47.2
-    developer_ergonomics: 31.0
+    contract_quality: 49.7
+    developer_ergonomics: 14.0
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 37.3
+    operational_transparency: 21.4
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 62.5
-      total: 24
+      marker_coverage: 100.0
+      total: 15
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -312,7 +339,7 @@ security:
 - kind: domain-security
   name: Langbase Domain Security
   slug: langbase-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Langbase Vulnerability Disclosure
   slug: langbase-vulnerability-disclosure

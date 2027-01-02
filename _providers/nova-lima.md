@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Resource-oriented REST API (v1.0) for Runrun.it work and project management: tasks, projects, boards, clients, teams, users, comments, documents, evaluations, and time-worked reporting. JSON, ISO 8601'
@@ -154,6 +164,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nova-lima-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/nova-lima/privacy/nova-lima-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nova-lima-privacy-policy.yml
 created: '2026-07-17'
 description: Runrun.it (headquartered in Nova Lima, Brazil, and backed by 500 Global) is process and project management software that automates work requests and organizes a team's tasks, projects, clients, time tracking, and documents in a single place. Its public REST API (v1.0) exposes tasks, projects, boards and board stages, clients, teams, users, comments, documents, evaluations, templates, and time-worked reporting, authenticated with App-Key and User-Token request headers on paid plans. The platform also publishes an OAuth 2.0/2.1 authorization server (authorization code + PKCE), a hosted OAuth-protected MCP server at /mcp, and a webhook event system covering roughly 35 task, project, client, team, and comment events.
 image: https://runrun.it/static/images/logo_1200X630.png
@@ -172,8 +187,8 @@ overview: 'Nova Lima is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Nova Lima catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Nova Lima''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 17 more developer resources.'
-random_paper: 12
+  Nova Lima''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 18 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Nova Lima Rate Limits
@@ -185,22 +200,33 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 35.6
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 33.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 75.0
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -208,7 +234,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 35.6
+  previous_composite: 34.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -217,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

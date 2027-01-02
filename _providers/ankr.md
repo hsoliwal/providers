@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 50.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -59,36 +69,125 @@ apis:
   baseurl_source: declared
   description: Liquid staking pool statistics (TVL, APR, holders, supply).
   name: ankr Metrics API
+  phrasing_intents:
+  - id: getStakingMetrics
+    intent: Get staking metrics for all liquid staking tokens
+    question: What is the staking yield across all Ankr liquid staking tokens?
+  - id: getStakingMetricsByToken
+    intent: Get staking metrics for one liquid staking token
+    question: What is the staking yield for ankrETH?
+  phrasing_ops: 2
   slug: ankr-metrics-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: NFT methods — ownership, metadata, holders, and transfer history.
   name: ankr NFT API
+  phrasing_intents:
+  - id: ankrGetNFTsByOwner
+    intent: List NFTs owned by a wallet
+    question: Which NFTs does a particular wallet hold across all chains?
+  - id: ankrGetNFTMetadata
+    intent: Get metadata for one NFT
+    question: What is the name and image of a specific NFT?
+  - id: ankrGetNFTHolders
+    intent: List holders of an NFT contract
+    question: Who holds a given NFT contract?
+  - id: ankrGetNftTransfers
+    intent: List NFT transfers
+    question: Who has bought or sold a particular NFT over time?
+  phrasing_ops: 4
   slug: ankr-nft-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: Query methods — blockchain statistics, blocks, logs, transactions, interactions.
   name: ankr Query API
+  phrasing_intents:
+  - id: ankrGetBlockchainStats
+    intent: Get aggregate blockchain statistics
+    question: What are the aggregate stats across all supported blockchains?
+  - id: ankrGetBlocks
+    intent: Get full block information for a range
+    question: Can I fetch the full block data for a range of block heights?
+  - id: ankrGetLogs
+    intent: Get event logs from a block range
+    question: Where can I read the event logs from a set of blocks?
+  - id: ankrGetTransactionsByHash
+    intent: Get a transaction by hash
+    question: How do I look up a transaction when I have its hash?
+  - id: ankrGetTransactionsByAddress
+    intent: Get a wallet's transaction history
+    question: What transactions has a particular wallet address made?
+  - id: ankrGetInteractions
+    intent: See which chains a wallet has interacted with
+    question: Which chains has a given wallet address interacted with?
+  phrasing_ops: 6
   slug: ankr-query-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: Trustless exchange ratio between native and liquid staking tokens.
   name: ankr Ratio API
+  phrasing_intents:
+  - id: getTrustlessRatio
+    intent: Get the trustless exchange ratio
+    question: What is the trustless exchange ratio between ETH and ankrETH?
+  phrasing_ops: 1
   slug: ankr-ratio-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: Time-based and event-triggered automation tasks.
   name: ankr Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List automation tasks
+    question: Which time-based or event-triggered tasks have I set up?
+  - id: createTask
+    intent: Schedule a contract call
+    question: How do I have a contract function run automatically on a schedule?
+  - id: getTask
+    intent: Get an automation task
+    question: What trigger and function does a specific task use?
+  - id: deleteTask
+    intent: Cancel and delete an automation task
+    question: How do I stop a scheduled task before it runs?
+  phrasing_ops: 4
   slug: ankr-tasks-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: Token methods — balances, prices, holders, currencies, and transfers.
   name: ankr Token API
+  phrasing_intents:
+  - id: ankrGetAccountBalance
+    intent: Get native and ERC-20 balances for a wallet
+    question: How much native and ERC-20 token balance does a wallet have across chains?
+  - id: ankrGetCurrencies
+    intent: List currencies supported by a blockchain
+    question: Which currencies does a given blockchain support?
+  - id: ankrGetTokenPrice
+    intent: Get the current USD price of a token
+    question: What is the current USD price of a native or ERC-20 token?
+  - id: ankrGetTokenPriceHistory
+    intent: Get a token's price history over a time window
+    question: How has a token's price changed over the last month?
+  - id: ankrGetTokenHolders
+    intent: List the holders of an ERC-20 token
+    question: Who holds a given ERC-20 token contract?
+  - id: ankrGetTokenHoldersCount
+    intent: Count the holders of an ERC-20 token
+    question: How many holders does an ERC-20 token have?
+  - id: ankrGetTokenTransfers
+    intent: Get ERC-20 transfer history for an address or token
+    question: What ERC-20 transfers has a wallet made?
+  phrasing_ops: 7
   slug: ankr-token-api
 - baseURL: https://rpc.ankr.com
   baseurl_source: declared
   description: Validator metadata, unbond times, reward release windows.
   name: ankr Validators API
+  phrasing_intents:
+  - id: getValidators
+    intent: List Ankr-operated validators on a chain
+    question: Which validators does Ankr operate on Ethereum?
+  phrasing_ops: 1
   slug: ankr-validators-api
 arazzos:
 - description: Read full blocks for a range, then pull event logs from the same range.
@@ -118,7 +217,7 @@ arazzos:
 - description: Read a wallet's token balances and then its recent ERC-20 transfer history.
   name: Ankr Wallet Portfolio Snapshot
   slug: ankr-wallet-portfolio-workflow
-artifact_total: 77
+artifact_total: 81
 asyncapis:
 - description: 'AsyncAPI description of Ankr''s WebSocket JSON-RPC surface for blockchain subscriptions. Ankr exposes a single multichain WSS endpoint at `wss://rpc.ankr.com/{chain_slug}/{apiKey}` for every chain its '
   name: Ankr RPC Service — WebSocket Subscriptions
@@ -176,6 +275,93 @@ collections:
   name: Ankr Advanced EVM Validators API
   slug: open-ankr-validators-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/ankr/changelog/ankr-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ankr-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/rules/ankr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ankr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/rules/ankr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ankr-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/rules/ankr-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ankr-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/ankr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/data-model/ankr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ankr-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/errors/ankr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ankr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ankr/conformance/ankr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ankr-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ankr/overlays/ankr-metrics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ankr-metrics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ankr/llms/ankr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ankr-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ankr/mcp/ankr-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ankr-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/ankr/well-known/ankr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ankr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ankr/hosts/ankr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ankr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ankr/integrations/ankr-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ankr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ankr/vendors/ankr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ankr-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ankr.com/press
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.ankr.com/docs/Changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.ankr.com/docs/rpc-service/getting-started/basics-premium/
 - group: company
   title: ''
   type: Website
@@ -201,47 +387,47 @@ common:
   url: https://www.postman.com/kinlaneapi/ankr/overview
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-block-log-inspection-workflow.yml
-  title: ''
+  title: Ankr Block And Log Inspection
   type: Arazzo
   url: arazzo/ankr-block-log-inspection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-chain-overview-workflow.yml
-  title: ''
+  title: Ankr Chain Overview
   type: Arazzo
   url: arazzo/ankr-chain-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-nft-collection-audit-workflow.yml
-  title: ''
+  title: Ankr NFT Collection Audit
   type: Arazzo
   url: arazzo/ankr-nft-collection-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-nft-inventory-workflow.yml
-  title: ''
+  title: Ankr Wallet NFT Inventory
   type: Arazzo
   url: arazzo/ankr-nft-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-token-holder-distribution-workflow.yml
-  title: ''
+  title: Ankr Token Holder Distribution
   type: Arazzo
   url: arazzo/ankr-token-holder-distribution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-token-price-and-history-workflow.yml
-  title: ''
+  title: Ankr Token Price And History
   type: Arazzo
   url: arazzo/ankr-token-price-and-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-transaction-deep-dive-workflow.yml
-  title: ''
+  title: Ankr Transaction Deep Dive
   type: Arazzo
   url: arazzo/ankr-transaction-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-wallet-cross-chain-activity-workflow.yml
-  title: ''
+  title: Ankr Wallet Cross-Chain Activity
   type: Arazzo
   url: arazzo/ankr-wallet-cross-chain-activity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-wallet-portfolio-workflow.yml
-  title: ''
+  title: Ankr Wallet Portfolio Snapshot
   type: Arazzo
   url: arazzo/ankr-wallet-portfolio-workflow.yml
 - group: start
@@ -289,59 +475,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Ankr-network
 - group: build
-  title: ''
+  title: ankr.js (TypeScript SDK)
   type: SDKs
   url: https://github.com/Ankr-network/ankr.js
 - group: build
-  title: ''
+  title: ankr-python-sdk
   type: SDKs
   url: https://github.com/Ankr-network/ankr-python-sdk
 - group: build
-  title: ''
+  title: ankr-sdk-nodejs
   type: SDKs
   url: https://github.com/Ankr-network/ankr-sdk-nodejs
 - group: build
-  title: ''
+  title: Ankr Mirage Unity SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unity-sdk
 - group: build
-  title: ''
+  title: Ankr Mirage Unreal SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unreal-sdk
 - group: build
-  title: ''
+  title: Ankr Mirage Unreal Aptos SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unreal-aptos-sdk
 - group: build
-  title: ''
+  title: Ankr Compound SDK
   type: SDKs
   url: https://github.com/Ankr-network/ankr-compound-sdk
 - group: build
-  title: ''
+  title: AnkrScan Go SDK
   type: SDKs
   url: https://github.com/Ankr-network/ankrscan-sdk
 - group: build
-  title: ''
+  title: Ankr CLI
   type: CLI
   url: https://github.com/Ankr-network/ankr-cli
 - group: build
-  title: ''
+  title: Ankr Docs source
   type: SourceCode
   url: https://github.com/Ankr-network/ankr-docs
 - group: build
-  title: ''
+  title: Ankr Erigon fork
   type: SourceCode
   url: https://github.com/Ankr-network/erigon
 - group: other
-  title: ''
+  title: AnkrScan
   type: BlockExplorer
   url: https://ankrscan.io
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://api-docs.ankr.com/reference/
 - group: docs
-  title: ''
+  title: API Reference llms.txt
   type: Documentation
   url: https://api-docs.ankr.com/llms.txt
 - group: operate
@@ -381,6 +567,34 @@ common:
   title: ''
   type: SpectralRules
   url: rules/ankr-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/ankr/terms/ankr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ankr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ankr/eligibility/ankr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ankr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ankr/ai-preferences/ankr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ankr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ankr/data-license/ankr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ankr-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: Documentation llms.txt endpoint returns 401 Unauthorized, indicating API access is gated behind authentication.
+  evidence:
+  - status: 401
+    url: https://api-docs.ankr.com/llms.txt
+  reason: auth-required
+  state: gated
 created: '2026-05-25'
 description: Ankr is a Web3 infrastructure provider whose multichain RPC, Advanced API, liquid staking, contract automation, and Rollup-as-a-Service products serve developers, exchanges, and enterprises across 80+ blockchains. The Node API exposes JSON-RPC and WebSocket endpoints at rpc.ankr.com/{chain}; the Advanced API (AAPI) layers an indexed query surface across 19 EVM mainnets for NFT, token, and historical-data reads. Ankr also operates liquid staking pools (ankrETH, ankrBNB, ankrPOL, ankrAVAX, ankrFTM, ankrDOT, ankrFLOW), a contract automation service on BNB Smart Chain, and an enterprise Rollup-as-a-Service practice that supports OP Stack, Polygon CDK, and Arbitrum Orbit variants. Infrastructure runs as a global DePIN of bare-metal nodes in 30+ regions serving roughly 8 billion daily RPC requests.
 examples:
@@ -454,13 +668,13 @@ modified: '2026-09-16'
 name: Ankr
 nav: Providers
 network: true
-overview: 'Ankr publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, NFT API, Query API, and 5 more. Tagged areas include Web3, EVM, NFT, Real-Time, and Ethereum.
+overview: 'Ankr publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Metrics API, NFT API, Query API, and 5 more. Tagged areas include Web3, EVM, NFT, Real-Time, and Ethereum.
 
 
   The Ankr catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Ankr''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, CLI, and 40 more developer resources.'
+  Ankr''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, signup flow, pricing, and 62 more developer resources.'
 plans:
 - name: Ankr Plans Pricing
   plan_count: 12
@@ -468,7 +682,7 @@ plans:
 - name: Ankr Price Estimates
   plan_count: 0
   slug: ankr-price-estimates
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Ankr Rate Limits
@@ -510,40 +724,59 @@ rules:
     warn: 3
   slug: ankr-rules
 score:
-  band: strong
-  composite: 60.3
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.56
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 44
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 71.3
-    developer_ergonomics: 63.1
-    discoverability: 73.3
-    operational_transparency: 13.2
-  previous_composite: 60.3
+    access_clarity: 78.7
+    contract_governance: 45.5
+    contract_quality: 73.6
+    developer_ergonomics: 81.9
+    discoverability: 81.7
+    operational_transparency: 26.2
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -557,7 +790,17 @@ security:
 - kind: domain-security
   name: Ankr Domain Security
   slug: ankr-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: automation
+  slug: ankr-automation
+- name: ankr-fetch-address-activity
+  slug: ankr-fetch-address-activity
+- name: ankr-get-token-price-and-history
+  slug: ankr-get-token-price-and-history
+- name: ankr-manage-tasks
+  slug: ankr-manage-tasks
 slug: ankr
 tags:
 - Web3

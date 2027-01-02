@@ -20,32 +20,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Two HundredX-operated Model Context Protocol servers reachable on the public internet — "HX BigQuery MCP Server" 2.0.0 at hx-bigquery-mcp.hundredx.com and "Jupyter MCP Server" 2.0.0 at jupyter-mcp.hun
   name: HundredX MCP Servers
   slug: hundredx-mcp
-artifact_total: 8
+artifact_total: 7
 common:
 - group: auth
   href: https://artifacts.apis.io/hundredx/security/hundredx-vulnerability-disclosure.yml
@@ -145,6 +155,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hundredx-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hundredx/terms/hundredx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hundredx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hundredx/privacy/hundredx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hundredx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hundredx/eligibility/hundredx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hundredx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hundredx/ai-preferences/hundredx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hundredx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hundredx/data-license/hundredx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hundredx-data-license.yml
 created: '2026-08-22'
 description: 'HundredX is a Dallas/Addison, Texas data and insights company founded in 2012 that measures customer experience at scale and links it to future business performance. Its "data for good" model collects double-blind, ethically sourced feedback through HundredX Causes programs — contributing funding to nonprofits for every qualifying response — and has accumulated tens of millions of pieces of first-party consumer feedback across 80+ industries covering roughly two-thirds of the US economy. The company packages that corpus as the HundredX GO Score (Growth Outlook), a leading indicator of revenue growth and market performance 6-12 months ahead, and licenses it to enterprises, institutional investors and AI platforms through a sales-led motion and partner alliances with Deloitte and Goldman Sachs. HundredX operates no public developer program: delivery is through a customer portal, negotiated data feeds and partner channels, and no API documentation, OpenAPI description or pricing
   is published.'
@@ -160,40 +195,46 @@ network: true
 overview: 'HundredX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Customer Experience, Consumer Insights, Market Research, Alternative Data, and Investment Research.
 
 
-  HundredX''s developer surface includes support, engineering blog, authentication, and 18 more developer resources.'
+  HundredX''s developer surface includes support, engineering blog, authentication, and 23 more developer resources.'
 plans:
-- name: Hundredx Plans Pricing
+- name: HundredX Plans Pricing
   plan_count: 0
   slug: hundredx-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: Hundredx Rate Limits
+  name: HundredX Rate Limits
   slug: hundredx-rate-limits
-scopes:
-- name: Hundredx Scopes
-  scope_count: 0
-  slug: hundredx-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    base: 22.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 23.8
+    operational_transparency: 9.5
+  previous_composite: 26.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -202,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -213,15 +254,15 @@ score:
 screenshot: https://apis.io/screenshots/hundredx/hundredx-2026-09-02T145756.png
 security:
 - kind: authentication
-  name: Hundredx Authentication
+  name: HundredX Authentication
   slug: hundredx-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Hundredx Domain Security
+  name: HundredX Domain Security
   slug: hundredx-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hundredx Vulnerability Disclosure
+  name: HundredX Vulnerability Disclosure
   slug: hundredx-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: hundredx

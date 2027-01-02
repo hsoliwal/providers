@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Tigergraph Agentic Access
+  name: TigerGraph Agentic Access
   operation_count: 22
   slug: tigergraph-agentic-access
   summary_line: 22 operations · 9 acting
@@ -152,12 +162,17 @@ common:
   title: ''
   type: Blog
   url: https://www.tigergraph.com/blog/
+- group: other
+  href: https://artifacts.apis.io/tigergraph/compliance/tigergraph-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tigergraph-compliance.yml
 created: '2026-06-20'
 description: TigerGraph is a distributed, native parallel graph database and analytics platform. Its database server exposes a built-in REST++ API for reading and writing vertices and edges, running installed GSQL queries, managing schema, and issuing authentication tokens, alongside the GSQL server and the fully managed TigerGraph Savanna (Cloud) service.
 finops:
 - has_sources: true
   method: generated
-  name: Tigergraph Finops
+  name: TigerGraph Finops
   primary_unit: ''
   service_category: Databases
   slug: tigergraph-finops
@@ -168,21 +183,21 @@ modified: '2026-06-20'
 name: TigerGraph
 nav: Providers
 network: true
-overview: 'TigerGraph publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Data API, Query API, and 2 more. Tagged areas include Graph Database, Analytics, GSQL, REST++, and Graph Analytics.
+overview: 'TigerGraph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Data API, Query API, and 2 more. Tagged areas include Graph Database, Analytics, GSQL, REST++, and Graph Analytics.
 
 
   The TigerGraph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TigerGraph''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  TigerGraph''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Tigergraph Plans Pricing
+- name: TigerGraph Plans Pricing
   plan_count: 3
   slug: tigergraph-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 4
-  name: Tigergraph Rate Limits
+  name: TigerGraph Rate Limits
   slug: tigergraph-rate-limits
 rules:
 - authorship: generated
@@ -199,27 +214,44 @@ rules:
   slug: tigergraph-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.53
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 40.7
-    developer_ergonomics: 32.1
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 31.3
+    contract_quality: 48.1
+    developer_ergonomics: 31.4
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
@@ -228,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -238,15 +270,15 @@ score:
 screenshot: https://apis.io/screenshots/tigergraph/tigergraph-2026-06-20T195352.png
 security:
 - kind: authentication
-  name: Tigergraph Authentication
+  name: TigerGraph Authentication
   slug: tigergraph-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tigergraph Domain Security
+  name: TigerGraph Domain Security
   slug: tigergraph-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tigergraph Trust Center
+  name: TigerGraph Trust Center
   slug: tigergraph-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: tigergraph

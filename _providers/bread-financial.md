@@ -16,46 +16,65 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
-api_count: 9
+  score: 39.3
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 111
+  human_in_the_loop: 2
+  name: Bread Financial Agentic Access
+  operation_count: 197
+  slug: bread-financial-agentic-access
+  summary_line: 197 operations · 111 acting · 2 human-in-the-loop
+api_count: 10
 apis:
-- description: Next-generation Bread Pay REST API for managing buyers, merchant accounts, personalized payment options and pricing, and the merchant transaction lifecycle (authorize, capture, cancel, refund). Secure
-  name: BreadPay Platform API
-  slug: breadpay-platform-api
 - description: The Bread Pay API enables merchants to integrate installment financing options into online and in-store checkout flows. Supports creating financing applications, retrieving loan statuses, managing tra
   name: Bread Pay API
   slug: bread-pay-api
 - description: SplitPay is a short-term financing alternative for retail merchants, enabling customers to split purchases into manageable payments and helping retailers attract price-sensitive customers while increa
   name: Bread SplitPay API
   slug: split-pay-api
+- baseURL: https://api-preview.platform.breadpayments.com/
+  baseurl_source: spec
+  description: ''
+  name: Bread Financial Application API
+  slug: bread-financial-application-api
 - baseURL: https://api.platform.breadpayments.com/api
   baseurl_source: declared
   description: The Application API from Bread Financial — 5 operation(s) for application.
-  name: Bread Financial Application API
-  slug: bread-financial-application-api
+  name: Foundations API
+  slug: foundations-api
 - baseURL: https://api.platform.breadpayments.com/api
   baseurl_source: declared
   description: The As Low As API from Bread Financial — 2 operation(s) for as low as.
@@ -118,6 +137,7 @@ apis:
   slug: bread-financial-payment-methods-api
 - baseURL: https://api.platform.breadpayments.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The PaymentProductEnrollments API from Bread Financial — 1 operation(s) for paymentproductenrollments.
   name: Bread Financial Payment Product Enrollments API
   slug: bread-financial-paymentproductenrollments-api
@@ -166,15 +186,80 @@ apis:
   description: The Virtual Card API from Bread Financial — 12 operation(s) for virtual card.
   name: Bread Financial Virtual Card API
   slug: bread-financial-virtual-card-api
-artifact_total: 34
+- description: Browser-side JavaScript SDK that exposes the BreadPayments object for rendering the Bread modal, embedded placements, prequalification, and cart/checkout flows on merchant sites. Loaded from Bread CDN
+  name: Bread JavaScript SDK
+  slug: bread-javascript-sdk
+- description: Official Bread Financial mobile SDK for iOS published as breadfinancial-brand-partners-ios on the bppub GitHub organization. Provides batch prescreen, unified prequalification, placement rendering, ap
+  name: Bread Financial Brand Partners iOS SDK
+  slug: bread-financial-brand-partners-ios-sdk
+- description: Official Bread Financial mobile SDK for Android (Kotlin) published as breadfinancial-brand-partners-android on the bppub GitHub organization. Provides batch prescreen, unified prequalification, placem
+  name: Bread Financial Brand Partners Android SDK
+  slug: bread-financial-brand-partners-android-sdk
+- description: Outbound webhook system for the BreadPay Platform that notifies merchant systems of transaction lifecycle events. Documented under the BreadPay developer site with setup, concepts, validation, and cli
+  name: Bread Webhooks
+  slug: bread-webhooks
+- description: Manage Bread shopping carts that initiate the BNPL checkout flow.
+  name: Alliance Data Systems (Bread Financial Holdings) Carts API
+  slug: alliance-data-systems-carts-api
+- description: Attach carrier and tracking-number information to a transaction.
+  name: Alliance Data Systems (Bread Financial Holdings) Shipping API
+  slug: alliance-data-systems-shipping-api
+- description: Manage completed Bread Pay transactions.
+  name: Alliance Data Systems (Bread Financial Holdings) Transactions API
+  slug: alliance-data-systems-transactions-api
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Bread Financial Webhooks
   slug: bread-financial-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/bread-financial/agentic-access/bread-financial-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/bread-financial-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/bread-financial/rules/bread-financial-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bread-financial-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bread-financial/json-ld/bread-financial-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bread-financial-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bread-financial/vocabulary/bread-financial-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bread-financial-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bread-financial/data-model/bread-financial-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bread-financial-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bread-financial/errors/bread-financial-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bread-financial-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/bread-financial/hosts/bread-financial-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bread-financial-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bread-financial/vendors/bread-financial-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bread-financial-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://mysavings.breadfinancial.com/login
 - group: other
   href: https://artifacts.apis.io/bread-financial/capabilities/bread-financial-capability-edges.yml
-  title: ''
+  title: Bread Financial Business Capability Map
   type: CapabilityMap
   url: capabilities/bread-financial-capability-edges.yml
 - group: other
@@ -284,11 +369,6 @@ common:
   title: ''
   type: SDKs
   url: packages/bread-financial-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/bread-financial/llms/bread-financial-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/bread-financial-llms.txt
 - group: auth
   href: https://artifacts.apis.io/bread-financial/authentication/bread-financial-authentication.yml
   title: ''
@@ -339,83 +419,111 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bread-financial-domain-security.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/getbread
 - group: docs
   title: ''
   type: Documentation
   url: https://developers.breadfinancial.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://platform-docs.breadpayments.com/bread-developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://newsroom.breadfinancial.com/rss.xml
 created: '2026-07-17'
 description: 'Bread Financial (formerly Alliance Data Systems) is a US consumer financial services company providing branded and co-brand credit cards, private-label and general-purpose lending, and point-of-sale buy-now-pay-later financing under the Bread Pay brand. Its developer surface, Bread Pay, exposes a REST API platform for merchants to embed installment and revolving financing into online and in-store checkout: the next-generation BreadPay Platform API (api.platform.breadpayments.com) manages buyers, merchant accounts, payment options, pricing, and the transaction lifecycle (authorize, capture, cancel, refund), secured with OAuth 2.0 client-credentials and JWT access tokens; a legacy Bread Classic Merchant API manages checkout carts and transactions; and browser (JavaScript) plus native iOS and Android SDKs render placements, prequalification (RTPS), and the Bread checkout modal on merchant storefronts. Bread also ships e-commerce platform plugins (Shopify, Magento 2, BigCommerce,
   WooCommerce, Miva, Volusion, Salesforce Commerce Cloud) and a partner sandbox. This profile was surfaced as a portfolio company of Bessemer Venture Partners.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bread-financial.png
+jsonld:
+- class_count: 41
+  name: Bread Financial Context
+  property_count: 77
+  slug: bread-financial-context
 layout: provider
 modified: '2026-07-18'
 name: Bread Financial
 nav: Providers
 network: true
-overview: 'Bread Financial publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, As Low As API, Auth API, and 23 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
+overview: 'Bread Financial publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Application API, Foundations API, As Low As API, and 30 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
 
 
-  The Bread Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Bread Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bread Financial''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 31 more developer resources.'
-random_paper: 0
+  Bread Financial''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, engineering blog, and 39 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Bread Financial API Rules
-  rule_count: 60
+  rule_count: 65
   severity_counts:
-    error: 38
+    error: 42
     hint: 0
     info: 1
-    warn: 21
+    warn: 22
   slug: bread-financial-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.54
+      facet: regulatory
+      mean: 20.4
+      score: 10.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.04
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 39.5
+    artifact_dirs: 38
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: -0.9
   facets:
-    access_clarity: 0.0
-    contract_governance: 31.8
-    contract_quality: 59.8
-    developer_ergonomics: 75.5
-    discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 39.7
+    access_clarity: 10.6
+    contract_governance: 35.6
+    contract_quality: 67.5
+    developer_ergonomics: 71.5
+    discoverability: 60.7
+    operational_transparency: 11.9
+  previous_composite: 44.9
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 4.3
       total: 23
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    regime: Banking & Open Finance
+    regime_id: banking_open_finance
+    score: 10.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/bread-financial/bread-financial-2026-07-25T203733.png
 security:
 - kind: authentication
@@ -446,5 +554,19 @@ tags:
 - Consumer Finance
 - Point-of-Sale
 - E-Commerce
+- Financial Services
+- Bread Pay
+- Private Label Credit
+- Co Brand Credit Cards
+- Loyalty Programs
+- Marketing
+- Data Driven Marketing
+- Savings
+- Personal Loans
+- Consumer Banking
+- Retail Finance
+- NYSE BFH
+- Comenity Bank
+- Rebrand
 website: https://www.breadfinancial.com
 ---

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,6 +109,11 @@ common:
   title: ''
   type: Website
   url: https://ntfy.sh/
+- group: other
+  href: https://artifacts.apis.io/ntfy/privacy/ntfy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ntfy-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: No OpenAPI or other machine‑readable contract was found despite public documentation.
@@ -118,26 +133,37 @@ network: true
 overview: 'ntfy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Notification, Open Source, Self-Hosted, and Pub/Sub.
 
 
-  ntfy''s developer surface includes changelog, engineering blog, documentation, and 10 more developer resources.'
-random_paper: 17
+  ntfy''s developer surface includes changelog, engineering blog, documentation, and 11 more developer resources.'
+random_paper: 9
 score:
-  band: minimal
-  composite: 9.9
+  band: emerging
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 15.1
+      score: 9.3
+      weight: 0.15
+    base: 16.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.36
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 39.3
-    operational_transparency: 26.3
+    developer_ergonomics: 18.6
+    discoverability: 50.0
+    operational_transparency: 38.1
   previous_composite: 15.4
   provenance:
     mcp: derived
@@ -146,10 +172,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -157,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/ntfy/ntfy-2026-11-03T140336.png
 security:
 - kind: domain-security
-  name: Ntfy Domain Security
+  name: ntfy Domain Security
   slug: ntfy-domain-security
   summary_line: TLSv1.3
 slug: ntfy

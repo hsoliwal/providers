@@ -13,36 +13,51 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 10.5
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/mailchannels/capabilities/mailchannels-capability-edges.yml
+  title: MailChannels Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailchannels-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/mailchannels/rate-limits/mailchannels-rate-limits.yml
   title: ''
@@ -201,6 +216,55 @@ common:
   title: ''
   type: Status
   url: https://status.mailchannels.net/
+- group: commercial
+  href: https://artifacts.apis.io/mailchannels/terms/mailchannels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailchannels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailchannels/privacy/mailchannels-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailchannels-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailchannels/eligibility/mailchannels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailchannels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailchannels/ai-preferences/mailchannels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailchannels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailchannels/data-license/mailchannels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailchannels-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailchannels/mailchannels-claude-code-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailchannels/mailchannels-codex-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailchannels/agent-email-toolkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailchannels/mailchannels-openclaw
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.mailchannels.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.mailchannels.com/.well-known/skills/index.json
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -240,15 +304,15 @@ overview: 'MailChannels is profiled on the [APIs.io](https://apis.io/) network. 
   The MailChannels catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MailChannels'' developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 27 more developer resources.'
+  MailChannels'' developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
-- name: Mailchannels Plans Pricing
+- name: MailChannels Plans Pricing
   plan_count: 4
   slug: mailchannels-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Mailchannels Rate Limits
+  name: MailChannels Rate Limits
   slug: mailchannels-rate-limits
 rules:
 - authorship: generated
@@ -264,24 +328,35 @@ rules:
     warn: 3
   slug: mailchannels-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 42.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 52.8
     catalog_earned_first_party: 20.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 8.3
-    developer_ergonomics: 41.7
-    discoverability: 46.4
-    operational_transparency: 34.2
-  previous_composite: 43.0
+    contract_quality: 9.9
+    developer_ergonomics: 64.4
+    discoverability: 57.1
+    operational_transparency: 33.3
+  previous_composite: 45.2
   provenance:
     conformance: first-party
     contracts:
@@ -299,25 +374,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mailchannels/mailchannels-2026-11-03T135241.png
 security:
 - kind: authentication
-  name: Mailchannels Authentication
+  name: MailChannels Authentication
   slug: mailchannels-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mailchannels Domain Security
+  name: MailChannels Domain Security
   slug: mailchannels-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Mailchannels Vulnerability Disclosure
+  name: MailChannels Vulnerability Disclosure
   slug: mailchannels-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mailchannels

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Darktrace OmniAPI is a gated REST API hosted on each customer's Darktrace cloud instance at <instance>.cloud.darktrace.com/omniapi. It provides programmatic access to Darktrace's ActiveAI platform
@@ -115,6 +125,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.darktrace.com/legal/terms-and-conditions
+- group: other
+  href: https://artifacts.apis.io/darktrace/compliance/darktrace-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/darktrace-compliance.yml
 created: '2026-05-23'
 description: Darktrace builds the ActiveAI Security Platform, an AI-native cybersecurity platform powered by Self-Learning AI that models normal behavior across network, email, cloud, identity, OT, and endpoint environments to detect novel threats without relying on predefined signatures. The platform spans Network, Email, Cloud, Identity, OT, Endpoint, and Secure AI products plus cross-platform capabilities including Cyber AI Analyst, Proactive Exposure Management, Attack Surface Management, Adaptive Human Defense, and Forensic Acquisition & Investigation. Darktrace exposes a gated REST API at <instance>.cloud.darktrace.com/omniapi for partner and customer integrations. Named a Leader in the 2025 Gartner Magic Quadrant for NDR; serves 10,000+ customers globally.
 features:
@@ -176,43 +191,55 @@ network: true
 overview: 'Darktrace is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cybersecurity, Self-Learning AI, ActiveAI, Network Detection and Response, and Email Security.
 
 
-  Darktrace''s developer surface includes developer portal, engineering blog, and 14 more developer resources.'
+  Darktrace''s developer surface includes developer portal, engineering blog, and 15 more developer resources.'
 plans:
 - name: Darktrace Plans Pricing
   plan_count: 1
   slug: darktrace-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Darktrace Rate Limits
   slug: darktrace-rate-limits
 score:
   band: emerging
-  composite: 15.8
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    base: 16.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.1
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 15.8
+    developer_ergonomics: 20.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 16.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

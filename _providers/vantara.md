@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -181,6 +191,26 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/vantara-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/vantara/terms/vantara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vantara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vantara/privacy/vantara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vantara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vantara/eligibility/vantara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vantara-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vantara/data-license/vantara-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vantara-data-license.yml
 created: '2026-07-17'
 description: Milana (formerly Vantara, a Homebrew-backed AI startup) is "the AI product engineer" — it records user sessions through a lightweight open-source browser SDK (milana-js) and uses vision AI to watch the replays, understand what users came to do and whether they succeeded, and surface friction that traditional analytics miss. Beyond the dashboard it exposes a hosted remote MCP server so Claude, Cursor, ChatGPT, and other agents can search sessions, trace user journeys, and run analyses, plus a GitHub codebase integration that lets the Milana agent read code alongside session data and open pull requests that ship fixes.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vantara.png
@@ -196,18 +226,29 @@ network: true
 overview: 'Milana is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Session Replay, Product Analytics, and Developer Tools.
 
 
-  Milana''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 24 more developer resources.'
-random_paper: 5
+  Milana''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 28 more developer resources.'
+random_paper: 29
 scopes:
-- name: Vantara Scopes
+- name: Milana Scopes
   scope_count: 7
   slug: vantara-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.0
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.99
+      facet: regulatory
+      mean: 15.1
+      score: 41.7
+      weight: 0.15
+    base: 34.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -215,13 +256,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 60.5
     discoverability: 55.4
-    operational_transparency: 44.7
-  previous_composite: 37.0
+    operational_transparency: 42.9
+  previous_composite: 38.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -242,19 +283,19 @@ score:
 screenshot: https://apis.io/screenshots/vantara/vantara-2026-09-02T165523.png
 security:
 - kind: authentication
-  name: Vantara Authentication
+  name: Milana Authentication
   slug: vantara-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Vantara Domain Security
+  name: Milana Domain Security
   slug: vantara-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Vantara Vulnerability Disclosure
+  name: Milana Vulnerability Disclosure
   slug: vantara-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Vantara Trust Center
+  name: Milana Trust Center
   slug: vantara-trust-center
   summary_line: trust center published
 skill_count: 1

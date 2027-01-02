@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -111,6 +121,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/world-fuel-services-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/world-fuel-services/terms/world-fuel-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/world-fuel-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/world-fuel-services/privacy/world-fuel-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/world-fuel-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/world-fuel-services/eligibility/world-fuel-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/world-fuel-services-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/world-fuel-services/ai-preferences/world-fuel-services-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/world-fuel-services-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/world-fuel-services/data-license/world-fuel-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/world-fuel-services-data-license.yml
 coverage:
   checked: '2026-08-29'
   detail: Every World Kinect machine surface sits behind the myWorld customer portal, and portal access is granted only after a sales contact form — the company publishes no developer portal, no API reference and no contract, and the one anonymously readable machine-readable document on any host it controls is the Auth0 OIDC discovery metadata at auth.wfscorp.com.
@@ -139,7 +174,7 @@ network: true
 overview: 'World Fuel Services is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 100, Energy, Aviation Fuel, Marine Fuel, and Fuel Distribution.
 
 
-  World Fuel Services'' developer surface includes support, engineering blog, authentication, and 12 more developer resources.'
+  World Fuel Services'' developer surface includes support, engineering blog, authentication, and 17 more developer resources.'
 plans:
 - name: World Fuel Services Plans Pricing
   plan_count: 0
@@ -172,20 +207,31 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 20.2
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.85
+      facet: regulatory
+      mean: 13.2
+      score: 25.5
+      weight: 0.15
+    base: 19.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.81
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -195,7 +241,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.2
+  previous_composite: 22.4
   provenance:
     conformance: first-party
   regulatory:
@@ -203,9 +249,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

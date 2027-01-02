@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: derived
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Appsumo Agentic Access
+  name: AppSumo Agentic Access
   operation_count: 4
   slug: appsumo-agentic-access
   summary_line: 4 operations · 2 acting
@@ -59,7 +69,7 @@ apis:
   description: Partner profile management
   name: AppSumo Profile API
   slug: appsumo-profile-api
-artifact_total: 19
+artifact_total: 22
 collections:
 - collection_type: postman
   name: AppSumo Licensing Licenses API
@@ -74,6 +84,85 @@ collections:
   name: AppSumo Licensing Licenses Profile API
   slug: open-appsumo-profile-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/appsumo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/lifecycle/appsumo-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/appsumo-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/rules/appsumo-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appsumo-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/rules/appsumo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appsumo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/rules/appsumo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appsumo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/vocabulary/appsumo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/appsumo-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/data-model/appsumo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/appsumo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/errors/appsumo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/appsumo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/appsumo/conformance/appsumo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/appsumo-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/appsumo/llms/appsumo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/appsumo-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/appsumo/mcp/appsumo-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/appsumo-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/appsumo/well-known/appsumo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/appsumo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/appsumo/hosts/appsumo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/appsumo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/appsumo/integrations/appsumo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/appsumo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/appsumo/vendors/appsumo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/appsumo-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://appsumo.com/collections/best-for/developers/
 - group: commercial
   href: https://artifacts.apis.io/appsumo/plans/appsumo-plans-pricing.yml
   title: ''
@@ -95,7 +184,7 @@ common:
   url: https://appsumo.com:443/blog
 - group: other
   href: https://artifacts.apis.io/appsumo/capabilities/appsumo-capability-edges.yml
-  title: ''
+  title: AppSumo Business Capability Map
   type: CapabilityMap
   url: capabilities/appsumo-capability-edges.yml
 - group: build
@@ -122,83 +211,91 @@ common:
   type: GitHubOrganization
   url: https://github.com/appsumo
 - group: company
-  title: ''
+  title: AppSumo Website
   type: Website
   url: https://appsumo.com/
 - group: docs
-  title: ''
+  title: Licensing API Documentation
   type: Documentation
   url: https://docs.licensing.appsumo.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://appsumo.com/sign-up/
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://appsumo.com/login/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://appsumo.com/pricing/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.licensing.appsumo.com/api/api__getting_started.html
 - group: auth
-  title: ''
+  title: OAuth
   type: OAuth
   url: https://docs.licensing.appsumo.com/faq/faq__oauth.html
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.licensing.appsumo.com/webhook/webhook__getting_started.html
 - group: start
-  title: ''
+  title: API Access for Developers
   type: GettingStarted
   url: https://appsumooriginals.helpscoutdocs.com/article/889-api-access-for-developers
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://appsumo.com/help/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://appsumo.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://appsumo.com/privacy-policy/
 - group: company
-  title: ''
+  title: AppSumo Blog
   type: Blog
   url: https://blog.appsumo.com/
 - group: company
-  title: ''
+  title: Partner Program
   type: PartnerProgram
   url: https://appsumo.com/partners/
 - group: other
-  title: ''
+  title: Affiliate Program
   type: Affiliate
   url: https://appsumo.com/affiliate/
 - group: other
-  title: ''
+  title: AppSumo on X (Twitter)
   type: X
   url: https://twitter.com/appsumo
 - group: company
-  title: ''
+  title: AppSumo on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/appsumo
 - group: company
-  title: ''
+  title: AppSumo on Facebook
   type: Facebook
   url: https://www.facebook.com/AppSumo
 - group: learn
-  title: ''
+  title: AppSumo on YouTube
   type: YouTube
   url: https://www.youtube.com/appsumo
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is provided as HTML pages without a published OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://docs.licensing.appsumo.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-24'
-description: AppSumo Licensing API Documentation - v2.
+description: AppSumo is a marketplace offering lifetime software deals for entrepreneurs, providing a licensing API that enables partners to manage licenses, activate customer accounts, and integrate with AppSumo’s platform. The API includes endpoints for creating, validating, and revoking licenses, as well as handling OAuth flows and webhooks for real-time updates. It supports AI-driven licensing setups and integrates with partner products to streamline user onboarding and license key distribution.
 examples:
 - key_count: 7
   name: License Example
@@ -206,13 +303,16 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Appsumo Finops
+  name: AppSumo Finops
   primary_unit: lifetime deal
   service_category: ''
   slug: appsumo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/appsumo.png
 json_schemas:
+- name: PartnerProfile
+  property_count: 4
+  slug: appsumo-partner-profile
 - name: License
   property_count: 7
   slug: license
@@ -234,21 +334,21 @@ modified: '2026-10-06'
 name: AppSumo
 nav: Providers
 network: true
-overview: 'AppSumo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Licenses API and Profile API. Tagged areas include Marketplace, Software-as-a-Service, and Software Deals.
+overview: 'AppSumo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Licenses API and Profile API. Tagged areas include Marketplace, Software-as-a-Service, Software Deals, E-Commerce, and SaaS Marketplace.
 
 
-  The AppSumo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The AppSumo catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  AppSumo''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, getting-started guide, support, and 22 more developer resources.'
+  AppSumo''s developer surface includes engineering blog, authentication, documentation, signup flow, pricing, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Appsumo Plans Pricing
+- name: AppSumo Plans Pricing
   plan_count: 9
   slug: appsumo-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Appsumo Rate Limits
+  name: AppSumo Rate Limits
   slug: appsumo-rate-limits
 rules:
 - authorship: generated
@@ -263,6 +363,18 @@ rules:
     warn: 3
   slug: appsumo-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: AppSumo API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: appsumo-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -276,39 +388,58 @@ rules:
   slug: appsumo-spectral-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.14
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 59.4
+    artifact_dirs: 38
+    catalog_earned: 69.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.6
+    catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
+    access_clarity: 68.1
+    contract_governance: 31.8
     contract_quality: 63.2
-    developer_ergonomics: 41.7
-    discoverability: 38.3
-    operational_transparency: 18.4
-  previous_composite: 51.2
+    developer_ergonomics: 56.3
+    discoverability: 61.7
+    operational_transparency: 19.0
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -316,17 +447,23 @@ score:
 screenshot: https://apis.io/screenshots/appsumo/appsumo-2026-06-20T172331.png
 security:
 - kind: authentication
-  name: Appsumo Authentication
+  name: AppSumo Authentication
   slug: appsumo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Appsumo Domain Security
+  name: AppSumo Domain Security
   slug: appsumo-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: appsumo-licenses-skill
+  slug: appsumo-licenses-skill
 slug: appsumo
 tags:
 - Marketplace
 - Software-as-a-Service
 - Software Deals
+- E-Commerce
+- SaaS Marketplace
 website: https://appsumo.com/
 ---

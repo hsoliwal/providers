@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-06'
+  score: 15.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The AGL Application Framework provides APIs for managing applications on the AGL platform including installation, lifecycle management, permission enforcement, and inter-application communication. App
@@ -224,7 +234,7 @@ common:
   type: ContributionGuide
   url: https://github.com/COVESA/vsomeip/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/COVESA/vsomeip/blob/master/LICENSE
 - group: auth
@@ -256,6 +266,14 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/automotive-grade-linux/meta-agl-monorepo
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.automotivelinux.org/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://automotivelinux.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: Automotive Grade Linux (AGL) is a collaborative open source project under the Linux Foundation that develops a unified software platform for connected vehicles. AGL brings together automakers (Toyota, Honda, Mercedes-Benz), suppliers, and technology companies to build an open Linux-based software stack for in-vehicle infotainment, instrument clusters, telematics, and software-defined vehicle (SoDeV) architectures. The platform decouples software from hardware enabling rapid automotive application development.
 features:
@@ -296,15 +314,15 @@ modified: '2026-09-14'
 name: Automotive Grade Linux
 nav: Providers
 network: true
-overview: 'Automotive Grade Linux publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Connected Vehicles, Embedded Linux, In-Vehicle Infotainment, and IoT.
+overview: 'Automotive Grade Linux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs. Tagged areas include Automotive, Connected Vehicles, Embedded Linux, In-Vehicle Infotainment, and IoT.
 
 
-  Automotive Grade Linux''s developer surface includes changelog, API reference, getting-started guide, support, documentation, YouTube channel, authentication, and 35 more developer resources.'
+  Automotive Grade Linux''s developer surface includes changelog, API reference, getting-started guide, support, documentation, YouTube channel, authentication, and 37 more developer resources.'
 plans:
 - name: Automotive Grade Linux Plans Pricing
   plan_count: 0
   slug: automotive-grade-linux-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Automotive Grade Linux Rate Limits
@@ -312,25 +330,47 @@ rate_limits:
 score:
   band: thin
   composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: base
+      contribution: 2.21
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
-    discoverability: 55.0
-    operational_transparency: 28.9
+    developer_ergonomics: 60.5
+    discoverability: 65.0
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 31.8
+  previous_composite: 31.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -340,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

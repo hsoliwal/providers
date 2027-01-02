@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-20'
 api_count: 13
 apis:
 - description: The University's own API developer portal and gateway — a self-hosted Gravitee API Management deployment. The portal REST API answers anonymously and is, in practice, the University's API discovery su
@@ -507,7 +517,7 @@ artifact_total: 118
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-helsinki/capabilities/university-of-helsinki-capability-edges.yml
-  title: ''
+  title: University of Helsinki Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-helsinki-capability-edges.yml
 - group: company
@@ -590,11 +600,6 @@ common:
   title: ''
   type: AIPolicy
   url: https://studies.helsinki.fi/instructions/article/using-ai-support-learning
-- group: docs
-  href: https://artifacts.apis.io/university-of-helsinki/openapi/university-of-helsinki-hy-organisation-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/university-of-helsinki-hy-organisation-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/university-of-helsinki/json-schema/university-of-helsinki-hy-organisation-api-schemas.json
   title: ''
@@ -685,13 +690,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-helsinki/privacy/university-of-helsinki-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-helsinki-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Helsinki is Finland''s oldest and largest multidisciplinary research university, founded in 1640, and it is one of the very few institutions in this cohort that operates a real, first-party API program rather than only renting vendor platforms. It runs its own Gravitee API gateway at gw.api.helsinki.fi behind a public developer portal at api.helsinki.fi, listing fifteen public APIs — organisations, buildings and spaces, employee and group directories, service management, the application-portfolio register, network registry, and the CMS behind helsinki.fi and the course pages — twelve of which publish a readable OpenAPI. Alongside that sit genuinely institution-operated scholarly and identity infrastructure: Helda (DSpace 7.6.2) and the newer HY Data Catalogue (DSpace 9.0), three live OAI-PMH endpoints, the Editori open-publishing service, the Shibboleth/OIDC identity provider at login.helsinki.fi with sixteen entities registered in the Haka federation, and
   the Finnish Biodiversity Information Facility (api.laji.fi, 177 paths), which is run by Luomus, a University institute. What the University does NOT author is equally important and is recorded here as tenancy rather than as its own work: Sisu/Kori is Funidata''s, the research portal is Elsevier Pure, and Helka is Ex Libris Primo. The gateway is affiliation-gated — keyless access is disabled and portal self-registration is off — so the catalogue and every specification are readable by anyone, while a credential requires a university or Haka identity.'
 finops:
 - has_sources: true
   method: derived
-  name: University Of Helsinki Finops
+  name: University of Helsinki Finops
   primary_unit: ''
   service_category: ''
   slug: university-of-helsinki-finops
@@ -745,7 +755,7 @@ modified: '2026-08-30'
 name: University of Helsinki
 nav: Providers
 network: true
-overview: 'University of Helsinki publishes 97 API contracts indexed on the [APIs.io](https://apis.io/) network, including All Node Attributes API, All Successors And Predecessors API, Annotations API, and 94 more. Tagged areas include Education, Higher Education, University, Finland, and Nordic.
+overview: 'University of Helsinki publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including All Node Attributes API, All Successors And Predecessors API, Annotations API, and 94 more. Tagged areas include Education, Higher Education, University, Finland, and Nordic.
 
 
   The University of Helsinki catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -753,13 +763,13 @@ overview: 'University of Helsinki publishes 97 API contracts indexed on the [API
 
   University of Helsinki''s developer surface includes API reference, documentation, GitHub presence, engineering blog, product news, authentication, code examples, and 33 more developer resources.'
 plans:
-- name: University Of Helsinki Plans Pricing
+- name: University of Helsinki Plans Pricing
   plan_count: 3
   slug: university-of-helsinki-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: University Of Helsinki Rate Limits
+  name: University of Helsinki Rate Limits
   slug: university-of-helsinki-rate-limits
 rules:
 - authorship: derived
@@ -774,28 +784,45 @@ rules:
     warn: 8
   slug: university-of-helsinki-openapi-spectral-rules
 scopes:
-- name: University Of Helsinki Scopes
+- name: University of Helsinki Scopes
   scope_count: 0
   slug: university-of-helsinki-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.2
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.66
+      facet: regulatory
+      mean: 18.4
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 29.5
-    contract_quality: 63.3
-    developer_ergonomics: 40.5
-    discoverability: 74.1
-    operational_transparency: 21.1
+    contract_quality: 68.8
+    developer_ergonomics: 39.5
+    discoverability: 75.0
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -804,7 +831,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.2
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -817,9 +844,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -827,15 +854,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-helsinki/university-of-helsinki-2026-06-20T200155.png
 security:
 - kind: authentication
-  name: University Of Helsinki Authentication
+  name: University of Helsinki Authentication
   slug: university-of-helsinki-authentication
   summary_line: apiKey/http-bearer/oauth2 · 5 schemes
 - kind: domain-security
-  name: University Of Helsinki Domain Security
+  name: University of Helsinki Domain Security
   slug: university-of-helsinki-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Helsinki Vulnerability Disclosure
+  name: University of Helsinki Vulnerability Disclosure
   slug: university-of-helsinki-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-helsinki

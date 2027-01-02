@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 247
+- acting_count: 275
   human_in_the_loop: 2
   name: Fulcrumpro Agentic Access
-  operation_count: 454
+  operation_count: 516
   slug: fulcrumpro-agentic-access
-  summary_line: 454 operations · 247 acting · 2 human-in-the-loop
+  summary_line: 516 operations · 275 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.fulcrumpro.com/api/
@@ -978,7 +988,7 @@ common:
   url: https://www.fulcrumpro.com/
 - group: other
   href: https://artifacts.apis.io/fulcrumpro/capabilities/fulcrumpro-capability-edges.yml
-  title: ''
+  title: Fulcrumpro Business Capability Map
   type: CapabilityMap
   url: capabilities/fulcrumpro-capability-edges.yml
 - group: other
@@ -1099,6 +1109,15 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fulcrumpro.com/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fulcrumpro.com/fulcrum-integrations
+- group: other
+  href: https://artifacts.apis.io/fulcrumpro/privacy/fulcrumpro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fulcrumpro-privacy-policy.yml
 created: '2026-07-17'
 description: Fulcrum is a cloud manufacturing ERP/MES platform for precision manufacturers — CNC machining shops, sheet metal fabricators, and job shops — connecting shop-floor operations to live data for quoting, sales orders, scheduling (Autoschedule), job costing, BOM and routing, quality (AS9100D/ISO 9001), inventory, purchasing, and invoicing. The Fulcrum Public API is a REST API (base URL https://api.fulcrumpro.com/api/) with 454 operations across items, sales orders, quotes, jobs, purchase orders, invoices, vendors, and customers, authenticated with site-scoped bearer JWT tokens and returning RFC 9457 problem+json errors. Fulcrum also publishes an official MCP server that connects Claude and ChatGPT directly to a Fulcrum site. Headquartered in Minneapolis, Minnesota and backed by Battery Ventures; marketed as ITAR secure and CMMC 2.0 ready.
 image: https://cdn.prod.website-files.com/609461470d1c3e052bc814ee/62ec3c5217fa63e7167b8f49_fulcrum-open-graph.jpg
@@ -1111,13 +1130,13 @@ modified: '2026-07-19'
 name: Fulcrumpro
 nav: Providers
 network: true
-overview: 'Fulcrumpro publishes 119 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Code API, Attachment API, Attachment Certification API, and 116 more. Tagged areas include Company, Manufacturing, ERP, MES, and Manufacturing Execution.
+overview: 'Fulcrumpro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 119 APIs, including Accounting Code API, Attachment API, Attachment Certification API, and 116 more. Tagged areas include Company, Manufacturing, ERP, MES, and Manufacturing Execution.
 
 
   The Fulcrumpro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fulcrumpro''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 21 more developer resources.'
+  Fulcrumpro''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 23 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -1134,22 +1153,39 @@ rules:
   slug: fulcrumpro-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.55
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -2.7
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 46.3
-    developer_ergonomics: 58.9
+    contract_quality: 52.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1157,15 +1193,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.0
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.0
-      total: 229
+      marker_coverage: 100.0
+      total: 119
     mcp: first-party
     skills: derived
   regulatory:
@@ -1173,13 +1209,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/fulcrumpro/fulcrumpro-2026-07-25T215252.png
 security:
 - kind: authentication
@@ -1189,7 +1225,7 @@ security:
 - kind: domain-security
   name: Fulcrumpro Domain Security
   slug: fulcrumpro-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Create and track a production job

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://us-east-1-aic.leena.ai
@@ -52,8 +62,8 @@ apis:
   description: Agent Operating Procedure execution and status.
   name: Leena AI AOP API
   slug: leena-ai-aop-api
-- baseURL: https://us-east-1-aic.leena.ai
-  baseurl_source: declared
+- baseURL: https://auditlogs.leena.ai
+  baseurl_source: contract
   description: Retrieve audit log records for the authenticated bot.
   name: Leena AI Audit Logs API
   slug: leena-ai-audit-logs-api
@@ -242,6 +252,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/leena-ai/terms/leena-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leena-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leena-ai/privacy/leena-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leena-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leena-ai/eligibility/leena-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leena-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/leena-ai/data-license/leena-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leena-ai-data-license.yml
 created: '2026-07-17'
 description: 'Leena AI is an enterprise Agentic AI platform that deploys "AI Colleagues" — domain-specific, role-based autonomous agents — to automate back-office work across IT, HR, Finance, Procurement and Operations. Built on its proprietary WorkLM large language model, the platform pairs a no-code AI Colleagues Studio and Workflows Studio with Agent Operating Procedures (AOPs), guardrails, evals and approval paths. Its external developer surface is small but real: an OAuth 2.0 protected External AOP API for triggering and polling agent runs, an Audit Logs External API for compliance-grade activity export, a Knowledge Management REST connector for pushing knowledge base articles, and a first-party hosted MCP server plus an A2A endpoint that let third-party agents from Microsoft Copilot Studio, IBM watsonx Orchestrate, Salesforce Agentforce and ServiceNow call into Leena AI''s agents. The platform is region-partitioned across eight named regions and carries SOC 2 Type 2, ISO/IEC 27001/27017/27018/27701,
   HIPAA and CSA STAR certifications.'
@@ -261,11 +291,11 @@ overview: 'Leena AI is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The Leena AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Leena AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, changelog, and 27 more developer resources.'
-random_paper: 20
+  Leena AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, changelog, and 31 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Leena Ai Rate Limits
+  name: Leena AI Rate Limits
   slug: leena-ai-rate-limits
 rules:
 - authorship: generated
@@ -281,29 +311,52 @@ rules:
     warn: 2
   slug: leena-ai-rules
 scopes:
-- name: Leena Ai Scopes
+- name: Leena AI Scopes
   scope_count: 1
   slug: leena-ai-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 43.7
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 18.8
+      score: 49.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.15
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 1.1
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 13.8
-    developer_ergonomics: 58.9
+    contract_quality: 16.7
+    developer_ergonomics: 57.6
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 38.8
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.0
   provenance:
     conformance: first-party
     contracts:
@@ -315,12 +368,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 49.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -328,19 +387,19 @@ score:
 screenshot: https://apis.io/screenshots/leena-ai/leena-ai-2026-07-25T224821.png
 security:
 - kind: authentication
-  name: Leena Ai Authentication
+  name: Leena AI Authentication
   slug: leena-ai-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Leena Ai Domain Security
+  name: Leena AI Domain Security
   slug: leena-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Leena Ai Vulnerability Disclosure
+  name: Leena AI Vulnerability Disclosure
   slug: leena-ai-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Leena Ai Trust Center
+  name: Leena AI Trust Center
   slug: leena-ai-trust-center
   summary_line: SOC 2 Type 2, SOC 1, ISO/IEC 27001, ISO/IEC 27017:2015, ISO/IEC 27018:2019, ISO/IEC 27701, CSA STAR, HIPAA, FedRAMP Certified Class C
 skill_count: 3

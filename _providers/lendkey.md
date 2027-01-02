@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://api.lendkey.com/esign
@@ -177,7 +187,7 @@ common:
   url: https://www.lendkey.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/lendkey/capabilities/lendkey-capability-edges.yml
-  title: ''
+  title: LendKey Business Capability Map
   type: CapabilityMap
   url: capabilities/lendkey-capability-edges.yml
 - group: other
@@ -289,6 +299,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lendkey-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lendkey/terms/lendkey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendkey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendkey/privacy/lendkey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendkey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendkey/eligibility/lendkey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendkey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lendkey/ai-preferences/lendkey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lendkey-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendkey/data-license/lendkey-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lendkey-data-license.yml
 created: '2026-07-17'
 description: LendKey Technologies is a New York based digital lending platform that lets credit unions and community banks originate, fund and service consumer loans without building the technology themselves. Its network-lending model covers private student loans, student loan refinancing, home improvement lending and auto lending, and its ALIRO platform runs loan participations and post-origination liquidity between institutions. LendKey has surpassed $8 billion in loan originations. For integrators it operates a Kong Gateway fronted API estate published through a Kong Developer Portal at developer.lendkey.com, covering origination intake (leads, soft credit pull, credit attributes, scoring and application boarding), treasury management (loan inventory, disbursements, payments and capital ledger), and DocuSign backed e-signature contracts. Access is partner gated, with OAuth2 client-credentials credentials issued through the developer portal.
 image: https://www.lendkey.com/wp-content/uploads/2018/08/cropped-LK512.png
@@ -297,14 +332,14 @@ modified: '2026-10-06'
 name: LendKey
 nav: Providers
 network: true
-overview: 'LendKey publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Contracts API, Applications API, Auth API, and 12 more. Tagged areas include Company, Fintech, Lending, Loans, and Student Loans.
+overview: 'LendKey publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Application Contracts API, Applications API, Auth API, and 12 more. Tagged areas include Company, Fintech, Lending, Loans, and Student Loans.
 
 
   The LendKey catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LendKey''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, sandbox, and 19 more developer resources.'
-random_paper: 4
+  LendKey''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -319,29 +354,46 @@ rules:
     warn: 8
   slug: lendkey-rules
 scopes:
-- name: Lendkey Scopes
+- name: LendKey Scopes
   scope_count: 0
   slug: lendkey-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.2
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 20.4
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 18.2
-    contract_quality: 55.3
-    developer_ergonomics: 54.2
+    contract_quality: 56.5
+    developer_ergonomics: 52.9
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 46.2
+    operational_transparency: 4.8
+  previous_composite: 47.7
   provenance:
     conformance: derived
     contracts:
@@ -356,21 +408,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/lendkey/lendkey-2026-07-25T224904.png
 security:
 - kind: authentication
-  name: Lendkey Authentication
+  name: LendKey Authentication
   slug: lendkey-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Lendkey Domain Security
+  name: LendKey Domain Security
   slug: lendkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

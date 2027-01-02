@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: CloudHealth API provides access to cloud financial management data.
@@ -72,7 +82,7 @@ apis:
   description: The Sso API from Cloudhealthsystems — 2 operation(s) for sso.
   name: Cloudhealthsystems SSO API
   slug: cloudhealthsystems-sso-api
-artifact_total: 16
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/cloudhealthsystems/vendors/cloudhealthsystems-vendors.yml
@@ -153,9 +163,15 @@ json_schemas:
 - name: PostV1V1IdRequest
   property_count: 6
   slug: cloudhealthsystems-post-v1-v1-id-request
+- name: PutV1AwsAccountsAccountidRequest
+  property_count: 2
+  slug: cloudhealthsystems-put-v1-aws-accounts-accountid-request
 - name: PutV1PerspectiveSchemasPerspectiveidResponse
   property_count: 8
   slug: cloudhealthsystems-put-v1-perspective-schemas-perspectiveid-response
+- name: PutV1SsoSsoidRequest
+  property_count: 1
+  slug: cloudhealthsystems-put-v1-sso-ssoid-request
 jsonld:
 - class_count: 10
   name: Cloudhealthsystems Context
@@ -173,7 +189,7 @@ overview: 'Cloudhealthsystems is listed with 7 APIs on the [APIs.io](https://api
 
 
   Cloudhealthsystems'' developer surface includes support, getting-started guide, documentation, and 10 more developer resources.'
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -189,23 +205,40 @@ rules:
   slug: cloudhealthsystems-rules
 score:
   band: emerging
-  composite: 19.0
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.76
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 17.9
+    contract_quality: 29.3
+    developer_ergonomics: 25.6
     discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 20.6
+  previous_composite: 20.5
   provenance:
     conformance: derived
     contracts:
@@ -219,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

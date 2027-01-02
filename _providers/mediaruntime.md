@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
-  name: Mediaruntime Agentic Access
+  name: MediaRuntime Agentic Access
   operation_count: 61
   slug: mediaruntime-agentic-access
   summary_line: 61 operations · 25 acting · 1 human-in-the-loop
@@ -56,23 +66,65 @@ apis:
   slug: stickers-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Public capability and contract discovery.
   name: MediaRuntime Discovery API
+  phrasing_intents:
+  - id: getCapabilities
+    intent: List supported job capabilities
+    question: Which presets, aliases and input requirements does the media processing service support?
+  phrasing_ops: 1
   slug: mediaruntime-discovery-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Redeem completed job output bundles.
   name: MediaRuntime Job Results API
+  phrasing_intents:
+  - id: downloadJobBundle
+    intent: Download a completed job's output bundle
+    question: How do I download the ZIP output bundle of a completed job?
+  - id: listJobArtifacts
+    intent: List the outputs of a completed job
+    question: Which files did a completed job produce?
+  - id: downloadJobArtifact
+    intent: Download one artifact of a completed job
+    question: How do I download a single file from a completed job's outputs?
+  phrasing_ops: 3
   slug: mediaruntime-job-results-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Create, list, and inspect asynchronous media jobs.
   name: MediaRuntime Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List media processing jobs
+    question: Which media processing jobs have I run, newest first?
+  - id: createJob
+    intent: Create a media processing job
+    question: How do I start processing a video or image file asynchronously?
+  - id: getJob
+    intent: Get a media processing job
+    question: What is the current status and billing of one of my media jobs?
+  phrasing_ops: 3
   slug: mediaruntime-jobs-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Read analysis reports produced by requested presets.
   name: MediaRuntime Media Analysis API
+  phrasing_intents:
+  - id: getCodeDetections
+    intent: Get QR and barcode detections for a job
+    question: Where are the QR and barcode detections for my video analysis job?
+  - id: getCompatibilityReport
+    intent: Get browser and device compatibility for a job
+    question: Which browsers and devices does my video work on according to the analysis?
+  - id: getMediaReport
+    intent: Get the forensic media report for a job
+    question: What forensic media analysis was done on my video?
+  - id: getClipCandidates
+    intent: Get the reviewed-source clip plan for a job
+    question: Which transcript ranges are candidates for a clip from my analysis?
+  phrasing_ops: 4
   slug: mediaruntime-media-analysis-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
@@ -83,11 +135,36 @@ apis:
   baseurl_source: spec
   description: Read a job's requested moderation verdict.
   name: MediaRuntime Moderation API
+  phrasing_intents:
+  - id: getModerationResult
+    intent: Get a moderation verdict for a job
+    question: What did the moderation verdict say for a job?
+  phrasing_ops: 1
   slug: mediaruntime-moderation-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Manage immutable, account-scoped processing recipes.
   name: MediaRuntime Recipes API
+  phrasing_intents:
+  - id: listRecipes
+    intent: List hosted recipes
+    question: Which built-in and account recipes can I use?
+  - id: createRecipe
+    intent: Create a hosted recipe
+    question: How do I create a new recipe for my account?
+  - id: archiveRecipe
+    intent: Archive a hosted recipe
+    question: How do I stop new jobs using a recipe?
+  - id: getRecipe
+    intent: Get a hosted recipe
+    question: What does the latest version of a recipe contain?
+  - id: createRecipeVersion
+    intent: Add a version to a hosted recipe
+    question: How do I add a new version to an existing recipe?
+  - id: getRecipeVersion
+    intent: Get one recipe version
+    question: Can I fetch a specific version of a recipe?
+  phrasing_ops: 6
   slug: mediaruntime-recipes-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
@@ -98,31 +175,107 @@ apis:
   baseurl_source: spec
   description: Optional upload targets for local media bytes.
   name: MediaRuntime Uploads API
+  phrasing_intents:
+  - id: createUploadUrl
+    intent: Create a short-lived upload target for media
+    question: How do I get a temporary upload target for a local video file?
+  phrasing_ops: 1
   slug: mediaruntime-uploads-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Configure the account watermark logo.
   name: MediaRuntime Watermarks API
+  phrasing_intents:
+  - id: confirmWatermarkLogo
+    intent: Confirm a watermark logo
+    question: How do I save my watermark logo after uploading it?
+  - id: createWatermarkLogoUploadUrl
+    intent: Create a watermark logo upload target
+    question: How do I get a place to upload my watermark logo?
+  phrasing_ops: 2
   slug: mediaruntime-watermarks-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Retry delivery of signed terminal events.
   name: MediaRuntime Webhooks API
+  phrasing_intents:
+  - id: retryJobWebhook
+    intent: Retry a terminal webhook
+    question: How do I resend the signed terminal webhook for a job that already finished?
+  phrasing_ops: 1
   slug: mediaruntime-webhooks-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Browse MediaRuntime character packs and their public previews.
   name: MediaRuntime Marketplace API
+  phrasing_intents:
+  - id: listMarketplacePacks
+    intent: Browse published character packs
+    question: Which character packs are published on the marketplace?
+  - id: getMarketplacePack
+    intent: Get a character pack's details
+    question: What are the preview and hosted-runtime allowance for a character pack?
+  phrasing_ops: 2
   slug: mediaruntime-marketplace-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Configure which activated character packs each application exposes.
   name: MediaRuntime Sticker Collections API
+  phrasing_intents:
+  - id: listStickerCollections
+    intent: List sticker collections
+    question: Which sticker collections does my workspace own?
+  - id: createStickerCollection
+    intent: Create a sticker collection
+    question: How do I create a new sticker collection for my workspace?
+  - id: archiveStickerCollection
+    intent: Archive a sticker collection
+    question: How do I stop new use of a sticker collection?
+  - id: getStickerCollection
+    intent: Get a sticker collection
+    question: What packs are enabled in a sticker collection?
+  - id: updateStickerCollection
+    intent: Rename or restore a sticker collection
+    question: Can I rename a sticker collection?
+  - id: listStickerCollectionPackBindings
+    intent: List pack bindings on a collection
+    question: Which packs are bound to a sticker collection?
+  - id: enableStickerCollectionActivation
+    intent: Enable an existing pack activation in a collection
+    question: How do I activate an existing pack in a sticker collection?
+  - id: disableStickerCollectionPack
+    intent: Disable a pack in a sticker collection
+    question: How do I stop a pack from being discovered in a collection?
+  phrasing_ops: 9
   slug: mediaruntime-sticker-collections-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
   description: Search, inspect, and resolve collection-scoped hosted stickers.
   name: MediaRuntime Sticker Runtime API
+  phrasing_intents:
+  - id: createStickerRuntimeClientToken
+    intent: Get a client token for sticker runtime
+    question: How do I get a short-lived token to run sticker operations in a collection?
+  - id: getCurrentStickerRuntimeUsage
+    intent: Check sticker runtime usage
+    question: How many sticker operations and bytes have I used this month?
+  - id: listRuntimeStickerPacks
+    intent: List sticker packs enabled for a collection
+    question: Which sticker packs are enabled for new use in a collection?
+  - id: searchRuntimeStickers
+    intent: Search stickers in a collection
+    question: How do I find stickers by keyword in a collection?
+  - id: typeaheadRuntimeStickers
+    intent: Suggest sticker terms
+    question: What sticker terms start with a given prefix in a collection?
+  - id: getRuntimeSticker
+    intent: Get sticker metadata
+    question: What metadata is available for a hosted sticker?
+  - id: resolveRuntimeStickerVariant
+    intent: Get a URL for a sticker variant
+    question: How do I get a short-lived URL for a sticker image?
+  phrasing_ops: 7
   slug: mediaruntime-sticker-runtime-api
 artifact_total: 46
 asyncapis:
@@ -252,7 +405,7 @@ common:
   url: plans/mediaruntime-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/mediaruntime/capabilities/mediaruntime-capability-edges.yml
-  title: ''
+  title: MediaRuntime Business Capability Map
   type: CapabilityMap
   url: capabilities/mediaruntime-capability-edges.yml
 - group: company
@@ -339,12 +492,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mediaruntime.com/legal#privacy
+- group: commercial
+  href: https://artifacts.apis.io/mediaruntime/terms/mediaruntime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mediaruntime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mediaruntime/privacy/mediaruntime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mediaruntime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mediaruntime/eligibility/mediaruntime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mediaruntime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mediaruntime/ai-preferences/mediaruntime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mediaruntime-ai-preferences.yml
 created: '2026-08-26'
 description: MediaRuntime is an asynchronous media-processing API and hosted sticker runtime for server-side applications, served at https://mediaruntime.com/v1. It publishes two products in its apis.json. The Media API takes video, audio and image jobs (POST /v1/jobs) and returns canonical ZIP bundles through polling or signed terminal webhooks, with presets and account-scoped recipes, moderation verdicts, analysis reports, upload targets and watermarks. The Stickers API configures sticker collections, discovers enabled Hosted Packs, searches stable sticker metadata and resolves short-lived approved asset URLs. The OpenAPI 3.1 contract at https://mediaruntime.com/openapi.json describes 33 paths and 41 operations. Server requests authenticate with an X-API-Key workspace key, and a public sandbox session is available. Official tools are the @mediaruntime/node SDK and @mediaruntime/cli on npm, the mediaruntime Python SDK on PyPI, and a GitHub quickstarts repository.
 finops:
 - has_sources: true
   method: derived
-  name: Mediaruntime Finops
+  name: MediaRuntime Finops
   primary_unit: standard processing job/unit
   service_category: ''
   slug: mediaruntime-finops
@@ -418,18 +591,18 @@ modified: '2026-09-16'
 name: MediaRuntime
 nav: Providers
 network: true
-overview: 'MediaRuntime publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media API, Stickers API, Discovery API, and 13 more. Tagged areas include Media Processing, Video, Audio, Runtime, and Video Encoding.
+overview: 'MediaRuntime publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Media API, Stickers API, Discovery API, and 13 more. Tagged areas include Media Processing, Video, Audio, Runtime, and Video Encoding.
 
 
   The MediaRuntime catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MediaRuntime''s developer surface includes sandbox, CLI, documentation, API reference, authentication, pricing, signup flow, and 40 more developer resources.'
+  MediaRuntime''s developer surface includes sandbox, CLI, documentation, API reference, authentication, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Mediaruntime Plans Pricing
+- name: MediaRuntime Plans Pricing
   plan_count: 3
   slug: mediaruntime-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -444,24 +617,41 @@ rules:
     warn: 3
   slug: mediaruntime-rules
 score:
-  band: strong
-  composite: 57.1
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.93
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.2
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 80.2
-    developer_ergonomics: 73.2
-    discoverability: 64.3
-    operational_transparency: 6.6
-  previous_composite: 65.1
+    contract_quality: 85.6
+    developer_ergonomics: 90.1
+    discoverability: 71.4
+    operational_transparency: 11.9
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -477,21 +667,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mediaruntime/mediaruntime-2026-09-02T150453.png
 security:
 - kind: authentication
-  name: Mediaruntime Authentication
+  name: MediaRuntime Authentication
   slug: mediaruntime-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Mediaruntime Domain Security
+  name: MediaRuntime Domain Security
   slug: mediaruntime-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Pipeboard MCP (Multi‑Channel Platform) API provides programmatic access to advertising campaign management across Meta, Google, TikTok, and other ad networks.
@@ -53,8 +63,13 @@ apis:
   description: 'pipeboard-co API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: pipeboard-co API
   slug: pipeboard-co-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/pipeboard-co/mcp/pipeboard-co-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/pipeboard-co-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/pipeboard-co/well-known/pipeboard-co-pipeboard-security.txt
   title: ''
@@ -125,11 +140,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/pipeboard-co-apis-security.txt
-- group: auth
-  href: https://artifacts.apis.io/pipeboard-co/well-known/pipeboard-co-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/pipeboard-co-api-security.txt
 - group: agent
   href: https://artifacts.apis.io/pipeboard-co/well-known/pipeboard-co-well-known.yml
   title: ''
@@ -207,6 +217,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/nictuku
+- group: commercial
+  href: https://artifacts.apis.io/pipeboard-co/terms/pipeboard-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pipeboard-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pipeboard-co/privacy/pipeboard-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pipeboard-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pipeboard-co/compliance/pipeboard-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pipeboard-co-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pipeboard-co/eligibility/pipeboard-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pipeboard-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pipeboard-co/ai-preferences/pipeboard-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pipeboard-co-ai-preferences.yml
 coverage:
   checked: '2026-10-29'
   detail: API access requires authentication; the MCP endpoint https://pipeboard.co/api/mcp returns 401 Unauthorized.
@@ -247,15 +282,15 @@ overview: 'pipeboard-co is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The pipeboard-co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pipeboard-co''s developer surface includes engineering blog, documentation, getting-started guide, pricing, support, and 28 more developer resources.'
+  pipeboard-co''s developer surface includes engineering blog, documentation, getting-started guide, pricing, support, and 33 more developer resources.'
 plans:
-- name: Pipeboard Co Plans Pricing
+- name: pipeboard-co Plans Pricing
   plan_count: 4
   slug: pipeboard-co-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Pipeboard Co Rate Limits
+  name: pipeboard-co Rate Limits
   slug: pipeboard-co-rate-limits
 rules:
 - authorship: generated
@@ -270,36 +305,42 @@ rules:
     info: 1
     warn: 1
   slug: pipeboard-co-rules
-scopes:
-- name: Pipeboard Co Scopes
-  scope_count: 0
-  slug: pipeboard-co-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.17
+      facet: regulatory
+      mean: 15.1
+      score: 36.2
+      weight: 0.15
+    base: 43.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.32
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.5
   facets:
-    access_clarity: 57.9
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 23.8
-    developer_ergonomics: 14.3
-    discoverability: 64.3
-    operational_transparency: 15.8
+    contract_quality: 26.1
+    developer_ergonomics: 27.9
+    discoverability: 76.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.0
+  previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
@@ -307,31 +348,32 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/pipeboard-co/pipeboard-co-2026-11-03T141233.png
 security:
 - kind: authentication
-  name: Pipeboard Co Authentication
+  name: pipeboard-co Authentication
   slug: pipeboard-co-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Pipeboard Co Domain Security
+  name: pipeboard-co Domain Security
   slug: pipeboard-co-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pipeboard Co Vulnerability Disclosure
+  name: pipeboard-co Vulnerability Disclosure
   slug: pipeboard-co-vulnerability-disclosure
   summary_line: no policy recorded
 slug: pipeboard-co

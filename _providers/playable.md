@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Hosted Model Context Protocol endpoint served from the Playable web property and advertised through RFC 9728 protected-resource metadata at playable.com/.well-known/oauth-protected-resource. Requires '
@@ -57,21 +67,62 @@ apis:
   baseurl_source: declared
   description: Campaigns
   name: Playable Campaigns API
+  phrasing_intents:
+  - id: getV1CampaignTypes
+    intent: List campaign types
+    question: What types of campaigns are available, like luck or skill?
+  - id: getV1CampaignTypeByCampaignType
+    intent: Get a campaign type
+    question: What does a particular campaign type include?
+  - id: getV1Campaigns
+    intent: List campaigns
+    question: Which campaigns are set up in my account?
+  - id: getV1CampaignByCampaign
+    intent: Get a campaign
+    question: What are the details of one campaign?
+  - id: postV1CampaignByCampaign
+    intent: Update a campaign
+    question: How do I rename a campaign or change its active dates?
+  - id: deleteV1CampaignByCampaign
+    intent: Delete a campaign
+    question: Can I delete a campaign I no longer run?
+  - id: postV1CampaignByCampaignActivate
+    intent: Activate a campaign
+    question: How do I turn a campaign on for a set period?
+  - id: postV1CampaignByCampaignPause
+    intent: Pause a campaign
+    question: Can I temporarily stop a campaign without deleting it?
+  phrasing_ops: 38
   slug: playable-campaigns-api
 - baseURL: https://api.playable.com
   baseurl_source: declared
   description: The media API from Playable — 1 operation(s) for media.
   name: Playable Media API
+  phrasing_intents:
+  - id: postV1MediaUpload
+    intent: Upload a media file
+    question: How do I upload an audio or video file to the media library?
+  phrasing_ops: 1
   slug: playable-media-api
 - baseURL: https://api.playable.com
   baseurl_source: declared
   description: The user API from Playable — 1 operation(s) for user.
   name: Playable User API
+  phrasing_intents:
+  - id: postV1UserCreateLoginToken
+    intent: Create a single-use login token
+    question: How do I generate a one-time token for a user to sign into the platform?
+  phrasing_ops: 1
   slug: playable-user-api
 - baseURL: https://api.playable.com
   baseurl_source: declared
   description: OAuth
   name: Playable OAUTH API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Playable API?
+  phrasing_ops: 1
   slug: playable-oauth-api
 artifact_total: 21
 asyncapis:
@@ -89,7 +140,7 @@ common:
   url: https://playable.com/learn/blog/feed/
 - group: other
   href: https://artifacts.apis.io/playable/capabilities/playable-capability-edges.yml
-  title: ''
+  title: Playable Business Capability Map
   type: CapabilityMap
   url: capabilities/playable-capability-edges.yml
 - group: auth
@@ -262,6 +313,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/playable-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/playable/terms/playable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/playable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/playable/privacy/playable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/playable/compliance/playable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/playable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/playable/eligibility/playable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/playable-eligibility.yml
 created: '2026-08-12'
 description: Playable (formerly Leadfamly, Playable ApS, Aarhus Denmark and London UK) is a self-service marketing gamification platform used by brands to build, publish and measure interactive campaigns — spin-the-wheel, advent calendars, quizzes, scratch cards, memory and skill games — across web, email, in-app, in-store and retail-media placements. The platform pairs a campaign builder with zero-party data collection, prize and voucher management, ESP/CRM/storage integrations, webhooks and campaign analytics. Programmatic access is delivered through a public REST API at api.playable.com documented with an OpenAPI 3.0 definition and secured with OAuth 2.0 client-credentials scoped per capability, plus a browser-side campaign SDK published to npm. API access is a Premium-plan entitlement; developer apps and credentials are created under Global settings.
 finops:
@@ -282,13 +353,13 @@ modified: '2026-10-06'
 name: Playable
 nav: Providers
 network: true
-overview: 'Playable publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Media API, User API, and 3 more. Tagged areas include Company, marketing-gamification, interactive-marketing, Campaign Management, and Zero-Party Data.
+overview: 'Playable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Media API, User API, and 3 more. Tagged areas include Company, Marketing Gamification, Interactive Marketing, Campaign Management, and Zero-Party Data.
 
 
   The Playable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Playable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Playable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Playable Plans Pricing
   plan_count: 3
@@ -318,23 +389,40 @@ scopes:
   summary_line: 37 scopes · clientCredentials
 score:
   band: strong
-  composite: 66.1
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.12
+      facet: regulatory
+      mean: 15.1
+      score: 35.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.5
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.4
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 61.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 68.3
-    operational_transparency: 44.7
-  previous_composite: 64.8
+    operational_transparency: 40.5
+  previous_composite: 62.1
   provenance:
     conformance: derived
     contracts:
@@ -353,9 +441,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -387,8 +475,8 @@ skills:
 slug: playable
 tags:
 - Company
-- marketing-gamification
-- interactive-marketing
+- Marketing Gamification
+- Interactive Marketing
 - Campaign Management
 - Zero-Party Data
 - Lead Generation

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Programmatic entry points into the Guided Selling managed package for completing participant actions, skipping (deferring) participant actions, and creating sequence-independent quick actions. These a
@@ -202,12 +212,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.revenue.io/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/ringdna/terms/ringdna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ringdna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ringdna/compliance/ringdna-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ringdna-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ringdna/eligibility/ringdna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ringdna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ringdna/ai-preferences/ringdna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ringdna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ringdna/data-license/ringdna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ringdna-data-license.yml
 created: '2026-06-13'
 description: RingDNA (now Revenue.io) is an intelligent revenue platform providing REST APIs for sales dialing, call recording, conversation analytics, real-time coaching, and CRM integration. The platform is 100% Salesforce-native and serves revenue teams with AI-driven sales engagement, guided selling cadences, conversation intelligence, and revenue orchestration capabilities including the RingDNA Dialer, Moments real-time guidance, and Guided Selling API endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Ringdna Finops
+  name: RingDNA Finops
   primary_unit: ''
   service_category: ''
   slug: ringdna-finops
@@ -225,51 +260,70 @@ network: true
 overview: 'RingDNA is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Sales Engagement, Conversation Intelligence, Sales Dialing, Call Recording, and Revenue Orchestration.
 
 
-  RingDNA''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, sandbox, API reference, and 26 more developer resources.'
+  RingDNA''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, sandbox, API reference, and 31 more developer resources.'
 plans:
-- name: Ringdna Plans Pricing
+- name: RingDNA Plans Pricing
   plan_count: 3
   slug: ringdna-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Ringdna Rate Limits
+  name: RingDNA Rate Limits
   slug: ringdna-rate-limits
 scopes:
-- name: Ringdna Scopes
+- name: RingDNA Scopes
   scope_count: 4
   slug: ringdna-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.9
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.12
+      facet: regulatory
+      mean: 15.1
+      score: 35.9
+      weight: 0.15
+    base: 36.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.54
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 40.9
+    operational_transparency: 52.4
+  previous_composite: 39.1
   provenance:
     conformance: first-party
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -278,15 +332,15 @@ score:
 screenshot: https://apis.io/screenshots/ringdna/ringdna-2026-06-20T193122.png
 security:
 - kind: authentication
-  name: Ringdna Authentication
+  name: RingDNA Authentication
   slug: ringdna-authentication
   summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Ringdna Domain Security
+  name: RingDNA Domain Security
   slug: ringdna-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Ringdna Trust Center
+  name: RingDNA Trust Center
   slug: ringdna-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: ringdna

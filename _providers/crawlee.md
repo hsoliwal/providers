@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Crawlee JavaScript SDK is a Node.js/TypeScript library for building reliable web scrapers and crawlers. It provides a family of crawler classes - BasicCrawler, HttpCrawler, CheerioCrawler, JSDOMCr
@@ -178,6 +188,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlee/terms/crawlee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crawlee-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlee/data-license/crawlee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crawlee-data-license.yml
 created: '2025-02-08'
 description: Crawlee is an open-source web scraping and crawling library maintained by Apify, providing a unified set of crawler classes, request queues, datasets, and key-value stores for building reliable scrapers. It is available for both JavaScript/TypeScript (Node.js) and Python, offering HTTP, Cheerio, JSDOM, LinkeDOM, Puppeteer, Playwright, and Stagehand crawler implementations along with proxy and session management utilities for production-grade scraping.
 finops:
@@ -197,7 +217,7 @@ network: true
 overview: 'Crawlee is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Apache 2.0, Apify, Browser Automation, Crawlers, and Harvesting.
 
 
-  Crawlee''s developer surface includes documentation, engineering blog, changelog, CLI, and 24 more developer resources.'
+  Crawlee''s developer surface includes documentation, engineering blog, changelog, CLI, and 26 more developer resources.'
 plans:
 - name: Crawlee Plans Pricing
   plan_count: 0
@@ -209,26 +229,42 @@ rate_limits:
   slug: crawlee-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: base
+      contribution: 5.82
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 26.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 67.4
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 26.8
+    score: 85.0
+  previous_composite: 31.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

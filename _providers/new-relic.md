@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: full
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -147,8 +157,8 @@ apis:
     question: How is one particular server running my application performing?
   phrasing_ops: 21
   slug: new-relic-applications-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://insights-collector.newrelic.com
+  baseurl_source: contract
   description: Custom event ingestion endpoints
   name: New Relic Events API
   phrasing_intents:
@@ -170,8 +180,8 @@ apis:
     question: How is one specific key transaction performing right now?
   phrasing_ops: 2
   slug: new-relic-get-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://log-api.newrelic.com
+  baseurl_source: contract
   description: Log data ingestion endpoints
   name: New Relic Logs API
   phrasing_intents:
@@ -180,8 +190,8 @@ apis:
     question: How do I ship my application's log lines straight to New Relic over HTTP?
   phrasing_ops: 1
   slug: new-relic-logs-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://metric-api.newrelic.com
+  baseurl_source: contract
   description: Metric data ingestion endpoints
   name: New Relic Metrics API
   phrasing_intents:
@@ -190,8 +200,8 @@ apis:
     question: How do I push my own count, gauge or summary metrics into New Relic?
   phrasing_ops: 1
   slug: new-relic-metrics-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://trace-api.newrelic.com
+  baseurl_source: contract
   description: Distributed trace span ingestion
   name: New Relic Traces API
   phrasing_intents:
@@ -519,7 +529,7 @@ common:
   url: https://www.newrelic.com/
 - group: other
   href: https://artifacts.apis.io/new-relic/capabilities/new-relic-capability-edges.yml
-  title: ''
+  title: New Relic Business Capability Map
   type: CapabilityMap
   url: capabilities/new-relic-capability-edges.yml
 - group: operate
@@ -539,7 +549,7 @@ common:
   type: ContributionGuide
   url: https://github.com/newrelic/newrelic-telemetry-sdk-java/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/newrelic/newrelic-telemetry-sdk-java/blob/main/LICENSE
 - group: agent
@@ -568,257 +578,257 @@ common:
   url: https://www.postman.com/kinlaneapi/new-relic/overview
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-application-health-triage-workflow.yml
-  title: ''
+  title: New Relic Application Health Triage
   type: Arazzo
   url: arazzo/new-relic-application-health-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-associate-entity-with-condition-workflow.yml
-  title: ''
+  title: New Relic Associate Entity With Condition
   type: Arazzo
   url: arazzo/new-relic-associate-entity-with-condition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-attach-notification-channel-to-policy-workflow.yml
-  title: ''
+  title: New Relic Attach Notification Channel To Policy
   type: Arazzo
   url: arazzo/new-relic-attach-notification-channel-to-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-create-alert-policy-with-condition-workflow.yml
-  title: ''
+  title: New Relic Create Alert Policy With Condition
   type: Arazzo
   url: arazzo/new-relic-create-alert-policy-with-condition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-create-nrql-alert-policy-workflow.yml
-  title: ''
+  title: New Relic Create NRQL Alert Policy
   type: Arazzo
   url: arazzo/new-relic-create-nrql-alert-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-create-synthetics-alert-condition-workflow.yml
-  title: ''
+  title: New Relic Create Synthetics Alert Condition
   type: Arazzo
   url: arazzo/new-relic-create-synthetics-alert-condition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-find-policy-and-list-conditions-workflow.yml
-  title: ''
+  title: New Relic Find Policy And List Conditions
   type: Arazzo
   url: arazzo/new-relic-find-policy-and-list-conditions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-host-metric-drilldown-workflow.yml
-  title: ''
+  title: New Relic Host Metric Drilldown
   type: Arazzo
   url: arazzo/new-relic-host-metric-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-ingest-deployment-telemetry-workflow.yml
-  title: ''
+  title: New Relic Ingest Deployment Telemetry
   type: Arazzo
   url: arazzo/new-relic-ingest-deployment-telemetry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-ingest-metrics-and-logs-workflow.yml
-  title: ''
+  title: New Relic Ingest Metrics And Logs
   type: Arazzo
   url: arazzo/new-relic-ingest-metrics-and-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-ingest-trace-and-event-workflow.yml
-  title: ''
+  title: New Relic Ingest Trace And Event
   type: Arazzo
   url: arazzo/new-relic-ingest-trace-and-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-key-transaction-metric-report-workflow.yml
-  title: ''
+  title: New Relic Key Transaction Metric Report
   type: Arazzo
   url: arazzo/new-relic-key-transaction-metric-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-mobile-app-crash-report-workflow.yml
-  title: ''
+  title: New Relic Mobile App Crash Report
   type: Arazzo
   url: arazzo/new-relic-mobile-app-crash-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-open-violations-triage-workflow.yml
-  title: ''
+  title: New Relic Open Violations Triage
   type: Arazzo
   url: arazzo/new-relic-open-violations-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-provision-alerting-stack-workflow.yml
-  title: ''
+  title: New Relic Provision Alerting Stack
   type: Arazzo
   url: arazzo/new-relic-provision-alerting-stack-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-prune-nrql-condition-workflow.yml
-  title: ''
+  title: New Relic Prune NRQL Condition
   type: Arazzo
   url: arazzo/new-relic-prune-nrql-condition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-record-deployment-marker-workflow.yml
-  title: ''
+  title: New Relic Record Deployment Marker
   type: Arazzo
   url: arazzo/new-relic-record-deployment-marker-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-rename-application-workflow.yml
-  title: ''
+  title: New Relic Rename Application
   type: Arazzo
   url: arazzo/new-relic-rename-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-rollback-deployment-marker-workflow.yml
-  title: ''
+  title: New Relic Rollback Deployment Marker
   type: Arazzo
   url: arazzo/new-relic-rollback-deployment-marker-workflow.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/arazzo/new-relic-update-policy-and-condition-workflow.yml
-  title: ''
+  title: New Relic Update Policy And Condition
   type: Arazzo
   url: arazzo/new-relic-update-policy-and-condition-workflow.yml
 - group: start
-  title: ''
+  title: New Relic | Monitor, Debug and Improve Your Entire Stack
   type: Portal
   url: https://newrelic.com/
 - group: commercial
-  title: ''
+  title: Transparent Pricing - Start for Free | New Relic
   type: Pricing
   url: https://newrelic.com/pricing
 - group: docs
-  title: ''
+  title: New Relic Documentation
   type: Documentation
   url: https://docs.newrelic.com/
 - group: commercial
-  title: ''
+  title: Terms of Service Agreement | New Relic
   type: TermsOfService
   url: https://newrelic.com/termsandconditions/terms
 - group: commercial
-  title: ''
+  title: General Data Privacy Notice
   type: PrivacyPolicy
   url: https://newrelic.com/termsandconditions/privacy
 - group: company
-  title: ''
+  title: The New Relic Blog | New Relic
   type: Blog
   url: https://newrelic.com/blog
 - group: company
-  title: ''
+  title: New Relic Partner Program | New Relic
   type: Partners
   url: https://newrelic.com/solutions/partners
 - group: auth
-  title: ''
+  title: New Relic Trust Center
   type: TrustCenter
   url: https://trust.newrelic.com/
 - group: start
-  title: ''
+  title: Log in to New Relic
   type: Login
   url: https://login.newrelic.com/login
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://newrelic.com/signup
 - group: start
-  title: ''
+  title: New Relic Platform Console
   type: Console
   url: https://one.newrelic.com/
 - group: start
-  title: ''
+  title: New Relic Developer Portal
   type: Portal
   url: https://developer.newrelic.com/
 - group: auth
-  title: ''
+  title: New Relic API Keys
   type: Authentication
   url: https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/
 - group: operate
-  title: ''
+  title: New Relic Support
   type: Support
   url: https://support.newrelic.com/
 - group: operate
-  title: ''
+  title: New Relic Status
   type: StatusPage
   url: https://status.newrelic.com/
 - group: build
-  title: ''
+  title: New Relic GitHub Organization
   type: GitHubOrganization
   url: https://github.com/newrelic
 - group: operate
-  title: ''
+  title: New Relic Explorers Hub Community Forum
   type: Support
   url: https://discuss.newrelic.com/
 - group: start
-  title: ''
+  title: Get Started with New Relic
   type: GettingStarted
   url: https://docs.newrelic.com/docs/new-relic-solutions/get-started/intro-new-relic/
 - group: operate
-  title: ''
+  title: What's New in New Relic
   type: ChangeLog
   url: https://docs.newrelic.com/whats-new/
 - group: operate
-  title: ''
+  title: New Relic Release Notes
   type: ChangeLog
   url: https://docs.newrelic.com/docs/release-notes/
 - group: operate
-  title: ''
+  title: New Relic Data Limits
   type: RateLimits
   url: https://docs.newrelic.com/docs/data-apis/manage-data/view-system-limits/
 - group: operate
-  title: ''
+  title: New Relic on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/new-relic
 - group: build
-  title: ''
+  title: New Relic Open Source
   type: GitHubOrganization
   url: https://opensource.newrelic.com/
 - group: learn
-  title: ''
+  title: New Relic YouTube Channel
   type: YouTube
   url: https://www.youtube.com/@NewRelicInc
 - group: design
   href: https://artifacts.apis.io/new-relic/json-ld/new-relic-context.jsonld
-  title: ''
+  title: New Relic JSON-LD Context
   type: JSONLD
   url: json-ld/new-relic-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/new-relic/json-schema/new-relic-metric-payload-schema.json
-  title: ''
+  title: New Relic Metric Payload Schema
   type: JSONSchema
   url: json-schema/new-relic-metric-payload-schema.json
 - group: docs
   href: https://artifacts.apis.io/new-relic/json-schema/new-relic-event-payload-schema.json
-  title: ''
+  title: New Relic Event Payload Schema
   type: JSONSchema
   url: json-schema/new-relic-event-payload-schema.json
 - group: other
-  title: ''
+  title: New Relic on X (Twitter)
   type: X
   url: https://twitter.com/newrelic
 - group: company
-  title: ''
+  title: New Relic on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/new-relic-inc-
 - group: auth
-  title: ''
+  title: New Relic Security Overview
   type: Security
   url: https://newrelic.com/security
 - group: auth
-  title: ''
+  title: New Relic Compliance and Certifications
   type: Security
   url: https://newrelic.com/security/compliance-certifications
 - group: build
-  title: ''
+  title: New Relic CLI
   type: CLI
   url: https://github.com/newrelic/newrelic-cli
 - group: build
-  title: ''
+  title: New Relic CLI Reference
   type: CLI
   url: https://docs.newrelic.com/docs/new-relic-solutions/build-nr-ui/newrelic-cli/
 - group: build
-  title: ''
+  title: New Relic Terraform Provider
   type: GitHubRepository
   url: https://registry.terraform.io/providers/newrelic/newrelic/latest/docs
 - group: build
-  title: ''
+  title: New Relic Terraform Provider GitHub Repository
   type: GitHubRepository
   url: https://github.com/newrelic/terraform-provider-newrelic
 - group: other
-  title: ''
+  title: New Relic Postman Workspace
   type: Resources
   url: https://www.postman.com/new-relic/
 - group: docs
-  title: ''
+  title: Introduction to New Relic APIs
   type: Documentation
   url: https://docs.newrelic.com/docs/apis/intro-apis/introduction-new-relic-apis/
 - group: docs
-  title: ''
+  title: Introduction to NRQL
   type: Documentation
   url: https://docs.newrelic.com/docs/nrql/get-started/introduction-nrql-new-relics-query-language/
 - group: build
@@ -850,27 +860,53 @@ common:
   type: SDKs
   url: https://github.com/newrelic/newrelic-php-agent
 - group: build
-  title: ''
+  title: New Relic Infrastructure Agent
   type: SDKs
   url: https://github.com/newrelic/infrastructure-agent
 - group: build
-  title: ''
+  title: New Relic Helm Charts
   type: GitHubRepository
   url: https://github.com/newrelic/helm-charts
 - group: build
-  title: ''
+  title: New Relic OpenTelemetry Examples
   type: CodeExamples
   url: https://github.com/newrelic/newrelic-opentelemetry-examples
 - group: design
   href: https://artifacts.apis.io/new-relic/rules/new-relic-spectral-rules.yml
-  title: ''
+  title: New Relic Spectral Rules
   type: SpectralRules
   url: rules/new-relic-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/new-relic/vocabulary/new-relic-vocabulary.yaml
-  title: ''
+  title: New Relic Vocabulary
   type: Vocabulary
   url: vocabulary/new-relic-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/new-relic/privacy/new-relic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/new-relic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/new-relic/compliance/new-relic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/new-relic-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/newrelic/nr-skills-hub
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/newrelic/newrelic-agent-control
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/newrelic/claude-code-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/newrelic/newrelic-node-examples
 created: '2025-01-13'
 description: New Relic offers an AI‑powered observability platform that provides application performance monitoring, digital experience monitoring, infrastructure monitoring, log management, and security services. The platform helps enterprises gain real‑time visibility into cloud costs, multi‑cloud and Kubernetes environments, and AI model behavior. It is aimed at engineers and IT teams that need to monitor, troubleshoot, and optimize the performance and reliability of their digital systems.
 examples:
@@ -3457,13 +3493,13 @@ modified: '2026-05-19'
 name: New Relic
 nav: Providers
 network: true
-overview: 'New Relic publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Applications API, Events API, and 15 more. Tagged areas include Analysis, Analytics, APM, DevOps, and Infrastructure.
+overview: 'New Relic publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Alerts API, Applications API, Events API, and 15 more. Tagged areas include Analysis, Analytics, APM, DevOps, and Infrastructure.
 
 
   The New Relic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 10 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  New Relic''s developer surface includes CLI, authentication, developer portal, pricing, documentation, engineering blog, signup flow, and 101 more developer resources.'
+  New Relic''s developer surface includes CLI, authentication, developer portal, pricing, documentation, engineering blog, signup flow, and 107 more developer resources.'
 plans:
 - name: New Relic Plans Pricing
   plan_count: 11
@@ -3471,7 +3507,7 @@ plans:
 - name: New Relic Price Estimates
   plan_count: 0
   slug: new-relic-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: New Relic Rate Limits
@@ -3526,31 +3562,59 @@ rules:
   slug: new-relic-spectral-rules
 score:
   band: exemplar
-  composite: 76.5
+  composite: 74.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: base
+      contribution: -0.8
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.86
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 45
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 80.6
-    developer_ergonomics: 87.5
-    discoverability: 81.7
-    operational_transparency: 55.3
+    developer_ergonomics: 87.8
+    discoverability: 83.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 76.7
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3566,9 +3630,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

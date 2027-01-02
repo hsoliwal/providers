@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -15,41 +15,50 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 66.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Jambase Agentic Access
-  operation_count: 17
+  name: JamBase Agentic Access
+  operation_count: 21
   slug: jambase-agentic-access
-  summary_line: 17 operations
+  summary_line: 21 operations
 api_count: 1
 apis:
 - baseURL: https://data.jambase.com/v3
@@ -97,7 +106,7 @@ apis:
   description: The Usage API from JamBase — 1 operation(s) for usage.
   name: JamBase Usage API
   slug: jambase-usage-api
-artifact_total: 53
+artifact_total: 52
 collections:
 - collection_type: open
   name: JamBase Concert Data Artists API
@@ -123,7 +132,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/jambase/capabilities/jambase-capability-edges.yml
-  title: ''
+  title: JamBase Business Capability Map
   type: CapabilityMap
   url: capabilities/jambase-capability-edges.yml
 - group: build
@@ -181,6 +190,10 @@ common:
   title: ''
   type: Pricing
   url: https://data.jambase.com/pricing
+- group: other
+  title: ''
+  type: Solutions
+  url: https://data.jambase.com/solutions
 - group: other
   title: ''
   type: Data
@@ -258,7 +271,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Jambase Finops
+  name: JamBase Finops
   primary_unit: ''
   service_category: Live Music Data
   slug: jambase-finops
@@ -302,28 +315,25 @@ mcp_servers:
 - description: ''
   name: JamBase MCP Server
   slug: mcp
-- description: Remote MCP server at mcp.jambase.com over HTTP.
-  name: JamBase MCP Server
-  slug: jambase
 modified: '2026-06-13'
 name: JamBase
 nav: Providers
 network: true
-overview: 'JamBase publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artists API, Events API, Genres API, and 6 more. Tagged areas include Artists, Concerts, Event, Festivals, and Live Music.
+overview: 'JamBase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Artists API, Events API, Genres API, and 6 more. Tagged areas include Artists, Concerts, Event, Festivals, and Live Music.
 
 
   The JamBase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  JamBase''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 12 more developer resources.'
+  JamBase''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Jambase Plans Pricing
+- name: JamBase Plans Pricing
   plan_count: 5
   slug: jambase-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 9
-  name: Jambase Rate Limits
+  name: JamBase Rate Limits
   slug: jambase-rate-limits
 rules:
 - authorship: generated
@@ -339,39 +349,50 @@ rules:
   slug: jambase-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 41.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 59.7
     catalog_earned_first_party: 0.0
     catalog_gap: 55.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 65.7
-    developer_ergonomics: 46.4
+    contract_quality: 78.5
+    developer_ergonomics: 45.3
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 40.1
+    operational_transparency: 16.7
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.9
-      total: 17
+      marker_coverage: 100.0
+      total: 9
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -380,15 +401,15 @@ score:
 screenshot: https://apis.io/screenshots/jambase/jambase-2026-06-20T183655.png
 security:
 - kind: authentication
-  name: Jambase Authentication
+  name: JamBase Authentication
   slug: jambase-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Jambase Domain Security
+  name: JamBase Domain Security
   slug: jambase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jambase Vulnerability Disclosure
+  name: JamBase Vulnerability Disclosure
   slug: jambase-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: jambase

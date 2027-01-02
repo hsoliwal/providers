@@ -16,123 +16,287 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: partial
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 11
+- acting_count: 27
   human_in_the_loop: 0
   name: Cohere Agentic Access
-  operation_count: 18
+  operation_count: 44
   slug: cohere-agentic-access
-  summary_line: 18 operations · 11 acting
+  summary_line: 44 operations · 27 acting
 api_count: 1
 apis:
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: 'The Cohere Chat API enables developers to integrate large language model text generation capabilities into their applications through a conversational interface. It supports multi-turn conversations, '
   name: Cohere Chat API
+  phrasing_intents:
+  - id: v2_chat_stream
+    intent: Chat with a model over v2
+    question: How do I send a chat message to a Cohere model and get a full reply?
+  - id: chatStream
+    intent: Stream chat responses over v2
+    question: Can I stream a model's chat response in real time?
+  phrasing_ops: 2
   slug: chat-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Embed API generates vector embeddings from text and images, enabling semantic search, clustering, and classification use cases. It supports multilingual content and can process both text an
   name: Cohere Embed API
+  phrasing_intents:
+  - id: v2_embed
+    intent: Generate vector embeddings for text or images
+    question: How do I turn a batch of search documents into vectors for semantic search?
+  phrasing_ops: 1
   slug: embed-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Rerank API takes a query and a list of text documents and returns them ordered by relevance with assigned relevance scores. It is commonly used as a second-stage ranker in retrieval-augment
   name: Cohere Rerank API
+  phrasing_intents:
+  - id: v2_rerank
+    intent: Rerank documents by relevance to a query
+    question: How do I rank a batch of documents against a search query?
+  phrasing_ops: 1
   slug: rerank-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: 'The Cohere Classify API performs text classification by assigning labels to input text based on provided examples. It can be used for sentiment analysis, content moderation, topic categorization, and '
   name: Cohere Classify API
+  phrasing_intents:
+  - id: classify
+    intent: Classify text into labeled categories
+    question: How do I label a batch of customer messages as spam or not spam?
+  phrasing_ops: 1
   slug: classify-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Datasets API provides endpoints for uploading, managing, and retrieving datasets used with other Cohere services such as fine-tuning and embed jobs. Developers can create datasets from file
   name: Cohere Datasets API
+  phrasing_intents:
+  - id: datasets_create
+    intent: Upload a dataset
+    question: How do I upload training data for my model?
+  - id: datasets_list
+    intent: List my datasets
+    question: Which datasets have I uploaded?
+  - id: datasets_getUsage
+    intent: Get dataset usage
+    question: How much dataset storage has my organization used?
+  - id: datasets_get
+    intent: Get a dataset's details
+    question: What are the details of one dataset?
+  - id: datasets_delete
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  phrasing_ops: 5
   slug: datasets-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Models API allows developers to list and retrieve information about available Cohere models, including the Command, Embed, and Rerank model families. It provides details such as model names
   name: Cohere Models API
+  phrasing_intents:
+  - id: models_get
+    intent: Get details of one model
+    question: What context length and tokenizer does a model use?
+  - id: models_list
+    intent: List models available for chat
+    question: Which models can I use for chat?
+  phrasing_ops: 2
   slug: models-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Tokenize API splits input text into tokens using the tokenizer associated with a specified model. It returns both the token strings and their corresponding token IDs. This is useful for und
   name: Cohere Tokenize API
+  phrasing_intents:
+  - id: tokenize
+    intent: Tokenize text into tokens and IDs
+    question: How do I split a prompt into tokens for a model?
+  phrasing_ops: 1
   slug: tokenize-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
   description: The Cohere Detokenize API converts a sequence of token IDs back into their corresponding text string using the tokenizer for a specified model. It is the inverse operation of the Tokenize API and is u
   name: Cohere Detokenize API
+  phrasing_intents:
+  - id: detokenize
+    intent: Convert token IDs back to text
+    question: How do I turn a list of token IDs back into readable text?
+  phrasing_ops: 1
   slug: detokenize-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The batches API from Cohere — 3 operation(s) for batches.
+  description: The Batches API from Cohere, for batches.
   name: Cohere Batches API
+  phrasing_intents:
+  - id: batches_create
+    intent: Submit a batch job
+    question: How do I run a large number of requests against a model in one batch?
+  - id: batches_list
+    intent: List my batch jobs
+    question: Which batch jobs have I submitted?
+  - id: batches_retrieve
+    intent: Get a batch job
+    question: What is the status of a batch job I submitted?
+  - id: batches_cancel
+    intent: Cancel a batch job
+    question: Can I stop a batch job that is still running?
+  phrasing_ops: 4
   slug: cohere-batches-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The Check Api Key API from Cohere — 1 operation(s) for check api key.
+  description: The Check Api Key API from Cohere, for check api key.
   name: Cohere Check Api Key API
+  phrasing_intents:
+  - id: checkAPIKey
+    intent: Check that an API key is valid and active
+    question: Is my API key still valid and active?
+  phrasing_ops: 1
   slug: cohere-check-api-key-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The connectors API from Cohere — 3 operation(s) for connectors.
+  description: The Connectors API from Cohere, for connectors.
   name: Cohere Connectors API
+  phrasing_intents:
+  - id: connectors_list
+    intent: List connectors
+    question: Which connectors are registered for my account?
+  - id: connectors_create
+    intent: Create a connector
+    question: How do I register a new connector for my data source?
+  - id: connectors_get
+    intent: Get a connector
+    question: What URL and settings does a specific connector use?
+  - id: connectors_update
+    intent: Update a connector
+    question: Can I change the URL a connector fetches from?
+  - id: connectors_delete
+    intent: Delete a connector
+    question: How do I remove a connector I no longer use?
+  - id: connectors_oAuthAuthorize
+    intent: Authorize a connector with OAuth
+    question: How do I connect a connector to an OAuth app?
+  phrasing_ops: 6
   slug: cohere-connectors-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The embedJobs API from Cohere — 3 operation(s) for embedjobs.
+  description: The embedJobs API from Cohere, for embedjobs.
   name: Cohere Embed Jobs API
+  phrasing_intents:
+  - id: embedJobs_create
+    intent: Launch an embedding job
+    question: How do I embed a large batch of text into vectors?
+  - id: embedJobs_list
+    intent: List my embedding jobs
+    question: Which embedding jobs have I launched?
+  - id: embedJobs_get
+    intent: Get an embedding job
+    question: What is the status of one of my embedding jobs?
+  - id: embedJobs_cancel
+    intent: Cancel an embedding job
+    question: Can I stop an embed job that is still running?
+  phrasing_ops: 4
   slug: cohere-embedjobs-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The /finetuning API from Cohere — 4 operation(s) for /finetuning.
+  description: The /finetuning API from Cohere, for /finetuning.
   name: Cohere /finetuning API
+  phrasing_intents:
+  - id: finetuning_ListFinetunedModels
+    intent: List my fine-tuned models
+    question: Which fine-tuned models have I trained?
+  - id: finetuning_CreateFinetunedModel
+    intent: Train and deploy a fine-tuned model
+    question: How do I train a new model on my dataset?
+  - id: finetuning_UpdateFinetunedModel
+    intent: Update a fine-tuned model
+    question: Can I rename a fine-tuned model after it's created?
+  - id: finetuning_GetFinetunedModel
+    intent: Get a fine-tuned model
+    question: What settings and status does a particular fine-tuned model have?
+  - id: finetuning_DeleteFinetunedModel
+    intent: Delete a fine-tuned model
+    question: How do I permanently remove a fine-tuned model?
+  - id: finetuning_ListEvents
+    intent: List a fine-tuned model's status history
+    question: What status changes has my fine-tuned model gone through?
+  - id: finetuning_ListTrainingStepMetrics
+    intent: Get training metrics for a fine-tuned model
+    question: What loss and accuracy did my fine-tuned model achieve at each training step?
+  phrasing_ops: 7
   slug: cohere-finetuning-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The Generate API from Cohere — 1 operation(s) for generate.
+  description: The Generate API from Cohere, for generate.
   name: Cohere Generate API
+  phrasing_intents:
+  - id: generate_stream
+    intent: Generate text with the legacy generate endpoint
+    question: Is the legacy generate endpoint still maintained?
+  phrasing_ops: 1
   slug: cohere-generate-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The Parse API from Cohere — 1 operation(s) for parse.
+  description: The Parse API from Cohere, for parse.
   name: Cohere Parse API
+  phrasing_intents:
+  - id: v2_parse
+    intent: Parse an image document into structured text
+    question: How do I turn a scanned receipt image into structured text?
+  phrasing_ops: 1
   slug: cohere-parse-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The Summarize API from Cohere — 1 operation(s) for summarize.
+  description: The Summarize API from Cohere, for summarize.
   name: Cohere Summarize API
+  phrasing_intents:
+  - id: summarize
+    intent: Summarize long text (legacy)
+    question: Is the legacy text summarization endpoint still maintained?
+  phrasing_ops: 1
   slug: cohere-summarize-api
 - baseURL: https://api.cohere.com
   baseurl_source: declared
-  description: The transcriptions API from Cohere — 1 operation(s) for transcriptions.
+  description: The transcriptions API from Cohere, for transcriptions.
   name: Cohere Transcriptions API
+  phrasing_intents:
+  - id: transcriptions_create
+    intent: Transcribe an audio file
+    question: How do I turn an audio recording into text?
+  phrasing_ops: 1
   slug: cohere-transcriptions-api
 artifact_total: 88
 asyncapis:
@@ -170,7 +334,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cohere/capabilities/cohere-capability-edges.yml
-  title: ''
+  title: Cohere Business Capability Map
   type: CapabilityMap
   url: capabilities/cohere-capability-edges.yml
 - group: operate
@@ -252,6 +416,10 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.cohere.com/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cohere-ai/vllm-skills
 description: Generates a text response to a user message and streams it down, token by token.
 features:
 - Command at $1/$2 per MTok input/output
@@ -400,18 +568,18 @@ modified: '2026-09-16'
 name: Cohere
 nav: Providers
 network: true
-overview: 'Cohere publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Embed API, Rerank API, and 14 more. Tagged areas include Artificial Intelligence, Natural Language Processing, Embeddings, Vector Search, and LLM.
+overview: 'Cohere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Chat API, Embed API, Rerank API, and 14 more. Tagged areas include Artificial Intelligence, Natural Language Processing, Embeddings, Vector Search, and LLM.
 
 
   The Cohere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Cohere''s developer surface includes pricing, authentication, engineering blog, and 15 more developer resources.'
+  Cohere''s developer surface includes pricing, authentication, engineering blog, and 16 more developer resources.'
 plans:
 - name: Cohere Plans Pricing
   plan_count: 24
   slug: cohere-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Cohere Rate Limits
@@ -442,22 +610,39 @@ rules:
   slug: cohere-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 17.9
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.05
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 64.7
-    developer_ergonomics: 23.8
+    contract_quality: 66.6
+    developer_ergonomics: 29.5
     discoverability: 61.7
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -465,7 +650,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.8
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     contracts:
@@ -479,9 +664,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

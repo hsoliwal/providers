@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Clickpost Agentic Access
+  name: ClickPost Agentic Access
   operation_count: 10
   slug: clickpost-agentic-access
   summary_line: 10 operations · 7 acting
@@ -86,7 +96,7 @@ apis:
   description: Shipment tracking.
   name: ClickPost Tracking API
   slug: clickpost-tracking-api
-artifact_total: 24
+artifact_total: 26
 collections:
 - collection_type: open
   name: ClickPost Cancellation API
@@ -113,6 +123,62 @@ collections:
   name: ClickPost API
   slug: open-clickpost
 common:
+- group: design
+  href: https://artifacts.apis.io/clickpost/vocabulary/clickpost-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/clickpost-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/clickpost/data-model/clickpost-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/clickpost-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/clickpost/security/clickpost-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/clickpost-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/clickpost/conformance/clickpost-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/clickpost-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/clickpost/llms/clickpost-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/clickpost-llms.txt
+- group: other
+  href: https://artifacts.apis.io/clickpost/hosts/clickpost-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/clickpost-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/clickpost/integrations/clickpost-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/clickpost-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/clickpost/vendors/clickpost-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/clickpost-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.clickpost.ai/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.clickpost.ai/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.clickpost.ai/news
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.clickpost.ai/reference
 - group: commercial
   href: https://artifacts.apis.io/clickpost/plans/clickpost-plans-pricing.yml
   title: ''
@@ -130,8 +196,8 @@ common:
   url: finops/clickpost-finops.yml
 - group: other
   href: https://artifacts.apis.io/clickpost/capabilities/clickpost-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: ClickPost Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/clickpost-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clickpost/agentic-access/clickpost-agentic-access.yml
@@ -199,17 +265,44 @@ common:
   title: ''
   type: Blog
   url: https://www.clickpost.ai/blog
+- group: commercial
+  href: https://artifacts.apis.io/clickpost/terms/clickpost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickpost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickpost/privacy/clickpost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickpost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickpost/eligibility/clickpost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickpost-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickpost/data-license/clickpost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickpost-data-license.yml
 created: '2025-03-01'
 description: ClickPost is a logistics and supply chain platform that aggregates 500+ carrier integrations, multi-channel customer notifications, and 50+ storefront/OMS/WMS connectors behind a unified REST API. The platform covers carrier recommendation, order creation (single and multi-piece), serviceability, manifesting, pickups, real-time tracking with webhooks, proof of delivery, NDR (non-delivery report) management, returns, and expected delivery date forecasting for both Indian domestic and international shipments.
 finops:
 - has_sources: false
   method: generated
-  name: Clickpost Finops
+  name: ClickPost Finops
   primary_unit: request
   service_category: API
   slug: clickpost-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clickpost.png
+json_schemas:
+- name: GenericRequest
+  property_count: 0
+  slug: clickpost-generic-request
+- name: GenericResponse
+  property_count: 0
+  slug: clickpost-generic-response
 jsonld:
 - class_count: 0
   name: Clickpost Context
@@ -226,15 +319,15 @@ overview: 'ClickPost is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The ClickPost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ClickPost''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
+  ClickPost''s developer surface includes pricing, API reference, authentication, documentation, engineering blog, and 30 more developer resources.'
 plans:
-- name: Clickpost Plans Pricing
+- name: ClickPost Plans Pricing
   plan_count: 3
   slug: clickpost-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Clickpost Rate Limits
+  name: ClickPost Rate Limits
   slug: clickpost-rate-limits
 rules:
 - authorship: unmarked
@@ -250,55 +343,74 @@ rules:
     warn: 4
   slug: clickpost-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.52
+      facet: regulatory
+      mean: 20.4
+      score: 30.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.97
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 49.8
+    artifact_dirs: 32
+    catalog_earned: 60.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.3
+    catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 7.9
   facets:
-    access_clarity: 28.9
-    contract_governance: 11.4
-    contract_quality: 50.5
-    developer_ergonomics: 33.3
-    discoverability: 69.6
-    operational_transparency: 21.1
-  previous_composite: 35.3
+    access_clarity: 51.1
+    contract_governance: 19.7
+    contract_quality: 67.0
+    developer_ergonomics: 39.5
+    discoverability: 71.4
+    operational_transparency: 21.4
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/clickpost/clickpost-2026-06-20T174515.png
 security:
 - kind: authentication
-  name: Clickpost Authentication
+  name: ClickPost Authentication
   slug: clickpost-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Clickpost Domain Security
+  name: ClickPost Domain Security
   slug: clickpost-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clickpost Vulnerability Disclosure
+  name: ClickPost Vulnerability Disclosure
   slug: clickpost-vulnerability-disclosure
   summary_line: no policy recorded
 slug: clickpost

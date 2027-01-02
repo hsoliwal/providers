@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides an MCP gateway with API key authentication as described in the documentation.
@@ -52,6 +62,11 @@ apis:
   slug: mcpifex-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/mcpifex/capabilities/mcpifex-capability-edges.yml
+  title: Amdose Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mcpifex-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mcpifex/plans/mcpifex-plans-pricing.yml
   title: ''
@@ -151,6 +166,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mcpifex.com/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/mcpifex/terms/mcpifex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcpifex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcpifex/privacy/mcpifex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcpifex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcpifex/eligibility/mcpifex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcpifex-eligibility.yml
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI or other machine‑readable contract was found despite public documentation.
@@ -182,12 +212,12 @@ overview: 'Amdose is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Amdose catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amdose''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 15 more developer resources.'
+  Amdose''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Mcpifex Plans Pricing
+- name: Amdose Plans Pricing
   plan_count: 3
   slug: mcpifex-plans-pricing
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -202,24 +232,35 @@ rules:
     warn: 1
   slug: mcpifex-rules
 score:
-  band: thin
-  composite: 31.4
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 39.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.16
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 18.6
-    developer_ergonomics: 32.1
+    contract_quality: 20.9
+    developer_ergonomics: 51.2
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 40.9
+    operational_transparency: 4.8
+  previous_composite: 40.1
   provenance:
     conformance: derived
     contracts:
@@ -233,21 +274,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mcpifex/mcpifex-2026-11-03T135406.png
 security:
 - kind: authentication
-  name: Mcpifex Authentication
+  name: Amdose Authentication
   slug: mcpifex-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Mcpifex Domain Security
+  name: Amdose Domain Security
   slug: mcpifex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mcpifex

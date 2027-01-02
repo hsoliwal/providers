@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-12-20'
 api_count: 11
 apis:
 - description: API reference for Cosmonic Control custom resource definitions across the control.cosmonic.io and runtime.wasmcloud.dev API groups.
@@ -44,6 +54,7 @@ apis:
   slug: cosmonic-control-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Cosmonic API API from Cosmonic — 2 operation(s) for cosmonic api.
   name: Cosmonic Cosmonic API
   slug: cosmonic-cosmonic-api-api
@@ -167,6 +178,21 @@ common:
   title: ''
   type: Website
   url: https://cosmonic.com
+- group: commercial
+  href: https://artifacts.apis.io/cosmonic/terms/cosmonic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cosmonic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cosmonic/eligibility/cosmonic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cosmonic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosmonic/data-license/cosmonic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cosmonic-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: API reference pages are rendered HTML without a machine‑readable OpenAPI spec.
@@ -207,7 +233,7 @@ overview: 'Cosmonic is listed with 11 APIs on the [APIs.io](https://apis.io/) ne
   The Cosmonic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cosmonic''s developer surface includes engineering blog, API reference, getting-started guide, documentation, and 12 more developer resources.'
+  Cosmonic''s developer surface includes engineering blog, API reference, getting-started guide, documentation, and 15 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -224,23 +250,40 @@ rules:
   slug: cosmonic-rules
 score:
   band: emerging
-  composite: 18.5
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 15.1
+      score: 11.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.9
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.6
   facets:
-    access_clarity: 5.3
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 22.3
-    developer_ergonomics: 15.5
+    contract_quality: 25.7
+    developer_ergonomics: 30.2
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 23.2
+    operational_transparency: 4.8
+  previous_composite: 24.3
   provenance:
     conformance: derived
     contracts:
@@ -254,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

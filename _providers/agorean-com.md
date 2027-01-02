@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Agorean marketplace operations, version v1. Provides endpoints for tools, reviews, payments via x402 protocol.
@@ -52,6 +62,11 @@ asyncapis:
   name: Agorean Com Webhooks
   slug: agorean-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agorean-com/capabilities/agorean-com-capability-edges.yml
+  title: Agorean Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agorean-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/agorean-com/rules/agorean-com-rules.yml
   title: ''
@@ -164,6 +179,30 @@ common:
   title: ''
   type: Website
   url: https://agorean.com/
+- group: commercial
+  href: https://artifacts.apis.io/agorean-com/terms/agorean-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agorean-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agorean-com/privacy/agorean-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agorean-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agorean-com/eligibility/agorean-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agorean-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agorean-com/ai-preferences/agorean-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agorean-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agorean/claude-plugin
 coverage:
   checked: '2026-11-01'
   detail: Documentation is provided in markdown but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -205,7 +244,7 @@ overview: 'Agorean is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Agorean catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Agorean''s developer surface includes CLI, authentication, support, documentation, getting-started guide, and 19 more developer resources.'
+  Agorean''s developer surface includes CLI, authentication, support, documentation, getting-started guide, and 25 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -222,23 +261,40 @@ rules:
   slug: agorean-com-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 37.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 29.9
-    developer_ergonomics: 32.1
-    discoverability: 56.7
-    operational_transparency: 10.5
-  previous_composite: 33.6
+    contract_quality: 30.4
+    developer_ergonomics: 52.8
+    discoverability: 66.7
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -252,21 +308,22 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agorean-com/agorean-com-2026-12-08T091944.png
 security:
 - kind: authentication
-  name: Agorean Com Authentication
+  name: Agorean Authentication
   slug: agorean-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agorean Com Domain Security
+  name: Agorean Domain Security
   slug: agorean-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agorean-com

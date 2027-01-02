@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 58.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -95,12 +105,16 @@ apis:
 - description: Auto-generated GraphQL API over the same workspace schema, exposing queries, mutations, batch upserts via plural object names, and relation traversal for the Core API (/graphql) and Metadata API (/met
   name: Twenty GraphQL API
   slug: twenty-crm-graphql-api
-- baseURL: https://api.twenty.com/graphql
+- baseURL: https://api.twenty.com/rest/core
   baseurl_source: declared
   description: OpenAPI schema discovery
   name: Twenty Open API
   slug: twenty-open-api-api
-artifact_total: 36
+artifact_total: 59
+asyncapis:
+- description: ''
+  name: Twenty Webhooks
+  slug: twenty-webhooks
 collections:
 - collection_type: open
   name: Twenty Core companies API
@@ -130,9 +144,123 @@ collections:
   name: Twenty Core companies tasks API
   slug: open-twenty-tasks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/twenty/rules/twenty-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twenty-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twenty/rules/twenty-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twenty-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twenty/json-ld/twenty-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/twenty-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/twenty/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/twenty/asyncapi/twenty-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/twenty-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/twenty/data-model/twenty-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/twenty-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/twentyhq/twenty/security/policy
+- group: design
+  href: https://artifacts.apis.io/twenty/errors/twenty-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/twenty-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/twenty/conformance/twenty-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/twenty-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/twenty/overlays/twenty-open-api-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/twenty-open-api-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/twenty/llms/twenty-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/twenty-llms.txt
+- group: other
+  href: https://artifacts.apis.io/twenty/a2a/twenty-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/twenty-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/twenty/mcp/twenty-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/twenty-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/twenty/well-known/twenty-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/twenty-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/twenty/hosts/twenty-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/twenty-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/twenty/integrations/twenty-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/twenty-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/twenty/vendors/twenty-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/twenty-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/twenty/packages/twenty-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/twenty-packages.yml
+- group: build
+  href: https://artifacts.apis.io/twenty/packages/twenty-packages.yml
+  title: ''
+  type: Packages
+  url: packages/twenty-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://twenty.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://twenty.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://twenty.com/privacy-policy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.twenty.com/developers/self-host/capabilities/setup
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.twenty.com\
 - group: other
   href: https://artifacts.apis.io/twenty/capabilities/twenty-capability-edges.yml
-  title: ''
+  title: Twenty Business Capability Map
   type: CapabilityMap
   url: capabilities/twenty-capability-edges.yml
 - group: agent
@@ -216,7 +344,7 @@ common:
   title: ''
   type: Documentation
   url: https://docs.twenty.com/
-created: 2026-06-12
+created: '2026-06-12'
 description: Twenty is an open-source CRM platform built as a modern alternative to Salesforce, designed for teams that need flexibility, data ownership, and a contemporary developer experience. It provides REST and GraphQL APIs covering core CRM operations such as managing companies, people, opportunities, notes, tasks, and fully customizable objects. Developers can extend Twenty with custom objects, server-side logic, UI components, and AI agents as TypeScript packages, all surfaced through the same API surface. The platform is available as a cloud service or as a self-hosted deployment via Docker Compose, giving teams full control over their data residency and infrastructure.
 examples:
 - key_count: 4
@@ -245,12 +373,60 @@ json_schemas:
 - name: Company
   property_count: 13
   slug: twenty-company
+- name: DeleteResponse
+  property_count: 1
+  slug: twenty-delete-response
+- name: FieldMetadataInput
+  property_count: 9
+  slug: twenty-field-metadata-input
+- name: FieldMetadataListResponse
+  property_count: 1
+  slug: twenty-field-metadata-list-response
+- name: FieldMetadataResponse
+  property_count: 1
+  slug: twenty-field-metadata-response
+- name: NoteInput
+  property_count: 2
+  slug: twenty-note-input
+- name: NoteListResponse
+  property_count: 1
+  slug: twenty-note-list-response
+- name: NoteResponse
+  property_count: 1
+  slug: twenty-note-response
+- name: ObjectMetadataInput
+  property_count: 7
+  slug: twenty-object-metadata-input
+- name: ObjectMetadataListResponse
+  property_count: 1
+  slug: twenty-object-metadata-list-response
+- name: ObjectMetadataResponse
+  property_count: 1
+  slug: twenty-object-metadata-response
 - name: Opportunity
   property_count: 14
   slug: twenty-opportunity
 - name: Person
   property_count: 13
   slug: twenty-person
+- name: RelationMetadataInput
+  property_count: 9
+  slug: twenty-relation-metadata-input
+- name: RelationMetadataListResponse
+  property_count: 1
+  slug: twenty-relation-metadata-list-response
+- name: RelationMetadataResponse
+  property_count: 1
+  slug: twenty-relation-metadata-response
+- name: TaskInput
+  property_count: 5
+  slug: twenty-task-input
+- name: TaskListResponse
+  property_count: 1
+  slug: twenty-task-list-response
+- name: TaskResponse
+  property_count: 1
+  slug: twenty-task-response
 jsonld:
 - class_count: 2
   name: Twenty Context
@@ -261,22 +437,22 @@ mcp_servers:
 - description: Remote MCP server at mcp.twenty.com over HTTP.
   name: Twenty MCP Server
   slug: twenty
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Twenty
 nav: Providers
 network: true
-overview: 'Twenty publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Fields API, Notes API, and 7 more. Tagged areas include CRM, Open Source, REST, GraphQL, and Webhook.
+overview: 'Twenty publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Companies API, Fields API, Notes API, and 7 more. Tagged areas include CRM, Open Source, REST, GraphQL, and Webhook.
 
 
-  The Twenty catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Twenty catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Twenty''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Twenty''s developer surface includes support, getting-started guide, authentication, documentation, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Twenty Plans Pricing
   plan_count: 3
   slug: twenty-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Twenty Rate Limits
@@ -293,42 +469,73 @@ rules:
     info: 2
     warn: 4
   slug: twenty-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Twenty API Rules
+  rule_count: 63
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 3
+  slug: twenty-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.78
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 57.8
+    artifact_dirs: 39
+    catalog_earned: 55.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 23.5
-    contract_quality: 68.3
-    developer_ergonomics: 31.0
-    discoverability: 51.7
-    operational_transparency: 23.7
-  previous_composite: 39.5
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 76.1
+    developer_ergonomics: 64.5
+    discoverability: 58.3
+    operational_transparency: 28.6
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -346,6 +553,18 @@ security:
   name: Twenty Vulnerability Disclosure
   slug: twenty-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: twenty-create-and-retrieve-company
+  slug: twenty-create-and-retrieve-company
+- name: twenty-create-person
+  slug: twenty-create-person
+- name: twenty-manage-relations
+  slug: twenty-manage-relations
+- name: twenty-object-crud
+  slug: twenty-object-crud
+- name: twenty-opportunity-crud
+  slug: twenty-opportunity-crud
 slug: twenty
 tags:
 - CRM

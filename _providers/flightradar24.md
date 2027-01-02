@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -46,7 +56,7 @@ agentic_access:
   operation_count: 16
   slug: flightradar24-agentic-access
   summary_line: 16 operations
-api_count: 1
+api_count: 2
 apis:
 - description: 'Returns a lightweight snapshot of real-time aircraft positions worldwide, including latitude, longitude, altitude, speed, heading, callsign, and aircraft registration. Optimised for mapping use cases '
   name: Live Flights Light
@@ -112,7 +122,77 @@ apis:
   description: API account usage and credit consumption
   name: Flightradar24 Usage API
   slug: flightradar24-usage-api
-artifact_total: 40
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Airlines light API from Flightradar24 — 1 operation(s) for airlines light.
+  name: Flightradar24 Airlines light API
+  slug: flightradar24-airlines-light-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Airports full API from Flightradar24 — 1 operation(s) for airports full.
+  name: Flightradar24 Airports full API
+  slug: flightradar24-airports-full-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Airports light API from Flightradar24 — 1 operation(s) for airports light.
+  name: Flightradar24 Airports light API
+  slug: flightradar24-airports-light-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Flight summary count API from Flightradar24 — 1 operation(s) for flight summary count.
+  name: Flightradar24 Flight summary count API
+  slug: flightradar24-flight-summary-count-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Flight summary full API from Flightradar24 — 1 operation(s) for flight summary full.
+  name: Flightradar24 Flight summary full API
+  slug: flightradar24-flight-summary-full-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Flight summary light API from Flightradar24 — 1 operation(s) for flight summary light.
+  name: Flightradar24 Flight summary light API
+  slug: flightradar24-flight-summary-light-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Historic flight events full API from Flightradar24 — 1 operation(s) for historic flight events full.
+  name: Flightradar24 Historic flight events full API
+  slug: flightradar24-historic-flight-events-full-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Historic flight events light API from Flightradar24 — 1 operation(s) for historic flight events light.
+  name: Flightradar24 Historic flight events light API
+  slug: flightradar24-historic-flight-events-light-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Historic flight positions count API from Flightradar24 — 1 operation(s) for historic flight positions count.
+  name: Flightradar24 Historic flight positions count API
+  slug: flightradar24-historic-flight-positions-count-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Historic flight positions full API from Flightradar24 — 1 operation(s) for historic flight positions full.
+  name: Flightradar24 Historic flight positions full API
+  slug: flightradar24-historic-flight-positions-full-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Historic flight positions light API from Flightradar24 — 1 operation(s) for historic flight positions light.
+  name: Flightradar24 Historic flight positions light API
+  slug: flightradar24-historic-flight-positions-light-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Live flight positions count API from Flightradar24 — 1 operation(s) for live flight positions count.
+  name: Flightradar24 Live flight positions count API
+  slug: flightradar24-live-flight-positions-count-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Live flight positions full API from Flightradar24 — 1 operation(s) for live flight positions full.
+  name: Flightradar24 Live flight positions full API
+  slug: flightradar24-live-flight-positions-full-api
+- baseURL: https://fr24api.flightradar24.com
+  baseurl_source: declared
+  description: The Live flight positions light API from Flightradar24 — 1 operation(s) for live flight positions light.
+  name: Flightradar24 Live flight positions light API
+  slug: flightradar24-live-flight-positions-light-api
+artifact_total: 68
 collections:
 - collection_type: open
   name: Flightradar24 Airlines API
@@ -139,6 +219,80 @@ collections:
   name: Flightradar24 Airlines Usage API
   slug: open-flightradar24-usage-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/flightradar24/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/lifecycle/flightradar24-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/flightradar24-lifecycle.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://fr24api.flightradar24.com/docs/endpoints/overview
+- group: design
+  href: https://artifacts.apis.io/flightradar24/rules/flightradar24-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flightradar24-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/rules/flightradar24-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flightradar24-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/json-ld/flightradar24-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flightradar24-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flightradar24/vocabulary/flightradar24-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/flightradar24-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/data-model/flightradar24-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flightradar24-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/errors/flightradar24-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flightradar24-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flightradar24/conformance/flightradar24-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flightradar24-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/flightradar24/llms/flightradar24-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flightradar24-llms.txt
+- group: other
+  href: https://artifacts.apis.io/flightradar24/hosts/flightradar24-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flightradar24-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/flightradar24/vendors/flightradar24-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flightradar24-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flightradar24/packages/flightradar24-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/flightradar24-packages.yml
+- group: build
+  href: https://artifacts.apis.io/flightradar24/packages/flightradar24-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flightradar24-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -164,7 +318,7 @@ common:
   url: https://flightradar24.com
 - group: other
   href: https://artifacts.apis.io/flightradar24/capabilities/flightradar24-capability-edges.yml
-  title: ''
+  title: Flightradar24 Business Capability Map
   type: CapabilityMap
   url: capabilities/flightradar24-capability-edges.yml
 - group: agent
@@ -210,6 +364,10 @@ common:
   title: ''
   type: FAQ
   url: https://fr24api.flightradar24.com/docs/faq
+- group: other
+  title: ''
+  type: UseCases
+  url: https://fr24api.flightradar24.com/docs/examples-and-use-cases
 - group: company
   title: ''
   type: Blog
@@ -234,26 +392,14 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/Flightradar24/fr24api-mcp
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/flightradar24/main/openapi/openapi.yml
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/flightradar24/main/json-schema/flight-position-light.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/flightradar24/main/json-schema/flight-summary-full.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/flightradar24/main/json-schema/airport-full.json
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/flightradar24/main/json-ld/context.jsonld
+coverage:
+  checked: '2026-12-08'
+  detail: The provider's documentation pages return HTML without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://fr24api.flightradar24.com/docs/endpoints
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Flightradar24 is the world's most popular real-time flight tracking platform, monitoring over 250,000 daily flights using data from a global network of ADS-B, MLAT, and radar receivers. The FR24 API provides developers with programmatic access to live aircraft positions, historical flight data, flight summaries, and reference data for airports and airlines. The credit-based subscription API uses Bearer token authentication and is available at https://fr24api.flightradar24.com/api with three tiers — Explorer, Essential, and Advanced — covering hobby projects through high-volume commercial applications.
 examples:
@@ -288,11 +434,51 @@ json_schemas:
 - name: FlightSummaryFull
   property_count: 25
   slug: flight-summary-full
+- name: AirlineLight
+  property_count: 3
+  slug: flightradar24-airline-light
+- name: AirportFull
+  property_count: 11
+  slug: flightradar24-airport-full
+- name: AirportLight
+  property_count: 3
+  slug: flightradar24-airport-light
+- name: CountResponse
+  property_count: 1
+  slug: flightradar24-count-response
+- name: FlightEventsFullResponse
+  property_count: 1
+  slug: flightradar24-flight-events-full-response
+- name: FlightEventsLightResponse
+  property_count: 1
+  slug: flightradar24-flight-events-light-response
+- name: FlightPositionsFullResponse
+  property_count: 1
+  slug: flightradar24-flight-positions-full-response
+- name: FlightPositionsLightResponse
+  property_count: 1
+  slug: flightradar24-flight-positions-light-response
+- name: FlightSummaryFullResponse
+  property_count: 1
+  slug: flightradar24-flight-summary-full-response
+- name: FlightSummaryLightResponse
+  property_count: 1
+  slug: flightradar24-flight-summary-light-response
+- name: FlightTracksResponse
+  property_count: 1
+  slug: flightradar24-flight-tracks-response
+- name: UsageLogSummaryResponse
+  property_count: 1
+  slug: flightradar24-usage-log-summary-response
 jsonld:
 - class_count: 62
   name: context Context
   property_count: 6
   slug: context
+- class_count: 31
+  name: Flightradar24 Context
+  property_count: 72
+  slug: flightradar24-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -302,20 +488,20 @@ modified: '2026-09-16'
 name: Flightradar24
 nav: Providers
 network: true
-overview: 'Flightradar24 publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airlines API, Airports API, Flight Summary API, and 13 more. Tagged areas include Aviation, Flight Tracking, Real-Time, Aircraft, and Airports.
+overview: 'Flightradar24 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Airlines API, Airports API, Flight Summary API, and 27 more. Tagged areas include Aviation, Flight Tracking, Real-Time, Aircraft, and Airports.
 
 
-  The Flightradar24 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Flightradar24 catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Flightradar24''s developer surface includes authentication, developer portal, documentation, getting-started guide, sandbox, pricing, FAQ, and 20 more developer resources.'
+  Flightradar24''s developer surface includes API reference, authentication, developer portal, documentation, getting-started guide, sandbox, pricing, and 31 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 14
+random_paper: 22
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -330,40 +516,66 @@ rules:
     info: 1
     warn: 4
   slug: flightradar24-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Flightradar24 API Rules
+  rule_count: 65
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 7
+    warn: 6
+  slug: flightradar24-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 48.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 51.3
+    artifact_dirs: 32
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 60.0
-    developer_ergonomics: 58.3
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 38.6
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 73.9
+    developer_ergonomics: 77.2
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 22
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

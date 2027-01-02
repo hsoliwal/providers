@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 7
@@ -196,7 +206,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/ignite-3/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/ignite-3/blob/main/LICENSE
 - group: agent
@@ -257,6 +267,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-ignite-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-ignite/terms/apache-ignite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-ignite-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-ignite/data-license/apache-ignite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-ignite-data-license.yml
 created: '2026-03-16'
 description: Apache Ignite is a distributed database for mission-critical high-velocity applications requiring in-memory performance. It provides ACID transactions, SQL queries, key-value storage, compute grid, and backpressured streaming across distributed clusters. Governed by the Apache Software Foundation under the Apache 2.0 license.
 examples:
@@ -660,18 +680,18 @@ modified: '2026-05-19'
 name: Apache Ignite
 nav: Providers
 network: true
-overview: 'Apache Ignite publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster Configuration API, Cluster Metric API, Compute API, and 12 more. Tagged areas include Caching, Compute Grid, Distributed Database, In-Memory, and Open Source.
+overview: 'Apache Ignite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Cluster Configuration API, Cluster Metric API, Compute API, and 12 more. Tagged areas include Caching, Compute Grid, Distributed Database, In-Memory, and Open Source.
 
 
   The Apache Ignite catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Ignite''s developer surface includes authentication, documentation, getting-started guide, and 18 more developer resources.'
+  Apache Ignite''s developer surface includes authentication, documentation, getting-started guide, and 20 more developer resources.'
 plans:
 - name: Apache Ignite Plans Pricing
   plan_count: 3
   slug: apache-ignite-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Apache Ignite Rate Limits
@@ -702,26 +722,48 @@ rules:
   slug: apache-ignite-spectral-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 13.2
+      score: 24.8
+      weight: 0.15
+    - against: base
+      contribution: -0.04
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 57.9
-    developer_ergonomics: 34.5
+    contract_quality: 63.1
+    developer_ergonomics: 33.7
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 38.4
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     contracts:
@@ -734,9 +776,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

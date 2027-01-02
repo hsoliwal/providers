@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -116,7 +126,7 @@ common:
   type: Releases
   url: https://github.com/OffchainLabs/token-bridge-contracts/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/OffchainLabs/token-bridge-contracts/blob/main/LICENSE
 - group: agent
@@ -173,6 +183,24 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.arbitrum.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/arbitrum/terms/arbitrum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arbitrum-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/arbitrum/data-license/arbitrum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arbitrum-data-license.yml
+coverage:
+  checked: '2026-12-19'
+  detail: Developer docs at https://developer.arbitrum.io return 404 for /openapi.json, providing no machine‑readable spec.
+  evidence:
+  - status: 404
+    url: https://developer.arbitrum.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: Arbitrum is the Ethereum Layer 2 rollup ecosystem from Offchain Labs. It includes Arbitrum One (general-purpose rollup secured by Ethereum), Arbitrum Nova (AnyTrust chain for high-throughput, low-cost apps), Arbitrum Sepolia (testnet), and Arbitrum Orbit (settlement framework for custom L2 / L3 chains). Developers interact via standard Ethereum JSON-RPC, the Stylus SDK for Rust / C / C++ smart contracts, the Arbitrum SDK for cross-chain messaging and bridging, and the Arbitrum Bridge for canonical asset transfer between Ethereum and Arbitrum chains.
 finops:
@@ -189,18 +217,18 @@ modified: '2026-05-29'
 name: Arbitrum
 nav: Providers
 network: true
-overview: 'Arbitrum publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including One JSON-RPC, Nova JSON-RPC, Sepolia JSON-RPC, and 7 more. Tagged areas include Layer 2, Ethereum, Rollup, JSON-RPC, and Stylus.
+overview: 'Arbitrum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including One JSON-RPC, Nova JSON-RPC, Sepolia JSON-RPC, and 7 more. Tagged areas include Layer 2, Ethereum, Rollup, JSON-RPC, and Stylus.
 
 
   The Arbitrum catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Arbitrum''s developer surface includes documentation, GitHub presence, developer portal, status page, engineering blog, and 14 more developer resources.'
+  Arbitrum''s developer surface includes documentation, GitHub presence, developer portal, status page, engineering blog, and 16 more developer resources.'
 plans:
 - name: Arbitrum Plans Pricing
   plan_count: 1
   slug: arbitrum-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Arbitrum Rate Limits
@@ -220,26 +248,48 @@ rules:
   slug: arbitrum-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    - against: base
+      contribution: -0.93
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.88
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 55.9
-    developer_ergonomics: 26.2
+    contract_quality: 57.5
+    developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 29.8
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

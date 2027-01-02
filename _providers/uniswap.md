@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -238,61 +248,65 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/uniswaporg
 - group: start
-  title: ''
+  title: Uniswap Developer Portal
   type: Portal
   url: https://developers.uniswap.org/
 - group: docs
-  title: ''
+  title: Uniswap Documentation
   type: Documentation
   url: https://docs.uniswap.org/
 - group: start
-  title: ''
+  title: Uniswap API Dashboard
   type: Login
   url: https://developers.uniswap.org/dashboard
 - group: build
-  title: ''
+  title: Uniswap GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Uniswap
 - group: company
-  title: ''
+  title: Uniswap Blog
   type: Blog
   url: https://blog.uniswap.org/
 - group: operate
-  title: ''
+  title: Uniswap Discord
   type: Discord
   url: https://discord.gg/FCfyBSbCU5
 - group: other
-  title: ''
+  title: Uniswap Twitter/X
   type: X
   url: https://twitter.com/uniswap
 - group: build
-  title: ''
+  title: Uniswap Core TypeScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/@uniswap/sdk-core
 - group: build
-  title: ''
+  title: Uniswap v3 TypeScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/@uniswap/v3-sdk
 - group: build
-  title: ''
+  title: Uniswap v4 TypeScript SDK
   type: SDKs
   url: https://developers.uniswap.org/docs/sdks/v4/overview
 - group: design
-  title: ''
+  title: Uniswap Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/uniswap/refs/heads/main/rules/uniswap-spectral-rules.yml
 - group: design
-  title: ''
+  title: Uniswap Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/uniswap/refs/heads/main/vocabulary/uniswap-vocabulary.yaml
 - group: design
-  title: ''
+  title: Uniswap JSON-LD Context
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/uniswap/refs/heads/main/json-ld/uniswap-context.jsonld
 - group: agent
   title: ''
   type: LlmsText
   url: https://developers.uniswap.org/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/uniswap/uniswap-ai
 created: '2024-12-16'
 description: Uniswap is the world's leading decentralized exchange (DEX) protocol, enabling permissionless token swaps on Ethereum and 25+ EVM-compatible blockchains through automated market making (AMM). The Uniswap Labs Trading API provides REST endpoints for quotes, swap execution, gasless UniswapX orders, liquidity provider (LP) position management, and wallet operations. Developers can build trading bots, portfolio managers, DeFi aggregators, and embedded swap UIs on top of the protocol.
 examples:
@@ -470,18 +484,18 @@ modified: '2026-09-16'
 name: Uniswap
 nav: Providers
 network: true
-overview: 'Uniswap publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Approval API, LimitOrderQuote API, Liquidity API, and 11 more. Tagged areas include Blockchain, Cryptocurrency, DeFi, Decentralized Exchange, and Liquidity.
+overview: 'Uniswap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Approval API, LimitOrderQuote API, Liquidity API, and 11 more. Tagged areas include Blockchain, Cryptocurrency, DeFi, Decentralized Exchange, and Liquidity.
 
 
   The Uniswap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Uniswap''s developer surface includes authentication, developer portal, documentation, engineering blog, and 19 more developer resources.'
+  Uniswap''s developer surface includes authentication, developer portal, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Uniswap Plans Pricing
   plan_count: 3
   slug: uniswap-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Uniswap Rate Limits
@@ -512,23 +526,40 @@ rules:
   slug: uniswap-spectral-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 20.6
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.34
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 64.8
-    developer_ergonomics: 56.0
+    contract_quality: 71.0
+    developer_ergonomics: 60.9
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 42.1
+    operational_transparency: 9.5
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     contracts:
@@ -541,9 +572,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

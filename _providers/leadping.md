@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.7
-  scored_at: '2026-11-06'
+  score: 74.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Two remote Model Context Protocol servers. A public read-only documentation server at https://leadping.ai/docs/mcp answers anonymous tools/list with search, virtual-filesystem and feedback tools. An a
@@ -524,6 +534,7 @@ apis:
   slug: leadping-wallets-api
 - baseURL: https://api.leadping.ai/mcp
   baseurl_source: declared
+  conformant_ops: 2
   description: Provides published Leadping blog content. Use these endpoints to list published articles and retrieve an individual article by its public slug.
   name: Leadping Blog Articles API
   phrasing_intents:
@@ -537,6 +548,7 @@ apis:
   slug: leadping-blogarticles-api
 - baseURL: https://api.leadping.ai/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Leadping API API from Leadping — 2 operation(s) for leadping api.
   name: Leadping Leadping API
   phrasing_intents:
@@ -631,7 +643,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/leadping/capabilities/leadping-capability-edges.yml
-  title: ''
+  title: Leadping Business Capability Map
   type: CapabilityMap
   url: capabilities/leadping-capability-edges.yml
 - group: company
@@ -859,6 +871,30 @@ common:
   title: ''
   type: Console
   url: https://leadping.ai/docs/api-reference
+- group: commercial
+  href: https://artifacts.apis.io/leadping/terms/leadping-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadping-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadping/privacy/leadping-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadping-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadping/eligibility/leadping-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadping-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadping/data-license/leadping-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadping-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://leadping.ai/.well-known/agent-skills/index.json
 created: '2026-08-18'
 description: Leadping is a lead-management and responsible-outreach platform for teams that need to move a new inbound lead from source to first touch without stitching together separate tools. It captures leads from approved sources, routes and assigns them, runs follow-up automations, sends SMS and MMS, places and transfers calls, keeps conversation and event history together, enforces recipient suppression and opt-out handling, tracks A2P 10DLC carrier registration and phone-number warmup, requires TrustedForm consent evidence where a source needs it, and reports usage, billing and analytics. The 137-operation REST API is published as an OpenAPI 3.1.1 contract with six Kiota-generated first-party SDKs, two remote MCP servers, Standard Webhooks signing, and an unusually complete machine-readable discovery surface including APIs.json, an RFC 9727 API catalog, RFC 9728 protected-resource metadata, llms.txt and an agent-skill index.
 finops:
@@ -882,13 +918,13 @@ modified: '2026-09-03'
 name: Leadping
 nav: Providers
 network: true
-overview: 'Leadping publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Automations API, Call Events API, and 28 more. Tagged areas include Lead Management, Sales & marketing automation, SMS Messaging, A2P 10DLC, and CPaaS.
+overview: 'Leadping publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Analytics API, Automations API, Call Events API, and 28 more. Tagged areas include Lead Management, Sales & marketing automation, SMS Messaging, A2P 10DLC, and CPaaS.
 
 
   The Leadping catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Leadping''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, changelog, and 43 more developer resources.'
+  Leadping''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, changelog, and 48 more developer resources.'
 plans:
 - name: Leadping Plans Pricing
   plan_count: 9
@@ -896,7 +932,7 @@ plans:
 - name: Leadping Price Estimates
   plan_count: 0
   slug: leadping-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 4
   name: Leadping Rate Limits
@@ -921,23 +957,40 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 82.1
+  composite: 77.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 73.0
     catalog_earned_first_party: 24.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -4.1
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 69.2
-    developer_ergonomics: 73.2
-    discoverability: 85.0
-    operational_transparency: 76.3
-  previous_composite: 80.7
+    contract_quality: 71.3
+    developer_ergonomics: 71.5
+    discoverability: 91.7
+    operational_transparency: 76.2
+  previous_composite: 81.6
   provenance:
     conformance: first-party
     contracts:
@@ -952,13 +1005,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 48.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/leadping/leadping-2026-09-02T150226.png
 security:
 - kind: authentication

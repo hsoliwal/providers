@@ -19,126 +19,469 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 2
-  name: Amazon Mediaconnect Agentic Access
-  operation_count: 50
+- acting_count: 65
+  human_in_the_loop: 4
+  name: Amazon MediaConnect Agentic Access
+  operation_count: 109
   slug: amazon-mediaconnect-agentic-access
-  summary_line: 50 operations · 36 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 109 operations · 65 acting · 4 human-in-the-loop
+api_count: 18
 apis:
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Bridges API from Amazon MediaConnect — 7 operation(s) for bridges.
   name: Amazon MediaConnect Bridges API
+  phrasing_intents:
+  - id: CreateBridge
+    intent: Create a MediaConnect bridge
+    question: How do I create a bridge that receives content from a source?
+  - id: ListBridges
+    intent: List MediaConnect bridges
+    question: Which MediaConnect bridges exist in my account?
+  - id: DescribeBridge
+    intent: Describe a MediaConnect bridge
+    question: What are the details of one MediaConnect bridge?
+  - id: UpdateBridge
+    intent: Update a MediaConnect bridge
+    question: How do I change a bridge's failover settings?
+  - id: DeleteBridge
+    intent: Delete a MediaConnect bridge
+    question: How do I delete a MediaConnect bridge?
+  - id: AddBridgeOutputs
+    intent: Add outputs to a bridge
+    question: How do I add new outputs to an existing bridge?
+  - id: RemoveBridgeOutput
+    intent: Remove an output from a bridge
+    question: How do I remove an output from a bridge?
+  - id: UpdateBridgeOutput
+    intent: Update a bridge output
+    question: How do I change the network settings of an existing bridge output?
+  phrasing_ops: 12
   slug: amazon-mediaconnect-bridges-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Entitlements API from Amazon MediaConnect — 1 operation(s) for entitlements.
   name: Amazon MediaConnect Entitlements API
+  phrasing_intents:
+  - id: ListEntitlements
+    intent: List entitlements granted to my account
+    question: Which entitlements has my account been granted?
+  - id: GrantFlowEntitlements
+    intent: Grant entitlements to a flow
+    question: How do I share a flow's content with other accounts?
+  - id: RevokeFlowEntitlement
+    intent: Revoke an entitlement from a flow
+    question: How do I stop sharing a flow with a subscriber?
+  - id: UpdateFlowEntitlement
+    intent: Update an entitlement on a flow
+    question: Can I change the subscribers on an existing entitlement?
+  phrasing_ops: 4
   slug: amazon-mediaconnect-entitlements-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Flows API from Amazon MediaConnect — 14 operation(s) for flows.
   name: Amazon MediaConnect Flows API
+  phrasing_intents:
+  - id: StartFlow
+    intent: Start a MediaConnect flow
+    question: How do I start a MediaConnect flow that's stopped?
+  - id: StopFlow
+    intent: Stop a MediaConnect flow
+    question: How do I stop a MediaConnect flow?
+  - id: CreateFlow
+    intent: Create a MediaConnect flow
+    question: How do I create a MediaConnect flow with a source?
+  - id: ListFlows
+    intent: List MediaConnect flows
+    question: Which MediaConnect flows exist in my account?
+  - id: DescribeFlow
+    intent: Describe a MediaConnect flow
+    question: What are the source, outputs and entitlements of a flow?
+  - id: UpdateFlow
+    intent: Update a MediaConnect flow's size or settings
+    question: How do I change a flow's size from MEDIUM to LARGE?
+  - id: DeleteFlow
+    intent: Delete a MediaConnect flow
+    question: How do I delete a MediaConnect flow?
+  - id: GrantFlowEntitlements
+    intent: Grant entitlements to a flow
+    question: How do I share a flow with another account by granting entitlements?
+  phrasing_ops: 21
   slug: amazon-mediaconnect-flows-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Gateway Instances API from Amazon MediaConnect — 2 operation(s) for gateway instances.
   name: Amazon MediaConnect Gateway Instances API
+  phrasing_intents:
+  - id: DescribeGatewayInstance
+    intent: Get a gateway instance
+    question: What are the details of a gateway instance?
+  - id: UpdateGatewayInstance
+    intent: Update a gateway instance
+    question: Can I change the state of a gateway instance?
+  - id: DeregisterGatewayInstance
+    intent: Deregister a gateway instance
+    question: How do I deregister a gateway instance?
+  - id: ListGatewayInstances
+    intent: List gateway instances
+    question: Which gateway instances exist in my account?
+  phrasing_ops: 4
   slug: amazon-mediaconnect-gateway-instances-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Gateways API from Amazon MediaConnect — 2 operation(s) for gateways.
   name: Amazon MediaConnect Gateways API
+  phrasing_intents:
+  - id: CreateGateway
+    intent: Create a gateway
+    question: How do I create a gateway that can receive content from my own network?
+  - id: ListGateways
+    intent: List gateways in my account
+    question: Which gateways are associated with my MediaConnect account?
+  - id: DescribeGateway
+    intent: Describe a gateway
+    question: What CIDR blocks and networks does a gateway have?
+  - id: DeleteGateway
+    intent: Delete a gateway
+    question: How do I delete a gateway I no longer use?
+  phrasing_ops: 4
   slug: amazon-mediaconnect-gateways-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Offerings API from Amazon MediaConnect — 2 operation(s) for offerings.
   name: Amazon MediaConnect Offerings API
+  phrasing_intents:
+  - id: DescribeOffering
+    intent: Get the details of a reserved capacity offering
+    question: What price and duration does a particular MediaConnect offering have?
+  - id: PurchaseOffering
+    intent: Reserve capacity by buying an offering
+    question: How do I buy reserved capacity for a MediaConnect flow?
+  - id: ListOfferings
+    intent: List available reserved capacity offerings
+    question: Which reserved capacity offerings are available in my region?
+  phrasing_ops: 3
   slug: amazon-mediaconnect-offerings-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Reservations API from Amazon MediaConnect — 2 operation(s) for reservations.
   name: Amazon MediaConnect Reservations API
+  phrasing_intents:
+  - id: DescribeReservation
+    intent: Get a MediaConnect reservation
+    question: What state is a MediaConnect reservation in?
+  - id: ListReservations
+    intent: List all MediaConnect reservations
+    question: Which MediaConnect reservations have I purchased in this region?
+  phrasing_ops: 2
   slug: amazon-mediaconnect-reservations-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaConnect — 2 operation(s) for tags.
   name: Amazon MediaConnect Tags API
+  phrasing_intents:
+  - id: ListTagsForGlobalResource
+    intent: List tags on a global resource
+    question: What tags are attached to a router input or output in MediaConnect?
+  - id: TagGlobalResource
+    intent: Tag a global resource
+    question: How do I tag a router input or output with a key-value pair?
+  - id: UntagGlobalResource
+    intent: Untag a global resource
+    question: How do I remove a tag from a router input or output?
+  - id: ListTagsForResource
+    intent: List tags on a regional resource
+    question: What tags are on a flow or bridge in my current region?
+  - id: TagResource
+    intent: Tag a regional resource
+    question: How do I tag a flow or bridge in the current region?
+  - id: UntagResource
+    intent: Untag a regional resource
+    question: How do I remove a tag from a flow in my region?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-tags-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Destinationendpoint API from Amazon MediaConnect — 2 operation(s) for mediaconnect destinationendpoint.
   name: Amazon MediaConnect Mediaconnect Destinationendpoint API
+  phrasing_intents:
+  - id: BatchGetDestinationEndpoint
+    intent: Get several destination endpoints at once
+    question: How do I fetch information about multiple destination endpoints in one request?
+  - id: ListDestinationEndpoints
+    intent: List destination endpoints
+    question: Which destination endpoints exist in my MediaConnect account?
+  - id: RegisterDestinationEndpoint
+    intent: Register a destination endpoint
+    question: How do I add a new destination endpoint to MediaConnect?
+  - id: GetDestinationEndpoint
+    intent: Get a destination endpoint
+    question: What configuration does one destination endpoint have?
+  - id: UpdateDestinationEndpoint
+    intent: Update a destination endpoint
+    question: How do I change the configuration of an existing destination endpoint?
+  - id: DeregisterDestinationEndpoint
+    intent: Deregister a destination endpoint
+    question: How do I remove a destination endpoint from MediaConnect?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-destinationendpoint-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Mediastreams API from Amazon MediaConnect — 2 operation(s) for mediaconnect mediastreams.
   name: Amazon MediaConnect Mediaconnect Mediastreams API
+  phrasing_intents:
+  - id: AddFlowMediaStreams
+    intent: Add media streams to a flow
+    question: How do I add a new media stream to an existing MediaConnect flow?
+  - id: RemoveFlowMediaStream
+    intent: Remove a media stream from a flow
+    question: How do I remove a media stream from a flow?
+  - id: UpdateFlowMediaStream
+    intent: Update a flow's media stream
+    question: How do I change the clock rate or video format of a media stream?
+  phrasing_ops: 3
   slug: amazon-mediaconnect-mediastreams-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Operations API from Amazon MediaConnect — 14 operation(s) for mediaconnect operations.
   name: Amazon MediaConnect Mediaconnect Operations API
+  phrasing_intents:
+  - id: UpdateBridgeState
+    intent: Start or stop a bridge
+    question: How do I start a bridge that is stopped?
+  - id: ConnectEndpoints
+    intent: Connect a source to a destination endpoint
+    question: How do I send a source's video to a destination endpoint?
+  - id: DisconnectEndpoints
+    intent: Disconnect a source from a destination endpoint
+    question: How do I stop a source from feeding a destination endpoint?
+  - id: AddFlowVpcInterfaces
+    intent: Add VPC interfaces to a flow
+    question: How do I attach a VPC interface to a flow?
+  - id: RemoveFlowVpcInterface
+    intent: Remove a VPC interface from a flow
+    question: How do I detach a VPC interface from a flow?
+  - id: DescribeFlowSourceMetadata
+    intent: View a flow's source transport stream
+    question: What programs and streams does a flow's source transport contain?
+  - id: GetRouterInputSourceMetadata
+    intent: View a router input's source transport
+    question: What programs and streams does a router input's source transport contain?
+  - id: DescribeFlowSourceThumbnail
+    intent: Get a flow's source thumbnail
+    question: Can I get a thumbnail image of a flow's source transport?
+  phrasing_ops: 17
   slug: amazon-mediaconnect-operations-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Outputs API from Amazon MediaConnect — 4 operation(s) for mediaconnect outputs.
   name: Amazon MediaConnect Mediaconnect Outputs API
+  phrasing_intents:
+  - id: AddBridgeOutputs
+    intent: Add outputs to a bridge
+    question: How do I add new outputs to an existing MediaConnect bridge?
+  - id: RemoveBridgeOutput
+    intent: Remove an output from a bridge
+    question: How do I detach an output from a bridge?
+  - id: UpdateBridgeOutput
+    intent: Update an output on a bridge
+    question: Can I change the network settings of an output on a bridge?
+  - id: AddFlowOutputs
+    intent: Add outputs to a flow
+    question: How do I add outputs to an existing MediaConnect flow?
+  - id: RemoveFlowOutput
+    intent: Remove an output from a flow
+    question: How do I remove an output from a flow?
+  - id: UpdateFlowOutput
+    intent: Update an output on a flow
+    question: Can I change the destination or protocol of a flow's output?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-outputs-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Routerinput API from Amazon MediaConnect — 5 operation(s) for mediaconnect routerinput.
   name: Amazon MediaConnect Mediaconnect Routerinput API
+  phrasing_intents:
+  - id: RestartRouterInput
+    intent: Restart a router input
+    question: How do I restart a router input that's stuck or in error?
+  - id: StartRouterInput
+    intent: Start a router input
+    question: How do I start a router input that's stopped?
+  - id: StopRouterInput
+    intent: Stop a router input
+    question: How do I stop a router input I no longer need?
+  - id: BatchGetRouterInput
+    intent: Get several router inputs at once
+    question: Can I fetch information about multiple router inputs in one call?
+  - id: ListRouterInputs
+    intent: List router inputs
+    question: Which router inputs exist in my MediaConnect account?
+  - id: CreateRouterInput
+    intent: Create a router input
+    question: How do I create a new router input for routing media?
+  - id: GetRouterInput
+    intent: Get a router input
+    question: What configuration does a specific router input have?
+  - id: UpdateRouterInput
+    intent: Update a router input
+    question: How do I change the maximum bitrate of an existing router input?
+  phrasing_ops: 9
   slug: amazon-mediaconnect-routerinput-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Routernetworkinterface API from Amazon MediaConnect — 2 operation(s) for mediaconnect routernetworkinterface.
   name: Amazon MediaConnect Mediaconnect Routernetworkinterface API
+  phrasing_intents:
+  - id: BatchGetRouterNetworkInterface
+    intent: Look up several router network interfaces
+    question: How do I fetch details for a batch of router network interfaces at once?
+  - id: ListRouterNetworkInterfaces
+    intent: List router network interfaces
+    question: Which router network interfaces exist in my MediaConnect account?
+  - id: CreateRouterNetworkInterface
+    intent: Create a router network interface
+    question: How do I add a new router network interface to a flow?
+  - id: GetRouterNetworkInterface
+    intent: Get a router network interface
+    question: What configuration does a specific router network interface have?
+  - id: UpdateRouterNetworkInterface
+    intent: Update a router network interface
+    question: How do I change the configuration of an existing router network interface?
+  - id: DeleteRouterNetworkInterface
+    intent: Delete a router network interface
+    question: How do I remove a router network interface from a flow?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-routernetworkinterface-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Routeroutput API from Amazon MediaConnect — 6 operation(s) for mediaconnect routeroutput.
   name: Amazon MediaConnect Mediaconnect Routeroutput API
+  phrasing_intents:
+  - id: RestartRouterOutput
+    intent: Restart a router output
+    question: How do I restart a router output that is stuck?
+  - id: StartRouterOutput
+    intent: Start a router output
+    question: How do I start a router output that is stopped?
+  - id: StopRouterOutput
+    intent: Stop a router output
+    question: How do I stop a router output?
+  - id: TakeRouterInput
+    intent: Route a router input to a router output
+    question: How do I send a router input to a router output?
+  - id: BatchGetRouterOutput
+    intent: Get several router outputs
+    question: How do I look up information for multiple router outputs at once?
+  - id: ListRouterOutputs
+    intent: List router outputs
+    question: Which router outputs exist in my MediaConnect account?
+  - id: CreateRouterOutput
+    intent: Create a router output
+    question: How do I create a new router output?
+  - id: GetRouterOutput
+    intent: Get a router output
+    question: How do I check the status of one router output?
+  phrasing_ops: 10
   slug: amazon-mediaconnect-routeroutput-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Source API from Amazon MediaConnect — 2 operation(s) for mediaconnect source.
   name: Amazon MediaConnect Mediaconnect Source API
+  phrasing_intents:
+  - id: AddFlowSources
+    intent: Add sources to a flow
+    question: How do I add a new source to an existing MediaConnect flow?
+  - id: RemoveFlowSource
+    intent: Remove a source from a flow
+    question: How do I remove a source from a flow?
+  - id: UpdateFlowSource
+    intent: Update a flow's source
+    question: How do I change the port or latency of an existing flow source?
+  phrasing_ops: 3
   slug: amazon-mediaconnect-source-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Sourceendpoint API from Amazon MediaConnect — 2 operation(s) for mediaconnect sourceendpoint.
   name: Amazon MediaConnect Mediaconnect Sourceendpoint API
+  phrasing_intents:
+  - id: BatchGetSourceEndpoint
+    intent: Look up several source endpoints at once
+    question: Can I fetch information about multiple source endpoints in one request?
+  - id: ListSourceEndpoints
+    intent: List source endpoints in my account
+    question: Which source endpoints are registered in my MediaConnect account?
+  - id: RegisterSourceEndpoint
+    intent: Register a new source endpoint
+    question: How do I register a new source endpoint for a media stream?
+  - id: GetSourceEndpoint
+    intent: Get a source endpoint
+    question: What configuration does a particular source endpoint have?
+  - id: UpdateSourceEndpoint
+    intent: Update a source endpoint's configuration
+    question: Can I change the configuration of an existing source endpoint?
+  - id: DeregisterSourceEndpoint
+    intent: Deregister a source endpoint
+    question: How do I remove a source endpoint from MediaConnect?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-sourceendpoint-api
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
   description: The Mediaconnect Sources API from Amazon MediaConnect — 2 operation(s) for mediaconnect sources.
   name: Amazon MediaConnect Mediaconnect Sources API
+  phrasing_intents:
+  - id: AddBridgeSources
+    intent: Add sources to a bridge
+    question: How do I add new sources to an existing MediaConnect bridge?
+  - id: RemoveBridgeSource
+    intent: Remove a source from a bridge
+    question: How do I detach a source from a bridge?
+  - id: UpdateBridgeSource
+    intent: Update a bridge source
+    question: How do I change the settings of a source already on a bridge?
+  - id: AddFlowSources
+    intent: Add sources to a flow
+    question: How do I add sources to a MediaConnect flow?
+  - id: RemoveFlowSource
+    intent: Remove a source from a flow
+    question: How do I remove a source from a flow?
+  - id: UpdateFlowSource
+    intent: Update a flow's source
+    question: How do I change the source of a MediaConnect flow?
+  phrasing_ops: 6
   slug: amazon-mediaconnect-sources-api
-artifact_total: 752
+artifact_total: 858
 collections:
 - collection_type: postman
   name: AWS MediaConnect Bridges API
@@ -189,6 +532,115 @@ collections:
   name: AWS MediaConnect Bridges Tags API
   slug: open-amazon-mediaconnect-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/json-ld/amazon-mediaconnect-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconnect-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/json-ld/amazon-mediaconnect-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconnect-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/vocabulary/amazon-mediaconnect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mediaconnect-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/data-model/amazon-mediaconnect-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mediaconnect-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/conventions/amazon-mediaconnect-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mediaconnect-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/errors/amazon-mediaconnect-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediaconnect-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/conformance/amazon-mediaconnect-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mediaconnect-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconnect/llms/amazon-mediaconnect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mediaconnect-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-mediaconnect/well-known/amazon-mediaconnect-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mediaconnect-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconnect/well-known/amazon-mediaconnect-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mediaconnect-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/hosts/amazon-mediaconnect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mediaconnect-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/vendors/amazon-mediaconnect-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mediaconnect-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconnect/packages/amazon-mediaconnect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mediaconnect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconnect/packages/amazon-mediaconnect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mediaconnect-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/media-services/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediaconnect/plans/amazon-mediaconnect-plans-pricing.yml
   title: ''
@@ -210,7 +662,7 @@ common:
   url: https://aws.amazon.com/mediaconnect/
 - group: other
   href: https://artifacts.apis.io/amazon-mediaconnect/capabilities/amazon-mediaconnect-capability-edges.yml
-  title: ''
+  title: Amazon MediaConnect Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-mediaconnect-capability-edges.yml
 - group: build
@@ -296,6 +748,35 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediaconnect-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediaconnect/terms/amazon-mediaconnect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mediaconnect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/privacy/amazon-mediaconnect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-mediaconnect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/compliance/amazon-mediaconnect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-mediaconnect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/eligibility/amazon-mediaconnect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mediaconnect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mediaconnect/ai-preferences/amazon-mediaconnect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mediaconnect-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Elemental MediaConnect is a high-quality transport service for live video that provides the reliability, security, and visibility customers expect from traditional satellite and fiber services. It enables broadcasters to build live video workflows in the cloud with reliable transport of broadcast-quality content using protocols including Zixi, RIST, SRT, RTP, and RTP with FEC.
 examples:
@@ -947,13 +1428,321 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Mediaconnect Finops
+  name: Amazon MediaConnect Finops
   primary_unit: running flow hour
   service_category: ''
   slug: amazon-mediaconnect-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mediaconnect.png
+integrations:
+- description: Send video flows to MediaLive for transcoding and processing.
+  name: AWS Elemental MediaLive
+- description: Monitor MediaConnect performance metrics and set alarms.
+  name: Amazon CloudWatch
+- description: Trigger event-driven workflows based on MediaConnect source health changes.
+  name: Amazon EventBridge
+- description: Deliver processed video content at scale using CloudFront.
+  name: Amazon CloudFront
+- description: Securely manage encryption keys for content protection.
+  name: AWS Secrets Manager
 json_schemas:
+- name: AddBridgeOutputsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-bridge-outputs-request
+- name: AddBridgeSourcesRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-bridge-sources-request
+- name: AddFlowMediaStreamsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-media-streams-request
+- name: AddFlowMediaStreamsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-media-streams-response
+- name: AddFlowOutputsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-outputs-request
+- name: AddFlowSourcesRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-sources-request
+- name: AddFlowSourcesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-sources-response
+- name: BatchGetDestinationEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-destination-endpoint-response
+- name: BatchGetRouterNetworkInterfaceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-router-network-interface-response
+- name: BatchGetSourceEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-source-endpoint-response
+- name: CreateBridgeRequest
+  property_count: 7
+  slug: amazon-mediaconnect-create-bridge-request
+- name: CreateFlowRequest
+  property_count: 15
+  slug: amazon-mediaconnect-create-flow-request
+- name: CreateGatewayRequest
+  property_count: 3
+  slug: amazon-mediaconnect-create-gateway-request
+- name: CreateRouterInputRequest
+  property_count: 12
+  slug: amazon-mediaconnect-create-router-input-request
+- name: CreateRouterNetworkInterfaceRequest
+  property_count: 5
+  slug: amazon-mediaconnect-create-router-network-interface-request
+- name: CreateRouterOutputRequest
+  property_count: 11
+  slug: amazon-mediaconnect-create-router-output-request
+- name: DeleteBridgeRequest
+  property_count: 1
+  slug: amazon-mediaconnect-delete-bridge-request
+- name: DeleteFlowResponse
+  property_count: 2
+  slug: amazon-mediaconnect-delete-flow-response
+- name: DeleteGatewayRequest
+  property_count: 1
+  slug: amazon-mediaconnect-delete-gateway-request
+- name: DeleteGatewayResponse
+  property_count: 1
+  slug: amazon-mediaconnect-delete-gateway-response
+- name: DeleteRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-input-response
+- name: DeleteRouterNetworkInterfaceResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-network-interface-response
+- name: DeleteRouterOutputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-output-response
+- name: DeregisterDestinationEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-destination-endpoint-response
+- name: DeregisterGatewayInstanceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-gateway-instance-request
+- name: DeregisterGatewayInstanceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-gateway-instance-response
+- name: DeregisterSourceEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-source-endpoint-response
+- name: DescribeBridgeRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-bridge-request
+- name: DescribeFlowSourceMetadataResponse
+  property_count: 5
+  slug: amazon-mediaconnect-describe-flow-source-metadata-response
+- name: DescribeGatewayRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-gateway-request
+- name: DescribeOfferingRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-offering-request
+- name: DescribeOfferingResponse
+  property_count: 1
+  slug: amazon-mediaconnect-describe-offering-response
+- name: DescribeReservationRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-reservation-request
+- name: DescribeReservationResponse
+  property_count: 1
+  slug: amazon-mediaconnect-describe-reservation-response
+- name: DisconnectEndpointsResponse
+  property_count: 4
+  slug: amazon-mediaconnect-disconnect-endpoints-response
+- name: GrantFlowEntitlementsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-grant-flow-entitlements-request
+- name: GrantFlowEntitlementsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-grant-flow-entitlements-response
+- name: ListBridgesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-bridges-request
+- name: ListBridgesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-bridges-response
+- name: ListDestinationEndpointsRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-destination-endpoints-request
+- name: ListDestinationEndpointsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-destination-endpoints-response
+- name: ListEntitlementsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-entitlements-request
+- name: ListEntitlementsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-entitlements-response
+- name: ListFlowsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-flows-request
+- name: ListFlowsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-flows-response
+- name: ListGatewayInstancesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-gateway-instances-request
+- name: ListGatewayInstancesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateway-instances-response
+- name: ListGatewaysRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateways-request
+- name: ListGatewaysResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateways-response
+- name: ListOfferingsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-offerings-request
+- name: ListOfferingsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-offerings-response
+- name: ListReservationsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-reservations-request
+- name: ListReservationsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-reservations-response
+- name: ListRouterNetworkInterfacesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-router-network-interfaces-request
+- name: ListRouterNetworkInterfacesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-router-network-interfaces-response
+- name: ListSourceEndpointsRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-source-endpoints-request
+- name: ListSourceEndpointsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-source-endpoints-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-mediaconnect-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-mediaconnect-list-tags-for-resource-response
+- name: PurchaseOfferingRequest
+  property_count: 3
+  slug: amazon-mediaconnect-purchase-offering-request
+- name: PurchaseOfferingResponse
+  property_count: 1
+  slug: amazon-mediaconnect-purchase-offering-response
+- name: RegisterDestinationEndpointRequest
+  property_count: 5
+  slug: amazon-mediaconnect-register-destination-endpoint-request
+- name: RegisterSourceEndpointRequest
+  property_count: 5
+  slug: amazon-mediaconnect-register-source-endpoint-request
+- name: RemoveBridgeOutputRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-bridge-output-request
+- name: RemoveBridgeSourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-bridge-source-request
+- name: RemoveFlowMediaStreamRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-media-stream-request
+- name: RemoveFlowMediaStreamResponse
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-media-stream-response
+- name: RemoveFlowOutputRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-output-request
+- name: RemoveFlowSourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-source-request
+- name: RemoveFlowSourceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-source-response
+- name: RestartRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-restart-router-input-response
+- name: RestartRouterOutputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-restart-router-output-response
+- name: RevokeFlowEntitlementRequest
+  property_count: 2
+  slug: amazon-mediaconnect-revoke-flow-entitlement-request
+- name: StartFlowResponse
+  property_count: 2
+  slug: amazon-mediaconnect-start-flow-response
+- name: StartRouterInputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-start-router-input-response
+- name: StartRouterOutputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-start-router-output-response
+- name: StopRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-stop-router-input-response
+- name: TagGlobalResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-tag-global-resource-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-tag-resource-request
+- name: TakeRouterInputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-take-router-input-response
+- name: UntagGlobalResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-untag-global-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-untag-resource-request
+- name: UpdateBridgeOutputRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-bridge-output-request
+- name: UpdateBridgeRequest
+  property_count: 4
+  slug: amazon-mediaconnect-update-bridge-request
+- name: UpdateBridgeSourceRequest
+  property_count: 4
+  slug: amazon-mediaconnect-update-bridge-source-request
+- name: UpdateDestinationEndpointRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-destination-endpoint-request
+- name: UpdateFlowEntitlementRequest
+  property_count: 6
+  slug: amazon-mediaconnect-update-flow-entitlement-request
+- name: UpdateFlowMediaStreamRequest
+  property_count: 7
+  slug: amazon-mediaconnect-update-flow-media-stream-request
+- name: UpdateFlowMediaStreamResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-flow-media-stream-response
+- name: UpdateFlowOutputRequest
+  property_count: 24
+  slug: amazon-mediaconnect-update-flow-output-request
+- name: UpdateFlowRequest
+  property_count: 7
+  slug: amazon-mediaconnect-update-flow-request
+- name: UpdateFlowSourceRequest
+  property_count: 23
+  slug: amazon-mediaconnect-update-flow-source-request
+- name: UpdateFlowSourceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-flow-source-response
+- name: UpdateGatewayInstanceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-update-gateway-instance-request
+- name: UpdateGatewayInstanceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-gateway-instance-response
+- name: UpdateRouterInputRequest
+  property_count: 9
+  slug: amazon-mediaconnect-update-router-input-request
+- name: UpdateRouterNetworkInterfaceRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-router-network-interface-request
+- name: UpdateRouterOutputRequest
+  property_count: 8
+  slug: amazon-mediaconnect-update-router-output-request
+- name: UpdateSourceEndpointRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-source-endpoint-request
 - name: __boolean
   property_count: 0
   slug: mediaconnect-api-__boolean
@@ -2418,26 +3207,30 @@ jsonld:
   name: Amazon Mediaconnect Api Context
   property_count: 170
   slug: amazon-mediaconnect-api-context
+- class_count: 120
+  name: Amazon Mediaconnect Context
+  property_count: 178
+  slug: amazon-mediaconnect-context
 layout: provider
 modified: '2026-09-16'
 name: Amazon MediaConnect
 nav: Providers
 network: true
-overview: 'Amazon MediaConnect publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridges API, Entitlements API, Flows API, and 15 more. Tagged areas include Amazon Web Services, Broadcasting, Live Streaming, Media, and Media Transport.
+overview: 'Amazon MediaConnect is listed with 18 APIs on the [APIs.io](https://apis.io/) network, including Bridges API, Entitlements API, Flows API, and 15 more. Tagged areas include Amazon Web Services, Broadcasting, Live Streaming, Media, and Media Transport.
 
 
-  The Amazon MediaConnect catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaConnect catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaConnect''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaConnect''s developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 46 more developer resources.'
 plans:
-- name: Amazon Mediaconnect Plans Pricing
+- name: Amazon MediaConnect Plans Pricing
   plan_count: 10
   slug: amazon-mediaconnect-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
-  name: Amazon Mediaconnect Rate Limits
+  name: Amazon MediaConnect Rate Limits
   slug: amazon-mediaconnect-rate-limits
 rules:
 - authorship: generated
@@ -2452,6 +3245,18 @@ rules:
     warn: 4
   slug: amazon-mediaconnect-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon MediaConnect API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-mediaconnect-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -2464,39 +3269,58 @@ rules:
     warn: 15
   slug: amazon-mediaconnect-spectral-rules
 score:
-  band: strong
-  composite: 63.5
+  band: exemplar
+  composite: 75.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.64
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 44
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.2
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 65.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.9
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 85.2
+    developer_ergonomics: 64.0
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.6
+      marker_coverage: 100.0
       total: 18
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2504,19 +3328,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mediaconnect/amazon-mediaconnect-2026-06-20T171739.png
 security:
 - kind: authentication
-  name: Amazon Mediaconnect Authentication
+  name: Amazon MediaConnect Authentication
   slug: amazon-mediaconnect-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mediaconnect Domain Security
+  name: Amazon MediaConnect Domain Security
   slug: amazon-mediaconnect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mediaconnect Vulnerability Disclosure
+  name: Amazon MediaConnect Vulnerability Disclosure
   slug: amazon-mediaconnect-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mediaconnect Trust Center
+  name: Amazon MediaConnect Trust Center
   slug: amazon-mediaconnect-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-mediaconnect

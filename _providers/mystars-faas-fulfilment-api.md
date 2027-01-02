@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.mystars.tg
@@ -202,12 +212,32 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/mystars-tg
+- group: commercial
+  href: https://artifacts.apis.io/mystars-faas-fulfilment-api/terms/mystars-faas-fulfilment-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mystars-faas-fulfilment-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mystars-faas-fulfilment-api/privacy/mystars-faas-fulfilment-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mystars-faas-fulfilment-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mystars-faas-fulfilment-api/eligibility/mystars-faas-fulfilment-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mystars-faas-fulfilment-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mystars-faas-fulfilment-api/ai-preferences/mystars-faas-fulfilment-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mystars-faas-fulfilment-api-ai-preferences.yml
 created: '2026-07-12'
 description: A B2B Fragment-as-a-Service (FaaS) fulfilment REST API for programmatically buying and reselling Telegram Stars and Telegram Premium, delivered to any Telegram @username, paid on-chain in TON (GRAM) or USDT (TON). Non-custodial, no KYC. Offers versioned /v1 endpoints for pricing, recipient checks, product catalog, and order lifecycle, with signed webhooks and official TypeScript and Python SDKs.
 finops:
 - has_sources: true
   method: derived
-  name: Mystars Faas Fulfilment Api Finops
+  name: MyStars FaaS — Fulfilment API Finops
   primary_unit: ''
   service_category: ''
   slug: mystars-faas-fulfilment-api-finops
@@ -218,21 +248,21 @@ modified: '2026-09-03'
 name: MyStars FaaS — Fulfilment API
 nav: Providers
 network: true
-overview: 'MyStars FaaS — Fulfilment API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including MyStars FaaS — Fulfilment API, Orders API, Pricing API, and 1 more. Tagged areas include Telegram, telegram-stars, telegram-premium, Payments, and Cryptocurrency.
+overview: 'MyStars FaaS — Fulfilment API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including MyStars FaaS — Fulfilment API, Orders API, Pricing API, and 1 more. Tagged areas include Telegram, Telegram Stars, Telegram Premium, Payments, and Cryptocurrency.
 
 
   The MyStars FaaS — Fulfilment API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MyStars FaaS — Fulfilment API''s developer surface includes authentication, changelog, API reference, support, engineering blog, signup flow, and 23 more developer resources.'
+  MyStars FaaS — Fulfilment API''s developer surface includes authentication, changelog, API reference, support, engineering blog, signup flow, and 27 more developer resources.'
 plans:
-- name: Mystars Faas Fulfilment Api Plans Pricing
+- name: MyStars FaaS — Fulfilment API Plans Pricing
   plan_count: 0
   slug: mystars-faas-fulfilment-api-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 4
-  name: Mystars Faas Fulfilment Api Rate Limits
+  name: MyStars FaaS — Fulfilment API Rate Limits
   slug: mystars-faas-fulfilment-api-rate-limits
 rules:
 - authorship: generated
@@ -249,23 +279,40 @@ rules:
   slug: mystars-faas-fulfilment-api-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 19.5
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.84
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: -0.5
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 65.3
-    developer_ergonomics: 54.2
+    contract_quality: 68.7
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 63.2
-  previous_composite: 51.1
+    operational_transparency: 59.5
+  previous_composite: 54.3
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +327,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -290,15 +337,15 @@ score:
 screenshot: https://apis.io/screenshots/mystars-faas-fulfilment-api/mystars-faas-fulfilment-api-2026-08-07T184543.png
 security:
 - kind: authentication
-  name: Mystars Faas Fulfilment Api Authentication
+  name: MyStars FaaS — Fulfilment API Authentication
   slug: mystars-faas-fulfilment-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Mystars Faas Fulfilment Api Domain Security
+  name: MyStars FaaS — Fulfilment API Domain Security
   slug: mystars-faas-fulfilment-api-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mystars Faas Fulfilment Api Vulnerability Disclosure
+  name: MyStars FaaS — Fulfilment API Vulnerability Disclosure
   slug: mystars-faas-fulfilment-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -312,8 +359,8 @@ skills:
 slug: mystars-faas-fulfilment-api
 tags:
 - Telegram
-- telegram-stars
-- telegram-premium
+- Telegram Stars
+- Telegram Premium
 - Payments
 - Cryptocurrency
 - TON
@@ -322,7 +369,7 @@ tags:
 - Fintech
 - Fulfilment
 - Digital Goods
-- Non-Custodial
-- no-kyc
+- Non-custodial
+- NoKYC
 website: https://mystars.tg
 ---

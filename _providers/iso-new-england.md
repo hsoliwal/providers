@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Iso New England Agentic Access
+  name: ISO New England Agentic Access
   operation_count: 489
   slug: iso-new-england-agentic-access
   summary_line: 489 operations
@@ -517,7 +527,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/iso-new-england/capabilities/iso-new-england-capability-edges.yml
-  title: ''
+  title: ISO New England Business Capability Map
   type: CapabilityMap
   url: capabilities/iso-new-england-capability-edges.yml
 - group: agent
@@ -537,7 +547,7 @@ common:
   url: authentication/iso-new-england-authentication.yml
 - group: docs
   href: https://artifacts.apis.io/iso-new-england/openapi/_original/iso-new-england-web-services-openapi.yml
-  title: ''
+  title: ISO New England Web Services API v1.1 (derived)
   type: OpenAPI
   url: openapi/_original/iso-new-england-web-services-openapi.yml
 - group: docs
@@ -581,7 +591,7 @@ common:
   type: Conformance
   url: conformance/iso-new-england-conformance.yml
 - group: auth
-  title: ''
+  title: NERC and NPCC Compliance (mandatory reliability standards - no infosec certification is published)
   type: Compliance
   url: https://www.iso-ne.com/participate/rules-procedures/nerc-npcc
 - group: build
@@ -596,7 +606,7 @@ common:
   url: well-known/iso-new-england-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/iso-new-england/mcp/iso-new-england-mcp.yml
-  title: ''
+  title: Candidate MCP tool set derived from the OpenAPI (no server is published by ISO New England)
   type: X-MCPServerCandidate
   url: mcp/iso-new-england-mcp.yml
 - group: design
@@ -621,12 +631,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/iso-new-england/arazzo/iso-new-england-grid-snapshot.yml
-  title: ''
+  title: ISO New England grid snapshot
   type: Arazzo
   url: arazzo/iso-new-england-grid-snapshot.yml
 - group: design
   href: https://artifacts.apis.io/iso-new-england/arazzo/iso-new-england-price-spike-diagnosis.yml
-  title: ''
+  title: ISO New England price spike diagnosis
   type: Arazzo
   url: arazzo/iso-new-england-price-spike-diagnosis.yml
 - group: company
@@ -690,7 +700,7 @@ common:
   type: DeveloperPortal
   url: https://www.iso-ne.com/participate/support/web-services-data
 - group: start
-  title: ''
+  title: Requests to Access Software and Systems - the data-feeds access rule
   type: GettingStarted
   url: https://www.iso-ne.com/participate/applications-status-changes/access-software-systems#data-feeds
 - group: operate
@@ -702,62 +712,77 @@ common:
   type: Glossary
   url: https://www.iso-ne.com/participate/support/glossary-acronyms
 - group: operate
-  title: ''
+  title: Key Projects - the ISO's published forward work programme
   type: Roadmap
   url: https://www.iso-ne.com/committees/key-projects/
 - group: commercial
-  title: ''
+  title: Legal and Privacy (terms of use and website conditions)
   type: TermsOfService
   url: https://www.iso-ne.com/legal-privacy
 - group: commercial
-  title: ''
+  title: Legal and Privacy (cookies and website data collection)
   type: PrivacyPolicy
   url: https://www.iso-ne.com/legal-privacy
+- group: commercial
+  href: https://artifacts.apis.io/iso-new-england/terms/iso-new-england-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iso-new-england-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iso-new-england/privacy/iso-new-england-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iso-new-england-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iso-new-england/eligibility/iso-new-england-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iso-new-england-eligibility.yml
 created: '2026-07-27'
 description: ISO New England Inc. is the independent, nonprofit regional transmission organization authorized by the Federal Energy Regulatory Commission to operate the high-voltage power system, administer the wholesale electricity markets, and plan the power system for Connecticut, Rhode Island, Massachusetts, Vermont, New Hampshire, and most of Maine. Home market is the United States. It sits at the wholesale layer of the value chain, between generators, transmission owners, interconnections with New York and Canada, and the load-serving entities that resell power to retail customers - and it states on its own site that handling retail electricity is something it does not do. Its API posture is the sector's classic split, read from the wholesale end. Market and system data is genuinely open, so open that the ISO Express portal serves full nodal day-ahead LMP files as anonymous CSV and the public dashboards are backed by an anonymous JSON feed. Consumer data does not exist here at all,
   and cannot, because ISO New England holds no retail customer relationships and no Green Button, ESPI, or consumer data-portability mandate reaches it. The one documented programmatic contract, the Web Services API v1.1, is a real, richly documented RESTful surface of 477 path templates across 90 market and operations resources, but it answers 401 to anonymous callers - a developer must first create a free, self-serve ISO Express account, which the ISO says automatically grants access to the data feeds, and then authenticate with HTTP Basic over SSL.
 examples:
 - key_count: 1
-  name: Iso New England Actualinterchange_Current
+  name: ISO New England Actualinterchange_Current
   slug: iso-new-england-actualinterchange_current
 - key_count: 1
-  name: Iso New England Dayaheadconstraints_Current
+  name: ISO New England Dayaheadconstraints_Current
   slug: iso-new-england-dayaheadconstraints_current
 - key_count: 1
-  name: Iso New England Dayaheadhourlydemand_Current
+  name: ISO New England Dayaheadhourlydemand_Current
   slug: iso-new-england-dayaheadhourlydemand_current
 - key_count: 1
-  name: Iso New England Fifteenminutelmp_Final_Current
+  name: ISO New England Fifteenminutelmp_Final_Current
   slug: iso-new-england-fifteenminutelmp_final_current
 - key_count: 1
-  name: Iso New England Fiveminutelmp_Current
+  name: ISO New England Fiveminutelmp_Current
   slug: iso-new-england-fiveminutelmp_current
 - key_count: 1
-  name: Iso New England Fiveminutelmp_Info
+  name: ISO New England Fiveminutelmp_Info
   slug: iso-new-england-fiveminutelmp_info
 - key_count: 1
-  name: Iso New England Fiveminutesystemload_Current
+  name: ISO New England Fiveminutesystemload_Current
   slug: iso-new-england-fiveminutesystemload_current
 - key_count: 1
-  name: Iso New England Genfuelmix_Current
+  name: ISO New England Genfuelmix_Current
   slug: iso-new-england-genfuelmix_current
 - key_count: 1
-  name: Iso New England Genfuelmix_Info
+  name: ISO New England Genfuelmix_Info
   slug: iso-new-england-genfuelmix_info
 - key_count: 1
-  name: Iso New England Hourlyloadforecast_Current
+  name: ISO New England Hourlyloadforecast_Current
   slug: iso-new-england-hourlyloadforecast_current
 - key_count: 1
-  name: Iso New England Locations_All
+  name: ISO New England Locations_All
   slug: iso-new-england-locations_all
 - key_count: 1
-  name: Iso New England Morningreport_Current
+  name: ISO New England Morningreport_Current
   slug: iso-new-england-morningreport_current
 - key_count: 1
-  name: Iso New England Realtimehourlydemand_Current
+  name: ISO New England Realtimehourlydemand_Current
   slug: iso-new-england-realtimehourlydemand_current
 - key_count: 1
-  name: Iso New England Sevendayforecast_Current
+  name: ISO New England Sevendayforecast_Current
   slug: iso-new-england-sevendayforecast_current
 json_schemas:
 - name: ISO New England Web Services API v1.1 data model
@@ -768,14 +793,14 @@ modified: '2026-09-16'
 name: ISO New England
 nav: Providers
 network: true
-overview: 'ISO New England publishes 91 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actualinterchange API, Ams API, Capacityscarcitycondition API, and 88 more. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
+overview: 'ISO New England publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Actualinterchange API, Ams API, Capacityscarcitycondition API, and 88 more. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
 
 
   The ISO New England catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ISO New England''s developer surface includes authentication, code examples, changelog, developer portal, API reference, documentation, signup flow, and 37 more developer resources.'
-random_paper: 16
+  ISO New England''s developer surface includes authentication, code examples, changelog, developer portal, API reference, documentation, signup flow, and 40 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -791,22 +816,33 @@ rules:
   slug: iso-new-england-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 13.2
+      score: 21.6
+      weight: 0.15
+    base: 51.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.17
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 46.0
     catalog_earned_first_party: 5.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: -0.7
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 33.3
-    contract_quality: 61.9
-    developer_ergonomics: 58.9
+    contract_quality: 69.6
+    developer_ergonomics: 57.6
     discoverability: 69.6
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -814,7 +850,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.9
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -830,9 +866,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -841,11 +877,11 @@ score:
 screenshot: https://apis.io/screenshots/iso-new-england/iso-new-england-2026-08-07T170922.png
 security:
 - kind: authentication
-  name: Iso New England Authentication
+  name: ISO New England Authentication
   slug: iso-new-england-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Iso New England Domain Security
+  name: ISO New England Domain Security
   slug: iso-new-england-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

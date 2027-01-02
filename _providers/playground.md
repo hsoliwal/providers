@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL gateway providing stateful mock query and mutation access to the same dataset, with an interactive explorer.
@@ -61,21 +71,25 @@ apis:
   slug: playground-avatars-api
 - baseURL: https://playground.nileslabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Comments API from Playground API — Free Stateful Mock REST & GraphQL Service — 2 operation(s) for comments.
   name: Playground API — Free Stateful Mock REST & GraphQL Service Comments API
   slug: playground-comments-api
 - baseURL: https://playground.nileslabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Custom API from Playground API — Free Stateful Mock REST & GraphQL Service — 4 operation(s) for custom.
   name: Playground API — Free Stateful Mock REST & GraphQL Service Custom API
   slug: playground-custom-api
 - baseURL: https://playground.nileslabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Posts API from Playground API — Free Stateful Mock REST & GraphQL Service — 2 operation(s) for posts.
   name: Playground API — Free Stateful Mock REST & GraphQL Service Posts API
   slug: playground-posts-api
 - baseURL: https://playground.nileslabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Session API from Playground API — Free Stateful Mock REST & GraphQL Service — 3 operation(s) for session.
   name: Playground API — Free Stateful Mock REST & GraphQL Service Session API
   slug: playground-session-api
@@ -86,11 +100,13 @@ apis:
   slug: playground-thumbnails-api
 - baseURL: https://playground.nileslabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Users API from Playground API — Free Stateful Mock REST & GraphQL Service — 2 operation(s) for users.
   name: Playground API — Free Stateful Mock REST & GraphQL Service Users API
   slug: playground-users-api
 - baseURL: https://playground.nileslabs.com/api/v1/graphql
   baseurl_source: declared
+  conformant_ops: 0
   description: The To Dos API from Playground API — Free Stateful Mock REST & GraphQL Service — 2 operation(s) for to dos.
   name: Playground API — Free Stateful Mock REST & GraphQL Service To Dos API
   slug: playground-to-dos-api
@@ -202,7 +218,7 @@ modified: '2026-10-06'
 name: Playground API — Free Stateful Mock REST & GraphQL Service
 nav: Providers
 network: true
-overview: 'Playground API — Free Stateful Mock REST & GraphQL Service publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Avatars API, Comments API, and 7 more. Tagged areas include Developer Tools, Testing, Mock API, api-sandbox, and REST.
+overview: 'Playground API — Free Stateful Mock REST & GraphQL Service publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Avatars API, Comments API, and 7 more. Tagged areas include Developer Tools, Testing, Mock API, Api Sandbox, and REST.
 
 
   The Playground API — Free Stateful Mock REST & GraphQL Service catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -210,13 +226,13 @@ overview: 'Playground API — Free Stateful Mock REST & GraphQL Service publishe
 
   Playground API — Free Stateful Mock REST & GraphQL Service''s developer surface includes engineering blog, getting-started guide, sandbox, authentication, and 16 more developer resources.'
 plans:
-- name: Playground Plans Pricing
+- name: Playground API — Free Stateful Mock REST & GraphQL Service Plans Pricing
   plan_count: 1
   slug: playground-plans-pricing
 random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Playground Rate Limits
+  name: Playground API — Free Stateful Mock REST & GraphQL Service Rate Limits
   slug: playground-rate-limits
 rules:
 - authorship: generated
@@ -233,7 +249,24 @@ rules:
   slug: playground-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.0
   coverage:
     artifact_dirs: 25
     catalog_earned: 44.5
@@ -241,15 +274,15 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 48.2
-    developer_ergonomics: 49.4
+    contract_quality: 51.9
+    developer_ergonomics: 48.3
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 33.7
+    operational_transparency: 4.8
+  previous_composite: 33.9
   provenance:
     conformance: derived
     contracts:
@@ -264,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/playground/playground-2026-10-11T112622.png
 security:
 - kind: authentication
-  name: Playground Authentication
+  name: Playground API — Free Stateful Mock REST & GraphQL Service Authentication
   slug: playground-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Playground Domain Security
+  name: Playground API — Free Stateful Mock REST & GraphQL Service Domain Security
   slug: playground-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -294,7 +327,7 @@ tags:
 - Developer Tools
 - Testing
 - Mock API
-- api-sandbox
+- Api Sandbox
 - REST
 - GraphQL
 - E2E Testing

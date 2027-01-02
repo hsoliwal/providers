@@ -15,37 +15,47 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Idanalyzer Agentic Access
+  name: ID Analyzer Agentic Access
   operation_count: 34
   slug: idanalyzer-agentic-access
   summary_line: 34 operations · 21 acting
@@ -144,7 +154,7 @@ common:
   url: https://www.postman.com/kinlaneapi/id-analyzer/overview
 - group: other
   href: https://artifacts.apis.io/idanalyzer/capabilities/idanalyzer-capability-edges.yml
-  title: ''
+  title: ID Analyzer Business Capability Map
   type: CapabilityMap
   url: capabilities/idanalyzer-capability-edges.yml
 - group: agent
@@ -214,22 +224,27 @@ common:
   title: ''
   type: FinOps
   url: finops/idanalyzer-finops.yml
+- group: other
+  href: https://artifacts.apis.io/idanalyzer/compliance/idanalyzer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/idanalyzer-compliance.yml
 created: '2026-06-13'
 description: ID Analyzer is a cloud-based identity verification platform providing REST APIs for extracting and validating data from passports, driver licenses, and ID cards across 190+ countries. Core capabilities include document OCR with anti-forgery detection, biometric face matching and liveness verification, AML/PEP sanctions screening, and a hosted DocuPass KYC onboarding flow. The platform is ISO 27001 certified and compliant with GDPR, HIPAA, and NIST IAL2 standards.
 examples:
 - key_count: 4
-  name: Idanalyzer Aml Example
+  name: ID Analyzer Aml Example
   slug: idanalyzer-aml-example
 - key_count: 4
-  name: Idanalyzer Docupass Example
+  name: ID Analyzer Docupass Example
   slug: idanalyzer-docupass-example
 - key_count: 4
-  name: Idanalyzer Scan Example
+  name: ID Analyzer Scan Example
   slug: idanalyzer-scan-example
 finops:
 - has_sources: false
   method: generated
-  name: Idanalyzer Finops
+  name: ID Analyzer Finops
   primary_unit: ''
   service_category: ''
   slug: idanalyzer-finops
@@ -261,15 +276,15 @@ overview: 'ID Analyzer is listed with 13 APIs on the [APIs.io](https://apis.io/)
   The ID Analyzer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ID Analyzer''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  ID Analyzer''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Idanalyzer Plans Pricing
+- name: ID Analyzer Plans Pricing
   plan_count: 5
   slug: idanalyzer-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 4
-  name: Idanalyzer Rate Limits
+  name: ID Analyzer Rate Limits
   slug: idanalyzer-rate-limits
 rules:
 - authorship: generated
@@ -285,23 +300,40 @@ rules:
   slug: idanalyzer-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.7
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 25.0
+    contract_quality: 71.7
+    developer_ergonomics: 24.4
     discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 37.1
+    operational_transparency: 26.2
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -314,9 +346,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -324,15 +356,15 @@ score:
 screenshot: https://apis.io/screenshots/idanalyzer/idanalyzer-2026-06-20T183201.png
 security:
 - kind: authentication
-  name: Idanalyzer Authentication
+  name: ID Analyzer Authentication
   slug: idanalyzer-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Idanalyzer Domain Security
+  name: ID Analyzer Domain Security
   slug: idanalyzer-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Idanalyzer Trust Center
+  name: ID Analyzer Trust Center
   slug: idanalyzer-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 slug: idanalyzer

@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Strider's hosted Model Context Protocol server, published at app.striderintel.com/app-api/mcp. It advertises itself by name ("Strider MCP") in an RFC 9728 protected-resource metadata document and is p
@@ -155,6 +165,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/strider-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/strider/terms/strider-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/strider-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/strider/privacy/strider-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/strider-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/strider/compliance/strider-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/strider-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/strider/eligibility/strider-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/strider-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/strider/ai-preferences/strider-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/strider-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/strider/data-license/strider-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/strider-data-license.yml
 created: '2026-08-05'
 description: Strider Technologies is a Salt Lake City, Utah strategic intelligence company founded in 2019 by former intelligence-community professionals. It transforms publicly available open-source data into AI-powered intelligence that helps government agencies, defense contractors, universities, financial institutions and Fortune 100 enterprises identify and mitigate nation-state threats — primarily from China, Russia, North Korea and Iran — targeting their workforce, technology, supply chains and intellectual property. The Strider Strategic Intelligence Platform spans Insights, People Search, Organizations Search, Open Source Software Search, the Data Catalog, the Spark natural-language research agent, and Shield, a curated threat-intelligence dataset of high-risk emails, domains and multilingual keywords that is delivered via API into customer SIEM and DLP systems. The platform is sold direct and through AWS Marketplace under private pricing.
 image: https://content.striderintel.com/wp-content/uploads/2025/03/1600x900-Site-Twitter-Thumbnail.png
@@ -170,27 +210,38 @@ network: true
 overview: 'Strider is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Strategic Intelligence, Threat Intelligence, Risk Management, and Security.
 
 
-  Strider''s developer surface includes engineering blog, documentation, signup flow, support, authentication, and 19 more developer resources.'
-random_paper: 21
+  Strider''s developer surface includes engineering blog, documentation, signup flow, support, authentication, and 25 more developer resources.'
+random_paper: 5
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 26.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.57
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 75.8
+    developer_ergonomics: 27.9
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 25.0
+  previous_composite: 26.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

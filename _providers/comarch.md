@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Comarch Portal API documentation.
@@ -121,6 +131,10 @@ common:
   title: ''
   type: Website
   url: https://www.comarch.com
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/comarch/git-byline
 created: '2026-10-13'
 description: Comarch is a global IT solutions provider offering a wide range of services including enterprise software, cloud solutions, and digital transformation tools. Founded in 1991 in Poland, Comarch serves customers across various industries such as telecommunications, finance, healthcare, and public sector. The company focuses on delivering innovative technologies, data analytics, and customer relationship management platforms to help businesses improve efficiency and drive growth. With a presence in over 30 countries, Comarch continues to expand its portfolio of products and services, emphasizing security, scalability, and integration capabilities for modern enterprises.
 image: https://www.comarch.com/dist/img/portal/Comarch_Globabl_IT.png
@@ -129,13 +143,13 @@ modified: '2026-10-13'
 name: Comarch
 nav: Providers
 network: true
-overview: 'Comarch publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Global API, and 1 more. Tagged areas include Company, IT, Software, Cloud, and Enterprise.
+overview: 'Comarch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Global API, and 1 more. Tagged areas include Company, IT, Software, Cloud, and Enterprise.
 
 
   The Comarch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Comarch''s developer surface includes changelog, pricing, engineering blog, getting-started guide, documentation, and 11 more developer resources.'
+  Comarch''s developer surface includes changelog, pricing, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -152,23 +166,34 @@ rules:
   slug: comarch-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    base: 32.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.01
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 38.6
-    developer_ergonomics: 18.3
-    discoverability: 65.2
-    operational_transparency: 23.7
-  previous_composite: 32.6
+    contract_quality: 44.0
+    developer_ergonomics: 29.5
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 33.0
   provenance:
     conformance: first-party
     contracts:
@@ -189,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

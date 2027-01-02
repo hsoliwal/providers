@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 3
+- acting_count: 31
   human_in_the_loop: 0
-  name: Istock Agentic Access
-  operation_count: 12
+  name: iStock Agentic Access
+  operation_count: 75
   slug: istock-agentic-access
-  summary_line: 12 operations · 3 acting
+  summary_line: 75 operations · 31 acting
 api_count: 1
 apis:
 - baseURL: https://api.gettyimages.com/v3
@@ -173,7 +183,7 @@ common:
   url: https://www.istockphoto.com/blog
 - group: other
   href: https://artifacts.apis.io/istock/capabilities/istock-capability-edges.yml
-  title: ''
+  title: iStock Business Capability Map
   type: CapabilityMap
   url: capabilities/istock-capability-edges.yml
 - group: agent
@@ -228,7 +238,7 @@ description: iStock is Getty Images' royalty-free stock media brand for affordab
 finops:
 - has_sources: true
   method: generated
-  name: Istock Finops
+  name: iStock Finops
   primary_unit: ''
   service_category: Stock Media
   slug: istock-finops
@@ -239,7 +249,7 @@ modified: '2026-10-06'
 name: iStock
 nav: Providers
 network: true
-overview: 'iStock publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Downloads API, Images API, and 16 more. Tagged areas include Stock Media, Image, Video, Illustrations, and Royalty-Free.
+overview: 'iStock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Countries API, Downloads API, Images API, and 16 more. Tagged areas include Stock Media, Image, Video, Illustrations, and Royalty-Free.
 
 
   The iStock catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,13 +257,13 @@ overview: 'iStock publishes 19 API contracts indexed on the [APIs.io](https://ap
 
   iStock''s developer surface includes engineering blog, authentication, and 10 more developer resources.'
 plans:
-- name: Istock Plans Pricing
+- name: iStock Plans Pricing
   plan_count: 3
   slug: istock-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Istock Rate Limits
+  name: iStock Rate Limits
   slug: istock-rate-limits
 rules:
 - authorship: generated
@@ -270,7 +280,24 @@ rules:
   slug: istock-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.66
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.5
@@ -278,30 +305,30 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 33.3
+    contract_quality: 46.9
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 28.1
+    operational_transparency: 14.3
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
-      callable: 26.9
+      callable: 0.0
       derived: 0
-      marker_coverage: 73.1
-      total: 26
+      marker_coverage: 100.0
+      total: 19
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -309,15 +336,15 @@ score:
 screenshot: https://apis.io/screenshots/istock/istock-2026-06-20T183628.png
 security:
 - kind: authentication
-  name: Istock Authentication
+  name: iStock Authentication
   slug: istock-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Istock Domain Security
+  name: iStock Domain Security
   slug: istock-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Istock Vulnerability Disclosure
+  name: iStock Vulnerability Disclosure
   slug: istock-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: istock

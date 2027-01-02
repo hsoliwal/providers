@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.tme.eu
@@ -133,7 +143,7 @@ overview: 'TME is listed with 1 API on the [APIs.io](https://apis.io/) network. 
 
 
   TME''s developer surface includes documentation, API reference, and 11 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -149,23 +159,34 @@ rules:
   slug: tme-rules
 score:
   band: emerging
-  composite: 15.2
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 17.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.08
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 21.8
-    developer_ergonomics: 13.1
+    contract_quality: 23.9
+    developer_ergonomics: 20.9
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 17.9
+  previous_composite: 16.4
   provenance:
     conformance: derived
     contracts:
@@ -179,18 +200,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/tme/tme-2026-11-03T144827.png
 security:
 - kind: domain-security
-  name: Tme Domain Security
+  name: TME Domain Security
   slug: tme-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: tme

@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 50.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://diamondpaintingconverter.com/api/v1
@@ -51,7 +61,7 @@ apis:
   description: 'Diamond Painting Converter API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: Diamond Painting Converter API
   slug: diamondpaintingconverter-com-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: build
   href: https://artifacts.apis.io/diamondpaintingconverter-com/integrations/diamondpaintingconverter-com-integration-edges.yml
@@ -225,8 +235,41 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://diamondpaintingconverter.com/dashboard/
+- group: commercial
+  href: https://artifacts.apis.io/diamondpaintingconverter-com/terms/diamondpaintingconverter-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diamondpaintingconverter-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diamondpaintingconverter-com/privacy/diamondpaintingconverter-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diamondpaintingconverter-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diamondpaintingconverter-com/eligibility/diamondpaintingconverter-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diamondpaintingconverter-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diamondpaintingconverter-com/ai-preferences/diamondpaintingconverter-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diamondpaintingconverter-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diamondpaintingconverter-com/data-license/diamondpaintingconverter-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diamondpaintingconverter-com-data-license.yml
 created: '2026-11-05'
 description: Diamond Painting Converter (diamondpaintingconverter.com), built by the PicDP team (picdp.nl), is a web tool that turns a photo into a diamond painting preview with size advice, DMC color charts, a pattern studio and paid PDF patterns. Its B2B PicDP API (v1, base URL https://diamondpaintingconverter.com/api/v1) lets webshops generate previews and size recommendations via JSON/multipart requests, with async polling, batch previews, webhooks, idempotency, a script-tag widget, WooCommerce and Shopify integrations, and a ChatGPT app for pattern PDFs.
+finops:
+- has_sources: true
+  method: derived
+  name: Diamond Painting Converter Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: diamondpaintingconverter-com-finops
+  template: false
 image: https://diamondpaintingconverter.com/static/img/diamond-painting-preview-example.e668843e3377.webp
 json_schemas:
 - name: PostApiV1BatchPreviewRequest
@@ -255,15 +298,15 @@ overview: 'Diamond Painting Converter is listed with 1 API on the [APIs.io](http
   The Diamond Painting Converter catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Diamond Painting Converter''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, signup flow, support, and 30 more developer resources.'
+  Diamond Painting Converter''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, signup flow, support, and 35 more developer resources.'
 plans:
-- name: Diamondpaintingconverter Com Plans Pricing
+- name: Diamond Painting Converter Plans Pricing
   plan_count: 3
   slug: diamondpaintingconverter-com-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Diamondpaintingconverter Com Rate Limits
+  name: Diamond Painting Converter Rate Limits
   slug: diamondpaintingconverter-com-rate-limits
 rules:
 - authorship: generated
@@ -280,21 +323,40 @@ rules:
   slug: diamondpaintingconverter-com-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.28
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 76.8
+    artifact_dirs: 36
+    catalog_earned: 79.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 38.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 21.4
-    developer_ergonomics: 66.1
-    discoverability: 65.0
-    operational_transparency: 28.9
+    contract_quality: 21.6
+    developer_ergonomics: 64.5
+    discoverability: 68.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     contracts:
@@ -309,20 +371,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Diamondpaintingconverter Com Authentication
+  name: Diamond Painting Converter Authentication
   slug: diamondpaintingconverter-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Diamondpaintingconverter Com Domain Security
+  name: Diamond Painting Converter Domain Security
   slug: diamondpaintingconverter-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

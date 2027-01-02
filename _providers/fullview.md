@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.eu1.fullview.io
@@ -98,6 +108,10 @@ common:
   title: ''
   type: Login
   url: https://app.eu1.fullview.io/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fullview.io/integrations
 - group: auth
   title: ''
   type: TrustCenter
@@ -190,6 +204,11 @@ common:
   title: ''
   type: Security
   url: https://trust.fullview.io/
+- group: other
+  href: https://artifacts.apis.io/fullview/compliance/fullview-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fullview-compliance.yml
 created: '2026-07-17'
 description: Fullview is a customer-support platform that combines cobrowsing and session replays. Support agents can view and control a customer's browser session in real time directly from a help-desk ticket, and automatically recorded session replays capture user clicks, scrolls, console logs, network errors and JavaScript exceptions so issues can be diagnosed without asking the customer to screen-share. Fullview integrates one-click with Zendesk, Intercom, Salesforce Service Cloud and HubSpot Service Hub, offers customizable privacy controls and PII masking, and exposes a Bug Report integration API plus web and React Native SDKs. Authentication is handled by a Keycloak-based OpenID Connect provider, with optional RS256 JWT "Signed Identities" to secure end-user identity. Backed by Lightspeed Venture Partners and Seedcamp.
 finops:
@@ -212,12 +231,12 @@ overview: 'Fullview publishes 1 API contract indexed on the [APIs.io](https://ap
   The Fullview catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fullview''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
+  Fullview''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 25 more developer resources.'
 plans:
 - name: Fullview Plans Pricing
   plan_count: 0
   slug: fullview-plans-pricing
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -238,23 +257,40 @@ scopes:
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.0
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.51
+      facet: regulatory
+      mean: 15.1
+      score: 38.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.22
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
-    access_clarity: 32.9
+    access_clarity: 30.9
     contract_governance: 31.8
-    contract_quality: 49.0
-    developer_ergonomics: 56.5
+    contract_quality: 55.3
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 48.0
+    operational_transparency: 9.5
+  previous_composite: 48.8
   provenance:
     conformance: first-party
     contracts:
@@ -273,13 +309,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fullview/fullview-2026-07-25T215258.png
 security:
 - kind: authentication

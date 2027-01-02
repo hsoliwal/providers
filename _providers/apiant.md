@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -125,6 +135,35 @@ common:
   title: ''
   type: SignUp
   url: https://app.apiant.ai/register
+- group: commercial
+  href: https://artifacts.apis.io/apiant/terms/apiant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiant/privacy/apiant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiant/eligibility/apiant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiant-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apiant/ai-preferences/apiant-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apiant-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiant/data-license/apiant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiant-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apiant/apiant-plugins
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -145,37 +184,48 @@ network: true
 overview: 'APIANT is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Artificial Intelligence, Automation, and Software-as-a-Service.
 
 
-  APIANT''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
-random_paper: 13
+  APIANT''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+random_paper: 37
 rate_limits:
 - limit_count: 1
-  name: Apiant Rate Limits
+  name: APIANT Rate Limits
   slug: apiant-rate-limits
 score:
-  band: emerging
-  composite: 19.9
+  band: thin
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    base: 31.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.97
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.1
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
+    developer_ergonomics: 62.1
     discoverability: 55.4
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.8
+  previous_composite: 30.9
   provenance:
     mcp: unknown
   regulatory:
@@ -183,10 +233,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -194,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/apiant/apiant-2026-11-03T120944.png
 security:
 - kind: authentication
-  name: Apiant Authentication
+  name: APIANT Authentication
   slug: apiant-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Apiant Domain Security
+  name: APIANT Domain Security
   slug: apiant-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: apiant

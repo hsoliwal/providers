@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Morph Labs Agentic Access
+  name: Morph Agentic Access
   operation_count: 3
   slug: morph-labs-agentic-access
   summary_line: 3 operations · 3 acting
@@ -87,7 +97,7 @@ common:
   url: https://www.morphllm.com/pricing
 - group: other
   href: https://artifacts.apis.io/morph-labs/capabilities/morph-labs-capability-edges.yml
-  title: ''
+  title: Morph Business Capability Map
   type: CapabilityMap
   url: capabilities/morph-labs-capability-edges.yml
 - group: agent
@@ -140,12 +150,20 @@ common:
   title: ''
   type: FinOps
   url: finops/morph-labs-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/morphllm/morph-claude-code-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://morphllm.com/.well-known/agent-skills/index.json
 created: '2026-06-20'
 description: Morph builds fast models that improve AI coding agents. Its OpenAI-compatible API serves the Apply (Fast Apply) model that deterministically merges LLM-generated code edits into source files at 10,500+ tokens/second, plus code embeddings and reranking. Morph Cloud adds Infinibranch microVM sandboxes that snapshot, branch, and restore entire VM states in under 250ms for agent workloads.
 finops:
 - has_sources: true
   method: generated
-  name: Morph Labs Finops
+  name: Morph Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: morph-labs-finops
@@ -156,21 +174,21 @@ modified: '2026-06-20'
 name: Morph
 nav: Providers
 network: true
-overview: 'Morph publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apply API, Embeddings API, Rerank API, and 1 more. Tagged areas include Artificial Intelligence, Code Editing, Fast Apply, Embeddings, and Sandbox.
+overview: 'Morph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Apply API, Embeddings API, Rerank API, and 1 more. Tagged areas include Artificial Intelligence, Code Editing, Fast Apply, Embeddings, and Sandbox.
 
 
   The Morph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Morph''s developer surface includes pricing, authentication, documentation, and 10 more developer resources.'
+  Morph''s developer surface includes pricing, authentication, documentation, and 12 more developer resources.'
 plans:
-- name: Morph Labs Plans Pricing
+- name: Morph Plans Pricing
   plan_count: 21
   slug: morph-labs-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Morph Labs Rate Limits
+  name: Morph Rate Limits
   slug: morph-labs-rate-limits
 rules:
 - authorship: generated
@@ -187,7 +205,24 @@ rules:
   slug: morph-labs-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.02
+      facet: regulatory
+      mean: 15.1
+      score: 8.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.47
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.5
@@ -195,15 +230,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 34.6
+    contract_quality: 54.7
+    developer_ergonomics: 35.3
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -226,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/morph-labs/morph-labs-2026-06-20T185812.png
 security:
 - kind: authentication
-  name: Morph Labs Authentication
+  name: Morph Authentication
   slug: morph-labs-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Morph Labs Domain Security
+  name: Morph Domain Security
   slug: morph-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: morph-labs

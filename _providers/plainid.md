@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Runtime Authorization (PDP permit/deny, policy resolution, user access token, cache invalidation), Management (policy/asset/application/mapper/identity CRUD, orchestration, SaaS vendors), and Administ
@@ -125,6 +135,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/plainid-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/plainid/terms/plainid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plainid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plainid/privacy/plainid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plainid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plainid/eligibility/plainid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plainid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plainid/ai-preferences/plainid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plainid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plainid/data-license/plainid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plainid-data-license.yml
 created: '2026-07-17'
 description: 'PlainID is an enterprise authorization company whose Policy-Based Access Control (PBAC) platform, "The Authorization Platform," controls what identities (human and AI agent) can access, do, and expose across data, APIs, applications, and AI systems. The platform centralizes policy authoring and externalizes runtime access decisions through a Policy Decision Point (PDP), Policy Information Points (PIP), and Policy Authorization Agents. PlainID exposes three public REST API families: Runtime Authorization APIs (permit/deny decisions, policy resolution, user access tokens, PDP cache invalidation), Management APIs (policy, asset-template, application, mapper, and identity-template CRUD plus orchestration and SaaS-vendor management), and Administration APIs (audit events, API client credentials, platform reports). PlainID is backed by Insight Partners.'
 image: https://logo.clearbit.com/plainid.com
@@ -136,27 +171,38 @@ network: true
 overview: 'PlainID is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Authorization, Access Control, and PBAC.
 
 
-  PlainID''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 12 more developer resources.'
+  PlainID''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 17 more developer resources.'
 random_paper: 17
 score:
   band: thin
-  composite: 28.6
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 28.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.77
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 28.6
+    operational_transparency: 14.3
+  previous_composite: 29.4
   provenance:
     conformance: first-party
   regulatory:
@@ -164,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -175,13 +221,13 @@ score:
 screenshot: https://apis.io/screenshots/plainid/plainid-2026-09-02T151354.png
 security:
 - kind: authentication
-  name: Plainid Authentication
+  name: PlainID Authentication
   slug: plainid-authentication
   summary_line: apiKey/oauth2/http · 3 schemes
 - kind: domain-security
-  name: Plainid Domain Security
+  name: PlainID Domain Security
   slug: plainid-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: plainid
 tags:
 - Company

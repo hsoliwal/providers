@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The Canada Energy Regulator operates its own ArcGIS Online organization (portal neb-gis.maps.arcgis.com, organization id vNzamREXvX2WcX6d) and hosts 23 public feature services on it. This is the one g
@@ -109,7 +119,7 @@ common:
   type: Blog
   url: https://www.cer-rec.gc.ca/en/about/news-room/index.html
 - group: commercial
-  title: ''
+  title: Open Government Licence - Canada
   type: License
   url: https://open.canada.ca/en/open-government-licence-canada
 - group: auth
@@ -144,7 +154,7 @@ common:
   url: data-model/canada-energy-regulator-data-model.yml
 - group: design
   href: https://artifacts.apis.io/canada-energy-regulator/vocabulary/canada-energy-regulator-glossary.yml
-  title: ''
+  title: Canada Energy Regulator energy glossary (356 terms)
   type: Vocabulary
   url: vocabulary/canada-energy-regulator-glossary.yml
 - group: docs
@@ -157,6 +167,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/canada-energy-regulator-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/canada-energy-regulator/terms/canada-energy-regulator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canada-energy-regulator-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canada-energy-regulator/privacy/canada-energy-regulator-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canada-energy-regulator-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/canada-energy-regulator/data-license/canada-energy-regulator-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canada-energy-regulator-data-license.yml
 created: '2026-07-27'
 description: 'The Canada Energy Regulator (CER / Régie de l''énergie du Canada) is Canada''s federal energy regulator, created by the Canadian Energy Regulator Act in 2019 to replace the National Energy Board. Its remit is the interprovincial and international layer of the energy system: pipelines and power lines that cross a provincial or national border, imports and exports of oil, natural gas, NGLs, LNG and electricity, oil and gas activity on frontier and offshore lands, and offshore renewable energy projects. It does not regulate the distribution utilities that meter and bill Canadian households — electricity and gas distribution is provincial, which is why the only consumer energy data mandate in the country, Ontario''s Green Button regulation O. Reg. 633/21, is administered by the Ontario Energy Board and not by the CER. The CER''s API posture is the cleanest possible statement of that split: it is genuinely open on market and system data and entirely absent on consumer data. It publishes
   83 datasets and 944 resources on the Government of Canada Open Government Portal, every one of them under the Open Government Licence – Canada, 894 of them CSV files served anonymously from its own www.cer-rec.gc.ca/open/ tree, all of it queryable without a key through the portal''s CKAN Action API. It operates its own ArcGIS Online organization whose 23 hosted feature services — pipeline systems, incidents, provincial pipeline status, resource areas, refineries — answered anonymous ArcGIS REST queries on 2026-07-27, and it publishes an Environmental and Socio-economic Assessments layer through the Federal Geospatial Platform as both an Esri ArcGIS REST MapServer and an OGC WMS 1.3.0 service. It also open-sources the front ends for its own visualizations on GitHub. What it does not have is a developer portal, an OpenAPI definition, an API key, a rate-limit policy, or a single machine-readable path to an individual customer''s usage or billing data. No mandate obliges it to have one. Home
@@ -174,26 +199,37 @@ network: true
 overview: 'Canada Energy Regulator is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Canada, Regulations, Government, and Pipelines.
 
 
-  Canada Energy Regulator''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 19 more developer resources.'
-random_paper: 17
+  Canada Energy Regulator''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 22 more developer resources.'
+random_paper: 1
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 13.2
+      score: 17.7
+      weight: 0.15
+    base: 26.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.11
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 50.4
     catalog_earned_first_party: 5.0
     catalog_gap: 64.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 7.2
-    developer_ergonomics: 35.7
+    contract_quality: 8.6
+    developer_ergonomics: 34.9
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -201,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.7
+  previous_composite: 26.8
   provenance:
     conformance: first-party
   regulatory:
@@ -209,9 +245,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -226,7 +262,7 @@ security:
 - kind: domain-security
   name: Canada Energy Regulator Domain Security
   slug: canada-energy-regulator-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: canada-energy-regulator
 tags:
 - Energy

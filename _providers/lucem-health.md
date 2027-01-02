@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -91,6 +101,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/lucem-health-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucem-health/terms/lucem-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucem-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucem-health/privacy/lucem-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucem-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucem-health/eligibility/lucem-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucem-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucem-health/data-license/lucem-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucem-health-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: Lucem Health delivers its Reveal clinical-AI programs as a managed integration into a customer's EHR and PACS rather than as a product with an API — api., docs., developer., portal. and app.lucemhealth.com do not resolve in DNS, the 25-page WordPress sitemap contains no developer, docs or pricing URL, and the "For AI Innovators" page routes model partners to a partnership conversation instead of a self-service surface.
@@ -120,7 +150,7 @@ network: true
 overview: 'Lucem Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Machine Learning, and Clinical Decision Support.
 
 
-  Lucem Health''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  Lucem Health''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Lucem Health Plans Pricing
   plan_count: 0
@@ -132,23 +162,34 @@ rate_limits:
   slug: lucem-health-rate-limits
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 12.1
+      score: 16.6
+      weight: 0.15
+    base: 13.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.44
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 51.7
-    operational_transparency: 10.5
-  previous_composite: 12.6
+    operational_transparency: 9.5
+  previous_composite: 14.2
   provenance:
     mcp: site-plugin
   regulatory:
@@ -156,9 +197,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

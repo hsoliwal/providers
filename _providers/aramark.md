@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 1
@@ -690,6 +700,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/
+- group: commercial
+  href: https://artifacts.apis.io/aramark/terms/aramark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aramark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aramark/privacy/aramark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aramark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aramark/eligibility/aramark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aramark-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aramark/data-license/aramark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aramark-data-license.yml
 created: '2026-03-26'
 description: 'Aramark is a Fortune 500 food, facilities and uniform services company. Its Marko platform is a data and AI layer over Aramark operations, published as 60 documented REST APIs on an Apigee gateway at marko.aramark.net and catalogued on the Marko Developer Portal. The surface spans the full Aramark organization hierarchy (division, region, district, line of business, business unit, client, location, sub location, profit center), point-of-sale transactions and daily sales, labor scheduling and daily labor, inventory and purchasing, product, recipe and nutrition data, service execution, food waste and IoT temperature monitoring. Aramark publishes every OpenAPI document itself, in JSON and YAML, in the public aramarkservicesinc/markoapis GitHub repository, and renders each one in an in-page RapiDoc console. Access is gated: you register an application, choose API products, and a per-application apikey is issued on approval.'
 examples:
@@ -853,13 +883,13 @@ modified: '2026-09-16'
 name: Aramark
 nav: Providers
 network: true
-overview: 'Aramark publishes 92 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accruals API, Address API, Alerts API, and 89 more. Tagged areas include Food Service, Facilities Management, Uniform Services, Data Platform, and Point-of-Sale.
+overview: 'Aramark publishes 60 API contracts, indexed on the [APIs.io](https://apis.io/) network as 92 APIs, including Accruals API, Address API, Alerts API, and 89 more. Tagged areas include Food Service, Facilities Management, Uniform Services, Data Platform, and Point-of-Sale.
 
 
   The Aramark catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Aramark''s developer surface includes developer portal, documentation, API reference, getting-started guide, FAQ, signup flow, engineering blog, and 32 more developer resources.'
+  Aramark''s developer surface includes developer portal, documentation, API reference, getting-started guide, FAQ, signup flow, engineering blog, and 36 more developer resources.'
 plans:
 - name: Aramark Plans Pricing
   plan_count: 0
@@ -911,22 +941,39 @@ rules:
   slug: aramark-spectral-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.65
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 60.0
+    artifact_dirs: 43
+    catalog_earned: 55.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
-    contract_governance: 27.3
-    contract_quality: 56.1
-    developer_ergonomics: 66.1
+    access_clarity: 40.4
+    contract_governance: 13.6
+    contract_quality: 61.1
+    developer_ergonomics: 64.5
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 45.5
   provenance:
     agentic_access: derived
@@ -943,9 +990,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

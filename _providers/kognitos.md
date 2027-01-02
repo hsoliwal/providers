@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
@@ -60,44 +70,239 @@ apis:
   baseurl_source: declared
   description: Query dashboards, automation estimates, insights, and metrics.
   name: Kognitos Analytics API
+  phrasing_intents:
+  - id: ConfigureAutomationEstimates
+    intent: Configure automation estimates for a dashboard
+    question: How do I set the automation estimates for a dashboard?
+  - id: QueryInsights
+    intent: Query insights for a time window
+    question: What insights exist for my automations over a date range?
+  - id: QueryAutomationEstimates
+    intent: Query automation estimates for a dashboard
+    question: What automation estimates are configured for a dashboard?
+  - id: QueryMetrics
+    intent: Query time-series metrics for an organization
+    question: How do I get time-series metric data for my organization?
+  phrasing_ops: 4
   slug: kognitos-analytics-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Create and configure automations, revisions, schedules, triggers, and connections.
   name: Kognitos Automations API
+  phrasing_intents:
+  - id: GetAutomation
+    intent: Get an automation's definition
+    question: What does a particular automation in my workspace look like?
+  - id: QueryAutomation
+    intent: Get an automation's draft or published version
+    question: Can I fetch the latest draft of an automation instead of the published one?
+  - id: GetAutomationRevision
+    intent: Get one revision of an automation
+    question: Can I see the exact state of an automation at a specific revision?
+  - id: ListAutomationRevisions
+    intent: List an automation's revisions
+    question: Which revisions have been made to an automation over time?
+  - id: ListAutomations
+    intent: List automations in a workspace
+    question: What automations exist in my workspace?
+  - id: InvokeAutomation
+    intent: Run an automation with inputs
+    question: How do I trigger an automation with specific input values?
+  - id: ListDefaultInputsHistory
+    intent: List an automation's default input history
+    question: What default inputs has an automation had over time?
+  - id: CountConnectionUsage
+    intent: Count how often connections are used across automations
+    question: How many automations use each of a set of connections?
+  phrasing_ops: 24
   slug: kognitos-automations-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Browse and search books, concepts, procedures, connections, and triggers.
   name: Kognitos Books API
+  phrasing_intents:
+  - id: ListBooks
+    intent: List all books in the library
+    question: Which books are available to invoke procedures against?
+  - id: GetBook
+    intent: Get details of one book
+    question: What does a specific book's description, author and authentication say?
+  - id: ListBookProcedures
+    intent: List a book's procedures
+    question: Which functions can I invoke on a book?
+  - id: ListTags
+    intent: List all book tags
+    question: What tags are used across the book library?
+  - id: ListLatestBooks
+    intent: List the latest books
+    question: What are the newest books available right now?
+  - id: ListBookVersions
+    intent: List a book's versions
+    question: Which versions of a book exist?
+  - id: ListBookConcepts
+    intent: List a book's concepts
+    question: What concept descriptors does a book define?
+  - id: ListWorkspaceBooks
+    intent: List books in a workspace
+    question: Which books can I invoke in a particular workspace?
+  phrasing_ops: 32
   slug: kognitos-books-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Track exceptions, view analytics, manage agent events, and access troubleshooting guides.
   name: Kognitos Exceptions API
+  phrasing_intents:
+  - id: GetException
+    intent: Look up one exception
+    question: How do I view a single exception in a workspace?
+  - id: ListExceptions
+    intent: List exceptions in a workspace
+    question: Which exceptions have been raised in my workspace lately?
+  - id: CreateEvent
+    intent: Add an event to an agent's run
+    question: How do I log a new event for an agent during a run?
+  - id: ListEvents
+    intent: List events of an agent in a run
+    question: What did an agent say or think during a run?
+  - id: GetEvent
+    intent: Look up an event inside an automation run
+    question: How do I read one event from an automation run?
+  - id: StreamEvents
+    intent: Stream an agent's events in real time
+    question: Can I stream an agent's events as they happen during a run?
+  - id: CancelGeneration
+    intent: Cancel an agent's generation in a run
+    question: How do I stop an agent from generating more messages in a run?
+  - id: ListExceptionGroups
+    intent: List exception groups in a workspace
+    question: What exception groups exist in my workspace?
+  phrasing_ops: 12
   slug: kognitos-exceptions-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Upload, download, and manage files.
   name: Kognitos Files API
+  phrasing_intents:
+  - id: UploadFile
+    intent: Upload a file to a workspace
+    question: How do I upload a file into a Kognitos workspace?
+  - id: DownloadFile
+    intent: Download a file
+    question: How do I download a file from a workspace?
+  - id: GetFileMetadata
+    intent: Get a file's metadata
+    question: What is the size and upload date of a file?
+  - id: DeleteFile
+    intent: Delete a file
+    question: How do I delete a file from a workspace?
+  - id: GenerateUploadUrl
+    intent: Generate an upload URL for a file
+    question: Can I get a pre-signed URL to upload a file to a workspace?
+  - id: GenerateDownloadUrl
+    intent: Generate a download URL for a file
+    question: Can I get a pre-signed URL to download a file?
+  phrasing_ops: 6
   slug: kognitos-files-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Manage organizations, users, roles, invitations, and preferences.
   name: Kognitos Organizations API
+  phrasing_intents:
+  - id: GetOrganization
+    intent: Get an organization
+    question: What details are stored for one organization?
+  - id: CurrentUserOrganizations
+    intent: List organizations I belong to
+    question: Which organizations is my user a member of?
+  - id: GetOrganizationPreferences
+    intent: Get an organization's preferences
+    question: What preferences are set for an organization?
+  - id: GetInvitation
+    intent: Get an organization invitation
+    question: Has a specific invitation to an organization been sent?
+  - id: ListOrganizationUserInvites
+    intent: List user invitations for an organization
+    question: Who has been invited to join an organization?
+  - id: ListOrganizationRoles
+    intent: List roles in an organization
+    question: What roles exist in an organization?
+  - id: ListOrganizationUsers
+    intent: List users in an organization
+    question: Who are the members of an organization?
+  - id: GetUserBasicInfo
+    intent: Get basic info for one organization user
+    question: What basic information is stored for a single user in an organization?
+  phrasing_ops: 8
   slug: kognitos-organizations-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Execute automations and manage run lifecycle — start, pause, continue, and view events.
   name: Kognitos Runs API
+  phrasing_intents:
+  - id: GetRun
+    intent: Get one automation run
+    question: How do I see the details of a single automation run?
+  - id: ListRuns
+    intent: List runs of an automation
+    question: Which runs have been executed for an automation?
+  - id: PauseRun
+    intent: Pause an automation run
+    question: How do I pause a long-running automation run?
+  - id: ContinueRun
+    intent: Resume a paused automation run
+    question: How do I resume a run I paused earlier?
+  - id: QueryAutomationRunAggregates
+    intent: Get aggregate totals for all automation runs
+    question: What are the total numbers of automation runs across my whole workspace?
+  - id: QueryDailyRunAggregates
+    intent: Get daily totals of automation runs
+    question: How many automation runs happened each day in my workspace over a date range?
+  - id: GetExecutionOutputs
+    intent: Get the outputs of an execution
+    question: Where can I see what an execution produced?
+  - id: ListRunEvents
+    intent: List events of an automation run
+    question: What steps happened during an automation run?
+  phrasing_ops: 8
   slug: kognitos-runs-api
 - baseURL: https://app.us-1.kognitos.com/api/v1
   baseurl_source: declared
   description: Manage workspaces, members, roles, invitations, and preferences.
   name: Kognitos Workspaces API
+  phrasing_intents:
+  - id: GetWorkspacePreferences
+    intent: Get a workspace's preferences
+    question: What preferences are set on a particular workspace?
+  - id: ListWorkspaceUserInvites
+    intent: List user invites to a workspace
+    question: Who has been invited to a workspace?
+  - id: ListWorkspaceRoles
+    intent: List roles in a workspace
+    question: What roles exist in a workspace?
+  - id: ListWorkspaceUsers
+    intent: List users in a workspace
+    question: Who are the users in one of my workspaces?
+  - id: CountWorkspaceUsers
+    intent: Count users across workspaces
+    question: How many users are in several workspaces?
+  - id: GetWorkspace
+    intent: Get a workspace
+    question: What are the details of one workspace?
+  - id: ListWorkspaces
+    intent: List workspaces in an organization
+    question: Which workspaces exist in my organization?
+  - id: CurrentUserOrganizationWorkspaces
+    intent: List workspaces I belong to
+    question: Which workspaces does the current user have access to?
+  phrasing_ops: 8
   slug: kognitos-workspaces-api
-artifact_total: 30
+artifact_total: 53
 common:
+- group: other
+  href: https://artifacts.apis.io/kognitos/capabilities/kognitos-capability-edges.yml
+  title: Kognitos Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kognitos-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kognitos/agentic-access/kognitos-agentic-access.yml
   title: ''
@@ -312,6 +517,35 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/kognitos/openapi/blob/edf6b8b8988fd6aff8938039aaa1e96c2ec88b6b/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kognitos/terms/kognitos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kognitos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kognitos/privacy/kognitos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kognitos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kognitos/eligibility/kognitos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kognitos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kognitos/ai-preferences/kognitos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kognitos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kognitos/data-license/kognitos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kognitos-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kognitos/kognitos-plugin
 created: '2026-10-09'
 description: Kognitos is a neurosymbolic agentic AI platform that automates finance, accounts payable, healthcare, and IT workflows in plain English ("English as code"), positioned as deterministic agentic AI for the enterprise with zero hallucinations and full audit compliance. The platform runs on AWS, offers integrations with SAP, Oracle Cloud ERP, Microsoft Dynamics 365 and Workday, and exposes a REST API (base https://app.us-1.kognitos.com/api/v1, Bearer personal access tokens) for managing organizations, workspaces, automations, runs, books, files, exceptions and analytics.
 finops:
@@ -324,24 +558,93 @@ finops:
   template: true
 image: https://www.kognitos.com/img/kognitos-og.png?v=cee38495
 json_schemas:
+- name: The book connection to add
+  property_count: 5
+  slug: kognitos-add-workspace-book-connection-body
 - name: apiHttpBody
   property_count: 3
   slug: kognitos-api-http-body
+- name: ConfigureAutomationEstimatesBody
+  property_count: 1
+  slug: kognitos-configure-automation-estimates-body
+- name: CountWorkspaceUsersBody
+  property_count: 1
+  slug: kognitos-count-workspace-users-body
+- name: dashboardsConfigureAutomationEstimatesResponse
+  property_count: 1
+  slug: kognitos-dashboards-configure-automation-estimates-response
+- name: dashboardsQueryAutomationEstimatesResponse
+  property_count: 1
+  slug: kognitos-dashboards-query-automation-estimates-response
+- name: dashboardsQueryInsightsResponse
+  property_count: 4
+  slug: kognitos-dashboards-query-insights-response
+- name: Search for concepts across all available books in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-book-concepts-body
+- name: Search for procedures across all available books in a connection
+  property_count: 3
+  slug: kognitos-search-workspace-book-connection-procedures-body
+- name: Search for procedures across all available books in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-book-procedures-body
+- name: Search for books across the library in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-books-body
+- name: The book connection to update
+  property_count: 5
+  slug: kognitos-update-workspace-book-connection-body
 - name: v1Automation
   property_count: 25
   slug: kognitos-v1-automation
+- name: v1CurrentUserOrganizationWorkspacesResponse
+  property_count: 2
+  slug: kognitos-v1-current-user-organization-workspaces-response
+- name: v1CurrentUserOrganizationsResponse
+  property_count: 2
+  slug: kognitos-v1-current-user-organizations-response
 - name: v1Exception
   property_count: 16
   slug: kognitos-v1-exception
 - name: A troubleshooting guide entry for an automation
   property_count: 15
   slug: kognitos-v1-guide-entry
+- name: v1Invitation
+  property_count: 8
+  slug: kognitos-v1-invitation
+- name: v1ListOrganizationUserInvitesResponse
+  property_count: 2
+  slug: kognitos-v1-list-organization-user-invites-response
+- name: v1ListOrganizationUsersResponse
+  property_count: 2
+  slug: kognitos-v1-list-organization-users-response
 - name: v1ListRunEventsResponse
   property_count: 2
   slug: kognitos-v1-list-run-events-response
+- name: v1ListWorkspaceUserInvitesResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspace-user-invites-response
+- name: v1ListWorkspaceUsersResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspace-users-response
+- name: v1ListWorkspacesResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspaces-response
+- name: v1Organization
+  property_count: 7
+  slug: kognitos-v1-organization
+- name: v1QueryMetricsResponse
+  property_count: 2
+  slug: kognitos-v1-query-metrics-response
 - name: v1Run
   property_count: 10
   slug: kognitos-v1-run
+- name: v1UserBasicInfo
+  property_count: 3
+  slug: kognitos-v1-user-basic-info
+- name: v1Workspace
+  property_count: 8
+  slug: kognitos-v1-workspace
 jsonld:
 - class_count: 120
   name: Kognitos Context
@@ -356,18 +659,18 @@ modified: '2026-10-09'
 name: Kognitos
 nav: Providers
 network: true
-overview: 'Kognitos publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Automations API, Books API, and 6 more. Tagged areas include Company, AI Agents, Automation, Workflow Automation, and Finance Automation.
+overview: 'Kognitos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analytics API, Automations API, Books API, and 6 more. Tagged areas include Company, AI Agents, Automation, Workflow Automation, and Finance Automation.
 
 
   The Kognitos catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kognitos'' developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 40 more developer resources.'
+  Kognitos'' developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 47 more developer resources.'
 plans:
 - name: Kognitos Plans Pricing
   plan_count: 2
   slug: kognitos-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Kognitos Rate Limits
@@ -380,10 +683,10 @@ rules:
   name: Kognitos — openapi rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 1
     hint: 0
     info: 0
-    warn: 0
+    warn: 1
   slug: kognitos-openapi-spectral-rules
 - authorship: generated
   effective_rule_count: 55
@@ -398,24 +701,41 @@ rules:
     warn: 3
   slug: kognitos-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 15.1
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.67
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 70.8
+    artifact_dirs: 43
+    catalog_earned: 68.3
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 46.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 35.6
-    contract_quality: 60.0
-    developer_ergonomics: 44.6
-    discoverability: 75.8
-    operational_transparency: 18.4
-  previous_composite: 61.0
+    access_clarity: 72.3
+    contract_governance: 28.0
+    contract_quality: 65.3
+    developer_ergonomics: 71.5
+    discoverability: 76.7
+    operational_transparency: 31.0
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,10 +751,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

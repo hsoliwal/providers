@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.7
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Core Aave V3 protocol contracts — Pool, L2 Pool, Wrapped Token Gateway, PoolAddressesProvider, Pool Configurator, Interest Rate Strategy, Access Control Manager, Oracles, aTokens, variable / stable de
@@ -140,13 +150,22 @@ common:
   type: Blog
   url: https://aave.com/blog
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://mcp.aave.com
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://aave.com/docs/mcp
+- group: other
+  href: https://artifacts.apis.io/aave/compliance/aave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aave-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aave/skills
 created: '2026-05-23'
 description: 'Aave is a decentralized, non-custodial liquidity protocol where users supply assets to earn yield and borrow against collateral. The protocol runs on Ethereum and many L2s (Arbitrum, Optimism, Base, Polygon, Avalanche, zkSync, Scroll, Metis) and exposes developer surfaces beyond on-chain contracts: official Aave V3 / V4 TypeScript SDKs, Aave Kit (React + TypeScript + GraphQL), and protocol subgraphs hosted on The Graph for indexed market, reserve, user, and historical data.'
 finops:
@@ -174,43 +193,55 @@ network: true
 overview: 'Aave is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DeFi, Lending, Borrowing, Liquidity, and Protocol.
 
 
-  Aave''s developer surface includes documentation, GitHub presence, engineering blog, and 16 more developer resources.'
+  Aave''s developer surface includes documentation, GitHub presence, engineering blog, and 18 more developer resources.'
 plans:
 - name: Aave Plans Pricing
   plan_count: 1
   slug: aave-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Aave Rate Limits
   slug: aave-rate-limits
 score:
   band: emerging
-  composite: 15.8
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 18.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.2
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 70.0
-    operational_transparency: 26.3
-  previous_composite: 15.8
+    developer_ergonomics: 22.6
+    discoverability: 76.7
+    operational_transparency: 23.8
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 9.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Research-only, demote-only statistical validation for trading signals.
@@ -134,6 +144,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://alphaassay.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/alphaassay-com/terms/alphaassay-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alphaassay-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alphaassay-com/privacy/alphaassay-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphaassay-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alphaassay-com/eligibility/alphaassay-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alphaassay-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphaassay-com/data-license/alphaassay-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alphaassay-com-data-license.yml
 created: '2026-11-01'
 description: AlphaAssay provides statistical validation for trading signals, offering out‑of‑sample testing, over‑fitting checks, and structured verdicts. The platform targets AI agents and traders, delivering certifications, calibration tools, and transparent methodology to ensure signal reliability. It includes a public API, documentation, pricing details, and a trust framework for secure signal verification.
 image: https://alphaassay.com/assets/og.png
@@ -149,31 +179,48 @@ network: true
 overview: 'AlphaAssay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Trading, Artificial Intelligence, and Validation.
 
 
-  AlphaAssay''s developer surface includes changelog, engineering blog, documentation, pricing, getting-started guide, API reference, and 14 more developer resources.'
+  AlphaAssay''s developer surface includes changelog, engineering blog, documentation, pricing, getting-started guide, API reference, and 18 more developer resources.'
 plans:
-- name: Alphaassay Com Plans Pricing
+- name: AlphaAssay Plans Pricing
   plan_count: 3
   slug: alphaassay-com-plans-pricing
-random_paper: 11
+random_paper: 27
 score:
-  band: emerging
-  composite: 21.5
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 20.6
+      score: 23.6
+      weight: 0.15
+    base: 30.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.54
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.4
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 56.7
-    operational_transparency: 7.9
-  previous_composite: 32.2
+    developer_ergonomics: 34.9
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -182,17 +229,18 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/alphaassay-com/alphaassay-com-2026-12-08T192018.png
 security:
 - kind: domain-security
-  name: Alphaassay Com Domain Security
+  name: AlphaAssay Domain Security
   slug: alphaassay-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: alphaassay-com

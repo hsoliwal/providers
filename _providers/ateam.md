@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,29 +17,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/ateam/security/ateam-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ateam-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -68,6 +84,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ateam-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ateam/terms/ateam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ateam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ateam/privacy/ateam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ateam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ateam/eligibility/ateam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ateam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ateam/ai-preferences/ateam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ateam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ateam/data-license/ateam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ateam-data-license.yml
 created: '2026-07-17'
 description: A.Team is an enterprise AI talent network that connects companies with elite, pre-vetted tech builders — senior engineers, product managers, designers, and data scientists — to design, build, and scale AI products and solutions. The platform matches Fortune 500 companies and high-growth startups with dedicated talent and full cross-functional "expert teams," and increasingly delivers packaged AI agent solutions (voice agents, market-data and reporting agents, legal-document and due-diligence agents, municipal-code workflow agents) that integrate into existing tools like Slack, Teams, PowerPoint, and Excel. A.Team operates as a services and talent-marketplace business rather than a self-service developer API provider; it exposes no public API, developer portal, or API documentation. It was surfaced as a portfolio company of Insight Partners and added to the API Evangelist network.
 image: https://www.a.team/images/og-default.webp
@@ -76,51 +117,67 @@ modified: '2026-07-18'
 name: A.Team
 nav: Providers
 network: true
-overview: 'A.Team is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Talent Network, AI Talent, Staffing, and AI Solutions.
+overview: 'A.Team is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Talent Network, AI Talent, Staffing, and AI Agents.
 
 
-  A.Team''s developer surface includes engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 16
+  A.Team''s developer surface includes engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 6.4
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 11.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.33
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 13.2
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 6.4
+  previous_composite: 8.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/ateam/ateam-2026-07-25T201526.png
+security:
+- kind: domain-security
+  name: A.Team Domain Security
+  slug: ateam-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: ateam
 tags:
 - Company
 - Talent Network
 - AI Talent
 - Staffing
-- AI Solutions
 - AI Agents
 - Engineering
 - Consulting

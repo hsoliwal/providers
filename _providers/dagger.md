@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -65,6 +75,14 @@ apis:
   baseurl_source: declared
   description: The Graph QL API from Dagger — 1 operation(s) for graph ql.
   name: Dagger Graph QL API
+  phrasing_intents:
+  - id: postQuery
+    intent: Run a GraphQL query or mutation
+    question: How do I send a GraphQL mutation to the Dagger engine over POST?
+  - id: getQuery
+    intent: Run a GraphQL query via GET
+    question: Can I send a GraphQL query as a GET request with variables in the URL?
+  phrasing_ops: 2
   slug: dagger-graph-ql-api
 artifact_total: 21
 collections:
@@ -194,6 +212,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dagger-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://dagger.io/partners/
 - group: agent
   title: ''
   type: LlmsText
@@ -298,6 +320,35 @@ common:
   title: ''
   type: FAQ
   url: https://docs.dagger.io/faq/
+- group: commercial
+  href: https://artifacts.apis.io/dagger/terms/dagger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dagger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dagger/privacy/dagger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dagger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dagger/eligibility/dagger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dagger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dagger/ai-preferences/dagger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dagger-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dagger/data-license/dagger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dagger-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dagger/skill
 created: '2026-03-26'
 description: Dagger is an open-source programmable CI/CD engine that runs pipelines in containers using a unified, introspectable GraphQL API. Pipelines are written as code in the developer's preferred language (Go, Python, TypeScript, PHP, Java, .NET, Elixir, or Rust) using Dagger SDKs and packaged as Dagger Modules that can be published to the Daggerverse module index. The Dagger Engine exposes Container, Directory, File, Secret, and CacheVolume as first-class GraphQL types backed by a content-addressed store, enabling deterministic builds and aggressive caching. Dagger Cloud provides the hosted control plane for pipeline traces, checks, and module observability. Dagger does not expose a public REST API; clients connect to a per-session Dagger Engine GraphQL endpoint and the optional Dagger Cloud Web UI.
 finops:
@@ -327,13 +378,13 @@ modified: '2026-09-07'
 name: Dagger
 nav: Providers
 network: true
-overview: 'Dagger publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Graph QL API, and 4 more. Tagged areas include Build Automation, BuildKit, CI/CD, Containers, and DAG.
+overview: 'Dagger publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Graph QL API, and 4 more. Tagged areas include Build Automation, Build Kit, CI/CD, Containers, and DAG.
 
 
   The Dagger catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dagger''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, YouTube channel, and 43 more developer resources.'
+  Dagger''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, YouTube channel, and 50 more developer resources.'
 plans:
 - name: Dagger Plans Pricing
   plan_count: 7
@@ -361,26 +412,42 @@ rules:
   slug: dagger-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: base
+      contribution: 1.55
+      facet: open_source
+      score: 73.6
+      weight: 0.1
+    base: 58.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.37
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 45.5
-    contract_quality: 55.0
-    developer_ergonomics: 61.3
+    contract_quality: 61.9
+    developer_ergonomics: 57.6
     discoverability: 71.7
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   open_source:
     applies: true
-    score: 65.0
-  previous_composite: 58.6
+    score: 73.6
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -396,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -425,7 +492,7 @@ skills:
 slug: dagger
 tags:
 - Build Automation
-- BuildKit
+- Build Kit
 - CI/CD
 - Containers
 - DAG

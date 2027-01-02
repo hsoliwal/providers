@@ -19,38 +19,48 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Dtn Agentic Access
-  operation_count: 232
+  name: DTN Agentic Access
+  operation_count: 233
   slug: dtn-agentic-access
-  summary_line: 232 operations · 14 acting
-api_count: 38
+  summary_line: 233 operations · 14 acting
+api_count: 39
 apis:
 - description: DTN Point Forecast API delivers high-quality weather forecasts for specified locations. Provides hourly and daily forecast data for agriculture, aviation, shipping, and utilities use cases. Uses the s
   name: DTN Point Forecast API
@@ -82,6 +92,7 @@ apis:
   slug: dtn-archive-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Atmospheric Soundings
   name: DTN Atmospheric Soundings API
   slug: dtn-atmospheric-soundings-api
@@ -90,11 +101,6 @@ apis:
   description: The Auth API from DTN — 1 operation(s) for auth.
   name: DTN Auth API
   slug: dtn-auth-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
-  description: Returns layers and layer groups.
-  name: DTN Catalog API
-  slug: dtn-catalog-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
   description: The Codes API from DTN — 3 operation(s) for codes.
@@ -137,11 +143,6 @@ apis:
   slug: dtn-dtn-tropical-cyclone-api-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
-  description: The the Agency Bulletin API (ABA) is designed around two major endpoints, each offering unique functionalities tailored to your diverse weather bulletin data needs. Whether you require forecast and hi
-  name: DTN Endpoints API
-  slug: dtn-endpoints-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
   description: The Event Geojson API from DTN — 1 operation(s) for event geojson.
   name: DTN Event Geojson API
   slug: dtn-event-geojson-api
@@ -152,6 +153,7 @@ apis:
   slug: dtn-event-predictions-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Excessive Rainfall Outlook
   name: DTN Excessive Rainfall Outlook API
   slug: dtn-excessive-rainfall-outlook-api
@@ -177,16 +179,6 @@ apis:
   slug: dtn-get-eei-forecast-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
-  description: Utility endpoints used by K8s
-  name: DTN Health API
-  slug: dtn-health-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
-  description: The Health Check API from DTN — 1 operation(s) for health check.
-  name: DTN Health Check API
-  slug: dtn-health-check-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
   description: The History API from DTN — 4 operation(s) for history.
   name: DTN History API
   slug: dtn-history-api
@@ -210,11 +202,6 @@ apis:
   description: Allows generation of custom tailored map images
   name: DTN Image API
   slug: dtn-image-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
-  description: The Information API from DTN — 5 operation(s) for information.
-  name: DTN Information API
-  slug: dtn-information-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
   description: On demand JetStreamAxis via API
@@ -302,11 +289,6 @@ apis:
   slug: dtn-order-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
-  description: The Orders API from DTN — 3 operation(s) for orders.
-  name: DTN Orders API
-  slug: dtn-orders-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
   description: Convective and Fire Outlooks
   name: DTN Outlooks API
   slug: dtn-outlooks-api
@@ -320,11 +302,6 @@ apis:
   description: The PADD Daily API from DTN — 1 operation(s) for padd daily.
   name: DTN PADD Daily API
   slug: dtn-padd-daily-api
-- baseURL: https://weather.api.dtn.com
-  baseurl_source: declared
-  description: This API offers climatological data for any numerical month and day, including leap day (February 29). It’s possible to aggregate certain parameters over multiple days. To request an aggregation, just
-  name: DTN Parameters API
-  slug: dtn-parameters-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
   description: Pavement condition data endpoints
@@ -545,7 +522,42 @@ apis:
   description: Endpoints for the api/catalog resources
   name: DTN APIs API
   slug: dtn-apis-api
-artifact_total: 151
+- baseURL: https://point-forecast.weather.mg
+  baseurl_source: declared
+  description: Returns layers and layer groups.
+  name: DTN Catalog API
+  slug: dtn-catalog-api
+- baseURL: https://wxbulletin.api.dtn.com
+  baseurl_source: declared
+  description: The the Agency Bulletin API (ABA) is designed around two major endpoints, each offering unique functionalities tailored to your diverse weather bulletin data needs. Whether you require forecast and hi
+  name: DTN Endpoints API
+  slug: dtn-endpoints-api
+- baseURL: https://aviation.api.dtn.com
+  baseurl_source: declared
+  description: Utility endpoints used by K8s
+  name: DTN Health API
+  slug: dtn-health-api
+- baseURL: https://eei.dtn.com
+  baseurl_source: declared
+  description: The Health Check API from DTN — 1 operation(s) for health check.
+  name: DTN Health Check API
+  slug: dtn-health-check-api
+- baseURL: https://pxweb.dtn.com
+  baseurl_source: declared
+  description: The Information API from DTN — 5 operation(s) for information.
+  name: DTN Information API
+  slug: dtn-information-api
+- baseURL: https://digitalcommerce-integrations.dtn.com
+  baseurl_source: declared
+  description: The Orders API from DTN — 3 operation(s) for orders.
+  name: DTN Orders API
+  slug: dtn-orders-api
+- baseURL: https://climatology.api.dtn.com
+  baseurl_source: declared
+  description: This API offers climatological data for any numerical month and day, including leap day (February 29). It’s possible to aggregate certain parameters over multiple days. To request an aggregation, just
+  name: DTN Parameters API
+  slug: dtn-parameters-api
+artifact_total: 221
 asyncapis:
 - description: Faithful AsyncAPI rendering of DTN's Agency Bulletin WebSocket API, which streams global weather agency bulletins in real time over a WebSocket upgrade (HTTP 101). Derived from the provider's publishe
   name: DTN Agency Bulletin WebSocket API (event surface)
@@ -666,6 +678,53 @@ collections:
   name: DTN Winds Aloft API
   slug: open-dtn-windsaloft-api
 common:
+- group: design
+  href: https://artifacts.apis.io/dtn/rules/dtn-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dtn-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dtn/rules/dtn-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dtn-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dtn/json-ld/dtn-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dtn-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dtn/vocabulary/dtn-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dtn-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/hosts/dtn-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dtn-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dtn/integrations/dtn-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dtn-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/vendors/dtn-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dtn-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://tims.dtn.com/Security/Accounts/Login
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.dtn.com/resources/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.dtn.com/about-us/leadership/
 - group: commercial
   href: https://artifacts.apis.io/dtn/plans/dtn-plans-pricing.yml
   title: ''
@@ -683,7 +742,7 @@ common:
   url: finops/dtn-finops.yml
 - group: other
   href: https://artifacts.apis.io/dtn/capabilities/dtn-capability-edges.yml
-  title: ''
+  title: DTN Business Capability Map
   type: CapabilityMap
   url: capabilities/dtn-capability-edges.yml
 - group: build
@@ -809,12 +868,12 @@ common:
   url: well-known/dtn-well-known.yml
 - group: docs
   href: https://artifacts.apis.io/dtn/asyncapi/dtn-lightning-stream-asyncapi.yml
-  title: ''
+  title: DTN Lightning Stream (generated from published OpenAPI)
   type: AsyncAPI
   url: asyncapi/dtn-lightning-stream-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/dtn/asyncapi/dtn-agency-bulletin-websocket-asyncapi.yml
-  title: ''
+  title: DTN Agency Bulletin WebSocket (generated from published OpenAPI)
   type: AsyncAPI
   url: asyncapi/dtn-agency-bulletin-websocket-asyncapi.yml
 - group: other
@@ -844,18 +903,245 @@ common:
   title: ''
   type: APIReference
   url: https://devportal.dtn.com/catalog
+- group: commercial
+  href: https://artifacts.apis.io/dtn/terms/dtn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dtn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/privacy/dtn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dtn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/eligibility/dtn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dtn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dtn/data-license/dtn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dtn-data-license.yml
 created: '2026-05-01'
 description: DTN is an operational intelligence company delivering weather, agriculture, energy, and commodity market data through a catalog of 36 published APIs on its developer portal. Coverage spans current conditions, point and probabilistic forecasts, 30-year station observation history, lightning, radar and map tiles, tropical cyclones, marine weather, aviation weather (METARs, TAFs, NOTAMs, PIREPs, SIGMETs, flight hazards), soil conditions, renewables production forecasting, refined fuels, and Prophet X commodity market data. All APIs authenticate with OAuth2 client credentials via the DTN Auth and Identity Service, publish OpenAPI specs and Postman collections, and stream real-time data over WebSocket and HTTP streaming surfaces.
 finops:
 - has_sources: true
   method: generated
-  name: Dtn Finops
+  name: DTN Finops
   primary_unit: ''
   service_category: Weather & Industry Data
   slug: dtn-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dtn.png
 json_schemas:
+- name: APIs grouped by category
+  property_count: 0
+  slug: dtn-api-list-grouped-by-cat
+- name: APIs
+  property_count: 0
+  slug: dtn-api-list
+- name: Schema for an API
+  property_count: 12
+  slug: dtn-api
+- name: Schema for an API specs version
+  property_count: 9
+  slug: dtn-api-version
+- name: Catalog
+  property_count: 0
+  slug: dtn-catalog
+- name: County
+  property_count: 3
+  slug: dtn-county
+- name: Crop
+  property_count: 2
+  slug: dtn-crop
+- name: CurrentConditionsResponse
+  property_count: 4
+  slug: dtn-current-conditions-response
+- name: DailyCoverages
+  property_count: 0
+  slug: dtn-daily-coverages
+- name: DailyForecastResponse
+  property_count: 3
+  slug: dtn-daily-forecast-response
+- name: DailyHistory
+  property_count: 12
+  slug: dtn-daily-history
+- name: DailyPADDs
+  property_count: 0
+  slug: dtn-daily-padds
+- name: DailyRacks
+  property_count: 0
+  slug: dtn-daily-racks
+- name: DirectionsResponse
+  property_count: 2
+  slug: dtn-directions-response
+- name: eventFeatureCollection
+  property_count: 2
+  slug: dtn-event-feature-collection
+- name: FeatureCollectionRoute
+  property_count: 2
+  slug: dtn-feature-collection-route
+- name: featureCollection
+  property_count: 2
+  slug: dtn-feature-collection
+- name: fips
+  property_count: 8
+  slug: dtn-fips
+- name: ForwardCurve
+  property_count: 8
+  slug: dtn-forward-curve
+- name: GeoJsonAlertResponse
+  property_count: 3
+  slug: dtn-geo-json-alert-response
+- name: HourlyForecastResponse
+  property_count: 4
+  slug: dtn-hourly-forecast-response
+- name: hourlyPrediction
+  property_count: 7
+  slug: dtn-hourly-prediction
+- name: HoursSymbol
+  property_count: 2
+  slug: dtn-hours-symbol
+- name: LandCrop
+  property_count: 6
+  slug: dtn-land-crop
+- name: LandSearchResult
+  property_count: 7
+  slug: dtn-land-search-result
+- name: LineStringRoute
+  property_count: 2
+  slug: dtn-line-string-route
+- name: LogisticsResponse
+  property_count: 2
+  slug: dtn-logistics-response
+- name: Meta
+  property_count: 7
+  slug: dtn-meta
+- name: MetadataDTNResponse
+  property_count: 2
+  slug: dtn-metadata-dtnresponse
+- name: MetadataResponse
+  property_count: 2
+  slug: dtn-metadata-response
+- name: MinuteHistory
+  property_count: 6
+  slug: dtn-minute-history
+- name: ObsDataRespModel
+  property_count: 3
+  slug: dtn-obs-data-resp-model
+- name: ObservationsResponse
+  property_count: 1
+  slug: dtn-observations-response
+- name: OptionSeries
+  property_count: 3
+  slug: dtn-option-series
+- name: Pagination
+  property_count: 2
+  slug: dtn-pagination
+- name: Parameter
+  property_count: 7
+  slug: dtn-parameter
+- name: ParametersListResp
+  property_count: 8
+  slug: dtn-parameters-list-resp
+- name: PavementConditionsResponse
+  property_count: 2
+  slug: dtn-pavement-conditions-response
+- name: polygon
+  property_count: 2
+  slug: dtn-polygon
+- name: Portfolio
+  property_count: 5
+  slug: dtn-portfolio
+- name: PrecipitationForecastResponse
+  property_count: 3
+  slug: dtn-precipitation-forecast-response
+- name: prediction
+  property_count: 6
+  slug: dtn-prediction
+- name: PricingRulePut
+  property_count: 6
+  slug: dtn-pricing-rule-put
+- name: PricingRule
+  property_count: 7
+  slug: dtn-pricing-rule
+- name: ProducerDetail
+  property_count: 12
+  slug: dtn-producer-detail
+- name: Producer
+  property_count: 18
+  slug: dtn-producer
+- name: Quote
+  property_count: 303
+  slug: dtn-quote
+- name: RequestToken
+  property_count: 4
+  slug: dtn-request-token
+- name: RouteConditionsResponse
+  property_count: 3
+  slug: dtn-route-conditions-response
+- name: RouteLogisticsResponse
+  property_count: 3
+  slug: dtn-route-logistics-response
+- name: Segment
+  property_count: 5
+  slug: dtn-segment
+- name: SetupBuyerRequestFailedItem
+  property_count: 2
+  slug: dtn-setup-buyer-request-failed-item
+- name: SetupBuyerRequest
+  property_count: 11
+  slug: dtn-setup-buyer-request
+- name: SetupBuyerRequestSuccessfulItem
+  property_count: 3
+  slug: dtn-setup-buyer-request-successful-item
+- name: similarStorms
+  property_count: 10
+  slug: dtn-similar-storms
+- name: State
+  property_count: 2
+  slug: dtn-state
+- name: StationList
+  property_count: 2
+  slug: dtn-station-list
+- name: StnDataRespModel
+  property_count: 3
+  slug: dtn-stn-data-resp-model
+- name: SunMoon
+  property_count: 3
+  slug: dtn-sun-moon
+- name: SupplierTerminalMonthlyCounts
+  property_count: 0
+  slug: dtn-supplier-terminal-monthly-counts
+- name: SymbolSearchSymbol
+  property_count: 3
+  slug: dtn-symbol-search-symbol
+- name: TerminalUpdate
+  property_count: 3
+  slug: dtn-terminal-update
+- name: TickHistory
+  property_count: 6
+  slug: dtn-tick-history
+- name: Token
+  property_count: 2
+  slug: dtn-token
+- name: TropicalResponse
+  property_count: 3
+  slug: dtn-tropical-response
+- name: VesselSubscriptionRequest
+  property_count: 2
+  slug: dtn-vessel-subscription-request
+- name: VesselSubscriptionResponse
+  property_count: 3
+  slug: dtn-vessel-subscription-response
+- name: weatherEventPredictions
+  property_count: 7
+  slug: dtn-weather-event-predictions
+- name: weatherEvent
+  property_count: 8
+  slug: dtn-weather-event
 - name: DTN Weather Observation
   property_count: 15
   slug: dtn-weather-observation
@@ -869,21 +1155,21 @@ modified: '2026-09-16'
 name: DTN
 nav: Providers
 network: true
-overview: 'DTN publishes 99 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agency API, Alerts API, and 96 more. Tagged areas include Weather, Agriculture, Energy, Market Data, and Aviation.
+overview: 'DTN publishes 39 API contracts, indexed on the [APIs.io](https://apis.io/) network as 99 APIs, including Account API, Agency API, Alerts API, and 96 more. Tagged areas include Weather, Agriculture, Energy, Market Data, and Aviation.
 
 
-  The DTN catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The DTN catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  DTN''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, sandbox, and 32 more developer resources.'
+  DTN''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, sandbox, and 46 more developer resources.'
 plans:
-- name: Dtn Plans Pricing
+- name: DTN Plans Pricing
   plan_count: 2
   slug: dtn-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Dtn Rate Limits
+  name: DTN Rate Limits
   slug: dtn-rate-limits
 rules:
 - authorship: generated
@@ -897,37 +1183,66 @@ rules:
     info: 2
     warn: 4
   slug: dtn-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: DTN API Rules
+  rule_count: 62
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 6
+    warn: 25
+  slug: dtn-rules
 scopes:
-- name: Dtn Scopes
+- name: DTN Scopes
   scope_count: 1
   slug: dtn-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 13.2
+      score: 29.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.06
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 55.3
+    artifact_dirs: 45
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.8
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 26.3
-    contract_governance: 14.4
-    contract_quality: 60.5
-    developer_ergonomics: 68.5
-    discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 50.9
+    access_clarity: 34.0
+    contract_governance: 35.6
+    contract_quality: 65.5
+    developer_ergonomics: 66.9
+    discoverability: 82.1
+    operational_transparency: 33.3
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 96.9
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 1.0
       total: 98
     mcp: derived
     skills: derived
@@ -936,9 +1251,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -946,18 +1261,18 @@ score:
 screenshot: https://apis.io/screenshots/dtn/dtn-2026-06-20T180300.png
 security:
 - kind: authentication
-  name: Dtn Authentication
+  name: DTN Authentication
   slug: dtn-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Dtn Domain Security
+  name: DTN Domain Security
   slug: dtn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Get current conditions and forecast weather from DTN
+- name: get-current-conditions-and-forecast-weather-from-dtn
   slug: dtn-current-and-forecast-weather
-- name: Pull historical station observations from DTN
+- name: pull-historical-station-observations-from-dtn
   slug: dtn-historical-station-observations
 - name: Query commodity quotes and price history from DTN Market Data
   slug: dtn-market-data-quotes-and-history

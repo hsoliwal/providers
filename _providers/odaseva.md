@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 6
 common:
@@ -146,6 +156,11 @@ common:
   title: ''
   type: Login
   url: https://platform.odaseva.com/CBR
+- group: other
+  href: https://artifacts.apis.io/odaseva/compliance/odaseva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/odaseva-compliance.yml
 coverage:
   checked: '2026-08-17'
   detail: Odaseva ships a real, versioned Platform API — the first-party odaseva-cli binary is a REST client for it and exposes an --apiVersion selector — but every path on its host api.odaseva.com answers a Salesforce My Domain 401 login challenge, and the reference that would describe it lives only in the customer knowledge base behind platform.odaseva.com/CBR; there is no developer subdomain at all (docs., developer., api-docs. and ten other candidates are NXDOMAIN) and the 376-URL sitemap contains no API, developer or documentation URL.
@@ -174,7 +189,7 @@ network: true
 overview: 'Odaseva is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure Saas, Salesforce, Data Protection, and Backup.
 
 
-  Odaseva''s developer surface includes engineering blog, support, CLI, and 20 more developer resources.'
+  Odaseva''s developer surface includes engineering blog, support, CLI, and 21 more developer resources.'
 plans:
 - name: Odaseva Plans Pricing
   plan_count: 0
@@ -186,23 +201,34 @@ rate_limits:
   slug: odaseva-rate-limits
 score:
   band: emerging
-  composite: 25.3
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    base: 22.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 16.3
     discoverability: 48.2
-    operational_transparency: 28.9
-  previous_composite: 25.3
+    operational_transparency: 28.6
+  previous_composite: 26.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -211,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

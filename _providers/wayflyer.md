@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.wayflyer.com/financing/
@@ -280,6 +290,31 @@ common:
   title: ''
   type: PartnerProgram
   url: https://wayflyer.com/hosted-capital
+- group: commercial
+  href: https://artifacts.apis.io/wayflyer/terms/wayflyer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wayflyer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wayflyer/privacy/wayflyer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wayflyer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wayflyer/compliance/wayflyer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wayflyer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wayflyer/eligibility/wayflyer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wayflyer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wayflyer/data-license/wayflyer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wayflyer-data-license.yml
 created: '2026-07-17'
 description: Wayflyer provides revenue-based financing and growth capital for e-commerce businesses, and exposes its funding products to software platforms through the Hosted Capital / Embedded Finance API. Partners upload anonymized merchant revenue data to generate personalised indicative offers, render a Wayflyer CTA banner in their own UI, and run the full funding application as an embedded (v5) or hosted (v4 legacy) journey — with JavaScript UI and headless SDKs on npm, a production-parity sandbox with application-state simulation, and OpenAPI 3.1 contracts published on a Kong Konnect developer portal at docs.wayflyer.com.
 finops:
@@ -296,18 +331,18 @@ modified: '2026-07-21'
 name: Wayflyer
 nav: Providers
 network: true
-overview: 'Wayflyer publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Company Details API, Company Search API, and 8 more. Tagged areas include Company, E-Commerce, Fintech, Embedded Finance, and Lending.
+overview: 'Wayflyer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Company Details API, Company Search API, and 8 more. Tagged areas include Company, E-Commerce, Fintech, Embedded Finance, and Lending.
 
 
   The Wayflyer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wayflyer''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 25 more developer resources.'
+  Wayflyer''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Wayflyer Plans Pricing
   plan_count: 0
   slug: wayflyer-plans-pricing
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -323,23 +358,40 @@ rules:
   slug: wayflyer-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 49.5
-    developer_ergonomics: 73.2
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 49.1
+    contract_quality: 56.2
+    developer_ergonomics: 71.5
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 49.7
   provenance:
     conformance: derived
     contracts:
@@ -354,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,100 +15,227 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.6
-  scored_at: '2026-11-06'
+  score: 69.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 25
+- acting_count: 12
   human_in_the_loop: 0
   name: Arcmira Agentic Access
-  operation_count: 69
+  operation_count: 35
   slug: arcmira-agentic-access
-  summary_line: 69 operations · 25 acting
+  summary_line: 35 operations · 12 acting
 api_count: 2
 apis:
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Channels API from Arcmira — 2 operation(s) for channels.
   name: Arcmira Channels API
+  phrasing_intents:
+  - id: get_channel_coverage
+    intent: See what a channel's index holds
+    question: How many videos of a channel are searchable, and when was the newest one indexed?
+  - id: list_channel_videos
+    intent: List a channel's newest indexed videos
+    question: What is the latest episode of a show that is indexed?
+  phrasing_ops: 2
   slug: arcmira-channels-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Entities API from Arcmira — 3 operation(s) for entities.
   name: Arcmira Entities API
+  phrasing_intents:
+  - id: resolve_entity
+    intent: Resolve a name to an entity id
+    question: How do I turn a company name into an entity id before filtering?
+  - id: get_entity
+    intent: Get canonical metadata for an entity
+    question: What does a brand's profile look like in the entity metadata?
+  - id: get_entity_momentum
+    intent: Get an entity's spoken-web heat
+    question: Is a brand mentioned more or less than last period?
+  phrasing_ops: 3
   slug: arcmira-entities-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Feedback API from Arcmira — 2 operation(s) for feedback.
   name: Arcmira Feedback API
+  phrasing_intents:
+  - id: submit_feedback
+    intent: Report a wrong result or request sources
+    question: How do I tell Arcmira a search result was wrong?
+  - id: get_feedback
+    intent: Check a feedback submission's review status
+    question: Has my feedback been reviewed yet?
+  phrasing_ops: 2
   slug: arcmira-feedback-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Mentions API from Arcmira — 2 operation(s) for mentions.
   name: Arcmira Mentions API
+  phrasing_intents:
+  - id: list_mentions
+    intent: Search where an entity is mentioned
+    question: Where is a person or brand mentioned across indexed videos and podcasts?
+  - id: count_mentions
+    intent: Count how often channels mention entities
+    question: Which channels mention a given brand most often?
+  phrasing_ops: 2
   slug: arcmira-mentions-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Meta API from Arcmira — 6 operation(s) for meta.
   name: Arcmira Meta API
+  phrasing_intents:
+  - id: get_health
+    intent: Check the API is up
+    question: Is the Arcmira API up right now?
+  - id: get_openapi_document
+    intent: Get the OpenAPI document
+    question: Where can I download the OpenAPI document for the transcript API?
+  - id: get_me
+    intent: See who my API key belongs to
+    question: Which account and role does my current API key belong to?
+  - id: update_my_settings
+    intent: Set account-wide transcript defaults
+    question: How do I change the default transcript settings for my whole account?
+  - id: create_signup
+    intent: Start a new account signup
+    question: How do I sign up for a new Arcmira account without a login?
+  - id: verify_signup
+    intent: Complete a signup with a verification code
+    question: How do I turn a verification code into an account key?
+  phrasing_ops: 6
   slug: arcmira-meta-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Monitors API from Arcmira — 7 operation(s) for monitors.
   name: Arcmira Monitors API
+  phrasing_intents:
+  - id: list_monitors
+    intent: List monitors and their alerts
+    question: Which monitors exist on my account and how many alerts have they had this month?
+  - id: create_monitor
+    intent: Create a monitor
+    question: How do I set up a monitor that sends alerts to a webhook URL?
+  - id: update_monitor
+    intent: Update a monitor's settings
+    question: How do I pause a monitor without deleting it?
+  - id: delete_monitor
+    intent: Delete a monitor and its trackers
+    question: How do I delete a monitor and all the trackers inside it?
+  - id: rotate_monitor_webhook_secret
+    intent: Rotate a monitor's webhook signing secret
+    question: How do I rotate the webhook signing secret for a monitor?
+  - id: list_monitor_trackers
+    intent: List the trackers in a monitor
+    question: Which trackers are attached to a monitor?
+  - id: add_monitor_trackers
+    intent: Move existing trackers into a monitor
+    question: How do I move trackers I already own into a monitor?
+  - id: list_monitor_alerts
+    intent: List recent alerts from a monitor
+    question: What alerts has a monitor fired recently?
+  phrasing_ops: 10
   slug: arcmira-monitors-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Recommendations API from Arcmira — 2 operation(s) for recommendations.
   name: Arcmira Recommendations API
+  phrasing_intents:
+  - id: list_recommendations
+    intent: Search commercial mentions across media
+    question: How do I find every sponsored mention of a company in a video?
+  - id: list_channel_sponsors
+    intent: List recurring sponsors of a channel
+    question: Which brands sponsor a channel most often?
+  phrasing_ops: 2
   slug: arcmira-recommendations-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Search API from Arcmira — 1 operation(s) for search.
   name: Arcmira Search API
+  phrasing_intents:
+  - id: search
+    intent: Search spoken passages about a topic
+    question: How do I find every time a brand was mentioned in a podcast?
+  phrasing_ops: 1
   slug: arcmira-search-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Trackers API from Arcmira — 3 operation(s) for trackers.
   name: Arcmira Trackers API
+  phrasing_intents:
+  - id: list_trackers
+    intent: List trackers
+    question: Which entities am I currently tracking?
+  - id: update_tracker
+    intent: Update a tracker
+    question: Can I pause a tracker without deleting it?
+  - id: delete_tracker
+    intent: Delete a tracker
+    question: Can I permanently remove a tracker?
+  - id: list_tracker_alerts
+    intent: List recent alerts for a tracker
+    question: What alerts has a tracker fired recently?
+  phrasing_ops: 4
   slug: arcmira-trackers-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Transcriptions API from Arcmira — 1 operation(s) for transcriptions.
   name: Arcmira Transcriptions API
+  phrasing_intents:
+  - id: list_transcriptions
+    intent: List my transcription requests
+    question: Which videos have I requested transcripts for?
+  phrasing_ops: 1
   slug: arcmira-transcriptions-api
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
   description: The Transcripts API from Arcmira — 2 operation(s) for transcripts.
   name: Arcmira Transcripts API
+  phrasing_intents:
+  - id: get_transcript
+    intent: Read a video's transcript
+    question: How do I get the full transcript of a YouTube video?
+  - id: quote_transcription
+    intent: Quote the cost of a Premium transcript
+    question: How many credits would a full Premium transcript of this video use?
+  phrasing_ops: 2
   slug: arcmira-transcripts-api
-- baseURL: https://api.arcmira.com
-  baseurl_source: declared
-  description: The Channels API from Arcmira — 2 operation(s) for channels.
-  name: Arcmira Channels API
-  slug: arcmira-channels-api
-artifact_total: 34
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/arcmira/agentic-access/arcmira-agentic-access.yml
@@ -132,7 +259,7 @@ common:
   url: integrations/arcmira-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/arcmira/capabilities/arcmira-capability-edges.yml
-  title: ''
+  title: Arcmira Business Capability Map
   type: CapabilityMap
   url: capabilities/arcmira-capability-edges.yml
 - group: commercial
@@ -285,7 +412,7 @@ common:
   type: MCPServer
   url: mcp/arcmira-mcp.yml
 - group: agent
-  title: ''
+  title: 'Arcmira: YouTube Transcript Search (remote MCP, OAuth or account bearer key)'
   type: MCPServer
   url: https://mcp.arcmira.com/mcp
 - group: agent
@@ -297,7 +424,7 @@ common:
   type: OAuthProtectedResource
   url: https://mcp.arcmira.com/.well-known/oauth-protected-resource
 - group: agent
-  title: ''
+  title: Arcmira documentation MCP server (public)
   type: MCPServer
   url: https://arcmira.com/docs/mcp
 - group: agent
@@ -306,43 +433,150 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: Usage and billing (credits, on-demand budget, rate limits)
   type: Documentation
   url: https://arcmira.com/docs/usage-and-billing
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://api.arcmira.com/v1/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/arcmira/terms/arcmira-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arcmira-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arcmira/privacy/arcmira-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arcmira-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arcmira/eligibility/arcmira-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arcmira-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arcmira/ai-preferences/arcmira-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arcmira-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcmira/data-license/arcmira-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arcmira-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/arcmira/mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/arcmira/hermes-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/arcmira/arcmira
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://arcmira.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://arcmira.com/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.arcmira.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.arcmira.com/.well-known/skills/index.json
 created: '2026-10-03'
 description: Arcmira provides AI-powered search of YouTube transcript data, enabling developers to retrieve timestamped passages, speaker mentions, sponsors, and ad reads. Their platform offers JavaScript and Python SDKs, a CLI, and an OAuth-enabled remote MCP for integrating spoken web insights into applications. The service includes monitoring capabilities and commercial intelligence features, targeting developers building conversational AI and analytics tools.
 finops:
 - has_sources: true
   method: derived
   name: Arcmira Finops
-  primary_unit: credit
+  primary_unit: ''
   service_category: ''
   slug: arcmira-finops
-  template: false
+  template: true
 image: https://arcmira.com/arcmira-cover.png?v=20261002
 json_schemas:
+- name: AlertListResponse
+  property_count: 3
+  slug: arcmira-alert-list-response
+- name: ChannelCoverageResponse
+  property_count: 2
+  slug: arcmira-channel-coverage-response
 - name: ChannelSponsorsResponse
   property_count: 4
   slug: arcmira-channel-sponsors-response
+- name: ChannelVideosResponse
+  property_count: 12
+  slug: arcmira-channel-videos-response
 - name: EntityMomentumResponse
   property_count: 9
   slug: arcmira-entity-momentum-response
+- name: FeedbackReadbackResponse
+  property_count: 7
+  slug: arcmira-feedback-readback-response
+- name: FeedbackResponse
+  property_count: 8
+  slug: arcmira-feedback-response
 - name: MeResponse
   property_count: 12
   slug: arcmira-me-response
 - name: MentionCountsResponse
   property_count: 10
   slug: arcmira-mention-counts-response
+- name: MergeSuggestionChange
+  property_count: 5
+  slug: arcmira-merge-suggestion-change
+- name: MessageResponse
+  property_count: 1
+  slug: arcmira-message-response
+- name: MissedAlertChange
+  property_count: 3
+  slug: arcmira-missed-alert-change
+- name: MonitorListResponse
+  property_count: 1
+  slug: arcmira-monitor-list-response
+- name: MonitorMutationResponse
+  property_count: 2
+  slug: arcmira-monitor-mutation-response
+- name: MonitorTrackersResponse
+  property_count: 2
+  slug: arcmira-monitor-trackers-response
+- name: SlackIntegrationListResponse
+  property_count: 1
+  slug: arcmira-slack-integration-list-response
+- name: TrackerListResponse
+  property_count: 2
+  slug: arcmira-tracker-list-response
+- name: TrackerMutationResponse
+  property_count: 2
+  slug: arcmira-tracker-mutation-response
 - name: TranscriptResponse
   property_count: 16
   slug: arcmira-transcript-response
 - name: TranscriptSearchResponse
   property_count: 13
   slug: arcmira-transcript-search-response
+- name: TranscriptionListResponse
+  property_count: 3
+  slug: arcmira-transcription-list-response
+- name: WebhookSecretRotateResponse
+  property_count: 3
+  slug: arcmira-webhook-secret-rotate-response
+- name: WrongClassificationChange
+  property_count: 1
+  slug: arcmira-wrong-classification-change
+- name: WrongEntityChange
+  property_count: 3
+  slug: arcmira-wrong-entity-change
 jsonld:
 - class_count: 68
   name: Arcmira Context
@@ -350,7 +584,7 @@ jsonld:
   slug: arcmira-context
 layout: provider
 mcp_servers:
-- description: 'Arcmira runs two remote MCP servers. The research server "Arcmira: YouTube Transcript Search" (io.github.arcmira/arcmira, version 0.10.4) is at https://mcp.arcmira.com/mcp over Streamable HTTP and req'
+- description: 'Arcmira runs two remote MCP servers. The research server "Arcmira: YouTube Transcript Search" (io.github.arcmira/arcmira, version 0.10.14) is at https://mcp.arcmira.com/mcp over Streamable HTTP and re'
   name: Arcmira MCP Server
   slug: io-github-arcmira-arcmira
 - description: ''
@@ -360,19 +594,19 @@ modified: '2026-10-05'
 name: Arcmira
 nav: Providers
 network: true
-overview: 'Arcmira publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Entities API, Feedback API, and 9 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
+overview: 'Arcmira publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Channels API, Entities API, Feedback API, and 8 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
 
 
   The Arcmira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arcmira''s developer surface includes CLI, changelog, authentication, pricing, getting-started guide, API reference, documentation, and 37 more developer resources.'
+  Arcmira''s developer surface includes CLI, changelog, authentication, pricing, getting-started guide, API reference, documentation, and 49 more developer resources.'
 plans:
 - name: Arcmira Plans Pricing
   plan_count: 4
   slug: arcmira-plans-pricing
 - name: Arcmira Price Estimates
-  plan_count: 0
+  plan_count: 1
   slug: arcmira-price-estimates
 random_paper: 15
 rules:
@@ -389,24 +623,41 @@ rules:
     warn: 3
   slug: arcmira-rules
 score:
-  band: strong
-  composite: 57.2
+  band: exemplar
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 64.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.58
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 77.8
+    artifact_dirs: 41
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.2
   facets:
-    access_clarity: 61.8
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 76.2
-    developer_ergonomics: 52.4
-    discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 65.9
+    contract_quality: 86.2
+    developer_ergonomics: 72.1
+    discoverability: 85.0
+    operational_transparency: 19.0
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,10 +673,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -86,7 +96,7 @@ apis:
   description: Providers are Crossplane packages that install controllers and CRDs for managing resources on a specific infrastructure platform such as AWS, GCP, or Azure.
   name: Crossplane Providers API
   slug: crossplane-providers-api
-artifact_total: 34
+artifact_total: 39
 collections:
 - collection_type: postman
   name: Crossplane Kubernetes CompositeResourceDefinitions API
@@ -134,6 +144,71 @@ collections:
   name: Crossplane Kubernetes CompositeResourceDefinitions Providers API
   slug: open-crossplane-providers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/crossplane/rules/crossplane-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/crossplane-rules.yml
+- group: design
+  href: https://artifacts.apis.io/crossplane/rules/crossplane-kubernetes-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/crossplane-kubernetes-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/crossplane/rules/crossplane-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/crossplane-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/crossplane/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/crossplane/data-model/crossplane-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/crossplane-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/crossplane/cli/crossplane-cli.yml
+  title: ''
+  type: CLI
+  url: cli/crossplane-cli.yml
+- group: design
+  href: https://artifacts.apis.io/crossplane/errors/crossplane-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/crossplane-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/crossplane/conformance/crossplane-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/crossplane-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/crossplane/hosts/crossplane-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/crossplane-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/crossplane/integrations/crossplane-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/crossplane-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/crossplane/vendors/crossplane-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/crossplane-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/crossplane/packages/crossplane-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/crossplane-packages.yml
+- group: build
+  href: https://artifacts.apis.io/crossplane/packages/crossplane-packages.yml
+  title: ''
+  type: Packages
+  url: packages/crossplane-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/crossplane/plans/crossplane-plans-pricing.yml
   title: ''
@@ -151,7 +226,7 @@ common:
   url: finops/crossplane-finops.yml
 - group: other
   href: https://artifacts.apis.io/crossplane/capabilities/crossplane-capability-edges.yml
-  title: ''
+  title: Crossplane Business Capability Map
   type: CapabilityMap
   url: capabilities/crossplane-capability-edges.yml
 - group: operate
@@ -266,6 +341,24 @@ common:
   title: ''
   type: CNCF
   url: https://www.cncf.io/projects/crossplane/
+- group: commercial
+  href: https://artifacts.apis.io/crossplane/terms/crossplane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossplane-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossplane/data-license/crossplane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossplane-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation is served as a JavaScript-rendered site with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.crossplane.io/latest/api/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-01'
 description: Crossplane is a graduated CNCF open-source Kubernetes add-on that transforms a cluster into a universal control plane for cloud infrastructure, services, and applications. Crossplane introduces custom resources including CompositeResourceDefinitions (XRDs), Compositions, Claims, Providers, ProviderConfigs, Configurations, Functions, and EnvironmentConfigs, allowing platform teams to author self-service platform APIs that compose managed resources across AWS, GCP, Azure, and other providers using Kubernetes-style declarative configuration.
 finops:
@@ -297,13 +390,13 @@ modified: '2026-05-19'
 name: Crossplane
 nav: Providers
 network: true
-overview: 'Crossplane publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CompositeResourceDefinitions API, Compositions API, Configurations API, and 4 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, COMPOSITION, and Control Plane.
+overview: 'Crossplane publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CompositeResourceDefinitions API, Compositions API, Configurations API, and 4 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, COMPOSITION, and Control Plane.
 
 
-  The Crossplane catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Crossplane catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Crossplane''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, and 25 more developer resources.'
+  Crossplane''s developer surface includes CLI, authentication, documentation, getting-started guide, engineering blog, changelog, and 39 more developer resources.'
 plans:
 - name: Crossplane Plans Pricing
   plan_count: 3
@@ -337,43 +430,80 @@ rules:
     info: 0
     warn: 2
   slug: crossplane-kubernetes-api-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Crossplane API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: crossplane-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: base
+      contribution: 4.75
+      facet: open_source
+      score: 96.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 38
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 66.7
-    developer_ergonomics: 36.9
+    access_clarity: 12.8
+    contract_governance: 31.8
+    contract_quality: 74.6
+    developer_ergonomics: 60.9
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 45.8
+    score: 96.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -388,6 +518,16 @@ security:
   name: Crossplane Domain Security
   slug: crossplane-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: crossplane-create-composite-resource-definition
+  slug: crossplane-create-composite-resource-definition
+- name: crossplane-deploymentruntimeconfig-create
+  slug: crossplane-deploymentruntimeconfig-create
+- name: crossplane-install-function
+  slug: crossplane-install-function
+- name: crossplane-install-provider
+  slug: crossplane-install-provider
 slug: crossplane
 tags:
 - Apache 2.0

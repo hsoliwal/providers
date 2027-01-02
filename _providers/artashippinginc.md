@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -161,11 +171,11 @@ apis:
   description: The webhooks API from Artashippinginc — 5 operation(s) for webhooks.
   name: Artashippinginc Webhooks API
   slug: artashippinginc-webhooks-api
-artifact_total: 36
+artifact_total: 84
 common:
 - group: other
   href: https://artifacts.apis.io/artashippinginc/capabilities/artashippinginc-capability-edges.yml
-  title: ''
+  title: Artashippinginc Business Capability Map
   type: CapabilityMap
   url: capabilities/artashippinginc-capability-edges.yml
 - group: agent
@@ -230,24 +240,168 @@ common:
 created: '2026-09-26'
 description: 'Artashippinginc is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
 json_schemas:
+- name: AddressVerificationCreate
+  property_count: 1
+  slug: artashippinginc-address-verification-create
+- name: AddressVerification
+  property_count: 9
+  slug: artashippinginc-address-verification
+- name: ApiKeyCreate
+  property_count: 1
+  slug: artashippinginc-api-key-create
+- name: APIKey
+  property_count: 5
+  slug: artashippinginc-apikey
+- name: AttachmentCreate
+  property_count: 1
+  slug: artashippinginc-attachment-create
+- name: Attachment
+  property_count: 6
+  slug: artashippinginc-attachment
+- name: CollectionTagRuleCreate
+  property_count: 1
+  slug: artashippinginc-collection-tag-rule-create
+- name: CollectionTagRule
+  property_count: 5
+  slug: artashippinginc-collection-tag-rule
+- name: EmailRuleCreate
+  property_count: 1
+  slug: artashippinginc-email-rule-create
+- name: EmailRule
+  property_count: 5
+  slug: artashippinginc-email-rule
+- name: EmailRuleUpdate
+  property_count: 1
+  slug: artashippinginc-email-rule-update
+- name: EmailSubscriptionCreate
+  property_count: 1
+  slug: artashippinginc-email-subscription-create
+- name: EmailSubscription
+  property_count: 6
+  slug: artashippinginc-email-subscription
+- name: EmailSubscriptionUpdate
+  property_count: 1
+  slug: artashippinginc-email-subscription-update
 - name: HostedSessionCreate
   property_count: 0
   slug: artashippinginc-hosted-session-create
 - name: HostedSession
   property_count: 31
   slug: artashippinginc-hosted-session
+- name: ImportCostEstimateCreate
+  property_count: 0
+  slug: artashippinginc-import-cost-estimate-create
+- name: ImportCostEstimate
+  property_count: 12
+  slug: artashippinginc-import-cost-estimate
+- name: InvoicePayment
+  property_count: 8
+  slug: artashippinginc-invoice-payment
+- name: Invoice
+  property_count: 11
+  slug: artashippinginc-invoice
+- name: Log
+  property_count: 14
+  slug: artashippinginc-log
+- name: MetadataApiVersion
+  property_count: 0
+  slug: artashippinginc-metadata-api-version
+- name: MetadataEmailNotification
+  property_count: 0
+  slug: artashippinginc-metadata-email-notification
+- name: MetadataObject
+  property_count: 0
+  slug: artashippinginc-metadata-object
+- name: MetadataPacking
+  property_count: 0
+  slug: artashippinginc-metadata-packing
+- name: MetadataService
+  property_count: 0
+  slug: artashippinginc-metadata-service
+- name: MetadataShipmentExceptionType
+  property_count: 0
+  slug: artashippinginc-metadata-shipment-exception-type
+- name: Organization
+  property_count: 10
+  slug: artashippinginc-organization
+- name: OrganizationUpdate
+  property_count: 1
+  slug: artashippinginc-organization-update
+- name: Payment
+  property_count: 7
+  slug: artashippinginc-payment
 - name: RequestCreate
   property_count: 1
   slug: artashippinginc-request-create
 - name: Request
   property_count: 28
   slug: artashippinginc-request
+- name: SelfShipCollectionAvailabilityCheckCreate
+  property_count: 1
+  slug: artashippinginc-self-ship-collection-availability-check-create
+- name: SelfShipCollectionAvailabilityCheck
+  property_count: 4
+  slug: artashippinginc-self-ship-collection-availability-check
+- name: SelfShipCollectionCreate
+  property_count: 0
+  slug: artashippinginc-self-ship-collection-create
+- name: SelfShipCollection
+  property_count: 10
+  slug: artashippinginc-self-ship-collection
 - name: ShipmentCreate
   property_count: 0
   slug: artashippinginc-shipment-create
+- name: ShipmentExceptionCreate
+  property_count: 1
+  slug: artashippinginc-shipment-exception-create
+- name: ShipmentException
+  property_count: 11
+  slug: artashippinginc-shipment-exception
+- name: ShipmentExceptionUpdate
+  property_count: 1
+  slug: artashippinginc-shipment-exception-update
 - name: Shipment
   property_count: 37
   slug: artashippinginc-shipment
+- name: TagCreate
+  property_count: 1
+  slug: artashippinginc-tag-create
+- name: Tag
+  property_count: 9
+  slug: artashippinginc-tag
+- name: TagUpdate
+  property_count: 1
+  slug: artashippinginc-tag-update
+- name: Tracking
+  property_count: 4
+  slug: artashippinginc-tracking
+- name: UploadCreate
+  property_count: 1
+  slug: artashippinginc-upload-create
+- name: Upload
+  property_count: 9
+  slug: artashippinginc-upload
+- name: UploadWithPresignedURL
+  property_count: 10
+  slug: artashippinginc-upload-with-presigned-url
+- name: WebhookCreate
+  property_count: 1
+  slug: artashippinginc-webhook-create
+- name: WebhookDeliveryListItem
+  property_count: 10
+  slug: artashippinginc-webhook-delivery-list-item
+- name: WebhookDelivery
+  property_count: 12
+  slug: artashippinginc-webhook-delivery
+- name: Webhook
+  property_count: 5
+  slug: artashippinginc-webhook
+- name: WebhookSecretToken
+  property_count: 1
+  slug: artashippinginc-webhook-secret-token
+- name: WebhookUpdate
+  property_count: 1
+  slug: artashippinginc-webhook-update
 jsonld:
 - class_count: 72
   name: Artashippinginc Context
@@ -258,11 +412,11 @@ modified: '2026-09-26'
 name: Artashippinginc
 nav: Providers
 network: true
-overview: 'Artashippinginc publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Verifications API, API Keys API, Attachments API, and 20 more. Tagged areas include Company.
+overview: 'Artashippinginc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Address Verifications API, API Keys API, Attachments API, and 20 more. Tagged areas include Company.
 
 
   The Artashippinginc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -278,20 +432,37 @@ rules:
   slug: artashippinginc-rules
 score:
   band: emerging
-  composite: 21.2
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.39
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 65.1
-    developer_ergonomics: 1.8
+    contract_quality: 76.2
+    developer_ergonomics: 1.7
     discoverability: 35.7
     operational_transparency: 0.0
   needs_work:
@@ -300,7 +471,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 21.2
+  previous_composite: 23.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +487,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 313
   human_in_the_loop: 4
@@ -191,7 +201,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bitmovin/capabilities/bitmovin-capability-edges.yml
-  title: ''
+  title: Bitmovin Business Capability Map
   type: CapabilityMap
   url: capabilities/bitmovin-capability-edges.yml
 - group: agent
@@ -266,6 +276,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bitmovin-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bitmovin/video-dev-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/bitmovin/skills
 created: '2026-06-12'
 description: Bitmovin is an Emmy Award-winning video streaming infrastructure platform providing REST APIs for cloud video encoding (VOD and live), adaptive bitrate packaging (HLS, MPEG-DASH), DRM integration, an HTML5 player, and analytics for quality-of-experience observability. Its encoding pipeline covers 800+ endpoints and ships open-source SDKs in Java, JavaScript, Python, Go, PHP, and C#.
 finops:
@@ -291,18 +309,18 @@ modified: '2026-06-12'
 name: Bitmovin
 nav: Providers
 network: true
-overview: 'Bitmovin publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Configurations API, Emails API, and 15 more. Tagged areas include Video, Encoding, Streaming, Live Streaming, and VOD.
+overview: 'Bitmovin publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Config API, Configurations API, Emails API, and 15 more. Tagged areas include Video, Encoding, Streaming, Live Streaming, and VOD.
 
 
   The Bitmovin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitmovin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 12 more developer resources.'
+  Bitmovin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Bitmovin Plans Pricing
   plan_count: 2
   slug: bitmovin-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Bitmovin Rate Limits
@@ -322,23 +340,40 @@ rules:
   slug: bitmovin-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 51.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 52.1
-    developer_ergonomics: 14.3
-    discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    contract_quality: 59.4
+    developer_ergonomics: 20.2
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -352,13 +387,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/bitmovin/bitmovin-2026-06-20T173317.png
 security:
 - kind: authentication

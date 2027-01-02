@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://chatapi.viber.com/pa
@@ -129,6 +139,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/viber-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/viber/terms/viber-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viber-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viber/eligibility/viber-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viber-eligibility.yml
 created: '2026-10-13'
 description: Rakuten Viber is a messaging and calling app. Its developer hub publishes the Viber REST Bot API (chatapi.viber.com/pa) for building bots that send and receive messages, with webhook callbacks and official Node.js and Python SDKs.
 image: https://www.viber.com/app/uploads/social-sharing-image-2026.png
@@ -143,8 +163,8 @@ overview: 'Rakuten Viber is listed with 4 APIs on the [APIs.io](https://apis.io/
   The Rakuten Viber catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rakuten Viber''s developer surface includes documentation, support, and 13 more developer resources.'
-random_paper: 8
+  Rakuten Viber''s developer surface includes documentation, support, and 15 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -160,23 +180,40 @@ rules:
   slug: viber-rules
 score:
   band: emerging
-  composite: 18.7
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.57
+      facet: regulatory
+      mean: 17.9
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.85
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 12.2
-    developer_ergonomics: 28.6
+    contract_quality: 14.7
+    developer_ergonomics: 30.2
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 23.4
+    operational_transparency: 14.3
+  previous_composite: 22.7
   provenance:
     conformance: derived
     contracts:
@@ -190,9 +227,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -200,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/viber/viber-2026-11-03T145807.png
 security:
 - kind: domain-security
-  name: Viber Domain Security
+  name: Rakuten Viber Domain Security
   slug: viber-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Viber Vulnerability Disclosure
+  name: Rakuten Viber Vulnerability Disclosure
   slug: viber-vulnerability-disclosure
   summary_line: no policy recorded
 slug: viber

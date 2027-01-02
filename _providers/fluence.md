@@ -15,37 +15,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
-  human_in_the_loop: 2
+  human_in_the_loop: 1
   name: Fluence Agentic Access
   operation_count: 71
   slug: fluence-agentic-access
-  summary_line: 71 operations · 40 acting · 2 human-in-the-loop
+  summary_line: 71 operations · 40 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.fluence.dev
@@ -149,7 +159,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fluence/capabilities/fluence-capability-edges.yml
-  title: ''
+  title: Fluence Business Capability Map
   type: CapabilityMap
   url: capabilities/fluence-capability-edges.yml
 - group: other
@@ -265,6 +275,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fluence-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/fluence/terms/fluence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fluence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fluence/privacy/fluence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fluence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fluence/compliance/fluence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fluence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fluence/eligibility/fluence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fluence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fluence/ai-preferences/fluence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fluence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fluence/data-license/fluence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fluence-data-license.yml
 created: '2026-07-17'
 description: 'Fluence is a decentralized (DePIN) cloud-computing platform offering enterprise-grade CPU and GPU compute — virtual machines, GPU containers, and bare-metal instances — rented from a global marketplace of independent infrastructure providers at up to 85% below traditional clouds, with predictable pricing and zero egress fees. The Fluence API (api.fluence.dev) gives programmatic access to the marketplace: search available compute, deploy and manage VMs, attach storage and public IPs, configure VPCs, subnets, and security groups, register SSH keys, and handle billing. Compute is paid in USDC; the FLT token is used for staking and protocol governance on Fluence''s Arbitrum Orbit L2 appchain. Backed by Multicoin Capital.'
 image: https://www.fluence.network/favicon.ico
@@ -273,13 +313,13 @@ modified: '2026-07-19'
 name: Fluence
 nav: Providers
 network: true
-overview: 'Fluence publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Hardware API, Prices API, and 9 more. Tagged areas include Company, Web3, Cloud Compute, DePIN, and GPU.
+overview: 'Fluence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Billing API, Hardware API, Prices API, and 9 more. Tagged areas include Company, Web3, Cloud Compute, DePIN, and GPU.
 
 
   The Fluence catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fluence''s developer surface includes documentation, API reference, getting-started guide, developer console, engineering blog, signup flow, authentication, and 19 more developer resources.'
+  Fluence''s developer surface includes documentation, API reference, getting-started guide, developer console, engineering blog, signup flow, authentication, and 25 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -301,23 +341,40 @@ scopes:
   summary_line: 34 scopes
 score:
   band: developing
-  composite: 43.4
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.63
+      facet: regulatory
+      mean: 15.1
+      score: 32.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: -0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 49.5
-    developer_ergonomics: 54.2
+    contract_quality: 56.0
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 38.0
+    operational_transparency: 4.8
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -333,10 +390,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

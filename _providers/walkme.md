@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: WalkMe Public APIs provide programmatic access to insights data, account/system metadata, content publishing, and integration with the WalkMe digital adoption platform.
@@ -86,6 +96,10 @@ common:
   title: ''
   type: FinOps
   url: finops/walkme-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.walkme.com/integrations/
 - group: company
   title: ''
   type: Blog
@@ -95,7 +109,7 @@ description: WalkMe is a Digital Adoption Platform delivering in-app guidance, w
 finops:
 - has_sources: true
   method: generated
-  name: Walkme Finops
+  name: WalkMe Finops
   primary_unit: ''
   service_category: Product
   slug: walkme-finops
@@ -109,19 +123,30 @@ network: true
 overview: 'WalkMe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Digital Adoption, In-App Guidance, Productivity, Analytics, and Onboarding.
 
 
-  WalkMe''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  WalkMe''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Walkme Plans Pricing
+- name: WalkMe Plans Pricing
   plan_count: 1
   slug: walkme-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Walkme Rate Limits
+  name: WalkMe Rate Limits
   slug: walkme-rate-limits
 score:
   band: emerging
-  composite: 12.2
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    base: 12.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.11
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -129,23 +154,24 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 12.2
+    developer_ergonomics: 12.8
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -154,11 +180,11 @@ score:
 screenshot: https://apis.io/screenshots/walkme/walkme-2026-06-20T201212.png
 security:
 - kind: domain-security
-  name: Walkme Domain Security
+  name: WalkMe Domain Security
   slug: walkme-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Walkme Trust Center
+  name: WalkMe Trust Center
   slug: walkme-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR, CSA STAR, FIPS 140
 slug: walkme

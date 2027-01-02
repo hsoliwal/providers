@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -48,8 +58,8 @@ agentic_access:
   summary_line: 14 operations · 2 acting
 api_count: 2
 apis:
-- baseURL: https://api.advanceautoparts.com/v1
-  baseurl_source: declared
+- baseURL: https://api.advanceautoparts.com/commerce/v1
+  baseurl_source: contract
   description: Shopping cart management
   name: Advance Auto Parts Cart API
   slug: advance-auto-parts-cart-api
@@ -58,13 +68,13 @@ apis:
   description: Store and warehouse inventory
   name: Advance Auto Parts Inventory API
   slug: advance-auto-parts-inventory-api
-- baseURL: https://api.advanceautoparts.com/v1
-  baseurl_source: declared
+- baseURL: https://api.advanceautoparts.com/commerce/v1
+  baseurl_source: contract
   description: Speed Perks loyalty program
   name: Advance Auto Parts Loyalty API
   slug: advance-auto-parts-loyalty-api
-- baseURL: https://api.advanceautoparts.com/v1
-  baseurl_source: declared
+- baseURL: https://api.advanceautoparts.com/commerce/v1
+  baseurl_source: contract
   description: Order placement and management
   name: Advance Auto Parts Orders API
   slug: advance-auto-parts-orders-api
@@ -83,7 +93,7 @@ apis:
   description: Vehicle year/make/model lookup and fitment
   name: Advance Auto Parts Vehicles API
   slug: advance-auto-parts-vehicles-api
-artifact_total: 111
+artifact_total: 114
 collections:
 - collection_type: open
   name: Advance Auto Parts Catalog Cart API
@@ -113,6 +123,61 @@ collections:
   name: Advance Auto Parts Catalog Cart Vehicles API
   slug: open-advance-auto-parts-vehicles-api
 common:
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/rules/advance-auto-parts-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/advance-auto-parts-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/rules/advance-auto-parts-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/advance-auto-parts-rules.yml
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/rules/advance-auto-parts-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/advance-auto-parts-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/json-ld/advance-auto-parts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/advance-auto-parts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/vocabulary/advance-auto-parts-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/advance-auto-parts-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/advance-auto-parts/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/data-model/advance-auto-parts-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/advance-auto-parts-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/advance-auto-parts/lifecycle/advance-auto-parts-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/advance-auto-parts-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/advance-auto-parts/errors/advance-auto-parts-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/advance-auto-parts-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/advance-auto-parts/hosts/advance-auto-parts-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/advance-auto-parts-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/advance-auto-parts/vendors/advance-auto-parts-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/advance-auto-parts-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -132,11 +197,6 @@ common:
   title: ''
   type: FinOps
   url: finops/advance-auto-parts-finops.yml
-- group: build
-  href: https://artifacts.apis.io/advance-auto-parts/packages/advance-auto-parts-packages.yml
-  title: ''
-  type: Packages
-  url: packages/advance-auto-parts-packages.yml
 - group: auth
   href: https://artifacts.apis.io/advance-auto-parts/security/advance-auto-parts-vulnerability-disclosure.yml
   title: ''
@@ -157,14 +217,9 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/advance-auto-parts-lifecycle.yml
-- group: agent
-  href: https://artifacts.apis.io/advance-auto-parts/llms/advance-auto-parts-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/advance-auto-parts-llms.txt
 - group: other
   href: https://artifacts.apis.io/advance-auto-parts/capabilities/advance-auto-parts-capability-edges.yml
-  title: ''
+  title: Advance Auto Parts Business Capability Map
   type: CapabilityMap
   url: capabilities/advance-auto-parts-capability-edges.yml
 - group: agent
@@ -228,19 +283,13 @@ common:
   type: Signup
   url: https://www.advanceautoparts.com/myaccount/register
 coverage:
-  checked: '2026-08-30'
-  detail: 'Every Advance Auto Parts integration surface sits behind an account: the supplier portal at supplier.advanceautoparts.com/ords redirects all data paths to a login, the Advance Professional shop-management-system order integration page at my.advancepro.com renders client-side inside a Salesforce community with no public API reference, and the declared API host api.advanceautoparts.com answers HTTP 503 "DNS failure" from the Akamai edge with no origin behind it.'
+  checked: '2026-12-13'
+  detail: The main website returns a JavaScript shell with no parsable API spec.
   evidence:
-  - status: 503
-    url: https://api.advanceautoparts.com/openapi.json
-  - status: 302
-    url: https://supplier.advanceautoparts.com/ords/_/db-api/stable/apex/workspaces/
   - status: 200
-    url: https://my.advancepro.com/service/s/apro-sms-order-integration-page?language=en_US
-  - status: 200
-    url: https://www.advanceautoparts.com/llms.txt
-  reason: partner-login
-  state: gated
+    url: https://www.advanceautoparts.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
 description: Advance Auto Parts is a leading automotive aftermarket parts retailer offering a comprehensive catalog of automotive parts, accessories, batteries, and maintenance items. The company serves both professional automotive technicians and do-it-yourself customers across North America through retail stores, online, and commercial delivery programs.
 examples:
@@ -483,18 +532,22 @@ jsonld:
   name: Advance Auto Parts Commerce Api Context
   property_count: 6
   slug: advance-auto-parts-commerce-api-context
+- class_count: 21
+  name: Advance Auto Parts Context
+  property_count: 42
+  slug: advance-auto-parts-context
 layout: provider
 modified: '2026-04-19'
 name: Advance Auto Parts
 nav: Providers
 network: true
-overview: 'Advance Auto Parts publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cart API, Inventory API, Loyalty API, and 4 more. Tagged areas include Automotive, E-Commerce, Parts Catalog, Retail, and Supply Chain.
+overview: 'Advance Auto Parts publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cart API, Inventory API, Loyalty API, and 4 more. Tagged areas include Automotive, E-Commerce, Parts Catalog, Retail, and Supply Chain.
 
 
-  The Advance Auto Parts catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Advance Auto Parts catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Advance Auto Parts'' developer surface includes authentication, developer portal, support, engineering blog, signup flow, and 20 more developer resources.'
+  Advance Auto Parts'' developer surface includes authentication, developer portal, support, engineering blog, signup flow, and 29 more developer resources.'
 plans:
 - name: Advance Auto Parts Plans Pricing
   plan_count: 1
@@ -533,6 +586,18 @@ rules:
     warn: 3
   slug: advance-auto-parts-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 120
+  extends:
+  - spectral:oas
+  name: Advance Auto Parts API Rules
+  rule_count: 79
+  severity_counts:
+    error: 77
+    hint: 0
+    info: 1
+    warn: 1
+  slug: advance-auto-parts-rules
+- authorship: generated
   effective_rule_count: 79
   extends:
   - spectral:oas
@@ -551,23 +616,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.7
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.21
+      facet: regulatory
+      mean: 15.1
+      score: 36.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 63.4
+    artifact_dirs: 42
+    catalog_earned: 66.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.6
+    catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
-    access_clarity: 22.4
-    contract_governance: 27.3
-    contract_quality: 62.3
-    developer_ergonomics: 31.0
+    access_clarity: 23.4
+    contract_governance: 45.5
+    contract_quality: 70.1
+    developer_ergonomics: 36.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 41.7
+    operational_transparency: 26.2
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -576,15 +658,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 7
-    mcp: first-party
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -603,6 +686,10 @@ security:
   name: Advance Auto Parts Vulnerability Disclosure
   slug: advance-auto-parts-vulnerability-disclosure
   summary_line: Hackerone
+skill_count: 1
+skills:
+- name: advance-auto-parts-add-to-cart
+  slug: advance-auto-parts-add-to-cart
 slug: advance-auto-parts
 tags:
 - Automotive

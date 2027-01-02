@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +71,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.meetfuture.com/en/flsm
+- group: commercial
+  href: https://artifacts.apis.io/meetfuture/terms/meetfuture-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meetfuture-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/meetfuture/data-license/meetfuture-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meetfuture-data-license.yml
 created: '2026-07-17'
 description: MeetFuture Technology (弥费科技) is a Shanghai-based, global-leading supplier of semiconductor Automated Material Handling Systems (AMHS) and core components, founded in 2014. It designs and manufactures overhead hoist transport (OHT), stocker/storage, purge, and AMHS control-software solutions for semiconductor wafer fabrication plants, integrating with fab MES systems over SEMI equipment communication standards (E37/HSMS, E30/GEM, E82, E84, E10). MeetFuture holds 300+ intellectual-property items, operates China's largest AMHS cleanroom test center, authored China's first semiconductor OHT standard (T/SICA 006—2024), and won the 2025 SEMI Product Innovation Award. It is a Qiming Venture Partners portfolio company. MeetFuture is an industrial semiconductor-equipment maker and does not publish a public web API, developer portal, or SDKs; this profile is maintained for network identity and discovery.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/meetfuture.png
@@ -72,24 +92,35 @@ network: true
 overview: 'MeetFuture Technology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Manufacturing, Automation, and AMHS.
 
 
-  MeetFuture Technology''s developer surface includes support, engineering blog, and 3 more developer resources.'
+  MeetFuture Technology''s developer surface includes support, engineering blog, and 5 more developer resources.'
 random_paper: 14
 score:
   band: minimal
-  composite: 7.5
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.55
+      facet: regulatory
+      mean: 15.1
+      score: 4.8
+      weight: 0.15
+    base: 9.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.66
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -100,14 +131,15 @@ score:
     regions:
     - greater-china
   previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -116,9 +148,9 @@ score:
 screenshot: https://apis.io/screenshots/meetfuture/meetfuture-2026-08-07T172500.png
 security:
 - kind: domain-security
-  name: Meetfuture Domain Security
+  name: MeetFuture Technology Domain Security
   slug: meetfuture-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: meetfuture
 tags:
 - Company

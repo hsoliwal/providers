@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
-  name: Dp Agentic Access
+  name: DP Technology (Bohrium) Agentic Access
   operation_count: 166
   slug: dp-agentic-access
   summary_line: 166 operations · 99 acting
@@ -126,7 +136,7 @@ apis:
   description: Uni-Parser — 提取文本、表格、图表、公式。收费：0.05 元/页（触发时扣）。figure 模块无权限时可能 403。
   name: DP Technology (Bohrium) PDF 解析 (bohrium-pdf-parser) API
   slug: dp-pdf-bohrium-pdf-parser-api
-artifact_total: 53
+artifact_total: 55
 collections:
 - collection_type: open
   name: Bohrium Open AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) API
@@ -174,6 +184,50 @@ collections:
   name: Bohrium Open AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) PDF 解析 (bohrium-pdf-parser) API
   slug: open-dp-pdf-bohrium-pdf-parser-api
 common:
+- group: other
+  href: https://artifacts.apis.io/dp/vendors/dp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dp-vendors.yml
+- group: commercial
+  href: https://artifacts.apis.io/dp/finops/dp-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/dp-finops.yml
+- group: design
+  href: https://artifacts.apis.io/dp/rules/dp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dp/json-ld/dp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dp/vocabulary/dp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dp-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dp/data-model/dp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dp-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/dp/hosts/dp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dp/integrations/dp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dp-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://bohrium-doc.dp.tech/en/docs/quickstart/FirstRun
 - group: commercial
   title: ''
   type: Pricing
@@ -185,7 +239,7 @@ common:
   url: plans/dp-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/dp/capabilities/dp-capability-edges.yml
-  title: ''
+  title: DP Technology (Bohrium) Business Capability Map
   type: CapabilityMap
   url: capabilities/dp-capability-edges.yml
 - group: docs
@@ -219,16 +273,6 @@ common:
   type: Conformance
   url: conformance/dp-conformance.yml
 - group: build
-  href: https://artifacts.apis.io/dp/packages/dp-packages.yml
-  title: ''
-  type: Packages
-  url: packages/dp-packages.yml
-- group: build
-  href: https://artifacts.apis.io/dp/packages/dp-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/dp-packages.yml
-- group: build
   href: https://artifacts.apis.io/dp/cli/dp-cli.yml
   title: ''
   type: CLI
@@ -243,11 +287,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/dp/llms/dp-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/dp-llms.txt
 - group: other
   href: https://artifacts.apis.io/dp/overlays/dp-bohrium-overlay.yaml
   title: ''
@@ -296,34 +335,51 @@ common:
   title: ''
   type: Website
   url: https://dp.tech
+coverage:
+  checked: '2026-12-14'
+  detail: Front page returns a JavaScript shell with no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://dp.tech
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: DP Technology (Deep Potential Technology, 深势科技) is a global pioneer of the "AI for Science" research paradigm, founded in 2018 with offices in Beijing, Shanghai, Shenzhen, and Yibin. Its Bohrium platform is a research cloud for microscale scientific computing and industrial design — compute jobs, development nodes, datasets, container images, projects, knowledge bases, large knowledge models, paper/patent/scholar search, PDF parsing, a scientific-tools library, and web search — all reachable through the Bohrium OpenAPI (Bearer AccessKey auth, base URL https://open.bohrium.com). DP Technology also founds and maintains the open-source DeepModeling molecular-simulation toolchain (DeePMD-kit, DP-GEN, dpdispatcher, dpdata) and ships a first-party Python SDK, agent SDK, CLI, and 17 official Agent Skills.
 finops:
 - has_sources: true
   method: derived
-  name: Dp Finops
+  name: DP Technology (Bohrium) Finops
   primary_unit: call
   service_category: ''
   slug: dp-finops
   template: false
 image: https://dp.tech/dp-favicon.png
+json_schemas:
+- name: ApiResponse
+  property_count: 3
+  slug: dp-api-response
+jsonld:
+- class_count: 1
+  name: Dp Context
+  property_count: 3
+  slug: dp-context
 layout: provider
 modified: '2026-07-18'
 name: DP Technology (Bohrium)
 nav: Providers
 network: true
-overview: 'DP Technology (Bohrium) publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI 科学小导师 (bohrium-mentor) API, 数据集 (bohrium-dataset) API, 文件盘 (bohrium-file) API, and 12 more. Tagged areas include Company, AI for Science, Scientific Computing, Molecular Simulation, and Drug Discovery.
+overview: 'DP Technology (Bohrium) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including AI 科学小导师 (bohrium-mentor) API, 数据集 (bohrium-dataset) API, 文件盘 (bohrium-file) API, and 12 more. Tagged areas include Company, AI for Science, Scientific Computing, Molecular Simulation, and Drug Discovery.
 
 
-  The DP Technology (Bohrium) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The DP Technology (Bohrium) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DP Technology (Bohrium)''s developer surface includes pricing, authentication, CLI, documentation, API reference, signup flow, support, and 19 more developer resources.'
+  DP Technology (Bohrium)''s developer surface includes getting-started guide, pricing, authentication, CLI, documentation, API reference, signup flow, and 25 more developer resources.'
 plans:
-- name: Dp Plans Pricing
+- name: DP Technology (Bohrium) Plans Pricing
   plan_count: 11
   slug: dp-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -339,23 +395,40 @@ rules:
   slug: dp-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.86
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 56.5
+    artifact_dirs: 39
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: -1.3
   facets:
-    access_clarity: 57.9
-    contract_governance: 18.2
-    contract_quality: 42.0
-    developer_ergonomics: 54.8
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 53.4
+    developer_ergonomics: 60.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 43.3
+    operational_transparency: 4.8
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -381,11 +454,11 @@ score:
 screenshot: https://apis.io/screenshots/dp/dp-2026-07-25T212347.png
 security:
 - kind: authentication
-  name: Dp Authentication
+  name: DP Technology (Bohrium) Authentication
   slug: dp-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dp Domain Security
+  name: DP Technology (Bohrium) Domain Security
   slug: dp-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 17

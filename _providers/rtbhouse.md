@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Rtbhouse Agentic Access
+  name: RTB House Agentic Access
   operation_count: 23
   slug: rtbhouse-agentic-access
   summary_line: 23 operations · 3 acting
@@ -94,7 +104,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rtbhouse/capabilities/rtbhouse-capability-edges.yml
-  title: ''
+  title: RTB House Business Capability Map
   type: CapabilityMap
   url: capabilities/rtbhouse-capability-edges.yml
 - group: agent
@@ -222,19 +232,24 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/rtbhouse/privacy/rtbhouse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rtbhouse-privacy-policy.yml
 created: '2026-06-13'
 description: RTB House is a next-generation performance demand-side platform (DSP) that uses proprietary deep learning algorithms to power retargeting and programmatic advertising campaigns. The platform provides a REST API for managing advertisers, campaigns, product feeds, audiences, RTB creatives, conversions, and accessing detailed performance analytics. RTB House operates in 90+ markets and serves thousands of leading brands worldwide.
 examples:
 - key_count: 2
-  name: Rtbhouse Advertiser Example
+  name: RTB House Advertiser Example
   slug: rtbhouse-advertiser-example
 - key_count: 2
-  name: Rtbhouse Rtb Stats Example
+  name: RTB House Rtb Stats Example
   slug: rtbhouse-rtb-stats-example
 finops:
 - has_sources: true
   method: derived
-  name: Rtbhouse Finops
+  name: RTB House Finops
   primary_unit: ''
   service_category: ''
   slug: rtbhouse-finops
@@ -254,21 +269,21 @@ modified: '2026-08-13'
 name: RTB House
 nav: Providers
 network: true
-overview: 'RTB House publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advertisers API, Dev API, Statistics API, and 2 more. Tagged areas include Advertising, Retargeting, Programmatic, DSP, and Deep Learning.
+overview: 'RTB House publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Advertisers API, Dev API, Statistics API, and 2 more. Tagged areas include Advertising, Retargeting, Programmatic, DSP, and Deep Learning.
 
 
   The RTB House catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RTB House''s developer surface includes authentication, documentation, engineering blog, API reference, support, CLI, changelog, and 21 more developer resources.'
+  RTB House''s developer surface includes authentication, documentation, engineering blog, API reference, support, CLI, changelog, and 22 more developer resources.'
 plans:
-- name: Rtbhouse Plans Pricing
+- name: RTB House Plans Pricing
   plan_count: 1
   slug: rtbhouse-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
-  name: Rtbhouse Rate Limits
+  name: RTB House Rate Limits
   slug: rtbhouse-rate-limits
 rules:
 - authorship: generated
@@ -284,23 +299,40 @@ rules:
   slug: rtbhouse-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.12
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 59.3
     catalog_earned_first_party: 8.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 14.4
-    contract_quality: 49.6
-    developer_ergonomics: 51.8
+    contract_quality: 54.0
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 42.3
+    operational_transparency: 19.0
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -330,13 +362,13 @@ score:
 screenshot: https://apis.io/screenshots/rtbhouse/rtbhouse-2026-06-20T193241.png
 security:
 - kind: authentication
-  name: Rtbhouse Authentication
+  name: RTB House Authentication
   slug: rtbhouse-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Rtbhouse Domain Security
+  name: RTB House Domain Security
   slug: rtbhouse-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: Authenticate against the RTB House Client Panel API and keep the token alive

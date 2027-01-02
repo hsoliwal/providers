@@ -15,34 +15,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 61.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Candor Money Agentic Access
+  name: Candor Finance Agentic Access
   operation_count: 1
   slug: candor-money-agentic-access
   summary_line: 1 operation
@@ -50,11 +60,17 @@ api_count: 1
 apis:
 - baseURL: https://api.candor.money
   baseurl_source: declared
+  conformant_ops: 0
   description: The Conversations API from Candor Finance — 1 operation(s) for conversations.
   name: Candor Finance Conversations API
   slug: candor-money-conversations-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/candor-money/mcp/candor-money-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/candor-money-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/candor-money/vocabulary/candor-money-vocabulary.yml
   title: ''
@@ -185,6 +201,39 @@ common:
   title: ''
   type: Website
   url: https://candor.money
+- group: commercial
+  href: https://artifacts.apis.io/candor-money/terms/candor-money-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/candor-money-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/candor-money/privacy/candor-money-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/candor-money-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/candor-money/eligibility/candor-money-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/candor-money-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/candor-money/ai-preferences/candor-money-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/candor-money-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/candor-money/data-license/candor-money-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/candor-money-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/candorsystems/candor-finance
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://candor.money/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -216,12 +265,12 @@ overview: 'Candor Finance publishes 1 API contract indexed on the [APIs.io](http
   The Candor Finance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Candor Finance''s developer surface includes CLI, support, signup flow, getting-started guide, API reference, and 23 more developer resources.'
+  Candor Finance''s developer surface includes CLI, support, signup flow, getting-started guide, API reference, and 31 more developer resources.'
 plans:
-- name: Candor Money Plans Pricing
+- name: Candor Finance Plans Pricing
   plan_count: 2
   slug: candor-money-plans-pricing
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -236,30 +285,41 @@ rules:
     warn: 1
   slug: candor-money-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.55
+      facet: regulatory
+      mean: 15.1
+      score: 32.1
+      weight: 0.15
+    base: 47.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: -0.1
   facets:
-    access_clarity: 42.1
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 47.8
-    developer_ergonomics: 19.0
-    discoverability: 80.4
-    operational_transparency: 7.9
+    contract_quality: 54.0
+    developer_ergonomics: 38.8
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.2
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,16 +328,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -285,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/candor-money/candor-money-2026-11-03T123120.png
 security:
 - kind: domain-security
-  name: Candor Money Domain Security
+  name: Candor Finance Domain Security
   slug: candor-money-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Candor Money Vulnerability Disclosure
+  name: Candor Finance Vulnerability Disclosure
   slug: candor-money-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: candor-money

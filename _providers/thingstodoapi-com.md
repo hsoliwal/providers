@@ -16,37 +16,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Thingstodoapi Com Agentic Access
+  name: thingstodoapi-com Agentic Access
   operation_count: 5
   slug: thingstodoapi-com-agentic-access
   summary_line: 5 operations · 1 acting
@@ -54,31 +64,63 @@ api_count: 2
 apis:
 - baseURL: https://api.thingstodoapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage API from thingstodoapi-com — 1 operation(s) for coverage.
   name: thingstodoapi-com Coverage API
+  phrasing_intents:
+  - id: listCoverage
+    intent: List metros and cities covered
+    question: Which metros and cities does Thingstodo cover?
+  phrasing_ops: 1
   slug: thingstodoapi-com-coverage-api
 - baseURL: https://api.thingstodoapi.com
   baseurl_source: declared
   description: The Events API from thingstodoapi-com — 1 operation(s) for events.
   name: thingstodoapi-com Events API
+  phrasing_intents:
+  - id: getEvent
+    intent: Get one event
+    question: What details are stored for a single event?
+  phrasing_ops: 1
   slug: thingstodoapi-com-events-api
 - baseURL: https://api.thingstodoapi.com
   baseurl_source: declared
   description: The Keys API from thingstodoapi-com — 1 operation(s) for keys.
   name: thingstodoapi-com Keys API
+  phrasing_intents:
+  - id: createKey
+    intent: Get a free API key
+    question: How do I get a free API key for Thingstodo?
+  phrasing_ops: 1
   slug: thingstodoapi-com-keys-api
 - baseURL: https://api.thingstodoapi.com
   baseurl_source: declared
   description: The Mcp API from thingstodoapi-com — 1 operation(s) for mcp.
   name: thingstodoapi-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Send an MCP request to the tools server
+    question: How do I call the MCP server over Streamable HTTP?
+  phrasing_ops: 1
   slug: thingstodoapi-com-mcp-api
 - baseURL: https://api.thingstodoapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Search API from thingstodoapi-com — 1 operation(s) for search.
   name: thingstodoapi-com Search API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Search events by words, time and place
+    question: What comedy shows are on this Friday night in the Mission?
+  phrasing_ops: 1
   slug: thingstodoapi-com-search-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/thingstodoapi-com/capabilities/thingstodoapi-com-capability-edges.yml
+  title: thingstodoapi-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/thingstodoapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/thingstodoapi-com/agentic-access/thingstodoapi-com-agentic-access.yml
   title: ''
@@ -198,8 +240,26 @@ common:
   title: ''
   type: Website
   url: https://thingstodoapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/thingstodoapi-com/terms/thingstodoapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thingstodoapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thingstodoapi-com/privacy/thingstodoapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thingstodoapi-com-privacy-policy.yml
 created: '2026-10-31'
 description: 'Fast, accurate, localized events API for agentic applications: every show, concert, pop-up, market and party as JSON, over REST or MCP. The API reads all sources: local papers, calendars, social media accounts and more so you don’t have to. It provides a knowledge base for shows, talks, pop-ups, markets, festivals, and more, enabling AI agents and apps to discover local events easily.'
+finops:
+- has_sources: true
+  method: derived
+  name: thingstodoapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: thingstodoapi-com-finops
+  template: true
 image: https://thingstodoapi.com/og.png?v=2
 json_schemas:
 - name: Event
@@ -215,21 +275,21 @@ modified: '2026-10-31'
 name: thingstodoapi-com
 nav: Providers
 network: true
-overview: 'thingstodoapi-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coverage API, Events API, Keys API, and 2 more. Tagged areas include Event, Local, Artificial Intelligence, JSON, and MCP.
+overview: 'thingstodoapi-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Coverage API, Events API, Keys API, and 2 more. Tagged areas include Event, Local, Artificial Intelligence, JSON, and MCP.
 
 
   The thingstodoapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  thingstodoapi-com''s developer surface includes authentication, signup flow, sandbox, API reference, and 21 more developer resources.'
+  thingstodoapi-com''s developer surface includes authentication, signup flow, sandbox, API reference, and 24 more developer resources.'
 plans:
-- name: Thingstodoapi Com Plans Pricing
+- name: thingstodoapi-com Plans Pricing
   plan_count: 3
   slug: thingstodoapi-com-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Thingstodoapi Com Rate Limits
+  name: thingstodoapi-com Rate Limits
   slug: thingstodoapi-com-rate-limits
 rules:
 - authorship: generated
@@ -244,30 +304,48 @@ rules:
     info: 1
     warn: 1
   slug: thingstodoapi-com-rules
-scopes:
-- name: Thingstodoapi Com Scopes
-  scope_count: 0
-  slug: thingstodoapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.4
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 80.2
     catalog_earned_first_party: 24.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 55.4
-    developer_ergonomics: 32.6
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 50.8
+    contract_quality: 62.3
+    developer_ergonomics: 38.8
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,22 +361,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/thingstodoapi-com/thingstodoapi-com-2026-11-03T144705.png
 security:
 - kind: authentication
-  name: Thingstodoapi Com Authentication
+  name: thingstodoapi-com Authentication
   slug: thingstodoapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Thingstodoapi Com Domain Security
+  name: thingstodoapi-com Domain Security
   slug: thingstodoapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

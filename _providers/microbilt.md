@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Microbilt provides various verification APIs such as Bank Account Verification, as listed on their developer portal.
@@ -118,6 +128,16 @@ common:
   title: ''
   type: Website
   url: https://microbilt.com/
+- group: commercial
+  href: https://artifacts.apis.io/microbilt/terms/microbilt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microbilt-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/microbilt/data-license/microbilt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microbilt-data-license.yml
 created: '2026-10-20'
 description: 'Microbilt is a company surfaced via the API Evangelist harvest backlog (source: g2-catalog) and added to the network as a stub for full-pipeline profiling.'
 json_schemas:
@@ -149,7 +169,7 @@ overview: 'Microbilt is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Microbilt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microbilt''s developer surface includes authentication, getting-started guide, documentation, and 11 more developer resources.'
+  Microbilt''s developer surface includes authentication, getting-started guide, documentation, and 13 more developer resources.'
 random_paper: 5
 rules:
 - authorship: generated
@@ -166,23 +186,34 @@ rules:
   slug: microbilt-rules
 score:
   band: emerging
-  composite: 18.0
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 15.1
+      score: 17.2
+      weight: 0.15
+    base: 22.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.07
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 21.8
-    developer_ergonomics: 22.6
-    discoverability: 45.5
+    contract_quality: 23.9
+    developer_ergonomics: 32.6
+    discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 21.6
+  previous_composite: 22.7
   provenance:
     conformance: derived
     contracts:
@@ -196,13 +227,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/microbilt/microbilt-2026-11-03T135549.png
 security:
 - kind: authentication

@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.optimyzee.com
@@ -239,7 +249,7 @@ apis:
   description: Operations/User
   name: Optimyzee Operations/User API
   slug: optimyzee-operations-user-api
-artifact_total: 49
+artifact_total: 50
 collections:
 - collection_type: open
   name: Optimyzee Application API
@@ -260,7 +270,7 @@ common:
   url: https://optimyzee.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/optimyzee/capabilities/optimyzee-capability-edges.yml
-  title: ''
+  title: Optimyzee Business Capability Map
   type: CapabilityMap
   url: capabilities/optimyzee-capability-edges.yml
 - group: auth
@@ -359,27 +369,45 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/optimyzee/terms/optimyzee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optimyzee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optimyzee/privacy/optimyzee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optimyzee-privacy-policy.yml
 created: '2026-07-17'
 description: Optimyzee is an AI-powered ad management platform that structures and optimizes Google Ads search campaigns in minutes, acting like a senior PPC specialist. It analyzes a website and its keywords to generate an optimized campaign structure, keyword plans, and responsive search ad copy, then validates ads against Google Ads standards in real time to improve click-through rate, conversion rate, and Quality Score while lowering cost-per-click. Beyond Google Ads it links Meta and Yelp Ads accounts and Google Merchant Center, runs account audits and health scoring, cleans wasted search terms, builds Performance Max, RSA and sitelink assets, and automates recurring optimization tasks. It targets business owners, marketing agencies, and individual marketers, and is backed by 500 Global and Triple S Ventures. The web application is driven by a REST API at api.optimyzee.com whose OpenAPI 3.0 description is served publicly and anonymously at /docs (184 operations across 151 paths), though
   Optimyzee publishes no developer portal, API reference, SDK, or public API program around it.
+finops:
+- has_sources: true
+  method: derived
+  name: Optimyzee Finops
+  primary_unit: ''
+  service_category: ''
+  slug: optimyzee-finops
+  template: true
 image: https://optimyzee.com/og-image.png
 layout: provider
 modified: '2026-10-06'
 name: Optimyzee
 nav: Providers
 network: true
-overview: 'Optimyzee publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including App/Analyze/Google Ads/Audit API, App/Analyze/Google Ads/Health API, App/Analyze/Google Ads/Optimization API, and 37 more. Tagged areas include Company, Advertising, Google Ads, PPC, and Marketing.
+overview: 'Optimyzee publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including App/Analyze/Google Ads/Audit API, App/Analyze/Google Ads/Health API, App/Analyze/Google Ads/Optimization API, and 37 more. Tagged areas include Company, Advertising, Google Ads, PPC, and Marketing.
 
 
   The Optimyzee catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Optimyzee''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 20 more developer resources.'
+  Optimyzee''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 22 more developer resources.'
 plans:
 - name: Optimyzee Plans Pricing
   plan_count: 3
   slug: optimyzee-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Optimyzee Rate Limits
@@ -398,10 +426,27 @@ rules:
     warn: 9
   slug: optimyzee-rules
 score:
-  band: developing
-  composite: 40.4
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.69
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -409,13 +454,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 39.4
-    developer_ergonomics: 20.8
+    contract_quality: 42.9
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 40.4
+    operational_transparency: 4.8
+  previous_composite: 38.7
   provenance:
     conformance: derived
     contracts:
@@ -430,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -446,7 +491,7 @@ security:
 - kind: domain-security
   name: Optimyzee Domain Security
   slug: optimyzee-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: optimyzee-audit-and-optimize-account

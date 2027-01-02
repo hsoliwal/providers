@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -19,30 +20,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
-  name: Amazon Appflow Agentic Access
+  name: Amazon AppFlow Agentic Access
   operation_count: 25
   slug: amazon-appflow-agentic-access
   summary_line: 25 operations · 21 acting · 2 human-in-the-loop
@@ -52,18 +63,81 @@ apis:
   baseurl_source: declared
   description: Operations for managing connector profiles and connector registrations
   name: Amazon AppFlow Connectors API
+  phrasing_intents:
+  - id: CreateConnectorProfile
+    intent: Create a connector profile
+    question: How do I store credentials for a Salesforce or ServiceNow connector?
+  - id: DeleteConnectorProfile
+    intent: Delete a connector profile
+    question: How do I delete a connector profile I no longer use?
+  - id: DescribeConnector
+    intent: Describe a connector
+    question: What does a custom connector registered in my account look like?
+  - id: DescribeConnectorEntity
+    intent: Describe a connector entity
+    question: What fields does a Salesforce Account entity have?
+  - id: DescribeConnectorProfiles
+    intent: Describe connector profiles
+    question: Which connector profiles exist in my account?
+  - id: DescribeConnectors
+    intent: Describe connectors vended by AppFlow
+    question: What connectors does Amazon AppFlow vended for my account?
+  - id: ListConnectorEntities
+    intent: List entities a connector supports
+    question: Which entities does a Salesforce connector support?
+  - id: ListConnectors
+    intent: List custom connectors registered in my account
+    question: Which custom connectors have I registered in my account?
+  phrasing_ops: 13
   slug: amazon-appflow-connectors-api
 - baseURL: https://appflow.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing data flows
   name: Amazon AppFlow Flows API
+  phrasing_intents:
+  - id: CancelFlowExecutions
+    intent: Cancel active runs of a flow
+    question: How do I stop the currently running executions of a flow?
+  - id: CreateFlow
+    intent: Create a data flow
+    question: How do I set up a new data flow between a source and destination?
+  - id: DeleteFlow
+    intent: Delete a flow
+    question: How do I delete a flow I no longer need?
+  - id: DescribeFlow
+    intent: Describe a flow
+    question: What are the source, destination and trigger settings of a flow?
+  - id: DescribeFlowExecutionRecords
+    intent: List a flow's execution history
+    question: What runs has a flow completed, and did they succeed?
+  - id: ListFlows
+    intent: List my flows
+    question: Which flows are set up in my account?
+  - id: StartFlow
+    intent: Run an on-demand flow now
+    question: How do I run an on-demand flow immediately?
+  - id: StopFlow
+    intent: Deactivate a schedule or event-triggered flow
+    question: How do I deactivate a scheduled flow so it stops running?
+  phrasing_ops: 9
   slug: amazon-appflow-flows-api
 - baseURL: https://appflow.amazonaws.com
   baseurl_source: declared
   description: Operations for managing resource tags
   name: Amazon AppFlow Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an AppFlow flow
+    question: Which tags are attached to a particular AppFlow flow?
+  - id: TagResource
+    intent: Tag an AppFlow flow
+    question: How do I add a tag to an AppFlow flow?
+  - id: UntagResource
+    intent: Remove tags from an AppFlow flow
+    question: How do I remove a tag from an AppFlow flow?
+  phrasing_ops: 3
   slug: amazon-appflow-tags-api
-artifact_total: 217
+artifact_total: 220
 collections:
 - collection_type: postman
   name: Amazon AppFlow Connectors API
@@ -84,6 +158,83 @@ collections:
   name: Amazon AppFlow Connectors Tags API
   slug: open-amazon-appflow-tags-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-appflow/finops/amazon-appflow-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-appflow-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-appflow/rate-limits/amazon-appflow-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-appflow-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appflow/rules/amazon-appflow-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appflow-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appflow/rules/amazon-appflow-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appflow-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appflow/rules/amazon-appflow-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appflow-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appflow/vocabulary/amazon-appflow-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-appflow-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appflow/data-model/amazon-appflow-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-appflow-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appflow/cli/amazon-appflow-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-appflow-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-appflow/changelog/amazon-appflow-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-appflow-changelog.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/whitepapers/latest/aws-caf-security-perspective/deprecation.html
+- group: other
+  href: https://artifacts.apis.io/amazon-appflow/hosts/amazon-appflow-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-appflow-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-appflow/vendors/amazon-appflow-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-appflow-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appflow/packages/amazon-appflow-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-appflow-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: auth
+  href: https://artifacts.apis.io/amazon-appflow/security/amazon-appflow-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-appflow-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-appflow/plans/amazon-appflow-plans-pricing.yml
   title: ''
@@ -244,11 +395,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-appflow-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-appflow/terms/amazon-appflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-appflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-appflow/privacy/amazon-appflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-appflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-appflow/compliance/amazon-appflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-appflow-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-appflow/ai-preferences/amazon-appflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-appflow-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon AppFlow is a fully managed integration service that enables you to securely transfer data between SaaS applications like Salesforce, SAP, Zendesk, Slack, and ServiceNow, and AWS services like Amazon S3 and Amazon Redshift, in just a few clicks.
 examples:
 - key_count: 10
-  name: Amazon Appflow Example
+  name: Amazon AppFlow Example
   slug: amazon-appflow-example
 - key_count: 2
   name: Appflow Cancel Flow Executions Request Example
@@ -442,7 +613,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Appflow Finops
+  name: Amazon AppFlow Finops
   primary_unit: flow run
   service_category: ''
   slug: amazon-appflow-finops
@@ -646,7 +817,7 @@ json_schemas:
   property_count: 1
   slug: appflow-update-flow-response
 json_structures:
-- name: Amazon Appflow Structure
+- name: Amazon AppFlow Structure
   property_count: 11
   slug: amazon-appflow-structure
 - name: Appflow Cancel Flow Executions Request Structure
@@ -830,15 +1001,19 @@ network: true
 overview: 'Amazon AppFlow is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Connectors API, Flows API, and Tags API. Tagged areas include Amazon Web Services, Connectors, Dataflows, Data Integration, and ETL.
 
 
-  The Amazon AppFlow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon AppFlow catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon AppFlow''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 29 more developer resources.'
+  Amazon AppFlow''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 49 more developer resources.'
 plans:
-- name: Amazon Appflow Plans Pricing
+- name: Amazon AppFlow Plans Pricing
   plan_count: 2
   slug: amazon-appflow-plans-pricing
 random_paper: 12
+rate_limits:
+- limit_count: 6
+  name: Amazon AppFlow Rate Limits
+  slug: amazon-appflow-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -852,6 +1027,18 @@ rules:
     warn: 5
   slug: amazon-appflow-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Amazon AppFlow API Rules
+  rule_count: 57
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-appflow-rules
+- authorship: generated
   effective_rule_count: 82
   extends:
   - spectral:oas
@@ -864,41 +1051,58 @@ rules:
     warn: 21
   slug: amazon-appflow-spectral-rules
 score:
-  band: strong
-  composite: 55.1
+  band: exemplar
+  composite: 79.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.22
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 80.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 35.0
+    artifact_dirs: 44
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 31.6
-    developer_ergonomics: 65.5
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 55.1
+    contract_quality: 85.2
+    developer_ergonomics: 80.2
+    discoverability: 80.4
+    operational_transparency: 78.6
+  previous_composite: 79.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 4
+      derived: 0
       marker_coverage: 100.0
-      total: 4
+      total: 3
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -906,17 +1110,21 @@ score:
 screenshot: https://apis.io/screenshots/amazon-appflow/amazon-appflow-2026-07-25T195916.png
 security:
 - kind: authentication
-  name: Amazon Appflow Authentication
+  name: Amazon AppFlow Authentication
   slug: amazon-appflow-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Appflow Domain Security
+  name: Amazon AppFlow Domain Security
   slug: amazon-appflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Appflow Vulnerability Disclosure
+  name: Amazon AppFlow Vulnerability Disclosure
   slug: amazon-appflow-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon AppFlow Trust Center
+  slug: amazon-appflow-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-appflow
 tags:
 - Amazon Web Services

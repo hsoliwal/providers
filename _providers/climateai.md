@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 4
-  name: Climateai Agentic Access
+  name: ClimateAI Agentic Access
   operation_count: 89
   slug: climateai-agentic-access
   summary_line: 89 operations · 46 acting · 4 human-in-the-loop
@@ -169,7 +179,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/climateai/capabilities/climateai-capability-edges.yml
-  title: ''
+  title: ClimateAI Business Capability Map
   type: CapabilityMap
   url: capabilities/climateai-capability-edges.yml
 - group: company
@@ -289,6 +299,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/climateai-domain-security.yml
+- group: operate
+  href: https://artifacts.apis.io/climateai/deprecation/climateai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/climateai-deprecation-policy.yml
 created: '2026-08-02'
 description: ClimateAi (climate.ai) is a climate-intelligence company that turns global weather, climate and extreme-event modeling into decision-grade forecasts for agriculture, food and beverage, manufacturing, energy, finance, retail and federal/defense customers. Its ClimateLens products cover risk screening, monitoring and adaptation, and its developer surface is the LensConnect API — a REST weather and climate data API addressed by latitude and longitude that returns 30+ years of history (1995-present, ERA5-backed), a fixed 30-year climatology baseline, and AI-stitched probabilistic forecasts running from short-term through seasonal (~6 months) in a single continuous timeline, at ~25 km resolution with optional 1 km downscaling for select variables. A separate ClimateAI Platform gateway handles accounts, users, roles, permissions, device API keys and product routing.
 image: https://climate.ai/wp-content/uploads/2022/09/Logo_orange_dark.png
@@ -297,14 +312,14 @@ modified: '2026-08-04'
 name: ClimateAI
 nav: Providers
 network: true
-overview: 'ClimateAI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform API, Account API, Account Config API, and 12 more. Tagged areas include Company, Weather, Climate, Climate Intelligence, and Forecasting.
+overview: 'ClimateAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Platform API, Account API, Account Config API, and 12 more. Tagged areas include Company, Weather, Climate, Climate Intelligence, and Forecasting.
 
 
   The ClimateAI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ClimateAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
-random_paper: 1
+  ClimateAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -320,23 +335,40 @@ rules:
   slug: climateai-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 49.8
-    developer_ergonomics: 58.9
+    contract_quality: 56.3
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 44.5
+    operational_transparency: 16.7
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -362,11 +394,11 @@ score:
 screenshot: https://apis.io/screenshots/climateai/climateai-2026-08-07T163452.png
 security:
 - kind: authentication
-  name: Climateai Authentication
+  name: ClimateAI Authentication
   slug: climateai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Climateai Domain Security
+  name: ClimateAI Domain Security
   slug: climateai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

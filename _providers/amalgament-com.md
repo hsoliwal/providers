@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +101,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://amalgament.com/what-we-do
+- group: commercial
+  href: https://artifacts.apis.io/amalgament-com/terms/amalgament-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amalgament-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amalgament-com/privacy/amalgament-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amalgament-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amalgament-com/eligibility/amalgament-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amalgament-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amalgament-com/ai-preferences/amalgament-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amalgament-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amalgament-com/data-license/amalgament-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amalgament-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: The provider's documentation pages are HTML only and contain no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -107,34 +142,51 @@ modified: '2026-11-01'
 name: Amalgament
 nav: Providers
 network: true
-overview: 'Amalgament is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, TechnicalTeam, Automation, Small Business, and Artificial Intelligence.
+overview: 'Amalgament is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technical Team, Automation, Small Business, and Artificial Intelligence.
 
 
-  Amalgament''s developer surface includes pricing, getting-started guide, and 9 more developer resources.'
+  Amalgament''s developer surface includes pricing, getting-started guide, and 14 more developer resources.'
 plans:
-- name: Amalgament Com Plans Pricing
+- name: Amalgament Plans Pricing
   plan_count: 1
   slug: amalgament-com-plans-pricing
-random_paper: 19
+random_paper: 11
 score:
   band: emerging
-  composite: 13.3
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 19.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.36
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.4
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 48.2
+    developer_ergonomics: 11.6
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.0
   provenance:
     mcp: derived
   regulatory:
@@ -142,23 +194,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/amalgament-com/amalgament-com-2026-12-08T192054.png
 security:
 - kind: domain-security
-  name: Amalgament Com Domain Security
+  name: Amalgament Domain Security
   slug: amalgament-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: amalgament-com
 tags:
 - Company
-- TechnicalTeam
+- Technical Team
 - Automation
 - Small Business
 - Artificial Intelligence

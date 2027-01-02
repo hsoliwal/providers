@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.<your-subdomain>/v2.5
@@ -259,14 +269,14 @@ modified: '2026-08-04'
 name: OPAQUE
 nav: Providers
 network: true
-overview: 'OPAQUE publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Configs API, Auth API, Datasets API, and 8 more. Tagged areas include Confidential Computing, Confidential AI, AI Governance, Privacy, and Trusted Execution Environment.
+overview: 'OPAQUE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Asset Configs API, Auth API, Datasets API, and 8 more. Tagged areas include Confidential Computing, Confidential AI, AI Governance, Privacy, and Trusted Execution Environment.
 
 
   The OPAQUE catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OPAQUE''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 19 more developer resources.'
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -281,24 +291,41 @@ rules:
     warn: 6
   slug: opaque-rules
 score:
-  band: developing
-  composite: 44.0
+  band: emerging
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 43.0
-    developer_ergonomics: 66.1
+    contract_quality: 46.8
+    developer_ergonomics: 20.3
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 44.0
+    operational_transparency: 4.8
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     contracts:
@@ -313,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -323,13 +350,13 @@ score:
 screenshot: https://apis.io/screenshots/opaque/opaque-2026-08-07T190445.png
 security:
 - kind: authentication
-  name: Opaque Authentication
+  name: OPAQUE Authentication
   slug: opaque-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Opaque Domain Security
+  name: OPAQUE Domain Security
   slug: opaque-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: Authenticate against the OPAQUE Platform REST API
@@ -353,7 +380,7 @@ tags:
 - Agentic Workflows
 - RAG
 - Enterprise AI
-- secure-analytics
+- Secure Analytics
 - Data Clean Room
 - MCP
 website: https://www.opaque.co/

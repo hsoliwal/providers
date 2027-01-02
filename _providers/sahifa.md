@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,16 +65,35 @@ apis:
   baseurl_source: declared
   description: HTML or a URL to PDF, PDFShift v3 compatible
   name: Sahifa PDF API
+  phrasing_intents:
+  - id: convertPdf
+    intent: Convert HTML or a URL to PDF
+    question: How do I turn a web page into a PDF?
+  phrasing_ops: 1
   slug: sahifa-pdf-api
 - baseURL: https://api.sahifa.dev
   baseurl_source: declared
   description: Screenshots of a URL or HTML, ScreenshotOne compatible
   name: Sahifa Screenshots API
+  phrasing_intents:
+  - id: takeScreenshot
+    intent: Take a screenshot of a URL or HTML
+    question: How do I capture a screenshot of a public website?
+  - id: takeScreenshotPost
+    intent: Take a screenshot of long HTML
+    question: How do I screenshot a long HTML document that won't fit in a URL?
+  phrasing_ops: 2
   slug: sahifa-screenshots-api
 - baseURL: https://api.sahifa.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health
   name: Sahifa Status API
+  phrasing_intents:
+  - id: health
+    intent: Check the rendering service status
+    question: Is the Sahifa rendering service up and running?
+  phrasing_ops: 1
   slug: sahifa-status-api
 artifact_total: 10
 common:
@@ -191,6 +220,21 @@ common:
   title: ''
   type: DataResidency
   url: https://sahifa.dev/en/data-residency
+- group: commercial
+  href: https://artifacts.apis.io/sahifa/terms/sahifa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sahifa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sahifa/privacy/sahifa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sahifa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sahifa/eligibility/sahifa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sahifa-eligibility.yml
 created: '2026-09-28'
 description: Sahifa provides a PDF and screenshot API hosted in Saudi Arabia, converting HTML to PDF and web pages to images. It runs on Oracle Cloud in Jeddah, ensuring data never leaves the Kingdom. The service offers a free sandbox tier and paid plans for businesses needing secure, localized document rendering.
 finops:
@@ -211,13 +255,13 @@ modified: '2026-10-08'
 name: Sahifa
 nav: Providers
 network: true
-overview: 'Sahifa publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: PDF API, Screenshots API, and Status API. Tagged areas include Company, PDF, Screenshots, Saudi Arabia, and Cloud.
+overview: 'Sahifa publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: PDF API, Screenshots API, and Status API. Tagged areas include Company, PDF, Screenshots, Saudi Arabia, and Cloud.
 
 
   The Sahifa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sahifa''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 20 more developer resources.'
+  Sahifa''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
 plans:
 - name: Sahifa Plans Pricing
   plan_count: 4
@@ -237,23 +281,40 @@ rules:
     warn: 1
   slug: sahifa-rules
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.79
+      facet: regulatory
+      mean: 15.1
+      score: 27.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: -0.1
   facets:
-    access_clarity: 59.2
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 60.3
-    developer_ergonomics: 35.7
+    contract_quality: 67.9
+    developer_ergonomics: 51.2
     discoverability: 69.6
-    operational_transparency: 15.8
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -262,7 +323,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 55.6
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,9 +339,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

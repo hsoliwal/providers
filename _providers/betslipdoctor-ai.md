@@ -20,34 +20,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Betslipdoctor Ai Agentic Access
+  name: BetSlip Doctor Agentic Access
   operation_count: 6
   slug: betslipdoctor-ai-agentic-access
   summary_line: 6 operations · 2 acting
@@ -78,8 +88,13 @@ apis:
   description: The Slips API from BetSlip Doctor — 1 operation(s) for slips.
   name: BetSlip Doctor Slips API
   slug: betslipdoctor-ai-slips-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/betslipdoctor-ai/capabilities/betslipdoctor-ai-capability-edges.yml
+  title: BetSlip Doctor Business Capability Map
+  type: CapabilityMap
+  url: capabilities/betslipdoctor-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/betslipdoctor-ai/vocabulary/betslipdoctor-ai-vocabulary.yml
   title: ''
@@ -197,8 +212,21 @@ common:
   title: ''
   type: Website
   url: https://betslipdoctor.ai/
+- group: other
+  href: https://artifacts.apis.io/betslipdoctor-ai/privacy/betslipdoctor-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betslipdoctor-ai-privacy-policy.yml
 created: '2026-11-02'
 description: 'BetSlip Doctor (BSD) is the platform where cappers bring their bettors: free clubs, verified records, graded picks and Tail. Grade is the proof engine. With eligible Pro or Elite Agent Connect access, your authorized agent can run a Grade and read a saved report you own. Explore graded picks and capper records in Tail. The service offers a mobile app for iOS and a web interface, supporting sports betting analytics and community features.'
+finops:
+- has_sources: true
+  method: derived
+  name: BetSlip Doctor Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: betslipdoctor-ai-finops
+  template: false
 image: https://betslipdoctor.ai/opengraph-image?f3dc0247f5bf3355
 json_schemas:
 - name: GradeSlipRequest
@@ -216,18 +244,18 @@ modified: '2026-11-02'
 name: BetSlip Doctor
 nav: Providers
 network: true
-overview: 'BetSlip Doctor publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Board API, Grade API, History API, and 2 more. Tagged areas include Company, Sports, Betting, Analytics, and Mobile.
+overview: 'BetSlip Doctor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Board API, Grade API, History API, and 2 more. Tagged areas include Company, Sports, Betting, Analytics, and Mobile.
 
 
   The BetSlip Doctor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BetSlip Doctor''s developer surface includes authentication, support, pricing, documentation, getting-started guide, API reference, and 19 more developer resources.'
+  BetSlip Doctor''s developer surface includes authentication, support, pricing, documentation, getting-started guide, API reference, and 21 more developer resources.'
 plans:
-- name: Betslipdoctor Ai Plans Pricing
+- name: BetSlip Doctor Plans Pricing
   plan_count: 3
   slug: betslipdoctor-ai-plans-pricing
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -242,27 +270,52 @@ rules:
     warn: 1
   slug: betslipdoctor-ai-rules
 scopes:
-- name: Betslipdoctor Ai Scopes
-  scope_count: 0
+- name: BetSlip Doctor Scopes
+  scope_count: 15
   slug: betslipdoctor-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 15 scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.29
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 63.8
+    artifact_dirs: 36
+    catalog_earned: 63.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 49.7
-    developer_ergonomics: 30.4
-    discoverability: 65.0
+    contract_quality: 53.5
+    developer_ergonomics: 45.9
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,20 +331,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Betslipdoctor Ai Authentication
+  name: BetSlip Doctor Authentication
   slug: betslipdoctor-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Betslipdoctor Ai Domain Security
+  name: BetSlip Doctor Domain Security
   slug: betslipdoctor-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -96,7 +106,7 @@ apis:
   description: Customer vehicles serviced by the shop.
   name: Tekmetric Vehicles API
   slug: tekmetric-vehicles-api
-artifact_total: 29
+artifact_total: 48
 collections:
 - collection_type: open
   name: Tekmetric Appointments API
@@ -129,6 +139,94 @@ collections:
   name: Tekmetric API
   slug: open-tekmetric
 common:
+- group: operate
+  href: https://artifacts.apis.io/tekmetric/changelog/tekmetric-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tekmetric-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tekmetric/rules/tekmetric-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tekmetric-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tekmetric/json-ld/tekmetric-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tekmetric-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tekmetric/vocabulary/tekmetric-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tekmetric-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tekmetric/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tekmetric/data-model/tekmetric-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tekmetric-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.tekmetric.com/
+- group: design
+  href: https://artifacts.apis.io/tekmetric/errors/tekmetric-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tekmetric-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tekmetric/conformance/tekmetric-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tekmetric-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tekmetric/llms/tekmetric-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tekmetric-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tekmetric/well-known/tekmetric-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tekmetric-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tekmetric/hosts/tekmetric-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tekmetric-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tekmetric/vendors/tekmetric-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tekmetric-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tekmetric.com/legal/terms-of-service-website
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.tekmetric.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tekmetric.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tekmetric.com/legal/privacy-policy-website
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tekmetric.com/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.tekmetric.com/leadership
 - group: company
   title: ''
   type: Blog
@@ -139,7 +237,7 @@ common:
   url: https://www.tekmetric.com/pricing
 - group: other
   href: https://artifacts.apis.io/tekmetric/capabilities/tekmetric-capability-edges.yml
-  title: ''
+  title: Tekmetric Business Capability Map
   type: CapabilityMap
   url: capabilities/tekmetric-capability-edges.yml
 - group: agent
@@ -162,11 +260,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/tekmetric-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/tekmetric/scopes/tekmetric-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/tekmetric-scopes.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -198,8 +291,16 @@ common:
   title: ''
   type: FinOps
   url: finops/tekmetric-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: No official OpenAPI spec is published; existing specs are unofficial community versions.
+  evidence:
+  - status: 200
+    url: https://shop.tekmetric.com/api/v1
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-04'
-description: Tekmetric is a cloud-based auto repair shop management platform (digital vehicle inspections, estimates, repair orders, inventory, job/technician tracking, and customer communication). Tekmetric operates a partner-gated REST API - access requires requesting credentials at api.tekmetric.com and waiting for Tekmetric's approval (no self-serve signup or public API reference); approved partners authenticate with OAuth 2.0 client credentials against a sandbox or production base URL and read shop, customer, vehicle, repair order, job, employee, appointment, canned job, and inventory data.
+description: Tekmetric provides a comprehensive, cloud‑based auto repair shop management platform designed to streamline shop operations of all sizes. The solution includes digital vehicle inspections, detailed estimates, repair order management, parts and tire inventory tracking, job and technician scheduling, and robust customer communication tools. While the core product is delivered as a SaaS offering, access to its data is controlled through a partner‑gated REST API. Prospective partners must request credentials via the Tekmetric portal, after which approved developers receive OAuth 2.0 client‑credentials tokens to securely query shop, customer, vehicle, repair order, job, employee, appointment, canned‑job, and inventory information. This API enables integration with third‑party services and custom workflows while maintaining strict access controls.
 finops:
 - has_sources: true
   method: generated
@@ -209,18 +310,72 @@ finops:
   slug: tekmetric-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tekmetric.png
+json_schemas:
+- name: AppointmentPage
+  property_count: 8
+  slug: tekmetric-appointment-page
+- name: Appointment
+  property_count: 7
+  slug: tekmetric-appointment
+- name: CannedJobPage
+  property_count: 8
+  slug: tekmetric-canned-job-page
+- name: CustomerPage
+  property_count: 8
+  slug: tekmetric-customer-page
+- name: Customer
+  property_count: 9
+  slug: tekmetric-customer
+- name: EmployeePage
+  property_count: 8
+  slug: tekmetric-employee-page
+- name: Employee
+  property_count: 5
+  slug: tekmetric-employee
+- name: InventoryPartPage
+  property_count: 8
+  slug: tekmetric-inventory-part-page
+- name: JobPage
+  property_count: 8
+  slug: tekmetric-job-page
+- name: Job
+  property_count: 9
+  slug: tekmetric-job
+- name: RepairOrderPage
+  property_count: 8
+  slug: tekmetric-repair-order-page
+- name: RepairOrder
+  property_count: 10
+  slug: tekmetric-repair-order
+- name: Shop
+  property_count: 5
+  slug: tekmetric-shop
+- name: TokenResponse
+  property_count: 4
+  slug: tekmetric-token-response
+- name: VehiclePage
+  property_count: 8
+  slug: tekmetric-vehicle-page
+- name: Vehicle
+  property_count: 8
+  slug: tekmetric-vehicle
+jsonld:
+- class_count: 13
+  name: Tekmetric Context
+  property_count: 60
+  slug: tekmetric-context
 layout: provider
 modified: '2026-10-06'
 name: Tekmetric
 nav: Providers
 network: true
-overview: 'Tekmetric publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Canned Jobs API, Customers API, and 6 more. Tagged areas include Automotive, Auto Repair, Shop Management, Fleet Management, and Vertical SaaS.
+overview: 'Tekmetric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Appointments API, Canned Jobs API, Customers API, and 6 more. Tagged areas include Automotive, Auto Repair, Shop Management, Fleet Management, and Vertical SaaS.
 
 
-  The Tekmetric catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Tekmetric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tekmetric''s developer surface includes engineering blog, pricing, authentication, documentation, and 11 more developer resources.'
+  Tekmetric''s developer surface includes changelog, support, engineering blog, pricing, authentication, documentation, and 27 more developer resources.'
 plans:
 - name: Tekmetric Plans Pricing
   plan_count: 11
@@ -235,13 +390,13 @@ rate_limits:
   slug: tekmetric-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Tekmetric API Rules
-  rule_count: 64
+  rule_count: 65
   severity_counts:
-    error: 62
+    error: 63
     hint: 0
     info: 1
     warn: 1
@@ -252,39 +407,59 @@ scopes:
   slug: tekmetric-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.95
+      facet: regulatory
+      mean: 15.1
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.5
+    artifact_dirs: 32
+    catalog_earned: 76.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.5
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 3.0
   facets:
-    access_clarity: 44.7
-    contract_governance: 13.6
-    contract_quality: 48.0
-    developer_ergonomics: 15.5
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 35.4
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 67.1
+    developer_ergonomics: 26.0
+    discoverability: 76.8
+    operational_transparency: 38.1
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -302,7 +477,13 @@ security:
 - kind: trust-center
   name: Tekmetric Trust Center
   slug: tekmetric-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2, ISO 27001, PCI DSS
+skill_count: 2
+skills:
+- name: tekmetric-fetch-shop-details
+  slug: tekmetric-fetch-shop-details
+- name: list-appointments
+  slug: tekmetric-list-appointments
 slug: tekmetric
 tags:
 - Automotive

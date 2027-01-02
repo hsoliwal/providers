@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 13.1
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Read Applied Epic client (account) records - client lookup, benefits data such as employee counts and HIPAA compliance, and identifiers used for VoIP caller identification. Confirmed endpoint GET /crm
@@ -63,6 +73,56 @@ apis:
   slug: applied-systems-activities-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/applied-systems/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/applied-systems/conformance/applied-systems-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/applied-systems-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/applied-systems/well-known/applied-systems-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/applied-systems-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/applied-systems/hosts/applied-systems-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/applied-systems-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/applied-systems/integrations/applied-systems-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/applied-systems-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/applied-systems/vendors/applied-systems-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/applied-systems-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www1.appliedsystems.com/en-us/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www1.appliedsystems.com/en-us/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www1.appliedsystems.com/en-us/company/newsroom/press-releases/2026/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www1.appliedsystems.com/en-us/company/leadership/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www1.appliedsystems.com/en-us/blog/
 - group: auth
   href: https://artifacts.apis.io/applied-systems/security/applied-systems-domain-security.yml
   title: ''
@@ -99,6 +159,16 @@ common:
   title: ''
   type: FinOps
   url: finops/applied-systems-finops.yml
+coverage:
+  checked: '2026-12-07'
+  detail: The provider’s documentation is public markdown but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found.
+  evidence:
+  - status: 200
+    url: https://devcenter.myappliedproducts.com/docs/overview
+  - status: 404
+    url: https://api.myappliedproducts.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-10'
 description: 'Applied Systems is a leading global provider of cloud-based software for the business of insurance, best known for the Applied Epic agency management system (plus TAM, Applied CSR24, and related products). Applied exposes a RESTful developer platform for Applied Epic through the Applied Dev Center at devcenter.myappliedproducts.com, superseding the older Applied Epic SDK. The APIs let certified partners and agencies read and write core Epic data - clients/accounts, policies, contacts, attachments, and activities - over OAuth 2.0. Access is gated: developers register, build and test an app against a sandbox, then submit a production request (name, email, organization, enterprise ID, and Epic database name) that Applied must approve before production credentials are issued. Base URL for the platform is https://api.myappliedproducts.com.'
 finops:
@@ -118,7 +188,7 @@ network: true
 overview: 'Applied Systems is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Agency Management, Applied Epic, and CRM.
 
 
-  Applied Systems'' developer surface includes documentation and 7 more developer resources.'
+  Applied Systems'' developer surface includes engineering blog, documentation, and 17 more developer resources.'
 plans:
 - name: Applied Systems Plans Pricing
   plan_count: 3
@@ -130,31 +200,50 @@ rate_limits:
   slug: applied-systems-rate-limits
 score:
   band: emerging
-  composite: 11.9
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 16.6
+      score: 17.8
+      weight: 0.15
+    base: 20.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.91
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
-    contract_governance: 0.0
+    access_clarity: 23.4
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 11.9
+    developer_ergonomics: 27.2
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 20.7
+  provenance:
+    conformance: first-party
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

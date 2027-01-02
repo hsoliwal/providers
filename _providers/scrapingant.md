@@ -19,37 +19,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Scrapingant Agentic Access
-  operation_count: 6
+  name: ScrapingAnt Agentic Access
+  operation_count: 7
   slug: scrapingant-agentic-access
-  summary_line: 6 operations · 4 acting
+  summary_line: 7 operations · 4 acting
 api_count: 2
 apis:
 - description: ScrapingAnt is a web scraping API service that handles proxy rotation, headless browsers, and CAPTCHA solving for reliable web data extraction.
@@ -59,19 +69,46 @@ apis:
   baseurl_source: declared
   description: The ScrapingAnt web scraping endpoint. GET/POST/PUT/PATCH/DELETE /v2/general renders a target URL in headless Chrome behind rotating proxies and returns the page HTML; a non-GET method is proxied thro
   name: ScrapingAnt Scraping API
+  phrasing_intents:
+  - id: scrape
+    intent: Scrape a web page
+    question: How do I scrape a website that uses JavaScript?
+  phrasing_ops: 1
   slug: scrapingant-scraping-api
 - baseURL: https://api.scrapingant.com
   baseurl_source: declared
   description: Account credit metering for ScrapingAnt. GET /v2/usage returns the current plan name, subscription period, total plan credits and remaining credits - the only way to observe budget on an API that publ
   name: ScrapingAnt Usage API
+  phrasing_intents:
+  - id: scrapingant_usage_v2_usage_get
+    intent: Check API credit usage
+    question: How many API credits have I used so far?
+  phrasing_ops: 1
   slug: scrapingant-usage-api
 - description: First-party hosted remote MCP server at https://api.scrapingant.com/mcp/ exposing get_web_page_html, get_web_page_markdown and get_web_page_text to MCP clients over streamable HTTP, authenticated with
   name: ScrapingAnt MCP Server
   slug: scrapingant-mcp-server
-- baseURL: https://api.scrapingant.com/v2
-  baseurl_source: declared
+- baseURL: https://api.scrapingant.com
+  baseurl_source: contract
   description: The General API from ScrapingAnt — 1 operation(s) for general.
   name: ScrapingAnt General API
+  phrasing_intents:
+  - id: scrapingant_general_request_v2_general_post
+    intent: POST to the general endpoint
+    question: Can I POST a request to a URL through the general endpoint?
+  - id: getV2General
+    intent: Scrape a page with the general endpoint
+    question: How do I scrape a website's HTML with the general endpoint?
+  - id: putV2General
+    intent: PUT a request to the general endpoint
+    question: Can I send a PUT request to a URL through the general endpoint?
+  - id: patchV2General
+    intent: PATCH a request via the general endpoint
+    question: Can I PATCH a request to a URL through the general endpoint?
+  - id: deleteV2General
+    intent: DELETE a request via the general endpoint
+    question: Can I DELETE a request to a URL through the general endpoint?
+  phrasing_ops: 5
   slug: scrapingant-general-api
 artifact_total: 19
 collections:
@@ -232,12 +269,37 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/ScrapingAnt
+- group: commercial
+  href: https://artifacts.apis.io/scrapingant/terms/scrapingant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scrapingant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingant/privacy/scrapingant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scrapingant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingant/eligibility/scrapingant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scrapingant-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scrapingant/ai-preferences/scrapingant-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scrapingant-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scrapingant/data-license/scrapingant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scrapingant-data-license.yml
 created: '2026-03-29'
 description: ScrapingAnt is a web-data infrastructure platform operated by DATAANT that puts headless Chrome rendering, a rotating pool of 3M+ residential and datacenter proxies, CAPTCHA avoidance and AI-powered extraction behind a single HTTP API. One request returns a fully JavaScript-rendered page as raw HTML, as LLM-ready Markdown, as an extended JSON envelope carrying cookies, headers, XHRs and iframes, or as structured JSON described in plain English. A hosted, remote MCP server exposes three of those formats as native tools to Claude, Cursor, Windsurf, Cline and VS Code, so an AI agent gets live web access without running a browser locally. Billing is metered in API credits with a permanently free 10,000-credit monthly tier; standalone rotating proxies are sold separately by bandwidth.
 finops:
 - has_sources: true
   method: derived
-  name: Scrapingant Finops
+  name: ScrapingAnt Finops
   primary_unit: credits
   service_category: ''
   slug: scrapingant-finops
@@ -252,24 +314,24 @@ modified: '2026-08-29'
 name: ScrapingAnt
 nav: Providers
 network: true
-overview: 'ScrapingAnt publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Scraping API, Usage API, General API, and 2 more. Tagged areas include Data Extraction, Proxies, Web Scraping, Browser Automation, and AI Agents.
+overview: 'ScrapingAnt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Scraping API, Usage API, General API, and 2 more. Tagged areas include Data Extraction, Proxies, Web Scraping, Browser Automation, and AI Agents.
 
 
   The ScrapingAnt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ScrapingAnt''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, pricing, signup flow, and 26 more developer resources.'
+  ScrapingAnt''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Scrapingant Plans Pricing
+- name: ScrapingAnt Plans Pricing
   plan_count: 6
   slug: scrapingant-plans-pricing
-- name: Scrapingant Price Estimates
+- name: ScrapingAnt Price Estimates
   plan_count: 0
   slug: scrapingant-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 7
-  name: Scrapingant Rate Limits
+  name: ScrapingAnt Rate Limits
   slug: scrapingant-rate-limits
 rules:
 - authorship: generated
@@ -286,23 +348,46 @@ rules:
   slug: scrapingant-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.49
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 72.4
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 50.5
-    developer_ergonomics: 63.7
+    contract_quality: 57.2
+    developer_ergonomics: 62.2
     discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 52.9
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -328,11 +413,11 @@ score:
 screenshot: https://apis.io/screenshots/scrapingant/scrapingant-2026-06-20T193558.png
 security:
 - kind: authentication
-  name: Scrapingant Authentication
+  name: ScrapingAnt Authentication
   slug: scrapingant-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Scrapingant Domain Security
+  name: ScrapingAnt Domain Security
   slug: scrapingant-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

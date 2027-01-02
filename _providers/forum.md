@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,6 +65,7 @@ apis:
   slug: forum-account-api
 - baseURL: https://api.forum.market/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Exchange status and server time
   name: Forum Exchange API
   slug: forum-exchange-api
@@ -70,6 +81,7 @@ apis:
   slug: forum-funding-api
 - baseURL: https://api.forum.market/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Attention index values and history
   name: Forum Indices API
   slug: forum-indices-api
@@ -80,6 +92,7 @@ apis:
   slug: forum-market-data-api
 - baseURL: https://api.forum.market/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Market listings and details
   name: Forum Markets API
   slug: forum-markets-api
@@ -131,6 +144,11 @@ collections:
   name: Forum Account Positions API
   slug: open-forum-positions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/forum/capabilities/forum-capability-edges.yml
+  title: Forum Business Capability Map
+  type: CapabilityMap
+  url: capabilities/forum-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -268,9 +286,19 @@ common:
   url: overlays/forum-openapi-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/forum/arazzo/forum-place-order.yml
-  title: ''
+  title: Discover a market and place an order
   type: Arazzo
   url: arazzo/forum-place-order.yml
+- group: commercial
+  href: https://artifacts.apis.io/forum/terms/forum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forum/eligibility/forum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/forum-eligibility.yml
 created: '2026-07-17'
 description: 'Forum is a centralized exchange offering exposure to engagement-backed assets — "the first exchange to trade on attention." It turns online attention across social, search, and streaming data into measurable, tradable attention indices, then lists continuous perpetual-style futures contracts on top of them so participants can go long or short on cultural relevance as a new asset class. Forum (Y Combinator W26, based in New York City) exposes a full public developer surface: an OpenAPI 3.1 REST API at api.forum.market/v1 for market data, order management, positions, and account queries, and an AsyncAPI 3.0 WebSocket feed at wss://api.forum.market/ws/v1 for real-time order book, ticker, trade, index, and funding updates. Authentication is HMAC-SHA256 request signing with read/trade API-key permissions, and the docs ship an agent-native discovery surface (llms.txt, agent-card, agent-skills, and a documentation MCP server).'
 image: https://mintcdn.com/forum-f20ab882/NO88uiJ9um9e-WSg/images/dark.png
@@ -283,14 +311,14 @@ modified: '2026-10-06'
 name: Forum
 nav: Providers
 network: true
-overview: 'Forum publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Exchange API, Fills API, and 6 more. Tagged areas include Company, Trading, Exchange, Perpetual Futures, and Market Data.
+overview: 'Forum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Exchange API, Fills API, and 6 more. Tagged areas include Company, Trading, Exchange, Perpetual Futures, and Market Data.
 
 
   The Forum catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Forum''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, support, and 23 more developer resources.'
-random_paper: 1
+  Forum''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, support, and 26 more developer resources.'
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Forum Rate Limits
@@ -310,22 +338,39 @@ rules:
   slug: forum-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.8
+      facet: regulatory
+      mean: 20.6
+      score: 15.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.58
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 23.7
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 59.9
-    developer_ergonomics: 21.4
+    contract_quality: 63.6
+    developer_ergonomics: 39.5
     discoverability: 75.0
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +378,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.0
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -349,9 +394,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -365,7 +410,7 @@ security:
 - kind: domain-security
   name: Forum Domain Security
   slug: forum-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Forum

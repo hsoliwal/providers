@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -50,39 +60,188 @@ agentic_access:
   operation_count: 21
   slug: typesense-agentic-access
   summary_line: 21 operations · 12 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: http://localhost:8108
   baseurl_source: declared
   description: Log and retrieve user interaction events such as clicks, conversions, and visits for tracking search behavior and personalization.
   name: Typesense Analytics Events API
+  phrasing_intents:
+  - id: createAnalyticsEvent
+    intent: Log a search behavior event
+    question: How do I record a user click on a search result?
+  - id: listAnalyticsEvents
+    intent: List search analytics events
+    question: Which clicks, conversions or visits have been logged?
+  phrasing_ops: 2
   slug: typesense-analytics-events-api
 - baseURL: http://localhost:8108
   baseurl_source: declared
   description: Operational endpoints for managing the analytics subsystem.
   name: Typesense Analytics Operations API
+  phrasing_intents:
+  - id: flushAnalytics
+    intent: Flush analytics data to disk
+    question: How do I make sure search analytics data is saved before a restart?
+  - id: getAnalyticsStatus
+    intent: Check the analytics subsystem status
+    question: Is the analytics subsystem operational right now?
+  phrasing_ops: 2
   slug: typesense-analytics-operations-api
 - baseURL: http://localhost:8108
   baseurl_source: declared
   description: Create and manage analytics rules that control how search queries and user events are aggregated for query suggestions and relevance tuning.
   name: Typesense Analytics Rules API
+  phrasing_intents:
+  - id: listAnalyticsRules
+    intent: List analytics rules
+    question: Which analytics rules are configured for aggregating queries or events?
+  - id: createAnalyticsRule
+    intent: Create an analytics rule
+    question: How do I start tracking frequently searched queries as a popular_queries rule?
+  - id: getAnalyticsRule
+    intent: Get an analytics rule
+    question: What type and parameters does a specific analytics rule have?
+  - id: upsertAnalyticsRule
+    intent: Create or update an analytics rule
+    question: How do I create an analytics rule if it doesn't exist yet?
+  - id: deleteAnalyticsRule
+    intent: Delete an analytics rule
+    question: How do I remove an analytics rule I no longer need?
+  phrasing_ops: 5
   slug: typesense-analytics-rules-api
 - baseURL: https://cloud.typesense.org/api/v1
   baseurl_source: declared
   description: Create, retrieve, update, and terminate Typesense Cloud clusters. Manage cluster lifecycle and generate Typesense Server API keys.
   name: Typesense Cluster Management API
+  phrasing_intents:
+  - id: createCluster
+    intent: Provision a new Typesense Cloud cluster
+    question: How do I provision a new Typesense Cloud cluster?
+  - id: listClusters
+    intent: List my Typesense Cloud clusters
+    question: Which Typesense Cloud clusters do I have?
+  - id: getCluster
+    intent: Get a Typesense Cloud cluster
+    question: What is the status and configuration of one cluster?
+  - id: updateCluster
+    intent: Rename or reconfigure a cluster
+    question: Can I rename an existing cluster?
+  - id: terminateCluster
+    intent: Terminate a Typesense Cloud cluster
+    question: How do I permanently destroy a cluster?
+  - id: generateApiKey
+    intent: Generate API keys for a cluster
+    question: How do I get admin and search-only API keys for a cluster?
+  phrasing_ops: 6
   slug: typesense-cluster-management-api
 - baseURL: https://cloud.typesense.org/api/v1
   baseurl_source: declared
   description: Schedule, retrieve, list, and cancel configuration changes to running clusters such as memory upgrades, version changes, and HA toggles.
   name: Typesense Configuration Changes API
+  phrasing_intents:
+  - id: createConfigurationChange
+    intent: Schedule a cluster configuration change
+    question: How do I upgrade a cluster's memory or vCPU allocation?
+  - id: listConfigurationChanges
+    intent: List pending and applied configuration changes
+    question: Which configuration changes are scheduled or applied to my cluster?
+  - id: getConfigurationChange
+    intent: Retrieve a scheduled configuration change
+    question: What are the details of a specific configuration change?
+  - id: updateConfigurationChange
+    intent: Cancel a scheduled configuration change
+    question: How do I cancel a pending cluster upgrade?
+  phrasing_ops: 4
   slug: typesense-configuration-changes-api
 - baseURL: https://cloud.typesense.org/api/v1
   baseurl_source: declared
   description: Manage Typesense Server configuration parameters for cloud clusters.
   name: Typesense Server Configuration Parameters API
+  phrasing_intents:
+  - id: getServerConfigurationParameters
+    intent: Get a cluster's Typesense server config
+    question: What cache size and thread pool is my Typesense cluster currently using?
+  - id: updateServerConfigurationParameters
+    intent: Change a cluster's Typesense server config
+    question: How do I raise the cache size on my Typesense cluster?
+  phrasing_ops: 2
   slug: typesense-server-configuration-parameters-api
-artifact_total: 131
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: A collection is defined by a schema
+  name: Typesense Collections API
+  slug: typesense-collections-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Conversational Search (RAG)
+  name: Typesense Conversations API
+  slug: typesense-conversations-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage curation sets
+  name: Typesense Curation Sets API
+  slug: typesense-curation-sets-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Debugging information
+  name: Typesense Debug API
+  slug: typesense-debug-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: A document is an individual record to be indexed and belongs to a collection
+  name: Typesense Documents API
+  slug: typesense-documents-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: The health API from Typesense, for health.
+  name: Typesense Health API
+  slug: typesense-health-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage API Keys with fine-grain access control
+  name: Typesense Keys API
+  slug: typesense-keys-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage NL search models
+  name: Typesense Nl Search Models API
+  slug: typesense-nl-search-models-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage Typesense cluster
+  name: Typesense Operations API
+  slug: typesense-operations-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Store and reference search parameters
+  name: Typesense Presets API
+  slug: typesense-presets-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage stemming dictionaries
+  name: Typesense Stemming API
+  slug: typesense-stemming-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage stopwords sets
+  name: Typesense Stopwords API
+  slug: typesense-stopwords-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Manage synonyms
+  name: Typesense Synonyms API
+  slug: typesense-synonyms-api
+- baseURL: http://localhost:8108
+  baseurl_source: declared
+  description: Typesense can aggregate search queries for both analytics purposes and for query suggestions.
+  name: Typesense Analytics API
+  slug: typesense-analytics-api
+artifact_total: 202
+asyncapis:
+- description: ''
+  name: Typesense Webhooks
+  slug: typesense-webhooks
 collections:
 - collection_type: open
   name: Typesense Analytics API
@@ -166,6 +325,99 @@ collections:
   name: Typesense Analytics Analytics Events Vector Search API
   slug: open-typesense-vector-search-api
 common:
+- group: build
+  href: https://artifacts.apis.io/typesense/mcp/typesense-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/typesense-tool-crosswalk.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/rules/typesense-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/typesense-rules.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/rules/typesense-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/typesense-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/typesense/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/asyncapi/typesense-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/typesense-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/data-model/typesense-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/typesense-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/errors/typesense-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/typesense-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/typesense/conformance/typesense-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/typesense-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/typesense/overlays/typesense-analytics-events-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/typesense-analytics-events-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/typesense/llms/typesense-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/typesense-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/typesense/mcp/typesense-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/typesense-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/typesense/well-known/typesense-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/typesense-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/typesense/hosts/typesense-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/typesense-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/typesense/integrations/typesense-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/typesense-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/typesense/vendors/typesense-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/typesense-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/typesense/packages/typesense-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/typesense-packages.yml
+- group: build
+  href: https://artifacts.apis.io/typesense/packages/typesense-packages.yml
+  title: ''
+  type: Packages
+  url: packages/typesense-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://typesense.org/support
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.docker.com/accounts/organization/setup/orgs/
 - group: commercial
   href: https://artifacts.apis.io/typesense/plans/typesense-plans-pricing.yml
   title: ''
@@ -183,7 +435,7 @@ common:
   url: finops/typesense-finops.yml
 - group: other
   href: https://artifacts.apis.io/typesense/capabilities/typesense-capability-edges.yml
-  title: ''
+  title: Typesense Business Capability Map
   type: CapabilityMap
   url: capabilities/typesense-capability-edges.yml
 - group: agent
@@ -239,10 +491,6 @@ common:
   url: https://typesense.org/pricing/
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://typesense.org/terms/
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://typesense.org/privacy/
 - group: design
@@ -285,6 +533,11 @@ common:
   title: ''
   type: SpectralRules
   url: rules/typesense-rules.yml
+- group: other
+  href: https://artifacts.apis.io/typesense/privacy/typesense-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/typesense-privacy-policy.yml
 created: '2026-05-03'
 description: Typesense is a fast, typo-tolerant, open-source search engine designed for developer productivity. It provides instant search experiences with support for full-text search, faceting, filtering, sorting, geo-based search, vector search, and conversational AI search. Typesense is available as an open-source self-hosted solution or as a managed cloud service via Typesense Cloud.
 examples:
@@ -327,9 +580,24 @@ finops:
   template: false
 image: https://typesense.org/favicon-32x32.png
 json_schemas:
+- name: AnalyticsEventCreateResponse
+  property_count: 1
+  slug: typesense-analytics-event-create-response
+- name: AnalyticsEventCreateSchema
+  property_count: 3
+  slug: typesense-analytics-event-create-schema
 - name: Typesense Analytics Event
   property_count: 3
   slug: typesense-analytics-event
+- name: AnalyticsRuleCreateSchema
+  property_count: 3
+  slug: typesense-analytics-rule-create-schema
+- name: AnalyticsRule
+  property_count: 4
+  slug: typesense-analytics-rule
+- name: AnalyticsStatus
+  property_count: 2
+  slug: typesense-analytics-status
 - name: AnalyticsEvent
   property_count: 4
   slug: typesense-analyticsevent
@@ -348,6 +616,18 @@ json_schemas:
 - name: AnalyticsStatus
   property_count: 2
   slug: typesense-analyticsstatus
+- name: ApiKeyDeleteResponse
+  property_count: 1
+  slug: typesense-api-key-delete-response
+- name: ApiKeySchema
+  property_count: 6
+  slug: typesense-api-key-schema
+- name: ApiKey
+  property_count: 8
+  slug: typesense-api-key
+- name: ApiKeysResponse
+  property_count: 1
+  slug: typesense-api-keys-response
 - name: ApiKey
   property_count: 7
   slug: typesense-apikey
@@ -357,9 +637,21 @@ json_schemas:
 - name: ApiKeysResponse
   property_count: 1
   slug: typesense-apikeysresponse
+- name: APIStatsResponse
+  property_count: 13
+  slug: typesense-apistats-response
+- name: ClusterApiKeys
+  property_count: 2
+  slug: typesense-cluster-api-keys
+- name: ClusterCreateSchema
+  property_count: 11
+  slug: typesense-cluster-create-schema
 - name: Cluster
   property_count: 15
   slug: typesense-cluster
+- name: ClusterUpdateSchema
+  property_count: 2
+  slug: typesense-cluster-update-schema
 - name: ClusterApiKeys
   property_count: 2
   slug: typesense-clusterapikeys
@@ -369,9 +661,27 @@ json_schemas:
 - name: ClusterUpdateSchema
   property_count: 2
   slug: typesense-clusterupdateschema
+- name: CollectionAliasSchema
+  property_count: 1
+  slug: typesense-collection-alias-schema
+- name: CollectionAlias
+  property_count: 2
+  slug: typesense-collection-alias
+- name: CollectionAliasesResponse
+  property_count: 1
+  slug: typesense-collection-aliases-response
+- name: CollectionResponse
+  property_count: 12
+  slug: typesense-collection-response
+- name: CollectionSchema
+  property_count: 10
+  slug: typesense-collection-schema
 - name: Typesense Collection
   property_count: 11
   slug: typesense-collection
+- name: CollectionUpdateSchema
+  property_count: 4
+  slug: typesense-collection-update-schema
 - name: CollectionAlias
   property_count: 2
   slug: typesense-collectionalias
@@ -390,12 +700,27 @@ json_schemas:
 - name: CollectionUpdateSchema
   property_count: 3
   slug: typesense-collectionupdateschema
+- name: ConfigurationChangeCreateSchema
+  property_count: 8
+  slug: typesense-configuration-change-create-schema
+- name: ConfigurationChange
+  property_count: 8
+  slug: typesense-configuration-change
 - name: ConfigurationChange
   property_count: 8
   slug: typesense-configurationchange
 - name: ConfigurationChangeCreateSchema
   property_count: 8
   slug: typesense-configurationchangecreateschema
+- name: ConversationModelCreateSchema
+  property_count: 12
+  slug: typesense-conversation-model-create-schema
+- name: ConversationModelSchema
+  property_count: 12
+  slug: typesense-conversation-model-schema
+- name: ConversationModelUpdateSchema
+  property_count: 12
+  slug: typesense-conversation-model-update-schema
 - name: ConversationalSearchResult
   property_count: 5
   slug: typesense-conversationalsearchresult
@@ -408,6 +733,24 @@ json_schemas:
 - name: ConversationModelUpdateSchema
   property_count: 4
   slug: typesense-conversationmodelupdateschema
+- name: CurationItemCreateSchema
+  property_count: 14
+  slug: typesense-curation-item-create-schema
+- name: CurationItemDeleteSchema
+  property_count: 1
+  slug: typesense-curation-item-delete-schema
+- name: CurationItemSchema
+  property_count: 14
+  slug: typesense-curation-item-schema
+- name: CurationSetCreateSchema
+  property_count: 2
+  slug: typesense-curation-set-create-schema
+- name: CurationSetDeleteSchema
+  property_count: 1
+  slug: typesense-curation-set-delete-schema
+- name: CurationSetSchema
+  property_count: 3
+  slug: typesense-curation-set-schema
 - name: CurationItem
   property_count: 4
   slug: typesense-curationitem
@@ -434,16 +777,37 @@ json_schemas:
   slug: typesense-field
 - name: HealthStatus
   property_count: 1
+  slug: typesense-health-status
+- name: HealthStatus
+  property_count: 1
   slug: typesense-healthstatus
 - name: IndexAction
   property_count: 0
   slug: typesense-indexaction
+- name: MultiSearchResult
+  property_count: 2
+  slug: typesense-multi-search-result
+- name: MultiSearchSearchesParameter
+  property_count: 3
+  slug: typesense-multi-search-searches-parameter
 - name: MultiSearchParameters
   property_count: 9
   slug: typesense-multisearchparameters
 - name: MultiSearchResult
   property_count: 2
   slug: typesense-multisearchresult
+- name: NLSearchModelCreateSchema
+  property_count: 21
+  slug: typesense-nlsearch-model-create-schema
+- name: NLSearchModelDeleteSchema
+  property_count: 1
+  slug: typesense-nlsearch-model-delete-schema
+- name: NLSearchModelSchema
+  property_count: 21
+  slug: typesense-nlsearch-model-schema
+- name: NLSearchModelUpdateSchema
+  property_count: 21
+  slug: typesense-nlsearch-model-update-schema
 - name: NLSearchModel
   property_count: 3
   slug: typesense-nlsearchmodel
@@ -453,12 +817,27 @@ json_schemas:
 - name: NLSearchModelUpdateSchema
   property_count: 3
   slug: typesense-nlsearchmodelupdateschema
+- name: PresetDeleteSchema
+  property_count: 1
+  slug: typesense-preset-delete-schema
+- name: PresetSchema
+  property_count: 2
+  slug: typesense-preset-schema
 - name: Preset
   property_count: 2
   slug: typesense-preset
 - name: PresetUpsertSchema
   property_count: 1
+  slug: typesense-preset-upsert-schema
+- name: PresetsRetrieveSchema
+  property_count: 1
+  slug: typesense-presets-retrieve-schema
+- name: PresetUpsertSchema
+  property_count: 1
   slug: typesense-presetupsertschema
+- name: SchemaChangeStatus
+  property_count: 3
+  slug: typesense-schema-change-status
 - name: SchemaChangeStatus
   property_count: 3
   slug: typesense-schemachangestatus
@@ -479,10 +858,28 @@ json_schemas:
   slug: typesense-searchresulthit
 - name: ServerConfigurationParameters
   property_count: 3
+  slug: typesense-server-configuration-parameters
+- name: ServerConfigurationParameters
+  property_count: 3
   slug: typesense-serverconfigurationparameters
 - name: StemmingDictionary
   property_count: 2
+  slug: typesense-stemming-dictionary
+- name: StemmingDictionary
+  property_count: 2
   slug: typesense-stemmingdictionary
+- name: StopwordsSetRetrieveSchema
+  property_count: 1
+  slug: typesense-stopwords-set-retrieve-schema
+- name: StopwordsSetSchema
+  property_count: 3
+  slug: typesense-stopwords-set-schema
+- name: StopwordsSetUpsertSchema
+  property_count: 2
+  slug: typesense-stopwords-set-upsert-schema
+- name: StopwordsSetsRetrieveAllSchema
+  property_count: 1
+  slug: typesense-stopwords-sets-retrieve-all-schema
 - name: StopwordsSet
   property_count: 3
   slug: typesense-stopwordsset
@@ -491,7 +888,28 @@ json_schemas:
   slug: typesense-stopwordssetupsertschema
 - name: SuccessStatus
   property_count: 1
+  slug: typesense-success-status
+- name: SuccessStatus
+  property_count: 1
   slug: typesense-successstatus
+- name: SynonymItemDeleteSchema
+  property_count: 1
+  slug: typesense-synonym-item-delete-schema
+- name: SynonymItemSchema
+  property_count: 5
+  slug: typesense-synonym-item-schema
+- name: SynonymItemUpsertSchema
+  property_count: 4
+  slug: typesense-synonym-item-upsert-schema
+- name: SynonymSetCreateSchema
+  property_count: 1
+  slug: typesense-synonym-set-create-schema
+- name: SynonymSetDeleteSchema
+  property_count: 1
+  slug: typesense-synonym-set-delete-schema
+- name: SynonymSetSchema
+  property_count: 2
+  slug: typesense-synonym-set-schema
 - name: SynonymItem
   property_count: 3
   slug: typesense-synonymitem
@@ -549,18 +967,18 @@ modified: '2026-05-19'
 name: Typesense
 nav: Providers
 network: true
-overview: 'Typesense publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics Events API, Analytics Operations API, Analytics Rules API, and 3 more. Tagged areas include Full-Text Search, Open Source, Search Engines, Typo Tolerance, and Vector Search.
+overview: 'Typesense publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Analytics Events API, Analytics Operations API, Analytics Rules API, and 17 more. Tagged areas include Full-Text Search, Open Source, Search Engines, Typo Tolerance, and Vector Search.
 
 
-  The Typesense catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Typesense catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Typesense''s developer surface includes authentication, documentation, engineering blog, pricing, and 22 more developer resources.'
+  Typesense''s developer surface includes support, getting-started guide, authentication, documentation, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Typesense Plans Pricing
   plan_count: 5
   slug: typesense-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Typesense Rate Limits
@@ -579,40 +997,59 @@ rules:
   slug: typesense-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.0
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 55.8
+    artifact_dirs: 39
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 9.7
   facets:
-    access_clarity: 28.9
-    contract_governance: 29.5
-    contract_quality: 60.3
-    developer_ergonomics: 23.8
-    discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 38.8
+    access_clarity: 27.7
+    contract_governance: 34.1
+    contract_quality: 74.0
+    developer_ergonomics: 52.8
+    discoverability: 71.7
+    operational_transparency: 19.0
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 20
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -626,6 +1063,10 @@ security:
   name: Typesense Domain Security
   slug: typesense-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: search-collection
+  slug: typesense-search
 slug: typesense
 tags:
 - Full-Text Search

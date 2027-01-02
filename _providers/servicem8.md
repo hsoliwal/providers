@@ -23,30 +23,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Servicem8 Agentic Access
+  name: ServiceM8 Agentic Access
   operation_count: 63
   slug: servicem8-agentic-access
   summary_line: 63 operations · 36 acting
@@ -148,7 +158,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/servicem8/capabilities/servicem8-capability-edges.yml
-  title: ''
+  title: ServiceM8 Business Capability Map
   type: CapabilityMap
   url: capabilities/servicem8-capability-edges.yml
 - group: agent
@@ -216,7 +226,7 @@ description: ServiceM8 is field service and job management software for trade an
 finops:
 - has_sources: true
   method: generated
-  name: Servicem8 Finops
+  name: ServiceM8 Finops
   primary_unit: ''
   service_category: Field Service Management Software
   slug: servicem8-finops
@@ -231,7 +241,7 @@ modified: '2026-07-03'
 name: ServiceM8
 nav: Providers
 network: true
-overview: 'ServiceM8 publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Badges API, Clients API, and 8 more. Tagged areas include Field Service Management, Job Management, Trade, Scheduling, and Dispatch.
+overview: 'ServiceM8 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Attachments API, Badges API, Clients API, and 8 more. Tagged areas include Field Service Management, Job Management, Trade, Scheduling, and Dispatch.
 
 
   The ServiceM8 catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -239,13 +249,13 @@ overview: 'ServiceM8 publishes 11 API contracts indexed on the [APIs.io](https:/
 
   ServiceM8''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Servicem8 Plans Pricing
+- name: ServiceM8 Plans Pricing
   plan_count: 5
   slug: servicem8-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 3
-  name: Servicem8 Rate Limits
+  name: ServiceM8 Rate Limits
   slug: servicem8-rate-limits
 rules:
 - authorship: generated
@@ -261,13 +271,30 @@ rules:
     warn: 3
   slug: servicem8-rules
 scopes:
-- name: Servicem8 Scopes
+- name: ServiceM8 Scopes
   scope_count: 11
   slug: servicem8-scopes
   summary_line: 11 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.5
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.24
   coverage:
     artifact_dirs: 20
     catalog_earned: 47.5
@@ -277,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.7
-    developer_ergonomics: 32.1
+    contract_quality: 51.9
+    developer_ergonomics: 31.4
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 34.5
+    operational_transparency: 21.4
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -307,15 +334,15 @@ score:
 screenshot: https://apis.io/screenshots/servicem8/servicem8-2026-09-02T155003.png
 security:
 - kind: authentication
-  name: Servicem8 Authentication
+  name: ServiceM8 Authentication
   slug: servicem8-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Servicem8 Domain Security
+  name: ServiceM8 Domain Security
   slug: servicem8-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Servicem8 Vulnerability Disclosure
+  name: ServiceM8 Vulnerability Disclosure
   slug: servicem8-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: servicem8

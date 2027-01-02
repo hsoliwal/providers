@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Zyntra App Agentic Access
+  name: Zyntra Agentic Access
   operation_count: 5
   slug: zyntra-app-agentic-access
   summary_line: 5 operations · 1 acting
@@ -54,7 +64,17 @@ apis:
 - description: Read‑only email testing API allowing automation of sign‑up, password‑reset, magic‑link and OTP flows.
   name: Zyntra API
   slug: zyntra-api
-artifact_total: 8
+- baseURL: https://api.zyntra.app
+  baseurl_source: declared
+  description: The Attachment API from Zyntra, for attachment.
+  name: Zyntra Attachment API
+  slug: zyntra-app-attachment-api
+- baseURL: https://api.zyntra.app
+  baseurl_source: declared
+  description: The Email API from Zyntra, for email.
+  name: Zyntra Email API
+  slug: zyntra-app-email-api
+artifact_total: 10
 common:
 - group: commercial
   href: https://artifacts.apis.io/zyntra-app/plans/zyntra-app-plans-pricing.yml
@@ -128,6 +148,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zyntra.app/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/zyntra-app/terms/zyntra-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zyntra-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zyntra-app/privacy/zyntra-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zyntra-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zyntra-app/eligibility/zyntra-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zyntra-app-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Docs are served as a JavaScript SPA, preventing machine‑readable spec discovery.
@@ -147,18 +182,18 @@ modified: '2026-10-31'
 name: Zyntra
 nav: Providers
 network: true
-overview: 'Zyntra publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Email Testing, Automated Tests, QA, Password Reset, and Magic Link.
+overview: 'Zyntra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Attachment API, Email API, and 1 more. Tagged areas include Email Testing, Automated Tests, QA, Password Reset, and Magic Link.
 
 
   The Zyntra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zyntra''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, and 11 more developer resources.'
+  Zyntra''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, and 14 more developer resources.'
 plans:
-- name: Zyntra App Plans Pricing
+- name: Zyntra Plans Pricing
   plan_count: 3
   slug: zyntra-app-plans-pricing
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -173,24 +208,41 @@ rules:
     warn: 1
   slug: zyntra-app-rules
 score:
-  band: emerging
-  composite: 22.2
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 40.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 46.5
     catalog_earned_first_party: 12.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 6.0
-    developer_ergonomics: 22.6
-    discoverability: 53.3
+    contract_quality: 48.7
+    developer_ergonomics: 37.2
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 29.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -206,21 +258,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Zyntra App Authentication
+  name: Zyntra Authentication
   slug: zyntra-app-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Zyntra App Domain Security
+  name: Zyntra Domain Security
   slug: zyntra-app-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

@@ -20,37 +20,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 74.1
-  scored_at: '2026-11-06'
+  score: 73.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 76
-  human_in_the_loop: 0
-  name: Doit Agentic Access
-  operation_count: 168
+- acting_count: 115
+  human_in_the_loop: 2
+  name: DoiT Agentic Access
+  operation_count: 250
   slug: doit-agentic-access
-  summary_line: 168 operations · 76 acting
+  summary_line: 250 operations · 115 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Official DoiT Model Context Protocol server. A remote Streamable HTTP endpoint at https://mcp.doit.com/mcp authenticated with OAuth 2.0 against console.doit.com, plus a local stdio server published to
@@ -765,56 +775,231 @@ apis:
   baseurl_source: declared
   description: Explain month-over-month changes in invoiced cloud costs.
   name: DoiT Billing Explainer API
+  phrasing_intents:
+  - id: getBillingExplainerPerPayer
+    intent: Get per-payer cost changes for a month
+    question: How much did each payer owe me on a given invoice month?
+  - id: getEntityInvoiceExplainer
+    intent: Get cost changes for one invoice
+    question: What changed on a specific invoice I own?
+  phrasing_ops: 2
   slug: doit-billing-explainer-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Beta. Read-only access to Composer recipes and their results. A recipe evaluates your cloud resources against a set of conditions; each result is a finding on one affected resource, and published reci
   name: DoiT Composer Insights (Beta) API
+  phrasing_intents:
+  - id: listComposerRecipes
+    intent: List Composer recipes with savings
+    question: Which Composer recipes found savings in my cloud accounts?
+  - id: listComposerRecipeResults
+    intent: List findings for one Composer recipe
+    question: What resources did a particular Composer recipe flag?
+  phrasing_ops: 2
   slug: doit-composer-insights-beta-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Manage explicit, named groups of downstream customers and the users scoped to them.
   name: DoiT Customer Groups API
+  phrasing_intents:
+  - id: listCustomerGroups
+    intent: List customer groups
+    question: Which customer groups exist in my tenant?
+  - id: createCustomerGroup
+    intent: Create a customer group
+    question: How do I group a set of customers together?
+  - id: getCustomerGroup
+    intent: Get a customer group
+    question: What customers are in a particular customer group?
+  - id: updateCustomerGroup
+    intent: Update a customer group
+    question: Can I rename a customer group?
+  - id: deleteCustomerGroup
+    intent: Delete a customer group
+    question: Can I delete a customer group that still has users assigned?
+  - id: listCustomerGroupUsers
+    intent: List users in a customer group
+    question: Which users are assigned to a customer group?
+  - id: assignCustomerGroupUser
+    intent: Assign a user to a customer group
+    question: How do I add a single user to a customer group?
+  - id: unassignCustomerGroupUser
+    intent: Unassign a user from a customer group
+    question: How do I remove a user from a customer group?
+  phrasing_ops: 11
   slug: doit-customer-groups-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Read and update your organization's general settings.
   name: DoiT Customers API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get a customer's settings and contact info
+    question: What general settings and contact details does a customer have?
+  - id: updateCustomer
+    intent: Update a customer's settings or contact info
+    question: How do I change a customer's contact details?
+  phrasing_ops: 2
   slug: doit-customers-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Manage country-based access to tenants in your customer hierarchy.
   name: DoiT Geographic Access API
+  phrasing_intents:
+  - id: listGeographicAccessCountries
+    intent: List countries for geographic access
+    question: Which ISO 3166-1 alpha-2 countries can I use for geographic access?
+  - id: listGeographicAccessCustomRegions
+    intent: List custom regions
+    question: What custom regions have I created for geographic access?
+  - id: createGeographicAccessCustomRegion
+    intent: Create a custom region
+    question: How do I group several countries into a custom region for geographic access?
+  - id: getGeographicAccessCustomRegion
+    intent: Get a custom region
+    question: What countries are in a custom region I created?
+  - id: updateGeographicAccessCustomRegion
+    intent: Update a custom region
+    question: Can I rename a custom region or change which countries it covers?
+  - id: deleteGeographicAccessCustomRegion
+    intent: Delete a custom region
+    question: How do I delete a custom region I no longer use?
+  - id: getCustomerGeographicAccessScope
+    intent: Get a customer's geographic scope
+    question: Which countries can users in a child customer account access?
+  - id: updateCustomerGeographicAccessScope
+    intent: Set a customer's allowed geographic locations
+    question: How do I restrict which countries a given customer can access?
+  phrasing_ops: 12
   slug: doit-geographic-access-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Evaluate current GCP commitments, plan and automate purchases, and optimize cloud costs with PerfectScale for Commitments.
   name: DoiT PerfectScale for Commitments GCP API
+  phrasing_intents:
+  - id: listGcpBillingAccounts
+    intent: List GCP billing accounts
+    question: Which GCP billing accounts does my tenant have access to?
+  - id: getGcpBillingAccount
+    intent: Get a GCP billing account
+    question: What is the onboarding status and savings of one GCP billing account?
+  - id: listGcpSpendCuds
+    intent: List spend-based GCP Committed Use Discounts
+    question: Which spend-based Committed Use Discounts are on my GCP billing account?
+  - id: listGcpResourceCuds
+    intent: List resource-based GCP Committed Use Discounts
+    question: Which resource-based Committed Use Discounts are on my GCP billing account?
+  - id: listGcpRecommendations
+    intent: List commitment purchase recommendations
+    question: What commitment purchase recommendations does my GCP billing account have?
+  - id: getGcpRecommendation
+    intent: Get one GCP commitment recommendation
+    question: What does the commitment recommendation look like for one product line and region?
+  - id: listGcpPlannedPurchases
+    intent: List laddering projections
+    question: What laddering projections exist for my GCP billing account?
+  - id: listGcpBillingAccountsSettings
+    intent: List GCP billing account engine settings
+    question: What recommendation and automation settings are configured for my GCP billing accounts?
+  phrasing_ops: 8
   slug: doit-perfectscale-for-commitments-gcp-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Cloud-agnostic PerfectScale for Commitments resources — commitment policies shared by AWS and GCP.
   name: DoiT PerfectScale for Commitments General API
+  phrasing_intents:
+  - id: listCommitmentPolicies
+    intent: List commitment policies
+    question: What commitment policies are available to my tenant?
+  - id: getCommitmentPolicy
+    intent: Get a commitment policy
+    question: Which accounts and product lines is a commitment policy assigned to?
+  phrasing_ops: 2
   slug: doit-perfectscale-for-commitments-general-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Manage non-human identities whose API tokens call the DoiT API with a fixed set of permissions.
   name: DoiT Service Accounts API
+  phrasing_intents:
+  - id: listServiceAccounts
+    intent: List service accounts
+    question: Which service accounts does my customer own?
+  - id: createServiceAccount
+    intent: Create a service account
+    question: How do I create a service account for a customer?
+  - id: getServiceAccount
+    intent: Get a service account
+    question: What permissions does a given service account have?
+  - id: updateServiceAccount
+    intent: Update a service account
+    question: Can I rename a service account or change its permissions?
+  - id: deleteServiceAccount
+    intent: Delete a service account and its tokens
+    question: How do I permanently delete a service account and all its API tokens?
+  - id: listServiceAccountTokens
+    intent: List a service account's API tokens
+    question: Which API tokens does a service account have?
+  - id: createServiceAccountToken
+    intent: Create an API token for a service account
+    question: How do I mint an API token for a service account?
+  - id: getServiceAccountToken
+    intent: Get an API token of a service account
+    question: Can I look up one API token of a service account?
+  phrasing_ops: 10
   slug: doit-service-accounts-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: Link and manage shared-payer account mappings for PartnerOps resellers (T2), reassigning AWS accounts under a shared payer to T3 end customers.
   name: DoiT Shared Payers API
+  phrasing_intents:
+  - id: listSharedPayerAccountMappings
+    intent: List AWS accounts under shared payers
+    question: Which AWS accounts are linked to my reseller's shared payers?
+  - id: listSharedPayerManagementAccounts
+    intent: List linked shared-payer management accounts
+    question: Which shared-payer management accounts have finished onboarding?
+  - id: listSharedPayers
+    intent: List shared payers with mapping progress
+    question: How many accounts are mapped versus linked under each shared payer?
+  - id: reassignSharedPayerAccount
+    intent: Reassign an AWS account under a shared payer
+    question: Can I move a member account under a shared payer to a different end customer?
+  phrasing_ops: 4
   slug: doit-shared-payers-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: 'Start a Cloud Intelligence trial for an organization that is not yet a DoiT customer. These operations require no API key: they are rate limited, idempotent, and provision nothing until the organizati'
   name: DoiT Signup API
+  phrasing_intents:
+  - id: createSignupRequest
+    intent: Start a Cloud Intelligence trial signup
+    question: How do I start a Cloud Intelligence trial for my company?
+  - id: getSignupRequest
+    intent: Check a signup request's status
+    question: Has the admin verified the signup request yet?
+  - id: verifySignupRequest
+    intent: Verify the admin email with the code
+    question: How do I confirm the admin owns the email address?
+  - id: createSignupSession
+    intent: Sign the admin in to the new tenant
+    question: How does the admin land in the new tenant after verifying?
+  - id: resendSignupVerification
+    intent: Resend the verification code
+    question: How do I get a new verification code if I lost the first one?
+  phrasing_ops: 5
   slug: doit-signup-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
   description: 'Beta. Read precomputed current-month cloud spend and forecast metrics. Widget results are refreshed in the background; reading a widget returns the latest cached result and never starts a synchronous '
   name: DoiT Widgets (Beta) API
+  phrasing_intents:
+  - id: listWidgets
+    intent: List analytics widgets
+    question: Which analytics widgets are available for my cloud spend?
+  - id: getWidget
+    intent: Get a cached analytics widget
+    question: What is my current month's cloud spend?
+  phrasing_ops: 2
   slug: doit-widgets-beta-api
 - baseURL: https://mcp.doit.com/mcp
   baseurl_source: declared
@@ -854,12 +1039,12 @@ asyncapis:
   slug: doit-events
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/doitintl/doit-mcp-server/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/doit/capabilities/doit-capability-edges.yml
-  title: ''
+  title: DoiT Business Capability Map
   type: CapabilityMap
   url: capabilities/doit-capability-edges.yml
 - group: agent
@@ -1065,43 +1250,80 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-setup.md
-  title: ''
+  title: DoiT MCP setup
   type: AgentSkill
   url: skills/doit-mcp-setup.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-reporting.md
-  title: ''
+  title: DoiT MCP reporting
   type: AgentSkill
   url: skills/doit-mcp-reporting.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-anomaly-investigation.md
-  title: ''
+  title: DoiT MCP anomaly investigation
   type: AgentSkill
   url: skills/doit-mcp-anomaly-investigation.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-api.md
-  title: ''
+  title: DoiT API integration
   type: AgentSkill
   url: skills/doit-mcp-api.md
 - group: build
   title: ''
   type: SourceCode
   url: https://github.com/doitintl
-- group: docs
-  href: https://artifacts.apis.io/doit/openapi/_original/doit-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/doit-openapi-original.yml
 - group: operate
   title: ''
   type: ChangeLogRSS
   url: https://developer.doit.com/changelog.rss
+- group: commercial
+  href: https://artifacts.apis.io/doit/terms/doit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doit/privacy/doit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doit/compliance/doit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/doit/eligibility/doit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doit/ai-preferences/doit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doit/data-license/doit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doit-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/doitintl/doit-mcp-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/doitintl/Evaluation-Driven-Development-with-Amazon-Bedrock-AgentCore
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/doitintl/grafana-cloud-Intelligence-plugin
 created: '2026-08-12'
 description: DoiT International is a cloud and FinOps technology company behind DoiT Cloud Intelligence, an intent-aware FinOps platform that unifies cost, usage and savings data across AWS, Google Cloud, Azure, Kubernetes and 40+ other clouds and SaaS providers. The DoiT Platform API at api.doit.com gives programmatic access to Cloud Analytics reports, allocations, budgets, alerts, anomalies, invoices, assets, DataHub ingestion, CloudFlow automation, cloud incidents, support requests, insights and its Ava AI assistant, published as a single OpenAPI 3.0.1 contract. DoiT also ships an official remote MCP server at mcp.doit.com, a generated dci CLI, a Terraform provider, a Grafana plugin, and an open-source Agent Skills plugin for agentic FinOps workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Doit Finops
+  name: DoiT Finops
   primary_unit: ''
   service_category: ''
   slug: doit-finops
@@ -1116,21 +1338,21 @@ modified: '2026-09-16'
 name: DoiT
 nav: Providers
 network: true
-overview: 'DoiT publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Team API, Alerts API, Allocations API, and 46 more. Tagged areas include Company, FinOps, Cloud Cost Management, Cloud Intelligence, and Cost Optimization.
+overview: 'DoiT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Account Team API, Alerts API, Allocations API, and 46 more. Tagged areas include Company, FinOps, Cloud Cost Management, Cloud Intelligence, and Cost Optimization.
 
 
   The DoiT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  DoiT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
+  DoiT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
 plans:
-- name: Doit Plans Pricing
+- name: DoiT Plans Pricing
   plan_count: 9
   slug: doit-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 2
-  name: Doit Rate Limits
+  name: DoiT Rate Limits
   slug: doit-rate-limits
 rules:
 - authorship: generated
@@ -1146,37 +1368,54 @@ rules:
     warn: 17
   slug: doit-rules
 scopes:
-- name: Doit Scopes
+- name: DoiT Scopes
   scope_count: 4
   slug: doit-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.3
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.81
+      facet: regulatory
+      mean: 15.1
+      score: 40.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 64.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -2.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 63.5
-    developer_ergonomics: 73.8
+    contract_quality: 66.6
+    developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 61.8
-  previous_composite: 70.7
+    operational_transparency: 58.3
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.8
-      total: 86
+      marker_coverage: 100.0
+      total: 48
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1184,29 +1423,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/doit/doit-2026-08-17T080051.png
 security:
 - kind: authentication
-  name: Doit Authentication
+  name: DoiT Authentication
   slug: doit-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Doit Domain Security
+  name: DoiT Domain Security
   slug: doit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Doit Vulnerability Disclosure
+  name: DoiT Vulnerability Disclosure
   slug: doit-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Doit Trust Center
+  name: DoiT Trust Center
   slug: doit-trust-center
   summary_line: SOC 2 Type 2, SOC 3, ISO 27001, ISO 27001:2022, GDPR, CCPA, ICO registered, EU-US Data Privacy Framework
 skill_count: 4

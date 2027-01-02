@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://programming-quotes-api.azurewebsites.net/api
@@ -180,7 +190,7 @@ overview: 'Programming Quotes is listed with 2 APIs on the [APIs.io](https://api
 
 
   The Programming Quotes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -207,23 +217,40 @@ rules:
   slug: programming-quotes-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.76
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 34.2
-    developer_ergonomics: 9.5
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 24.0
+    contract_quality: 39.3
+    developer_ergonomics: 9.3
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 24.6
   provenance:
     contracts:
       callable: 100.0
@@ -235,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -247,7 +274,7 @@ security:
 - kind: domain-security
   name: Programming Quotes Domain Security
   slug: programming-quotes-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · DMARC
 slug: programming-quotes
 tags:
 - Personality

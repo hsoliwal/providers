@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 58.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: 3Dvalley Com Agentic Access
+  name: 3D Valley Agentic Access
   operation_count: 14
   slug: 3dvalley-com-agentic-access
   summary_line: 14 operations · 2 acting
@@ -78,8 +88,13 @@ apis:
   description: The Uploads API from 3D Valley — 1 operation(s) for uploads.
   name: 3D Valley Uploads API
   slug: 3dvalley-com-uploads-api
-artifact_total: 14
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/3dvalley-com/capabilities/3dvalley-com-capability-edges.yml
+  title: 3D Valley Business Capability Map
+  type: CapabilityMap
+  url: capabilities/3dvalley-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/3dvalley-com/agentic-access/3dvalley-com-agentic-access.yml
   title: ''
@@ -205,6 +220,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: 3D Valley provides free AI‑powered tools that turn a photo or text description into a textured 3D model, generate seamless textures, retexture, remesh, reduce polygon count, and access a library of over 10,000 CC0 models, textures and HDRIs. The tools run in the browser or via an MCP server and REST API, and the generated assets can be downloaded for printing, games or web use. Users retain ownership of the outputs and no attribution is required for the CC0 library assets.
+finops:
+- has_sources: true
+  method: derived
+  name: 3D Valley Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 3dvalley-com-finops
+  template: false
 image: https://3dvalley.com/opengraph-image?5a179b27d7b80c89
 jsonld:
 - class_count: 4
@@ -220,18 +243,18 @@ modified: '2026-11-05'
 name: 3D Valley
 nav: Providers
 network: true
-overview: '3D Valley publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Categories API, and 3 more. Tagged areas include AI Generation, Texture Generation, Asset Library, and Browser Tools.
+overview: '3D Valley publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Assets API, Categories API, and 3 more. Tagged areas include AI Generation, Texture Generation, Asset Library, and Browser Tools.
 
 
   The 3D Valley catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  3D Valley''s developer surface includes pricing, engineering blog, authentication, documentation, and 20 more developer resources.'
+  3D Valley''s developer surface includes pricing, engineering blog, authentication, documentation, and 21 more developer resources.'
 plans:
-- name: 3Dvalley Com Plans Pricing
+- name: 3D Valley Plans Pricing
   plan_count: 4
   slug: 3dvalley-com-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -247,21 +270,46 @@ rules:
   slug: 3dvalley-com-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 18.4
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.35
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 52.8
+    artifact_dirs: 31
+    catalog_earned: 55.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 51.1
-    developer_ergonomics: 25.6
-    discoverability: 48.3
+    contract_quality: 57.7
+    developer_ergonomics: 25.0
+    discoverability: 68.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -281,20 +329,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/3dvalley-com/3dvalley-com-2026-12-08T090607.png
 security:
 - kind: authentication
-  name: 3Dvalley Com Authentication
+  name: 3D Valley Authentication
   slug: 3dvalley-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: 3Dvalley Com Domain Security
+  name: 3D Valley Domain Security
   slug: 3dvalley-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

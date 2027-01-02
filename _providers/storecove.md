@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -104,8 +114,13 @@ apis:
   description: The document submissions API from Storecove — 3 operation(s) for document submissions.
   name: Storecove document submissions API
   slug: storecove-document-submissions-api
-artifact_total: 31
+artifact_total: 54
 common:
+- group: other
+  href: https://artifacts.apis.io/storecove/capabilities/storecove-capability-edges.yml
+  title: Storecove Business Capability Map
+  type: CapabilityMap
+  url: capabilities/storecove-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/storecove/well-known/storecove-storecove-security.txt
   title: ''
@@ -289,10 +304,68 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/storecove/
+- group: other
+  href: https://artifacts.apis.io/storecove/privacy/storecove-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/storecove-privacy-policy.yml
 created: '2026-10-18'
 description: Storecove provides e-invoicing software and a global compliance API. A single API connection gives businesses and ERP providers access to the Peppol network and to other e-invoicing networks such as DBNAlliance (USA), FACeB2B and Finvoice, along with e-invoicing and reporting compliance in markets including Belgium, France, Germany, India, Italy, Malaysia, Poland, Singapore and the UAE. Storecove handles invoice compliance, format conversion and delivery, and offers a free 30-day test account.
+finops:
+- has_sources: true
+  method: derived
+  name: Storecove Finops
+  primary_unit: ''
+  service_category: ''
+  slug: storecove-finops
+  template: true
 image: https://www.storecove.com/typo3temp/assets/_processed_/3/a/csm_logo-storecove_af3bf9d4b5.webp
 json_schemas:
+- name: AdditionalTaxIdentifierCreate
+  property_count: 7
+  slug: storecove-additional-tax-identifier-create
+- name: AdditionalTaxIdentifier
+  property_count: 6
+  slug: storecove-additional-tax-identifier
+- name: AdditionalTaxIdentifierUpdate
+  property_count: 3
+  slug: storecove-additional-tax-identifier-update
+- name: AdministrationCreate
+  property_count: 5
+  slug: storecove-administration-create
+- name: Administration
+  property_count: 6
+  slug: storecove-administration
+- name: AdministrationUpdate
+  property_count: 4
+  slug: storecove-administration-update
+- name: C5 Activation Request
+  property_count: 7
+  slug: storecove-c5-activation-request
+- name: C5 Deactivation Request
+  property_count: 7
+  slug: storecove-c5-deactivation-request
+- name: C5 Email Cancellation Request
+  property_count: 3
+  slug: storecove-c5-email-cancellation-request
+- name: C5 Email Request
+  property_count: 5
+  slug: storecove-c5-email-request
+- name: C5 Redirect Cancellation Request
+  property_count: 3
+  slug: storecove-c5-redirect-cancellation-request
+- name: C5 Redirect Request
+  property_count: 8
+  slug: storecove-c5-redirect-request
+- name: CountrySpecifications
+  property_count: 1
+  slug: storecove-country-specifications
+- name: Discoverable Participant
+  property_count: 6
+  slug: storecove-discoverable-participant
+- name: Discovered Participant
+  property_count: 2
+  slug: storecove-discovered-participant
 - name: Document submission
   property_count: 9
   slug: storecove-document-submission
@@ -305,12 +378,33 @@ json_schemas:
 - name: LegalEntityUpdate
   property_count: 22
   slug: storecove-legal-entity-update
+- name: PeppolIdentifierAnnuaireUpdate
+  property_count: 1
+  slug: storecove-peppol-identifier-annuaire-update
+- name: PeppolIdentifierCreate
+  property_count: 6
+  slug: storecove-peppol-identifier-create
+- name: PeppolIdentifier
+  property_count: 6
+  slug: storecove-peppol-identifier
 - name: PurchaseInvoice
   property_count: 41
   slug: storecove-purchase-invoice
 - name: PurchaseInvoiceUbl
   property_count: 7
   slug: storecove-purchase-invoice-ubl
+- name: ReceivedDocumentCreate
+  property_count: 2
+  slug: storecove-received-document-create
+- name: ReceivedDocument
+  property_count: 1
+  slug: storecove-received-document
+- name: Transportable
+  property_count: 5
+  slug: storecove-transportable
+- name: WebhookInstance
+  property_count: 2
+  slug: storecove-webhook-instance
 jsonld:
 - class_count: 120
   name: Storecove Context
@@ -321,18 +415,18 @@ modified: '2026-10-18'
 name: Storecove
 nav: Providers
 network: true
-overview: 'Storecove publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional Tax Identifiers API, Administrations API, C5Activation API, and 8 more. Tagged areas include Company, E-Invoicing, PEPPOL, Tax Compliance, and Invoicing.
+overview: 'Storecove publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Additional Tax Identifiers API, Administrations API, C5Activation API, and 8 more. Tagged areas include Company, E-Invoicing, Peppol, Tax Compliance, and Invoicing.
 
 
   The Storecove catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Storecove''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, support, engineering blog, and 32 more developer resources.'
+  Storecove''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: Storecove Plans Pricing
   plan_count: 0
   slug: storecove-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Storecove Rate Limits
@@ -352,29 +446,46 @@ rules:
   slug: storecove-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.14
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.1
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 72.6
-    developer_ergonomics: 44.6
-    discoverability: 78.6
-    operational_transparency: 36.8
+    contract_quality: 79.0
+    developer_ergonomics: 59.9
+    discoverability: 89.3
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,10 +501,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -427,7 +538,7 @@ slug: storecove
 tags:
 - Company
 - E-Invoicing
-- PEPPOL
+- Peppol
 - Tax Compliance
 - Invoicing
 - Accounting

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
-    delegated_identity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Backplain provides AI-powered data governance APIs as described in their developer portal.
@@ -147,6 +157,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://backplain.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/backplain/terms/backplain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backplain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backplain/privacy/backplain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backplain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backplain/compliance/backplain-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/backplain-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/backplain/eligibility/backplain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backplain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backplain/ai-preferences/backplain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backplain-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backplain/data-license/backplain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backplain-data-license.yml
 coverage:
   checked: '2026-10-16'
   detail: API endpoints return 403 for OpenAPI files, and no machine‑readable spec is published.
@@ -166,31 +206,42 @@ network: true
 overview: 'Backplain is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Data Governance, Security, and Enterprise.
 
 
-  Backplain''s developer surface includes signup flow, getting-started guide, documentation, support, engineering blog, pricing, and 17 more developer resources.'
+  Backplain''s developer surface includes signup flow, getting-started guide, documentation, support, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: Backplain Plans Pricing
   plan_count: 1
   slug: backplain-plans-pricing
-random_paper: 21
+random_paper: 13
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.88
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.4
   facets:
-    access_clarity: 55.3
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 65.2
-    operational_transparency: 13.2
-  previous_composite: 34.0
+    developer_ergonomics: 18.6
+    discoverability: 76.8
+    operational_transparency: 23.8
+  previous_composite: 33.5
   provenance:
     mcp: unknown
   regulatory:
@@ -198,10 +249,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -219,7 +270,7 @@ security:
 - kind: trust-center
   name: Backplain Trust Center
   slug: backplain-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR
+  summary_line: SOC 2, HIPAA, GDPR
 slug: backplain
 tags:
 - Company

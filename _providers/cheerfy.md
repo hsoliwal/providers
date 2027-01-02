@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -81,7 +91,7 @@ common:
   type: DomainSecurity
   url: security/cheerfy-domain-security.yml
 - group: docs
-  title: ''
+  title: Coupons API (API Cupones)
   type: APIReference
   url: https://docs.cheerfy.com/es/cheerfy-loyalty/api-cupones
 - group: commercial
@@ -94,42 +104,42 @@ common:
   url: https://www.en.cheerfy.com/academy?format=rss
 - group: commercial
   href: https://artifacts.apis.io/cheerfy/plans/cheerfy-plans-pricing.yml
-  title: ''
+  title: Cheerfy Loyalty plans and pricing
   type: Plans
   url: plans/cheerfy-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/cheerfy/rate-limits/cheerfy-rate-limits.yml
-  title: ''
+  title: Rate limits (none published)
   type: RateLimits
   url: rate-limits/cheerfy-rate-limits.yml
 - group: auth
   href: https://artifacts.apis.io/cheerfy/authentication/cheerfy-authentication.yml
-  title: ''
+  title: Authentication profile (probed)
   type: Authentication
   url: authentication/cheerfy-authentication.yml
 - group: design
   href: https://artifacts.apis.io/cheerfy/errors/cheerfy-problem-types.yml
-  title: ''
+  title: Observed error shapes
   type: ErrorCatalog
   url: errors/cheerfy-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/cheerfy/conventions/cheerfy-conventions.yml
-  title: ''
+  title: API conventions
   type: Conventions
   url: conventions/cheerfy-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/cheerfy/changelog/cheerfy-changelog.yml
-  title: ''
+  title: Product release notes
   type: ChangeLog
   url: changelog/cheerfy-changelog.yml
 - group: design
   href: https://artifacts.apis.io/cheerfy/conformance/cheerfy-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/cheerfy-conformance.yml
 - group: design
   href: https://artifacts.apis.io/cheerfy/lifecycle/cheerfy-lifecycle.yml
-  title: ''
+  title: API lifecycle posture
   type: Lifecycle
   url: lifecycle/cheerfy-lifecycle.yml
 - group: agent
@@ -137,6 +147,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cheerfy-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cheerfy/terms/cheerfy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cheerfy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cheerfy/privacy/cheerfy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cheerfy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cheerfy/eligibility/cheerfy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cheerfy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cheerfy/data-license/cheerfy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cheerfy-data-license.yml
 coverage:
   checked: '2026-08-10'
   detail: Both API reference pages (docs.cheerfy.com/es/cheerfy-loyalty/api-tarjeta-de-fidelizacion and /api-cupones) 307-redirect into the app.gitbook.com JavaScript shell, which serves the same 9,883-byte empty page for every path, so the documented Loyalty Card and Coupons endpoints, their base URL and their parameters are unreadable by any machine — and the published API hostname api.cheerfy.com returns 503 on every path.
@@ -162,7 +192,7 @@ network: true
 overview: 'Cheerfy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Hospitality, CRM, and Loyalty.
 
 
-  Cheerfy''s developer surface includes documentation, API reference, pricing, engineering blog, support, authentication, changelog, and 14 more developer resources.'
+  Cheerfy''s developer surface includes documentation, API reference, pricing, engineering blog, support, authentication, changelog, and 18 more developer resources.'
 plans:
 - name: Cheerfy Plans Pricing
   plan_count: 3
@@ -174,23 +204,34 @@ rate_limits:
   slug: cheerfy-rate-limits
 score:
   band: thin
-  composite: 27.9
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 19.5
+      score: 19.9
+      weight: 0.15
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.26
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 27.9
+    operational_transparency: 14.3
+  previous_composite: 27.8
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +243,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

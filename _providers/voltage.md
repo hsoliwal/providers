@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for sending and receiving Bitcoin/Lightning payments. Manage wallets, create send/receive payments (BOLT11, on-chain, BIP21), lock BTC/USD exchange rates with quotes, view lines of credit, an
@@ -151,7 +161,7 @@ common:
   url: conventions/voltage-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/voltage/changelog/voltage-changelog.yml
-  title: ''
+  title: Voltage Payments changelog (artifact)
   type: ChangeLog
   url: changelog/voltage-changelog.yml
 - group: design
@@ -229,6 +239,35 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/voltage/terms/voltage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voltage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voltage/privacy/voltage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voltage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voltage/eligibility/voltage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voltage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voltage/ai-preferences/voltage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voltage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voltage/data-license/voltage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voltage-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/voltagecloud/agent-skills
 created: '2026-07-17'
 description: Voltage is Bitcoin and Lightning Network money infrastructure that lets financial platforms send and receive instant, permissionless payments at scale. Its Payments API (voltageapi.com/v1) exposes wallets, payments, quotes, and lines of credit for BTC and USD settlement, backed either by a Voltage-managed line of credit or your own Lightning node. Voltage also runs managed Lightning node infrastructure (LND, Core Lightning, BTCPay Server) with macaroon-based access, webhooks for real-time payment events, a Mutinynet staging sandbox, and built-in OFAC/compliance risk screening via Amboss Reflex. The platform is SOC 2 Type II and NMLS compliant.
 finops:
@@ -251,17 +290,28 @@ overview: 'Voltage is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Voltage catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Voltage Plans Pricing
   plan_count: 0
   slug: voltage-plans-pricing
-random_paper: 10
+random_paper: 34
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 19.5
+      score: 32.5
+      weight: 0.15
+    base: 53.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -269,13 +319,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 53.6
+    operational_transparency: 47.6
+  previous_composite: 55.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -285,9 +335,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

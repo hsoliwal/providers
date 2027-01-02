@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Harness Cloud Cost Agentic Access
+  name: Harness Cloud Cost Management Agentic Access
   operation_count: 17
   slug: harness-cloud-cost-agentic-access
   summary_line: 17 operations · 7 acting
@@ -122,7 +132,7 @@ common:
   url: finops/harness-cloud-cost-finops.yml
 - group: other
   href: https://artifacts.apis.io/harness-cloud-cost/capabilities/harness-cloud-cost-capability-edges.yml
-  title: ''
+  title: Harness Cloud Cost Management Business Capability Map
   type: CapabilityMap
   url: capabilities/harness-cloud-cost-capability-edges.yml
 - group: agent
@@ -174,6 +184,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.harness.io
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.harness.io/partners
 - group: agent
   title: ''
   type: LlmsText
@@ -187,7 +201,7 @@ description: Harness Cloud Cost Management (CCM) provides intelligent cloud cost
 finops:
 - has_sources: false
   method: generated
-  name: Harness Cloud Cost Finops
+  name: Harness Cloud Cost Management Finops
   primary_unit: request
   service_category: API
   slug: harness-cloud-cost-finops
@@ -198,21 +212,21 @@ modified: '2026-05-19'
 name: Harness Cloud Cost Management
 nav: Providers
 network: true
-overview: 'Harness Cloud Cost Management publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anomalies API, Budgets API, Connectors API, and 3 more. Tagged areas include Anomaly Detection, Budgets, Cloud Cost Management, FinOps, and Kubernetes.
+overview: 'Harness Cloud Cost Management publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Anomalies API, Budgets API, Connectors API, and 3 more. Tagged areas include Anomaly Detection, Budgets, Cloud Cost Management, FinOps, and Kubernetes.
 
 
   The Harness Cloud Cost Management catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Harness Cloud Cost Management''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, and 12 more developer resources.'
+  Harness Cloud Cost Management''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Harness Cloud Cost Plans Pricing
+- name: Harness Cloud Cost Management Plans Pricing
   plan_count: 3
   slug: harness-cloud-cost-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Harness Cloud Cost Rate Limits
+  name: Harness Cloud Cost Management Rate Limits
   slug: harness-cloud-cost-rate-limits
 rules:
 - authorship: unmarked
@@ -229,6 +243,23 @@ rules:
 score:
   band: thin
   composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.36
   coverage:
     artifact_dirs: 15
     catalog_earned: 43.0
@@ -236,30 +267,30 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 48.1
-    developer_ergonomics: 42.9
+    contract_quality: 52.8
+    developer_ergonomics: 41.9
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 38.4
+    operational_transparency: 35.7
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 6
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -267,19 +298,19 @@ score:
 screenshot: https://apis.io/screenshots/harness-cloud-cost/harness-cloud-cost-2026-06-20T182521.png
 security:
 - kind: authentication
-  name: Harness Cloud Cost Authentication
+  name: Harness Cloud Cost Management Authentication
   slug: harness-cloud-cost-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Harness Cloud Cost Domain Security
+  name: Harness Cloud Cost Management Domain Security
   slug: harness-cloud-cost-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Harness Cloud Cost Vulnerability Disclosure
+  name: Harness Cloud Cost Management Vulnerability Disclosure
   slug: harness-cloud-cost-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Harness Cloud Cost Trust Center
+  name: Harness Cloud Cost Management Trust Center
   slug: harness-cloud-cost-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, GDPR, CSA STAR
 slug: harness-cloud-cost

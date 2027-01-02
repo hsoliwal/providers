@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cometeer's Universal Commerce Protocol shopping service, exposed over MCP (JSON-RPC 2.0 via HTTP POST) at /api/ucp/mcp and advertised from /.well-known/ucp. Thirteen tools cover catalog search and loo
@@ -51,6 +61,7 @@ apis:
   slug: cometeer-collections-api
 - baseURL: https://cometeer.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Product catalog browsing
   name: Cometeer Products API
   slug: cometeer-products-api
@@ -156,6 +167,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cometeer/terms/cometeer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cometeer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cometeer/privacy/cometeer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cometeer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cometeer/eligibility/cometeer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cometeer-eligibility.yml
 created: '2026-08-01'
 description: 'Cometeer is a Gloucester, Massachusetts coffee company, founded in 2015 by Matthew Roberts and Douglas Hoon, that brews specialty coffee at high extraction and then flash-freezes it with liquid nitrogen into single-serve capsules shipped direct to consumers by subscription. Coffees are roasted by third-wave partners including Counter Culture, Intelligentsia, Onyx, Square Mile, Equator and George Howell. Cometeer publishes no developer API, but its Shopify-hosted storefront exposes a substantial machine-readable agent surface: an /llms.txt agent instruction set, OpenID Connect and RFC 8414 authorization-server metadata on its own apex host, and a live Universal Commerce Protocol (UCP) merchant profile advertising an MCP endpoint for agent-driven cart, checkout and order flows.'
 image: https://cometeer.com/cdn/shop/files/Cometeer01528.png?crop=center&height=480&v=1759521644&width=480
@@ -168,13 +194,13 @@ modified: '2026-10-06'
 name: Cometeer
 nav: Providers
 network: true
-overview: 'Cometeer publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Products API, Search API, and 1 more. Tagged areas include Company, Coffee, Food and Beverage, E-Commerce, and Direct to Consumer.
+overview: 'Cometeer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Collections API, Products API, Search API, and 1 more. Tagged areas include Company, Coffee, Food and Beverage, E-Commerce, and Direct to Consumer.
 
 
   The Cometeer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cometeer''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 14 more developer resources.'
+  Cometeer''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 17 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -197,22 +223,33 @@ scopes:
 score:
   band: thin
   composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 29.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.69
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 13.1
-    developer_ergonomics: 30.4
+    contract_quality: 15.2
+    developer_ergonomics: 29.7
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 31.7
+  previous_composite: 31.5
   provenance:
     conformance: first-party
     contracts:
@@ -227,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

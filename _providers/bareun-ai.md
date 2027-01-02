@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Bareun AI spell‑checking and grammar‑checking service. Documentation at https://bareun.ai/docs. No public machine‑readable contract found.
@@ -49,6 +59,11 @@ apis:
   slug: bareun-ai-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/bareun-ai/capabilities/bareun-ai-capability-edges.yml
+  title: Bareun AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bareun-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/bareun-ai/rules/bareun-ai-rules.yml
   title: ''
@@ -123,6 +138,11 @@ common:
   title: ''
   type: RefundPolicy
   url: https://bareun.ai/refund-policy
+- group: other
+  href: https://artifacts.apis.io/bareun-ai/privacy/bareun-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bareun-ai-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation exists but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be found.
@@ -173,8 +193,8 @@ overview: 'Bareun AI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Bareun AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bareun AI''s developer surface includes support, documentation, FAQ, and 13 more developer resources.'
-random_paper: 20
+  Bareun AI''s developer surface includes support, documentation, FAQ, and 15 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -190,21 +210,40 @@ rules:
   slug: bareun-ai-rules
 score:
   band: emerging
-  composite: 17.6
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 15.1
+      score: 14.0
+      weight: 0.15
+    base: 21.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.73
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 7.1
-    discoverability: 56.7
+    contract_quality: 28.9
+    developer_ergonomics: 14.0
+    discoverability: 66.7
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.7
   provenance:
     conformance: derived
     contracts:
@@ -218,18 +257,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bareun Ai Domain Security
+  name: Bareun AI Domain Security
   slug: bareun-ai-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: bareun-ai
 tags:
 - Korean

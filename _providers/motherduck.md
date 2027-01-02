@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Clients connect to MotherDuck through DuckDB's native protocol using a connection string of the form `md:` plus an access token. Officially supported clients include DuckDB CLI, Python, Node.js, JDBC,
@@ -51,7 +61,7 @@ common:
   type: DomainSecurity
   url: security/motherduck-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motherduckdb/agent-skills
 - group: build
@@ -89,6 +99,10 @@ common:
   title: ''
   type: FinOps
   url: finops/motherduck-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://motherduck.com/ecosystem/
 - group: agent
   title: ''
   type: LlmsText
@@ -97,12 +111,24 @@ common:
   title: ''
   type: Blog
   url: https://motherduck.com/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/motherduckdb/agentic-analytics-workshop-dataoutpost
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/motherduckdb/motherduck-cookbook
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://motherduck.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: MotherDuck is a serverless cloud data warehouse built on DuckDB. Connectivity is via DuckDB clients (Python, Node.js, Wasm, Go, JDBC) using access tokens or SSO; the service does not publicly document a separate REST management API.
 finops:
 - has_sources: false
   method: generated
-  name: Motherduck Finops
+  name: MotherDuck Finops
   primary_unit: request
   service_category: API
   slug: motherduck-finops
@@ -120,19 +146,30 @@ network: true
 overview: 'MotherDuck is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Warehouse, Serverless, DuckDB, SQL, and Analytics.
 
 
-  MotherDuck''s developer surface includes developer portal, pricing, engineering blog, and 9 more developer resources.'
+  MotherDuck''s developer surface includes developer portal, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Motherduck Plans Pricing
+- name: MotherDuck Plans Pricing
   plan_count: 3
   slug: motherduck-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
-  name: Motherduck Rate Limits
+  name: MotherDuck Rate Limits
   slug: motherduck-rate-limits
 score:
   band: emerging
-  composite: 20.0
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    base: 19.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.86
   coverage:
     artifact_dirs: 13
     catalog_earned: 43.0
@@ -140,15 +177,15 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 39.8
+    developer_ergonomics: 38.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 20.0
+    operational_transparency: 11.9
+  previous_composite: 18.4
   provenance:
     mcp: first-party
   regulatory:
@@ -156,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +204,7 @@ score:
 screenshot: https://apis.io/screenshots/motherduck/motherduck-2026-06-20T185824.png
 security:
 - kind: domain-security
-  name: Motherduck Domain Security
+  name: MotherDuck Domain Security
   slug: motherduck-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 56

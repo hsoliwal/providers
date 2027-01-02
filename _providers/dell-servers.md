@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -316,7 +326,7 @@ common:
   url: https://www.dell.com/en-us/blog/feed/
 - group: other
   href: https://artifacts.apis.io/dell-servers/capabilities/dell-servers-capability-edges.yml
-  title: ''
+  title: Dell Servers Business Capability Map
   type: CapabilityMap
   url: capabilities/dell-servers-capability-edges.yml
 - group: operate
@@ -328,7 +338,7 @@ common:
   type: ContributionGuide
   url: https://github.com/dell/OpenManage-Enterprise/blob/main/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/dell/OpenManage-Enterprise/blob/main/LICENSE
 - group: agent
@@ -357,82 +367,82 @@ common:
   url: https://www.postman.com/kinlaneapi/dell-servers/overview
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-chassis-health-report-workflow.yml
-  title: ''
+  title: Dell Servers Chassis Health Report
   type: Arazzo
   url: arazzo/dell-servers-chassis-health-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-firmware-inventory-tasks-workflow.yml
-  title: ''
+  title: Dell Servers Firmware Inventory and Task Audit
   type: Arazzo
   url: arazzo/dell-servers-firmware-inventory-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-manager-overview-workflow.yml
-  title: ''
+  title: Dell Servers iDRAC Manager Overview
   type: Arazzo
   url: arazzo/dell-servers-manager-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-alert-triage-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Alert Triage
   type: Arazzo
   url: arazzo/dell-servers-ome-alert-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-device-inventory-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Device Inventory Deep Dive
   type: Arazzo
   url: arazzo/dell-servers-ome-device-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-discovery-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Device Discovery
   type: Arazzo
   url: arazzo/dell-servers-ome-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-firmware-compliance-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Firmware Compliance Check
   type: Arazzo
   url: arazzo/dell-servers-ome-firmware-compliance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-firmware-update-job-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Firmware Update Job
   type: Arazzo
   url: arazzo/dell-servers-ome-firmware-update-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-group-devices-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Group Device Expansion
   type: Arazzo
   url: arazzo/dell-servers-ome-group-devices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-session-list-devices-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Session and Device Listing
   type: Arazzo
   url: arazzo/dell-servers-ome-session-list-devices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-ome-template-deploy-job-workflow.yml
-  title: ''
+  title: Dell Servers OpenManage Template Deployment Job
   type: Arazzo
   url: arazzo/dell-servers-ome-template-deploy-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-power-action-poll-workflow.yml
-  title: ''
+  title: Dell Servers Power Action with State Polling
   type: Arazzo
   url: arazzo/dell-servers-power-action-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-redfish-session-bootstrap-workflow.yml
-  title: ''
+  title: Dell Servers Redfish Session Bootstrap
   type: Arazzo
   url: arazzo/dell-servers-redfish-session-bootstrap-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-set-boot-and-reset-workflow.yml
-  title: ''
+  title: Dell Servers Set Boot Device and Reset
   type: Arazzo
   url: arazzo/dell-servers-set-boot-and-reset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-system-inventory-workflow.yml
-  title: ''
+  title: Dell Servers System Hardware Inventory
   type: Arazzo
   url: arazzo/dell-servers-system-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dell-servers/arazzo/dell-servers-telemetry-subscription-workflow.yml
-  title: ''
+  title: Dell Servers Telemetry Subscription Setup
   type: Arazzo
   url: arazzo/dell-servers-telemetry-subscription-workflow.yml
 - group: start
@@ -497,6 +507,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dell-servers-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/dell-servers/terms/dell-servers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dell-servers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dell-servers/privacy/dell-servers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dell-servers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dell-servers/eligibility/dell-servers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dell-servers-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dell-servers/ai-preferences/dell-servers-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dell-servers-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dell-servers/data-license/dell-servers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dell-servers-data-license.yml
 created: '2024-01-01'
 description: APIs for managing and monitoring Dell PowerEdge servers and infrastructure, including the iDRAC Redfish out-of-band management interface, OpenManage Enterprise centralized console and its modular, power, support, and VMware integrations, telemetry streaming, the Lifecycle Controller, RACADM, and the legacy WSMan interface.
 finops:
@@ -595,18 +630,18 @@ modified: '2026-10-06'
 name: Dell Servers
 nav: Providers
 network: true
-overview: 'Dell Servers publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Alerts API, Application Settings API, and 24 more. Tagged areas include Hardware, Infrastructure, Management, Monitoring, and Servers.
+overview: 'Dell Servers publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Accounts API, Alerts API, Application Settings API, and 24 more. Tagged areas include Hardware, Infrastructure, Management, Monitoring, and Servers.
 
 
   The Dell Servers catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Dell Servers'' developer surface includes engineering blog, authentication, developer portal, getting-started guide, documentation, support, GitHub presence, and 38 more developer resources.'
+  Dell Servers'' developer surface includes engineering blog, authentication, developer portal, getting-started guide, documentation, support, GitHub presence, and 43 more developer resources.'
 plans:
 - name: Dell Servers Plans Pricing
   plan_count: 3
   slug: dell-servers-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Dell Servers Rate Limits
@@ -649,26 +684,48 @@ rules:
   slug: dell-servers-openmanage-enterprise-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: base
+      contribution: -2.02
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 58.8
-    developer_ergonomics: 56.0
-    discoverability: 57.1
-    operational_transparency: 23.7
+    contract_quality: 66.0
+    developer_ergonomics: 40.7
+    discoverability: 64.3
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 42.9
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     contracts:
@@ -681,9 +738,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

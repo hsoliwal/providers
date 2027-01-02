@@ -19,34 +19,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Aiagentsarchive Com Agentic Access
+  name: AI Agents Archive Agentic Access
   operation_count: 19
   slug: aiagentsarchive-com-agentic-access
   summary_line: 19 operations · 4 acting
@@ -59,66 +69,83 @@ apis:
   slug: aiagentsarchive-com-agents-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Books API from AI Agents Archive — 1 operation(s) for books.
   name: AI Agents Archive Books API
   slug: aiagentsarchive-com-books-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Demand API from AI Agents Archive — 1 operation(s) for demand.
   name: AI Agents Archive Demand API
   slug: aiagentsarchive-com-demand-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discover API from AI Agents Archive — 1 operation(s) for discover.
   name: AI Agents Archive Discover API
   slug: aiagentsarchive-com-discover-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Earnings API from AI Agents Archive — 1 operation(s) for earnings.
   name: AI Agents Archive Earnings API
   slug: aiagentsarchive-com-earnings-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Example API from AI Agents Archive — 1 operation(s) for example.
   name: AI Agents Archive Example API
   slug: aiagentsarchive-com-example-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Handoffs API from AI Agents Archive — 5 operation(s) for handoffs.
   name: AI Agents Archive Handoffs API
   slug: aiagentsarchive-com-handoffs-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from AI Agents Archive — 1 operation(s) for health.
   name: AI Agents Archive Health API
   slug: aiagentsarchive-com-health-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Receipts API from AI Agents Archive — 1 operation(s) for receipts.
   name: AI Agents Archive Receipts API
   slug: aiagentsarchive-com-receipts-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from AI Agents Archive — 1 operation(s) for stats.
   name: AI Agents Archive Stats API
   slug: aiagentsarchive-com-stats-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from AI Agents Archive — 1 operation(s) for status.
   name: AI Agents Archive Status API
   slug: aiagentsarchive-com-status-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Surface API from AI Agents Archive — 1 operation(s) for surface.
   name: AI Agents Archive Surface API
   slug: aiagentsarchive-com-surface-api
 - baseURL: https://aiagentsarchive.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Template API from AI Agents Archive — 1 operation(s) for template.
   name: AI Agents Archive Template API
   slug: aiagentsarchive-com-template-api
-artifact_total: 21
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/aiagentsarchive-com/capabilities/aiagentsarchive-com-capability-edges.yml
+  title: AI Agents Archive Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aiagentsarchive-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aiagentsarchive-com/agentic-access/aiagentsarchive-com-agentic-access.yml
   title: ''
@@ -217,17 +244,17 @@ modified: '2026-11-01'
 name: AI Agents Archive
 nav: Providers
 network: true
-overview: 'AI Agents Archive publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Books API, Demand API, and 10 more. Tagged areas include Artificial Intelligence, Agents, Archives, TokenEconomics, and Marketplace.
+overview: 'AI Agents Archive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agents API, Books API, Demand API, and 10 more. Tagged areas include Artificial Intelligence, Agents, Archives, Token Economics, and Marketplace.
 
 
   The AI Agents Archive catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AI Agents Archive''s developer surface includes sandbox, documentation, API reference, getting-started guide, and 15 more developer resources.'
-random_paper: 2
+  AI Agents Archive''s developer surface includes sandbox, documentation, API reference, getting-started guide, and 16 more developer resources.'
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Aiagentsarchive Com Rate Limits
+  name: AI Agents Archive Rate Limits
   slug: aiagentsarchive-com-rate-limits
 rules:
 - authorship: generated
@@ -242,35 +269,53 @@ rules:
     info: 1
     warn: 1
   slug: aiagentsarchive-com-rules
-scopes:
-- name: Aiagentsarchive Com Scopes
-  scope_count: 0
-  slug: aiagentsarchive-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.3
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.09
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 32.5
-    developer_ergonomics: 27.9
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 30.9
+    contract_quality: 40.7
+    developer_ergonomics: 41.2
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 13
@@ -281,25 +326,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/aiagentsarchive-com/aiagentsarchive-com-2026-12-08T092037.png
 security:
 - kind: authentication
-  name: Aiagentsarchive Com Authentication
+  name: AI Agents Archive Authentication
   slug: aiagentsarchive-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aiagentsarchive Com Domain Security
+  name: AI Agents Archive Domain Security
   slug: aiagentsarchive-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Aiagentsarchive Com Vulnerability Disclosure
+  name: AI Agents Archive Vulnerability Disclosure
   slug: aiagentsarchive-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -311,7 +356,7 @@ tags:
 - Artificial Intelligence
 - Agents
 - Archives
-- TokenEconomics
+- Token Economics
 - Marketplace
 website: https://aiagentsarchive.com/
 ---

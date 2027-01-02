@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 177
   human_in_the_loop: 5
@@ -332,7 +342,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zededa/capabilities/zededa-capability-edges.yml
-  title: ''
+  title: Zededa Business Capability Map
   type: CapabilityMap
   url: capabilities/zededa-capability-edges.yml
 - group: docs
@@ -365,7 +375,7 @@ common:
   url: errors/zededa-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/zededa/errors/zededa-error-codes.yml
-  title: ''
+  title: ZsrvError code registry
   type: ErrorCatalog
   url: errors/zededa-error-codes.yml
 - group: design
@@ -460,6 +470,26 @@ common:
   title: ''
   type: Website
   url: https://zededa.com
+- group: commercial
+  href: https://artifacts.apis.io/zededa/terms/zededa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zededa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zededa/privacy/zededa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zededa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zededa/eligibility/zededa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zededa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zededa/data-license/zededa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zededa-data-license.yml
 created: '2026-07-17'
 description: ZEDEDA is an edge intelligence platform that helps enterprises deploy, manage, and secure AI workloads and applications across thousands of distributed edge sites. Its ZedCloud control plane orchestrates EVE-OS edge nodes, edge applications, virtual networks, storage, and managed Kubernetes (ZKS) through a REST API served under https://zedcontrol.zededa.net/api. The API is grpc-gateway generated and published as ten Swagger 2.0 service specifications (App Profiles, Edge Applications, Diagnostics, Jobs, Kubernetes, Networks, Node Clusters, Edge Nodes, Storage, and IAM) totaling 421 operations, with an official Terraform provider for infrastructure-as-code. ZEDEDA was surfaced as a portfolio company of lux-capital and enriched by the API Evangelist pipeline.
 image: https://avatars.githubusercontent.com/u/25070488?v=4
@@ -468,13 +498,13 @@ modified: '2026-07-21'
 name: Zededa
 nav: Providers
 network: true
-overview: 'Zededa publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including AppProfileService API, ArtifactManager API, AssetGroupService API, and 32 more. Tagged areas include Company, Edge Computing, Edge Intelligence, IoT, and Kubernetes.
+overview: 'Zededa publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including AppProfileService API, ArtifactManager API, AssetGroupService API, and 32 more. Tagged areas include Company, Edge Computing, Edge Intelligence, IoT, and Kubernetes.
 
 
   The Zededa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zededa''s developer surface includes API reference, documentation, authentication, support, engineering blog, and 23 more developer resources.'
+  Zededa''s developer surface includes API reference, documentation, authentication, support, engineering blog, and 27 more developer resources.'
 random_paper: 21
 rules:
 - authorship: generated
@@ -491,23 +521,40 @@ rules:
   slug: zededa-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.95
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 51.2
-    developer_ergonomics: 43.5
+    contract_quality: 56.2
+    developer_ergonomics: 43.6
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 41.0
+    operational_transparency: 4.8
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -529,9 +576,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -545,7 +592,7 @@ security:
 - kind: domain-security
   name: Zededa Domain Security
   slug: zededa-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Zededa Trust Center
   slug: zededa-trust-center

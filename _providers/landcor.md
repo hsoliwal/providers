@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Landcor Agentic Access
+  name: Landcor Data Agentic Access
   operation_count: 12
   slug: landcor-agentic-access
   summary_line: 12 operations · 2 acting
@@ -87,7 +97,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/landcor/capabilities/landcor-capability-edges.yml
-  title: ''
+  title: Landcor Data Business Capability Map
   type: CapabilityMap
   url: capabilities/landcor-capability-edges.yml
 - group: agent
@@ -155,12 +165,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/landcor/arazzo/landcor-address-to-valuation.yml
-  title: ''
+  title: Landcor — address to valuation
   type: Arazzo
   url: arazzo/landcor-address-to-valuation.yml
 - group: design
   href: https://artifacts.apis.io/landcor/arazzo/landcor-ltv-check-and-report.yml
-  title: ''
+  title: Landcor — loan-to-value check and valuation report
   type: Arazzo
   url: arazzo/landcor-ltv-check-and-report.yml
 - group: agent
@@ -234,6 +244,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://ca.linkedin.com/company/landcor-data-corporation
+- group: commercial
+  href: https://artifacts.apis.io/landcor/terms/landcor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/landcor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/landcor/privacy/landcor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/landcor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/landcor/eligibility/landcor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/landcor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/landcor/data-license/landcor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/landcor-data-license.yml
 created: '2026-07-26'
 description: 'Landcor Data Corporation is a New Westminster, British Columbia property data and automated valuation company, founded in 2000, that sells residential valuations, assessment detail and land title documents across the roughly 1.9 million residential properties in BC. It sits in the valuation and public-record layer of the Canadian value chain rather than the listings layer: its inputs are BC Assessment detail, Land Title and Survey Authority (LTSA) title and document search, BC Registry Services, municipal tax certificates and materials licensed from the Integrated Cadastral Information Society (ICIS), and its outputs are the Valuator AVM report, the Adjusted Value Profiler, the Property Profiler, Title Search Plus and historic valuation reports sold to lenders, appraisers, notaries, insurers and brokerages. Its API posture is the unusual case in this study: a real, live, anonymously readable machine-readable contract exists with no developer programme around it. The host api.landcor.com
   runs a FastAPI service on Azure App Service in Canada Central that serves a valid OpenAPI 3.1.0 document titled "Landcor Property API" version 0.1.0 at /openapi.json, with Swagger UI at /docs and ReDoc at /redoc, all returning HTTP 200 without credentials. Twelve operations cover property search, property detail, PDF report retrieval, valuation range, valuation history, loan-to-value checks, neighbourhood sales series, comparables, address autocomplete and an AVM narrative summary. Every operation except /health requires an HTTP Bearer token and returns 401 "Missing token" without one, and no route to obtain that token is published anywhere: landcor.com carries no developer, API, partner or data-licensing page, does not link api.landcor.com at all, and the store.landcor.com self-serve account is for buying individual reports through the web store, not for API credentials. RESO is absent, which is the expected Canadian answer. Landcor is not among the nineteen Canadian organizations RESO
@@ -244,13 +274,13 @@ modified: '2026-07-26'
 name: Landcor Data
 nav: Providers
 network: true
-overview: 'Landcor Data publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including AVM Summary API, Comparables API, Health API, and 2 more. Tagged areas include Real Estate, Canada, Valuation, AVM, and Property Records.
+overview: 'Landcor Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including AVM Summary API, Comparables API, Health API, and 2 more. Tagged areas include Real Estate, Canada, Valuation, AVM, and Property Records.
 
 
   The Landcor Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Landcor Data''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 26 more developer resources.'
+  Landcor Data''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 30 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -267,22 +297,39 @@ rules:
   slug: landcor-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 15.1
+      score: 24.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.7
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 50.0
-    developer_ergonomics: 37.5
+    contract_quality: 57.1
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,7 +337,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.9
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -316,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/landcor/landcor-2026-08-07T171419.png
 security:
 - kind: authentication
-  name: Landcor Authentication
+  name: Landcor Data Authentication
   slug: landcor-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Landcor Domain Security
+  name: Landcor Data Domain Security
   slug: landcor-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -16,36 +16,47 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Imagekit Agentic Access
+  name: ImageKit Agentic Access
   operation_count: 48
   slug: imagekit-agentic-access
   summary_line: 48 operations · 32 acting
@@ -81,7 +92,12 @@ apis:
   description: The Upload File API from ImageKit — 2 operation(s) for upload file.
   name: ImageKit Upload File API
   slug: imagekit-upload-file-api
-artifact_total: 42
+- baseURL: https://api.imagekit.io
+  baseurl_source: declared
+  description: The ImageKit API API from ImageKit, for imagekit api.
+  name: ImageKit ImageKit API
+  slug: imagekit-imagekit-api-api
+artifact_total: 43
 collections:
 - collection_type: open
   name: ImageKit Account Management API API
@@ -122,7 +138,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/imagekit/capabilities/imagekit-capability-edges.yml
-  title: ''
+  title: ImageKit Business Capability Map
   type: CapabilityMap
   url: capabilities/imagekit-capability-edges.yml
 - group: agent
@@ -201,31 +217,35 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/imagekit-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/imagekit-developer/skills
 created: '2026-06-12'
 description: Real-time image and video optimization CDN with a REST API for media management, transformations, folder operations, and performance analytics. ImageKit provides a unified URL-based API with 50+ transformations, intelligent format optimization, compression, and an integrated Digital Asset Management (DAM) platform for managing and delivering media at scale.
 examples:
 - key_count: 2
-  name: Imagekit Bulk Add Tags
+  name: ImageKit Bulk Add Tags
   slug: imagekit-bulk-add-tags
 - key_count: 2
-  name: Imagekit Custom Metadata Field
+  name: ImageKit Custom Metadata Field
   slug: imagekit-custom-metadata-field
 - key_count: 3
-  name: Imagekit List Files Request
+  name: ImageKit List Files Request
   slug: imagekit-list-files-request
 - key_count: 2
-  name: Imagekit Purge Cache Request
+  name: ImageKit Purge Cache Request
   slug: imagekit-purge-cache-request
 - key_count: 2
-  name: Imagekit Upload File Response
+  name: ImageKit Upload File Response
   slug: imagekit-upload-file-response
 - key_count: 3
-  name: Imagekit Upload File
+  name: ImageKit Upload File
   slug: imagekit-upload-file
 finops:
 - has_sources: false
   method: generated
-  name: Imagekit Finops
+  name: ImageKit Finops
   primary_unit: ''
   service_category: ''
   slug: imagekit-finops
@@ -272,21 +292,21 @@ modified: '2026-09-16'
 name: ImageKit
 nav: Providers
 network: true
-overview: 'ImageKit publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Caching API, Digital Asset Management (DAM) API, and 3 more. Tagged areas include Image, Video, CDN, Media, and Optimization.
+overview: 'ImageKit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Management API, Caching API, Digital Asset Management (DAM) API, and 4 more. Tagged areas include Image, Video, CDN, Media, and Optimization.
 
 
   The ImageKit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ImageKit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 13 more developer resources.'
+  ImageKit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Imagekit Plans Pricing
+- name: ImageKit Plans Pricing
   plan_count: 7
   slug: imagekit-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Imagekit Rate Limits
+  name: ImageKit Rate Limits
   slug: imagekit-rate-limits
 rules:
 - authorship: generated
@@ -301,8 +321,25 @@ rules:
     warn: 3
   slug: imagekit-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
     artifact_dirs: 20
     catalog_earned: 58.8
@@ -310,30 +347,36 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 65.1
-    developer_ergonomics: 23.8
+    contract_quality: 76.7
+    developer_ergonomics: 29.5
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 37.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 13
+      marker_coverage: 85.7
+      total: 7
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -341,11 +384,11 @@ score:
 screenshot: https://apis.io/screenshots/imagekit/imagekit-2026-06-20T183243.png
 security:
 - kind: authentication
-  name: Imagekit Authentication
+  name: ImageKit Authentication
   slug: imagekit-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Imagekit Domain Security
+  name: ImageKit Domain Security
   slug: imagekit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: imagekit

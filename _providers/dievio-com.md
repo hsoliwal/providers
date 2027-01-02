@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Programmatic access to search and export leads via Dievio's B2B lead generation platform.
@@ -52,8 +62,13 @@ apis:
   description: 'Dievio API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: Dievio API
   slug: dievio-com-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/dievio-com/capabilities/dievio-com-capability-edges.yml
+  title: Dievio Business Capability Map
+  type: CapabilityMap
+  url: capabilities/dievio-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/dievio-com/plans/dievio-com-plans-pricing.yml
   title: ''
@@ -170,6 +185,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: Dievio provides a B2B lead generation platform that enables users to build targeted contact lists using advanced filters for company data, email addresses, phone numbers, and LinkedIn profiles. The service offers a free tier and paid plans with higher limits, and includes an API for programmatic access to search and export leads. It positions itself as a data enrichment tool for sales and marketing teams, emphasizing ease of use and integration capabilities across various workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Dievio Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dievio-com-finops
+  template: false
 image: https://dievio.com/hero-dashboard-dark.png
 json_schemas:
 - name: PostApiLinkedinExportRequest
@@ -203,12 +226,12 @@ overview: 'Dievio is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Dievio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dievio''s developer surface includes authentication, support, pricing, engineering blog, API reference, getting-started guide, documentation, and 16 more developer resources.'
+  Dievio''s developer surface includes authentication, support, pricing, engineering blog, API reference, getting-started guide, documentation, and 17 more developer resources.'
 plans:
-- name: Dievio Com Plans Pricing
+- name: Dievio Plans Pricing
   plan_count: 4
   slug: dievio-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -223,22 +246,41 @@ rules:
     warn: 1
   slug: dievio-com-rules
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 38.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.2
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 69.8
+    artifact_dirs: 26
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 54.0
-    discoverability: 57.1
+    contract_quality: 28.9
+    developer_ergonomics: 52.8
+    discoverability: 64.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.9
   provenance:
     conformance: derived
     contracts:
@@ -253,20 +295,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dievio Com Authentication
+  name: Dievio Authentication
   slug: dievio-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dievio Com Domain Security
+  name: Dievio Domain Security
   slug: dievio-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dievio-com

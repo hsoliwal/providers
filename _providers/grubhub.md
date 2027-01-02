@@ -21,83 +21,189 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 56
+- acting_count: 55
   human_in_the_loop: 5
   name: Grubhub Agentic Access
   operation_count: 91
   slug: grubhub-agentic-access
-  summary_line: 91 operations · 56 acting · 5 human-in-the-loop
+  summary_line: 91 operations · 55 acting · 5 human-in-the-loop
 api_count: 12
 apis:
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Quotes API from Grubhub — 2 operation(s) for delivery quotes.
   name: Grubhub Delivery Quotes API
+  phrasing_intents:
+  - id: acceptDeliveryQuote
+    intent: Accept a delivery quote
+    question: How do I accept a delivery quote I received?
+  - id: requestDeliveryQuote
+    intent: Request delivery quotes
+    question: What delivery quotes are available for my pickup and dropoff?
+  phrasing_ops: 2
   slug: grubhub-delivery-quotes-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Refunds API from Grubhub — 1 operation(s) for delivery refunds.
   name: Grubhub Delivery Refunds API
+  phrasing_intents:
+  - id: requestRefund
+    intent: Request a refund for a delivery
+    question: How do I ask for a refund on a delivery?
+  phrasing_ops: 1
   slug: grubhub-delivery-refunds-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Service Areas API from Grubhub — 1 operation(s) for delivery service areas.
   name: Grubhub Delivery Service Areas API
+  phrasing_intents:
+  - id: getServiceAreas
+    intent: List active delivery service areas
+    question: Which delivery service areas are active for my partner?
+  phrasing_ops: 1
   slug: grubhub-delivery-service-areas-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Status API from Grubhub — 2 operation(s) for delivery status.
   name: Grubhub Delivery Status API
+  phrasing_intents:
+  - id: createProxyPhoneNumber
+    intent: Get a courier's proxy phone number
+    question: How do I get a temporary phone number to call the delivery courier?
+  - id: getStatus
+    intent: Get a delivery's status and courier details
+    question: Where is my delivery right now and who is the courier?
+  phrasing_ops: 2
   slug: grubhub-delivery-status-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Tests API from Grubhub — 2 operation(s) for delivery tests.
   name: Grubhub Delivery Tests API
+  phrasing_intents:
+  - id: progressRefund
+    intent: Accept or reject a test delivery refund
+    question: How do I accept a test refund on a delivery?
+  - id: progressDelivery
+    intent: Advance a test delivery to a state
+    question: How do I move a test delivery to the next state?
+  phrasing_ops: 2
   slug: grubhub-delivery-tests-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Updates API from Grubhub — 5 operation(s) for delivery updates.
   name: Grubhub Delivery Updates API
+  phrasing_intents:
+  - id: updateCourierTip
+    intent: Increase a courier's tip
+    question: How do I raise the tip I pay a delivery courier?
+  - id: updatePickupVerification
+    intent: Submit pickup verification
+    question: How do I confirm a delivery was picked up by the courier?
+  - id: pickupReady
+    intent: Mark a delivery ready for pickup
+    question: How do I tell the courier a delivery is ready?
+  - id: updateDeliveryDropoffLocation
+    intent: Update a delivery's dropoff location
+    question: How do I change the dropoff address or phone number on a delivery?
+  - id: cancelDelivery
+    intent: Cancel a delivery
+    question: How do I cancel a delivery that hasn't been picked up yet?
+  phrasing_ops: 5
   slug: grubhub-delivery-updates-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Delivery Webhooks Emulation API from Grubhub — 2 operation(s) for delivery webhooks emulation.
   name: Grubhub Delivery Webhooks Emulation API
+  phrasing_intents:
+  - id: emulateStatusUpdateWebhook
+    intent: Emulate a delivery status update webhook
+    question: Can I trigger a delivery status update webhook for testing?
+  - id: emulateRefundUpdateWebhook
+    intent: Send a test refund update webhook for partners
+    question: How do I test the refund update webhook my partner integration listens for?
+  phrasing_ops: 2
   slug: grubhub-delivery-webhooks-emulation-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Endpoints API from Grubhub — 61 operation(s) for endpoints.
   name: Grubhub Endpoints API
+  phrasing_intents:
+  - id: updateBusyMode
+    intent: Change an active busy interval
+    question: Can I shorten the end time of a busy interval?
+  - id: getBusyMode
+    intent: Check the current busy interval
+    question: Is the restaurant currently busy?
+  - id: setBusyMode
+    intent: Mark the restaurant as busy
+    question: How do I tell Grubhub the restaurant is busy?
+  - id: deleteActiveBusyMode
+    intent: Clear the active busy interval
+    question: How do I end the current busy period?
+  - id: getExternalDeliveryByOrderUuid
+    intent: Get a delivery by order ID
+    question: What is the current state of a delivery for a given order?
+  - id: getExternalDeliveryByDeliveryId
+    intent: Get a delivery by delivery ID
+    question: What is the current state of a delivery with a given ID?
+  - id: validatePosMenu
+    intent: Validate a normalized menu
+    question: Can I check a menu is valid before ingesting it?
+  - id: addOrUpdatePosFullMenu
+    intent: Upload a full normalized menu
+    question: How do I upload a complete menu with schedules and modifiers?
+  phrasing_ops: 73
   slug: grubhub-endpoints-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
   description: The Requesting Reports API from Grubhub — 3 operation(s) for requesting reports.
   name: Grubhub Requesting Reports API
+  phrasing_intents:
+  - id: createExportReport
+    intent: Request a report for my merchants
+    question: How do I get a CSV report of sales for my enabled merchants?
+  - id: getDownloadUrl
+    intent: Get the download link for a report
+    question: Where do I download the CSV report after requesting it?
+  - id: getEnabledMerchants
+    intent: List merchants enabled for reporting
+    question: Which of my merchants can I request reports for?
+  phrasing_ops: 3
   slug: grubhub-requesting-reports-api
 - baseURL: https://api-third-party-gtm.grubhub.com
   baseurl_source: declared
@@ -121,7 +227,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/grubhub/capabilities/grubhub-capability-edges.yml
-  title: ''
+  title: Grubhub Business Capability Map
   type: CapabilityMap
   url: capabilities/grubhub-capability-edges.yml
 - group: other
@@ -374,6 +480,31 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/grubhub-delivery-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/grubhub/terms/grubhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grubhub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grubhub/privacy/grubhub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grubhub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grubhub/eligibility/grubhub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grubhub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grubhub/ai-preferences/grubhub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grubhub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grubhub/data-license/grubhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grubhub-data-license.yml
 created: '2026-05-04'
 description: 'Grubhub is a US online food-ordering and delivery marketplace connecting diners with local restaurants across Grubhub and Seamless. Its partner platform lets point-of-sale vendors, online-ordering providers, delivery aggregators and enterprise restaurant brands integrate directly: ingest normalized menus, receive and fulfil Marketplace orders, control merchant availability and schedules, run last-mile delivery on Grubhub''s national courier network through Grubhub Connect, onboard merchants self-service, and export merchant reports. Grubhub publishes twelve first-party OpenAPI documents covering 91 operations and three egress webhooks from its partner developer portal.'
 finops:
@@ -1140,13 +1271,13 @@ modified: '2026-09-17'
 name: Grubhub
 nav: Providers
 network: true
-overview: 'Grubhub publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery Quotes API, Delivery Refunds API, Delivery Service Areas API, and 7 more. Tagged areas include Food Delivery, Restaurant, Marketplace, Online Ordering, and Point-of-Sale.
+overview: 'Grubhub publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Delivery Quotes API, Delivery Refunds API, Delivery Service Areas API, and 7 more. Tagged areas include Food Delivery, Restaurant, Marketplace, Online Ordering, and Point-of-Sale.
 
 
   The Grubhub catalog on APIs.io includes 4 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Grubhub''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 47 more developer resources.'
+  Grubhub''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 52 more developer resources.'
 plans:
 - name: Grubhub Plans Pricing
   plan_count: 6
@@ -1154,7 +1285,7 @@ plans:
 - name: Grubhub Price Estimates
   plan_count: 0
   slug: grubhub-price-estimates
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: Grubhub Rate Limits
@@ -1202,28 +1333,45 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 53.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.48
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 45.5
     contract_quality: 61.0
-    developer_ergonomics: 28.0
+    developer_ergonomics: 27.3
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.1
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1239,13 +1387,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/grubhub/grubhub-2026-06-20T182426.png
 security:
 - kind: authentication

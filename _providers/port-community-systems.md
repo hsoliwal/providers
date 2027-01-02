@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -121,7 +131,7 @@ common:
   url: finops/port-community-systems-finops.yml
 - group: other
   href: https://artifacts.apis.io/port-community-systems/capabilities/port-community-systems-capability-edges.yml
-  title: ''
+  title: Port Community Systems Business Capability Map
   type: CapabilityMap
   url: capabilities/port-community-systems-capability-edges.yml
 - group: agent
@@ -185,7 +195,7 @@ modified: '2026-05-19'
 name: Port Community Systems
 nav: Providers
 network: true
-overview: 'Port Community Systems publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CargoManifests API, Containers API, CustomsDeclarations API, and 3 more. Tagged areas include Maritime, Ports, Logistics, Customs, and Cargo.
+overview: 'Port Community Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CargoManifests API, Containers API, CustomsDeclarations API, and 3 more. Tagged areas include Maritime, Ports, Logistics, Customs, and Cargo.
 
 
   The Port Community Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -196,7 +206,7 @@ plans:
 - name: Port Community Systems Plans Pricing
   plan_count: 3
   slug: port-community-systems-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Port Community Systems Rate Limits
@@ -233,6 +243,23 @@ scopes:
 score:
   band: thin
   composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.59
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.9
@@ -240,15 +267,15 @@ score:
     catalog_gap: 59.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 68.1
-    developer_ergonomics: 33.3
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 34.6
+    contract_quality: 70.1
+    developer_ergonomics: 32.6
+    discoverability: 64.3
+    operational_transparency: 7.1
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -261,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

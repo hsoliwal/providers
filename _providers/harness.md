@@ -20,37 +20,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.2
-  scored_at: '2026-11-06'
+  score: 68.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1382
-  human_in_the_loop: 70
+- acting_count: 1364
+  human_in_the_loop: 65
   name: Harness Agentic Access
   operation_count: 2889
   slug: harness-agentic-access
-  summary_line: 2889 operations · 1382 acting · 70 human-in-the-loop
+  summary_line: 2889 operations · 1364 acting · 65 human-in-the-loop
 api_count: 1
 apis:
 - description: The Harness CI module helps build faster with features including code building, testing, dependency management, artifact uploads, and build monitoring with AI-powered Test Intelligence.
@@ -99,8 +109,8 @@ apis:
     question: Which organizations exist in my Harness account?
   phrasing_ops: 1
   slug: harness-organizations-api
-- baseURL: https://app.harness.io/gateway
-  baseurl_source: declared
+- baseURL: https://app.harness.io
+  baseurl_source: contract
   description: Execute pipelines
   name: Harness Pipeline Execution API
   phrasing_intents:
@@ -130,8 +140,8 @@ apis:
     question: Can I run a pipeline by referencing saved input sets?
   phrasing_ops: 8
   slug: harness-pipeline-execution-api
-- baseURL: https://app.harness.io/gateway
-  baseurl_source: declared
+- baseURL: https://app.harness.io
+  baseurl_source: contract
   description: Manage pipelines
   name: Harness Pipelines API
   phrasing_intents:
@@ -161,8 +171,8 @@ apis:
     question: Did my pipeline validation pass?
   phrasing_ops: 13
   slug: harness-pipelines-api
-- baseURL: https://app.harness.io/gateway
-  baseurl_source: declared
+- baseURL: https://app.harness.io
+  baseurl_source: contract
   description: Manage projects
   name: Harness Projects API
   phrasing_intents:
@@ -9755,6 +9765,11 @@ collections:
   name: Harness Platform Organizations Projects API
   slug: open-harness-projects-api
 common:
+- group: other
+  href: https://artifacts.apis.io/harness/capabilities/harness-capability-edges.yml
+  title: Harness Business Capability Map
+  type: CapabilityMap
+  url: capabilities/harness-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/harness/rules/harness-spectral-rules.yml
   title: ''
@@ -9894,11 +9909,11 @@ common:
   url: https://www.harness.io/security
 - group: agent
   href: https://artifacts.apis.io/harness/mcp/harness-mcp.yml
-  title: ''
+  title: Harness MCP Server 2.0
   type: MCPServer
   url: mcp/harness-mcp.yml
 - group: build
-  title: ''
+  title: Harness MCP Server repository
   type: SourceCode
   url: https://github.com/harness/mcp-server
 - group: build
@@ -9908,11 +9923,11 @@ common:
   url: mcp/harness-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/harness/skills/_index.yml
-  title: ''
+  title: Harness Agent Skills (44, provider-published)
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: Harness Agent Skills repository
   type: SourceCode
   url: https://github.com/harness/harness-skills
 - group: agent
@@ -9926,7 +9941,7 @@ common:
   url: https://developer.harness.io/llms.txt
 - group: docs
   href: https://artifacts.apis.io/harness/openapi/_original/harness-apis-openapi.yaml
-  title: ''
+  title: Harness Platform API (bundled, 2,883 operations)
   type: OpenAPI
   url: openapi/_original/harness-apis-openapi.yaml
 - group: other
@@ -10047,6 +10062,43 @@ common:
   title: ''
   type: Roadmap
   url: https://developer.harness.io/roadmap
+- group: commercial
+  href: https://artifacts.apis.io/harness/terms/harness-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harness-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harness/privacy/harness-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harness-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harness/eligibility/harness-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harness-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harness/ai-preferences/harness-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harness-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harness/data-license/harness-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harness-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/harness/post-quantum-crypto-migration-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/harness/harness-ai
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/harness/cli
 created: '2026-01-02'
 description: Harness is an AI-powered software delivery platform that automates and accelerates the entire software development lifecycle from code to production. The platform provides intelligent automation across DevOps, testing and resilience, security and compliance, and cost optimization, helping engineering teams ship code faster, safer, and smarter as they scale.
 features:
@@ -10864,18 +10916,18 @@ modified: '2026-09-12'
 name: Harness
 nav: Providers
 network: true
-overview: 'Harness publishes 488 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organizations API, Pipeline Execution API, Pipelines API, and 485 more. Tagged areas include DevOps, GitOps, Internal Developer Portal, Lifecycle, and Software Delivery.
+overview: 'Harness publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 488 APIs, including Organizations API, Pipeline Execution API, Pipelines API, and 485 more. Tagged areas include DevOps, GitOps, Internal Developer Portal, Lifecycle, and Software Delivery.
 
 
   The Harness catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Harness'' developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, signup flow, engineering blog, and 56 more developer resources.'
+  Harness'' developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, signup flow, engineering blog, and 65 more developer resources.'
 plans:
 - name: Harness Plans Pricing
   plan_count: 3
   slug: harness-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 7
   name: Harness Rate Limits
@@ -10907,33 +10959,56 @@ rules:
   slug: harness-spectral-rules
 scopes:
 - name: Harness Scopes
-  scope_count: 0
+  scope_count: 2
   slug: harness-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 89.2
+  composite: 85.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 74.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.06
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 80.8
     catalog_earned_first_party: 24.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 70.6
-    developer_ergonomics: 74.4
+    contract_quality: 70.7
+    developer_ergonomics: 75.0
     discoverability: 75.0
-    operational_transparency: 97.4
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 89.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 87.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -10949,13 +11024,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/harness/harness-2026-06-20T182519.png
 security:
 - kind: authentication

@@ -20,28 +20,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 6
+artifact_total: 5
 common:
 - group: auth
   href: https://artifacts.apis.io/clarify-health/security/clarify-health-domain-security.yml
@@ -150,6 +160,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/clarify-health-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/clarify-health/terms/clarify-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clarify-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clarify-health/privacy/clarify-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clarify-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clarify-health/eligibility/clarify-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clarify-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clarify-health/ai-preferences/clarify-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clarify-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clarify-health/data-license/clarify-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clarify-health-data-license.yml
 coverage:
   checked: '2026-08-15'
   detail: Clarify Health's entire public surface is a 79-page Squarespace marketing site whose sitemap contains no developer, API or documentation path and whose pages contain zero occurrences of the word "API"; api., docs., developer., developers. and portal.clarifyhealth.com are all NXDOMAIN, and the only machine-readable documents the company serves anywhere are the OIDC discovery files on its Auth0 and Okta login hosts.
@@ -181,40 +216,46 @@ network: true
 overview: 'Clarify Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Healthcare Analytics, Health Data, and Outcomes.
 
 
-  Clarify Health''s developer surface includes engineering blog, authentication, and 22 more developer resources.'
+  Clarify Health''s developer surface includes engineering blog, authentication, and 27 more developer resources.'
 plans:
 - name: Clarify Health Plans Pricing
   plan_count: 0
   slug: clarify-health-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Clarify Health Rate Limits
   slug: clarify-health-rate-limits
-scopes:
-- name: Clarify Health Scopes
-  scope_count: 0
-  slug: clarify-health-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 21.7
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 19.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.34
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 48.3
-    operational_transparency: 18.4
-  previous_composite: 21.7
+    operational_transparency: 19.0
+  previous_composite: 22.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -223,9 +264,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

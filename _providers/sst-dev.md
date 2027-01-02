@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The SST framework is an open source CLI and component library distributed via npm (`sst`) and as a Go-based CLI. Developers describe their full-stack application in a single `sst.config.ts` file using
@@ -69,23 +79,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/sst
 - group: build
-  title: ''
+  title: SST Framework
   type: GitHubRepo
   url: https://github.com/sst/sst
 - group: build
-  title: ''
+  title: SST Console
   type: GitHubRepo
   url: https://github.com/sst/console
 - group: build
-  title: ''
+  title: OpenAuth
   type: GitHubRepo
   url: https://github.com/sst/openauth
 - group: build
-  title: ''
+  title: OpenCode
   type: GitHubRepo
   url: https://github.com/sst/opencode
 - group: build
-  title: ''
+  title: OpenControl
   type: GitHubRepo
   url: https://github.com/sst/opencontrol
 - group: company
@@ -105,7 +115,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/c/sst-dev
 - group: learn
-  title: ''
+  title: Guide
   type: Tutorial
   url: https://guide.sst.dev
 - group: build
@@ -113,7 +123,7 @@ common:
   type: Examples
   url: https://sst.dev/docs/examples
 - group: build
-  title: ''
+  title: npm package
   type: NPM
   url: https://www.npmjs.com/package/sst
 - group: other
@@ -121,9 +131,19 @@ common:
   type: HomebrewTap
   url: https://github.com/sst/homebrew-tap
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/sst/sst/blob/dev/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/sst-dev/terms/sst-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sst-dev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/sst-dev/data-license/sst-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sst-dev-data-license.yml
 created: '2026-05-25'
 description: SST is an open source TypeScript framework for building full-stack applications on your own infrastructure. Originally known as Serverless Stack, it now ships as a single `sst.config.ts` file that uses Pulumi and Terraform providers under the hood to deploy components across AWS, Cloudflare, and 150+ other providers. SST covers Lambda functions, containers, queues, buckets, databases, cron jobs, and front-end frameworks like Next.js, Remix, Astro, and SvelteKit, with resource linking that wires components together without hardcoded ARNs. SST Console adds a hosted dashboard for logs, issues, deployments, and autodeploy from Git.
 features:
@@ -154,38 +174,55 @@ network: true
 overview: 'SST is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Serverless, Infrastructure as Code, Amazon Web Services, Cloudflare, and TypeScript.
 
 
-  SST''s developer surface includes documentation, engineering blog, YouTube channel, tutorials, code examples, and 14 more developer resources.'
-random_paper: 14
+  SST''s developer surface includes documentation, engineering blog, YouTube channel, tutorials, code examples, and 16 more developer resources.'
+random_paper: 30
 score:
   band: emerging
-  composite: 21.1
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    - against: base
+      contribution: -2.67
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 26.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.89
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 23.7
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 52.4
-    discoverability: 57.1
-    operational_transparency: 18.4
+    contract_quality: 7.8
+    developer_ergonomics: 53.5
+    discoverability: 64.3
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 21.1
+  previous_composite: 21.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -194,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/sst-dev/sst-dev-2026-09-02T160650.png
 security:
 - kind: domain-security
-  name: Sst Dev Domain Security
+  name: SST Domain Security
   slug: sst-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sst-dev

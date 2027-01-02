@@ -16,33 +16,56 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/fireglass/hosts/fireglass-hosts.yml
   title: ''
+  type: Hosts
+  url: hosts/fireglass-hosts.yml
+- group: other
+  title: Symantec
   type: ParentCompany
   url: https://apis.io/providers/symantec/
+coverage:
+  checked: '2026-11-25'
+  detail: Fireglass was acquired by Symantec in 2017 and www.fireglass.com now serves Technical Glass Products, an unrelated fire-rated glass maker, so no Fireglass API surface survives.
+  evidence:
+  - status: 200
+    url: https://www.fireglass.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Fireglass was an Israeli browser-isolation cybersecurity startup, a portfolio company of Lightspeed Venture Partners, whose remote-browser-isolation product removed active web content threats by rendering pages in an isolated cloud environment. The company was acquired by Symantec in 2017 and its technology folded into Symantec Web Isolation (now part of Broadcom); it no longer operates as an independent brand. As of the 2026-07-19 enrichment probe the fireglass.com domain has been re-registered and now serves Technical Glass Products, an unrelated fire-rated architectural glass manufacturer. No surviving Fireglass developer portal, documentation, OpenAPI, MCP server, or /.well-known surface exists to enrich; this stub is retained as a resolved Lightspeed portfolio lead.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fireglass.png
@@ -57,7 +80,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,14 +109,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

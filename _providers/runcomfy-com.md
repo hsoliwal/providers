@@ -13,33 +13,42 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: false
+    agent_card: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: RunComfy provides a cloud platform for ComfyUI with APIs for image generation, workflow automation, and model management. Documentation is at https://docs.runcomfy.com/.
@@ -137,6 +146,14 @@ common:
   title: ''
   type: Postman
   url: https://docs.runcomfy.com/integrations/postman.md
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.runcomfy.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.runcomfy.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: No public OpenAPI or other machine‑readable contract was found despite documentation pages.
@@ -160,15 +177,26 @@ overview: 'RunComfy is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The RunComfy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  RunComfy''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, and 13 more developer resources.'
+  RunComfy''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, and 15 more developer resources.'
 plans:
-- name: Runcomfy Com Plans Pricing
+- name: RunComfy Plans Pricing
   plan_count: 2
   slug: runcomfy-com-plans-pricing
-random_paper: 23
+random_paper: 7
 score:
   band: thin
-  composite: 31.1
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 17.9
+      score: 15.2
+      weight: 0.15
+    base: 38.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.74
   coverage:
     artifact_dirs: 14
     catalog_earned: 38.0
@@ -176,15 +204,21 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 40.5
-    discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 39.1
+    developer_ergonomics: 64.4
+    discoverability: 60.7
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.4
   provenance:
     mcp: derived
   regulatory:
@@ -192,10 +226,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -203,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/runcomfy-com/runcomfy-com-2026-11-03T142531.png
 security:
 - kind: authentication
-  name: Runcomfy Com Authentication
+  name: RunComfy Authentication
   slug: runcomfy-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Runcomfy Com Domain Security
+  name: RunComfy Domain Security
   slug: runcomfy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: runcomfy-com

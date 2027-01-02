@@ -14,39 +14,50 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 29
+- acting_count: 63
   human_in_the_loop: 0
   name: Kraken Agentic Access
-  operation_count: 71
+  operation_count: 147
   slug: kraken-agentic-access
-  summary_line: 71 operations · 29 acting
+  summary_line: 147 operations · 63 acting
 api_count: 1
 apis:
 - baseURL: wss://ws.kraken.com/v2
@@ -66,31 +77,9 @@ apis:
 - description: 'REST API for Kraken''s NFT marketplace surfaces: collections, asset lookups, listings, offers, watchlist, and user portfolio views. The NFT API is consumed alongside the Spot REST API using the same AP'
   name: Kraken NFT API
   slug: kraken-nft-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
-  description: REST endpoints for Kraken Earn (staking, yield, rewards). Lists strategies, allocates funds to a strategy, deallocates funds, and surfaces allocation status and reward history.
+- description: REST endpoints for Kraken Earn (staking, yield, rewards). Lists strategies, allocates funds to a strategy, deallocates funds, and surfaces allocation status and reward history.
   name: Kraken Earn API
-  phrasing_intents:
-  - id: allocateEarnFunds
-    intent: Put funds into an Earn strategy
-    question: How do I start earning rewards by staking an asset?
-  - id: deallocateEarnFunds
-    intent: Withdraw funds from an Earn strategy
-    question: How do I unstake funds from an Earn strategy?
-  - id: getEarnAllocateStatus
-    intent: Check status of a pending Earn allocation
-    question: Has my last Earn allocation finished processing?
-  - id: getEarnDeallocateStatus
-    intent: Check status of a pending Earn deallocation
-    question: Has my unstaking request completed yet?
-  - id: listEarnStrategies
-    intent: Browse available Earn strategies
-    question: Which staking and Earn options can I use, and what APRs do they offer?
-  - id: listEarnAllocations
-    intent: View my current Earn allocations and rewards
-    question: How much do I currently have staked and what rewards have I earned?
-  phrasing_ops: 6
-  slug: kraken-earn-api
+  slug: kraken-earn-api-2
 - description: B2B integration API enabling partners to embed Kraken trading, custody, and Earn capabilities into their own products. Provides user management, assets, deposits, withdrawals, quote-based and custom o
   name: Kraken Embed REST API
   slug: kraken-embed-rest-api
@@ -109,8 +98,9 @@ apis:
 - description: Prime brokerage API surface (REST, WebSocket, FIX) for institutional clients consolidating execution, custody, financing, and reporting under a single relationship.
   name: Kraken Prime REST + WebSocket + FIX API
   slug: kraken-prime-rest-websocket-fix-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
+  conformant_ops: 5
   description: Accounts, positions, orders, fills
   name: Kraken Account API
   phrasing_intents:
@@ -162,8 +152,8 @@ apis:
     question: Can I fetch the details of a trade if I have its trade ID?
   phrasing_ops: 12
   slug: kraken-account-data-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: API key checks
   name: Kraken Auth API
   phrasing_intents:
@@ -172,8 +162,8 @@ apis:
     question: Is my Kraken API key still valid and when does it expire?
   phrasing_ops: 1
   slug: kraken-auth-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: OHLC candle data and analytics
   name: Kraken Charts API
   phrasing_intents:
@@ -238,8 +228,8 @@ apis:
     question: How do I fund my futures wallet from my spot balance?
   phrasing_ops: 8
   slug: kraken-funding-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: Account, execution, order, trigger, and market history
   name: Kraken History API
   phrasing_intents:
@@ -259,37 +249,6 @@ apis:
   slug: kraken-history-api
 - baseURL: https://api.kraken.com
   baseurl_source: declared
-  description: Public market data (no authentication required)
-  name: Kraken Market Data API
-  phrasing_intents:
-  - id: getInstruments
-    intent: List futures instruments
-    question: Which futures contracts can I trade?
-  - id: getInstrumentsStatus
-    intent: Check futures instrument trading status
-    question: Is trading paused on any futures instruments right now?
-  - id: getTickers
-    intent: Get tickers for all futures instruments
-    question: What are the latest prices across all futures contracts?
-  - id: getTickerForSymbol
-    intent: Get the ticker for one futures instrument
-    question: What is the latest price of a specific futures contract?
-  - id: getOrderBookFutures
-    intent: Get the order book for a futures instrument
-    question: What does the futures order book look like for a contract?
-  - id: getMarketHistory
-    intent: Get public trade history for a futures instrument
-    question: What trades recently happened on a futures contract?
-  - id: get0PublicTime
-    intent: Get the exchange server time
-    question: What time does the Kraken server think it is?
-  - id: get0PublicSystemStatus
-    intent: Check exchange system status
-    question: Is the exchange online or in maintenance right now?
-  phrasing_ops: 15
-  slug: kraken-market-data-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
   description: Subaccount creation and inter-account transfers
   name: Kraken Subaccounts API
   phrasing_intents:
@@ -301,39 +260,8 @@ apis:
     question: How do I move funds from my master account to a subaccount?
   phrasing_ops: 2
   slug: kraken-subaccounts-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
-  description: Order placement, edit, and cancellation
-  name: Kraken Trading API
-  phrasing_intents:
-  - id: sendOrder
-    intent: Place a futures order
-    question: How do I place a limit order on a futures contract?
-  - id: editOrderFutures
-    intent: Modify a resting futures order
-    question: Can I change the size or limit price of a futures order already on the book?
-  - id: cancelOrderFutures
-    intent: Cancel one futures order
-    question: How do I cancel a single futures order?
-  - id: cancelAllOrdersFutures
-    intent: Cancel all futures orders
-    question: How do I cancel every open futures order at once?
-  - id: cancelAllOrdersAfterFutures
-    intent: Arm a futures dead man's switch
-    question: How do I make sure my futures orders get cancelled if my bot disconnects?
-  - id: batchOrderFutures
-    intent: Place, edit and cancel futures orders in a batch
-    question: Can I send several futures order changes in one request?
-  - id: post0PrivateAddOrder
-    intent: Place a spot or margin order
-    question: How do I place a market or limit order on a spot pair?
-  - id: post0PrivateAddOrderBatch
-    intent: Place up to 15 spot orders at once
-    question: Can I submit several orders on one spot pair in a single request?
-  phrasing_ops: 14
-  slug: kraken-trading-api
-- baseURL: https://api.kraken.com
-  baseurl_source: declared
+- baseURL: https://futures.kraken.com/derivatives/api/v3
+  baseurl_source: contract
   description: Wallet, margin, and subaccount transfers
   name: Kraken Transfers API
   phrasing_intents:
@@ -359,12 +287,108 @@ apis:
   baseurl_source: declared
   description: The funding-beta API from Kraken — 12 operation(s) for funding-beta.
   name: Kraken Funding Beta API
+  phrasing_intents:
+  - id: calculateFundingFeesV1
+    intent: Calculate a funding withdrawal fee
+    question: How much will a withdrawal cost on a given funding method?
+  - id: claimFundingDepositAddressV1
+    intent: Claim a deposit address for a funding method
+    question: How do I get a deposit address for a funding method?
+  - id: listFundingAddressesV1
+    intent: List saved funding addresses
+    question: Which withdrawal addresses have I saved?
+  - id: createFundingAddressV1
+    intent: Save a withdrawal address
+    question: How do I save a withdrawal address for a network?
+  - id: listFundingWithdrawalsV1
+    intent: List funding withdrawals
+    question: What funding withdrawals have I made?
+  - id: createFundingWithdrawalV1
+    intent: Withdraw funds to a saved address
+    question: How do I withdraw funds from my account to a saved address?
+  - id: updateFundingAddressV1
+    intent: Rename or redescribe a saved withdrawal address
+    question: How do I rename a withdrawal address I already saved?
+  - id: deleteFundingAddressV1
+    intent: Delete a saved withdrawal address
+    question: How do I remove a withdrawal address I no longer use?
+  phrasing_ops: 15
   slug: kraken-funding-beta-api
 - baseURL: wss://ws.kraken.com/v2
   baseurl_source: declared
   description: The Transparency API from Kraken — 2 operation(s) for transparency.
   name: Kraken Transparency API
+  phrasing_intents:
+  - id: getPreTrade
+    intent: Get pre-trade order book levels
+    question: What are the best bid and ask prices and quantities for a pair before a trade?
+  - id: getPostTrade
+    intent: List spot trades
+    question: What trades happened on the spot exchange recently?
+  phrasing_ops: 2
   slug: kraken-transparency-api
+- baseURL: https://api.kraken.com/0
+  baseurl_source: declared
+  description: The Market Data API from Kraken, for market data.
+  name: Kraken Market Data API
+  phrasing_intents:
+  - id: getInstruments
+    intent: List futures instruments
+    question: Which futures contracts can I trade?
+  - id: getInstrumentsStatus
+    intent: Check futures instrument trading status
+    question: Is trading paused on any futures instruments right now?
+  - id: getTickers
+    intent: Get tickers for all futures instruments
+    question: What are the latest prices across all futures contracts?
+  - id: getTickerForSymbol
+    intent: Get the ticker for one futures instrument
+    question: What is the latest price of a specific futures contract?
+  - id: getOrderBookFutures
+    intent: Get the order book for a futures instrument
+    question: What does the futures order book look like for a contract?
+  - id: getMarketHistory
+    intent: Get public trade history for a futures instrument
+    question: What trades recently happened on a futures contract?
+  - id: getServerTime
+    intent: Get the exchange server time
+    question: What time does the Kraken server think it is?
+  - id: getSystemStatus
+    intent: Check exchange system status
+    question: Is the exchange online or in maintenance right now?
+  phrasing_ops: 15
+  slug: kraken-market-data-api
+- baseURL: https://api.kraken.com/0
+  baseurl_source: declared
+  description: The Trading API from Kraken, for trading.
+  name: Kraken Trading API
+  phrasing_intents:
+  - id: sendOrder
+    intent: Place a futures order
+    question: How do I place a limit order on a futures contract?
+  - id: editOrderFutures
+    intent: Modify a resting futures order
+    question: Can I change the size or limit price of a futures order already on the book?
+  - id: cancelOrderFutures
+    intent: Cancel one futures order
+    question: How do I cancel a single futures order?
+  - id: cancelAllOrdersFutures
+    intent: Cancel all futures orders
+    question: How do I cancel every open futures order at once?
+  - id: cancelAllOrdersAfterFutures
+    intent: Arm a futures dead man's switch
+    question: How do I make sure my futures orders get cancelled if my bot disconnects?
+  - id: batchOrderFutures
+    intent: Place, edit and cancel futures orders in a batch
+    question: Can I send several futures order changes in one request?
+  - id: addOrder
+    intent: Place a spot or margin order
+    question: How do I place a market or limit order on a spot pair?
+  - id: addOrderBatch
+    intent: Place up to 15 spot orders at once
+    question: Can I submit several orders on one spot pair in a single request?
+  phrasing_ops: 14
+  slug: kraken-trading-api
 arazzos:
 - description: List open orders, amend one in place, then confirm the new terms.
   name: Kraken Amend an Open Order
@@ -396,11 +420,14 @@ arazzos:
 - description: Check balance and withdrawal fees, withdraw to a saved address, then track status.
   name: Kraken Withdraw Funds with Fee Preview
   slug: kraken-withdraw-funds-workflow
-artifact_total: 401
+artifact_total: 447
 asyncapis:
 - description: 'Public WebSocket API for the Kraken cryptocurrency exchange (Spot v2). Provides real-time market data through subscribe/unsubscribe semantics over JSON. Channels documented here are restricted to the '
   name: Kraken Spot WebSocket API v2
   slug: kraken-asyncapi
+- description: ''
+  name: Kraken Webhooks
+  slug: kraken-webhooks
 collections:
 - collection_type: postman
   name: Kraken Futures REST API
@@ -451,6 +478,85 @@ collections:
   name: Kraken Futures REST Account WebSocket API
   slug: open-kraken-websocket-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kraken/rules/kraken-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kraken-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kraken/rules/kraken-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kraken-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kraken/rules/kraken-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kraken-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/kraken/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kraken/asyncapi/kraken-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kraken-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/kraken/changelog/kraken-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/kraken-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.payward.com/
+- group: other
+  href: https://artifacts.apis.io/kraken/a2a/kraken-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/kraken-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/hosts/kraken-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kraken-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kraken/integrations/kraken-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kraken-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/vendors/kraken-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kraken-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.kraken.com/features/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kraken.com/press
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.kraken.com/press/releases
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.kraken.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.kraken.com/exchange/api-reference/unified-websocket
+- group: other
+  href: https://artifacts.apis.io/kraken/capabilities/kraken-capability-edges.yml
+  title: Kraken Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kraken-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kraken/agentic-access/kraken-agentic-access.yml
   title: ''
@@ -482,59 +588,54 @@ common:
   url: https://www.postman.com/kinlaneapi/kraken/overview
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-amend-open-order-workflow.yml
-  title: ''
+  title: Kraken Amend an Open Order
   type: Arazzo
   url: arazzo/kraken-amend-open-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-balance-aware-buy-workflow.yml
-  title: ''
+  title: Kraken Balance-Aware Spot Buy
   type: Arazzo
   url: arazzo/kraken-balance-aware-buy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-cancel-and-replace-order-workflow.yml
-  title: ''
+  title: Kraken Cancel and Replace a Spot Order
   type: Arazzo
   url: arazzo/kraken-cancel-and-replace-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-earn-allocate-and-confirm-workflow.yml
-  title: ''
+  title: Kraken Allocate Earn Funds and Confirm
   type: Arazzo
   url: arazzo/kraken-earn-allocate-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-fund-futures-wallet-workflow.yml
-  title: ''
+  title: Kraken Fund the Futures Wallet from Spot
   type: Arazzo
   url: arazzo/kraken-fund-futures-wallet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-futures-account-snapshot-workflow.yml
-  title: ''
+  title: Kraken Futures Account Snapshot
   type: Arazzo
   url: arazzo/kraken-futures-account-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-place-futures-order-workflow.yml
-  title: ''
+  title: Kraken Place a Futures Order
   type: Arazzo
   url: arazzo/kraken-place-futures-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-preflight-place-spot-order-workflow.yml
-  title: ''
+  title: Kraken Preflight and Place Spot Order
   type: Arazzo
   url: arazzo/kraken-preflight-place-spot-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-reconcile-trade-history-workflow.yml
-  title: ''
+  title: Kraken Reconcile Spot Trade History
   type: Arazzo
   url: arazzo/kraken-reconcile-trade-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-withdraw-funds-workflow.yml
-  title: ''
+  title: Kraken Withdraw Funds with Fee Preview
   type: Arazzo
   url: arazzo/kraken-withdraw-funds-workflow.yml
-- group: build
-  href: https://artifacts.apis.io/kraken/packages/kraken-packages.yml
-  title: ''
-  type: Packages
-  url: packages/kraken-packages.yml
 - group: agent
   href: https://artifacts.apis.io/kraken/well-known/kraken-well-known.yml
   title: ''
@@ -557,12 +658,12 @@ common:
   url: llms/kraken-llms.txt
 - group: other
   href: https://artifacts.apis.io/kraken/overlays/kraken-spot-rest-overlay.yaml
-  title: ''
+  title: Kraken Spot REST enhancements
   type: Overlay
   url: overlays/kraken-spot-rest-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/kraken/overlays/kraken-futures-rest-overlay.yaml
-  title: ''
+  title: Kraken Futures REST enhancements
   type: Overlay
   url: overlays/kraken-futures-rest-overlay.yaml
 - group: design
@@ -597,7 +698,7 @@ common:
   url: data-model/kraken-data-model.yml
 - group: build
   href: https://artifacts.apis.io/kraken/cli/kraken-cli.yml
-  title: ''
+  title: Kraken CLI command surface
   type: CLI
   url: cli/kraken-cli.yml
 - group: company
@@ -644,10 +745,6 @@ common:
   title: ''
   type: Support
   url: https://support.kraken.com/
-- group: operate
-  title: ''
-  type: FAQ
-  url: https://support.kraken.com/categories/360001393671-Trading-Funding
 - group: build
   title: ''
   type: GitHubOrganization
@@ -657,63 +754,63 @@ common:
   type: GitHubOrganization
   url: https://github.com/CryptoFacilities
 - group: build
-  title: ''
+  title: Kraken Go SDK (Spot + Derivatives)
   type: SDKs
   url: https://github.com/krakenfx/api-go
 - group: build
-  title: ''
+  title: Kraken PHP API Client (Spot)
   type: SDKs
   url: https://github.com/krakenfx/kraken-api-client
 - group: build
-  title: ''
+  title: Kraken Python WebSocket Client
   type: SDKs
   url: https://github.com/krakenfx/kraken-wsclient-py
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Python (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-Python
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Java (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-Java
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 C# (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-CSharp
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Node.js (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-NodeJs
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Kotlin (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-kotlin
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 Python (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-Python
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 C# (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-CSharp
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 Rust (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-Rust
 - group: build
-  title: ''
+  title: Kraken CLI (Rust, AI-native, MCP-capable)
   type: CLI
   url: https://github.com/krakenfx/kraken-cli
 - group: build
-  title: ''
+  title: Kraken CLI MCP Server (official)
   type: Tools
   url: https://github.com/krakenfx/kraken-cli
 - group: build
-  title: ''
+  title: oilst/kraken-mcp (community FastMCP server)
   type: Tools
   url: https://github.com/oilst/kraken-mcp
 - group: build
-  title: ''
+  title: Kraken Wallet (self-custody)
   type: Tools
   url: https://github.com/krakenfx/wallet
 - group: design
@@ -746,6 +843,24 @@ common:
   title: ''
   type: FinOps
   url: finops/kraken-finops.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/privacy/kraken-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kraken-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kraken/eligibility/kraken-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kraken-eligibility.yml
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation is served as a JavaScript‑rendered site with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.kraken.com/api/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: Kraken is one of the world's largest and longest-running cryptocurrency exchanges, founded in 2011 and headquartered in San Francisco. Kraken offers Spot and Futures trading, staking and yield through Kraken Earn, NFT marketplace access, OTC services, custody, prime brokerage, and a B2B Embed surface for partners. Kraken exposes a comprehensive set of APIs spanning REST, WebSocket, and FIX across the Spot exchange, Futures exchange (Kraken Futures, formerly Crypto Facilities), institutional services (Custody, OTC, Prime), and partner integration surfaces (Embed, Ramp, OAuth).
 examples:
@@ -1032,9 +1147,39 @@ json_schemas:
 - name: TickersResponse
   property_count: 4
   slug: futures-rest-tickers-response
+- name: AccountTransferRequest
+  property_count: 6
+  slug: kraken-account-transfer-request
+- name: AccountTransferResponse
+  property_count: 2
+  slug: kraken-account-transfer-response
+- name: AccountsResponse
+  property_count: 4
+  slug: kraken-accounts-response
+- name: AddOrderRequest
+  property_count: 24
+  slug: kraken-add-order-request
+- name: Add Standard Order Request Body
+  property_count: 25
+  slug: kraken-add
+- name: addresses-4
+  property_count: 2
+  slug: kraken-addresses-4
+- name: Amend Order Request Body
+  property_count: 10
+  slug: kraken-amend
+- name: amends-2
+  property_count: 1
+  slug: kraken-amends-2
 - name: Asset
   property_count: 8
   slug: kraken-asset
+- name: BaseEnvelope
+  property_count: 3
+  slug: kraken-base-envelope
+- name: Add Standard Order Request Body
+  property_count: 7
+  slug: kraken-batchadd
 - name: BookData
   property_count: 5
   slug: kraken-book-data
@@ -1044,24 +1189,96 @@ json_schemas:
 - name: Candle
   property_count: 10
   slug: kraken-candle
+- name: CreateSubaccountRequest
+  property_count: 4
+  slug: kraken-create-subaccount-request
+- name: CreateSubaccountResponse
+  property_count: 2
+  slug: kraken-create-subaccount-response
+- name: EarnAllocateRequest
+  property_count: 4
+  slug: kraken-earn-allocate-request
+- name: EarnAllocationsResponse
+  property_count: 2
+  slug: kraken-earn-allocations-response
+- name: EarnStatusResponse
+  property_count: 2
+  slug: kraken-earn-status-response
+- name: EarnStrategiesRequest
+  property_count: 7
+  slug: kraken-earn-strategies-request
+- name: EarnStrategiesResponse
+  property_count: 2
+  slug: kraken-earn-strategies-response
+- name: edit-2
+  property_count: 2
+  slug: kraken-edit-2
+- name: Edit Standard Order Request Body
+  property_count: 13
+  slug: kraken-edit
+- name: emergencyEvent
+  property_count: 8
+  slug: kraken-emergency-event
+- name: error
+  property_count: 0
+  slug: kraken-error
+- name: google.protobuf.Timestamp
+  property_count: 0
+  slug: kraken-google-protobuf-timestamp
 - name: InstrumentEnvelope
   property_count: 3
   slug: kraken-instrument-envelope
+- name: methods-4
+  property_count: 2
+  slug: kraken-methods-4
+- name: nonce
+  property_count: 0
+  slug: kraken-nonce
+- name: NoncedRequest
+  property_count: 2
+  slug: kraken-nonced-request
 - name: OHLCEnvelope
   property_count: 3
   slug: kraken-ohlc-envelope
+- name: ohlc
+  property_count: 2
+  slug: kraken-ohlc
 - name: Pair
   property_count: 16
   slug: kraken-pair
+- name: AssetPair
+  property_count: 25
+  slug: kraken-pairs
 - name: PingRequest
   property_count: 2
   slug: kraken-ping-request
 - name: PongResponse
   property_count: 8
   slug: kraken-pong-response
+- name: PostTradeResponse
+  property_count: 2
+  slug: kraken-post-trade
+- name: PreTradeResponse
+  property_count: 2
+  slug: kraken-pre-trade
 - name: PriceLevel
   property_count: 2
   slug: kraken-price-level
+- name: Query Orders Info Request Body
+  property_count: 7
+  slug: kraken-query
+- name: recent-2
+  property_count: 2
+  slug: kraken-recent-2
+- name: Get Status of Recent Withdrawals Request Body
+  property_count: 9
+  slug: kraken-recent-3
+- name: Get Status of Recent Deposits Request Body
+  property_count: 9
+  slug: kraken-recent
+- name: scheduledMaintenanceEvent
+  property_count: 11
+  slug: kraken-scheduled-maintenance-event
 - name: SubscribeBookRequest
   property_count: 3
   slug: kraken-subscribe-book-request
@@ -1083,18 +1300,33 @@ json_schemas:
 - name: SubscriptionStatusResponse
   property_count: 8
   slug: kraken-subscription-status-response
+- name: SystemStatusResponse
+  property_count: 2
+  slug: kraken-system-status-response
+- name: ticker-2
+  property_count: 2
+  slug: kraken-ticker-2
 - name: TickerEnvelope
   property_count: 3
   slug: kraken-ticker-envelope
 - name: Ticker
   property_count: 12
   slug: kraken-ticker
+- name: Trade
+  property_count: 27
+  slug: kraken-trade-2
+- name: TradeBalanceResponse
+  property_count: 2
+  slug: kraken-trade-balance-response
 - name: TradeEnvelope
   property_count: 3
   slug: kraken-trade-envelope
 - name: Trade
   property_count: 7
   slug: kraken-trade
+- name: TradeVolumeResponse
+  property_count: 2
+  slug: kraken-trade-volume-response
 - name: UnsubscribeBookRequest
   property_count: 3
   slug: kraken-unsubscribe-book-request
@@ -1113,6 +1345,15 @@ json_schemas:
 - name: UnsubscribeTradeRequest
   property_count: 3
   slug: kraken-unsubscribe-trade-request
+- name: volume
+  property_count: 2
+  slug: kraken-volume
+- name: WebSocketsTokenResponse
+  property_count: 2
+  slug: kraken-web-sockets-token-response
+- name: withdrawal
+  property_count: 8
+  slug: kraken-withdrawal
 - name: AccountTransferRequest
   property_count: 6
   slug: spot-rest-account-transfer-request
@@ -1725,18 +1966,18 @@ modified: '2026-06-20'
 name: Kraken
 nav: Providers
 network: true
-overview: 'Kraken publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Spot WebSocket API v2, Earn API, Account API, and 23 more. Tagged areas include Kraken, Cryptocurrency, Exchange, Trading, and Market Data.
+overview: 'Kraken publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Spot WebSocket API v2, Account API, Account Data API, and 23 more. Tagged areas include Kraken, Cryptocurrency, Exchange, Trading, and Market Data.
 
 
-  The Kraken catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Kraken catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Kraken''s developer surface includes authentication, sandbox, CLI, developer portal, getting-started guide, signup flow, pricing, and 58 more developer resources.'
+  Kraken''s developer surface includes changelog, documentation, API reference, authentication, sandbox, CLI, developer portal, and 75 more developer resources.'
 plans:
 - name: Kraken Plans Pricing
   plan_count: 8
   slug: kraken-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 16
   name: Kraken Rate Limits
@@ -1778,46 +2019,70 @@ rules:
     warn: 17
   slug: kraken-rules
 score:
-  band: strong
-  composite: 64.3
+  band: exemplar
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.13
+      facet: regulatory
+      mean: 20.6
+      score: 48.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 61.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.88
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 63.0
+    artifact_dirs: 48
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 89.3
-    discoverability: 78.3
-    operational_transparency: 36.8
+    contract_quality: 49.6
+    developer_ergonomics: 91.3
+    discoverability: 73.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 50.0
+      callable: 100.0
       derived: 8
       marker_coverage: 62.5
       total: 16
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 46.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1840,6 +2105,14 @@ security:
   name: Kraken Trust Center
   slug: kraken-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
+skill_count: 3
+skills:
+- name: kraken-fund-withdrawal
+  slug: kraken-fund-withdrawal
+- name: kraken-get-account-balance
+  slug: kraken-get-account-balance
+- name: kraken-trading-place-and-cancel-order
+  slug: kraken-trading-place-and-cancel-order
 slug: kraken
 solutions:
 - description: The simplified Kraken consumer app for buying, selling, sending, and staking crypto with a fixed 1.0% / 1.5% spread on instant and custom orders.

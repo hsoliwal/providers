@@ -16,56 +16,118 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Assignment specific calls
   name: AxleHire (Jitsu) Assignment Information API
+  phrasing_intents:
+  - id: retrieve
+    intent: Get an assignment
+    question: How do I look up an assignment by its id?
+  - id: retrieveShipments
+    intent: List shipments for an assignment
+    question: Which shipments belong to an assignment?
+  phrasing_ops: 2
   slug: axlehire-assignment-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Driver specific calls
   name: AxleHire (Jitsu) Driver Information API
+  phrasing_intents:
+  - id: reportTip
+    intent: Tip a driver for a shipment
+    question: How do I tip a driver for a delivery I just completed?
+  phrasing_ops: 1
   slug: axlehire-driver-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: The Partner Information API from AxleHire (Jitsu) — 1 operation(s) for partner information.
   name: AxleHire (Jitsu) Partner Information API
+  phrasing_intents:
+  - id: retrieveEvents
+    intent: Track a partner shipment
+    question: What tracking events have happened on a partner shipment?
+  phrasing_ops: 1
   slug: axlehire-partner-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Shipment specific calls
   name: AxleHire (Jitsu) Shipping Information API
+  phrasing_intents:
+  - id: create
+    intent: Submit a new shipment
+    question: How do I submit a new shipment with a pickup and dropoff address?
+  - id: label
+    intent: Get a shipment's label
+    question: How do I print the shipping label for a shipment?
+  - id: retrieve_1
+    intent: Get a shipment's details
+    question: What are the current details of a shipment?
+  - id: updateShipment
+    intent: Update a shipment's details
+    question: How do I change the dropoff address or time on an existing shipment?
+  - id: updateParcel
+    intent: Update one parcel on a shipment
+    question: How do I change the dimensions or weight of a single parcel?
+  - id: deleteParcel
+    intent: Delete one parcel from a shipment
+    question: How do I remove a single parcel from a shipment?
+  - id: getParcelsByShipmentId
+    intent: List the parcels on a shipment
+    question: What parcels are on a shipment?
+  - id: updateAndAddParcels
+    intent: Add parcels to a shipment
+    question: How do I add new parcels to an existing shipment?
+  phrasing_ops: 28
   slug: axlehire-shipping-information-api
 - baseURL: https://api.gojitsu.com
   baseurl_source: declared
   description: Tracking specific calls
   name: AxleHire (Jitsu) Tracking Information API
+  phrasing_intents:
+  - id: retrieveEvents
+    intent: Track a shipment's events
+    question: What events has a tracked shipment gone through?
+  - id: retrieveHistory_1
+    intent: Get a shipment's tracking history
+    question: Where is a tracked shipment right now?
+  phrasing_ops: 2
   slug: axlehire-tracking-information-api
 artifact_total: 26
 asyncapis:
@@ -95,7 +157,7 @@ common:
   url: https://gojitsu.com/news-insights/rss.xml
 - group: other
   href: https://artifacts.apis.io/axlehire/capabilities/axlehire-capability-edges.yml
-  title: ''
+  title: AxleHire (Jitsu) Business Capability Map
   type: CapabilityMap
   url: capabilities/axlehire-capability-edges.yml
 - group: auth
@@ -255,16 +317,16 @@ created: '2026-08-06'
 description: AxleHire is a US last-mile delivery carrier founded in 2015 that rebranded as Jitsu in April 2024 and now operates at gojitsu.com. It runs an asset-light, gig-driver network with a proprietary routing and tracking platform serving e-commerce, meal-kit and subscription-box shippers across 23 of the 25 largest US metros, seven days a week. The Jitsu REST API (v3) lets shippers submit shipments, retrieve ZPL/PNG/PDF labels, manage parcels, cancel and re-window deliveries, pull rating estimates and proof-of-delivery, and read the full tracking event history. A documented webhook surface pushes ~33 lifecycle events — planning, inbound scan, outbound pickup/dropoff, proof-of-delivery and exceptions — to a registered endpoint. Jitsu publishes an OpenAPI 3.0.1 contract, nine first-party SDKs, a staging environment with a lifecycle simulation API, and a public status page.
 examples:
 - key_count: 8
-  name: Axlehire Retrieve Shipment Example
+  name: AxleHire (Jitsu) Retrieve Shipment Example
   slug: axlehire-retrieve-shipment-example
 - key_count: 9
-  name: Axlehire Shipment Label Example
+  name: AxleHire (Jitsu) Shipment Label Example
   slug: axlehire-shipment-label-example
 - key_count: 9
-  name: Axlehire Submit Shipment Example
+  name: AxleHire (Jitsu) Submit Shipment Example
   slug: axlehire-submit-shipment-example
 - key_count: 8
-  name: Axlehire Tracking Events Example
+  name: AxleHire (Jitsu) Tracking Events Example
   slug: axlehire-tracking-events-example
 image: https://docs.gojitsu.com/static/images/logo-jitsu.svg
 layout: provider
@@ -272,7 +334,7 @@ modified: '2026-10-06'
 name: AxleHire (Jitsu)
 nav: Providers
 network: true
-overview: 'AxleHire (Jitsu) publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignment Information API, Driver Information API, Partner Information API, and 2 more. Tagged areas include Company, Logistics, Last Mile Delivery, Shipping, and Parcel.
+overview: 'AxleHire (Jitsu) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Assignment Information API, Driver Information API, Partner Information API, and 2 more. Tagged areas include Company, Logistics, Last Mile Delivery, Shipping, and Parcel.
 
 
   The AxleHire (Jitsu) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -282,7 +344,7 @@ overview: 'AxleHire (Jitsu) publishes 5 API contracts indexed on the [APIs.io](h
 random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Axlehire Rate Limits
+  name: AxleHire (Jitsu) Rate Limits
   slug: axlehire-rate-limits
 rules:
 - authorship: generated
@@ -299,23 +361,40 @@ rules:
   slug: axlehire-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 60.9
-    developer_ergonomics: 35.1
+    contract_quality: 61.0
+    developer_ergonomics: 34.3
     discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 50.9
+    operational_transparency: 50.0
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     contracts:
@@ -329,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -339,19 +418,19 @@ score:
 screenshot: https://apis.io/screenshots/axlehire/axlehire-2026-08-07T162043.png
 security:
 - kind: authentication
-  name: Axlehire Authentication
+  name: AxleHire (Jitsu) Authentication
   slug: axlehire-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Axlehire Domain Security
+  name: AxleHire (Jitsu) Domain Security
   slug: axlehire-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Axlehire Vulnerability Disclosure
+  name: AxleHire (Jitsu) Vulnerability Disclosure
   slug: axlehire-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Axlehire Trust Center
+  name: AxleHire (Jitsu) Trust Center
   slug: axlehire-trust-center
   summary_line: SOC 2 Type 2
 skill_count: 5

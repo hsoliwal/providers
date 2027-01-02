@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Radio Co Agentic Access
+  name: Radio.co Agentic Access
   operation_count: 3
   slug: radio-co-agentic-access
   summary_line: 3 operations
@@ -106,6 +116,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/radio-co
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.radio.co/marketplace
 - group: agent
   title: ''
   type: LlmsText
@@ -119,7 +133,7 @@ description: Your toolset for creating bespoke players. Showcase your station to
 finops:
 - has_sources: false
   method: generated
-  name: Radio Co Finops
+  name: Radio.co Finops
   primary_unit: request
   service_category: API
   slug: radio-co-finops
@@ -130,21 +144,21 @@ modified: '2026-05-19'
 name: Radio.co
 nav: Providers
 network: true
-overview: 'Radio.co publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Station API and Track API. Tagged areas include Radio, Streaming, Audio, and Music.
+overview: 'Radio.co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Station API and Track API. Tagged areas include Radio, Streaming, Audio, and Music.
 
 
   The Radio.co catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Radio.co''s developer surface includes engineering blog and 9 more developer resources.'
+  Radio.co''s developer surface includes engineering blog and 10 more developer resources.'
 plans:
-- name: Radio Co Plans Pricing
+- name: Radio.co Plans Pricing
   plan_count: 3
   slug: radio-co-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Radio Co Rate Limits
+  name: Radio.co Rate Limits
   slug: radio-co-rate-limits
 rules:
 - authorship: generated
@@ -161,7 +175,18 @@ rules:
   slug: radio-co-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 24.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.21
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.5
@@ -169,15 +194,15 @@ score:
     catalog_gap: 77.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 43.5
-    developer_ergonomics: 11.9
+    contract_quality: 47.3
+    developer_ergonomics: 11.6
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 22.0
+    operational_transparency: 11.9
+  previous_composite: 21.9
   provenance:
     agentic_access: derived
     contracts:
@@ -190,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -201,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/radio-co/radio-co-2026-06-20T192532.png
 security:
 - kind: domain-security
-  name: Radio Co Domain Security
+  name: Radio.co Domain Security
   slug: radio-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: radio-co

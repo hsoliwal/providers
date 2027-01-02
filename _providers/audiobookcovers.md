@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Searchable archive of community‑made audiobook cover art with endpoints for searching by book title, author, or visual style.
@@ -100,14 +110,25 @@ modified: '2026-10-28'
 name: AudiobookCovers
 nav: Providers
 network: true
-overview: 'AudiobookCovers is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Audiobooks, CoverArt, Community, and Free.
+overview: 'AudiobookCovers is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Audiobooks, Cover Art, Community, and Free.
 
 
   AudiobookCovers'' developer surface includes documentation, getting-started guide, and 7 more developer resources.'
-random_paper: 7
+random_paper: 15
 score:
   band: minimal
-  composite: 7.4
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 11.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.65
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -115,23 +136,24 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
+    developer_ergonomics: 30.2
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 10.5
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -140,14 +162,14 @@ score:
 screenshot: https://apis.io/screenshots/audiobookcovers/audiobookcovers-2026-11-03T121308.png
 security:
 - kind: domain-security
-  name: Audiobookcovers Domain Security
+  name: AudiobookCovers Domain Security
   slug: audiobookcovers-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: audiobookcovers
 tags:
 - Company
 - Audiobooks
-- CoverArt
+- Cover Art
 - Community
 - Free
 website: https://audiobookcovers.com/

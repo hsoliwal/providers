@@ -7,36 +7,47 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -71,7 +82,7 @@ apis:
   description: OPA policy modules loaded into the authorizer.
   name: Topaz Policies API
   slug: topaz-policies-api
-artifact_total: 16
+artifact_total: 17
 collections:
 - collection_type: open
   name: Topaz and Directory Authorizer API
@@ -92,9 +103,14 @@ collections:
   name: Topaz Authorizer and Directory API
   slug: open-topaz
 common:
+- group: auth
+  href: https://artifacts.apis.io/topaz/security/topaz-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/topaz-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/topaz/capabilities/topaz-capability-edges.yml
-  title: ''
+  title: Topaz Business Capability Map
   type: CapabilityMap
   url: capabilities/topaz-capability-edges.yml
 - group: operate
@@ -118,7 +134,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aserto-dev/topaz/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/aserto-dev/topaz/blob/main/LICENSE
 - group: agent
@@ -161,6 +177,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/aserto-dev/topaz
+- group: commercial
+  href: https://artifacts.apis.io/topaz/terms/topaz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/topaz-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/topaz/data-license/topaz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/topaz-data-license.yml
 created: '2026-07-11'
 description: Topaz is an open-source (Apache-2.0) authorizer for fine-grained, policy-based, real-time access control for applications and APIs, maintained by Aserto (github.com/aserto-dev/topaz). It combines the Open Policy Agent (OPA) decision engine with a built-in Zanzibar-style relationship directory, so you can express authorization as policy-as-code and model RBAC, ReBAC, and ABAC over an object graph of users, groups, resources, and relations. Topaz is self-hosted - you run the authorizer yourself (Docker or binary) and it exposes gRPC plus REST (gRPC-gateway) APIs from your own instance. The Authorizer API answers decisions (is, decisiontree, query); the Directory API reads and writes objects, relations, and permission checks; and a local web Console ships alongside. Aserto is the commercial hosted control plane built on Topaz for centrally managing policies, data, and decision logs across many deployed authorizers.
 finops:
@@ -177,18 +203,18 @@ modified: '2026-07-11'
 name: Topaz
 nav: Providers
 network: true
-overview: 'Topaz publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizer API, Directory Checks API, Directory Objects API, and 2 more. Tagged areas include Access Control, Authorization, Fine-Grained Authorization, Open Source, and RBAC.
+overview: 'Topaz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authorizer API, Directory Checks API, Directory Objects API, and 2 more. Tagged areas include Access Control, Authorization, Fine-Grained Authorization, Open Source, and RBAC.
 
 
   The Topaz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Topaz''s developer surface includes documentation and 15 more developer resources.'
+  Topaz''s developer surface includes documentation and 18 more developer resources.'
 plans:
 - name: Topaz Plans Pricing
   plan_count: 2
   slug: topaz-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Topaz Rate Limits
@@ -208,26 +234,48 @@ rules:
   slug: topaz-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: base
+      contribution: 6.96
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.36
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 45.7
-    developer_ergonomics: 17.9
+    contract_quality: 51.1
+    developer_ergonomics: 17.4
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.3
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     contracts:
@@ -240,14 +288,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/topaz/topaz-2026-09-02T163918.png
+security:
+- kind: domain-security
+  name: Topaz Domain Security
+  slug: topaz-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: topaz
 tags:
 - Access Control

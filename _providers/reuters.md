@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -172,6 +182,11 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/reuters/refs/heads/main/vocabulary/reuters-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/reuters/privacy/reuters-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reuters-privacy-policy.yml
 created: '2024-01-01'
 description: Global news organization providing breaking news, business, financial, and multimedia content through wire services, digital platforms, and content APIs serving media organizations worldwide. Reuters Connect Web Services provides a professional REST API for searching and retrieving editorial content including text, images, video, and graphics.
 examples:
@@ -220,18 +235,18 @@ modified: '2026-05-19'
 name: Reuters
 nav: Providers
 network: true
-overview: 'Reuters publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Channels API, Items API, and 1 more. Tagged areas include Business, Finance, Journalism, Media, and News.
+overview: 'Reuters publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Channels API, Items API, and 1 more. Tagged areas include Business, Finance, Journalism, Media, and News.
 
 
   The Reuters catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reuters'' developer surface includes authentication, documentation, engineering blog, support, and 15 more developer resources.'
+  Reuters'' developer surface includes authentication, documentation, engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Reuters Plans Pricing
   plan_count: 3
   slug: reuters-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Reuters Rate Limits
@@ -262,23 +277,40 @@ rules:
   slug: reuters-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.37
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 67.0
+    artifact_dirs: 21
+    catalog_earned: 62.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 23.7
-    contract_governance: 27.3
-    contract_quality: 63.7
-    developer_ergonomics: 15.5
+    access_clarity: 23.4
+    contract_governance: 13.6
+    contract_quality: 72.6
+    developer_ergonomics: 15.1
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 36.8
+    operational_transparency: 21.4
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -53,16 +63,46 @@ apis:
   baseurl_source: declared
   description: Obtain a Bearer access token from an API key and secret.
   name: Tenyks Auth API
+  phrasing_intents:
+  - id: generateAccessToken
+    intent: Get an access token for the API
+    question: How do I get a Bearer token to call the Tenyks API?
+  phrasing_ops: 1
   slug: tenyks-auth-api
 - baseURL: https://dashboard.tenyks.ai
   baseurl_source: declared
   description: Upload and ingest annotations, models and predictions from cloud storage.
   name: Tenyks Data Upload API
+  phrasing_intents:
+  - id: createDataset
+    intent: Create a dataset for annotations
+    question: How do I create a dataset to upload annotations into?
+  - id: uploadDatasetAnnotations
+    intent: Upload a dataset's annotations
+    question: How do I upload annotations for a dataset from S3?
+  - id: ingestDatasetAnnotations
+    intent: Ingest a dataset's annotations
+    question: How do I start ingesting annotations into a dataset?
+  - id: createModel
+    intent: Create a model for a dataset
+    question: How do I train a model on a dataset?
+  - id: uploadModelPredictions
+    intent: Upload a model's predictions
+    question: How do I upload a model's predictions from S3?
+  - id: ingestModelPredictions
+    intent: Ingest a model's predictions
+    question: How do I start ingesting a model's predictions?
+  phrasing_ops: 6
   slug: tenyks-data-upload-api
 - baseURL: https://dashboard.tenyks.ai
   baseurl_source: declared
   description: Create and retrieve datasets.
   name: Tenyks Datasets API
+  phrasing_intents:
+  - id: retrieveDatasets
+    intent: List my datasets
+    question: What datasets do I have in Tenyks?
+  phrasing_ops: 1
   slug: tenyks-datasets-api
 artifact_total: 16
 collections:
@@ -83,7 +123,7 @@ common:
   url: plans/tenyks-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/tenyks/capabilities/tenyks-capability-edges.yml
-  title: ''
+  title: Tenyks Business Capability Map
   type: CapabilityMap
   url: capabilities/tenyks-capability-edges.yml
 - group: company
@@ -233,7 +273,7 @@ modified: '2026-07-21'
 name: Tenyks
 nav: Providers
 network: true
-overview: 'Tenyks publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Auth API, Data Upload API, and Datasets API. Tagged areas include Company, Computer Vision, Machine Learning, MLOps, and Data Quality.
+overview: 'Tenyks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Auth API, Data Upload API, and Datasets API. Tagged areas include Company, Computer Vision, Machine Learning, MLOps, and Data Quality.
 
 
   The Tenyks catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,7 +287,7 @@ plans:
 - name: Tenyks Price Estimates
   plan_count: 0
   slug: tenyks-price-estimates
-random_paper: 22
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -262,24 +302,41 @@ rules:
     warn: 1
   slug: tenyks-rules
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.02
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.2
   facets:
-    access_clarity: 72.4
+    access_clarity: 52.1
     contract_governance: 31.8
-    contract_quality: 54.7
-    developer_ergonomics: 75.6
+    contract_quality: 60.7
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.3
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -301,10 +358,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

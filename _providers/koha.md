@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Patrons API from Koha — 2 operation(s) for patrons.
@@ -152,7 +162,7 @@ overview: 'Koha is listed with 1 API on the [APIs.io](https://apis.io/) network:
 
 
   Koha''s developer surface includes documentation, support, and 14 more developer resources.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -168,23 +178,34 @@ rules:
   slug: koha-rules
 score:
   band: emerging
-  composite: 18.6
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 18.4
+      score: 16.9
+      weight: 0.15
+    base: 18.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.18
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 21.3
-    developer_ergonomics: 19.0
-    discoverability: 53.6
-    operational_transparency: 13.2
-  previous_composite: 21.3
+    contract_quality: 24.3
+    developer_ergonomics: 7.0
+    discoverability: 64.3
+    operational_transparency: 14.3
+  previous_composite: 18.1
   provenance:
     conformance: derived
     contracts:
@@ -198,9 +219,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -211,7 +232,7 @@ security:
 - kind: domain-security
   name: Koha Domain Security
   slug: koha-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: koha
 tags:
 - Library

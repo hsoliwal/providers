@@ -1,49 +1,152 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 44.0
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
 - description: The Rappi Partners REST API is the integration surface used by approved restaurants, grocery and retail merchants, and middleware/POS providers to operate on the Rappi marketplace. Authentication is O
   name: Rappi Partners REST API
   slug: partners-api
-artifact_total: 22
+- baseURL: https://api.dev.rappi.com
+  baseurl_source: declared
+  description: Rappi API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: Rappi API
+  slug: rappi-api
+artifact_total: 36
+asyncapis:
+- description: ''
+  name: Rappi Webhooks
+  slug: rappi-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/rappi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/asyncapi/rappi-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/rappi-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/rappi/changelog/rappi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/rappi-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/rappi/authentication/rappi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/rappi-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/rappi/scopes/rappi-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/rappi-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/rules/rappi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rappi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/json-ld/rappi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/rappi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/rappi/vocabulary/rappi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rappi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/data-model/rappi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/rappi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/conformance/rappi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rappi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rappi/mcp/rappi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rappi-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/rappi/well-known/rappi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/rappi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/rappi/hosts/rappi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rappi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rappi/integrations/rappi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rappi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rappi/vendors/rappi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rappi-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dev-portal.rappi.com/en/getting-started/
 - group: auth
   href: https://artifacts.apis.io/rappi/security/rappi-domain-security.yml
   title: ''
@@ -117,6 +220,11 @@ common:
   title: ''
   type: YCombinator
   url: https://www.ycombinator.com/companies/rappi
+- group: operate
+  href: https://artifacts.apis.io/rappi/deprecation/rappi-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/rappi-deprecation-policy.yml
 created: '2026-05-24'
 description: Rappi is a Colombian-founded pan-Latin American super-app headquartered in Bogotá, with regional hubs in São Paulo and Mexico City. Founded in 2015 by Simón Borrero, Sebastián Mejía, and Felipe Villamarín, and accelerated through Y Combinator's W16 batch, Rappi operates across Argentina, Brazil, Chile, Colombia, Costa Rica, Ecuador, Mexico, Peru, and Uruguay. The platform bundles on-demand delivery (restaurants, groceries via "Súper" and Turbo Fresh, pharmacies, retail, alcohol) with consumer fintech (RappiPay, RappiCard, RappiCash) and adjacent services such as RappiTravel and the RappiPrime subscription. Rappi's developer surface is operated through its Partners program at dev-portal.rappi.com, where approved restaurants, retailers, and middleware providers obtain OAuth 2.0 client credentials to integrate with a REST API for menu and catalog management, store availability, order lifecycle events, financial reconciliation, and webhook subscriptions. Access is not self-serve
   — a Rappi business contact must approve onboarding, after which partners receive development-environment credentials and an integration path to production. SoftBank-backed since 2019, Rappi competes regionally with iFood, Uber Eats, and DiDi Food, with fintech ambitions overlapping Nubank, Mercado Pago, and regional neobanks.
@@ -143,6 +251,30 @@ integrations:
   name: Payment Networks
 - description: RappiTravel aggregates flight and hotel inventory from third-party GDS and travel partners.
   name: Travel Suppliers
+json_schemas:
+- name: GetApiV2RestaurantsIntegrationsPublicApiMenuResponse
+  property_count: 12
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-menu-response
+- name: GetApiV2RestaurantsIntegrationsPublicApiOrdersOrderidEventsR
+  property_count: 4
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-orders-orderid-events-r
+- name: GetApiV2RestaurantsIntegrationsPublicApiWebhookResponse
+  property_count: 5
+  slug: rappi-get-api-v2-restaurants-integrations-public-api-webhook-response
+- name: PostApiV2RestaurantsIntegrationsPublicApiWebhookResponse
+  property_count: 5
+  slug: rappi-post-api-v2-restaurants-integrations-public-api-webhook-response
+- name: PutApiV2RestaurantsIntegrationsPublicApiAvailabilityStoresEn2
+  property_count: 6
+  slug: rappi-put-api-v2-restaurants-integrations-public-api-availability-stores-en2
+- name: PutApiV2RestaurantsIntegrationsPublicApiAvailabilityStoresEn4
+  property_count: 6
+  slug: rappi-put-api-v2-restaurants-integrations-public-api-availability-stores-en4
+jsonld:
+- class_count: 41
+  name: Rappi Context
+  property_count: 66
+  slug: rappi-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.rappi.com over HTTP.
@@ -152,29 +284,61 @@ modified: '2026-05-24'
 name: Rappi
 nav: Providers
 network: true
-overview: 'Rappi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Food Delivery, Grocery Delivery, On-Demand, and Last Mile Delivery.
+overview: 'Rappi is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Food Delivery, Grocery Delivery, On-Demand, and Last Mile Delivery.
 
 
-  Rappi''s developer surface includes API reference, authentication, FAQ, engineering blog, and 14 more developer resources.'
-random_paper: 12
+  The Rappi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Rappi''s developer surface includes changelog, authentication, getting-started guide, API reference, FAQ, engineering blog, and 29 more developer resources.'
+random_paper: 20
+rules:
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: Rappi API Rules
+  rule_count: 46
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 3
+  slug: rappi-rules
+scopes:
+- name: Rappi Scopes
+  scope_count: 3
+  slug: rappi-scopes
+  summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: minimal
-  composite: 6.3
+  band: emerging
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    base: 22.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.35
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 32.0
+    artifact_dirs: 26
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
     access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 1.2
+    contract_governance: 22.0
+    contract_quality: 36.8
+    developer_ergonomics: 2.9
     discoverability: 60.0
-    operational_transparency: 10.5
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -182,28 +346,45 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 6.3
+  previous_composite: 16.2
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/rappi/rappi-2026-06-20T192604.png
 security:
+- kind: authentication
+  name: Rappi Authentication
+  slug: rappi-authentication
+  summary_line: 3 schemes
 - kind: domain-security
   name: Rappi Domain Security
   slug: rappi-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: rappi-stores-provision-check-deprovision
+  slug: rappi-stores-provision-check-deprovision
+- name: rappi-upsert-menu
+  slug: rappi-upsert-menu
 slug: rappi
 solutions:
 - description: Onboarding, menu management, order capture, and reconciliation tools for restaurant brands on the Rappi marketplace.

@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -141,7 +151,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/thriva/capabilities/thriva-capability-edges.yml
-  title: ''
+  title: Thriva Business Capability Map
   type: CapabilityMap
   url: capabilities/thriva-capability-edges.yml
 - group: other
@@ -274,6 +284,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/thriva-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/thriva/terms/thriva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thriva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thriva/privacy/thriva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thriva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thriva/eligibility/thriva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thriva-eligibility.yml
 created: '2026-07-17'
 description: Thriva is a UK digital-health company and the UK market leader in at-home consumer diagnostics, tracking 75+ blood biomarkers with doctor-reviewed insights. Alongside its direct-to-consumer service, the Thriva Platform offers partners a white-label at-home blood-testing infrastructure - kit logistics, lab processing, results and clinical escalations - through a RESTful JSON:API Platform API with OAuth2 client-credentials auth, Svix-signed webhooks and a full sandbox environment.
 image: https://images.prismic.io/thriva/aXInFwIvOtkhB0T__WebisteBox_Wide_v5-1-.jpg
@@ -286,14 +311,14 @@ modified: '2026-09-16'
 name: Thriva
 nav: Providers
 network: true
-overview: 'Thriva publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Auth API, Biomarkers API, and 7 more. Tagged areas include Company, Healthcare, Diagnostics, Blood Testing, and At-Home Testing.
+overview: 'Thriva publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Appointments API, Auth API, Biomarkers API, and 7 more. Tagged areas include Company, Healthcare, Diagnostics, Blood Testing, and At-Home Testing.
 
 
   The Thriva catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Thriva''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 22 more developer resources.'
-random_paper: 6
+  Thriva''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 25 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -309,22 +334,39 @@ rules:
   slug: thriva-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 12.1
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.57
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 46.9
     catalog_earned_first_party: 0.0
     catalog_gap: 68.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: -0.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 54.5
-    developer_ergonomics: 66.1
+    contract_quality: 56.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +375,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.7
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,9 +391,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

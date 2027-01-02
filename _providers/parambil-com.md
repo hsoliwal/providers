@@ -21,32 +21,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Parambil's API provides programmatic access to its AI-powered medical record review platform.
   name: Parambil API
   slug: parambil-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: auth
   title: ''
@@ -101,6 +111,36 @@ common:
   title: ''
   type: Documentation
   url: https://www.parambil.com/resources
+- group: commercial
+  href: https://artifacts.apis.io/parambil-com/terms/parambil-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parambil-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parambil-com/privacy/parambil-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parambil-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parambil-com/compliance/parambil-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/parambil-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/parambil-com/eligibility/parambil-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parambil-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parambil-com/ai-preferences/parambil-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parambil-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parambil-com/data-license/parambil-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parambil-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Developer portal at https://dev.parambil.com/ redirects to a login page, preventing access to API reference without a customer account.
@@ -120,42 +160,48 @@ network: true
 overview: 'Parambil is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Healthcare, Litigation, Medical Records, and Software-as-a-Service.
 
 
-  Parambil''s developer surface includes documentation and 11 more developer resources.'
+  Parambil''s developer surface includes documentation and 17 more developer resources.'
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Parambil Com Rate Limits
+  name: Parambil Rate Limits
   slug: parambil-com-rate-limits
-scopes:
-- name: Parambil Com Scopes
-  scope_count: 0
-  slug: parambil-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.9
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 12.1
+      score: 20.1
+      weight: 0.15
+    base: 20.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.65
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.2
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 18.6
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.1
+  previous_composite: 21.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -164,10 +210,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -175,15 +221,15 @@ score:
 screenshot: https://apis.io/screenshots/parambil-com/parambil-com-2026-11-03T140934.png
 security:
 - kind: authentication
-  name: Parambil Com Authentication
+  name: Parambil Authentication
   slug: parambil-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Parambil Com Domain Security
+  name: Parambil Domain Security
   slug: parambil-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Parambil Com Trust Center
+  name: Parambil Trust Center
   slug: parambil-com-trust-center
   summary_line: SOC 2, HIPAA
 slug: parambil-com

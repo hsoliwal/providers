@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -118,7 +128,7 @@ common:
   url: finops/spiceworks-finops.yml
 - group: other
   href: https://artifacts.apis.io/spiceworks/capabilities/spiceworks-capability-edges.yml
-  title: ''
+  title: Spiceworks Business Capability Map
   type: CapabilityMap
   url: capabilities/spiceworks-capability-edges.yml
 - group: build
@@ -146,78 +156,78 @@ common:
   type: OAuthScopes
   url: scopes/spiceworks-scopes.yml
 - group: company
-  title: ''
+  title: Spiceworks Community Website
   type: Website
   url: https://community.spiceworks.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://community.spiceworks.com/register
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://community.spiceworks.com/login
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://spiceworks.github.io/developers.spiceworks.com/
 - group: docs
-  title: ''
+  title: Developer Documentation
   type: Documentation
   url: https://spiceworks.github.io/developers.spiceworks.com/documentation/cloud-apps/
 - group: build
-  title: ''
+  title: Spiceworks JavaScript SDK
   type: SDKs
   url: https://github.com/spiceworks/spiceworks-js-sdk
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://community.spiceworks.com/help
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://community.spiceworks.com/legal/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://community.spiceworks.com/legal/privacy
 - group: company
-  title: ''
+  title: Spiceworks Blog
   type: Blog
   url: https://community.spiceworks.com/blog
 - group: other
-  title: ''
+  title: Spiceworks on X (Twitter)
   type: X
   url: https://twitter.com/spiceworks
 - group: company
-  title: ''
+  title: Spiceworks on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/spiceworks
 - group: company
-  title: ''
+  title: Spiceworks on Facebook
   type: Facebook
   url: https://www.facebook.com/Spiceworks
 - group: learn
-  title: ''
+  title: Spiceworks on YouTube
   type: YouTube
   url: https://www.youtube.com/spiceworks
 - group: build
-  title: ''
+  title: Spiceworks on GitHub
   type: GitHub
   url: https://github.com/spiceworks
 - group: docs
   href: https://artifacts.apis.io/spiceworks/openapi/_original/spiceworks-cloud-apps-openapi.yml
-  title: ''
+  title: Spiceworks Cloud Apps OpenAPI
   type: OpenAPI
   url: openapi/_original/spiceworks-cloud-apps-openapi.yml
 - group: design
   href: https://artifacts.apis.io/spiceworks/rules/spiceworks-rules.yml
-  title: ''
+  title: Spiceworks Spectral Rules
   type: SpectralRules
   url: rules/spiceworks-rules.yml
 - group: design
   href: https://artifacts.apis.io/spiceworks/vocabulary/spiceworks-vocabulary.yml
-  title: ''
+  title: Spiceworks Vocabulary
   type: Vocabulary
   url: vocabulary/spiceworks-vocabulary.yml
 created: '2024-01-01'
@@ -259,7 +269,7 @@ modified: '2026-05-19'
 name: Spiceworks
 nav: Providers
 network: true
-overview: 'Spiceworks publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Devices API, Tickets API, and 1 more. Tagged areas include Community, Enterprise IT, and IT Management.
+overview: 'Spiceworks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Comments API, Devices API, Tickets API, and 1 more. Tagged areas include Community, Enterprise IT, and IT Management.
 
 
   The Spiceworks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -306,23 +316,40 @@ scopes:
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 42.9
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 15.1
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.27
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 60.3
-    developer_ergonomics: 36.9
+    contract_quality: 67.6
+    developer_ergonomics: 36.0
     discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 42.9
+    operational_transparency: 11.9
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

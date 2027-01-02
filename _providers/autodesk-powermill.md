@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.8
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The PowerMill Macro API provides an automation interface using macro commands to control PowerMill operations and workflows for CNC machining automation. Macros can automate repetitive toolpath genera
@@ -87,11 +97,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/Autodesk
 - group: build
-  title: ''
+  title: Autodesk PowerShape and PowerMill API (MIT)
   type: SourceCode
   url: https://github.com/Autodesk/PowerShapeAndPowerMillAPI
 - group: docs
-  title: ''
+  title: PowerMill Macro Programming Guide
   type: APIReference
   url: https://damassets.autodesk.net/content/dam/autodesk/external-assets/support-articles/powermill-2024-offline-help-and-macros-and-plugin-documentation/pm-macro-programming-guide.pdf
 - group: commercial
@@ -109,7 +119,7 @@ common:
   url: packages/autodesk-powermill-packages.yml
 - group: build
   href: https://artifacts.apis.io/autodesk-powermill/packages/autodesk-powermill-packages.yml
-  title: ''
+  title: First-party NuGet automation libraries
   type: SDKs
   url: packages/autodesk-powermill-packages.yml
 - group: design
@@ -123,12 +133,12 @@ common:
   type: Lifecycle
   url: lifecycle/autodesk-powermill-lifecycle.yml
 - group: operate
-  title: ''
+  title: Autodesk Health Dashboard
   type: StatusPage
   url: https://health.autodesk.com/
 - group: operate
   href: https://artifacts.apis.io/autodesk-powermill/changelog/autodesk-powermill-changelog.yml
-  title: ''
+  title: PowerMill release notes
   type: ChangeLog
   url: changelog/autodesk-powermill-changelog.yml
 - group: auth
@@ -137,7 +147,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/autodesk-powermill-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Autodesk vulnerability disclosure programme
   type: Security
   url: https://hackerone.com/autodesk
 - group: auth
@@ -146,7 +156,7 @@ common:
   type: TrustCenter
   url: security/autodesk-powermill-trust-center.yml
 - group: auth
-  title: ''
+  title: Autodesk Trust Center compliance
   type: Compliance
   url: https://www.autodesk.com/trust/compliance
 - group: design
@@ -192,7 +202,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Autodesk Powermill Finops
+  name: Autodesk PowerMill Finops
   primary_unit: ''
   service_category: ''
   slug: autodesk-powermill-finops
@@ -225,33 +235,44 @@ overview: 'Autodesk PowerMill is listed with 2 APIs on the [APIs.io](https://api
 
   Autodesk PowerMill''s developer surface includes documentation, developer portal, support, API reference, pricing, signup flow, changelog, and 21 more developer resources.'
 plans:
-- name: Autodesk Powermill Plans Pricing
+- name: Autodesk PowerMill Plans Pricing
   plan_count: 2
   slug: autodesk-powermill-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Autodesk Powermill Rate Limits
+  name: Autodesk PowerMill Rate Limits
   slug: autodesk-powermill-rate-limits
 score:
   band: developing
-  composite: 45.4
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    base: 40.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.16
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 13.6
-    contract_quality: 21.2
-    developer_ergonomics: 38.1
+    contract_quality: 25.2
+    developer_ergonomics: 37.2
     discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 45.4
+    operational_transparency: 42.9
+  previous_composite: 42.9
   provenance:
     conformance: first-party
   regulatory:
@@ -259,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -270,15 +291,15 @@ score:
 screenshot: https://apis.io/screenshots/autodesk-powermill/autodesk-powermill-2026-06-20T172635.png
 security:
 - kind: domain-security
-  name: Autodesk Powermill Domain Security
+  name: Autodesk PowerMill Domain Security
   slug: autodesk-powermill-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Autodesk Powermill Vulnerability Disclosure
+  name: Autodesk PowerMill Vulnerability Disclosure
   slug: autodesk-powermill-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Autodesk Powermill Trust Center
+  name: Autodesk PowerMill Trust Center
   slug: autodesk-powermill-trust-center
   summary_line: ISO/IEC 27001 Information Security Management, ISO/IEC 27017 (cloud security controls), ISO/IEC 27018 (cloud PII protection), ISO/IEC 27701 (privacy information management), SOC 2 attestation, SOC 3 (6-month and 12-month) attestation
 slug: autodesk-powermill

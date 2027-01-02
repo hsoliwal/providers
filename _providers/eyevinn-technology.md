@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: The Eyevinn Open Source Cloud (OSC) REST API is the management plane for provisioning and operating service instances on the OSC platform. The API uses Personal Access Tokens (PATs) issued from app.os
@@ -194,6 +204,24 @@ common:
   title: ''
   type: GettingStarted
   url: https://github.com/EyevinnOSC/onboarding
+- group: commercial
+  href: https://artifacts.apis.io/eyevinn-technology/terms/eyevinn-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eyevinn-technology-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/eyevinn-technology/data-license/eyevinn-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eyevinn-technology-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eyevinnosc/agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/eyevinn/babbla
 created: '2026-05-25'
 description: Eyevinn Technology is a Stockholm, Sweden based video streaming consultancy and open source company specializing in cloud-native video infrastructure, HLS and MPEG-DASH packaging, FAST channels, WebRTC ingest (WHIP/WHEP), server-side ad insertion (SSAI), broadcast intercom, and player analytics. The company operates one of the largest video-focused open source portfolios on GitHub (300+ repositories across the Eyevinn and EyevinnOSC orgs) and runs Eyevinn Open Source Cloud (OSC), a managed multi-tenant SaaS platform that packages 180+ open source projects (databases, media tools, developer tools, AI runtimes, productivity apps) into one-click deployments with a token-based consumption model, a Personal Access Token (PAT) authenticated REST API, and client SDKs for TypeScript, Go, and Terraform. Eyevinn shares OSC revenue with the maintainers of the open source projects hosted on the platform, positioning OSC as a "Builder Economy" distribution channel for open source rather
   than a vendor-lock-in PaaS.
@@ -263,26 +291,37 @@ network: true
 overview: 'Eyevinn Technology is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Ad Insertion, Broadcast Intercom, Channel Engine, CMAF, and DASH.
 
 
-  Eyevinn Technology''s developer surface includes documentation, API reference, developer console, signup flow, pricing, GitHub presence, engineering blog, and 25 more developer resources.'
-random_paper: 23
+  Eyevinn Technology''s developer surface includes documentation, API reference, developer console, signup flow, pricing, GitHub presence, engineering blog, and 29 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 30.5
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 33.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.66
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 23.7
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 78.6
-    discoverability: 65.0
-    operational_transparency: 18.4
+    contract_quality: 7.8
+    developer_ergonomics: 85.3
+    discoverability: 71.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -291,7 +330,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 30.5
+  previous_composite: 32.4
   provenance:
     mcp: first-party
   regulatory:
@@ -299,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

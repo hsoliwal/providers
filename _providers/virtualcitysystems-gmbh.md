@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,10 +104,21 @@ overview: 'virtualcitySYSTEMS GmbH is profiled on the [APIs.io](https://apis.io/
 
 
   virtualcitySYSTEMS GmbH''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
-random_paper: 19
+random_paper: 27
 score:
   band: minimal
-  composite: 5.3
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 6.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.95
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -105,13 +126,13 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 45.5
+    developer_ergonomics: 7.0
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -119,15 +140,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 6.5
+  previous_composite: 4.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -136,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/virtualcitysystems-gmbh/virtualcitysystems-gmbh-2026-11-03T145841.png
 security:
 - kind: domain-security
-  name: Virtualcitysystems Gmbh Domain Security
+  name: virtualcitySYSTEMS GmbH Domain Security
   slug: virtualcitysystems-gmbh-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: virtualcitysystems-gmbh

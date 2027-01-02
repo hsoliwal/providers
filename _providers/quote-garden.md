@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -211,14 +221,14 @@ modified: '2026-05-30'
 name: Quote Garden
 nav: Providers
 network: true
-overview: 'Quote Garden publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authors API, Genres API, and Quotes API. Tagged areas include Quotes, Open Source, Free API, Node.js, and MongoDB.
+overview: 'Quote Garden publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authors API, Genres API, and Quotes API. Tagged areas include Quotes, Open Source, Node.js, MongoDB, and Express.
 
 
   The Quote Garden catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   Quote Garden''s developer surface includes developer portal and 11 more developer resources.'
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -245,23 +255,34 @@ rules:
   slug: quote-garden-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 33.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.17
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 60.8
-    developer_ergonomics: 33.3
+    contract_quality: 66.2
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 31.4
+    operational_transparency: 4.8
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -299,7 +320,6 @@ solutions:
 tags:
 - Quotes
 - Open Source
-- Free API
 - Node.js
 - MongoDB
 - Express

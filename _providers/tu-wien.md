@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Public REST API of the TU Wien Research Data repository, running InvenioRDM 14.0. Records, communities, affiliations, funders and vocabularies are readable anonymously; /api/names returns 403 without '
@@ -70,8 +80,13 @@ apis:
   slug: tu-wien-public-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/tu-wien/capabilities/tu-wien-capability-edges.yml
+  title: TU Wien Business Capability Map
+  type: CapabilityMap
+  url: capabilities/tu-wien-capability-edges.yml
 - group: commercial
-  title: ''
+  title: EUPL-1.2
   type: License
   url: https://github.com/tuwien-csd/fundify/blob/develop/LICENSE
 - group: company
@@ -219,13 +234,32 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-wien/terms/tu-wien-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tu-wien-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tu-wien/privacy/tu-wien-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tu-wien-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-wien/data-license/tu-wien-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tu-wien-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tu-wien-datalab/aqueduct
 created: '2026-06-03'
 description: 'TU Wien (Vienna University of Technology) is Austria''s largest science and technology university, founded in 1815, with more than 30,000 students across eight faculties. It operates no central developer portal, publishes no API key issuance page and offers no unified developer credential, and most of what looks like a TU Wien API is a product it bought rather than built. What it does operate is real and unusually varied for the cohort: a self-hosted InvenioRDM research-data repository whose REST API answers anonymously, two live OAI-PMH endpoints, a DSpace-CRIS institutional repository, the TISS student-information REST API (versioned, structured errors, documentation behind TU Wien SSO), a SAML 2.0 identity provider registered in the ACOnet/eduID.at federation and interfederated into eduGAIN, and — the one genuinely engineered contract — the FUNDify funding API, written and maintained by TU Wien Campus Software Development for the Austrian RIS Synergy network the university
   led. Its library discovery layer is a tenant surface on the OBVSG consortium''s Ex Libris Primo platform, not TU Wien engineering. Conformance is concentrated in research infrastructure: OAI-PMH 2.0, DataCite, ORCID and SAML are all verified live; SCIM, LTI, OneRoster, Ed-Fi, Caliper and QTI are absent.'
 finops:
 - has_sources: true
   method: generated
-  name: Tu Wien Finops
+  name: TU Wien Finops
   primary_unit: ''
   service_category: Education
   slug: tu-wien-finops
@@ -245,21 +279,21 @@ modified: '2026-08-30'
 name: TU Wien
 nav: Providers
 network: true
-overview: 'TU Wien publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API, and 8 more. Tagged areas include University, Higher Education, Education, Technical University, and Austria.
+overview: 'TU Wien publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Public API, and 8 more. Tagged areas include University, Higher Education, Education, Technical University, and Austria.
 
 
   The TU Wien catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TU Wien''s developer surface includes documentation, API reference, engineering blog, authentication, code examples, and 28 more developer resources.'
+  TU Wien''s developer surface includes documentation, API reference, engineering blog, authentication, code examples, and 33 more developer resources.'
 plans:
-- name: Tu Wien Plans Pricing
+- name: TU Wien Plans Pricing
   plan_count: 2
   slug: tu-wien-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 1
-  name: Tu Wien Rate Limits
+  name: TU Wien Rate Limits
   slug: tu-wien-rate-limits
 rules:
 - authorship: generated
@@ -275,28 +309,44 @@ rules:
     warn: 4
   slug: tu-wien-spectral
 scopes:
-- name: Tu Wien Scopes
+- name: TU Wien Scopes
   scope_count: 4
   slug: tu-wien-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.11
+      facet: regulatory
+      mean: 18.4
+      score: 39.1
+      weight: 0.15
+    - against: base
+      contribution: 2.12
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    base: 38.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 15.2
-    contract_quality: 50.6
-    developer_ergonomics: 31.0
+    contract_quality: 56.8
+    developer_ergonomics: 36.5
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +355,10 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 38.2
+  open_source:
+    applies: true
+    score: 60.0
+  previous_composite: 43.7
   provenance:
     conformance: derived
     contracts:
@@ -318,9 +371,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -329,15 +382,15 @@ score:
 screenshot: https://apis.io/screenshots/tu-wien/tu-wien-2026-06-20T195820.png
 security:
 - kind: authentication
-  name: Tu Wien Authentication
+  name: TU Wien Authentication
   slug: tu-wien-authentication
   summary_line: 7 schemes
 - kind: domain-security
-  name: Tu Wien Domain Security
+  name: TU Wien Domain Security
   slug: tu-wien-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tu Wien Vulnerability Disclosure
+  name: TU Wien Vulnerability Disclosure
   slug: tu-wien-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tu-wien

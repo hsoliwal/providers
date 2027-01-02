@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: TDS Telecom provides high-speed broadband, video, and voice services to residential and business customers across more than 900 rural and suburban communities in 30 states. TDS Telecom delivers fiber-
@@ -96,7 +106,7 @@ description: Telephone and Data Systems (TDS) is a diversified telecommunication
 finops:
 - has_sources: true
   method: generated
-  name: Telephone And Data Systems Finops
+  name: Telephone and Data Systems Finops
   primary_unit: ''
   service_category: Telecommunications / Connectivity
   slug: telephone-and-data-systems-finops
@@ -120,7 +130,7 @@ overview: 'Telephone and Data Systems is listed with 2 APIs on the [APIs.io](htt
 
   Telephone and Data Systems'' developer surface includes product news, support, and 8 more developer resources.'
 plans:
-- name: Telephone And Data Systems Plans Pricing
+- name: Telephone and Data Systems Plans Pricing
   plan_count: 1
   slug: telephone-and-data-systems-plans-pricing
 press:
@@ -139,14 +149,25 @@ press:
 - date: ''
   title: Telephone & Data Systems (TDS) on Track to Boost Fiber Suite
   url: https://finance.yahoo.com/news/telephone-data-systems-tds-track-122312251.html
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Telephone And Data Systems Rate Limits
+  name: Telephone and Data Systems Rate Limits
   slug: telephone-and-data-systems-rate-limits
 score:
-  band: emerging
-  composite: 11.3
+  band: minimal
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.18
+      facet: regulatory
+      mean: 20.4
+      score: 5.9
+      weight: 0.15
+    base: 13.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.87
   coverage:
     artifact_dirs: 12
     catalog_earned: 46.0
@@ -154,23 +175,24 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 6.7
-    developer_ergonomics: 14.3
-    discoverability: 67.0
-    operational_transparency: 5.3
-  previous_composite: 11.3
+    contract_quality: 7.9
+    developer_ergonomics: 14.0
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -179,7 +201,7 @@ score:
 screenshot: https://apis.io/screenshots/telephone-and-data-systems/telephone-and-data-systems-2026-06-20T195038.png
 security:
 - kind: domain-security
-  name: Telephone And Data Systems Domain Security
+  name: Telephone and Data Systems Domain Security
   slug: telephone-and-data-systems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: telephone-and-data-systems

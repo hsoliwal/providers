@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.3
-  scored_at: '2026-11-06'
+  score: 11.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Motion's official hosted remote MCP server. Read-only, OAuth 2.0 gated, and documented with 13 tools across six categories — auth context, creative performance (ranked creatives, AI creative summaries
@@ -163,6 +173,10 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/motion-changelog.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://motionapp.com/integrations
 - group: operate
   title: ''
   type: FAQ
@@ -171,6 +185,31 @@ common:
   title: ''
   type: Glossary
   url: https://motionapp.com/glossary
+- group: commercial
+  href: https://artifacts.apis.io/motion/terms/motion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motion/privacy/motion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motion/eligibility/motion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motion/ai-preferences/motion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/motion/data-license/motion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motion-data-license.yml
 created: '2026-07-17'
 description: Motion is a creative analytics platform for performance marketing and creative teams, headquartered in Toronto and founded in 2021 by Reza Khadjavi, Alexander Sloan, and David Berglas. Motion connects a brand's Meta, TikTok, YouTube, and LinkedIn ad accounts — plus Google Analytics 4 and Northbeam attribution — into a single command center where marketers and agencies identify which creative elements drive performance, run comparative and launch analysis, auto-tag ads with AI across multiple dimensions, and research competitor ads via its Inspo tool. The company also offers Runneth by Motion, an AI layer for marketing. Motion serves 2,100+ teams analyzing over $14B in annual ad spend and is backed by Threshold Ventures, Inovia Capital, Headline, Abstract Ventures, and Sugar Capital. Motion publishes no REST API, OpenAPI, GraphQL endpoint or webhook surface; its one machine-callable product is the Motion MCP server at https://projects.motionapp.com/mcp, a read-only OAuth 2.0
   Model Context Protocol server exposing 13 documented tools over creative performance, video transcripts, AI tags, demographics, saved reports and the Inspo competitor ad library to Claude, ChatGPT, Cursor and any MCP client.
@@ -187,12 +226,12 @@ network: true
 overview: 'Motion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creative Analytics, Advertising, Marketing Analytics, and Performance Marketing.
 
 
-  Motion''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, signup flow, and 21 more developer resources.'
+  Motion''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Motion Plans Pricing
   plan_count: 4
   slug: motion-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Motion Rate Limits
@@ -204,22 +243,33 @@ scopes:
   summary_line: 11 scopes
 score:
   band: thin
-  composite: 37.8
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    base: 33.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 71.7
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.8
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -237,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

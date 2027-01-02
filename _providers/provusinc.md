@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +108,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/provusinc-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/provusinc/terms/provusinc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/provusinc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/provusinc/eligibility/provusinc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/provusinc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/provusinc/ai-preferences/provusinc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/provusinc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/provusinc/data-license/provusinc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/provusinc-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Provus publishes no developer portal or spec at all — the entire product reference is a Document360 knowledge base at docs.provus.ai that 302s every path to https://docs.provus.ai/login, and the product itself ships as a Salesforce AppExchange managed package whose integration surface is Salesforce's, not Provus'.
@@ -126,43 +156,55 @@ network: true
 overview: 'Provus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, CPQ, Services Quoting, Professional Services, and Pricing.
 
 
-  Provus'' developer surface includes documentation, engineering blog, pricing, signup flow, support, and 8 more developer resources.'
+  Provus'' developer surface includes documentation, engineering blog, pricing, signup flow, support, and 12 more developer resources.'
 plans:
-- name: Provusinc Plans Pricing
+- name: Provus Plans Pricing
   plan_count: 2
   slug: provusinc-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Provusinc Rate Limits
+  name: Provus Rate Limits
   slug: provusinc-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.55
+      facet: regulatory
+      mean: 15.1
+      score: 4.8
+      weight: 0.15
+    base: 18.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.46
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -171,7 +213,7 @@ score:
 screenshot: https://apis.io/screenshots/provusinc/provusinc-2026-09-02T152244.png
 security:
 - kind: domain-security
-  name: Provusinc Domain Security
+  name: Provus Domain Security
   slug: provusinc-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: provusinc

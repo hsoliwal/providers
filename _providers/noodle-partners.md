@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -62,6 +72,11 @@ common:
   title: ''
   type: Website
   url: https://noodle.com
+- group: other
+  href: https://artifacts.apis.io/noodle-partners/compliance/noodle-partners-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/noodle-partners-compliance.yml
 created: '2026-07-17'
 description: Noodle Partners (Noodle) is a higher education solutions company providing full-funnel services and AI-powered products spanning student recruitment through graduation and workforce development. Its product suite includes the Noodle Learning Platform (a customizable LMS for lifelong learning and continuing education), Noodle Companion (an in-platform AI assistant), Noodle Engage (conversational AI for recruitment and enrollment), Noodle Dialogue (AI-assisted faculty content and curriculum design), and Noodle Manage (data integration and analytics). Noodle also delivers marketing, enrollment, learning design, retention, and strategic consulting services to universities. It was surfaced as a portfolio company of 500 Global and added to the API Evangelist network. No public developer API surface was found during enrichment; the company publishes a SOC 2 trust center.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/noodle-partners.png
@@ -73,35 +88,47 @@ network: true
 overview: 'Noodle Partners is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Higher Education, and Online Program Management.
 
 
-  Noodle Partners'' developer surface includes engineering blog and 4 more developer resources.'
+  Noodle Partners'' developer surface includes engineering blog and 5 more developer resources.'
 random_paper: 5
 score:
   band: minimal
-  composite: 7.2
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.4
+      score: 7.4
+      weight: 0.15
+    base: 8.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.03
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.2
+  previous_composite: 6.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

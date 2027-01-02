@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 2.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,7 +75,7 @@ common:
   url: https://www.unweave.io/changelog
 - group: operate
   href: https://artifacts.apis.io/unweave/changelog/unweave-changelog.yml
-  title: ''
+  title: Changelog artifact
   type: ChangeLog
   url: changelog/unweave-changelog.yml
 - group: commercial
@@ -81,7 +91,7 @@ common:
   type: PrivacyPolicy
   url: https://www.unweave.io/privacy
 - group: operate
-  title: ''
+  title: Discord community
   type: Support
   url: https://discord.gg/ydyVHbFjPt
 - group: build
@@ -93,7 +103,7 @@ common:
   type: Twitter
   url: https://twitter.com/unweaveio
 - group: docs
-  title: ''
+  title: Docs source (docs.unweave.io is offline)
   type: Documentation
   url: https://github.com/unweave/unweave-v1/tree/master/docs/src/pages/docs
 - group: build
@@ -108,7 +118,7 @@ common:
   url: packages/unweave-packages.yml
 - group: build
   href: https://artifacts.apis.io/unweave/packages/unweave-packages.yml
-  title: ''
+  title: Go client library (CLI client package)
   type: SDKs
   url: packages/unweave-packages.yml
 - group: agent
@@ -116,6 +126,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/unweave-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/unweave/terms/unweave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unweave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unweave/privacy/unweave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unweave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unweave/eligibility/unweave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unweave-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unweave/data-license/unweave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unweave-data-license.yml
 created: '2026-07-17'
 description: 'Unweave is a London-based developer platform that describes itself as "Supabase for Machine Learning" — open source machine learning development environments with serverless GPU sessions, persistent volumes, SSH/VS Code access, project linking, and bring-your-own-cloud provider support (e.g. LambdaLabs), driven by a first-party CLI. Backed by Speedinvest. The platform is open source (Go) on GitHub, but development has been dormant since mid-2023: the docs and API hosts are offline while the marketing site, blog, changelog, and pricing pages remain up.'
 image: https://unweave.io/meta-image.png
@@ -127,30 +157,41 @@ network: true
 overview: 'Unweave is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Machine Learning, GPU Compute, Developer Tools, MLOps, and Cloud Infrastructure.
 
 
-  Unweave''s developer surface includes engineering blog, changelog, pricing, support, documentation, CLI, and 11 more developer resources.'
+  Unweave''s developer surface includes engineering blog, changelog, pricing, support, documentation, CLI, and 15 more developer resources.'
 plans:
 - name: Unweave Plans Pricing
   plan_count: 2
   slug: unweave-plans-pricing
-random_paper: 19
+random_paper: 3
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 15.1
+      score: 11.0
+      weight: 0.15
+    base: 24.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.26
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 32.6
     discoverability: 48.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -159,15 +200,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.6
+  previous_composite: 23.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

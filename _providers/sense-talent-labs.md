@@ -15,89 +15,277 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: An interview or a meeting with a Candidate or Contact.
   name: Sense Talent Labs Appointment API
+  phrasing_intents:
+  - id: post_appointments
+    intent: Upsert appointment records
+    question: How do I create or update appointment records in Sense from my ATS?
+  - id: get_appointments
+    intent: Get an appointment
+    question: How do I look up one appointment by its ID?
+  - id: patch_appointments
+    intent: Update an appointment
+    question: How do I move an appointment to another day?
+  - id: get_appointments_possible_values
+    intent: List valid values for an appointment field
+    question: What values can an appointment field accept?
+  - id: put_appointments_possible_values
+    intent: Update valid values for an appointment field
+    question: How do I sync my ATS dropdown options with appointment fields?
+  phrasing_ops: 5
   slug: sense-talent-labs-appointment-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: Authenticate using client credentials to obtain a Bearer access_token.
   name: Sense Talent Labs Authentication API
+  phrasing_intents:
+  - id: postTokenAuthorizer
+    intent: Get an access token with client credentials
+    question: How do I get a bearer access token for the Sense API?
+  phrasing_ops: 1
   slug: sense-talent-labs-authentication-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A person seeking a job.
   name: Sense Talent Labs Candidate API
+  phrasing_intents:
+  - id: post_candidates
+    intent: Upsert a candidate
+    question: How do I sync a new candidate from my ATS into Sense?
+  - id: get_candidates
+    intent: Get a candidate's details
+    question: What are the details of a specific candidate?
+  - id: patch_candidates
+    intent: Update a candidate
+    question: How do I update a candidate's skills or status?
+  - id: get_candidates_possible_values
+    intent: List dropdown values for a candidate field
+    question: What values can a candidate field take in the dropdown?
+  - id: put_candidates_possible_values
+    intent: Update dropdown values for a candidate field
+    question: How do I change the dropdown options on a candidate field?
+  - id: post_candidates_resume
+    intent: Upload a candidate's resume
+    question: How do I upload a candidate's resume?
+  phrasing_ops: 6
   slug: sense-talent-labs-candidate-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: The credential and or certificate of Candidate, or as required by a Job.
   name: Sense Talent Labs Certification API
+  phrasing_intents:
+  - id: post_certifications
+    intent: Upsert certification records
+    question: How do I sync certification data from my ATS into Sense?
+  - id: get_certifications
+    intent: Get a certification record
+    question: What are the details of one certification?
+  - id: patch_certifications
+    intent: Update a certification record
+    question: Can I change the status or comments on a certification?
+  - id: get_certifications_possible_values
+    intent: List possible values for a certification field
+    question: What values can a certification field take?
+  - id: put_certifications_possible_values
+    intent: Update possible values for a certification field
+    question: Can I change the dropdown options on a certification field?
+  phrasing_ops: 5
   slug: sense-talent-labs-certification-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A company that is a client of your organization.
   name: Sense Talent Labs Company API
+  phrasing_intents:
+  - id: post_companies
+    intent: Upsert company records
+    question: How do I sync company records from my ATS into Sense?
+  - id: get_companies
+    intent: Get a company's details
+    question: What are the details of a company in Sense?
+  - id: patch_companies
+    intent: Update a company record
+    question: How do I update a company's address or phone number?
+  - id: get_companies_possible_values
+    intent: Get dropdown values for a company field
+    question: What values are available for a company field like status?
+  - id: put_companies_possible_values
+    intent: Update dropdown values for a company field
+    question: How do I sync the status options on companies with my ATS?
+  phrasing_ops: 5
   slug: sense-talent-labs-company-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: An internal person at your organization.
   name: Sense Talent Labs Internal User API
+  phrasing_intents:
+  - id: post_internal-users
+    intent: Upsert internal users in bulk
+    question: How do I sync my ATS internal users into Sense?
+  - id: get_internal-users
+    intent: Get an internal user's details
+    question: What department and title does a particular internal user hold?
+  - id: patch_internal-users
+    intent: Update an internal user
+    question: How do I deactivate an internal user?
+  - id: get_internal-users_possible_values
+    intent: List dropdown options for an internal user field
+    question: What values can an internal user's department field take?
+  - id: put_internal-users_possible_values
+    intent: Update dropdown options for an internal user field
+    question: How do I sync my ATS dropdown options with internal users?
+  phrasing_ops: 5
   slug: sense-talent-labs-internaluser-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A job to be filled by a Candidate.
   name: Sense Talent Labs Job Order API
+  phrasing_intents:
+  - id: post_job-orders
+    intent: Upsert job orders
+    question: How do I push job orders from my ATS into Sense?
+  - id: get_job-orders
+    intent: Get a job order
+    question: What are the details of one job order?
+  - id: patch_job-orders
+    intent: Update a job order
+    question: How do I change the salary or title on a job order?
+  - id: get_job-orders_possible_values
+    intent: List possible values for a job order field
+    question: What values can a job order field take, like shift or employment type?
+  - id: put_job-orders_possible_values
+    intent: Update possible values for a job order field
+    question: How do I sync my ATS dropdown options with Sense?
+  phrasing_ops: 5
   slug: sense-talent-labs-joborder-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A new prospective client or contact
   name: Sense Talent Labs Lead API
+  phrasing_intents:
+  - id: post_leads
+    intent: Upsert a lead record
+    question: How do I sync a new candidate from my ATS into Sense?
+  - id: get_leads
+    intent: Get a lead's details
+    question: What company and status does a particular lead have?
+  - id: patch_leads
+    intent: Update a lead record
+    question: How do I change a lead's status or company?
+  - id: get_leads_possible_values
+    intent: Get a lead field's dropdown options
+    question: What values can a lead field accept, like status or source?
+  - id: put_leads_possible_values
+    intent: Update a lead field's dropdown options
+    question: How do I sync the status options on leads with my ATS?
+  phrasing_ops: 5
   slug: sense-talent-labs-lead-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A job that has been filled by a Candidate.
   name: Sense Talent Labs Placement API
+  phrasing_intents:
+  - id: post_placements
+    intent: Upsert placement records
+    question: How do I sync my job placements from the ATS into Sense?
+  - id: get_placements
+    intent: Get a placement
+    question: What is the status of one placement?
+  - id: patch_placements
+    intent: Update a staffing placement
+    question: How do I change the pay rate or hours on a placement?
+  - id: get_placements_possible_values
+    intent: Get dropdown options for a placement field
+    question: What values can a placement field accept?
+  - id: put_placements_possible_values
+    intent: Update dropdown options for a placement field
+    question: How do I sync my ATS dropdown options for placements?
+  phrasing_ops: 5
   slug: sense-talent-labs-placement-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: Sending a Candidate’s info for additional review.
   name: Sense Talent Labs Submission API
+  phrasing_intents:
+  - id: post_submissions
+    intent: Upsert a submission
+    question: How do I create or update a candidate submission in Sense?
+  - id: get_submissions
+    intent: Get a submission
+    question: What status and details does a specific submission have?
+  - id: patch_submissions
+    intent: Update a submission
+    question: How do I change a submission's status or pay rate?
+  - id: get_submissions_possible_values
+    intent: List possible values for a submission field
+    question: What values can a submission field accept in the UI?
+  - id: put_submissions_possible_values
+    intent: Update possible values for a submission field
+    question: How do I sync my ATS dropdown options with a submission field?
+  phrasing_ops: 5
   slug: sense-talent-labs-submission-api
 - baseURL: https://partner-api.sensehq.com/v1
   baseurl_source: declared
   description: A contact person at a Company.
   name: Sense Talent Labs Client Contact API
+  phrasing_intents:
+  - id: post_client-contacts
+    intent: Upsert client contact records
+    question: How do I upsert client contacts from my ATS into Sense?
+  - id: get_client-contacts
+    intent: Get a client contact record
+    question: What are the details of one client contact record?
+  - id: patch_client-contacts
+    intent: Update a client contact record
+    question: How do I update a client contact's email address?
+  - id: get_client-contacts_possible_values
+    intent: Get dropdown values for a client contact field
+    question: What values are configured for a client contact field's dropdown?
+  - id: put_client-contacts_possible_values
+    intent: Update dropdown values for a client contact field
+    question: How do I sync my ATS dropdown options with client contact fields?
+  phrasing_ops: 5
   slug: sense-talent-labs-client-contact-api
 artifact_total: 25
 asyncapis:
@@ -107,7 +295,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/sense-talent-labs/capabilities/sense-talent-labs-capability-edges.yml
-  title: ''
+  title: Sense Talent Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/sense-talent-labs-capability-edges.yml
 - group: other
@@ -253,6 +441,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sense-talent-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sense-talent-labs/terms/sense-talent-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sense-talent-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sense-talent-labs/privacy/sense-talent-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sense-talent-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sense-talent-labs/compliance/sense-talent-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sense-talent-labs-compliance.yml
 created: '2026-08-26'
 description: Sense Talent Labs, operating as Sense (sensehq.com), is an AI-powered talent engagement and recruiting automation platform founded in 2016 and used by staffing firms and enterprise talent-acquisition teams. The product suite spans recruiting automation, a talent CRM, campaigns and journeys, candidate scoring and matching, an AI recruiter and chatbot, SMS/WhatsApp messaging, interview scheduling and referrals. Sense publishes a public partner-facing REST API — the Sense API — documented as an OpenAPI 3.0.2 definition at developer.sensehq.com, which synchronizes applicant-tracking-system data (candidates, job orders, placements, submissions, companies, client contacts, internal users, appointments, certifications and leads) into the Sense platform to drive workflow automation. A companion Write-back API specification defines the event payloads Sense pushes back out to a customer or ATS endpoint.
 finops:
@@ -269,13 +472,13 @@ modified: '2026-08-26'
 name: Sense Talent Labs
 nav: Providers
 network: true
-overview: 'Sense Talent Labs publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointment API, Authentication API, Candidate API, and 8 more. Tagged areas include Human Resources, Recruiting, Talent Acquisition, Staffing, and Applicant Tracking.
+overview: 'Sense Talent Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Appointment API, Authentication API, Candidate API, and 8 more. Tagged areas include Human Resources, Recruiting, Talent Acquisition, Staffing, and Applicant Tracking.
 
 
   The Sense Talent Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sense Talent Labs'' developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 25 more developer resources.'
+  Sense Talent Labs'' developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 28 more developer resources.'
 plans:
 - name: Sense Talent Labs Plans Pricing
   plan_count: 6
@@ -308,23 +511,40 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 65.7
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.6
+      facet: regulatory
+      mean: 18.8
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.06
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.3
-    developer_ergonomics: 47.0
+    contract_quality: 63.1
+    developer_ergonomics: 45.9
     discoverability: 66.1
-    operational_transparency: 81.6
-  previous_composite: 65.7
+    operational_transparency: 73.8
+  previous_composite: 64.9
   provenance:
     conformance: derived
     contracts:
@@ -339,9 +559,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

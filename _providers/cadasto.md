@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: 'Cadasto''s live, hosted, anonymous Model Context Protocol server for openEHR modelling work: 12 tools (CKM archetype and template search/get, openEHR terminology resolution, BMM type specification sear'
@@ -370,6 +380,39 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/cadasto-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/cadasto/privacy/cadasto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cadasto-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/openehr-assistant-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/pgsql-coding-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/php-coding-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/go-coding-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/sdd-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/docs-editing-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cadasto/openehr-assistant-dev-plugin
 created: '2026-09-02'
 description: 'Cadasto B.V. is a Dutch health-IT company (Alkmaar, Netherlands) that builds a vendor-neutral Clinical Data Repository on the openEHR standard. The Cadasto CDR stores structured care data as openEHR compositions and exposes the openEHR ITS-REST 1.0.3 API surface — EHR, Query (AQL), Definition, Demographic, Admin and System — plus a Cadasto-specific Additional API for Datamap (a simplified JSON projection of openEHR paths), episodes of care and terminology helpers, a bidirectional FHIR R3 facade, and SMART-on-openEHR app launch. Access is OAuth 2.0 client-credentials per tenant. Cadasto also publishes an unusually strong agent surface for its size: a live anonymous MCP server for openEHR modelling knowledge, eight packaged Agent Skills, a Claude Code plugin marketplace, an llms.txt, and a public openEHR conformance statement naming every specification version it does and does not implement.'
 finops:
@@ -390,13 +433,13 @@ modified: '2026-09-02'
 name: Cadasto
 nav: Providers
 network: true
-overview: 'Cadasto publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADL1.4 API, ADL2 API, Admin API, and 21 more. Tagged areas include Healthcare, Health IT, openEHR, Electronic Health Records, and Clinical Data Repository.
+overview: 'Cadasto publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including ADL1.4 API, ADL2 API, Admin API, and 21 more. Tagged areas include Healthcare, Health IT, openEHR, Electronic Health Records, and Clinical Data Repository.
 
 
   The Cadasto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cadasto''s developer surface includes documentation, API reference, getting-started guide, authentication, FAQ, support, engineering blog, and 37 more developer resources.'
+  Cadasto''s developer surface includes documentation, API reference, getting-started guide, authentication, FAQ, support, engineering blog, and 45 more developer resources.'
 plans:
 - name: Cadasto Plans Pricing
   plan_count: 0
@@ -426,22 +469,39 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.1
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.1
+      facet: regulatory
+      mean: 12.1
+      score: 39.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 47.2
-    developer_ergonomics: 78.6
+    contract_quality: 56.6
+    developer_ergonomics: 76.7
     discoverability: 80.0
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -450,11 +510,11 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 57.1
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 68.2
       derived: 0
       marker_coverage: 0.0
       total: 23
@@ -465,9 +525,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

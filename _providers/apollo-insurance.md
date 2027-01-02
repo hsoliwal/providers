@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Apollo Insurance Agentic Access
+  name: APOLLO Insurance Agentic Access
   operation_count: 8
   slug: apollo-insurance-agentic-access
   summary_line: 8 operations · 5 acting
@@ -63,11 +73,14 @@ apis:
   description: The Quote API from APOLLO Insurance — 1 operation(s) for quote.
   name: APOLLO Insurance Quote API
   slug: apollo-insurance-quote-api
-artifact_total: 15
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Apollo Insurance Covertrack Webhooks
   slug: apollo-insurance-covertrack-webhooks
+- description: ''
+  name: Apollo Insurance Webhooks
+  slug: apollo-insurance-webhooks
 collections:
 - collection_type: open
   name: Public API - Affiliates
@@ -79,9 +92,44 @@ collections:
   name: CoverTrack API's
   slug: open-apollo-insurance-covertrack
 common:
+- group: design
+  href: https://artifacts.apis.io/apollo-insurance/asyncapi/apollo-insurance-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/apollo-insurance-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/apollo-insurance/rules/apollo-insurance-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apollo-insurance-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apollo-insurance/json-ld/apollo-insurance-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apollo-insurance-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apollo-insurance/vocabulary/apollo-insurance-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apollo-insurance-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/apollo-insurance/lifecycle/apollo-insurance-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/apollo-insurance-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-insurance/hosts/apollo-insurance-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apollo-insurance-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-insurance/vendors/apollo-insurance-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apollo-insurance-vendors.yml
 - group: other
   href: https://artifacts.apis.io/apollo-insurance/capabilities/apollo-insurance-capability-edges.yml
-  title: ''
+  title: APOLLO Insurance Business Capability Map
   type: CapabilityMap
   url: capabilities/apollo-insurance-capability-edges.yml
 - group: other
@@ -100,20 +148,10 @@ common:
   type: Overlay
   url: overlays/apollo-insurance-covertrack-overlay.yaml
 - group: agent
-  href: https://artifacts.apis.io/apollo-insurance/llms/apollo-insurance-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/apollo-insurance-llms.txt
-- group: agent
   href: https://artifacts.apis.io/apollo-insurance/mcp/apollo-insurance-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/apollo-insurance-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/apollo-insurance/mcp/apollo-insurance-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/apollo-insurance-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/apollo-insurance/skills/_index.yml
   title: ''
@@ -293,10 +331,66 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/apolloinsurance
+- group: commercial
+  href: https://artifacts.apis.io/apollo-insurance/terms/apollo-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apollo-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-insurance/privacy/apollo-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apollo-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-insurance/compliance/apollo-insurance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apollo-insurance-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-insurance/eligibility/apollo-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apollo-insurance-eligibility.yml
+- group: company
+  title: APOLLO Insurance
+  type: Website
+  url: https://apollocover.com
+- group: docs
+  href: https://artifacts.apis.io/apollo-insurance/ai-preferences/apollo-insurance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apollo-insurance-ai-preferences.yml
 created: '2026-07-25'
 description: 'APOLLO Insurance (APOLLO Insurance Agency Ltd., apollocover.com) is a Vancouver-founded Canadian digital insurance brokerage and MGA-style distribution platform that sells personal and small-commercial coverage entirely online — tenant and student tenant insurance in every province, homeowner, condo and townhouse, landlord and pet insurance on the personal side, and general liability, professional liability and directors and officers coverage on the business side. APOLLO does not underwrite; it distributes on a commission basis on behalf of A+ to A- rated Canadian carriers, and it sits in the thin digital-broker layer of a Big-Few Canadian market dominated by Intact, Definity, Co-operators and Desjardins. Its distinctive business is embedded tenant insurance for REITs and property managers: automated resident enrolment at lease signing, renewal handling, and real-time building-level compliance tracking, delivered through a Yardi Systems integration and its CoverTrack compliance
   product. Unusually for the Canadian insurance sector, APOLLO publishes a genuine, publicly readable developer portal at docs.apollocover.com — a Stoplight workspace with three public projects and downloadable OpenAPI definitions covering quote and application (pre-fill) for tenant insurance and compliance-status lookup for partner properties. The surface is real but partner-scoped: every call needs an affiliateId (a co-branded APOLLO subdomain) and an x-api-key token that APOLLO issues by hand to affiliates and property-manager partners, so there is no self-serve credential path and no consumer-facing API. Canada has no open-insurance mandate — OSFI supervises prudentially, the provinces (FSRA, AMF) supervise market conduct, and Consumer-Driven Banking excludes insurance entirely — so nothing forces this disclosure; APOLLO published it as a distribution strategy. No ACORD, AL3, IVANS or agency-management-system reference appears anywhere in its public site or documentation.'
 image: https://platform-assets.apollocover.com/apollo.svg
+json_schemas:
+- name: ComplianceStatus
+  property_count: 6
+  slug: apollo-insurance-compliance-status
+- name: EmbeddedOptions
+  property_count: 4
+  slug: apollo-insurance-embedded-options
+- name: ExternalId
+  property_count: 0
+  slug: apollo-insurance-external-id
+- name: LeadSource
+  property_count: 2
+  slug: apollo-insurance-lead-source
+- name: PaymentPeriod
+  property_count: 0
+  slug: apollo-insurance-payment-period
+- name: TenantInsuranceQuestions
+  property_count: 49
+  slug: apollo-insurance-tenant-insurance-questions
+- name: TenantInsuranceQuoteQuestions
+  property_count: 49
+  slug: apollo-insurance-tenant-insurance-quote-questions
+jsonld:
+- class_count: 7
+  name: Apollo Insurance Context
+  property_count: 60
+  slug: apollo-insurance-context
 layout: provider
 modified: '2026-07-25'
 name: APOLLO Insurance
@@ -305,11 +399,11 @@ network: true
 overview: 'APOLLO Insurance publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Affiliates API, Compliance API, and Quote API. Tagged areas include Insurance, Canada, Insurtech, Brokerage, and Embedded Insurance.
 
 
-  The APOLLO Insurance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The APOLLO Insurance catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  APOLLO Insurance''s developer surface includes sandbox, code examples, authentication, documentation, engineering blog, API reference, getting-started guide, and 41 more developer resources.'
-random_paper: 4
+  APOLLO Insurance''s developer surface includes sandbox, code examples, authentication, documentation, engineering blog, API reference, getting-started guide, and 52 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -324,23 +418,40 @@ rules:
     warn: 1
   slug: apollo-insurance-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 16.6
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.07
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 44.5
+    artifact_dirs: 42
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
-    access_clarity: 43.4
-    contract_governance: 31.8
-    contract_quality: 57.7
-    developer_ergonomics: 66.1
-    discoverability: 79.5
-    operational_transparency: 18.4
+    access_clarity: 57.4
+    contract_governance: 35.6
+    contract_quality: 70.3
+    developer_ergonomics: 64.5
+    discoverability: 80.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -348,7 +459,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.0
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -364,34 +475,34 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/apollo-insurance/apollo-insurance-2026-07-25T200828.png
 security:
 - kind: authentication
-  name: Apollo Insurance Authentication
+  name: APOLLO Insurance Authentication
   slug: apollo-insurance-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Apollo Insurance Domain Security
+  name: APOLLO Insurance Domain Security
   slug: apollo-insurance-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Apollo Insurance Trust Center
+  name: APOLLO Insurance Trust Center
   slug: apollo-insurance-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 skill_count: 3
 skills:
-- name: Check tenant insurance compliance across a property portfolio
+- name: check-tenant-insurance-compliance-across-a-property-portfolio
   slug: apollo-insurance-check-tenant-compliance
-- name: Create a pre-filled tenant application and hand off to the launchpad
+- name: create-a-pre-filled-tenant-application-and-hand-off-to-the-launc
   slug: apollo-insurance-create-prefilled-application
-- name: Quote tenant insurance for an affiliate
+- name: quote-tenant-insurance-for-an-affiliate
   slug: apollo-insurance-quote-tenant-insurance
 slug: apollo-insurance
 tags:

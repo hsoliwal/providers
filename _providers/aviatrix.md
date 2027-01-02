@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -148,6 +158,16 @@ common:
   title: ''
   type: Security
   url: https://docs.aviatrix.com/docs/enterprise/9.0/reference/release-notices/psirt-advisories/index.md
+- group: other
+  href: https://artifacts.apis.io/aviatrix/privacy/aviatrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aviatrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aviatrix/compliance/aviatrix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aviatrix-compliance.yml
 created: '2026-07-17'
 description: 'Aviatrix is a cloud network security company whose Cloud Native Security Fabric (CNSF) delivers zero-trust, workload-level network security and runtime protection across AWS, Azure, GCP, OCI, and hybrid/edge environments. The platform - built on the Aviatrix Controller, CoPilot, and gateways - provides the Distributed Cloud Firewall (DCF), east-west segmentation, egress control, intrusion prevention with TLS decryption, and AI-enhanced threat detection under a single multicloud policy framework. Aviatrix is automation-first: its official Terraform provider (4.8M+ downloads) and goaviatrix Go client drive the Controller REST API, and integrations exist for Splunk, SIEM, and Kubernetes. This profile was enriched from Aviatrix''s public developer, docs, and Trust Center surfaces.'
 image: https://aviatrix.ai/images/logo/aviatrix.svg
@@ -163,27 +183,38 @@ network: true
 overview: 'Aviatrix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Networking, Cloud Security, Multi-Cloud, and Network Security.
 
 
-  Aviatrix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 8
+  Aviatrix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 32
 score:
   band: thin
-  composite: 37.5
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 32.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 44.2
     discoverability: 58.3
-    operational_transparency: 36.8
-  previous_composite: 37.5
+    operational_transparency: 35.7
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -198,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

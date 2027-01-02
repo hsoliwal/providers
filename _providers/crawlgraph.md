@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Crawlgraph Agentic Access
+  name: CrawlGraph Agentic Access
   operation_count: 6
   slug: crawlgraph-agentic-access
   summary_line: 6 operations · 3 acting
@@ -55,26 +65,54 @@ apis:
   baseurl_source: declared
   description: The Backlinks API from CrawlGraph — 1 operation(s) for backlinks.
   name: CrawlGraph Backlinks API
+  phrasing_intents:
+  - id: v1_lookup_backlinks_api_v1_backlinks_post
+    intent: Look up referring domains for a domain
+    question: Which domains link to example.com?
+  phrasing_ops: 1
   slug: crawlgraph-backlinks-api
 - baseURL: https://crawlgraph.com/mcp
   baseurl_source: declared
   description: The Changes API from CrawlGraph — 1 operation(s) for changes.
   name: CrawlGraph Changes API
+  phrasing_intents:
+  - id: v1_changes_api_v1_changes_get
+    intent: Compare inbound-link changes between releases
+    question: How has a domain's inbound link profile changed between two Common Crawl releases?
+  phrasing_ops: 1
   slug: crawlgraph-changes-api
 - baseURL: https://crawlgraph.com/mcp
   baseurl_source: declared
   description: The Free Key API from CrawlGraph — 1 operation(s) for free key.
   name: CrawlGraph Free Key API
+  phrasing_intents:
+  - id: request_free_key_api_v1_free_key_post
+    intent: Request a free API key
+    question: How do I get a free-tier API key for backlink queries?
+  phrasing_ops: 1
   slug: crawlgraph-free-key-api
 - baseURL: https://crawlgraph.com/mcp
   baseurl_source: declared
   description: The Gap Analysis API from CrawlGraph — 2 operation(s) for gap analysis.
   name: CrawlGraph Gap Analysis API
+  phrasing_intents:
+  - id: v1_gap_submit_api_v1_gap_analysis_post
+    intent: Find backlink gaps to competitors
+    question: Which backlink gaps exist between my site and my competitors?
+  - id: v1_gap_poll_api_v1_gap_analysis__job_id__get
+    intent: Check a gap analysis job
+    question: Has my backlink gap analysis finished?
+  phrasing_ops: 2
   slug: crawlgraph-gap-analysis-api
 - baseURL: https://crawlgraph.com/mcp
   baseurl_source: declared
   description: The Releases API from CrawlGraph — 1 operation(s) for releases.
   name: CrawlGraph Releases API
+  phrasing_intents:
+  - id: v1_list_releases_api_v1_releases_get
+    intent: List Common Crawl releases
+    question: Which Common Crawl releases can I query against?
+  phrasing_ops: 1
   slug: crawlgraph-releases-api
 artifact_total: 21
 collections:
@@ -88,7 +126,7 @@ common:
   url: https://crawlgraph.com/feed.xml
 - group: other
   href: https://artifacts.apis.io/crawlgraph/capabilities/crawlgraph-capability-edges.yml
-  title: ''
+  title: CrawlGraph Business Capability Map
   type: CapabilityMap
   url: capabilities/crawlgraph-capability-edges.yml
 - group: company
@@ -101,7 +139,7 @@ common:
   type: AgenticAccess
   url: agentic-access/crawlgraph-agentic-access.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/pucilpet/crawlgraph-mcp/blob/master/LICENSE
 - group: start
@@ -140,11 +178,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://crawlgraph.com/privacy
-- group: docs
-  href: https://artifacts.apis.io/crawlgraph/openapi/crawlgraph-v1-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/crawlgraph-v1-api-openapi.yml
 - group: agent
   href: https://artifacts.apis.io/crawlgraph/mcp/crawlgraph-mcp.yml
   title: ''
@@ -258,12 +291,37 @@ common:
   title: ''
   type: Deprecation
   url: lifecycle/crawlgraph-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlgraph/terms/crawlgraph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crawlgraph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crawlgraph/privacy/crawlgraph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crawlgraph-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crawlgraph/eligibility/crawlgraph-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crawlgraph-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crawlgraph/ai-preferences/crawlgraph-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crawlgraph-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlgraph/data-license/crawlgraph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crawlgraph-data-license.yml
 created: '2026-07-03'
 description: 'CrawlGraph is a backlink-intelligence SaaS built on Common Crawl''s open hyperlink graph (121.1M domains / 3.90B domain-level links), positioned as a low-cost alternative to Ahrefs, Moz, Semrush and Majestic. It offers referring-domain lookups with authority scoring, competitor gap analysis, warm outreach-target discovery, and cross-release change comparison. The product ships an unusually complete developer surface for a solo-operator SaaS: a public OpenAPI 3.1 contract, a self-serve free API tier (15 backlink calls a month, no card), a hosted remote MCP server whose tools publish both input and output schemas, an open-source local MCP package on npm, a published llms.txt, and open CC-BY study datasets. It is operated by Search Engine Wizards in Finland and priced as a one-time $99 lifetime licence rather than a subscription.'
 finops:
 - has_sources: true
   method: derived
-  name: Crawlgraph Finops
+  name: CrawlGraph Finops
   primary_unit: account
   service_category: ''
   slug: crawlgraph-finops
@@ -278,24 +336,24 @@ modified: '2026-10-06'
 name: CrawlGraph
 nav: Providers
 network: true
-overview: 'CrawlGraph publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backlinks API, Changes API, Free Key API, and 3 more. Tagged areas include SEO, backlink-intelligence, MarTech, Competitive Intelligence, and Web Data.
+overview: 'CrawlGraph publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Backlinks API, Changes API, Free Key API, and 3 more. Tagged areas include SEO, Backlink Intelligence, MarTech, Competitive Intelligence, and Web Data.
 
 
   The CrawlGraph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CrawlGraph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, code examples, pricing, and 31 more developer resources.'
+  CrawlGraph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, code examples, pricing, and 35 more developer resources.'
 plans:
-- name: Crawlgraph Plans Pricing
+- name: CrawlGraph Plans Pricing
   plan_count: 4
   slug: crawlgraph-plans-pricing
-- name: Crawlgraph Price Estimates
+- name: CrawlGraph Price Estimates
   plan_count: 0
   slug: crawlgraph-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 4
-  name: Crawlgraph Rate Limits
+  name: CrawlGraph Rate Limits
   slug: crawlgraph-rate-limits
 rules:
 - authorship: generated
@@ -312,23 +370,40 @@ rules:
   slug: crawlgraph-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.34
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: -0.1
   facets:
-    access_clarity: 72.4
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 48.3
-    developer_ergonomics: 54.2
-    discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 56.0
+    contract_quality: 54.8
+    developer_ergonomics: 52.9
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -344,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -354,15 +429,15 @@ score:
 screenshot: https://apis.io/screenshots/crawlgraph/crawlgraph-2026-07-25T210652.png
 security:
 - kind: authentication
-  name: Crawlgraph Authentication
+  name: CrawlGraph Authentication
   slug: crawlgraph-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Crawlgraph Domain Security
+  name: CrawlGraph Domain Security
   slug: crawlgraph-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Crawlgraph Vulnerability Disclosure
+  name: CrawlGraph Vulnerability Disclosure
   slug: crawlgraph-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
@@ -378,7 +453,7 @@ skills:
 slug: crawlgraph
 tags:
 - SEO
-- backlink-intelligence
+- Backlink Intelligence
 - MarTech
 - Competitive Intelligence
 - Web Data

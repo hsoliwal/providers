@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: DateFit provides a platform for integrating fitness data, scheduling appointments, and accessing personalized health insights.
@@ -101,6 +111,26 @@ common:
   title: ''
   type: Contact
   url: https://datefit.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/datefit/terms/datefit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datefit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datefit/privacy/datefit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datefit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datefit/eligibility/datefit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datefit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/datefit/data-license/datefit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datefit-data-license.yml
 coverage:
   checked: '2026-10-22'
   detail: Docs are served as a JavaScript-rendered single-page app, preventing machine-readable spec discovery.
@@ -120,7 +150,7 @@ network: true
 overview: 'Datefit is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Wellness, Fitness, and Data Analytics.
 
 
-  Datefit''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Datefit''s developer surface includes documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Datefit Plans Pricing
   plan_count: 4
@@ -128,23 +158,34 @@ plans:
 random_paper: 17
 score:
   band: emerging
-  composite: 16.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 12.1
+      score: 13.3
+      weight: 0.15
+    base: 21.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.54
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.4
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 49.1
+    developer_ergonomics: 11.6
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 22.0
+  previous_composite: 21.1
   provenance:
     mcp: derived
   regulatory:
@@ -152,10 +193,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -22,37 +22,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 455
+- acting_count: 476
   human_in_the_loop: 0
   name: Elation Health Agentic Access
-  operation_count: 846
+  operation_count: 875
   slug: elation-health-agentic-access
-  summary_line: 846 operations · 455 acting
+  summary_line: 875 operations · 476 acting
 api_count: 19
 apis:
 - baseURL: https://app.elationemr.com/api/2.0/
@@ -3142,7 +3152,7 @@ common:
   url: https://www.elationhealth.com/about-us/team/
 - group: other
   href: https://artifacts.apis.io/elation-health/capabilities/elation-health-capability-edges.yml
-  title: ''
+  title: Elation Health Business Capability Map
   type: CapabilityMap
   url: capabilities/elation-health-capability-edges.yml
 - group: other
@@ -3513,6 +3523,41 @@ common:
   title: ''
   type: Compliance
   url: https://help.elationhealth.com/compliance-quality
+- group: commercial
+  href: https://artifacts.apis.io/elation-health/terms/elation-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elation-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elation-health/privacy/elation-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elation-health-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/elation-health/deprecation/elation-health-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/elation-health-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elation-health/compliance/elation-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elation-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elation-health/eligibility/elation-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elation-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elation-health/ai-preferences/elation-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elation-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elation-health/data-license/elation-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elation-health-data-license.yml
 created: '2026-07-24'
 description: Elation Health is a United States clinical-first electronic health record (EHR/EMR) and healthcare technology company, founded in 2010 and headquartered in San Francisco, California, serving independent primary care practices, value-based care organizations, digital health startups, and health-tech partners. Beyond its provider-facing EHR, Elation ships a broad, well-documented public REST API (v2.0) that lets partners read and write clinical and administrative data - patient profiles and demographics, allergies and problems, visit notes, clinical and lab/imaging orders, patient documents, scheduling, billing, insurance and eligibility, messaging, practice and user management, care gaps, and data import - authenticated with OAuth2. The API is documented on a ReadMe developer portal backed by machine-readable OpenAPI definitions, augmented with event subscription webhooks and a Model Context Protocol (MCP) server for agentic access. Elation also operates login-gated HL7 FHIR
   R4 and SMART-on-FHIR interoperability endpoints for ONC/CMS 21st Century Cures Act information-blocking compliance, exposed to registered applications rather than anonymously. Positioned as an independent challenger to the US EHR duopoly, Elation targets the primary-care and value-based-care segment of the largest, most commercial healthcare-API market.
@@ -4372,18 +4417,18 @@ modified: '2026-08-14'
 name: Elation Health
 nav: Providers
 network: true
-overview: 'Elation Health publishes 126 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allergies API, Appointments API, Authentication API, and 123 more. Tagged areas include Healthcare, United States, Electronic Health Records, FHIR, and HL7.
+overview: 'Elation Health publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 126 APIs, including Allergies API, Appointments API, Authentication API, and 123 more. Tagged areas include Healthcare, United States, Electronic Health Records, FHIR, and HL7.
 
 
   The Elation Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Elation Health''s developer surface includes sandbox, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 82 more developer resources.'
+  Elation Health''s developer surface includes sandbox, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 89 more developer resources.'
 plans:
 - name: Elation Health Plans Pricing
   plan_count: 2
   slug: elation-health-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Elation Health Rate Limits
@@ -4419,22 +4464,39 @@ scopes:
   summary_line: 154 scopes · clientCredentials/password
 score:
   band: exemplar
-  composite: 79.3
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.05
+      facet: regulatory
+      mean: 12.1
+      score: 39.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.87
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 51
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -4.9
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 73.6
-    developer_ergonomics: 72.6
-    discoverability: 80.8
-    operational_transparency: 71.1
+    contract_quality: 73.9
+    developer_ergonomics: 70.9
+    discoverability: 81.7
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -4442,7 +4504,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 79.4
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4462,13 +4524,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 57.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/elation-health/elation-health-2026-07-25T213054.png
 security:
 - kind: authentication

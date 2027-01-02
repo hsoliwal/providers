@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Wazirx Agentic Access
+  name: WazirX Agentic Access
   operation_count: 27
   slug: wazirx-agentic-access
   summary_line: 27 operations · 6 acting
@@ -63,11 +73,13 @@ apis:
   slug: wazirx-account-api
 - baseURL: https://api.wazirx.com
   baseurl_source: declared
+  conformant_ops: 2
   description: General API endpoints for connectivity and system information
   name: WazirX General API
   slug: wazirx-general-api
 - baseURL: https://api.wazirx.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public market data endpoints for price, volume, and order book information
   name: WazirX Market Data API
   slug: wazirx-market-data-api
@@ -115,6 +127,11 @@ collections:
   name: WazirX REST Account WebSocket API
   slug: open-wazirx-websocket-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wazirx/capabilities/wazirx-capability-edges.yml
+  title: WazirX Business Capability Map
+  type: CapabilityMap
+  url: capabilities/wazirx-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/wazirx/agentic-access/wazirx-agentic-access.yml
   title: ''
@@ -182,6 +199,11 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/wazirx/refs/heads/main/finops/finops.yml
+- group: other
+  href: https://artifacts.apis.io/wazirx/eligibility/wazirx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wazirx-eligibility.yml
 created: '2026-06-13'
 description: WazirX is an Indian cryptocurrency exchange (transitioning to Zettai) providing REST and WebSocket APIs for spot trading on INR and crypto markets, order management, market data, account management, and wallet operations. The exchange supports automated trading via HMAC SHA256-authenticated endpoints and real-time streaming through WebSocket connections.
 examples:
@@ -232,18 +254,18 @@ modified: '2026-06-13'
 name: WazirX
 nav: Providers
 network: true
-overview: 'WazirX publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Account API, General API, and 5 more. Tagged areas include Cryptocurrency, Exchange, Trading, INR, and India.
+overview: 'WazirX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including WebSocket API, Account API, General API, and 5 more. Tagged areas include Cryptocurrency, Exchange, Trading, INR, and India.
 
 
   The WazirX catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WazirX''s developer surface includes authentication, engineering blog, support, GitHub presence, status page, signup flow, and 10 more developer resources.'
+  WazirX''s developer surface includes authentication, engineering blog, support, GitHub presence, status page, signup flow, and 12 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -262,22 +284,39 @@ rules:
   slug: wazirx-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.54
+      facet: regulatory
+      mean: 20.6
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 11.8
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 49.8
-    developer_ergonomics: 33.3
+    contract_quality: 56.4
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -285,7 +324,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 29.3
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -298,9 +337,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -308,11 +347,11 @@ score:
 screenshot: https://apis.io/screenshots/wazirx/wazirx-2026-06-20T201306.png
 security:
 - kind: authentication
-  name: Wazirx Authentication
+  name: WazirX Authentication
   slug: wazirx-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Wazirx Domain Security
+  name: WazirX Domain Security
   slug: wazirx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wazirx

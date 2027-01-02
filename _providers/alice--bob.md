@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api-gcp.alice-bob.com/v1
@@ -202,7 +212,7 @@ description: Alice & Bob is a quantum computing company headquartered in Paris w
 finops:
 - has_sources: true
   method: derived
-  name: Alice  Bob Finops
+  name: Alice Bob Finops
   primary_unit: hour
   service_category: ''
   slug: alice--bob-finops
@@ -213,7 +223,7 @@ modified: '2026-08-06'
 name: Alice Bob
 nav: Providers
 network: true
-overview: 'Alice Bob publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API, Jobs API, and Targets API. Tagged areas include Company, Quantum Computing, Quantum, Cloud Computing, and Emulation.
+overview: 'Alice Bob publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Health API, Jobs API, and Targets API. Tagged areas include Company, Quantum Computing, Quantum, Cloud Computing, and Emulation.
 
 
   The Alice Bob catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -221,10 +231,10 @@ overview: 'Alice Bob publishes 3 API contracts indexed on the [APIs.io](https://
 
   Alice Bob''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, changelog, and 21 more developer resources.'
 plans:
-- name: Alice  Bob Plans
+- name: Alice Bob Plans
   plan_count: 2
   slug: alice--bob-plans
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -240,22 +250,39 @@ rules:
   slug: alice--bob-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.61
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 47.6
-    developer_ergonomics: 70.8
+    contract_quality: 54.1
+    developer_ergonomics: 69.2
     discoverability: 73.2
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +291,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 48.9
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -279,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -289,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/alice--bob/alice--bob-2026-08-07T161203.png
 security:
 - kind: authentication
-  name: Alice  Bob Authentication
+  name: Alice Bob Authentication
   slug: alice--bob-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Alice  Bob Domain Security
+  name: Alice Bob Domain Security
   slug: alice--bob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

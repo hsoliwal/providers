@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -52,26 +62,111 @@ apis:
   baseurl_source: declared
   description: Query practice data using FHIR resources.
   name: Halo Connect FHIR API
+  phrasing_intents:
+  - id: getFhirQuery
+    intent: Search FHIR resources with a GET query
+    question: How do I search a desktop site's FHIR resources with a long query string?
+  - id: postFhirSearch
+    intent: Search FHIR resources with a POST body
+    question: Is there a POST endpoint for FHIR searches that keeps sensitive parameters out of logs?
+  - id: getIntegratorSitesBySiteIdFhirR4ByFhirParameters
+    intent: Search FHIR resources with a GET query
+    question: How do I search FHIR resources on a site through the integrator API?
+  - id: postIntegratorSitesBySiteIdFhirR4ByResourceSearch
+    intent: Search FHIR resources with a POST body
+    question: Is there a POST FHIR search for integrator sites that avoids URL length limits?
+  phrasing_ops: 4
   slug: halo-connect-fhir-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: The Registered Queries API from Halo Connect — 6 operation(s) for registered queries.
   name: Halo Connect Registered Queries API
+  phrasing_intents:
+  - id: createRegisteredQuery
+    intent: Create a registered query on a desktop site
+    question: How do I schedule a command to run on a desktop site at a set frequency?
+  - id: getRegisteredQueries
+    intent: List registered queries on a desktop site
+    question: Which queries are queued for execution on my desktop site?
+  - id: getRegisteredQuery
+    intent: Get a registered query on a desktop site
+    question: What are the details of a registered query on a desktop site?
+  - id: cancelRegisteredQuery
+    intent: Cancel a registered query on a desktop site
+    question: How do I stop a registered query on a desktop site before it runs?
+  - id: getRegisteredQueryResult
+    intent: Get results of a completed registered query
+    question: Did my registered query on a desktop site finish, and what did it return?
+  - id: postIntegratorSitesBySiteIdQueriesRegistered
+    intent: Create a registered query for a site
+    question: Can I register a custom query for a site to run at a set frequency?
+  - id: getIntegratorSitesBySiteIdQueriesRegistered
+    intent: List registered queries on an integrator site
+    question: Which queries are queued for execution on my integrator site?
+  - id: getIntegratorSitesBySiteIdQueriesRegisteredByQueryId
+    intent: Get a registered query on an integrator site
+    question: What are the details of a registered query on an integrator site?
+  phrasing_ops: 10
   slug: halo-connect-registered-queries-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Endpoints for practice onboarding and site metadata.
   name: Halo Connect Sites API
+  phrasing_intents:
+  - id: Integrator_PairSite
+    intent: Pair an integrator with a site
+    question: How do I pair my integrator account with a practice management site?
+  - id: pairSite
+    intent: Pair with a site (legacy)
+    question: Is the older pairSite endpoint still supported for pairing?
+  - id: getSites
+    intent: Find a site by its PMS ID
+    question: How do I get the Halo GUID for a practice management site I already know?
+  - id: getSite
+    intent: Check a site's pairing status
+    question: Has my integrator pairing with a site been accepted yet?
+  phrasing_ops: 4
   slug: halo-connect-sites-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Send SQL queries to practices as immediate, async or registered queries. **Immediate queries** are small, time-sensitive queries that return a result in seconds. Response size is limited to 8MB. **Asy
   name: Halo Connect SQL Passthrough API
+  phrasing_intents:
+  - id: createImmediateQuery
+    intent: Run a SQL query and return results right away
+    question: How do I run a SQL query on a site and get the results in the same response?
+  - id: createAsyncQuery
+    intent: Queue a SQL query to run later
+    question: Can I queue a long-running SQL query instead of waiting for it to finish?
+  - id: getQuery
+    intent: Check the status of a SQL query
+    question: Has my queued SQL query finished yet?
+  - id: getResultPage
+    intent: Get one page of results from an async query
+    question: How do I fetch the next page of results from a long SQL query?
+  - id: postIntegratorSitesBySiteIdQueriesImmediate
+    intent: Run a SQL query immediately on a site
+    question: How do I run a SQL query against a property management system site right away and get the results back?
+  - id: postIntegratorSitesBySiteIdQueriesAsync
+    intent: Queue a SQL query for a site
+    question: Can I queue a long-running SQL query against a PMS site and check its status later?
+  - id: getIntegratorSitesBySiteIdQueriesByQueryId
+    intent: Check the status of a SQL query
+    question: Did the async SQL query I submitted to a site finish or fail?
+  - id: getQueryStatusBatch
+    intent: Check the status of several queries at once
+    question: Can I check the status of many SQL queries on a site in one request?
+  phrasing_ops: 10
   slug: halo-connect-sql-passthrough-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Obtain authorization tokens for desktop applications to authenticate API requests.
   name: Halo Connect Tokens API
+  phrasing_intents:
+  - id: obtainToken
+    intent: Get an authorization token for a desktop app
+    question: How do I get an auth token for a desktop application that uses SQL Passthrough or FHIR?
+  phrasing_ops: 1
   slug: halo-connect-tokens-api
 artifact_total: 18
 asyncapis:
@@ -88,7 +183,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/halo-connect/capabilities/halo-connect-capability-edges.yml
-  title: ''
+  title: Halo Connect Business Capability Map
   type: CapabilityMap
   url: capabilities/halo-connect-capability-edges.yml
 - group: agent
@@ -242,6 +337,26 @@ common:
   title: ''
   type: Support
   url: https://haloconnect.io/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/halo-connect/terms/halo-connect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/halo-connect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/halo-connect/privacy/halo-connect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/halo-connect-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/halo-connect/deprecation/halo-connect-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/halo-connect-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/halo-connect/eligibility/halo-connect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/halo-connect-eligibility.yml
 created: '2026-07-24'
 description: Halo Connect is an Australian healthcare interoperability platform, founded in 2021 and headquartered in Brisbane, Queensland, that makes primary-care data integration simple by exposing on-premise practice management system (PMS) databases through a modern cloud API. Its Halo Link agent and Halo Cloud service let approved software integrators query systems such as Best Practice, Zedmed, and Dental4Windows using either SQL passthrough or a standards-based FHIR R4 (4.0.1) API built toward the AU Base 4.1.0 implementation guide, without maintaining a separate database agent per integration. Halo Connect built the first FHIR API for the Best Practice Premier medical-practice industry. The platform runs on Microsoft Azure hosted in Australia, and access is gated behind a Halo Cloud subscription using Azure API Management subscription keys and, for desktop applications, bearer JWT tokens issued from a token endpoint; there is no self-serve public API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
@@ -250,13 +365,13 @@ modified: '2026-07-24'
 name: Halo Connect
 nav: Providers
 network: true
-overview: 'Halo Connect publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including FHIR API, Registered Queries API, Sites API, and 2 more. Tagged areas include Healthcare, Australia, FHIR, HL7, and Interoperability.
+overview: 'Halo Connect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including FHIR API, Registered Queries API, Sites API, and 2 more. Tagged areas include Healthcare, Australia, FHIR, HL7, and Interoperability.
 
 
   The Halo Connect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Halo Connect''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, sandbox, and 27 more developer resources.'
+  Halo Connect''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, sandbox, and 31 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -273,22 +388,39 @@ rules:
   slug: halo-connect-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 12.1
+      score: 28.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.42
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 59.8
-    developer_ergonomics: 66.1
+    contract_quality: 61.6
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,7 +428,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 55.4
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -312,9 +444,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 56.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,21 +69,44 @@ apis:
   baseurl_source: declared
   description: The Health API from Datarails — 1 operation(s) for health.
   name: Datarails Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the health of the MCP server
+    question: Is the Datarails MCP server up and responding?
+  phrasing_ops: 1
   slug: datarails-health-api
 - baseURL: https://mcp.datarails.com/mcp
   baseurl_source: declared
   description: The Ready API from Datarails — 1 operation(s) for ready.
   name: Datarails Ready API
+  phrasing_intents:
+  - id: ready_ready_get
+    intent: Check that the Ready API is up
+    question: Is the Ready API responding?
+  phrasing_ops: 1
   slug: datarails-ready-api
 - baseURL: https://mcp.datarails.com/mcp
   baseurl_source: declared
   description: The .well Known API from Datarails — 2 operation(s) for .well known.
   name: Datarails .well Known API
+  phrasing_intents:
+  - id: protected_resource_metadata__well_known_oauth_protected_resource_get
+    intent: Get the OAuth protected resource metadata
+    question: Where is the OAuth protected resource metadata document?
+  - id: openid_configuration__well_known_openid_configuration_get
+    intent: Get the OpenID configuration
+    question: Where is the OpenID configuration document?
+  phrasing_ops: 2
   slug: datarails-well-known-api
 - baseURL: https://app.datarails.com/api/v1
   baseurl_source: declared
   description: The Oauth API from Datarails — 1 operation(s) for oauth.
   name: Datarails OAUTH API
+  phrasing_intents:
+  - id: oauth_callback_oauth_callback_get
+    intent: Handle the OAuth callback
+    question: What happens after the user logs in and comes back to my app?
+  phrasing_ops: 1
   slug: datarails-oauth-api
 artifact_total: 35
 collections:
@@ -104,13 +137,17 @@ common:
   type: Releases
   url: https://github.com/Datarails/dr-claude-code-plugins-re/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Datarails/dr-claude-code-plugins-re/blob/main/LICENSE
 - group: company
   title: ''
   type: Website
   url: https://www.datarails.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://support.datarails.com/hc/en-us/categories/10319624281500-Integrations
 - group: docs
   title: ''
   type: Documentation
@@ -258,10 +295,38 @@ common:
   title: ''
   type: Plans
   url: plans/datarails-plans.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datarails.com/integrations/
 - group: other
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/datarails_stock/
+- group: other
+  href: https://artifacts.apis.io/datarails/privacy/datarails-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datarails-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datarails/compliance/datarails-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datarails-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/datarails/ai-preferences/datarails-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datarails-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datarails/data-license/datarails-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datarails-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/datarails/dr-claude-code-plugins-re
 created: '2026-08-01'
 description: 'Datarails is an Excel-native financial planning and analysis (FP&A) platform for the office of the CFO, marketed as FinanceOS. It consolidates data from ERP, CRM, HRIS, billing and operational systems into a single finance data model, then lets finance teams budget, forecast, consolidate, report and build dashboards while continuing to work in Excel through the Datarails Flex add-in. Its API surface is deliberately narrow and unusually agent-first: the primary programmatic interface is a hosted Model Context Protocol server at mcp.datarails.com, secured with OAuth 2.1 and PKCE, exposing roughly two dozen read-only tools for discovering data models, profiling fields, running filtered queries and asynchronous aggregations, and extracting validated financials into Excel. Datarails also ships a first-party Claude Code plugin carrying nineteen published Agent Skills, plus connectors for ChatGPT, Microsoft 365 Copilot and Lovable. The only documented conventional REST operation is
   the Data Gateway Service file-upload endpoint used to push CSV and Excel files into a Filebox.'
@@ -283,18 +348,18 @@ modified: '2026-10-06'
 name: Datarails
 nav: Providers
 network: true
-overview: 'Datarails publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Ready API, .well Known API, and 2 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Accounting.
+overview: 'Datarails publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Ready API, .well Known API, and 2 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Accounting.
 
 
   The Datarails catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 33 more developer resources.'
+  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 40 more developer resources.'
 plans:
 - name: Datarails Plans
   plan_count: 3
   slug: datarails-plans
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Datarails Rate Limits
@@ -319,26 +384,42 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 15.1
+      score: 24.7
+      weight: 0.15
+    - against: base
+      contribution: -0.59
+      facet: open_source
+      score: 48.3
+      weight: 0.1
+    base: 54.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.04
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -0.4
   facets:
-    access_clarity: 85.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 39.1
-    developer_ergonomics: 61.9
+    contract_quality: 44.8
+    developer_ergonomics: 60.5
     discoverability: 75.0
-    operational_transparency: 55.3
+    operational_transparency: 52.4
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 56.8
+    score: 48.3
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,12 +432,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

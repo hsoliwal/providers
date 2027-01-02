@@ -21,30 +21,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 276
   human_in_the_loop: 14
@@ -2040,6 +2050,48 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/snowflake-warehouse-lifecycle-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/snowflake/terms/snowflake-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snowflake-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snowflake/privacy/snowflake-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snowflake-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/snowflake/deprecation/snowflake-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/snowflake-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snowflake/compliance/snowflake-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snowflake-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/snowflake/eligibility/snowflake-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snowflake-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/snowflake/data-license/snowflake-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snowflake-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snowflakedb/snowflake-cursor-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snowflakedb/ArcticInference
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snowflakedb/observe-otel-genai-python
 created: '2025-06-05'
 description: Snowflake is a cloud-based data platform delivering data warehousing, data lakes, data engineering, data science and data application development as a single managed service across AWS, Azure and Google Cloud. Its developer surface is a 47-document OpenAPI corpus over /api/v2 covering databases, schemas, tables, Iceberg and dynamic tables, warehouses, tasks, pipes, streams, roles and grants, plus a SQL API for arbitrary statements and a Cortex family for AI inference, semantic analytics and retrieval. Snowflake also serves a SCIM 2.0 identity endpoint, an Apache Iceberg REST Catalog, and an account-hosted Model Context Protocol server that exposes Cortex tools to agents under Snowflake RBAC.
 examples:
@@ -5732,13 +5784,13 @@ modified: '2026-09-03'
 name: Snowflake
 nav: Providers
 network: true
-overview: 'Snowflake publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifact Repository API, Cortex Embed API, Network Rule API, and 46 more. Tagged areas include Snowflake, Data, Data Warehouse, Data Lakehouse, and Cloud Data Platform.
+overview: 'Snowflake publishes 84 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Artifact Repository API, Cortex Embed API, Network Rule API, and 46 more. Tagged areas include Snowflake, Data, Data Warehouse, Data Lakehouse, and Cloud Data Platform.
 
 
   The Snowflake catalog on APIs.io includes 1 event-driven AsyncAPI specification, 38 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Snowflake''s developer surface includes authentication, sandbox, changelog, CLI, documentation, API reference, getting-started guide, and 75 more developer resources.'
+  Snowflake''s developer surface includes authentication, sandbox, changelog, CLI, documentation, API reference, getting-started guide, and 84 more developer resources.'
 plans:
 - name: Snowflake Plans Pricing
   plan_count: 4
@@ -5791,33 +5843,50 @@ scopes:
   summary_line: 5 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 81.1
+  composite: 81.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 72.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.88
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 53
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 72.6
-    developer_ergonomics: 80.4
-    discoverability: 57.5
-    operational_transparency: 60.5
+    contract_quality: 70.1
+    developer_ergonomics: 80.8
+    discoverability: 68.3
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.2
+  previous_composite: 81.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 89.4
+      callable: 2.1
       derived: 0
       marker_coverage: 0.0
       total: 47
@@ -5828,9 +5897,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Golem Cloud Agentic Access
+  name: Golem Agentic Access
   operation_count: 33
   slug: golem-cloud-agentic-access
   summary_line: 33 operations · 19 acting
@@ -143,12 +153,16 @@ common:
   title: ''
   type: Blog
   url: https://www.golem.cloud/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/golemcloud/skills
 created: '2026-06-20'
 description: Golem is an open-source durable computing platform for building agents and distributed applications that never lose state. You deploy WebAssembly components and invoke durable serverless workers through a REST API; the runtime transparently persists every worker's execution so it survives crashes, restarts, and redeploys. Golem ships as open source you self-host and as the managed Golem Cloud hosted service.
 finops:
 - has_sources: true
   method: generated
-  name: Golem Cloud Finops
+  name: Golem Finops
   primary_unit: ''
   service_category: Compute
   slug: golem-cloud-finops
@@ -159,21 +173,21 @@ modified: '2026-06-20'
 name: Golem
 nav: Providers
 network: true
-overview: 'Golem publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including ApiDefinition API, Component API, Plugin API, and 1 more. Tagged areas include Durable Computing, Serverless, WebAssembly, Workers, and Agents.
+overview: 'Golem publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including ApiDefinition API, Component API, Plugin API, and 1 more. Tagged areas include Durable Computing, Serverless, WebAssembly, Workers, and Agents.
 
 
   The Golem catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Golem''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Golem''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Golem Cloud Plans Pricing
+- name: Golem Plans Pricing
   plan_count: 4
   slug: golem-cloud-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 4
-  name: Golem Cloud Rate Limits
+  name: Golem Rate Limits
   slug: golem-cloud-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +204,24 @@ rules:
   slug: golem-cloud-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.8
@@ -198,15 +229,15 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 52.8
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.3
+    operational_transparency: 11.9
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -229,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/golem-cloud/golem-cloud-2026-06-20T181950.png
 security:
 - kind: authentication
-  name: Golem Cloud Authentication
+  name: Golem Authentication
   slug: golem-cloud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Golem Cloud Domain Security
+  name: Golem Domain Security
   slug: golem-cloud-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: golem-cloud

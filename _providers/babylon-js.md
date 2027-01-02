@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: The core Babylon.js engine and scene graph. Provides the Engine and Scene abstractions, cameras, lights, meshes, materials, textures, animation, post-processing, particle systems, physics integration,
@@ -169,109 +179,123 @@ common:
   type: TypeDoc
   url: https://doc.babylonjs.com/typedoc/modules/BABYLON
 - group: build
-  title: ''
+  title: '@babylonjs/core'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/core
 - group: build
-  title: ''
+  title: '@babylonjs/gui'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/gui
 - group: build
-  title: ''
+  title: '@babylonjs/loaders'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/loaders
 - group: build
-  title: ''
+  title: '@babylonjs/materials'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/materials
 - group: build
-  title: ''
+  title: '@babylonjs/post-processes'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/post-processes
 - group: build
-  title: ''
+  title: '@babylonjs/procedural-textures'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/procedural-textures
 - group: build
-  title: ''
+  title: '@babylonjs/serializers'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/serializers
 - group: build
-  title: ''
+  title: '@babylonjs/inspector'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/inspector
 - group: build
-  title: ''
+  title: '@babylonjs/node-editor'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/node-editor
 - group: build
-  title: ''
+  title: babylonjs (UMD)
   type: SDKs
   url: https://www.npmjs.com/package/babylonjs
 - group: build
-  title: ''
+  title: '@babylonjs/react-native'
   type: SDKs
   url: https://www.npmjs.com/package/@babylonjs/react-native
 - group: start
-  title: ''
+  title: Playground
   type: Sandbox
   url: https://playground.babylonjs.com/
 - group: start
-  title: ''
+  title: Sandbox
   type: Sandbox
   url: https://sandbox.babylonjs.com/
 - group: start
-  title: ''
+  title: Node Material Editor
   type: Sandbox
   url: https://nme.babylonjs.com/
 - group: start
-  title: ''
+  title: Node Geometry Editor
   type: Sandbox
   url: https://nge.babylonjs.com/
 - group: start
-  title: ''
+  title: Node Particle Editor
   type: Sandbox
   url: https://npe.babylonjs.com/
 - group: start
-  title: ''
+  title: GUI Editor
   type: Sandbox
   url: https://gui.babylonjs.com/
 - group: other
-  title: ''
+  title: Snippet Server
   type: API
   url: https://snippet.babylonjs.com/
 - group: build
-  title: ''
+  title: Spector.js
   type: Tools
   url: https://spector.babylonjs.com/
 - group: build
-  title: ''
+  title: Babylon.js Editor
   type: Tools
   url: https://editor.babylonjs.com/
 - group: build
-  title: ''
+  title: Babylon Native
   type: Tools
   url: https://github.com/BabylonJS/BabylonNative
 - group: build
-  title: ''
+  title: Babylon React Native
   type: Tools
   url: https://github.com/BabylonJS/BabylonReactNative
 - group: build
-  title: ''
+  title: Babylon Toolkit (Unity / Unreal)
   type: Tools
   url: https://github.com/BabylonJS/BabylonToolkit
 - group: build
-  title: ''
+  title: DCC Exporters (3ds Max / Maya / Blender)
   type: Tools
   url: https://github.com/BabylonJS/Exporters
-- group: docs
+- group: build
   title: ''
+  type: Integrations
+  url: https://doc.babylonjs.com/communityExtensions
+- group: docs
+  title: Physics (Havok, Ammo.js, Cannon.js, Oimo.js, Recast)
   type: Documentation
   url: https://doc.babylonjs.com/features/featuresDeepDive/physics
 - group: docs
-  title: ''
+  title: WebXR
   type: Documentation
   url: https://doc.babylonjs.com/features/featuresDeepDive/webXR
+- group: commercial
+  href: https://artifacts.apis.io/babylon-js/terms/babylon-js-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/babylon-js-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/babylon-js/data-license/babylon-js-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/babylon-js-data-license.yml
 created: '2026-05-25'
 description: Babylon.js is an Apache-2.0 licensed, TypeScript-first open-source 3D engine and rendering framework sponsored by Microsoft and developed in the public BabylonJS GitHub organization. It targets WebGL, WebGPU, and WebXR in the browser, and DirectX, Metal, Vulkan, OpenGL, and OpenGL ES natively through Babylon Native — including a Babylon React Native binding for mobile. The framework ships as a family of scoped npm packages (`@babylonjs/core`, `gui`, `loaders`, `materials`, `inspector`, `serializers`, `post-processes`, `procedural-textures`, `node-editor`) plus a rich tooling surface — the Playground IDE, Sandbox asset viewer, Inspector, Spector.js, the Node Material / Geometry / Particle / Render-Graph editors, a community Editor, the Babylon Toolkit (Unity / Unreal exporters), and DCC exporters for 3ds Max, Maya, and Blender — all backed by the public Snippet API at `snippet.babylonjs.com` that powers shareable Playground and node-editor assets.
 features:
@@ -306,35 +330,55 @@ network: true
 overview: 'Babylon.js is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, Game Engine, Rendering, WebGL, and WebGPU.
 
 
-  Babylon.js'' developer surface includes developer portal, documentation, getting-started guide, changelog, release notes, engineering blog, YouTube channel, and 37 more developer resources.'
-random_paper: 1
+  Babylon.js'' developer surface includes developer portal, documentation, getting-started guide, changelog, release notes, engineering blog, YouTube channel, and 40 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 15.2
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    - against: base
+      contribution: 4.64
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 18.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.16
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 15.2
+    developer_ergonomics: 48.8
+    discoverability: 69.6
+    operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 65.0
+  previous_composite: 21.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -343,9 +387,9 @@ score:
 screenshot: https://apis.io/screenshots/babylon-js/babylon-js-2026-06-20T172915.png
 security:
 - kind: domain-security
-  name: Babylon Js Domain Security
+  name: Babylon.js Domain Security
   slug: babylon-js-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: babylon-js
 tags:
 - 3D

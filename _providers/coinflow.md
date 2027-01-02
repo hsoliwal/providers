@@ -15,38 +15,48 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 116
+- acting_count: 118
   human_in_the_loop: 3
   name: Coinflow Agentic Access
-  operation_count: 180
+  operation_count: 186
   slug: coinflow-agentic-access
-  summary_line: 180 operations · 116 acting · 3 human-in-the-loop
-api_count: 2
+  summary_line: 186 operations · 118 acting · 3 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.coinflow.cash/api
   baseurl_source: declared
@@ -123,7 +133,12 @@ apis:
   description: The Card Tokenization API from Coinflow — 4 operation(s) for card tokenization.
   name: Coinflow Card Tokenization API
   slug: coinflow-card-tokenization-api
-artifact_total: 39
+- baseURL: https://api.coinflow.cash/api
+  baseurl_source: declared
+  description: The API Reference API from Coinflow, for api reference.
+  name: Coinflow API Reference API
+  slug: coinflow-api-reference-api
+artifact_total: 40
 asyncapis:
 - description: ''
   name: Coinflow Webhooks
@@ -174,7 +189,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/coinflow/capabilities/coinflow-capability-edges.yml
-  title: ''
+  title: Coinflow Business Capability Map
   type: CapabilityMap
   url: capabilities/coinflow-capability-edges.yml
 - group: company
@@ -229,11 +244,6 @@ common:
   title: ''
   type: Compliance
   url: https://docs.coinflow.cash/guides/product-overview/key-concepts
-- group: docs
-  href: https://artifacts.apis.io/coinflow/openapi/_original/coinflow-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/coinflow-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/coinflow/llms/coinflow-llms.txt
   title: ''
@@ -344,6 +354,21 @@ common:
   title: ''
   type: Authentication
   url: authentication/coinflow-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinflow/terms/coinflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinflow/privacy/coinflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinflow/eligibility/coinflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinflow-eligibility.yml
 created: '2026-07-17'
 description: Coinflow is a stablecoin-native payments platform (backed by Pantera Capital) that lets software companies and marketplaces accept card, ACH, and crypto/USDC payments and send instant payouts across Solana, EVM, and Stellar rails. Its API covers checkout / pay-ins, PCI-compliant tokenized card-on-file, subscriptions, marketplace sub-merchant onboarding with KYC/KYB, refunds, withdrawals and merchant payouts, and HMAC-signed webhooks. Coinflow ships pre-built UI SDKs for React, React Native, Swift, Android, and Flutter, plus a sandbox environment with published test cards and 3DS triggers.
 image: https://coinflow.cash/coinflow-og-image.jpg
@@ -352,14 +377,14 @@ modified: '2026-07-18'
 name: Coinflow
 nav: Providers
 network: true
-overview: 'Coinflow publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Checkout API, Customers API, and 12 more. Tagged areas include Company, Cryptocurrency, Payments, Stablecoins, and USDC.
+overview: 'Coinflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Checkout API, Customers API, and 13 more. Tagged areas include Company, Cryptocurrency, Payments, Stablecoins, and USDC.
 
 
   The Coinflow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coinflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, sandbox, and 30 more developer resources.'
-random_paper: 1
+  Coinflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, sandbox, and 32 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -375,31 +400,54 @@ rules:
   slug: coinflow-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.24
+      facet: regulatory
+      mean: 19.5
+      score: 47.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.1
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 54.3
-    developer_ergonomics: 73.2
+    contract_quality: 62.3
+    developer_ergonomics: 71.5
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 55.1
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 29
+      marker_coverage: 93.8
+      total: 16
     mcp: first-party
     skills: derived
   regulatory:
@@ -407,9 +455,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

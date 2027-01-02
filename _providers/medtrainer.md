@@ -18,64 +18,154 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public department lookup endpoints
   name: MedTrainer Departments API
+  phrasing_intents:
+  - id: searchDepartments
+    intent: Search departments
+    question: Which departments exist in MedTrainer?
+  - id: getDepartment
+    intent: Get a department by public ID
+    question: How do I look up a department when I only have its public ID?
+  phrasing_ops: 2
   slug: medtrainer-departments-api
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public division lookup and mutation endpoints
   name: MedTrainer Divisions API
+  phrasing_intents:
+  - id: searchDivisions
+    intent: Search divisions
+    question: Which divisions exist in MedTrainer?
+  - id: createDivision
+    intent: Create a division
+    question: How do I create a new division linked to a location?
+  - id: getDivision
+    intent: Get a division by ID
+    question: What are the details of a division when I have its ID?
+  - id: updateDivision
+    intent: Update a division
+    question: Can I rename a division or change its locations?
+  - id: patchDivision
+    intent: Partially update a division with PATCH
+    question: Is there a PATCH call that partially updates a division?
+  phrasing_ops: 5
   slug: medtrainer-divisions-api
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public location lookup and mutation endpoints
   name: MedTrainer Locations API
+  phrasing_intents:
+  - id: searchLocations
+    intent: Search clinic locations
+    question: Which MedTrainer clinics are in a given state?
+  - id: createLocation
+    intent: Create a clinic location
+    question: How do I add a new clinic location to MedTrainer?
+  - id: getLocation
+    intent: Get a clinic location
+    question: What are the details of one clinic location?
+  - id: updateLocation
+    intent: Replace a clinic location
+    question: How do I overwrite a clinic's address and phone number?
+  - id: patchLocation
+    intent: Partially update a clinic location
+    question: Can I change just a clinic's phone number without resending everything?
+  phrasing_ops: 5
   slug: medtrainer-locations-api
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public position lookup endpoints
   name: MedTrainer Positions API
+  phrasing_intents:
+  - id: searchPositions
+    intent: Search positions
+    question: Which positions are available for a given location or division?
+  - id: getPosition
+    intent: Get a position by public ID
+    question: How do I resolve a public position ID to its details?
+  phrasing_ops: 2
   slug: medtrainer-positions-api
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public practitioner category lookup endpoints
   name: MedTrainer Practitioner Categories API
+  phrasing_intents:
+  - id: searchPractitionerCategories
+    intent: Search practitioner categories
+    question: Which practitioner categories are available for practitioners?
+  - id: getPractitionerCategory
+    intent: Get a practitioner category by public ID
+    question: How do I look up a practitioner category by its public ID?
+  phrasing_ops: 2
   slug: medtrainer-practitioner-categories-api
 - baseURL: https://api.medtrainer.com
   baseurl_source: declared
   description: Public practitioner lookup, search, and mutation endpoints
   name: MedTrainer Practitioners API
+  phrasing_intents:
+  - id: createPractitioner
+    intent: Create a practitioner profile
+    question: How do I add a new practitioner to the directory?
+  - id: searchPractitioners
+    intent: Search practitioners
+    question: How do I find practitioners by name, email or location?
+  - id: getPractitioner
+    intent: Get a practitioner by public ID
+    question: How do I look up one practitioner's profile by public ID?
+  - id: updatePractitioner
+    intent: Update a practitioner profile
+    question: How do I change an existing practitioner's email or address?
+  - id: patchPractitioner
+    intent: Partially update a practitioner with PATCH
+    question: Is there a PATCH call that only changes the fields I send for a practitioner?
+  phrasing_ops: 5
   slug: medtrainer-practitioners-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/medtrainer/capabilities/medtrainer-capability-edges.yml
+  title: MedTrainer Business Capability Map
+  type: CapabilityMap
+  url: capabilities/medtrainer-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/medtrainer/security/medtrainer-vulnerability-disclosure.yml
   title: ''
@@ -142,6 +232,10 @@ common:
   title: ''
   type: Compliance
   url: conformance/medtrainer-conformance.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://medtrainer.com/products/integrations/
 - group: docs
   href: https://artifacts.apis.io/medtrainer/openapi/_original/medtrainer-public-api-openapi.json
   title: ''
@@ -238,7 +332,7 @@ description: 'MedTrainer is a healthcare workforce compliance software company t
 finops:
 - has_sources: true
   method: derived
-  name: Medtrainer Finops
+  name: MedTrainer Finops
   primary_unit: ''
   service_category: ''
   slug: medtrainer-finops
@@ -253,21 +347,21 @@ modified: '2026-09-16'
 name: MedTrainer
 nav: Providers
 network: true
-overview: 'MedTrainer publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Departments API, Divisions API, Locations API, and 3 more. Tagged areas include Company, Healthcare, Compliance, Credentialing, and LMS.
+overview: 'MedTrainer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Departments API, Divisions API, Locations API, and 3 more. Tagged areas include Company, Healthcare, Compliance, Credentialing, and LMS.
 
 
   The MedTrainer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MedTrainer''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
+  MedTrainer''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Medtrainer Plans Pricing
+- name: MedTrainer Plans Pricing
   plan_count: 3
   slug: medtrainer-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
-  name: Medtrainer Rate Limits
+  name: MedTrainer Rate Limits
   slug: medtrainer-rate-limits
 rules:
 - authorship: generated
@@ -282,30 +376,42 @@ rules:
     info: 2
     warn: 5
   slug: medtrainer-rules
-scopes:
-- name: Medtrainer Scopes
-  scope_count: 0
-  slug: medtrainer-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.5
+  band: developing
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.6
+      facet: regulatory
+      mean: 12.1
+      score: 36.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 50.2
-    developer_ergonomics: 58.9
+    contract_quality: 56.7
+    developer_ergonomics: 52.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 57.5
+    operational_transparency: 9.5
+  previous_composite: 54.6
   provenance:
     conformance: first-party
     contracts:
@@ -320,9 +426,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -330,15 +436,15 @@ score:
 screenshot: https://apis.io/screenshots/medtrainer/medtrainer-2026-09-02T150458.png
 security:
 - kind: authentication
-  name: Medtrainer Authentication
+  name: MedTrainer Authentication
   slug: medtrainer-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Medtrainer Domain Security
+  name: MedTrainer Domain Security
   slug: medtrainer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Medtrainer Vulnerability Disclosure
+  name: MedTrainer Vulnerability Disclosure
   slug: medtrainer-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

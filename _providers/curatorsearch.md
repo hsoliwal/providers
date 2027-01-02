@@ -15,39 +15,51 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://curatorsearch.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Data API from CuratorSearch — 1 operation(s) for data.
   name: CuratorSearch Data API
   slug: curatorsearch-data-api
 - baseURL: https://curatorsearch.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Jobs API from CuratorSearch — 2 operation(s) for jobs.
   name: CuratorSearch Jobs API
   slug: curatorsearch-jobs-api
@@ -55,7 +67,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/curatorsearch/capabilities/curatorsearch-capability-edges.yml
-  title: ''
+  title: CuratorSearch Business Capability Map
   type: CapabilityMap
   url: capabilities/curatorsearch-capability-edges.yml
 - group: agent
@@ -165,6 +177,11 @@ common:
   title: ''
   type: RSS
   url: https://curatorsearch.com/feed.xml
+- group: other
+  href: https://artifacts.apis.io/curatorsearch/privacy/curatorsearch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/curatorsearch-privacy-policy.yml
 created: '2026-09-19'
 description: An independent, daily-refreshed record of museum/gallery/curatorial vacancies and advertised salaries, aggregated from 400+ institutions' careers pages. Exposes a keyless REST/JSON API, an OpenAPI 3.1 contract, a hosted MCP server, llms.txt, open datasets (CC BY 4.0, with DOI), and RSS.
 image: https://curatorsearch.com/icon.png
@@ -177,21 +194,21 @@ modified: '2026-09-20'
 name: CuratorSearch
 nav: Providers
 network: true
-overview: 'CuratorSearch publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Data API and Jobs API. Tagged areas include Agent-Native, MCP, OpenAPI, Llms.txt, and Open Data.
+overview: 'CuratorSearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Data API and Jobs API. Tagged areas include Agent-Native, MCP, OpenAPI, llms.txt, and Open Data.
 
 
   The CuratorSearch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CuratorSearch''s developer surface includes documentation, support, authentication, and 21 more developer resources.'
+  CuratorSearch''s developer surface includes documentation, support, authentication, and 22 more developer resources.'
 plans:
-- name: Curatorsearch Plans Pricing
+- name: CuratorSearch Plans Pricing
   plan_count: 0
   slug: curatorsearch-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 0
-  name: Curatorsearch Rate Limits
+  name: CuratorSearch Rate Limits
   slug: curatorsearch-rate-limits
 rules:
 - authorship: generated
@@ -208,23 +225,34 @@ rules:
   slug: curatorsearch-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.3
+      score: 19.8
+      weight: 0.15
+    base: 35.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.3
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 44.2
-    developer_ergonomics: 25.6
-    discoverability: 66.7
+    contract_quality: 50.4
+    developer_ergonomics: 36.6
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 33.8
+  previous_composite: 36.1
   provenance:
     conformance: first-party
     contracts:
@@ -239,9 +267,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -250,11 +278,11 @@ score:
 screenshot: https://apis.io/screenshots/curatorsearch/curatorsearch-2026-10-11T103432.png
 security:
 - kind: authentication
-  name: Curatorsearch Authentication
+  name: CuratorSearch Authentication
   slug: curatorsearch-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Curatorsearch Domain Security
+  name: CuratorSearch Domain Security
   slug: curatorsearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -268,13 +296,13 @@ tags:
 - Agent-Native
 - MCP
 - OpenAPI
-- Llms.txt
+- llms.txt
 - Open Data
 - Job
 - Cultural Heritage
 - Museums
 - curatorial
-- salary-transparency
+- Salary Transparency
 - glam
 - museum jobs
 - Job Board

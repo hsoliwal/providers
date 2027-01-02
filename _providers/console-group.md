@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -56,9 +66,14 @@ common:
   url: lifecycle/console-group-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/console-group/changelog/console-group-changelog.yml
-  title: ''
+  title: Product updates changelog artifact
   type: ChangeLog
   url: changelog/console-group-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/console-group/integrations/_index.yml
+  title: ''
+  type: Integrations
+  url: integrations/_index.yml
 - group: design
   href: https://artifacts.apis.io/console-group/conformance/console-group-conformance.yml
   title: ''
@@ -142,6 +157,11 @@ common:
   title: ''
   type: ParentCompany
   url: https://www.reapit.com/
+- group: other
+  href: https://artifacts.apis.io/console-group/privacy/console-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/console-group-privacy-policy.yml
 created: '2026-07-26'
 description: Console Group is an Australian property management software company, founded in 1992 in Brisbane, Queensland, that built the first property management and trust accounting software released in Australia and launched its cloud platform, Console Cloud, in 2017. It serves thousands of residential and commercial property management agencies across Australia and New Zealand with trust accounting, tenancy and lease management, inspections (Console Go + Inspect), maintenance, arrears, owner and tenant portals, SMS, analytics and payments (Console Pay). The company was acquired by the United Kingdom's Reapit and its flagship product has been rebranded Reapit PM, though the business continues to trade from console.com.au. In the Australian value chain Console Group sits on the property MANAGEMENT side rather than the sales-listing side, as the system of record for the rent roll, the trust account and the tenancy, downstream of REA Group's realestate.com.au and Domain and separate from
   PEXA's conveyancing rail and from PropTrack and CoreLogic valuation data. Its API posture is honestly closed. Console Group publishes no developer portal, no API reference, no OpenAPI or Swagger document and no partner developer program on console.com.au; the full sitemap contains no /developers, /api or /docs page, and the developer., developers. and docs. subdomains do not resolve. An api.console.com.au host answers as a Kong API Gateway but returns "no Route matched with those values" on every probed path, including GraphQL. A live integration marketplace at /integrate lists more than twenty two-way third-party products, so a working private integration API demonstrably exists, but access is by commercial marketplace arrangement only and nothing about it is published. The company does run a real public status page at status.console.com.au (Hund.io, Cloud and Accounts components, published uptime and response-time metrics), though its HAL+JSON status API is credential-gated. Australia
@@ -155,26 +175,37 @@ network: true
 overview: 'Console Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Australia, New Zealand, Property Management, and PropTech.
 
 
-  Console Group''s developer surface includes changelog, pricing, support, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 13
+  Console Group''s developer surface includes changelog, pricing, support, engineering blog, signup flow, and 21 more developer resources.'
+random_paper: 37
 score:
   band: emerging
-  composite: 21.8
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 19.5
+      score: 13.1
+      weight: 0.15
+    base: 21.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.57
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 31.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,7 +214,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 21.8
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +222,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

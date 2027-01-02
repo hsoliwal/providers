@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -108,6 +118,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/northwestern-mutual-llms.txt
+- group: other
+  href: https://artifacts.apis.io/northwestern-mutual/eligibility/northwestern-mutual-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/northwestern-mutual-eligibility.yml
 coverage:
   checked: '2026-08-28'
   detail: 'Northwestern Mutual runs a large internal API estate — domain and experience APIs behind a governed gateway, harmonized with GraphQL, described only in third-party vendor case studies — but exposes none of it publicly: there is no developer.* or api.* DNS record at all, and every spec path on the corporate host (/openapi.json, /swagger.json, /api-docs, /graphql, /llms.txt) returns the site''s 404 page.'
@@ -137,7 +152,7 @@ network: true
 overview: 'Northwestern Mutual is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Life Insurance, Financial Services, Wealth Management, and Annuities.
 
 
-  Northwestern Mutual''s developer surface includes engineering blog, support, and 13 more developer resources.'
+  Northwestern Mutual''s developer surface includes engineering blog, support, and 14 more developer resources.'
 press:
 - date: ''
   title: Stocks Rise as AI Overshadows Inflation, Softening ...
@@ -157,22 +172,33 @@ press:
 random_paper: 0
 score:
   band: emerging
-  composite: 14.3
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.61
+      facet: regulatory
+      mean: 16.6
+      score: 20.7
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.37
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -180,15 +206,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.3
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

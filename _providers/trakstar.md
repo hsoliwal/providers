@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -146,7 +156,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/trakstar/capabilities/trakstar-capability-edges.yml
-  title: ''
+  title: Trakstar Business Capability Map
   type: CapabilityMap
   url: capabilities/trakstar-capability-edges.yml
 - group: agent
@@ -271,7 +281,7 @@ modified: '2026-06-13'
 name: Trakstar
 nav: Providers
 network: true
-overview: 'Trakstar publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Candidate Messages API, Candidates API, and 9 more. Tagged areas include Human Resources, Performance Management, Talent Management, Applicant Tracking, and LMS.
+overview: 'Trakstar publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Candidate Messages API, Candidates API, and 9 more. Tagged areas include Human Resources, Performance Management, Talent Management, Applicant Tracking, and LMS.
 
 
   The Trakstar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -282,7 +292,7 @@ plans:
 - name: Trakstar Plans Pricing
   plan_count: 4
   slug: trakstar-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Trakstar Rate Limits
@@ -301,23 +311,40 @@ rules:
   slug: trakstar-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 18.4
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.53
   coverage:
     artifact_dirs: 20
-    catalog_earned: 55.8
+    catalog_earned: 51.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.3
+    catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 26.3
-    contract_governance: 23.5
-    contract_quality: 59.0
-    developer_ergonomics: 23.8
+    access_clarity: 21.3
+    contract_governance: 9.8
+    contract_quality: 64.4
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.7
+    operational_transparency: 19.0
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -330,9 +357,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Paramark's production API, offered as a feature of the Advanced and Enterprise tiers. The service is live and answers anonymously at GET /healthz (HTTP 200 {"status":"ok"}) and is a FastAPI applicatio
@@ -124,6 +134,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/paramark-llms.txt
+- group: other
+  href: https://artifacts.apis.io/paramark/privacy/paramark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paramark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paramark/compliance/paramark-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paramark-compliance.yml
 created: '2026-07-17'
 description: 'Paramark is a marketing measurement and forecasting platform that helps growth and finance teams understand the true incremental impact of their marketing spend. Founded in 2022 by Pranav Piyush and Pete Belknap and backed by Greylock, Paramark combines incrementality testing, marketing mix modeling (MMM), and scenario planning in one place, augmented by human growth advisors and AI agents. Rather than relying on last-touch attribution, the platform uses statistics and machine learning to quantify each channel''s incremental contribution across search, social, TV, and out-of-home, giving marketers defensible ROI numbers to bring to their finance teams. Paramark maintains an open-source Marketing Mix Modeling workbench and forks of the major MMM libraries under its paramark-inc GitHub organization. Paramark runs a production API at api.paramark.com, but publishes no developer portal and no public contract: its FastAPI-generated OpenAPI, /docs and /redoc all answer HTTP 401 behind
   an HTTP Basic challenge, and API access is sold as a feature of the Advanced ($150k/yr) and Enterprise ($220k/yr) tiers, where MCP servers are listed as coming soon. What Paramark does publish anonymously and machine-readably is its identity layer: full OpenID Connect and OAuth 2.0 authorization server metadata at signin.paramark.com, with PKCE, device code and dynamic client registration.'
@@ -136,7 +156,7 @@ network: true
 overview: 'Paramark is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Application, Marketing, Analytics, and Measurements.
 
 
-  Paramark''s developer surface includes pricing, engineering blog, authentication, and 14 more developer resources.'
+  Paramark''s developer surface includes pricing, engineering blog, authentication, and 16 more developer resources.'
 plans:
 - name: Paramark Plans Pricing
   plan_count: 3
@@ -153,23 +173,34 @@ scopes:
   summary_line: 4 scopes · authorization_code/client_credentials/refresh_token/urn:ietf:params:oauth:grant-type:device_code
 score:
   band: thin
-  composite: 28.8
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 15.1
+      score: 26.9
+      weight: 0.15
+    base: 26.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.32
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 67.1
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 28.8
+    operational_transparency: 4.8
+  previous_composite: 28.4
   provenance:
     conformance: first-party
   regulatory:
@@ -177,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

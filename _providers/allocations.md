@@ -15,37 +15,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 77
-  human_in_the_loop: 1
+- acting_count: 75
+  human_in_the_loop: 0
   name: Allocations Agentic Access
   operation_count: 167
   slug: allocations-agentic-access
-  summary_line: 167 operations · 77 acting · 1 human-in-the-loop
+  summary_line: 167 operations · 75 acting
 api_count: 1
 apis:
 - description: Allocations API provides access to fund administration operations.
@@ -138,6 +148,7 @@ apis:
   slug: allocations-providers-api
 - baseURL: https://api.allocations.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Standard Data References to be used with other objects
   name: Allocations Static References API
   slug: allocations-static-references-api
@@ -175,7 +186,7 @@ artifact_total: 37
 common:
 - group: other
   href: https://artifacts.apis.io/allocations/capabilities/allocations-capability-edges.yml
-  title: ''
+  title: Allocations Business Capability Map
   type: CapabilityMap
   url: capabilities/allocations-capability-edges.yml
 - group: agent
@@ -301,6 +312,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.allocations.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/allocations/terms/allocations-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allocations-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allocations/privacy/allocations-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allocations-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allocations/eligibility/allocations-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allocations-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allocations/ai-preferences/allocations-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allocations-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allocations/data-license/allocations-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allocations-data-license.yml
 created: '2026-09-24'
 description: Allocations provides a cloud‑based fund administration platform that enables general partners, syndicates and emerging managers to launch and manage SPVs and private funds. The service automates legal formation, banking, compliance, investor onboarding and reporting, offering pricing plans from $9,950 for single‑SPV setups to enterprise solutions. Backed by venture capital, Allocations serves over 30,000 clients and has transacted more than $5 billion in assets across 1,800+ private funds.
 finops:
@@ -322,13 +358,13 @@ modified: '2026-09-24'
 name: Allocations
 nav: Providers
 network: true
-overview: 'Allocations publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accreditations API, Announcements API, Assets API, and 22 more. Tagged areas include Fintech, Fund Administration, Private Markets, Software-as-a-Service, and Investment Platform.
+overview: 'Allocations publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accreditations API, Announcements API, Assets API, and 22 more. Tagged areas include Fintech, Fund Administration, Private Markets, Software-as-a-Service, and Investment Platform.
 
 
   The Allocations catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Allocations'' developer surface includes signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 22 more developer resources.'
+  Allocations'' developer surface includes signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Allocations Plans Pricing
   plan_count: 6
@@ -336,7 +372,7 @@ plans:
 - name: Allocations Price Estimates
   plan_count: 0
   slug: allocations-price-estimates
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -352,23 +388,40 @@ rules:
   slug: allocations-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.6
   facets:
-    access_clarity: 57.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 58.5
-    developer_ergonomics: 25.6
-    discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 52.8
+    contract_quality: 63.7
+    developer_ergonomics: 36.6
+    discoverability: 76.8
+    operational_transparency: 19.0
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,10 +437,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

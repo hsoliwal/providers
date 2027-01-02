@@ -1,60 +1,86 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 50.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 275
+- acting_count: 331
   human_in_the_loop: 7
   name: Docusign Agentic Access
-  operation_count: 505
+  operation_count: 590
   slug: docusign-agentic-access
-  summary_line: 505 operations · 275 acting · 7 human-in-the-loop
-api_count: 8
+  summary_line: 590 operations · 331 acting · 7 human-in-the-loop
+api_count: 10
 apis:
 - description: The Docusign Web Forms API facilitates generating semantic HTML forms around everyday contracts. It enables developers to embed and prefill forms from the systems they control, creating web form confi
   name: Docusign Web Forms API
   slug: docusign-web-forms-api
-- baseURL: https://demo.docusign.net/restapi
+- baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
-  description: The Docusign Notary API enables developers to manage remote online notary tasks programmatically. It provides capabilities for sending signature requests to notary groups, managing notary on-demand se
+  description: Docusign eNotary makes the notarization process fully digital for senders, signers, and notaries. It enables a notary public to act as an in-person witness to electronic signing of documents. Check th
   name: Docusign Notary API
+  phrasing_intents:
+  - id: Notary_GetNotary
+    intent: Get my notary settings
+    question: What are my notary settings?
+  - id: Notary_PutNotary
+    intent: Update my notary information
+    question: How do I change my notary settings?
+  - id: Notary_PostNotary
+    intent: Register me as a notary
+    question: How do I register as a notary?
+  phrasing_ops: 3
   slug: docusign-notary-api
 - description: The Docusign Navigator API offers developers access to AI-extracted data from the Navigator smart agreement repository. It provides capabilities to analyze existing agreements, extract insights, and c
   name: Docusign Navigator API
@@ -330,6 +356,7 @@ apis:
   slug: docusign-chunkeduploads-api
 - baseURL: https://www.docusign.net/clickapi
   baseurl_source: declared
+  conformant_ops: 0
   description: The ClickWraps API from Docusign — 12 operation(s) for clickwraps.
   name: Docusign ClickWraps API
   phrasing_intents:
@@ -662,12 +689,6 @@ apis:
   description: Manage documents within envelopes including adding, retrieving, and deleting documents attached to envelopes.
   name: Docusign EnvelopeDocuments API
   phrasing_intents:
-  - id: EnvelopeDocuments_ListDocuments
-    intent: List envelope documents (unversioned endpoint)
-    question: Which documents are inside an envelope, with their names, types and order?
-  - id: EnvelopeDocuments_GetDocument
-    intent: Download an envelope document (unversioned endpoint)
-    question: Can I fetch a single document's content from an envelope through the simpler non-v2 endpoint?
   - id: Documents_GetDocuments
     intent: List an envelope's documents with optional sizes
     question: How do I see every document attached to an envelope along with file sizes?
@@ -683,6 +704,12 @@ apis:
   - id: Documents_PutDocument
     intent: Add or replace one document in a draft envelope
     question: Can I upload a single document into a specific slot of a draft envelope?
+  - id: EnvelopeDocuments_ListDocuments
+    intent: List envelope documents (unversioned endpoint)
+    question: Which documents are inside an envelope, with their names, types and order?
+  - id: EnvelopeDocuments_GetDocument
+    intent: Download an envelope document (unversioned endpoint)
+    question: Can I fetch a single document's content from an envelope through the simpler non-v2 endpoint?
   phrasing_ops: 7
   slug: docusign-envelopedocuments-api
 - baseURL: https://www.docusign.net/restapi
@@ -818,30 +845,30 @@ apis:
   description: Create, send, and manage envelopes. An envelope is the fundamental unit of a DocuSign transaction, containing the documents to be signed, the recipients who will sign them, and the workflow rules.
   name: Docusign Envelopes API
   phrasing_intents:
-  - id: Envelopes_CreateEnvelope
-    intent: Create an envelope from a template or documents
-    question: How do I create an envelope from a template and fill in the template roles?
-  - id: Envelopes_ListEnvelopes
-    intent: Search envelopes by date, status or text
-    question: How do I find envelopes sent in a date range using the newer envelopes endpoint?
-  - id: Envelopes_GetEnvelope
-    intent: Get an envelope's details (unversioned path)
-    question: Where can I see an envelope's sender, recipients and documents on the unversioned envelope endpoint?
-  - id: Envelopes_UpdateEnvelope
-    intent: Update an envelope's subject or message
-    question: How do I change the email subject on an envelope through the unversioned update endpoint?
   - id: Envelopes_GetEnvelopes
     intent: Get envelope status changes
     question: What envelopes changed status since a given date on the v2 API?
   - id: Envelopes_PostEnvelopes
     intent: Create and send an envelope (v2)
     question: How do I send documents for signature with the v2 envelopes API?
-  - id: getV2AccountsByAccountIdEnvelopesByEnvelopeId
+  - id: Envelopes_GetEnvelope
     intent: Get the status of one envelope (v2)
     question: What is the current status of a single envelope on the v2 API?
   - id: Envelopes_PutEnvelope
     intent: Send, void or purge an envelope
     question: How do I void an envelope that's still in process and give a reason?
+  - id: AuditEvents_GetAuditEvents
+    intent: Get an envelope's audit trail
+    question: Where can I see the audit history of who opened and signed an envelope?
+  - id: Pages_GetPageImages
+    intent: Get page images for an envelope document
+    question: Can I render all the pages of a document in an envelope as images?
+  - id: Pages_DeletePage
+    intent: Delete a page from an envelope document
+    question: Can I remove a single page from a document already in an envelope?
+  - id: Pages_GetPageImage
+    intent: Get one page image from an envelope
+    question: How do I display a single page of an envelope document as an image?
   phrasing_ops: 21
   slug: docusign-envelopes-api
 - baseURL: https://www.docusign.net/restapi
@@ -871,12 +898,6 @@ apis:
   description: Generate URL tokens for embedded signing, sending, and recipient views to integrate DocuSign experiences directly into your application.
   name: Docusign EnvelopeViews API
   phrasing_intents:
-  - id: EnvelopeViews_CreateRecipientView
-    intent: Get an embedded signing URL for a recipient
-    question: How do I let a recipient sign inside my own app using the unversioned views endpoint?
-  - id: EnvelopeViews_CreateSenderView
-    intent: Get an embedded sender URL (unversioned)
-    question: Can I let a sender edit a draft envelope inside my app through the unversioned sender view?
   - id: Views_PostEnvelopeCorrectView
     intent: Get a URL to correct an envelope
     question: How do I embed the envelope correction screen in my app?
@@ -895,6 +916,12 @@ apis:
   - id: Views_PostEnvelopeRecipientSharedView
     intent: Get a shared recipient view URL
     question: How can a user view an envelope shared with them through an embedded shared view?
+  - id: Views_PostAccountConsoleView
+    intent: Get a URL to the account console
+    question: How do I embed the full web console for an account in my app?
+  - id: EnvelopeViews_CreateRecipientView
+    intent: Get an embedded signing URL for a recipient
+    question: How do I let a recipient sign inside my own app using the unversioned views endpoint?
   phrasing_ops: 9
   slug: docusign-envelopeviews-api
 - baseURL: https://rooms.docusign.com/restapi
@@ -1270,6 +1297,7 @@ apis:
   slug: docusign-requestlogs-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Resources resource provides a method which retrieves the base resources that are available.
   name: Docusign Resources API
   phrasing_intents:
@@ -1373,6 +1401,7 @@ apis:
   slug: docusign-sellerdecisiontypes-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Service Information API from Docusign — 1 operation(s) for service information.
   name: Docusign Service Information API
   phrasing_intents:
@@ -1850,10 +1879,10 @@ apis:
   - id: Users_DeleteUsers
     intent: Close several user records in an account
     question: Can I close several user accounts at once so they can't use the account anymore?
-  - id: User_GetUser
+  - id: Users_GetUser
     intent: Get one user's details
     question: How can I look up a specific user's profile and last login date?
-  - id: User_PutUser
+  - id: Users_UpdateUser
     intent: Update a user's profile information
     question: Can I change a user's name, job title or permission profile through the API?
   phrasing_ops: 22
@@ -1966,72 +1995,308 @@ apis:
   baseurl_source: declared
   description: In certain countries, stamps are used to certify documents. This resource provides methods to manage stamps available in your account. To use these endpoints, your account must have Managed Stamps ena
   name: Docusign Account Signatures API
+  phrasing_intents:
+  - id: AccountSignatures_GetAccountSignatures
+    intent: List account stamps
+    question: What stamps are available in my account?
+  - id: AccountSignatures_PutAccountSignature
+    intent: Update account stamps in bulk
+    question: How do I add several account stamps in one request?
+  - id: AccountSignatures_PostAccountSignatures
+    intent: Add account stamps
+    question: How do I add a new signature stamp to an account?
+  - id: AccountSignatures_GetAccountSignature
+    intent: Get an account stamp
+    question: What are the details of one stamp in my account?
+  - id: AccountSignatures_PutAccountSignatureById
+    intent: Update an account stamp
+    question: How do I change the name or font of an existing account stamp?
+  - id: AccountSignatures_DeleteAccountSignature
+    intent: Delete an account stamp
+    question: How do I remove a stamp I no longer use?
+  - id: AccountSignatures_GetAccountSignatureImage
+    intent: Get an account stamp image
+    question: How do I download the image of a stamp?
+  - id: AccountSignatures_PutAccountSignatureImage
+    intent: Set a signature image, initials or stamp
+    question: How do I upload a company stamp to use as my signature?
+  phrasing_ops: 9
   slug: docusign-accountsignatures-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: A user authorization is created to share access between users on the same account. One user can be given access to sign, manage, or send on behalf of another. These endpoints allow you to create, dele
   name: Docusign Authorizations API
+  phrasing_intents:
+  - id: UserAuthorization_CreateUserAuthorization
+    intent: Give one user signing access to another's account
+    question: Can one user send envelopes on behalf of another user?
+  - id: UserAuthorization_GetUserAuthorization
+    intent: Look up one user authorization
+    question: What permissions does a specific user authorization grant?
+  - id: UserAuthorization_UpdateUserAuthorization
+    intent: Change a user authorization's start or end date
+    question: Can I end a user authorization early?
+  - id: UserAuthorization_DeleteUserAuthorization
+    intent: Delete one user authorization
+    question: How do I revoke one user's access to another's account?
+  - id: UserAuthorizations_GetPrincipalUserAuthorizations
+    intent: List the authorizations I am the principal for
+    question: Which users are allowed to act on my behalf?
+  - id: UserAuthorizations_PostUserAuthorizations
+    intent: Create or update several user authorizations at once
+    question: Can I grant a new agent user access and change an existing one's end date in one request?
+  - id: UserAuthorizations_DeleteUserAuthorizations
+    intent: Delete several user authorizations at once
+    question: Can I revoke multiple user authorizations in one call?
+  - id: UserAgentAuthorizations_GetAgentUserAuthorizations
+    intent: List user authorizations I am an agent for
+    question: Which principal users can I act on behalf of?
+  phrasing_ops: 8
   slug: docusign-authorizations-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: You can configure automatic archiving of emails sent from all of your Docusign accounts. For more information, see [Email Archive Configuration](https://support.docusign.com/s/document-item?bundleId=p
   name: Docusign BCC Email Archive API
+  phrasing_intents:
+  - id: BCCEmailArchive_GetBCCEmailArchiveList
+    intent: List BCC email archive addresses
+    question: Which email addresses are set up to receive copies of Docusign-generated emails?
+  - id: BCCEmailArchive_PostBCCEmailArchive
+    intent: Add a BCC email archive address
+    question: How do I archive Docusign-generated emails by sending them to a BCC address?
+  - id: BCCEmailArchive_GetBCCEmailArchiveHistoryList
+    intent: Get a BCC email archive and its change history
+    question: What changes have been made to a BCC email archive address?
+  - id: BCCEmailArchive_DeleteBCCEmailArchive
+    intent: Remove a BCC email archive address
+    question: How do I stop archiving Docusign emails to a BCC address?
+  phrasing_ops: 4
   slug: docusign-bccemailarchive-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: You can use bulk send lists send documents to a large number of recipients on a recurring basis. You can use a bulk send list to send up to 1,000 copies at a time. After you create a bulk send list, i
   name: Docusign Bulk Send API
+  phrasing_intents:
+  - id: BulkSendV2Batch_GetBulkSendBatches
+    intent: List bulk send batches
+    question: What bulk send batches have I run recently?
+  - id: BulkSendV2Batch_GetBulkSendBatchStatus
+    intent: Get a bulk send batch's status
+    question: How many envelopes in a bulk send batch succeeded, failed or are still pending?
+  - id: BulkSendV2Batch_PutBulkSendBatchStatus
+    intent: Rename a bulk send batch
+    question: Can I rename a bulk send batch after it was created?
+  - id: BulkSendV2Batch_PutBulkSendBatchAction
+    intent: Resend, correct or void all envelopes in a bulk send
+    question: Can I resend every envelope from a bulk send in one go?
+  - id: BulkSendV2Envelopes_GetBulkSendBatchEnvelopes
+    intent: List envelopes in a bulk send batch
+    question: Which envelopes were part of a bulk send batch?
+  - id: BulkSendV2CRUD_GetBulkSendLists
+    intent: List my bulk send lists
+    question: What bulk send lists do I have saved?
+  - id: BulkSendV2CRUD_PostBulkSendList
+    intent: Create a bulk send list
+    question: How do I build a list to send one envelope to up to 1,000 recipients?
+  - id: BulkSendV2CRUD_GetBulkSendList
+    intent: Get a bulk send list
+    question: What recipients and tabs does a particular bulk send list contain?
+  phrasing_ops: 12
   slug: docusign-bulksend-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: '[Document generation][webapp support page] enables you to create reusable templates with professionally formatted documents that include personalized data. For example, you can create a boilerplate em'
   name: Docusign Document Generation API
+  phrasing_intents:
+  - id: DocGenFormFields_GetEnvelopeDocGenFormFields
+    intent: List sender fields in a document generation envelope
+    question: Which sender fields are in an envelope I'm generating documents for?
+  - id: DocGenFormFields_PutEnvelopeDocGenFormFields
+    intent: Populate sender fields in a document generation envelope
+    question: How do I populate the fields in an envelope before sending it?
+  phrasing_ops: 2
   slug: docusign-documentgeneration-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: The EnvelopePublish resource provides a method for submitting existing envelopes to a webhook using an ad hoc Connect configuration. See the [Connect category](/docs/esign-rest-api/reference/connect/)
   name: Docusign Envelope Publish API
+  phrasing_intents:
+  - id: HistoricalEnvelopePublish_PostHistoricalEnvelopePublishTransaction
+    intent: Republish historical envelopes to a webhook
+    question: How do I push envelopes that were already sent to a webhook address in Docusign?
+  phrasing_ops: 1
   slug: docusign-envelopepublish-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: The EnvelopeShares API from Docusign — 3 operation(s) for envelopeshares.
   name: Docusign Envelope Shares API
+  phrasing_intents:
+  - id: EnvelopesShares_GetEnvelopesShares
+    intent: List shares on an envelope
+    question: Who has been given access to a specific envelope?
+  - id: EnvelopesShares_PutEnvelopesShares
+    intent: Replace all shares on an envelope
+    question: How do I overwrite every share on an envelope at once?
+  - id: EnvelopesShares_PostEnvelopesShares
+    intent: Add shares to an envelope
+    question: How do I add a new recipient to an envelope?
+  - id: EnvelopesShares_DeleteEnvelopesShares
+    intent: Remove all shares from an envelope
+    question: How do I revoke every share on an envelope?
+  - id: EnvelopesShares_GetEnvelopesShare
+    intent: Get one share on an envelope
+    question: What are the details of a single share on an envelope?
+  - id: EnvelopesShares_PutEnvelopesShare
+    intent: Change a share on an envelope
+    question: How do I change the permission on one recipient share?
+  - id: EnvelopesShares_DeleteEnvelopesShare
+    intent: Remove one share from an envelope
+    question: How do I remove a single recipient share from an envelope?
+  - id: SharedEnvelopesList_GetSharedEnvelopes
+    intent: List envelopes shared with me
+    question: Which envelopes have been shared with me?
+  phrasing_ops: 8
   slug: docusign-envelopeshares-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: Envelope transfer rules enable administrators to transfer envelopes and templates from user to another. For example, you might do this when an employee leaves the company. To transfer ownership of env
   name: Docusign Envelope Transfer Rules API
+  phrasing_intents:
+  - id: EnvelopeTransferRules_GetEnvelopeTransferRules
+    intent: List envelope transfer rules
+    question: Which envelope transfer rules are set up on my account?
+  - id: EnvelopeTransferRules_PutEnvelopeTransferRules
+    intent: Enable or disable several envelope transfer rules
+    question: How do I turn on a batch of envelope transfer rules at once?
+  - id: EnvelopeTransferRules_PostEnvelopeTransferRules
+    intent: Create an envelope transfer rule
+    question: How do I automatically move envelopes to a folder when they're sent?
+  - id: EnvelopeTransferRules_PutEnvelopeTransferRule
+    intent: Enable or disable one envelope transfer rule
+    question: How do I turn a single envelope transfer rule on or off?
+  - id: EnvelopeTransferRules_DeleteEnvelopeTransferRules
+    intent: Delete an envelope transfer rule
+    question: How do I remove an envelope transfer rule I no longer need?
+  phrasing_ops: 5
   slug: docusign-envelopetransferrules-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: Describes the workflow for an envelope or template. These methods enable you to use the [scheduled sending](/docs/esign-rest-api/esign101/concepts/recipients/scheduled-sending/) and [delayed routing](
   name: Docusign Envelope Workflow Definition API
+  phrasing_intents:
+  - id: EnvelopeWorkflowDefinitionV2_GetEnvelopeWorkflowDefinition
+    intent: Get an envelope's workflow definition
+    question: What workflow steps does a draft envelope have?
+  - id: EnvelopeWorkflowDefinitionV2_PutEnvelopeWorkflowDefinition
+    intent: Update an envelope's workflow
+    question: How do I add scheduled sending to a draft envelope?
+  - id: EnvelopeWorkflowDefinitionV2_DeleteEnvelopeWorkflowDefinition
+    intent: Delete an envelope's workflow
+    question: How do I remove the workflow from a draft envelope?
+  - id: EnvelopeWorkflowScheduledSending_GetEnvelopeScheduledSendingDefinition
+    intent: Get an envelope's scheduled sending rules
+    question: When is a sent envelope scheduled to be sent?
+  - id: EnvelopeWorkflowScheduledSending_PutEnvelopeScheduledSendingDefinition
+    intent: Update an envelope's scheduled sending rules
+    question: How do I schedule a draft envelope to be sent later?
+  - id: EnvelopeWorkflowScheduledSending_DeleteEnvelopeScheduledSendingDefinition
+    intent: Delete an envelope's scheduled sending rules
+    question: How do I cancel the scheduled send on an envelope?
+  - id: EnvelopeWorkflowStep_PostEnvelopeWorkflowStepDefinition
+    intent: Add a step to an envelope's workflow
+    question: How do I add a delayed routing step to a draft envelope?
+  - id: EnvelopeWorkflowStep_GetEnvelopeWorkflowStepDefinition
+    intent: Get an envelope workflow step
+    question: What are the settings of one step in an envelope's workflow?
+  phrasing_ops: 26
   slug: docusign-envelopeworkflowdefinition-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: 'The FavoriteTemplates resource enables you to get, add, and remove favorite templates. ### Related topics - [Common API Tasks: Working With Favorite Templates](https://www.docusign.com/blog/developers'
   name: Docusign Favorite Templates API
+  phrasing_intents:
+  - id: FavoriteTemplates_GetFavoriteTemplates
+    intent: List favorite templates for an account
+    question: Which templates have I marked as favorites?
+  - id: FavoriteTemplates_PutFavoriteTemplate
+    intent: Favorite one or more templates
+    question: How do I mark templates as favorites?
+  - id: FavoriteTemplates_UnFavoriteTemplate
+    intent: Remove favorite templates
+    question: How do I stop favoriting a template?
+  phrasing_ops: 3
   slug: docusign-favoritetemplates-api
-- baseURL: https://www.docusign.net/restapi
-  baseurl_source: declared
-  description: Docusign eNotary makes the notarization process fully digital for senders, signers, and notaries. It enables a notary public to act as an in-person witness to electronic signing of documents. Check th
-  name: Docusign Notary API
-  slug: docusign-notary-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: Creating, updating, and deleting notary jurisdiction objects.
   name: Docusign Notary Jurisdiction API
+  phrasing_intents:
+  - id: NotaryJurisdictions_GetNotaryJurisdictions
+    intent: List the jurisdictions a notary is registered in
+    question: Which states is my notary commission registered in?
+  - id: NotaryJurisdictions_PostNotaryJurisdictions
+    intent: Register a new notary jurisdiction
+    question: How do I add a new state to my notary commission?
+  - id: NotaryJurisdictions_GetNotaryJurisdiction
+    intent: Get one notary jurisdiction
+    question: What county and commission ID are on record for a specific jurisdiction?
+  - id: NotaryJurisdictions_PutNotaryJurisdiction
+    intent: Update a notary jurisdiction
+    question: How do I change the county on an existing notary jurisdiction?
+  - id: NotaryJurisdictions_DeleteNotaryJurisdiction
+    intent: Remove a notary jurisdiction
+    question: How do I remove a state from my notary commission?
+  phrasing_ops: 5
   slug: docusign-notaryjurisdiction-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
+  conformant_ops: 1
   description: The Services resource provides a method that allow you to retrieve the available service versions.
   name: Docusign Services API
+  phrasing_intents:
+  - id: ServiceInformation_GetServiceInformation
+    intent: List available REST API versions
+    question: Which REST API versions does DocuSign support?
+  phrasing_ops: 1
   slug: docusign-services-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: This resource has been deprecated.
   name: Docusign Tabs Blob API
+  phrasing_intents:
+  - id: TabsBlob_GetTabsBlob
+    intent: Get tab data for an envelope
+    question: Can I fetch the tab data for an envelope?
+  - id: TabsBlob_PutTabsBlob
+    intent: Replace tab data for an envelope
+    question: How do I replace the tab data on an envelope?
+  phrasing_ops: 2
   slug: docusign-tabsblob-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The billing API from Docusign, for billing.
+  name: Docusign Billing API
+  slug: docusign-billing-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The connect API from Docusign, for connect.
+  name: Docusign Connect API
+  slug: docusign-connect-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The diagnostics API from Docusign, for diagnostics.
+  name: Docusign Diagnostics API
+  slug: docusign-diagnostics-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The trustServiceProviders API from Docusign, for trustserviceproviders.
+  name: Docusign Trust Service Providers API
+  slug: docusign-trustserviceproviders-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The uncategorized API from Docusign, for uncategorized.
+  name: Docusign Uncategorized API
+  slug: docusign-uncategorized-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: The Billing resource provides methods that allow you to manage the billing plans,associated with an account.
@@ -2346,7 +2611,7 @@ arazzos:
 - description: Check an envelope's status and void it only if signing has not yet completed.
   name: DocuSign Void Envelope If Not Completed
   slug: docusign-void-envelope-if-not-completed-workflow
-artifact_total: 470
+artifact_total: 569
 asyncapis:
 - description: DocuSign Connect is a webhook notification service that sends real-time updates about envelope and recipient events to your application. Connect pushes notifications to your listener endpoint when env
   name: DocuSign Connect Webhooks
@@ -2749,6 +3014,114 @@ collections:
   name: DocuSign Admin AccountBrands Workspaces API
   slug: open-docusign-workspaces-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/docusign/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/docusign/rate-limits/docusign-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/docusign-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/json-ld/docusign-esignature-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/docusign-esignature-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/docusign/vocabulary/docusign-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/docusign-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/data-model/docusign-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/docusign-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/docusign/sandbox/docusign-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/docusign-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/errors/docusign-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/docusign-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/conformance/docusign-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/docusign-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/overlays/docusign-accountbrands-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/docusign-accountbrands-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/docusign/llms/docusign-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/docusign-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/docusign/well-known/docusign-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/docusign-developers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/docusign/well-known/docusign-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/docusign-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/hosts/docusign-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/docusign-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/docusign/integrations/docusign-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/docusign-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/vendors/docusign-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/docusign-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/docusign/packages/docusign-packages.yml
+  title: ''
+  type: Packages
+  url: packages/docusign-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.docusign.com/trust
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.docusign.com/
 - group: commercial
   href: https://artifacts.apis.io/docusign/finops/docusign-finops.yml
   title: ''
@@ -2769,7 +3142,7 @@ common:
   url: https://www.docusign.com/
 - group: other
   href: https://artifacts.apis.io/docusign/capabilities/docusign-capability-edges.yml
-  title: ''
+  title: Docusign Business Capability Map
   type: CapabilityMap
   url: capabilities/docusign-capability-edges.yml
 - group: agent
@@ -2798,92 +3171,92 @@ common:
   url: https://www.postman.com/kinlaneapi/docusign/overview
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-bulk-send-from-template-workflow.yml
-  title: ''
+  title: DocuSign Bulk Send From Template
   type: Arazzo
   url: arazzo/docusign-bulk-send-from-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-correct-recipient-email-and-resend-workflow.yml
-  title: ''
+  title: DocuSign Correct Recipient Email and Resend
   type: Arazzo
   url: arazzo/docusign-correct-recipient-email-and-resend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-create-template-and-send-envelope-workflow.yml
-  title: ''
+  title: DocuSign Create Template and Send Envelope
   type: Arazzo
   url: arazzo/docusign-create-template-and-send-envelope-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-download-completed-documents-workflow.yml
-  title: ''
+  title: DocuSign Download Completed Documents
   type: Arazzo
   url: arazzo/docusign-download-completed-documents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-draft-envelope-add-recipients-and-send-workflow.yml
-  title: ''
+  title: DocuSign Build a Draft Envelope and Send
   type: Arazzo
   url: arazzo/docusign-draft-envelope-add-recipients-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-draft-envelope-sender-view-workflow.yml
-  title: ''
+  title: DocuSign Draft Envelope Sender View
   type: Arazzo
   url: arazzo/docusign-draft-envelope-sender-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-embedded-signing-view-workflow.yml
-  title: ''
+  title: DocuSign Embedded Signing View
   type: Arazzo
   url: arazzo/docusign-embedded-signing-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-find-template-and-send-workflow.yml
-  title: ''
+  title: DocuSign Find Template and Send
   type: Arazzo
   url: arazzo/docusign-find-template-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-inspect-recipient-tabs-workflow.yml
-  title: ''
+  title: DocuSign Inspect Recipient Tabs
   type: Arazzo
   url: arazzo/docusign-inspect-recipient-tabs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-list-sent-envelopes-and-check-status-workflow.yml
-  title: ''
+  title: DocuSign List Sent Envelopes and Check Status
   type: Arazzo
   url: arazzo/docusign-list-sent-envelopes-and-check-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-multi-signer-routing-order-workflow.yml
-  title: ''
+  title: DocuSign Multi-Signer Sequential Routing
   type: Arazzo
   url: arazzo/docusign-multi-signer-routing-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-prefill-text-tabs-and-send-workflow.yml
-  title: ''
+  title: DocuSign Prefill Text Tabs and Send
   type: Arazzo
   url: arazzo/docusign-prefill-text-tabs-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-resend-envelope-to-pending-recipients-workflow.yml
-  title: ''
+  title: DocuSign Resend Envelope to Pending Recipients
   type: Arazzo
   url: arazzo/docusign-resend-envelope-to-pending-recipients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-envelope-and-track-status-workflow.yml
-  title: ''
+  title: DocuSign Send Envelope and Track Status
   type: Arazzo
   url: arazzo/docusign-send-envelope-and-track-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-envelope-with-custom-fields-workflow.yml
-  title: ''
+  title: DocuSign Send Envelope With Custom Fields
   type: Arazzo
   url: arazzo/docusign-send-envelope-with-custom-fields-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-from-template-and-poll-workflow.yml
-  title: ''
+  title: DocuSign Send From Template and Poll
   type: Arazzo
   url: arazzo/docusign-send-from-template-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-update-template-recipients-workflow.yml
-  title: ''
+  title: DocuSign Update Template Recipients
   type: Arazzo
   url: arazzo/docusign-update-template-recipients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-void-envelope-if-not-completed-workflow.yml
-  title: ''
+  title: DocuSign Void Envelope If Not Completed
   type: Arazzo
   url: arazzo/docusign-void-envelope-if-not-completed-workflow.yml
 - group: company
@@ -2990,12 +3363,53 @@ common:
   title: ''
   type: SDKs
   url: https://developers.docusign.com/docs/sdks/
-- group: agent
+- group: other
   title: ''
+  type: UseCases
+  url: https://www.docusign.com/use-cases
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.docusign.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/docusign/mcp-agent-foundry-procurement-python
+- group: commercial
+  href: https://artifacts.apis.io/docusign/terms/docusign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docusign-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/privacy/docusign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docusign-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/eligibility/docusign-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docusign-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docusign/ai-preferences/docusign-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docusign-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docusign/data-license/docusign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docusign-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docusign/docusign-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docusign/docusign-antigravity-plugin
 created: '2024-06-07T00:00:00.000Z'
-description: DocuSign helps organizations connect and automate how they prepare, sign, act on, and manage agreements. As part of the DocuSign Agreement Cloud, DocuSign offers eSignature, the world's.
+description: DocuSign provides electronic signature and agreement cloud services that enable organizations to automate and manage the entire agreement lifecycle. Its platform offers APIs for eSignature, Notary, CLM, and various workflow and AI-powered features, allowing developers to embed signing, document generation, and contract management into applications.
 examples:
 - key_count: 5
   name: Docusign Esignature Agent Example
@@ -3159,15 +3573,141 @@ finops:
 - has_sources: true
   method: derived
   name: Docusign Finops
-  primary_unit: user
+  primary_unit: account
   service_category: ''
   slug: docusign-finops
   template: false
 image: https://www.docusign.com/sites/default/files/docusign_logo.png
 json_schemas:
+- name: accountBillingPlanResponse
+  property_count: 7
+  slug: docusign-account-billing-plan-response
+- name: accountIdentityVerificationResponse
+  property_count: 1
+  slug: docusign-account-identity-verification-response
+- name: accountSeals
+  property_count: 1
+  slug: docusign-account-seals
+- name: accountSignatureDefinition
+  property_count: 17
+  slug: docusign-account-signature-definition
+- name: accountSignature
+  property_count: 32
+  slug: docusign-account-signature
+- name: accountSignaturesInformation
+  property_count: 1
+  slug: docusign-account-signatures-information
+- name: apiRequestLogsResult
+  property_count: 1
+  slug: docusign-api-request-logs-result
+- name: bccEmailArchiveHistoryList
+  property_count: 7
+  slug: docusign-bcc-email-archive-history-list
+- name: bccEmailArchiveList
+  property_count: 7
+  slug: docusign-bcc-email-archive-list
+- name: bccEmailArchive
+  property_count: 10
+  slug: docusign-bcc-email-archive
+- name: billingPlanInformation
+  property_count: 16
+  slug: docusign-billing-plan-information
+- name: billingPlanUpdateResponse
+  property_count: 8
+  slug: docusign-billing-plan-update-response
+- name: bulkSendBatchActionRequest
+  property_count: 3
+  slug: docusign-bulk-send-batch-action-request
+- name: bulkSendBatchStatus
+  property_count: 18
+  slug: docusign-bulk-send-batch-status
+- name: bulkSendBatchSummaries
+  property_count: 12
+  slug: docusign-bulk-send-batch-summaries
+- name: bulkSendResponse
+  property_count: 8
+  slug: docusign-bulk-send-response
+- name: bulkSendTestResponse
+  property_count: 3
+  slug: docusign-bulk-send-test-response
+- name: CancelResponse
+  property_count: 2
+  slug: docusign-cancel-response
+- name: connectConfigResults
+  property_count: 2
+  slug: docusign-connect-config-results
+- name: connectCustomConfiguration
+  property_count: 47
+  slug: docusign-connect-custom-configuration
+- name: connectFailureFilter
+  property_count: 2
+  slug: docusign-connect-failure-filter
+- name: connectHistoricalEnvelopeRepublish
+  property_count: 2
+  slug: docusign-connect-historical-envelope-republish
+- name: connectLog
+  property_count: 18
+  slug: docusign-connect-log
+- name: connectLogs
+  property_count: 4
+  slug: docusign-connect-logs
+- name: creditCardInformation
+  property_count: 6
+  slug: docusign-credit-card-information
+- name: delayedRouting
+  property_count: 3
+  slug: docusign-delayed-routing
+- name: DeployResponse
+  property_count: 4
+  slug: docusign-deploy-response
+- name: Diagnostics_APIRequestLog_DeleteRequestLogs_Response_200
+  property_count: 0
+  slug: docusign-diagnostics-apirequest-log-delete-request-logs-response-200
+- name: diagnosticsSettingsInformation
+  property_count: 3
+  slug: docusign-diagnostics-settings-information
+- name: docGenFormFieldRequest
+  property_count: 1
+  slug: docusign-doc-gen-form-field-request
+- name: docGenFormFieldResponse
+  property_count: 2
+  slug: docusign-doc-gen-form-field-response
+- name: DomainsResponse
+  property_count: 1
+  slug: docusign-domains-response
+- name: downgradePlanUpdateResponse
+  property_count: 13
+  slug: docusign-downgrade-plan-update-response
+- name: envelopePublishTransaction
+  property_count: 13
+  slug: docusign-envelope-publish-transaction
 - name: DocuSign Envelope Schema
   property_count: 1
   slug: docusign-envelope
+- name: envelopeTransferRuleInformation
+  property_count: 7
+  slug: docusign-envelope-transfer-rule-information
+- name: envelopeTransferRuleRequest
+  property_count: 10
+  slug: docusign-envelope-transfer-rule-request
+- name: envelopeTransferRule
+  property_count: 10
+  slug: docusign-envelope-transfer-rule
+- name: envelopesInformation
+  property_count: 12
+  slug: docusign-envelopes-information
+- name: envelopesSharePermissionRequest
+  property_count: 2
+  slug: docusign-envelopes-share-permission-request
+- name: envelopesShareResponse
+  property_count: 9
+  slug: docusign-envelopes-share-response
+- name: envelopesSharesRequest
+  property_count: 1
+  slug: docusign-envelopes-shares-request
+- name: envelopesSharesResponse
+  property_count: 1
+  slug: docusign-envelopes-shares-response
 - name: Agent
   property_count: 5
   slug: docusign-esignature-agent
@@ -3309,6 +3849,147 @@ json_schemas:
 - name: Witness
   property_count: 5
   slug: docusign-esignature-witness
+- name: externalFolder
+  property_count: 10
+  slug: docusign-external-folder
+- name: favoriteTemplatesInfo
+  property_count: 3
+  slug: docusign-favorite-templates-info
+- name: FormGroupForCreate
+  property_count: 1
+  slug: docusign-form-group-for-create
+- name: FormGroupForUpdate
+  property_count: 1
+  slug: docusign-form-group-for-update
+- name: FormGroupFormList
+  property_count: 7
+  slug: docusign-form-group-form-list
+- name: FormGroupFormToAssign
+  property_count: 2
+  slug: docusign-form-group-form-to-assign
+- name: FormGroup
+  property_count: 4
+  slug: docusign-form-group
+- name: FormGroupSummaryList
+  property_count: 7
+  slug: docusign-form-group-summary-list
+- name: FormLibrarySummaryList
+  property_count: 7
+  slug: docusign-form-library-summary-list
+- name: FormSummaryList
+  property_count: 7
+  slug: docusign-form-summary-list
+- name: GetConfigurationInstancesResponse
+  property_count: 3
+  slug: docusign-get-configuration-instances-response
+- name: GlobalPropertyTypes
+  property_count: 1
+  slug: docusign-global-property-types
+- name: GlobalTaskStatuses
+  property_count: 1
+  slug: docusign-global-task-statuses
+- name: groupUsersResponse
+  property_count: 7
+  slug: docusign-group-users-response
+- name: IdentityProvidersResponse
+  property_count: 1
+  slug: docusign-identity-providers-response
+- name: integratedUserInfoList
+  property_count: 8
+  slug: docusign-integrated-user-info-list
+- name: NewOrUpdatedWorkflowDefinitionResponse
+  property_count: 4
+  slug: docusign-new-or-updated-workflow-definition-response
+- name: notaryJurisdictionList
+  property_count: 7
+  slug: docusign-notary-jurisdiction-list
+- name: notaryJurisdiction
+  property_count: 7
+  slug: docusign-notary-jurisdiction
+- name: notaryResult
+  property_count: 2
+  slug: docusign-notary-result
+- name: notary
+  property_count: 4
+  slug: docusign-notary
+- name: OrganizationExportRequest
+  property_count: 3
+  slug: docusign-organization-export-request
+- name: OrganizationExportResponse
+  property_count: 16
+  slug: docusign-organization-export-response
+- name: OrganizationExportsResponse
+  property_count: 1
+  slug: docusign-organization-exports-response
+- name: purchasedEnvelopesInformation
+  property_count: 9
+  slug: docusign-purchased-envelopes-information
+- name: resourceInformation
+  property_count: 1
+  slug: docusign-resource-information
+- name: RoomTemplatesSummaryList
+  property_count: 7
+  slug: docusign-room-templates-summary-list
+- name: scheduledSending
+  property_count: 4
+  slug: docusign-scheduled-sending
+- name: serviceInformation
+  property_count: 6
+  slug: docusign-service-information
+- name: tabMetadataList
+  property_count: 1
+  slug: docusign-tab-metadata-list
+- name: tabMetadata
+  property_count: 48
+  slug: docusign-tab-metadata
+- name: userAuthorizationCreateRequest
+  property_count: 6
+  slug: docusign-user-authorization-create-request
+- name: userAuthorization
+  property_count: 12
+  slug: docusign-user-authorization
+- name: userAuthorizationUpdateRequest
+  property_count: 2
+  slug: docusign-user-authorization-update-request
+- name: userAuthorizationsDeleteResponse
+  property_count: 1
+  slug: docusign-user-authorizations-delete-response
+- name: userAuthorizationsRequest
+  property_count: 1
+  slug: docusign-user-authorizations-request
+- name: userAuthorizations
+  property_count: 7
+  slug: docusign-user-authorizations
+- name: userInfoList
+  property_count: 1
+  slug: docusign-user-info-list
+- name: userProfile
+  property_count: 12
+  slug: docusign-user-profile
+- name: usersResponse
+  property_count: 7
+  slug: docusign-users-response
+- name: WorkflowDefinitionList
+  property_count: 2
+  slug: docusign-workflow-definition-list
+- name: WorkflowDefinitionWithId
+  property_count: 12
+  slug: docusign-workflow-definition-with-id
+- name: WorkflowDeleteResponse
+  property_count: 2
+  slug: docusign-workflow-delete-response
+- name: WorkflowInstance
+  property_count: 11
+  slug: docusign-workflow-instance
+- name: workflow
+  property_count: 5
+  slug: docusign-workflow
+- name: WorkflowStepHistory
+  property_count: 11
+  slug: docusign-workflow-step-history
+- name: workflowStep
+  property_count: 9
+  slug: docusign-workflow-step
 json_structures:
 - name: Docusign Esignature Agent Structure
   property_count: 5
@@ -3469,16 +4150,16 @@ modified: '2026-05-19'
 name: Docusign
 nav: Providers
 network: true
-overview: 'Docusign publishes 147 API contracts indexed on the [APIs.io](https://apis.io/) network, including Notary API, AccountBrands API, AccountConsumerDisclosures API, and 144 more. Tagged areas include E-Signature, DocuSign, Agreements, Contracts, and Digital Transaction Management.
+overview: 'Docusign publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 151 APIs, including Notary API, AccountBrands API, AccountConsumerDisclosures API, and 148 more. Tagged areas include E-Signature, DocuSign, Agreements, Contracts, and Digital Transaction Management.
 
 
-  The Docusign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Docusign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Docusign''s developer surface includes pricing, authentication, developer portal, support, Stack Overflow tag, FAQ, YouTube channel, and 48 more developer resources.'
+  Docusign''s developer surface includes sandbox, documentation, pricing, authentication, developer portal, support, Stack Overflow tag, and 79 more developer resources.'
 plans:
 - name: Docusign Plans Pricing
-  plan_count: 6
+  plan_count: 10
   slug: docusign-plans-pricing
 - name: Docusign Price Estimates
   plan_count: 0
@@ -3513,6 +4194,18 @@ rules:
     warn: 4
   slug: docusign-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Docusign API Rules
+  rule_count: 71
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 4
+    warn: 22
+  slug: docusign-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3531,43 +4224,69 @@ scopes:
   summary_line: 13 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 71.4
+  composite: 79.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.96
+      facet: regulatory
+      mean: 15.1
+      score: 41.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 70.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.69
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 70.9
+    artifact_dirs: 50
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.1
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.4
   facets:
-    access_clarity: 78.9
-    contract_governance: 13.6
-    contract_quality: 69.5
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 72.8
     developer_ergonomics: 75.0
-    discoverability: 61.7
-    operational_transparency: 55.3
+    discoverability: 89.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 79.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 259
+      marker_coverage: 12.9
+      total: 147
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -3582,6 +4301,18 @@ security:
   name: Docusign Domain Security
   slug: docusign-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: docusign-connect-configure
+  slug: docusign-connect-configure
+- name: docusign-create-and-configure-template
+  slug: docusign-create-and-configure-template
+- name: docusign-create-and-retrieve-account
+  slug: docusign-create-and-retrieve-account
+- name: docusign-create-and-send-envelope
+  slug: docusign-create-and-send-envelope
+- name: docusign-payments-process
+  slug: docusign-payments-process
 slug: docusign
 tags:
 - E-Signature

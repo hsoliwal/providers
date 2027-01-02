@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.0
-  scored_at: '2026-11-06'
+  score: 65.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Kannkidas De Agentic Access
+  name: Kann KI das? Sponsoring Agent Agentic Access
   operation_count: 9
   slug: kannkidas-de-agentic-access
   summary_line: 9 operations · 3 acting
@@ -74,11 +84,13 @@ apis:
   slug: kannkidas-de-oauth-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Search API from Kann KI das? Sponsoring Agent — 3 operation(s) for search.
   name: Kann KI das? Sponsoring Agent Search API
   slug: kannkidas-de-search-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Slots API from Kann KI das? Sponsoring Agent — 1 operation(s) for slots.
   name: Kann KI das? Sponsoring Agent Slots API
   slug: kannkidas-de-slots-api
@@ -86,7 +98,7 @@ artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/kannkidas-de/capabilities/kannkidas-de-capability-edges.yml
-  title: ''
+  title: Kann KI das? Sponsoring Agent Business Capability Map
   type: CapabilityMap
   url: capabilities/kannkidas-de-capability-edges.yml
 - group: agent
@@ -181,12 +193,12 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/kannkidas-de/skills/kannkidas-de-buy-sponsorship.md
-  title: ''
+  title: buy-sponsorship (provider-published)
   type: AgentSkill
   url: skills/kannkidas-de-buy-sponsorship.md
 - group: agent
   href: https://artifacts.apis.io/kannkidas-de/skills/kannkidas-de-find-software.md
-  title: ''
+  title: find-software (provider-published)
   type: AgentSkill
   url: skills/kannkidas-de-find-software.md
 - group: design
@@ -249,7 +261,7 @@ common:
   type: Pricing
   url: https://kannkidas.de/sponsoring/
 - group: commercial
-  title: ''
+  title: pricing.md (machine-readable)
   type: Pricing
   url: https://kannkidas.de/pricing.md
 - group: commercial
@@ -276,29 +288,48 @@ common:
   title: ''
   type: Sitemap
   url: https://kannkidas.de/sitemap-index.xml
+- group: commercial
+  href: https://artifacts.apis.io/kannkidas-de/terms/kannkidas-de-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kannkidas-de-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kannkidas-de/privacy/kannkidas-de-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kannkidas-de-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kannkidas-de/eligibility/kannkidas-de-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kannkidas-de-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://kannkidas.de/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'Kann KI das? is an independent German-language publisher of build-or-buy test reports that assess whether well-known business software can realistically be rebuilt with AI, and where buying remains the better decision. The site is financed by ten fixed, clearly labelled sponsor placements (P01-P10, 990 EUR net for 30 days) that are sold through an agent-native commerce path: a public OpenAPI 3.1.1 contract at kannkidas.de/openapi.json (faceted product search, live slot availability, anonymous OAuth 2.0 client registration and client-credentials tokens, and a buyer-confirmed, idempotent Stripe hosted checkout), a remote Streamable HTTP MCP server with two tools, a read-only A2A agent at /api/a2a with a published agent card, RFC 8414/9728 OAuth discovery, an RFC 9727 API catalog, provider-published Agent Skills with SHA-256 digests, llms.txt and AGENTS.md, a UCP profile, DNS-AID records and a separately marked x402 v2 testnet demo endpoint. The sponsor agent operates in read-only
   mode; commercial writes require OAuth scopes and explicit buyer confirmation.'
 examples:
 - key_count: 3
-  name: Kannkidas De A2A Message Send Example
+  name: Kann KI das? Sponsoring Agent A2A Message Send Example
   slug: kannkidas-de-a2a-message-send-example
 - key_count: 3
-  name: Kannkidas De List Sponsor Slots Example
+  name: Kann KI das? Sponsoring Agent List Sponsor Slots Example
   slug: kannkidas-de-list-sponsor-slots-example
 - key_count: 3
-  name: Kannkidas De Mcp Tools List Example
+  name: Kann KI das? Sponsoring Agent Mcp Tools List Example
   slug: kannkidas-de-mcp-tools-list-example
 - key_count: 3
-  name: Kannkidas De Search Products Example
+  name: Kann KI das? Sponsoring Agent Search Products Example
   slug: kannkidas-de-search-products-example
 - key_count: 3
-  name: Kannkidas De X402 Buyer Brief 402 Example
+  name: Kann KI das? Sponsoring Agent X402 Buyer Brief 402 Example
   slug: kannkidas-de-x402-buyer-brief-402-example
 finops:
 - has_sources: true
   method: derived
-  name: Kannkidas De Finops
+  name: Kann KI das? Sponsoring Agent Finops
   primary_unit: sponsorplatz (p01 bis p10)
   service_category: ''
   slug: kannkidas-de-finops
@@ -317,21 +348,21 @@ modified: '2026-09-19'
 name: Kann KI das? Sponsoring Agent
 nav: Providers
 network: true
-overview: 'Kann KI das? Sponsoring Agent publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Kann KI Das? API, OAuth API, and 4 more. Tagged areas include Company, Sponsoring, Advertising, Software Reviews, and Build vs Buy.
+overview: 'Kann KI das? Sponsoring Agent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agent API, Kann KI Das? API, OAuth API, and 4 more. Tagged areas include Company, Sponsoring, Advertising, Software Reviews, and Build vs Buy.
 
 
   The Kann KI das? Sponsoring Agent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kann KI das? Sponsoring Agent''s developer surface includes authentication, documentation, getting-started guide, API reference, sandbox, pricing, engineering blog, and 35 more developer resources.'
+  Kann KI das? Sponsoring Agent''s developer surface includes authentication, documentation, getting-started guide, API reference, sandbox, pricing, engineering blog, and 39 more developer resources.'
 plans:
-- name: Kannkidas De Plans Pricing
+- name: Kann KI das? Sponsoring Agent Plans Pricing
   plan_count: 1
   slug: kannkidas-de-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 0
-  name: Kannkidas De Rate Limits
+  name: Kann KI das? Sponsoring Agent Rate Limits
   slug: kannkidas-de-rate-limits
 rules:
 - authorship: generated
@@ -347,26 +378,43 @@ rules:
     warn: 1
   slug: kannkidas-de-rules
 scopes:
-- name: Kannkidas De Scopes
+- name: Kann KI das? Sponsoring Agent Scopes
   scope_count: 2
   slug: kannkidas-de-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.9
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 19.5
+      score: 26.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.39
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 57.9
     catalog_earned_first_party: 8.0
     catalog_gap: 57.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 55.9
-    developer_ergonomics: 40.5
+    contract_quality: 63.1
+    developer_ergonomics: 65.1
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -377,7 +425,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 51.6
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,23 +441,23 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kannkidas-de/kannkidas-de-2026-10-11T110049.png
 security:
 - kind: authentication
-  name: Kannkidas De Authentication
+  name: Kann KI das? Sponsoring Agent Authentication
   slug: kannkidas-de-authentication
   summary_line: none/http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Kannkidas De Domain Security
+  name: Kann KI das? Sponsoring Agent Domain Security
   slug: kannkidas-de-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 2
 skills:
 - name: buy-sponsorship

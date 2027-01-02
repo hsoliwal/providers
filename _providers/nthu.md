@@ -11,37 +11,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Nthu Agentic Access
+  name: National Tsing Hua University Agentic Access
   operation_count: 27
   slug: nthu-agentic-access
   summary_line: 27 operations · 2 acting
@@ -58,8 +68,8 @@ apis:
 - description: 'NTHU Library''s discovery service on Ex Libris Primo VE. Notable for what it reveals rather than what it offers: its sign-in link declares authenticationProfile=NTHU_SAML and auth=SAML, which is the on'
   name: NTHU Library Discovery (Primo VE tenant)
   slug: nthu-library-discovery
-- baseURL: https://api.nthusa.tw
-  baseurl_source: declared
+- baseURL: https://oauth.ccxp.nthu.edu.tw/v1.1
+  baseurl_source: contract
   description: Authorization-code flow against NTHU Academic Information System accounts.
   name: National Tsing Hua University O Auth API
   slug: nthu-oauth-api
@@ -133,59 +143,59 @@ common:
   type: Website
   url: https://www.nthu.edu.tw/
 - group: company
-  title: ''
+  title: English site
   type: Website
   url: https://nthu-en.site.nthu.edu.tw/
 - group: docs
-  title: ''
+  title: NTHU Academic Information System OAuth interface manual
   type: Documentation
   url: https://oauth.ccxp.nthu.edu.tw/v1.1/doc/
 - group: docs
-  title: ''
+  title: NTHU Data API interactive reference
   type: APIReference
   url: https://api.nthusa.tw/docs
 - group: commercial
-  title: ''
+  title: NTHU Academic Information System OAuth Service Management Regulations
   type: TermsOfService
   url: https://law.site.nthu.edu.tw/p/406-1326-197509,r6923.php
 - group: other
-  title: ''
+  title: NTHU Academic Information System OAuth 2.0 service
   type: IdentityFederation
   url: https://oauth.ccxp.nthu.edu.tw/
 - group: other
-  title: ''
+  title: NTHU Research Portal (Ex Libris Esploro tenant)
   type: ResearchRepository
   url: https://scholars.nthu.edu.tw/esploro/
 - group: build
-  title: ''
+  title: NTHU Library discovery (Ex Libris Primo VE tenant, vid 886UST_NTHU)
   type: LibraryCatalog
   url: https://nthu.primo.exlibrisgroup.com/discovery/search?vid=886UST_NTHU
 - group: learn
-  title: ''
+  title: NTHU Curriculum Division
   type: CourseCatalog
   url: https://curricul.site.nthu.edu.tw/
 - group: other
-  title: ''
+  title: NTHU generative AI ethics statement for course syllabi
   type: AIPolicy
   url: https://curricul.site.nthu.edu.tw/p/404-1208-248357.php?Lang=zh-tw
 - group: other
-  title: ''
+  title: Guidelines for AI collaboration, co-learning and literacy in higher education (PDF)
   type: AIPolicy
   url: https://ctld.site.nthu.edu.tw/p/450-1217-253458,c0.php?Lang=zh-tw
 - group: operate
-  title: ''
+  title: NTHU Computer and Communication Center
   type: Support
   url: https://ccc.site.nthu.edu.tw/
 - group: operate
-  title: ''
+  title: NTHU Network Systems Division — CCXP portal login integration notes
   type: Support
   url: https://net.nthu.edu.tw/netsys/service:portal:login_from_ccxp
 - group: build
-  title: ''
+  title: NTHU Student Association
   type: GitHub
   url: https://github.com/NTHU-SA
 - group: build
-  title: ''
+  title: NTHUMods student developer organisation
   type: GitHub
   url: https://github.com/nthumodifications
 - group: company
@@ -193,7 +203,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/national-tsing-hua-university/
 - group: commercial
-  title: ''
+  title: MIT (NTHU Data API, NTHU-SA)
   type: License
   url: https://github.com/NTHU-SA/NTHU-Data-API/blob/main/LICENSE
 - group: auth
@@ -218,7 +228,7 @@ common:
   url: conformance/nthu-conformance.yml
 - group: other
   href: https://artifacts.apis.io/nthu/capabilities/nthu-capability-edges.yml
-  title: ''
+  title: National Tsing Hua University Business Capability Map
   type: CapabilityMap
   url: capabilities/nthu-capability-edges.yml
 - group: agent
@@ -251,20 +261,35 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/nthu/eligibility/nthu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nthu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nthu/ai-preferences/nthu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nthu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nthu/data-license/nthu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nthu-data-license.yml
 created: '2026-06-03'
 description: 'National Tsing Hua University (NTHU) is a national public research university in Hsinchu, Taiwan, founded in Beijing in 1911 and re-established in Taiwan in 1956. It has no central developer portal, no API catalog and no institution-wide API program, and this profile is deliberately small because the honest footprint is small. It does, however, hold something most of this cohort does not: one genuinely institution-operated, institution-governed API. NTHU''s Computer and Communication Center runs an OAuth 2.0 authorization and identity service at oauth.ccxp.nthu.edu.tw, fronting the Academic Information System (CCXP), documented by the university in its own interface manual, governed by a regulation passed by the Computer and Communication Committee in December 2020, and carrying a published scheduled repeal date of 2027-07-31. It is not self-service — a request needs a unit head''s signature, Computer and Communication Center review, and sign-off from every unit that owns a
   requested data field — but it is NTHU''s own engineering on NTHU''s own host. Everything else programmable that carries NTHU''s name is operated by someone else. The widely cited NTHU Data API, a live FastAPI service with an OpenAPI 3.1.0 description and 22 keyless public paths over campus announcements, buses, courses, departments, dining, energy, library spaces, locations and newsletters, is built and hosted by the NTHU Student Association on nthusa.tw, not by the university on nthu.edu.tw. The research portal at scholars.nthu.edu.tw is an Ex Libris Esploro tenant, and the library discovery service is an Ex Libris Primo VE tenant shared through the University System of Taiwan consortium. Those are real institutional facts and they are recorded as tenant relationships, but they are not NTHU''s contracts and are not scored as such.'
 examples:
 - key_count: 4
-  name: Nthu Getbusroutedata Example
+  name: National Tsing Hua University Getbusroutedata Example
   slug: nthu-getBusRouteData-example
 - key_count: 4
-  name: Nthu Searchcoursesbycondition_Request Example
+  name: National Tsing Hua University Searchcoursesbycondition_Request Example
   slug: nthu-searchCoursesByCondition_request-example
 finops:
 - has_sources: true
   method: generated
-  name: Nthu Finops
+  name: National Tsing Hua University Finops
   primary_unit: ''
   service_category: Education
   slug: nthu-finops
@@ -317,19 +342,19 @@ json_schemas:
   property_count: 5
   slug: nthu-token-response
 json_structures:
-- name: Nthu Bus Structure
+- name: National Tsing Hua University Bus Structure
   property_count: 4
   slug: nthu-bus-structure
-- name: Nthu Course Structure
+- name: National Tsing Hua University Course Structure
   property_count: 7
   slug: nthu-course-structure
-- name: Nthu Energy Structure
+- name: National Tsing Hua University Energy Structure
   property_count: 5
   slug: nthu-energy-structure
-- name: Nthu Library Space Structure
+- name: National Tsing Hua University Library Space Structure
   property_count: 5
   slug: nthu-library-space-structure
-- name: Nthu Location Structure
+- name: National Tsing Hua University Location Structure
   property_count: 3
   slug: nthu-location-structure
 jsonld:
@@ -342,21 +367,21 @@ modified: '2026-09-16'
 name: National Tsing Hua University
 nav: Providers
 network: true
-overview: 'National Tsing Hua University publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including NTHU Data API, O Auth API, and 2 more. Tagged areas include Education, Higher Education, University, Taiwan, and Public Research University.
+overview: 'National Tsing Hua University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including NTHU Data API, O Auth API, and 2 more. Tagged areas include Education, Higher Education, University, Taiwan, and Public Research University.
 
 
   The National Tsing Hua University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  National Tsing Hua University''s developer surface includes documentation, API reference, support, GitHub presence, authentication, and 30 more developer resources.'
+  National Tsing Hua University''s developer surface includes documentation, API reference, support, GitHub presence, authentication, and 33 more developer resources.'
 plans:
-- name: Nthu Plans Pricing
+- name: National Tsing Hua University Plans Pricing
   plan_count: 2
   slug: nthu-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Nthu Rate Limits
+  name: National Tsing Hua University Rate Limits
   slug: nthu-rate-limits
 rules:
 - authorship: derived
@@ -382,28 +407,50 @@ rules:
     warn: 2
   slug: nthu-rules
 scopes:
-- name: Nthu Scopes
+- name: National Tsing Hua University Scopes
   scope_count: 6
   slug: nthu-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.0
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 18.4
+      score: 24.3
+      weight: 0.15
+    - against: base
+      contribution: -1.07
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.82
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 55.5
-    developer_ergonomics: 28.6
+    contract_quality: 61.4
+    developer_ergonomics: 27.9
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -411,7 +458,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 35.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  open_source:
+    applies: true
+    score: 25.0
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -426,9 +482,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -436,11 +492,11 @@ score:
 screenshot: https://apis.io/screenshots/nthu/nthu-2026-06-20T190502.png
 security:
 - kind: authentication
-  name: Nthu Authentication
+  name: National Tsing Hua University Authentication
   slug: nthu-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Nthu Domain Security
+  name: National Tsing Hua University Domain Security
   slug: nthu-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: nthu

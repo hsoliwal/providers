@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Nops Agentic Access
+  name: nOps Agentic Access
   operation_count: 12
   slug: nops-agentic-access
   summary_line: 12 operations · 4 acting · 1 human-in-the-loop
@@ -90,7 +100,7 @@ common:
   url: finops/nops-finops.yml
 - group: other
   href: https://artifacts.apis.io/nops/capabilities/nops-capability-edges.yml
-  title: ''
+  title: nOps Business Capability Map
   type: CapabilityMap
   url: capabilities/nops-capability-edges.yml
 - group: company
@@ -121,46 +131,54 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/nops
 - group: company
-  title: ''
+  title: Technical Blogs & Tutorials | nOps
   type: Blog
   url: https://www.nops.io/blog/
 - group: learn
-  title: ''
+  title: Webcasts and Podcasts | Live & On-Demand | nOps
   type: Webinars
   url: https://www.nops.io/webinars-and-workshops/
 - group: other
-  title: ''
+  title: nCast | nOps
   type: Resources
   url: https://www.nops.io/ncast/
 - group: docs
-  title: ''
+  title: Welcome to the nOps Docs | nOps docs
   type: Documentation
   url: https://help.nops.io/docs/introduction/platform-introduction
 - group: docs
-  title: ''
+  title: nOps Customer Service SLAs | nOps docs
   type: Documentation
   url: https://help.nops.io/docs/support/customer-service-sla
 - group: operate
-  title: ''
+  title: Open a support case with nOps | nOps docs
   type: Support
   url: https://help.nops.io/docs/support/open-support-case
+- group: build
+  title: Integrations Overview | nOps docs
+  type: Integrations
+  url: https://help.nops.io/docs/agents-integrations/integrations
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nops-io/clara-mcp
 created: '2026-01-02'
 description: nOps is an AI-powered cloud cost visibility and optimization platform that helps organizations reduce their AWS spending by 50% or more through autonomous management and automation. The platform provides 100% visibility into cloud costs across AWS, GCP, Azure, Kubernetes, GenAI, and SaaS applications, enabling teams to allocate and track spending by customer, product, cost center, or any other dimension even without complete tagging.
 examples:
 - key_count: 3
-  name: Nops Nops Map Migration Product Example
+  name: nOps Nops Map Migration Product Example
   slug: nops-nops-map-migration-product-example
 - key_count: 5
-  name: Nops Nops Map Migration Project Example
+  name: nOps Nops Map Migration Project Example
   slug: nops-nops-map-migration-project-example
 - key_count: 4
-  name: Nops Nops Map Migration Resource Example
+  name: nOps Nops Map Migration Resource Example
   slug: nops-nops-map-migration-resource-example
 - key_count: 4
-  name: Nops Nops Scheduler Create Request Example
+  name: nOps Nops Scheduler Create Request Example
   slug: nops-nops-scheduler-create-request-example
 - key_count: 5
-  name: Nops Nops Scheduler Example
+  name: nOps Nops Scheduler Example
   slug: nops-nops-scheduler-example
 features:
 - description: AI-powered autonomous management that identifies and implements cost savings without manual intervention.
@@ -176,7 +194,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Nops Finops
+  name: nOps Finops
   primary_unit: request
   service_category: API
   slug: nops-finops
@@ -218,19 +236,19 @@ json_schemas:
   property_count: 7
   slug: scheduler
 json_structures:
-- name: Nops Nops Map Migration Product Structure
+- name: nOps Nops Map Migration Product Structure
   property_count: 3
   slug: nops-nops-map-migration-product-structure
-- name: Nops Nops Map Migration Project Structure
+- name: nOps Nops Map Migration Project Structure
   property_count: 5
   slug: nops-nops-map-migration-project-structure
-- name: Nops Nops Map Migration Resource Structure
+- name: nOps Nops Map Migration Resource Structure
   property_count: 4
   slug: nops-nops-map-migration-resource-structure
-- name: Nops Nops Scheduler Create Request Structure
+- name: nOps Nops Scheduler Create Request Structure
   property_count: 4
   slug: nops-nops-scheduler-create-request-structure
-- name: Nops Nops Scheduler Structure
+- name: nOps Nops Scheduler Structure
   property_count: 5
   slug: nops-nops-scheduler-structure
 jsonld:
@@ -247,21 +265,21 @@ modified: '2026-05-19'
 name: nOps
 nav: Providers
 network: true
-overview: 'nOps publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Essentials Scheduler API and MAP Migration API. Tagged areas include Costs and FinOps.
+overview: 'nOps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Essentials Scheduler API and MAP Migration API. Tagged areas include Costs and FinOps.
 
 
   The nOps catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  nOps'' developer surface includes authentication, engineering blog, documentation, support, and 12 more developer resources.'
+  nOps'' developer surface includes authentication, engineering blog, documentation, support, and 14 more developer resources.'
 plans:
-- name: Nops Plans Pricing
+- name: nOps Plans Pricing
   plan_count: 3
   slug: nops-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Nops Rate Limits
+  name: nOps Rate Limits
   slug: nops-rate-limits
 rules:
 - authorship: generated
@@ -289,7 +307,24 @@ rules:
   slug: nops-spectral-rules
 score:
   band: thin
-  composite: 30.8
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.37
   coverage:
     artifact_dirs: 21
     catalog_earned: 56.5
@@ -297,15 +332,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 61.0
-    developer_ergonomics: 28.6
+    contract_quality: 69.9
+    developer_ergonomics: 34.2
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 30.8
+    operational_transparency: 11.9
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -318,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -328,11 +363,11 @@ score:
 screenshot: https://apis.io/screenshots/nops/nops-2026-06-20T190405.png
 security:
 - kind: authentication
-  name: Nops Authentication
+  name: nOps Authentication
   slug: nops-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Nops Domain Security
+  name: nOps Domain Security
   slug: nops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nops

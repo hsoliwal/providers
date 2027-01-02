@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,6 +118,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/prenda_stock/
+- group: commercial
+  href: https://artifacts.apis.io/prenda/terms/prenda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prenda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prenda/privacy/prenda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prenda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prenda/eligibility/prenda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prenda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prenda/ai-preferences/prenda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prenda-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prenda/data-license/prenda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prenda-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: 'Prenda ships a closed, end-user microschool platform: api./developer./docs./dev./app.prenda.com all NXDOMAIN, and /openapi.json, /llms.txt and every /.well-known path 404 on all four live hosts, leaving the MIT-licensed Prenda Design System React library as the only developer-facing artifact the company publishes.'
@@ -138,35 +173,47 @@ network: true
 overview: 'Prenda is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Education Technology, Microschools, and K-12.
 
 
-  Prenda''s developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
-random_paper: 10
+  Prenda''s developer surface includes engineering blog, support, signup flow, and 18 more developer resources.'
+random_paper: 34
 score:
   band: emerging
-  composite: 13.5
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 18.4
+      score: 8.5
+      weight: 0.15
+    base: 16.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.77
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 13.5
+    developer_ergonomics: 7.0
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +224,7 @@ security:
 - kind: domain-security
   name: Prenda Domain Security
   slug: prenda-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: prenda
 tags:
 - Company

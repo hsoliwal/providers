@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -108,7 +118,7 @@ overview: 'MkDocs is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   MkDocs'' developer surface includes documentation, getting-started guide, GitHub presence, and 6 more developer resources.'
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -123,7 +133,18 @@ rules:
   slug: mkdocs-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 12.0
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 15.1
+      score: 4.6
+      weight: 0.15
+    base: 12.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.2
   coverage:
     artifact_dirs: 9
     catalog_earned: 35.3
@@ -135,19 +156,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 6.7
-    developer_ergonomics: 21.4
+    contract_quality: 7.9
+    developer_ergonomics: 20.9
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 12.0
+    operational_transparency: 4.8
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +178,7 @@ score:
 screenshot: https://apis.io/screenshots/mkdocs/mkdocs-2026-06-20T185621.png
 security:
 - kind: domain-security
-  name: Mkdocs Domain Security
+  name: MkDocs Domain Security
   slug: mkdocs-domain-security
   summary_line: TLSv1.3
 slug: mkdocs

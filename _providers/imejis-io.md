@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: false
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 57.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Imejis Io Agentic Access
+  name: imejis-io Agentic Access
   operation_count: 13
   slug: imejis-io-agentic-access
   summary_line: 13 operations · 6 acting
@@ -56,24 +66,79 @@ apis:
   baseurl_source: declared
   description: Render usage.
   name: imejis-io Analytics API
+  phrasing_intents:
+  - id: getExportJob
+    intent: Check an export job
+    question: Has my queued export finished?
+  - id: getApiUsage
+    intent: Show render usage over time
+    question: How many renders have I used this month?
+  phrasing_ops: 2
   slug: imejis-io-analytics-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Read and list designs.
   name: imejis-io Designs API
+  phrasing_intents:
+  - id: listDesigns
+    intent: List my designs
+    question: Which designs have I created?
+  - id: getDesign
+    intent: Get a design document
+    question: What does a single design document contain?
+  - id: getDesignRenderConfig
+    intent: Get a design's render config
+    question: Which render endpoint does a design use?
+  phrasing_ops: 3
   slug: imejis-io-designs-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Render API keys.
   name: imejis-io Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List render API keys
+    question: Which render API keys have I created?
+  phrasing_ops: 1
   slug: imejis-io-keys-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Turn a design into a finished image.
   name: imejis-io Render API
+  phrasing_intents:
+  - id: renderDesignGet
+    intent: Render a design via a GET URL
+    question: Can I get a PNG of a design just by opening a URL with its render code?
+  - id: renderDesignPost
+    intent: Render a design with a JSON body of overrides
+    question: Can I send many dynamic field overrides in a JSON body when rendering a design?
+  - id: bulkExport
+    intent: Render many designs to stored URLs in one call
+    question: Can I render several sizes of the same design in one request?
+  - id: getDesignRenderConfig
+    intent: Get a design's render endpoint and dynamic fields
+    question: Which dynamic fields can I override when rendering a design?
+  - id: exportDesign
+    intent: Render a design and stream the image (app session)
+    question: How do I render a design as image bytes inside an app session?
+  - id: exportDesignHosted
+    intent: Render a design and return a public URL
+    question: Can I get a public URL for a rendered design instead of the image bytes?
+  - id: exportDesignSigned
+    intent: Render a design and return an expiring signed URL
+    question: Can I get a time-limited signed link to a rendered design?
+  - id: exportDesignAsync
+    intent: Queue a background render and notify me when done
+    question: Can I queue a render in the background and get notified when it's ready?
+  phrasing_ops: 8
   slug: imejis-io-render-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/imejis-io/capabilities/imejis-io-capability-edges.yml
+  title: imejis-io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/imejis-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/imejis-io/agentic-access/imejis-io-agentic-access.yml
   title: ''
@@ -217,8 +282,40 @@ common:
   title: ''
   type: Website
   url: https://imejis.io/
+- group: commercial
+  href: https://artifacts.apis.io/imejis-io/terms/imejis-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imejis-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imejis-io/privacy/imejis-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imejis-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imejis-io/eligibility/imejis-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imejis-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/imejis-io/data-license/imejis-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imejis-io-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://imejis.io/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: 'imejis-io is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+finops:
+- has_sources: true
+  method: derived
+  name: imejis-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: imejis-io-finops
+  template: true
 image: https://www.imejis.io/og.png
 json_schemas:
 - name: ApiKey
@@ -247,21 +344,21 @@ modified: '2026-10-30'
 name: imejis-io
 nav: Providers
 network: true
-overview: 'imejis-io publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Designs API, Keys API, and 1 more. Tagged areas include Company.
+overview: 'imejis-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Designs API, Keys API, and 1 more. Tagged areas include Company.
 
 
   The imejis-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  imejis-io''s developer surface includes changelog, authentication, support, pricing, and 26 more developer resources.'
+  imejis-io''s developer surface includes changelog, authentication, support, pricing, and 32 more developer resources.'
 plans:
-- name: Imejis Io Plans Pricing
+- name: imejis-io Plans Pricing
   plan_count: 4
   slug: imejis-io-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Imejis Io Rate Limits
+  name: imejis-io Rate Limits
   slug: imejis-io-rate-limits
 rules:
 - authorship: generated
@@ -276,30 +373,48 @@ rules:
     info: 1
     warn: 2
   slug: imejis-io-rules
-scopes:
-- name: Imejis Io Scopes
-  scope_count: 0
-  slug: imejis-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.0
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 62.7
-    developer_ergonomics: 20.7
-    discoverability: 48.3
-    operational_transparency: 23.7
-  previous_composite: 48.3
+    contract_quality: 70.3
+    developer_ergonomics: 22.6
+    discoverability: 68.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,26 +430,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/imejis-io/imejis-io-2026-11-03T133704.png
 security:
 - kind: authentication
-  name: Imejis Io Authentication
+  name: imejis-io Authentication
   slug: imejis-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Imejis Io Domain Security
+  name: imejis-io Domain Security
   slug: imejis-io-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Imejis Io Vulnerability Disclosure
+  name: imejis-io Vulnerability Disclosure
   slug: imejis-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: imejis-io

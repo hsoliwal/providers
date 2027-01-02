@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the USACallerLookup website at www.usacallerlookup.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -173,33 +183,44 @@ overview: 'USACallerLookup publishes 1 API contract indexed on the [APIs.io](htt
 
   USACallerLookup''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 19 more developer resources.'
 plans:
-- name: Usacallerlookup Plans Pricing
+- name: USACallerLookup Plans Pricing
   plan_count: 0
   slug: usacallerlookup-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Usacallerlookup Rate Limits
+  name: USACallerLookup Rate Limits
   slug: usacallerlookup-rate-limits
 score:
   band: emerging
-  composite: 20.6
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.12
+      facet: regulatory
+      mean: 20.4
+      score: 12.9
+      weight: 0.15
+    base: 20.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.36
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 20.6
+    operational_transparency: 23.8
+  previous_composite: 19.3
   provenance:
     conformance: derived
     mcp: derived
@@ -209,9 +230,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +241,11 @@ score:
 screenshot: https://apis.io/screenshots/usacallerlookup/usacallerlookup-2026-10-11T131536.png
 security:
 - kind: authentication
-  name: Usacallerlookup Authentication
+  name: USACallerLookup Authentication
   slug: usacallerlookup-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Usacallerlookup Domain Security
+  name: USACallerLookup Domain Security
   slug: usacallerlookup-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

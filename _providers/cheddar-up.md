@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -101,6 +111,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cheddarup.com/privacypolicy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cheddarup.com/integrations/
 - group: agent
   href: https://artifacts.apis.io/cheddar-up/llms/cheddar-up-llms.txt
   title: ''
@@ -131,6 +145,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cheddar-up-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cheddar-up/terms/cheddar-up-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cheddar-up-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cheddar-up/privacy/cheddar-up-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cheddar-up-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cheddar-up/eligibility/cheddar-up-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cheddar-up-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cheddar-up/data-license/cheddar-up-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cheddar-up-data-license.yml
 created: '2026-07-17'
 description: Cheddar Up is an all-in-one online platform that helps groups and communities collect payments and forms in one place. Purpose-built for PTAs/PTOs, booster clubs, youth sports teams, nonprofits, schools, clubs, HOAs, churches, and other volunteer-led organizations, it lets organizers collect dues, registrations, donations, event fees, fundraisers, and group gifts without any technical setup. It combines online payments (credit card, e-check, Apple Pay, Google Pay, and Link), custom forms, waivers, sign-ups, recurring payments, itemized storefronts, automated tracking and reporting, and multi-manager team administration. For technical users, Cheddar Up exposes an embeddable JavaScript SDK (a guest-facing Checkout component instantiated via CheddarUpWidgetFactory), API keys on the Team plan, and a native webhooks integration for syncing collection and payment events to external apps.
 image: https://www.cheddarup.com/wp-content/uploads/2021/10/CUp_Logo_2c.svg
@@ -145,35 +179,47 @@ overview: 'Cheddar Up is profiled on the [APIs.io](https://apis.io/) network. Ta
   The Cheddar Up catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cheddar Up''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 13 more developer resources.'
-random_paper: 5
+  Cheddar Up''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 18 more developer resources.'
+random_paper: 29
 score:
   band: thin
-  composite: 36.4
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 19.5
+      score: 12.9
+      weight: 0.15
+    base: 37.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.16
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 55.4
-    operational_transparency: 7.9
-  previous_composite: 36.4
+    operational_transparency: 7.1
+  previous_composite: 36.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

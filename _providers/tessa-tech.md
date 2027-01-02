@@ -17,34 +17,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Tessa Tech Agentic Access
+  name: TESSA Marketing & Technology Agentic Access
   operation_count: 51
   slug: tessa-tech-agentic-access
   summary_line: 51 operations · 12 acting
@@ -98,6 +108,7 @@ apis:
   slug: tessa-tech-gemini-api
 - baseURL: https://aiagent.tessa.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from TESSA Marketing & Technology — 1 operation(s) for healthz.
   name: TESSA Marketing & Technology Healthz API
   slug: tessa-tech-healthz-api
@@ -158,11 +169,13 @@ apis:
   slug: tessa-tech-taxonomy-api
 - baseURL: https://aiagent.tessa.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The TESSA Agent Directory API from TESSA Marketing & Technology — 2 operation(s) for tessa agent directory.
   name: TESSA Marketing & Technology TESSA Agent Directory API
   slug: tessa-tech-tessa-agent-directory-api
 - baseURL: https://aiagent.tessa.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The Vectors API from TESSA Marketing & Technology — 5 operation(s) for vectors.
   name: TESSA Marketing & Technology Vectors API
   slug: tessa-tech-vectors-api
@@ -173,6 +186,7 @@ apis:
   slug: tessa-tech-verify-listing-api
 - baseURL: https://aiagent.tessa.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from TESSA Marketing & Technology — 3 operation(s) for .well known.
   name: TESSA Marketing & Technology .well Known API
   slug: tessa-tech-well-known-api
@@ -180,7 +194,7 @@ artifact_total: 37
 common:
 - group: other
   href: https://artifacts.apis.io/tessa-tech/capabilities/tessa-tech-capability-edges.yml
-  title: ''
+  title: TESSA Marketing & Technology Business Capability Map
   type: CapabilityMap
   url: capabilities/tessa-tech-capability-edges.yml
 - group: auth
@@ -243,7 +257,7 @@ common:
   type: LLMsTxt
   url: llms/tessa-tech-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://tessa.tech/llms.txt
 - group: other
@@ -332,7 +346,7 @@ common:
   type: ChangeLog
   url: changelog/tessa-tech-changelog.yml
 - group: operate
-  title: ''
+  title: Extension changelog (provider-hosted)
   type: ChangeLog
   url: https://complianceregistry.net/extensions/tessa-professional-services/v1/changelog
 - group: commercial
@@ -343,6 +357,15 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://tessa.tech/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/tessa-tech/privacy/tessa-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tessa-tech-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://tessa.tech/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'TESSA Marketing & Technology is a McLean, Virginia digital marketing and web development agency (est. 2012) selling SEO, paid search and social advertising, generative engine optimization, WordPress and custom web/app development, WCAG 2.2 AA accessibility audits, AI website search and avatars, and an AI Agent Readiness service. It publishes an unusually complete agent surface for a services firm: an A2A agent card (protocolVersion 0.3.0, nine skills) and JSON-RPC endpoint on aiagent.tessa.tech, an anonymous hosted MCP server (Streamable HTTP, ten tools with published inputSchema) advertised through an MCP server.json and a did:web document, a 28-card per-service A2A fleet, a FastAPI OpenAPI for the directory service behind it, RFC 8414/9728 OAuth discovery for a second OAuth 2.1-gated WordPress MCP server, llms.txt, a Markdown pricing twin, and an AI-welcoming robots.txt. TESSA also operates two vertical A2A registries, complianceregistry.net and marketingregistry.org.'
 image: https://tessa.tech/wp-content/uploads/2026/08/tessa-og-default-1200x630-1.png
@@ -355,21 +378,21 @@ modified: '2026-09-19'
 name: TESSA Marketing & Technology
 nav: Providers
 network: true
-overview: 'TESSA Marketing & Technology publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Admin API, Agent Card.json API, and 23 more. Tagged areas include Digital Marketing, SEO, Web Development, Accessibility, and AI Agent Readiness.
+overview: 'TESSA Marketing & Technology publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including A2a API, Admin API, Agent Card.json API, and 23 more. Tagged areas include Digital Marketing, SEO, Web Development, Accessibility, and AI Agent Readiness.
 
 
   The TESSA Marketing & Technology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TESSA Marketing & Technology''s developer surface includes engineering blog, pricing, documentation, API reference, authentication, changelog, and 30 more developer resources.'
+  TESSA Marketing & Technology''s developer surface includes engineering blog, pricing, documentation, API reference, authentication, changelog, and 32 more developer resources.'
 plans:
-- name: Tessa Tech Plans Pricing
+- name: TESSA Marketing & Technology Plans Pricing
   plan_count: 0
   slug: tessa-tech-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Tessa Tech Rate Limits
+  name: TESSA Marketing & Technology Rate Limits
   slug: tessa-tech-rate-limits
 rules:
 - authorship: generated
@@ -385,29 +408,46 @@ rules:
     warn: 2
   slug: tessa-tech-rules
 scopes:
-- name: Tessa Tech Scopes
+- name: TESSA Marketing & Technology Scopes
   scope_count: 1
   slug: tessa-tech-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 15.1
+      score: 31.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: -0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 48.3
-    developer_ergonomics: 23.2
-    discoverability: 75.8
-    operational_transparency: 15.8
-  previous_composite: 40.2
+    contract_quality: 54.8
+    developer_ergonomics: 28.5
+    discoverability: 76.7
+    operational_transparency: 14.3
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -423,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -433,13 +473,13 @@ score:
 screenshot: https://apis.io/screenshots/tessa-tech/tessa-tech-2026-10-11T130813.png
 security:
 - kind: authentication
-  name: Tessa Tech Authentication
+  name: TESSA Marketing & Technology Authentication
   slug: tessa-tech-authentication
   summary_line: none/oauth2/admin-token · 4 schemes
 - kind: domain-security
-  name: Tessa Tech Domain Security
+  name: TESSA Marketing & Technology Domain Security
   slug: tessa-tech-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Assess a website's AI agent readiness

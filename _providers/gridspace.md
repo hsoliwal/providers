@@ -16,56 +16,81 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
   name: Gridspace Agentic Access
-  operation_count: 8
+  operation_count: 3
   slug: gridspace-agentic-access
-  summary_line: 8 operations · 3 acting
+  summary_line: 3 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.goguava.ai/v1
   baseurl_source: declared
   description: Retrieve, inspect, and delete conversation data for completed calls.
   name: Gridspace Conversations API
+  phrasing_intents:
+  - id: api_delete_conversation_v1_conversations__call_id__delete
+    intent: Delete a conversation and its recordings
+    question: Can I delete a conversation along with its transcript and recordings?
+  phrasing_ops: 1
   slug: gridspace-conversations-api
 - baseURL: https://api.goguava.ai/v1
   baseurl_source: declared
   description: The Check Deprecation API from Gridspace — 1 operation(s) for check deprecation.
   name: Gridspace Check Deprecation API
+  phrasing_intents:
+  - id: check_component_deprecation_v1_check_deprecation_post
+    intent: Check whether a component version is deprecated
+    question: Is this version of a component still supported?
+  phrasing_ops: 1
   slug: gridspace-check-deprecation-api
 - baseURL: https://api.goguava.ai/v1
   baseurl_source: declared
   description: The SMS API from Gridspace — 1 operation(s) for sms.
   name: Gridspace SMS API
+  phrasing_intents:
+  - id: send_sms_v1_send_sms_post
+    intent: Send an SMS from an organization number
+    question: How do I send an SMS from one of my organization's phone numbers?
+  phrasing_ops: 1
   slug: gridspace-sms-api
 arazzos:
 - description: List recent conversations, then fetch one call's details, transcript, and recording.
@@ -97,7 +122,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gridspace/capabilities/gridspace-capability-edges.yml
-  title: ''
+  title: Gridspace Business Capability Map
   type: CapabilityMap
   url: capabilities/gridspace-capability-edges.yml
 - group: build
@@ -260,16 +285,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: design
-  href: https://artifacts.apis.io/gridspace/arazzo/gridspace-pull-call-record.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/gridspace-pull-call-record.yml
-- group: design
-  href: https://artifacts.apis.io/gridspace/arazzo/gridspace-send-and-poll-sms.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/gridspace-send-and-poll-sms.yml
 - group: commercial
   href: https://artifacts.apis.io/gridspace/plans/gridspace-plans.yml
   title: ''
@@ -291,13 +306,13 @@ modified: '2026-07-19'
 name: Gridspace
 nav: Providers
 network: true
-overview: 'Gridspace publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Conversations API, Check Deprecation API, and SMS API. Tagged areas include Company, Voice AI, Conversational AI, Voice Agents, and Speech Recognition.
+overview: 'Gridspace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Conversations API, Check Deprecation API, and SMS API. Tagged areas include Company, Voice AI, Conversational AI, Voice Agents, and Speech Recognition.
 
 
   The Gridspace catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gridspace''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 32 more developer resources.'
+  Gridspace''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 30 more developer resources.'
 plans:
 - name: Gridspace Plans
   plan_count: 5
@@ -305,7 +320,7 @@ plans:
 - name: Gridspace Price Estimates
   plan_count: 0
   slug: gridspace-price-estimates
-random_paper: 10
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -321,31 +336,48 @@ rules:
   slug: gridspace-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 20.4
+      score: 21.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.02
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
-    access_clarity: 92.1
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 51.3
-    developer_ergonomics: 81.5
+    contract_quality: 63.5
+    developer_ergonomics: 82.0
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 62.5
+    operational_transparency: 33.3
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 7
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -353,9 +385,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

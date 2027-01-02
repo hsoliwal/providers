@@ -11,33 +11,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 8
+  human_in_the_loop: 0
+  name: Benzinga Agentic Access
+  operation_count: 79
+  slug: benzinga-agentic-access
+  summary_line: 79 operations · 8 acting
 api_count: 6
 apis:
 - baseURL: https://api.benzinga.com
@@ -95,6 +112,7 @@ apis:
   slug: benzinga-calls-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Channels API from Benzinga — 1 operation(s) for channels.
   name: Benzinga Channels API
   slug: benzinga-channels-api
@@ -253,7 +271,7 @@ apis:
   description: The transcripts API from Benzinga — 2 operation(s) for transcripts.
   name: Benzinga Transcripts API
   slug: benzinga-transcripts-api
-artifact_total: 99
+artifact_total: 143
 asyncapis:
 - description: 'WebSocket API providing real-time analyst insights for specific ticker symbols. **Authentication** - Clients must provide their API token as a query parameter: ``` wss://api.benzinga.com/api/v1/analys'
   name: Benzinga Analyst Insights WebSocket Stream
@@ -276,6 +294,9 @@ asyncapis:
 - description: 'WebSocket API that allows clients to subscribe to real-time earnings call transcripts. **Authentication** - Clients must provide their API token as a query parameter: ``` wss://api.benzinga.com/api/v1'
   name: Benzinga Transcripts WebSocket API
   slug: benzinga-transcripts-stream-asyncapi
+- description: ''
+  name: Benzinga Webhooks
+  slug: benzinga-webhooks
 collections:
 - collection_type: open
   name: Analyst Reports Raw Text Analyst Insights API
@@ -404,6 +425,51 @@ collections:
   name: Analyst Reports Raw Text Analyst Insights Webhook API
   slug: open-benzinga-webhook-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/benzinga/agentic-access/benzinga-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/benzinga-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/benzinga/rules/benzinga-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/benzinga-rules.yml
+- group: design
+  href: https://artifacts.apis.io/benzinga/json-ld/benzinga-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/benzinga-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/benzinga/vocabulary/benzinga-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/benzinga-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/benzinga/asyncapi/benzinga-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/benzinga-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/a2a/benzinga-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/benzinga-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/hosts/benzinga-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/benzinga-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/benzinga/integrations/benzinga-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/benzinga-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/vendors/benzinga-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/benzinga-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -526,11 +592,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/benzinga-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/benzinga/changelog/benzinga-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/benzinga-changelog.yml
 - group: design
   href: https://artifacts.apis.io/benzinga/components/benzinga-components.yml
   title: ''
@@ -562,53 +623,219 @@ common:
   title: ''
   type: Support
   url: https://help.benzinga.com/en/
+- group: commercial
+  href: https://artifacts.apis.io/benzinga/terms/benzinga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benzinga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/privacy/benzinga-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benzinga-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/eligibility/benzinga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benzinga-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/benzinga/data-license/benzinga-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benzinga-data-license.yml
 created: '2026-07-21'
 description: Benzinga is a Detroit-based financial media and market data company (founded 2010, acquired by Beringer Capital in 2021) that licenses its newsroom and data products through a developer-first API platform at docs.benzinga.com. Products span real-time financial news (Newsfeed, Press Releases, Why Is It Moving), quantified news sentiment, a deep corporate-events Calendar (earnings, dividends, ratings, IPOs, splits, economics, FDA, M&A, government and insider trades), delayed quotes, historical OHLCV bars, fundamentals, logos, ticker trends, and earnings-call transcripts. Delivery is REST over https://api.benzinga.com with API-key auth, plus WebSocket streams, a TCP streaming service (tcp-v1.benzinga.io:11337), and a data webhook engine. OpenAPI and AsyncAPI specs are published in the public Benzinga/benzinga-docs GitHub repo. Access is licensing-led with a developer console registration flow; no public pricing page.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/benzinga.png
+json_schemas:
+- name: api.AcquisitionResponse
+  property_count: 1
+  slug: benzinga-api-acquisition-response
+- name: api.AnalystInsightsResponse
+  property_count: 1
+  slug: benzinga-api-analyst-insights-response
+- name: api.BlockTradeResponse
+  property_count: 1
+  slug: benzinga-api-block-trade-response
+- name: api.BullsSayBearsSayResponse
+  property_count: 1
+  slug: benzinga-api-bulls-say-bears-say-response
+- name: api.ConferenceResponse
+  property_count: 1
+  slug: benzinga-api-conference-response
+- name: api.DividendResponse
+  property_count: 1
+  slug: benzinga-api-dividend-response
+- name: api.EarningResponse
+  property_count: 1
+  slug: benzinga-api-earning-response
+- name: api.EconomicResponse
+  property_count: 1
+  slug: benzinga-api-economic-response
+- name: api.ErrorResponse
+  property_count: 1
+  slug: benzinga-api-error-response
+- name: api.EventsResponse
+  property_count: 1
+  slug: benzinga-api-events-response
+- name: api.FDAResponse
+  property_count: 1
+  slug: benzinga-api-fdaresponse
+- name: api.GovernmentTradeReportsResponse
+  property_count: 1
+  slug: benzinga-api-government-trade-reports-response
+- name: api.GuidanceResponse
+  property_count: 1
+  slug: benzinga-api-guidance-response
+- name: api_httpapi.Chart
+  property_count: 3
+  slug: benzinga-api-httpapi-chart
+- name: api_httpapi.tickerTrendAPIResponse
+  property_count: 2
+  slug: benzinga-api-httpapi-ticker-trend-apiresponse
+- name: api.IPOResponse
+  property_count: 1
+  slug: benzinga-api-iporesponse
+- name: api.NewsItem
+  property_count: 14
+  slug: benzinga-api-news-item
+- name: api.NewsRemovedItem
+  property_count: 2
+  slug: benzinga-api-news-removed-item
+- name: api.OfferingResponse
+  property_count: 1
+  slug: benzinga-api-offering-response
+- name: api.RatingResponse
+  property_count: 1
+  slug: benzinga-api-rating-response
+- name: api.SplitResponse
+  property_count: 1
+  slug: benzinga-api-split-response
+- name: bzhttp.Resp
+  property_count: 3
+  slug: benzinga-bzhttp-resp
+- name: domain.Calls
+  property_count: 23
+  slug: benzinga-domain-calls
+- name: domain.Summaries
+  property_count: 10
+  slug: benzinga-domain-summaries
+- name: domain.UpdateCallReq
+  property_count: 11
+  slug: benzinga-domain-update-call-req
+- name: domain.UpdateParticipantReq
+  property_count: 5
+  slug: benzinga-domain-update-participant-req
+- name: domain.UpdateSummaryReq
+  property_count: 3
+  slug: benzinga-domain-update-summary-req
+- name: domain.UpdateTranscriptSegmentsReq
+  property_count: 4
+  slug: benzinga-domain-update-transcript-segments-req
+- name: domain.UpdateTranscriptSpeakerReq
+  property_count: 3
+  slug: benzinga-domain-update-transcript-speaker-req
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.ConsensusRating
+  property_count: 10
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-consensus-rating
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.ErxGaps
+  property_count: 38
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-erx-gaps
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.GovernmentTradeJSON
+  property_count: 1
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-government-trade-json
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.HaltResume
+  property_count: 13
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-halt-resume
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.InsiderTransactionFilingDoc
+  property_count: 1
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-insider-transaction-filing-doc
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.OptionActivity
+  property_count: 27
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-option-activity
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.RatingsAnalyst
+  property_count: 9
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-ratings-analyst
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.RatingsFirm
+  property_count: 5
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-ratings-firm
+- name: gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.RemovedJSON
+  property_count: 1
+  slug: benzinga-gitlab-benzinga-io-benzinga-bzgo-pkg-models-calendar-api-removed-json
+- name: models.AnalystReportRawText
+  property_count: 7
+  slug: benzinga-models-analyst-report-raw-text
+- name: models.Newsquantified
+  property_count: 96
+  slug: benzinga-models-newsquantified
+- name: models.TrendingTickersListAPIResponse
+  property_count: 2
+  slug: benzinga-models-trending-tickers-list-apiresponse
+jsonld:
+- class_count: 102
+  name: Benzinga Context
+  property_count: 526
+  slug: benzinga-context
 layout: provider
 modified: '2026-10-06'
 name: Benzinga
 nav: Providers
 network: true
-overview: 'Benzinga publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Newsfeed & Why Is It Moving API, Ticker Trends API, Earnings Call Transcripts API, and 40 more. Tagged areas include Finance, Market Data, Stocks, News, and Real-Time.
+overview: 'Benzinga publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Newsfeed & Why Is It Moving API, Ticker Trends API, Earnings Call Transcripts API, and 40 more. Tagged areas include Finance, Market Data, Stocks, News, and Real-Time.
 
 
-  The Benzinga catalog on APIs.io includes 7 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
+  The Benzinga catalog on APIs.io includes 8 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Benzinga''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, changelog, getting-started guide, and 28 more developer resources.'
+  Benzinga''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, changelog, getting-started guide, and 40 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Benzinga API Rules
-  rule_count: 62
+  rule_count: 63
   severity_counts:
-    error: 42
+    error: 43
     hint: 0
     info: 2
     warn: 18
   slug: benzinga-rules
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 20.6
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.86
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 44.5
+    artifact_dirs: 44
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 34.2
-    contract_governance: 18.2
-    contract_quality: 54.0
-    developer_ergonomics: 66.1
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 70.4
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -616,8 +843,9 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.1
+  previous_composite: 58.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -631,9 +859,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -654,11 +882,11 @@ security:
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Build an analyst-ratings brief for a ticker
+- name: build-an-analyst-ratings-brief-for-a-ticker
   slug: benzinga-analyst-ratings-brief
-- name: Research earnings with calendar, transcripts, and summaries
+- name: research-earnings-with-calendar-transcripts-and-summaries
   slug: benzinga-earnings-research
-- name: Monitor Benzinga news and sentiment for a watchlist
+- name: monitor-benzinga-news-and-sentiment-for-a-watchlist
   slug: benzinga-monitor-news-sentiment
 slug: benzinga
 tags:

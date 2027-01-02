@@ -12,73 +12,73 @@ api_count: 0
 artifact_total: 9
 common:
 - group: docs
-  title: ''
+  title: RDF Triple Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-triple.json
 - group: docs
-  title: ''
+  title: RDF Graph Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-graph.json
 - group: docs
-  title: ''
+  title: RDF Dataset Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-dataset.json
 - group: design
-  title: ''
+  title: RDF Triple Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-structure/rdf-triple-structure.json
 - group: design
-  title: ''
+  title: RDF Graph Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-structure/rdf-graph-structure.json
 - group: design
-  title: ''
+  title: RDF JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-ld/rdf-context.jsonld
 - group: build
-  title: ''
+  title: RDF Triple Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/examples/rdf-triple-example.json
 - group: build
-  title: ''
+  title: RDF Graph Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/examples/rdf-graph-example.json
 - group: design
-  title: ''
+  title: RDF Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/vocabulary/rdf-vocabulary.yml
 - group: docs
-  title: ''
+  title: RDF 1.1 Concepts and Abstract Syntax
   type: Specification
   url: https://www.w3.org/TR/rdf11-concepts/
 - group: docs
-  title: ''
+  title: RDF 1.2 Concepts and Abstract Data Model
   type: Specification
   url: https://www.w3.org/TR/rdf12-concepts/
 - group: docs
-  title: ''
+  title: SPARQL 1.1 Query Language
   type: Specification
   url: https://www.w3.org/TR/sparql11-query/
 - group: docs
-  title: ''
+  title: JSON-LD 1.1
   type: Specification
   url: https://www.w3.org/TR/json-ld11/
 - group: docs
-  title: ''
+  title: W3C RDF Working Group
   type: Documentation
   url: https://www.w3.org/groups/wg/rdf-star/
 - group: build
-  title: ''
+  title: W3C RDF Working Group GitHub
   type: GitHub
   url: https://github.com/w3c/rdf-star-wg
 created: '2025-01-01'
 description: The Resource Description Framework (RDF) is a W3C standard for representing information about resources on the web. RDF is the foundation for linked data and the semantic web, providing a graph-based data model where statements are expressed as subject-predicate-object triples. It enables interoperability between systems by using IRIs to identify resources and relationships, supporting multiple serialization formats including RDF/XML, Turtle, N-Triples, N-Quads, TriG, and JSON-LD. RDF 1.1 is a W3C Recommendation (2014). RDF 1.2 is a Candidate Recommendation (2026) adding triple terms (RDF-star) and directional language-tagged strings.
 examples:
 - key_count: 1
-  name: Rdf Graph Example
+  name: RDF Graph Example
   slug: rdf-graph-example
 - key_count: 4
-  name: Rdf Triple Example
+  name: RDF Triple Example
   slug: rdf-triple-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rdf.png
 json_schemas:
@@ -92,10 +92,10 @@ json_schemas:
   property_count: 3
   slug: rdf-triple
 json_structures:
-- name: Rdf Graph Structure
+- name: RDF Graph Structure
   property_count: 0
   slug: rdf-graph-structure
-- name: Rdf Triple Structure
+- name: RDF Triple Structure
   property_count: 0
   slug: rdf-triple-structure
 jsonld:
@@ -115,7 +115,7 @@ overview: 'RDF is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   RDF''s developer surface includes code examples, documentation, GitHub presence, and 12 more developer resources.'
-random_paper: 4
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 6

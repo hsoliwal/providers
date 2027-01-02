@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API reference for BoundaryAI platform
@@ -52,6 +62,11 @@ apis:
   slug: boundaryai-ai-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/boundaryai-ai/capabilities/boundaryai-ai-capability-edges.yml
+  title: BoundaryAI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/boundaryai-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/boundaryai-ai/plans/boundaryai-ai-plans-pricing.yml
   title: ''
@@ -160,6 +175,26 @@ common:
   title: ''
   type: SignIn
   url: https://boundaryai.ai/login
+- group: commercial
+  href: https://artifacts.apis.io/boundaryai-ai/terms/boundaryai-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boundaryai-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boundaryai-ai/privacy/boundaryai-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boundaryai-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boundaryai-ai/compliance/boundaryai-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/boundaryai-ai-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/boundaryai-ai/ai-preferences/boundaryai-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boundaryai-ai-ai-preferences.yml
 coverage:
   checked: '2026-11-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found on documented hosts.
@@ -197,12 +232,12 @@ overview: 'BoundaryAI is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The BoundaryAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BoundaryAI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 18 more developer resources.'
+  BoundaryAI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Boundaryai Ai Plans Pricing
+- name: BoundaryAI Plans Pricing
   plan_count: 4
   slug: boundaryai-ai-plans-pricing
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -217,22 +252,41 @@ rules:
     warn: 1
   slug: boundaryai-ai-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    base: 41.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.06
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 20.1
-    developer_ergonomics: 27.4
-    discoverability: 57.1
-    operational_transparency: 5.3
+    contract_quality: 22.4
+    developer_ergonomics: 41.9
+    discoverability: 64.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.8
   provenance:
     conformance: first-party
     contracts:
@@ -252,24 +306,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Boundaryai Ai Authentication
+  name: BoundaryAI Authentication
   slug: boundaryai-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Boundaryai Ai Domain Security
+  name: BoundaryAI Domain Security
   slug: boundaryai-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Boundaryai Ai Trust Center
+  name: BoundaryAI Trust Center
   slug: boundaryai-ai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: boundaryai-ai

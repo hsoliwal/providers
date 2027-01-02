@@ -22,37 +22,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 259
+- acting_count: 258
   human_in_the_loop: 5
-  name: Confluent The Data Streaming Platform Agentic Access
+  name: Confluent | the Data Streaming Platform Agentic Access
   operation_count: 504
   slug: confluent-the-data-streaming-platform-agentic-access
-  summary_line: 504 operations · 259 acting · 5 human-in-the-loop
+  summary_line: 504 operations · 258 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - description: The Kafka REST API (Confluent REST Proxy in self-managed deployments, Kafka REST in Cloud) provides HTTP access to Apache Kafka topics, consumers, partitions, brokers, and ACLs. Clients without a nati
@@ -2321,7 +2331,7 @@ common:
   url: finops/confluent-the-data-streaming-platform-finops.yml
 - group: other
   href: https://artifacts.apis.io/confluent-the-data-streaming-platform/capabilities/confluent-the-data-streaming-platform-capability-edges.yml
-  title: ''
+  title: Confluent | the Data Streaming Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/confluent-the-data-streaming-platform-capability-edges.yml
 - group: other
@@ -2355,7 +2365,7 @@ common:
   type: Authentication
   url: authentication/confluent-the-data-streaming-platform-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/confluentinc/agent-skills
 - group: company
@@ -2414,6 +2424,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.confluent.io/legal/confluent-privacy-notice/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.confluent.io/partner/
 - group: agent
   title: ''
   type: LlmsText
@@ -2440,7 +2454,7 @@ common:
   url: cli/confluent-the-data-streaming-platform-cli.yml
 - group: agent
   href: https://artifacts.apis.io/confluent-the-data-streaming-platform/mcp/confluent-the-data-streaming-platform-mcp.yml
-  title: ''
+  title: Confluent managed MCP server
   type: MCPServer
   url: mcp/confluent-the-data-streaming-platform-mcp.yml
 - group: agent
@@ -2544,12 +2558,47 @@ common:
   title: ''
   type: SignUp
   url: https://www.confluent.io/confluent-cloud/tryfree/
+- group: commercial
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/terms/confluent-the-data-streaming-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confluent-the-data-streaming-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/privacy/confluent-the-data-streaming-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confluent-the-data-streaming-platform-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/deprecation/confluent-the-data-streaming-platform-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/confluent-the-data-streaming-platform-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/compliance/confluent-the-data-streaming-platform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/confluent-the-data-streaming-platform-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/eligibility/confluent-the-data-streaming-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confluent-the-data-streaming-platform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/ai-preferences/confluent-the-data-streaming-platform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/confluent-the-data-streaming-platform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/confluent-the-data-streaming-platform/data-license/confluent-the-data-streaming-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/confluent-the-data-streaming-platform-data-license.yml
 created: '2025-08-19'
 description: Confluent is a fully managed data streaming platform built by the original creators of Apache Kafka. It lets organizations stream, connect, process, and govern data in motion through a cloud-native service (Confluent Cloud) and the on-prem/self-managed Confluent Platform. Confluent's developer surface includes the Confluent Cloud REST API for managing clusters, environments, and access; the Kafka REST Proxy for producing and consuming events over HTTP; the Schema Registry REST API for governance of Avro, JSON Schema, and Protobuf schemas; the Kafka Connect REST API for managing connectors; the ksqlDB REST API for stream processing; and managed Apache Flink. Authentication is API-key based (Cloud) or HTTP/mTLS/OAuth (Platform).
 finops:
 - has_sources: true
   method: derived
-  name: Confluent The Data Streaming Platform Finops
+  name: Confluent | the Data Streaming Platform Finops
   primary_unit: cluster
   service_category: ''
   slug: confluent-the-data-streaming-platform-finops
@@ -2564,24 +2613,24 @@ modified: '2026-09-05'
 name: Confluent | the Data Streaming Platform
 nav: Providers
 network: true
-overview: 'Confluent | the Data Streaming Platform publishes 121 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Points (networking/v1) API, ACL (v3) API, Agents (sql/v1) API, and 118 more. Tagged areas include Apache Flink, Apache Kafka, Confluent Cloud, Connectors, and Data Streaming.
+overview: 'Confluent | the Data Streaming Platform publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 121 APIs, including Access Points (networking/v1) API, ACL (v3) API, Agents (sql/v1) API, and 118 more. Tagged areas include Apache Flink, Apache Kafka, Confluent Cloud, Connectors, and Data Streaming.
 
 
   The Confluent | the Data Streaming Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Confluent | the Data Streaming Platform''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, training material, CLI, and 44 more developer resources.'
+  Confluent | the Data Streaming Platform''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, training material, CLI, and 52 more developer resources.'
 plans:
-- name: Confluent The Data Streaming Platform Plans Pricing
+- name: Confluent | the Data Streaming Platform Plans Pricing
   plan_count: 4
   slug: confluent-the-data-streaming-platform-plans-pricing
-- name: Confluent The Data Streaming Platform Price Estimates
+- name: Confluent | the Data Streaming Platform Price Estimates
   plan_count: 0
   slug: confluent-the-data-streaming-platform-price-estimates
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Confluent The Data Streaming Platform Rate Limits
+  name: Confluent | the Data Streaming Platform Rate Limits
   slug: confluent-the-data-streaming-platform-rate-limits
 rules:
 - authorship: generated
@@ -2597,34 +2646,51 @@ rules:
     warn: 22
   slug: confluent-the-data-streaming-platform-rules
 scopes:
-- name: Confluent The Data Streaming Platform Scopes
+- name: Confluent | the Data Streaming Platform Scopes
   scope_count: 5
   slug: confluent-the-data-streaming-platform-scopes
   summary_line: 5 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 82.0
+  composite: 79.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 73.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: -2.8
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 67.4
-    developer_ergonomics: 85.7
+    contract_quality: 68.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
-    operational_transparency: 60.5
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.5
+  previous_composite: 82.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2640,29 +2706,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/confluent-the-data-streaming-platform/confluent-the-data-streaming-platform-2026-06-20T174902.png
 security:
 - kind: authentication
-  name: Confluent The Data Streaming Platform Authentication
+  name: Confluent | the Data Streaming Platform Authentication
   slug: confluent-the-data-streaming-platform-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Confluent The Data Streaming Platform Domain Security
+  name: Confluent | the Data Streaming Platform Domain Security
   slug: confluent-the-data-streaming-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Confluent The Data Streaming Platform Vulnerability Disclosure
+  name: Confluent | the Data Streaming Platform Vulnerability Disclosure
   slug: confluent-the-data-streaming-platform-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Confluent The Data Streaming Platform Trust Center
+  name: Confluent | the Data Streaming Platform Trust Center
   slug: confluent-the-data-streaming-platform-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, SOC 3, ISO 27001, ISO 27701, PCI DSS, CSA STAR Level 2, HITRUST CSF, TISAX
 skill_count: 12

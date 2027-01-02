@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.0
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Open-source autonomous coding agent for VS Code. Reads/writes files, runs commands, browses the web, calls MCP tools, and connects to LLM providers (Anthropic, OpenAI, Google, OpenRouter, Ollama, etc.
@@ -106,6 +116,18 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.cline.bot/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cline/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cline/sdk-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cline/plugins
 created: '2026-05-08'
 description: Cline (formerly Claude Dev) is an open-source autonomous coding agent. The Cline VS Code extension has 5M+ installs; JetBrains is in early access; the Cline CLI is also available. Edits files, runs commands, uses the browser, and federates to multiple LLM providers. An MCP Marketplace extends Cline with custom tools. There is also a hosted/managed offering (Cline.bot) with free and paid tiers plus enterprise sales.
 finops:
@@ -129,19 +151,30 @@ network: true
 overview: 'Cline is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Developer Tools, Agents, VS Code, and JetBrains.
 
 
-  Cline''s developer surface includes engineering blog, GitHub presence, documentation, and 8 more developer resources.'
+  Cline''s developer surface includes engineering blog, GitHub presence, documentation, and 11 more developer resources.'
 plans:
 - name: Cline Plans Pricing
   plan_count: 1
   slug: cline-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Cline Rate Limits
   slug: cline-rate-limits
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 15.1
+      score: 13.4
+      weight: 0.15
+    base: 16.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.95
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -149,15 +182,15 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 71.7
-    operational_transparency: 21.1
-  previous_composite: 15.3
+    operational_transparency: 19.0
+  previous_composite: 15.6
   provenance:
     mcp: first-party
   regulatory:
@@ -165,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

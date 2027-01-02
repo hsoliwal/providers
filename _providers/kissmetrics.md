@@ -15,30 +15,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -52,6 +62,20 @@ apis:
   baseurl_source: declared
   description: 'REST API for programmatic access to Kissmetrics reports, segments, events, properties and account metadata. Queries are asynchronous: a POST to /queries, /queries/report or /queries/metric returns a q'
   name: Kissmetrics REST API
+  phrasing_intents:
+  - id: fetch-events
+    intent: List events for a product
+    question: What events have been tracked for one of my products?
+  - id: fetch-products
+    intent: List my products
+    question: Which products do I have in Kissmetrics?
+  - id: fetch-properties
+    intent: List properties of a product
+    question: What properties does a product have?
+  - id: fetch-reports
+    intent: List reports for a product
+    question: Which reports exist for a product?
+  phrasing_ops: 4
   slug: rest-api
 - description: Event ingest surface. Three query-string endpoints record an event (/e), set person properties (/s) and irreversibly alias two identities to one person (/a), accepting GET or POST with the product key
   name: Kissmetrics Tracking API (Beacon)
@@ -70,7 +94,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kissmetrics/capabilities/kissmetrics-capability-edges.yml
-  title: ''
+  title: Kissmetrics Business Capability Map
   type: CapabilityMap
   url: capabilities/kissmetrics-capability-edges.yml
 - group: agent
@@ -234,6 +258,35 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.kissmetrics.io/feed.xml
+- group: commercial
+  href: https://artifacts.apis.io/kissmetrics/terms/kissmetrics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kissmetrics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kissmetrics/privacy/kissmetrics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kissmetrics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kissmetrics/eligibility/kissmetrics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kissmetrics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kissmetrics/ai-preferences/kissmetrics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kissmetrics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kissmetrics/data-license/kissmetrics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kissmetrics-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kissmetrics/km-installer
 created: '2026-05-11'
 description: 'Kissmetrics is a product and behavioral analytics platform that tracks individual people across web and mobile rather than sessions, resolving every event to a persistent identity and surfacing funnels, cohorts, retention, paths, revenue and A/B test reports against that person-level history. Product, marketing and growth teams use it to understand user journeys and pinpoint conversion drop-off, and it now markets an LLM Acquisition report that measures human traffic arriving from AI assistants. Two programmable surfaces are published: a Basic-auth REST Query API at query.kissmetrics.io/v3 for getting data out — account metadata, asynchronous ad-hoc and saved queries, SQL, and CSV/S3 exports — and a query-string tracking beacon at trk.kissmetrics.io for getting events in, alongside first-party Ruby, PHP, Python, iOS and Android libraries and a hosted JavaScript snippet.'
 finops:
@@ -250,13 +303,13 @@ modified: '2026-08-13'
 name: Kissmetrics
 nav: Providers
 network: true
-overview: 'Kissmetrics publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, and 1 more. Tagged areas include Analytics, Product Analytics, Behavioral Analytics, Marketing Analytics, and Customer Analytics.
+overview: 'Kissmetrics publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including REST API, and 1 more. Tagged areas include Analytics, Product Analytics, Behavioral Analytics, Marketing Analytics, and Customer Analytics.
 
 
   The Kissmetrics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kissmetrics'' developer surface includes authentication, code examples, documentation, API reference, getting-started guide, pricing, signup flow, and 30 more developer resources.'
+  Kissmetrics'' developer surface includes authentication, code examples, documentation, API reference, getting-started guide, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Kissmetrics Plans Pricing
   plan_count: 3
@@ -284,23 +337,40 @@ rules:
   slug: kissmetrics-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.63
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 51.7
-    developer_ergonomics: 60.7
+    contract_quality: 58.3
+    developer_ergonomics: 68.6
     discoverability: 80.0
-    operational_transparency: 28.9
-  previous_composite: 55.1
+    operational_transparency: 28.6
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

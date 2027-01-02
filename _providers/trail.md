@@ -16,71 +16,142 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Areas API from Trail — 1 operation(s) for areas.
   name: Trail Areas API
+  phrasing_intents:
+  - id: getPublicAreasV1List
+    intent: List all my areas
+    question: How do I get a list of all the areas in my Trail account?
+  phrasing_ops: 1
   slug: trail-areas-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Scores API from Trail — 1 operation(s) for scores.
   name: Trail Scores API
+  phrasing_intents:
+  - id: postPublicScoresV1Scores
+    intent: Get scores over a date range
+    question: How do I pull scores for a date range?
+  phrasing_ops: 1
   slug: trail-scores-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Sites API from Trail — 2 operation(s) for sites.
   name: Trail Sites API
+  phrasing_intents:
+  - id: getSites
+    intent: List my sites
+    question: Which sites do I have access to?
+  - id: getPublicSitesV1List
+    intent: List public sites
+    question: What public sites are open to anyone in Trail?
+  phrasing_ops: 2
   slug: trail-sites-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Tags API from Trail — 1 operation(s) for tags.
   name: Trail Tags API
+  phrasing_intents:
+  - id: getPublicTagsV1List
+    intent: List tags for categorizing tasks
+    question: What tags exist in my Trail account that I can use to categorize tasks?
+  phrasing_ops: 1
   slug: trail-tags-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Task Instances API from Trail — 2 operation(s) for task instances.
   name: Trail Task Instances API
+  phrasing_intents:
+  - id: postPublicTaskInstancesV1TaskInstances
+    intent: Create a task instance from a template
+    question: How do I create a new task on a site from an automated task template?
+  - id: getPublicTaskInstancesV1TaskInstancesById
+    intent: Get a task instance
+    question: How do I look up one task instance by its ID?
+  phrasing_ops: 2
   slug: trail-task-instances-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Task Reports API from Trail — 4 operation(s) for task reports.
   name: Trail Task Reports API
+  phrasing_intents:
+  - id: postPublicTaskReportsV1Comments
+    intent: Get comments for task instances
+    question: How do I pull comments for a batch of task instances?
+  - id: postPublicTaskReportsV1Checklists
+    intent: Get checklist items for task instances
+    question: Where do I get the checklist items for several task instances?
+  - id: postPublicTaskReportsV1TaskInstances
+    intent: List task instances for templates
+    question: Which task instances were completed for certain templates between two dates?
+  - id: postPublicTaskReportsV1RecordLogs
+    intent: Get record logs for task instances
+    question: How do I pull the record logs for a batch of task instances?
+  phrasing_ops: 4
   slug: trail-task-reports-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Task Templates API from Trail — 2 operation(s) for task templates.
   name: Trail Task Templates API
+  phrasing_intents:
+  - id: getTaskTemplates
+    intent: List task templates
+    question: What task templates are available for my account?
+  - id: getPublicTaskTemplatesV1List
+    intent: List task templates from the public endpoint
+    question: Which task templates can I pull from Trail's public task templates endpoint?
+  phrasing_ops: 2
   slug: trail-task-templates-api
 - baseURL: https://web.trailapp.com/api
   baseurl_source: declared
   description: The Tasks API from Trail — 1 operation(s) for tasks.
   name: Trail Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List tasks for a template on a date
+    question: What tasks are scheduled for a task template at a location on a given day?
+  - id: createTask
+    intent: Create a task
+    question: How do I create a task for a location?
+  phrasing_ops: 2
   slug: trail-tasks-api
 artifact_total: 25
 collections:
@@ -250,6 +321,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/trail/terms/trail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trail-terms-of-service.yml
 created: '2026-07-17'
 description: Trail is a digital checklist and work management platform for hospitality and leisure teams, now part of The Access Group (originally Trailsuite Ltd, a Seedcamp portfolio company). Trail digitises daily operations — food safety checks, brand standards, compliance logs and task management — across sites, and publishes a set of API-key-secured public APIs (Task Reports, Task Instances, Task Templates, Sites, Areas, Tags, Scores) plus an OAuth2-secured Evo API, documented with OpenAPI at web.trailapp.com/api-docs.
 finops:
@@ -272,12 +348,12 @@ overview: 'Trail publishes 8 API contracts indexed on the [APIs.io](https://apis
   The Trail catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Trail''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+  Trail''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
 - name: Trail Plans Pricing
   plan_count: 4
   slug: trail-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Trail Rate Limits
@@ -301,24 +377,41 @@ scopes:
   slug: trail-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.9
+  band: developing
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.06
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.3
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 53.9
-    developer_ergonomics: 49.4
+    contract_quality: 59.2
+    developer_ergonomics: 48.3
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 53.9
+    operational_transparency: 38.1
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -333,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

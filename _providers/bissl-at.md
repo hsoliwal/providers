@@ -17,30 +17,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bissl At Agentic Access
+  name: bissl-at Agentic Access
   operation_count: 4
   slug: bissl-at-agentic-access
   summary_line: 4 operations
@@ -48,21 +58,29 @@ api_count: 1
 apis:
 - baseURL: https://api.bissl.at
   baseurl_source: declared
+  conformant_ops: 1
   description: The Dishes API from bissl-at — 1 operation(s) for dishes.
   name: bissl-at Dishes API
   slug: bissl-at-dishes-api
 - baseURL: https://api.bissl.at
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lunch API from bissl-at — 1 operation(s) for lunch.
   name: bissl-at Lunch API
   slug: bissl-at-lunch-api
 - baseURL: https://api.bissl.at
   baseurl_source: declared
+  conformant_ops: 2
   description: The Venues API from bissl-at — 2 operation(s) for venues.
   name: bissl-at Venues API
   slug: bissl-at-venues-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/bissl-at/capabilities/bissl-at-capability-edges.yml
+  title: bissl-at Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bissl-at-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bissl-at/agentic-access/bissl-at-agentic-access.yml
   title: ''
@@ -142,11 +160,11 @@ modified: '2026-11-02'
 name: bissl-at
 nav: Providers
 network: true
-overview: 'bissl-at publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Dishes API, Lunch API, and Venues API. Tagged areas include Company.
+overview: 'bissl-at publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Dishes API, Lunch API, and Venues API. Tagged areas include Company.
 
 
   The bissl-at catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 7
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -162,26 +180,39 @@ rules:
   slug: bissl-at-rules
 score:
   band: emerging
-  composite: 20.9
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.15
+      facet: regulatory
+      mean: 15.1
+      score: 7.4
+      weight: 0.15
+    base: 23.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.15
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.3
-    catalog_max: 115.0
+    catalog_gap: 49.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.7
+    contract_quality: 64.8
     developer_ergonomics: 0.0
     discoverability: 44.6
     operational_transparency: 0.0
+  previous_composite: 21.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
@@ -191,16 +222,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Bissl At Domain Security
+  name: bissl-at Domain Security
   slug: bissl-at-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: bissl-at

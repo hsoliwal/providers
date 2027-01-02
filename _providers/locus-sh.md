@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 10
-  name: Locus Sh Agentic Access
+  name: Locus Agentic Access
   operation_count: 48
   slug: locus-sh-agentic-access
   summary_line: 48 operations · 33 acting · 10 human-in-the-loop
@@ -189,7 +199,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/locus-sh/capabilities/locus-sh-capability-edges.yml
-  title: ''
+  title: Locus Business Capability Map
   type: CapabilityMap
   url: capabilities/locus-sh-capability-edges.yml
 - group: agent
@@ -229,31 +239,31 @@ common:
   type: APIReference
   url: https://locus.sh/resources/api-references/
 - group: other
-  title: ''
+  title: Transportation Management System
   type: Product
   url: https://locus.sh/transportation-management-system/
 - group: other
-  title: ''
+  title: Last Mile Delivery
   type: Product
   url: https://locus.sh/delivery-optimization-software/
 - group: other
-  title: ''
+  title: Route Optimization
   type: Product
   url: https://locus.sh/route-optimization/route-optimization-software/
 - group: other
-  title: ''
+  title: Dispatch Planning
   type: Product
   url: https://locus.sh/dispatch-management-software/
 - group: other
-  title: ''
+  title: Fulfillment Automation
   type: Product
   url: https://locus.sh/fulfillment-automation/
 - group: other
-  title: ''
+  title: Track and Trace
   type: Product
   url: https://locus.sh/track-and-trace/
 - group: other
-  title: ''
+  title: Analytics and Insights
   type: Product
   url: https://locus.sh/analytics-and-insights/
 - group: other
@@ -312,6 +322,26 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/locus.sh/
+- group: commercial
+  href: https://artifacts.apis.io/locus-sh/terms/locus-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/locus-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/locus-sh/privacy/locus-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/locus-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/locus-sh/compliance/locus-sh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/locus-sh-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/locus-sh/ai-preferences/locus-sh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/locus-sh-ai-preferences.yml
 created: '2026-05-25'
 description: Locus is an AI-powered last-mile and dispatch logistics platform headquartered in Bengaluru, India (with US operations in Wilmington, Delaware) that helps enterprises plan, execute, and orchestrate deliveries across captive, contracted, outsourced, and hybrid fleets. The platform spans transportation management, dispatch planning and route optimization (across 180+ variables including time, distance, fuel, capacity, and SLAs), hub operations, delivery orchestration and carrier management, fulfillment automation, driver app and control tower track-and-trace, and analytics. Locus claims 360+ enterprise customers across 30+ countries — including Unilever, Nestlé, Blue Dart DHL, Meesho, Lenskart, and Justo — with 1.5B+ deliveries optimized and $320M+ in cost savings generated. The company was acquired by Ingka Group (the world's largest IKEA retailer) in 2024 while continuing to operate as an independent product organization. Locus exposes a SwaggerUI developer surface with three
   OpenAPI 2.0 specifications covering Order Management (oms.locus-api.com), Entity Management (locus-api.com), and Platform Entities (platform.locus-api.com); authentication is via HTTP Basic plus API key, provisioned by a Locus representative.
@@ -321,14 +351,14 @@ modified: '2026-05-25'
 name: Locus
 nav: Providers
 network: true
-overview: 'Locus publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including HomebaseMaster API, Order API, OrderServiceability API, and 13 more. Tagged areas include Logistics, Last Mile Delivery, Route Optimization, Dispatch Planning, and Transportation Management.
+overview: 'Locus publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including HomebaseMaster API, Order API, OrderServiceability API, and 13 more. Tagged areas include Logistics, Last Mile Delivery, Route Optimization, Dispatch Planning, and Transportation Management.
 
 
   The Locus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Locus'' developer surface includes authentication, developer portal, documentation, API reference, engineering blog, signup flow, YouTube channel, and 23 more developer resources.'
-random_paper: 22
+  Locus'' developer surface includes authentication, developer portal, documentation, API reference, engineering blog, signup flow, YouTube channel, and 27 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -344,22 +374,39 @@ rules:
   slug: locus-sh-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 37.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.83
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 36.3
-    developer_ergonomics: 40.5
-    discoverability: 72.3
-    operational_transparency: 2.6
+    contract_quality: 39.8
+    developer_ergonomics: 39.5
+    discoverability: 80.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -367,7 +414,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 35.9
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -380,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -390,15 +437,15 @@ score:
 screenshot: https://apis.io/screenshots/locus-sh/locus-sh-2026-06-20T184640.png
 security:
 - kind: authentication
-  name: Locus Sh Authentication
+  name: Locus Authentication
   slug: locus-sh-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Locus Sh Domain Security
+  name: Locus Domain Security
   slug: locus-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Locus Sh Trust Center
+  name: Locus Trust Center
   slug: locus-sh-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: locus-sh

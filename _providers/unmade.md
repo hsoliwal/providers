@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://partner-subdomain.embed.unmade.com
@@ -187,6 +197,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/unmade/privacy/unmade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unmade-privacy-policy.yml
 created: '2026-07-17'
 description: Unmade is a London fashion-tech company whose UnmadeOS platform lets apparel and sportswear brands such as New Balance and Rapha sell customised, on-demand products at scale. Its partner Integration API embeds the Unmade Editor in e-commerce product pages, captures saved designs, renders previews and 3D views, creates ecommerce orders from design IDs, and drives factory production workflows through to shipping. Founded in 2013 and Techstars-backed, Unmade was acquired by garment manufacturer Hi-Tech Apparel in July 2024.
 image: https://github.com/unmadeworks.png
@@ -195,14 +210,14 @@ modified: '2026-09-16'
 name: Unmade
 nav: Providers
 network: true
-overview: 'Unmade publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Design API, Ecommerce Orders API, Factory API, and 3 more. Tagged areas include Fashion, Apparel, Manufacturing, Customization, and E-Commerce.
+overview: 'Unmade publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Design API, Ecommerce Orders API, Factory API, and 3 more. Tagged areas include Fashion, Apparel, Manufacturing, Customization, and E-Commerce.
 
 
   The Unmade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unmade''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 10
+  Unmade''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Unmade Rate Limits
@@ -222,22 +237,39 @@ rules:
   slug: unmade-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 12.6
-    developer_ergonomics: 44.6
+    contract_quality: 13.7
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 24.1
   provenance:
     conformance: derived
@@ -253,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

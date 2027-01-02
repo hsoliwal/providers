@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -53,53 +63,133 @@ apis:
   baseurl_source: spec
   description: The Accounts API from Paymob — 1 operation(s) for accounts.
   name: Paymob Accounts API
+  phrasing_intents:
+  - id: budgetInquiry
+    intent: Check my payout budget
+    question: How much payout budget do I have left?
+  phrasing_ops: 1
   slug: paymob-accounts-api
-- baseURL: https://accept.paymob.com
-  baseurl_source: spec
-  description: The Authentication API from Paymob — 3 operation(s) for authentication.
-  name: Paymob Authentication API
-  slug: paymob-authentication-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Capture API from Paymob — 3 operation(s) for capture.
   name: Paymob Capture API
+  phrasing_intents:
+  - id: captureTransaction
+    intent: Capture an authorized transaction
+    question: How do I capture a payment that was authorized but not yet settled?
+  - id: voidTransaction
+    intent: Void an authorized transaction
+    question: How do I cancel a payment before it is captured?
+  - id: refundTransaction
+    intent: Refund a captured transaction
+    question: How do I refund a customer after capturing their payment?
+  phrasing_ops: 3
   slug: paymob-capture-api
 - baseURL: https://payouts.paymobsolutions.com
   baseurl_source: spec
   description: The Disbursement API from Paymob — 4 operation(s) for disbursement.
   name: Paymob Disbursement API
+  phrasing_intents:
+  - id: instantCashin
+    intent: Send e-money to an anonymous recipient
+    question: How do I send money to a mobile wallet recipient without their bank account?
+  - id: bulkDisbursement
+    intent: Send many disbursements in one request
+    question: Can I send payouts to a list of recipients in a single bulk request?
+  - id: bulkTransactionInquiry
+    intent: Check status of bulk disbursements
+    question: How do I check the status of several disbursements by their IDs?
+  - id: bulkTransactionInquiryByReference
+    intent: Check bulk disbursements by reference
+    question: Can I look up bulk disbursements using a reference I chose?
+  phrasing_ops: 4
   slug: paymob-disbursement-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Orders API from Paymob — 1 operation(s) for orders.
   name: Paymob Orders API
+  phrasing_intents:
+  - id: registerOrder
+    intent: Register an order for a payment key
+    question: How do I register an order so I can get a payment key?
+  phrasing_ops: 1
   slug: paymob-orders-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Payment Keys API from Paymob — 1 operation(s) for payment keys.
   name: Paymob Payment Keys API
+  phrasing_intents:
+  - id: requestPaymentKey
+    intent: Request a payment key for an order
+    question: How do I get a payment key to accept a customer's card payment?
+  phrasing_ops: 1
   slug: paymob-payment-keys-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Payment Links API from Paymob — 2 operation(s) for payment links.
   name: Paymob Payment Links API
+  phrasing_intents:
+  - id: createPaymentLink
+    intent: Create a payment link
+    question: How do I create a Quick Link so customers can pay a merchant?
+  - id: cancelPaymentLink
+    intent: Cancel a payment link
+    question: How do I cancel a Quick Link so no more payments go through?
+  phrasing_ops: 2
   slug: paymob-payment-links-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Payments API from Paymob — 1 operation(s) for payments.
   name: Paymob Payments API
+  phrasing_intents:
+  - id: payWithPaymentMethod
+    intent: Pay with a saved card or wallet
+    question: How do I charge a customer's saved card without the iframe?
+  phrasing_ops: 1
   slug: paymob-payments-api
 - baseURL: https://accept.paymob.com
   baseurl_source: spec
   description: The Transactions API from Paymob — 2 operation(s) for transactions.
   name: Paymob Transactions API
+  phrasing_intents:
+  - id: retrieveTransactionById
+    intent: Get a transaction by ID
+    question: How do I look up a transaction by its transaction ID?
+  - id: transactionInquiryByOrderId
+    intent: Inquire about a transaction by order ID
+    question: Can I check a transaction using the merchant order ID?
+  phrasing_ops: 2
   slug: paymob-transactions-api
+- baseURL: https://accept.paymob.com
+  baseurl_source: declared
+  description: The Authentication API from Paymob, for authentication.
+  name: Paymob Authentication API
+  phrasing_intents:
+  - id: createAuthToken
+    intent: Get a short-lived auth token for the accept API
+    question: How do I get an auth token for the accept API with my API key?
+  - id: generatePayoutsToken
+    intent: Generate an OAuth2 access token for payouts
+    question: How do I generate an OAuth2 access token for the payouts API?
+  - id: refreshPayoutsToken
+    intent: Refresh an expired payouts access token
+    question: How do I refresh an expired payouts access token?
+  phrasing_ops: 3
+  slug: paymob-authentication-api
 - baseURL: https://payouts.paymobsolutions.com
-  baseurl_source: spec
-  description: The Top Up API from Paymob — 2 operation(s) for top up.
+  baseurl_source: declared
+  description: The Top Up API from Paymob, for top up.
   name: Paymob Top Up API
+  phrasing_intents:
+  - id: topupRequest
+    intent: Top up a recipient by bank transfer
+    question: How do I send a top-up to a supplier's bank account?
+  - id: topupInquiry
+    intent: Check a top-up's status
+    question: Has a top-up I sent been credited yet?
+  phrasing_ops: 2
   slug: paymob-top-up-api
-artifact_total: 108
+artifact_total: 114
 collections:
 - collection_type: postman
   name: Paymob Accept Legacy (v2) Accounts API
@@ -216,6 +306,89 @@ collections:
   name: Paymob Accept Legacy (v2) Accounts Void API
   slug: open-paymob-void-api
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/paymobaccept/Paymob-AI-Integration-Skill
+- group: design
+  href: https://artifacts.apis.io/paymob/rules/paymob-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paymob-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paymob/rules/paymob-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paymob-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paymob/vocabulary/paymob-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/paymob-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/paymob/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/paymob/data-model/paymob-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/paymob-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/paymob/conformance/paymob-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/paymob-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/paymob/overlays/paymob-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/paymob-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/paymob/llms/paymob-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paymob-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/paymob/mcp/paymob-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/paymob-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/paymob/well-known/paymob-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/paymob-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/paymob/hosts/paymob-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paymob-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paymob/integrations/paymob-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paymob-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paymob/vendors/paymob-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paymob-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/paymob/packages/paymob-packages.yml
+  title: ''
+  type: Packages
+  url: packages/paymob-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.paymob.com/support/faqs
+- group: other
+  href: https://artifacts.apis.io/paymob/capabilities/paymob-capability-edges.yml
+  title: Paymob Business Capability Map
+  type: CapabilityMap
+  url: capabilities/paymob-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/paymob/finops/paymob-finops.yml
   title: ''
@@ -253,35 +426,35 @@ common:
   type: Portal
   url: https://paymob.com
 - group: start
-  title: ''
+  title: Paymob Developer Portal
   type: DeveloperPortal
   url: https://developers.paymob.com
 - group: docs
-  title: ''
+  title: Paymob Documentation
   type: Documentation
   url: https://developers.paymob.com/paymob-docs
 - group: start
-  title: ''
+  title: Getting Started Overview
   type: GettingStarted
   url: https://developers.paymob.com/paymob-docs/getting-started/overview
 - group: other
-  title: ''
+  title: Paymob Egypt Developer Hub
   type: Hub
   url: https://developers.paymob.com/hub/egypt
 - group: other
-  title: ''
+  title: Paymob Saudi Arabia Developer Hub
   type: Hub
   url: https://developers.paymob.com/hub/sa
 - group: other
-  title: ''
+  title: Paymob UAE
   type: Hub
   url: https://paymob.ae
 - group: docs
-  title: ''
+  title: Paymob API Reference (Theneo)
   type: APIReference
   url: https://docs.paymob.com
 - group: start
-  title: ''
+  title: Paymob Accept Dashboard
   type: Console
   url: https://accept.paymob.com/portal2/en/login
 - group: start
@@ -289,11 +462,11 @@ common:
   type: Signup
   url: https://accept.paymob.com/portal2/en/register
 - group: commercial
-  title: ''
+  title: Paymob Pricing (Egypt)
   type: Pricing
   url: https://www.paymob.com/en/pricing
 - group: commercial
-  title: ''
+  title: Paymob Pricing (UAE)
   type: Pricing
   url: https://paymob.ae/en/pricing
 - group: commercial
@@ -308,7 +481,7 @@ common:
   url: rate-limits/paymob-rate-limits.yml
 - group: docs
   href: https://artifacts.apis.io/paymob/finops/paymob-finops.yml
-  title: ''
+  title: FinOps Definition
   type: Documentation
   url: finops/paymob-finops.yml
 - group: docs
@@ -331,59 +504,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/PaymobAccept
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-node
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-php
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-python
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-java
 - group: build
-  title: ''
+  title: Flash Checkout Handbook (JS)
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-js
 - group: build
-  title: ''
+  title: Flutter SDK
   type: SDKs
   url: https://github.com/PaymobAccept/flutter_sdk
 - group: build
-  title: ''
+  title: React Native SDK
   type: SDKs
   url: https://github.com/PaymobAccept/paymob-reactnative-sdk
 - group: build
-  title: ''
+  title: Android SDK
   type: SDKs
   url: https://github.com/PaymobAccept/Android-SDK
 - group: build
-  title: ''
+  title: iOS Swift SDK
   type: SDKs
   url: https://github.com/PaymobAccept/Swift-iOS
 - group: build
-  title: ''
+  title: WooCommerce Plugin
   type: SDKs
   url: https://github.com/PaymobAccept/accept-woocommerce
 - group: build
-  title: ''
+  title: Magento 2 Plugin
   type: SDKs
   url: https://github.com/PaymobAccept/accept-magento2
 - group: build
-  title: ''
+  title: OpenCart Plugin
   type: SDKs
   url: https://github.com/PaymobAccept/accept-opencart
 - group: docs
-  title: ''
+  title: Postman Collections
   type: Documentation
   url: https://github.com/PaymobAccept/API-Postman-Collections
 - group: build
-  title: ''
+  title: Paymob Claude Integration Skill
   type: SDKs
   url: https://github.com/PaymobAccept/Paymob-Claude-Integration-Skill
 - group: company
@@ -391,7 +564,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/paymobcompany
 - group: start
-  title: ''
+  title: About Paymob
   type: Portal
   url: https://paymob.com/en/about-us
 - group: operate
@@ -418,9 +591,14 @@ common:
   url: rate-limits/paymob-rate-limits.yml
 - group: docs
   href: https://artifacts.apis.io/paymob/finops/paymob-finops.yml
-  title: ''
+  title: FinOps
   type: Documentation
   url: finops/paymob-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/paymob/terms/paymob-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paymob-terms-of-service.yml
 created: '2026-05-24'
 description: Paymob is a Cairo-headquartered, licensed payment infrastructure provider for the MENAP region. Serving roughly 390,000 merchants across Egypt, Saudi Arabia, the United Arab Emirates, Oman, and Pakistan (with Qatar announced), Paymob unifies card acquiring, regional mobile wallets (Vodafone Cash, Etisalat Cash, Orange Money, STC Pay, Oman Net, EasyPaisa, JazzCash), BNPL rails (Tabby, Tamara, valU, Souhoola, Forsa, Aman), Apple Pay, Google Pay, POS terminals, subscriptions, installments, marketplace payouts, mass disbursement (Paymob Send), and an end-to-end cashless commerce platform (Paymob Sync) behind a single Accept / Intentions API surface.
 examples:
@@ -511,6 +689,12 @@ json_schemas:
 - name: Paymob Intention
   property_count: 15
   slug: paymob-intention
+- name: Token
+  property_count: 5
+  slug: paymob-token
+- name: TopupResponse
+  property_count: 5
+  slug: paymob-topup-response
 - name: Paymob Transaction
   property_count: 16
   slug: paymob-transaction
@@ -528,13 +712,13 @@ modified: '2026-10-06'
 name: Paymob
 nav: Providers
 network: true
-overview: 'Paymob publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Capture API, and 7 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and MENAP.
+overview: 'Paymob publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Capture API, Disbursement API, and 7 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and MENAP.
 
 
   The Paymob catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Paymob''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, API reference, developer console, and 41 more developer resources.'
+  Paymob''s developer surface includes support, engineering blog, authentication, developer portal, documentation, getting-started guide, API reference, and 59 more developer resources.'
 plans:
 - name: Paymob Plans Pricing
   plan_count: 2
@@ -542,7 +726,7 @@ plans:
 - name: Paymob Price Estimates
   plan_count: 0
   slug: paymob-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Paymob Rate Limits
@@ -572,23 +756,40 @@ rules:
     warn: 3
   slug: paymob-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.18
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 64.5
+    artifact_dirs: 40
+    catalog_earned: 69.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 50.5
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 73.7
-    contract_governance: 13.6
-    contract_quality: 58.2
-    developer_ergonomics: 77.4
-    discoverability: 60.0
-    operational_transparency: 13.2
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 63.6
+    developer_ergonomics: 82.0
+    discoverability: 66.7
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -604,23 +805,25 @@ score:
     - mena
     - middle-east
     - north-africa
-  previous_composite: 53.8
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 10
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -635,6 +838,16 @@ security:
   name: Paymob Domain Security
   slug: paymob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: paymob-bulk-disbursement-status
+  slug: paymob-bulk-disbursement-status
+- name: paymob-capture-transaction
+  slug: paymob-capture-transaction
+- name: paymob-create-and-cancel-payment-link
+  slug: paymob-create-and-cancel-payment-link
+- name: paymob-top-up
+  slug: paymob-top-up
 slug: paymob
 solutions:
 - description: Self-serve onboarding with per-transaction pricing for startups, SMBs, and SMEs.

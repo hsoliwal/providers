@@ -18,33 +18,58 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/cincinnati-financial/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/cincinnati-financial/hosts/cincinnati-financial-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cincinnati-financial-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cincinnati-financial/integrations/cincinnati-financial-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cincinnati-financial-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/cincinnati-financial/security/cincinnati-financial-vulnerability-disclosure.yml
   title: ''
@@ -110,26 +135,6 @@ common:
   title: ''
   type: Security
   url: security/cincinnati-financial-vulnerability-disclosure.yml
-- group: commercial
-  href: https://artifacts.apis.io/cincinnati-financial/plans/cincinnati-financial-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/cincinnati-financial-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/cincinnati-financial/rate-limits/cincinnati-financial-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/cincinnati-financial-rate-limits.yml
-- group: design
-  href: https://artifacts.apis.io/cincinnati-financial/conformance/cincinnati-financial-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/cincinnati-financial-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/cincinnati-financial/packages/cincinnati-financial-packages.yml
-  title: ''
-  type: Packages
-  url: packages/cincinnati-financial-packages.yml
 - group: agent
   href: https://artifacts.apis.io/cincinnati-financial/llms/cincinnati-financial-llms.txt
   title: ''
@@ -151,6 +156,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.cinfin.com/legal/api-terms-conditions-acceptance
+- group: commercial
+  href: https://artifacts.apis.io/cincinnati-financial/terms/cincinnati-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cincinnati-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cincinnati-financial/eligibility/cincinnati-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cincinnati-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cincinnati-financial/ai-preferences/cincinnati-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cincinnati-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cincinnati-financial/data-license/cincinnati-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cincinnati-financial-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Cincinnati Insurance does run an API program — it publishes an API Terms and Conditions Agreement licensing "the Cincinnati Insurance APIs" and charges no fee for them — but the only public page in its 231-URL sitemap that touches the program is an acceptance form that collects name, email, title and organization behind a reCAPTCHA and answers "We'll be in contact with you shortly"; the per-API "API Policy" documentation the agreement incorporates by reference nine times is never published, and no OpenAPI, reference, base URL or auth scheme is reachable anonymously on any cinfin.com host.
@@ -178,7 +203,7 @@ network: true
 overview: 'Cincinnati Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Auto Insurance, Business Insurance, Financial Services, Home Insurance, and Independent Agency.
 
 
-  Cincinnati Financial''s developer surface includes support, FAQ, engineering blog, signup flow, and 20 more developer resources.'
+  Cincinnati Financial''s developer surface includes support, FAQ, engineering blog, signup flow, and 23 more developer resources.'
 plans:
 - name: Cincinnati Financial Plans Pricing
   plan_count: 0
@@ -199,40 +224,53 @@ press:
 - date: ''
   title: News Releases
   url: https://investors.cinfin.com/2026-01-30-Cincinnati-Financial-Corporation-Increases-Regular-Quarterly-Cash-Dividend
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Cincinnati Financial Rate Limits
   slug: cincinnati-financial-rate-limits
 score:
   band: emerging
-  composite: 14.8
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 16.6
+      score: 21.7
+      weight: 0.15
+    base: 16.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 14.8
+    developer_ergonomics: 10.9
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 16.8
   provenance:
-    conformance: first-party
+    conformance: unknown
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

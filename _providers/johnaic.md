@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +85,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://johnaic.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/johnaic/privacy/johnaic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/johnaic-privacy-policy.yml
 created: '2026-10-24'
 description: Johnaic provides sovereign AI infrastructure solutions for organizations seeking data ownership, scalability, and independence from public cloud platforms. Their offerings include pre‑configured high‑density compute, model optimization, and air‑gapped security, enabling enterprises to deploy AI workloads on‑premise while maintaining compliance and cost control. The company emphasizes intelligence sovereignty, reducing operational overhead, and delivering turnkey systems for large‑scale AI deployments.
 image: https://johnaic.com/images/og-image.jpg
@@ -86,24 +101,35 @@ network: true
 overview: 'Johnaic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Infrastructure, Sovereign, and Enterprise.
 
 
-  Johnaic''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+  Johnaic''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 random_paper: 12
 score:
   band: minimal
-  composite: 5.9
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 15.1
+      score: 1.0
+      weight: 0.15
+    base: 6.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.03
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.1
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -112,7 +138,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 8.4
+  previous_composite: 3.9
   provenance:
     conformance: unknown
     mcp: unknown
@@ -121,9 +147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

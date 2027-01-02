@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 0
   name: Fauna Agentic Access
   operation_count: 10
   slug: fauna-agentic-access
-  summary_line: 10 operations · 8 acting
+  summary_line: 10 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://db.fauna.com
@@ -325,7 +335,7 @@ modified: '2026-09-17'
 name: Fauna
 nav: Providers
 network: true
-overview: 'Fauna publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event Streaming API, EventFeeds API, Query API, and 6 more. Tagged areas include Database, Document Database, Serverless, Distributed Systems, and Change Data Capture.
+overview: 'Fauna publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Event Streaming API, EventFeeds API, Query API, and 6 more. Tagged areas include Database, Document Database, Serverless, Distributed Systems, and Change Data Capture.
 
 
   The Fauna catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -336,7 +346,7 @@ plans:
 - name: Fauna Plans Pricing
   plan_count: 4
   slug: fauna-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Fauna Rate Limits
@@ -398,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

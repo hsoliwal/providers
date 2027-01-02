@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Agentharbor Agency Agentic Access
+  name: Agent Harbor Agentic Access
   operation_count: 20
   slug: agentharbor-agency-agentic-access
   summary_line: 20 operations · 3 acting
@@ -131,8 +141,13 @@ apis:
   description: The .well Known API from Agent Harbor — 2 operation(s) for .well known.
   name: Agent Harbor .well Known API
   slug: agentharbor-agency-well-known-api
-artifact_total: 26
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/agentharbor-agency/capabilities/agentharbor-agency-capability-edges.yml
+  title: Agent Harbor Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentharbor-agency-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentharbor-agency/agentic-access/agentharbor-agency-agentic-access.yml
   title: ''
@@ -237,6 +252,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/agentharbor
+- group: commercial
+  href: https://artifacts.apis.io/agentharbor-agency/terms/agentharbor-agency-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentharbor-agency-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentharbor-agency/privacy/agentharbor-agency-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentharbor-agency-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentharbor-agency/eligibility/agentharbor-agency-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentharbor-agency-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentharbor-agency/ai-preferences/agentharbor-agency-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentharbor-agency-ai-preferences.yml
 created: '2026-10-31'
 description: 'Agent Harbor runs pay-per-call services that AI agents call and pay for themselves: company data, site audits, public records and developer tools, settled in USDC over x402 on Base. No account or API key. Managed agent fleets for businesses, too.'
 image: https://agentharbor.agency/img/brand/og-image-1200x630.png
@@ -245,21 +280,21 @@ modified: '2026-10-31'
 name: Agent Harbor
 nav: Providers
 network: true
-overview: 'Agent Harbor publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents.json API, Ai Crawlers API, Audit API, and 13 more. Tagged areas include Artificial Intelligence, Pay-per-call, Blockchain, Data, and Automation.
+overview: 'Agent Harbor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Agents.json API, Ai Crawlers API, Audit API, and 13 more. Tagged areas include Artificial Intelligence, Pay-per-call, Blockchain, Data, and Automation.
 
 
   The Agent Harbor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Harbor''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 18 more developer resources.'
+  Agent Harbor''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
 plans:
-- name: Agentharbor Agency Plans Pricing
+- name: Agent Harbor Plans Pricing
   plan_count: 3
   slug: agentharbor-agency-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Agentharbor Agency Rate Limits
+  name: Agent Harbor Rate Limits
   slug: agentharbor-agency-rate-limits
 rules:
 - authorship: generated
@@ -274,30 +309,48 @@ rules:
     info: 1
     warn: 1
   slug: agentharbor-agency-rules
-scopes:
-- name: Agentharbor Agency Scopes
-  scope_count: 0
-  slug: agentharbor-agency-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.58
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.2
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 27.9
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 45.7
+    contract_quality: 44.5
+    developer_ergonomics: 48.1
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,21 +366,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentharbor-agency/agentharbor-agency-2026-12-08T091642.png
 security:
 - kind: authentication
-  name: Agentharbor Agency Authentication
+  name: Agent Harbor Authentication
   slug: agentharbor-agency-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentharbor Agency Domain Security
+  name: Agent Harbor Domain Security
   slug: agentharbor-agency-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

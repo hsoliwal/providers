@@ -20,34 +20,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Defoorreport Com Agentic Access
+  name: DeFoor Report Agentic Access
   operation_count: 1
   slug: defoorreport-com-agentic-access
   summary_line: 1 operation
@@ -61,8 +71,13 @@ apis:
   description: The News API from DeFoor Report — 1 operation(s) for news.
   name: DeFoor Report News API
   slug: defoorreport-com-news-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/defoorreport-com/capabilities/defoorreport-com-capability-edges.yml
+  title: DeFoor Report Business Capability Map
+  type: CapabilityMap
+  url: capabilities/defoorreport-com-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/defoorreport-com/integrations/defoorreport-com-integration-edges.yml
   title: ''
@@ -229,8 +244,41 @@ common:
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@defoorreport
+- group: commercial
+  href: https://artifacts.apis.io/defoorreport-com/terms/defoorreport-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/defoorreport-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/defoorreport-com/privacy/defoorreport-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/defoorreport-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/defoorreport-com/eligibility/defoorreport-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/defoorreport-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/defoorreport-com/ai-preferences/defoorreport-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/defoorreport-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/defoorreport-com/data-license/defoorreport-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/defoorreport-com-data-license.yml
 created: '2026-11-05'
 description: The DeFoor Report is an hourly, ranked AI and large-language-model news front page published by DeFoor Innovations (edited by Nathan DeFoor, based in Georgia, USA). It aggregates headlines on AI labs, the LLM race, agents, robotics, AI jobs, funding, policy, health, security breaches and crypto, linking each story to its original publisher, and runs an AI startup directory. Its llms.txt advertises a key-authenticated news index API (GET https://argolabs.us/v1/news) with an OpenAPI description, and a remote Streamable HTTP MCP server at mcp.defoorreport.com with OAuth sign-in and tools such as top_news, search_news and save_story.
+finops:
+- has_sources: true
+  method: derived
+  name: DeFoor Report Finops
+  primary_unit: ''
+  service_category: ''
+  slug: defoorreport-com-finops
+  template: true
 image: https://defoorreport.com/og/defoor-report.png
 json_schemas:
 - name: Story
@@ -250,21 +298,21 @@ modified: '2026-11-05'
 name: DeFoor Report
 nav: Providers
 network: true
-overview: 'DeFoor Report publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including News API, and 1 more. Tagged areas include Company, News, Artificial Intelligence, Media, and News Aggregation.
+overview: 'DeFoor Report publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including News API, and 1 more. Tagged areas include Company, News, Artificial Intelligence, Media, and News Aggregation.
 
 
   The DeFoor Report catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DeFoor Report''s developer surface includes authentication, signup flow, support, YouTube channel, and 32 more developer resources.'
+  DeFoor Report''s developer surface includes authentication, signup flow, support, YouTube channel, and 38 more developer resources.'
 plans:
-- name: Defoorreport Com Plans Pricing
+- name: DeFoor Report Plans Pricing
   plan_count: 1
   slug: defoorreport-com-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 2
-  name: Defoorreport Com Rate Limits
+  name: DeFoor Report Rate Limits
   slug: defoorreport-com-rate-limits
 rules:
 - authorship: generated
@@ -281,21 +329,45 @@ rules:
   slug: defoorreport-com-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    base: 46.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.42
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 69.2
     catalog_earned_first_party: 16.0
     catalog_gap: 45.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 56.1
-    developer_ergonomics: 18.5
-    discoverability: 73.3
-    operational_transparency: 31.6
+    contract_quality: 63.0
+    developer_ergonomics: 18.0
+    discoverability: 86.7
+    operational_transparency: 28.6
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-states
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,22 +383,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Defoorreport Com Authentication
+  name: DeFoor Report Authentication
   slug: defoorreport-com-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Defoorreport Com Domain Security
+  name: DeFoor Report Domain Security
   slug: defoorreport-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: defoorreport-get-ai-news

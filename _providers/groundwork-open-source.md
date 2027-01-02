@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 17.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The agent API from Groundwork Open Source — 8 operation(s) for agent.
@@ -86,7 +96,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/groundwork-open-source/capabilities/groundwork-open-source-capability-edges.yml
-  title: ''
+  title: Groundwork Open Source Business Capability Map
   type: CapabilityMap
   url: capabilities/groundwork-open-source-capability-edges.yml
 - group: operate
@@ -94,7 +104,7 @@ common:
   type: IssueTracker
   url: https://github.com/gwos/tcg/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/gwos/tcg/blob/master/LICENSE
 - group: docs
@@ -178,6 +188,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/gwos
+- group: commercial
+  href: https://artifacts.apis.io/groundwork-open-source/data-license/groundwork-open-source-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/groundwork-open-source-data-license.yml
 created: '2026-07-17'
 description: GroundWork Open Source, Inc. builds GroundWork Monitor, an open-source-based IT and network monitoring platform for hybrid infrastructure, assembling Nagios Core, Telegraf, InfluxDB, and Grafana into a unified availability, event, and metrics monitoring product. Its integration layer, the Transit Connection Generator (TCG), exposes a Controller REST API and a Go SDK for feeding host/ service inventory, metrics, alert events, and downtime windows into the GroundWork Foundation server. The platform is self-hosted; all source lives on GitHub under the gwos organization (TCG, Nagios Core, Grafana, and Telegraf forks). Surfaced as a portfolio company of Canaan Partners and enriched here from its live GitHub org and published Swagger 2.0 API specification.
 image: https://raw.githubusercontent.com/gwos/tcg/master/.github/img/readme_image.png
@@ -186,13 +201,13 @@ modified: '2026-07-19'
 name: Groundwork Open Source
 nav: Providers
 network: true
-overview: 'Groundwork Open Source publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Alert API, Downtimes API, and 3 more. Tagged areas include Company, Monitoring, Network Monitoring, IT Infrastructure, and Observability.
+overview: 'Groundwork Open Source publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agent API, Alert API, Downtimes API, and 3 more. Tagged areas include Company, Monitoring, Network Monitoring, IT Infrastructure, and Observability.
 
 
   The Groundwork Open Source catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Groundwork Open Source''s developer surface includes authentication, documentation, API reference, and 17 more developer resources.'
+  Groundwork Open Source''s developer surface includes authentication, documentation, API reference, and 18 more developer resources.'
 random_paper: 7
 rules:
 - authorship: generated
@@ -208,24 +223,49 @@ rules:
     warn: 2
   slug: groundwork-open-source-rules
 score:
-  band: thin
-  composite: 26.3
+  band: emerging
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: -3.06
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 2.1
     contract_governance: 18.2
-    contract_quality: 44.6
-    developer_ergonomics: 37.5
+    contract_quality: 54.4
+    developer_ergonomics: 36.6
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 25.1
+    operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 26.2
   provenance:
     conformance: derived
     contracts:
@@ -241,8 +281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

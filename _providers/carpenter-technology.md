@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,7 +62,7 @@ common:
   url: conformance/carpenter-technology-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/carpenter-technology/conformance/carpenter-technology-conformance.yml
-  title: ''
+  title: Quality and management-system certifications
   type: Compliance
   url: conformance/carpenter-technology-conformance.yml
 - group: agent
@@ -77,15 +87,19 @@ common:
   type: InvestorRelations
   url: https://ir.carpentertechnology.com
 - group: other
-  title: ''
+  title: Carpenter Alloy Finder
   type: AlloyFinder
   url: https://www.carpentertechnology.com/alloy-finder
 - group: other
-  title: ''
+  title: Resource Library
   type: KnowledgeCenter
   url: https://www.carpentertechnology.com/resources
+- group: other
+  title: Customer Solutions
+  type: Solutions
+  url: https://www.carpentertechnology.com/customer-solutions
 - group: auth
-  title: ''
+  title: Quality Assurance and Control
   type: Certification
   url: https://www.carpentertechnology.com/quality-assurance-and-control
 - group: other
@@ -93,7 +107,7 @@ common:
   type: Sustainability
   url: https://www.carpentertechnology.com/sustainability/overview
 - group: start
-  title: ''
+  title: Customer / Member Login
   type: Login
   url: https://www.carpentertechnology.com/_hcms/mem/login
 - group: operate
@@ -116,6 +130,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.carpentertechnology.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/carpenter-technology/terms/carpenter-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carpenter-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carpenter-technology/privacy/carpenter-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carpenter-technology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carpenter-technology/eligibility/carpenter-technology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carpenter-technology-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/carpenter-technology/data-license/carpenter-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carpenter-technology-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Carpenter Technology sells physical specialty alloys — its entire web estate is a HubSpot CMS marketing site whose only login is a HubSpot membership content gate, and every spec and /.well-known path probed on carpentertechnology.com, www.carpentertechnology.com, ir.carpentertechnology.com and www.carpenteradditive.com returned 404 or a "Invalid key" catch-all, with no developer portal, GitHub organization or SDK anywhere.
@@ -141,7 +175,7 @@ network: true
 overview: 'Carpenter Technology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Specialty Alloys, Titanium, Stainless Steel, Aerospace, and Defense.
 
 
-  Carpenter Technology''s developer surface includes engineering blog and 17 more developer resources.'
+  Carpenter Technology''s developer surface includes engineering blog and 22 more developer resources.'
 press:
 - date: ''
   title: Carpenter Technology Vs Intelligent
@@ -158,23 +192,34 @@ press:
 - date: ''
   title: A Look At Carpenter Technology (CRS) Valuation After ...
   url: https://finance.yahoo.com/news/look-carpenter-technology-crs-valuation-151330338.html
-random_paper: 5
+random_paper: 13
 score:
   band: emerging
-  composite: 17.6
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 12.1
+      score: 16.1
+      weight: 0.15
+    base: 17.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -182,7 +227,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 17.6
+  previous_composite: 17.8
   provenance:
     conformance: first-party
   regulatory:
@@ -190,9 +235,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

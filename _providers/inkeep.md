@@ -18,37 +18,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 6
   human_in_the_loop: 0
   name: Inkeep Agentic Access
-  operation_count: 5
+  operation_count: 9
   slug: inkeep-agentic-access
-  summary_line: 5 operations · 4 acting
+  summary_line: 9 operations · 6 acting
 api_count: 2
 apis:
 - description: REST management surface for the Inkeep Agents framework - create and operate agents, sub-agents, projects, tools, MCP servers, conversations, and feedback for building no-code or TypeScript-SDK AI age
@@ -61,6 +71,7 @@ apis:
   slug: inkeep-analytics-api
 - baseURL: https://api.inkeep.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Challenge API from Inkeep — 1 operation(s) for challenge.
   name: Inkeep Challenge API
   slug: inkeep-challenge-api
@@ -71,12 +82,13 @@ apis:
   slug: inkeep-chat-sessions-api
 - baseURL: https://api.inkeep.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Hello API from Inkeep — 1 operation(s) for hello.
   name: Inkeep Hello API
   slug: inkeep-hello-api
-- baseURL: https://api.inkeep.com
+- baseURL: https://api.inkeep.com/v1
   baseurl_source: declared
-  description: The Chat Completions API from Inkeep — 2 operation(s) for chat completions.
+  description: The Chat Completions API from Inkeep, for chat completions.
   name: Inkeep Chat Completions API
   slug: inkeep-chat-completions-api
 artifact_total: 18
@@ -95,6 +107,11 @@ collections:
   name: Inkeep AI & Analytics API
   slug: open-inkeep
 common:
+- group: other
+  href: https://artifacts.apis.io/inkeep/capabilities/inkeep-capability-edges.yml
+  title: Inkeep Business Capability Map
+  type: CapabilityMap
+  url: capabilities/inkeep-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/inkeep/agentic-access/inkeep-agentic-access.yml
   title: ''
@@ -150,6 +167,27 @@ common:
   title: ''
   type: Blog
   url: https://inkeep.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/inkeep/compliance/inkeep-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inkeep-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inkeep/open-knowledge
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inkeep/open-knowledge-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inkeep/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inkeep/agents
 created: '2026-06-20'
 description: Inkeep is an AI support and agent platform for documentation and products. Its developer platform exposes an OpenAI-compatible RAG / chat completions API over your own content, an Analytics API for logging conversations, feedback, and events, and an Agents / management surface for building and operating AI agents and copilot experiences.
 finops:
@@ -166,18 +204,18 @@ modified: '2026-06-20'
 name: Inkeep
 nav: Providers
 network: true
-overview: 'Inkeep publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Challenge API, Chat Sessions API, and 3 more. Tagged areas include Artificial Intelligence, Support, RAG, Agents, and Documentation.
+overview: 'Inkeep publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Challenge API, Chat Sessions API, and 3 more. Tagged areas include Artificial Intelligence, Support, RAG, Agents, and Documentation.
 
 
   The Inkeep catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inkeep''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Inkeep''s developer surface includes authentication, documentation, engineering blog, and 15 more developer resources.'
 plans:
 - name: Inkeep Plans Pricing
   plan_count: 4
   slug: inkeep-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Inkeep Rate Limits
@@ -197,38 +235,61 @@ rules:
   slug: inkeep-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 15.1
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.32
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 11.4
-    contract_quality: 52.1
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 33.4
+    contract_quality: 53.5
+    developer_ergonomics: 37.7
+    discoverability: 73.2
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

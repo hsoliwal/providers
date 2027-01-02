@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: CKAN Action API for Teagasc Open Data, ~18 datasets. Base URL https://opendata.teagasc.ie/api/3/action/.
@@ -82,7 +92,7 @@ description: Teagasc Open Data is a government agency open-data portal for Irela
 finops:
 - has_sources: false
   method: generated
-  name: Opendata Teagasc Ie Finops
+  name: Teagasc Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: opendata-teagasc-ie-finops
@@ -98,17 +108,28 @@ overview: 'Teagasc Open Data is listed with 1 API on the [APIs.io](https://apis.
 
   Teagasc Open Data''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Opendata Teagasc Ie Plans Pricing
+- name: Teagasc Open Data Plans Pricing
   plan_count: 0
   slug: opendata-teagasc-ie-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 0
-  name: Opendata Teagasc Ie Rate Limits
+  name: Teagasc Open Data Rate Limits
   slug: opendata-teagasc-ie-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 6.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 13.3
+      score: 2.8
+      weight: 0.15
+    base: 7.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.0
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -116,12 +137,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -132,15 +153,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 6.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +171,7 @@ score:
 screenshot: https://apis.io/screenshots/opendata-teagasc-ie/opendata-teagasc-ie-2026-06-20T190948.png
 security:
 - kind: domain-security
-  name: Opendata Teagasc Ie Domain Security
+  name: Teagasc Open Data Domain Security
   slug: opendata-teagasc-ie-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: opendata-teagasc-ie

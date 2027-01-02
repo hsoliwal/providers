@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 187
   human_in_the_loop: 6
@@ -374,7 +384,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/deutsche-telekom/capabilities/deutsche-telekom-capability-edges.yml
-  title: ''
+  title: Deutsche Telekom Business Capability Map
   type: CapabilityMap
   url: capabilities/deutsche-telekom-capability-edges.yml
 - group: operate
@@ -507,7 +517,7 @@ common:
   type: GettingStarted
   url: https://developer.telekom.com/en/api-portal
 - group: company
-  title: ''
+  title: Vonage CPaaS Partner
   type: Partner
   url: https://www.vonage.com/communications-apis/
 - group: other
@@ -522,6 +532,10 @@ common:
   title: ''
   type: Blog
   url: https://developer.telekom.com/en/news
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/telekom/sutura
 created: '2026-05-25'
 description: Deutsche Telekom AG is Europe's largest telecommunications operator, headquartered in Bonn, Germany, serving more than 250 million mobile customers across 50+ countries. It is the parent company of T-Mobile US (NASDAQ TMUS) and the majority owner of T-Systems International, its enterprise IT and cloud arm. For developers, Deutsche Telekom operates a public developer portal at developer.telekom.com offering a MagentaBusiness CPaaS suite (SMS, RCS, Voice, Video, Conversational Connect, Reports, AI Studio) built in partnership with Vonage, plus a growing portfolio of GSMA Open Gateway / CAMARA-aligned Network APIs (Number Verification, Verify, 5G Slices) launched jointly with T-Mobile US. T-Systems operates Open Telekom Cloud, an OpenStack-based sovereign public cloud with full REST APIs across compute, storage, networking, container, database, AI, and API Gateway services. Deutsche Telekom is also a substantial open-source contributor — its github.com/telekom organization publishes
   245+ repositories including the Open Telekom Integration Platform (O28M), the TARDIS control-plane suite (with OpenAPI 3 specs for Rover, Controlplane, Identity, Discovery, File Manager, Secret Manager, and Stargate), the Horizon pub/sub event-streaming ecosystem, the Scale design system, Wurzel RAG ETL framework, and Kubernetes-native networking and IPAM operators.
@@ -545,14 +559,14 @@ modified: '2026-05-25'
 name: Deutsche Telekom
 nav: Providers
 network: true
-overview: 'Deutsche Telekom publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including ApiChangelog API, ApiExposure API, ApiRoadmap API, and 47 more. Tagged areas include Telecommunications, Mobile Network Operator, CPaaS, Network APIs, and 5G.
+overview: 'Deutsche Telekom publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including ApiChangelog API, ApiExposure API, ApiRoadmap API, and 47 more. Tagged areas include Telecommunications, Mobile Network Operator, CPaaS, Network APIs, and 5G.
 
 
   The Deutsche Telekom catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deutsche Telekom''s developer surface includes authentication, YouTube channel, documentation, getting-started guide, engineering blog, and 31 more developer resources.'
-random_paper: 19
+  Deutsche Telekom''s developer surface includes authentication, YouTube channel, documentation, getting-started guide, engineering blog, and 32 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -573,22 +587,39 @@ scopes:
   summary_line: 13 scopes · clientCredentials
 score:
   band: thin
-  composite: 34.7
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 20.4
+      score: 25.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.42
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: -0.5
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 44.4
-    developer_ergonomics: 45.2
-    discoverability: 63.4
-    operational_transparency: 28.9
+    contract_quality: 49.3
+    developer_ergonomics: 50.5
+    discoverability: 64.3
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -597,11 +628,11 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.5
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
-      callable: 21.2
+      callable: 31.6
       derived: 0
       marker_coverage: 0.0
       total: 38
@@ -610,10 +641,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -646,7 +677,7 @@ tags:
 - T-Systems
 - T-Mobile
 - Magenta
-- MagentaBusiness
+- Magenta Business
 - API Gateway
 - Open Source
 - Germany

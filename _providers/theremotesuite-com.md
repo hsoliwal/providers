@@ -17,32 +17,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Support centre provides the API reference for The Remote Suite.
@@ -53,6 +64,11 @@ apis:
   slug: theremotesuite-com-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/theremotesuite-com/mcp/theremotesuite-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/theremotesuite-com-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/theremotesuite-com/rate-limits/theremotesuite-com-rate-limits.yml
   title: ''
@@ -141,6 +157,31 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.theremotesuite.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/theremotesuite-com/terms/theremotesuite-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theremotesuite-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theremotesuite-com/privacy/theremotesuite-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theremotesuite-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theremotesuite-com/eligibility/theremotesuite-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theremotesuite-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/theremotesuite-com/ai-preferences/theremotesuite-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/theremotesuite-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/theremotesuite-com/data-license/theremotesuite-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theremotesuite-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: The API reference pages are JavaScript-rendered single-page apps, preventing machine-readable spec extraction.
@@ -172,11 +213,11 @@ overview: 'The Remote Suite is listed with 2 APIs on the [APIs.io](https://apis.
   The The Remote Suite catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  The Remote Suite''s developer surface includes authentication, documentation, support, and 16 more developer resources.'
-random_paper: 19
+  The Remote Suite''s developer surface includes authentication, documentation, support, and 22 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Theremotesuite Com Rate Limits
+  name: The Remote Suite Rate Limits
   slug: theremotesuite-com-rate-limits
 rules:
 - authorship: generated
@@ -192,35 +233,46 @@ rules:
     warn: 1
   slug: theremotesuite-com-rules
 scopes:
-- name: Theremotesuite Com Scopes
-  scope_count: 0
+- name: The Remote Suite Scopes
+  scope_count: 3
   slug: theremotesuite-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.1
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 16.9
-    developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 21.1
+    contract_quality: 19.0
+    developer_ergonomics: 25.6
+    discoverability: 60.0
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.2
+  previous_composite: 33.1
   provenance:
     conformance: first-party
     contracts:
@@ -228,26 +280,27 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 security:
 - kind: authentication
-  name: Theremotesuite Com Authentication
+  name: The Remote Suite Authentication
   slug: theremotesuite-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Theremotesuite Com Domain Security
+  name: The Remote Suite Domain Security
   slug: theremotesuite-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: theremotesuite-com

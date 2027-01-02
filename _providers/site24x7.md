@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Open access
-  onboarding: open
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -15,37 +15,47 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Site24X7 Agentic Access
+  name: Site24x7 Agentic Access
   operation_count: 74
   slug: site24x7-agentic-access
   summary_line: 74 operations · 36 acting
@@ -148,7 +158,7 @@ common:
   url: https://www.postman.com/kinlaneapi/site24x7/overview
 - group: other
   href: https://artifacts.apis.io/site24x7/capabilities/site24x7-capability-edges.yml
-  title: ''
+  title: Site24x7 Business Capability Map
   type: CapabilityMap
   url: capabilities/site24x7-capability-edges.yml
 - group: agent
@@ -223,6 +233,11 @@ common:
   title: ''
   type: FinOps
   url: finops/site24x7-finops.yml
+- group: other
+  href: https://artifacts.apis.io/site24x7/compliance/site24x7-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/site24x7-compliance.yml
 created: '2026-06-13'
 description: Site24x7 is a full-stack cloud monitoring platform with a REST API for managing monitors, on-call schedules, alerts, SLAs, and accessing availability and performance metrics. The platform covers website uptime, server infrastructure, cloud services (AWS, Azure, GCP), application performance (APM), real user monitoring (RUM), network devices, databases, and synthetic transactions. The API uses OAuth 2.0 via the Zoho Developer Console and supports multiple regional data centers across the US, EU, India, Australia, Japan, Canada, UK, UAE, and Saudi Arabia.
 examples:
@@ -238,7 +253,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Site24X7 Finops
+  name: Site24x7 Finops
   primary_unit: ''
   service_category: ''
   slug: site24x7-finops
@@ -264,21 +279,21 @@ modified: '2026-06-13'
 name: Site24x7
 nav: Providers
 network: true
-overview: 'Site24x7 publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Current Status API, Maintenance Windows API, and 8 more. Tagged areas include Monitoring, Observability, Uptime, Infrastructure, and Cloud.
+overview: 'Site24x7 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Alarms API, Current Status API, Maintenance Windows API, and 8 more. Tagged areas include Monitoring, Observability, Uptime, Infrastructure, and Cloud.
 
 
   The Site24x7 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Site24x7''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Site24x7''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Site24X7 Plans Pricing
+- name: Site24x7 Plans Pricing
   plan_count: 8
   slug: site24x7-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 3
-  name: Site24X7 Rate Limits
+  name: Site24x7 Rate Limits
   slug: site24x7-rate-limits
 rules:
 - authorship: generated
@@ -294,23 +309,40 @@ rules:
   slug: site24x7-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 15.1
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.87
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 62.6
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 40.0
+    contract_quality: 70.8
+    developer_ergonomics: 24.4
+    discoverability: 73.2
+    operational_transparency: 40.5
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     contracts:
@@ -323,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -333,19 +365,19 @@ score:
 screenshot: https://apis.io/screenshots/site24x7/site24x7-2026-06-20T193955.png
 security:
 - kind: authentication
-  name: Site24X7 Authentication
+  name: Site24x7 Authentication
   slug: site24x7-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Site24X7 Domain Security
+  name: Site24x7 Domain Security
   slug: site24x7-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Site24X7 Vulnerability Disclosure
+  name: Site24x7 Vulnerability Disclosure
   slug: site24x7-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Site24X7 Trust Center
+  name: Site24x7 Trust Center
   slug: site24x7-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, GDPR, CSA STAR
 slug: site24x7

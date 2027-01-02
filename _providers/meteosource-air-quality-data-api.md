@@ -15,40 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Meteosource Air Quality Data Api Agentic Access
-  operation_count: 8
+  name: MeteoSource Air Quality Data API Agentic Access
+  operation_count: 7
   slug: meteosource-air-quality-data-api-agentic-access
-  summary_line: 8 operations
+  summary_line: 7 operations
 api_count: 1
 apis:
 - baseURL: https://www.meteosource.com/api/v1
@@ -146,7 +156,7 @@ description: MeteoSource provides an Air Quality API delivering hour-by-hour pol
 finops:
 - has_sources: false
   method: generated
-  name: Meteosource Air Quality Data Api Finops
+  name: MeteoSource Air Quality Data API Finops
   primary_unit: request
   service_category: API
   slug: meteosource-air-quality-data-api-finops
@@ -157,7 +167,7 @@ modified: '2026-05-19'
 name: MeteoSource Air Quality Data API
 nav: Providers
 network: true
-overview: 'MeteoSource Air Quality Data API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Locations API, Weather API, and Weather maps API. Tagged areas include Air Quality, Environmental Data, Forecasting, and Weather.
+overview: 'MeteoSource Air Quality Data API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Locations API, Weather API, and Weather maps API. Tagged areas include Air Quality, Environmental Data, Forecasting, and Weather.
 
 
   The MeteoSource Air Quality Data API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -165,13 +175,13 @@ overview: 'MeteoSource Air Quality Data API publishes 3 API contracts indexed on
 
   MeteoSource Air Quality Data API''s developer surface includes authentication, developer portal, pricing, signup flow, engineering blog, and 7 more developer resources.'
 plans:
-- name: Meteosource Air Quality Data Api Plans Pricing
+- name: MeteoSource Air Quality Data API Plans Pricing
   plan_count: 3
   slug: meteosource-air-quality-data-api-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 5
-  name: Meteosource Air Quality Data Api Rate Limits
+  name: MeteoSource Air Quality Data API Rate Limits
   slug: meteosource-air-quality-data-api-rate-limits
 rules:
 - authorship: generated
@@ -188,7 +198,18 @@ rules:
   slug: meteosource-air-quality-data-api-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    base: 36.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.05
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.5
@@ -196,30 +217,30 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 51.4
-    developer_ergonomics: 33.3
+    contract_quality: 63.2
+    developer_ergonomics: 32.6
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 33.6
+    operational_transparency: 11.9
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 9
+      marker_coverage: 100.0
+      total: 3
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -228,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/meteosource-air-quality-data-api/meteosource-air-quality-data-api-2026-06-20T185257.png
 security:
 - kind: authentication
-  name: Meteosource Air Quality Data Api Authentication
+  name: MeteoSource Air Quality Data API Authentication
   slug: meteosource-air-quality-data-api-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Meteosource Air Quality Data Api Domain Security
+  name: MeteoSource Air Quality Data API Domain Security
   slug: meteosource-air-quality-data-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: meteosource-air-quality-data-api

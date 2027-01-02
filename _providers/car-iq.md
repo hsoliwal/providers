@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Car IQ payment platform
@@ -71,6 +81,11 @@ common:
   title: ''
   type: Website
   url: https://www.cariqpay.com
+- group: other
+  href: https://artifacts.apis.io/car-iq/privacy/car-iq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/car-iq-privacy-policy.yml
 coverage:
   checked: '2026-10-07'
   detail: No OpenAPI or other machine‑readable contract found on any discovered host.
@@ -92,35 +107,47 @@ network: true
 overview: 'Car IQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Fleet Management, and Fintech.
 
 
-  Car IQ''s developer surface includes documentation and 5 more developer resources.'
-random_paper: 21
+  Car IQ''s developer surface includes documentation and 6 more developer resources.'
+random_paper: 13
 score:
   band: minimal
-  composite: 5.0
+  composite: 5.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.97
+      facet: regulatory
+      mean: 19.5
+      score: 6.4
+      weight: 0.15
+    base: 7.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.42
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.2
+  previous_composite: 5.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 7.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/car-iq/car-iq-2026-11-03T123230.png
 security:
 - kind: domain-security
-  name: Car Iq Domain Security
+  name: Car IQ Domain Security
   slug: car-iq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: car-iq

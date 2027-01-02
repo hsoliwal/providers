@@ -15,36 +15,49 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 27.3
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
 - description: Programmatic send/receive/route over iMessage — 1:1 and group chats, attachments, rich links, tapbacks, typing indicators, location pins, webhook subscriptions and events.
   name: Chert Messaging API
   slug: chert-messaging-api
-artifact_total: 4
+- description: Create, read and end FaceTime calls on a provisioned Chert line, with call lifecycle events.
+  name: Chert FaceTime Calls API
+  slug: chert-facetime-calls-api
+artifact_total: 5
 asyncapis:
 - description: ''
   name: Chert Webhooks
@@ -53,7 +66,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.trychert.com/
+  url: https://chert.dev/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -149,41 +162,76 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chert-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/chert/terms/chert-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chert-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chert/privacy/chert-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chert-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chert/eligibility/chert-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chert-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chert/data-license/chert-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chert-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/cherthq/clawdtime
 created: '2026-07-17'
 description: Chert is iMessage infrastructure for reaching people at scale. Its Messaging API lets teams programmatically send, receive, route, and observe real iMessage conversations — blue-bubble threads from verified numbers with typing indicators, tapback reactions, reply context, multi-recipient group threads, SMS fallback, file attachments, rich-link previews, one-time location pins, and delivery receipts. Chert also ships native integrations for Salesforce, HubSpot, and Slack, plus webhook subscriptions and an event stream (message.received, reaction.added/removed) for real-time inbound replies. Auth is bearer token or HMAC-SHA256 request signing; writes support an idempotency_key. Chert is a Y Combinator (Spring 2026) company based in the San Francisco Bay Area.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chert.png
 layout: provider
-modified: '2026-07-18'
+modified: '2026-12-06'
 name: Chert
 nav: Providers
 network: true
-overview: 'Chert is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Messaging, iMessage, Communications, and Webhook.
+overview: 'Chert is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Messaging, I Message, Communications, and Webhook.
 
 
   The Chert catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Chert''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 15 more developer resources.'
-random_paper: 6
+  Chert''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 34.3
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 15.1
+      score: 16.3
+      weight: 0.15
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.72
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 59.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.3
+    operational_transparency: 11.9
+  previous_composite: 36.3
   provenance:
     mcp: derived
   regulatory:
@@ -191,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -213,9 +261,9 @@ slug: chert
 tags:
 - Company
 - Messaging
-- iMessage
+- I Message
 - Communications
 - Webhook
 - CRM Integration
-website: https://www.trychert.com/
+website: https://chert.dev/
 ---

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -227,68 +237,76 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/daprdev
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://dapr.io/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs.dapr.io/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.dapr.io/getting-started/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.dapr.io/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/dapr
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/dapr/dapr
 - group: build
-  title: ''
+  title: SDKs
   type: SDKs
   url: https://docs.dapr.io/sdks/
 - group: operate
-  title: ''
+  title: Discord
   type: Community
   url: https://discord.gg/ptHhX6jc34
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://github.com/dapr/dapr/blob/master/CHANGELOG.md
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://github.com/dapr/dapr/security/policy
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/dapr
 - group: design
   href: https://artifacts.apis.io/dapr/json-ld/dapr-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/dapr-context.jsonld
 - group: design
   href: https://artifacts.apis.io/dapr/vocabulary/dapr-vocabulary.yml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/dapr-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/dapr/rules/dapr-rules.yml
-  title: ''
+  title: Rules
   type: Rules
   url: rules/dapr-rules.yml
 - group: agent
   title: ''
   type: LlmsText
   url: https://dapr.io/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dapr/docs
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dapr/website
 created: '2025-01-08'
 description: Dapr (Distributed Application Runtime) is a portable, event-driven runtime that makes it easy for developers to build resilient, stateless, and stateful applications that run on the cloud and edge. It provides building block APIs for state management, pub/sub messaging, service invocation, bindings, actors, workflows, secrets, configuration, distributed locks, cryptography, jobs scheduling, health checks, and metadata.
 finops:
@@ -344,12 +362,12 @@ overview: 'Dapr publishes 13 API contracts indexed on the [APIs.io](https://apis
   The Dapr catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Dapr''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 16 more developer resources.'
+  Dapr''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 18 more developer resources.'
 plans:
 - name: Dapr Plans Pricing
   plan_count: 1
   slug: dapr-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Dapr Rate Limits
@@ -391,8 +409,25 @@ rules:
     warn: 4
   slug: dapr-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 40.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.14
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.0
@@ -400,15 +435,15 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 58.6
-    developer_ergonomics: 42.9
+    contract_quality: 60.4
+    developer_ergonomics: 48.1
     discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 39.1
+    operational_transparency: 33.3
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -421,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

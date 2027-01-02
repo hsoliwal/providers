@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Universal Commerce Protocol commerce server David serves at davidprotein.com/api/ucp/mcp, advertised in the store robots.txt and agents.md. Thirteen MCP tools cover catalog search and lookup, prod
@@ -201,6 +211,26 @@ common:
   title: ''
   type: Investors
   url: https://www.hiive.com/securities/david-protein-stock
+- group: commercial
+  href: https://artifacts.apis.io/david-protein/terms/david-protein-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/david-protein-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/david-protein/eligibility/david-protein-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/david-protein-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/david-protein/ai-preferences/david-protein-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/david-protein-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/david-protein/data-license/david-protein-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/david-protein-data-license.yml
 created: '2026-08-11'
 description: 'David is a New York nutrition company founded in 2023 by RXBAR co-founder Peter Rahal, selling high-protein bars (28g protein, 150 calories, 0g sugar), the Bronze and Gold bar lines, and protein ice cream pints direct-to-consumer, through wholesale, and in retail. David runs no developer program and publishes no OpenAPI, but its Shopify-hosted storefront at davidprotein.com serves a complete agent-commerce surface from its own hostnames: an agents.md / llms.txt instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, OAuth 2.0 and OpenID Connect discovery documents, and three live Model Context Protocol servers covering catalog search, product lookup, cart, checkout, shop policy Q&A, order status and returns.'
 image: https://davidprotein.com/cdn/shop/files/Group_524_4.png?v=1776707158
@@ -216,7 +246,7 @@ network: true
 overview: 'David Protein is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, MCP, Universal Commerce Protocol, Commerce, and E-Commerce.
 
 
-  David Protein''s developer surface includes documentation, getting-started guide, authentication, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  David Protein''s developer surface includes documentation, getting-started guide, authentication, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: David Protein Plans Pricing
   plan_count: 0
@@ -233,23 +263,34 @@ scopes:
   summary_line: 4 scopes · authorizationCode/refreshToken/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 29.4
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 19.5
+      score: 26.6
+      weight: 0.15
+    base: 27.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 46.9
+    developer_ergonomics: 45.8
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 29.4
+  previous_composite: 28.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -259,9 +300,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

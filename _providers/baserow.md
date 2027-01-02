@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 237
   human_in_the_loop: 10
@@ -521,7 +531,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/baserow/capabilities/baserow-capability-edges.yml
-  title: ''
+  title: Baserow Business Capability Map
   type: CapabilityMap
   url: capabilities/baserow-capability-edges.yml
 - group: operate
@@ -623,6 +633,10 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/baserow/refs/heads/main/json-ld/baserow-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/baserow/baserow-mcp
 created: '2026-06-12'
 description: Baserow is an open-source no-code database platform that allows teams to build databases, automations, applications, and AI agents without writing code. It offers a REST API for programmatically managing workspaces, databases, tables, rows, fields, and views. The platform is available as a cloud-hosted service at baserow.io or as a self-hosted deployment via Docker, giving organizations full control over their data. Baserow is GDPR, HIPAA, and SOC 2 Type II compliant, and is trusted by over 150,000 users as an open alternative to tools like Airtable.
 examples:
@@ -652,13 +666,13 @@ modified: '2026-06-12'
 name: Baserow
 nav: Providers
 network: true
-overview: 'Baserow publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin data scanner API, AI Assistant API, and 55 more. Tagged areas include No-Code, Database, Open Source, REST API, and Self-Hosted.
+overview: 'Baserow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Admin API, Admin data scanner API, AI Assistant API, and 55 more. Tagged areas include No-Code, Database, Open Source, REST API, and Self-Hosted.
 
 
   The Baserow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Baserow''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, FAQ, and 19 more developer resources.'
+  Baserow''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, FAQ, and 20 more developer resources.'
 plans:
 - name: Baserow Plans Pricing
   plan_count: 4
@@ -666,7 +680,7 @@ plans:
 - name: Baserow Price Estimates
   plan_count: 0
   slug: baserow-price-estimates
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 4
   name: Baserow Rate Limits
@@ -685,23 +699,40 @@ rules:
   slug: baserow-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 88.2
+    artifact_dirs: 25
+    catalog_earned: 83.7
     catalog_earned_first_party: 24.0
-    catalog_gap: 26.9
+    catalog_gap: 31.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 23.5
+    access_clarity: 40.4
+    contract_governance: 9.8
     contract_quality: 62.8
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 68.4
-  previous_composite: 48.8
+    developer_ergonomics: 34.2
+    discoverability: 73.2
+    operational_transparency: 69.0
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     contracts:
@@ -714,9 +745,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

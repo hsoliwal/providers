@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Jarvislabs Agentic Access
+  name: JarvisLabs Agentic Access
   operation_count: 13
   slug: jarvislabs-agentic-access
   summary_line: 13 operations · 7 acting
@@ -104,7 +114,7 @@ common:
   url: https://jarvislabs.ai/pricing
 - group: other
   href: https://artifacts.apis.io/jarvislabs/capabilities/jarvislabs-capability-edges.yml
-  title: ''
+  title: JarvisLabs Business Capability Map
   type: CapabilityMap
   url: capabilities/jarvislabs-capability-edges.yml
 - group: agent
@@ -158,7 +168,7 @@ description: JarvisLabs.ai is a GPU cloud for AI development that lets you launc
 finops:
 - has_sources: true
   method: generated
-  name: Jarvislabs Finops
+  name: JarvisLabs Finops
   primary_unit: ''
   service_category: Compute and GPU Cloud
   slug: jarvislabs-finops
@@ -169,7 +179,7 @@ modified: '2026-10-06'
 name: JarvisLabs
 nav: Providers
 network: true
-overview: 'JarvisLabs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Filesystems API, GPU Types API, and 2 more. Tagged areas include Artificial Intelligence, GPU, Cloud, Infrastructure, and Compute.
+overview: 'JarvisLabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Filesystems API, GPU Types API, and 2 more. Tagged areas include Artificial Intelligence, GPU, Cloud, Infrastructure, and Compute.
 
 
   The JarvisLabs catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,13 +187,13 @@ overview: 'JarvisLabs publishes 5 API contracts indexed on the [APIs.io](https:/
 
   JarvisLabs'' developer surface includes engineering blog, pricing, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Jarvislabs Plans Pricing
+- name: JarvisLabs Plans Pricing
   plan_count: 15
   slug: jarvislabs-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 4
-  name: Jarvislabs Rate Limits
+  name: JarvisLabs Rate Limits
   slug: jarvislabs-rate-limits
 rules:
 - authorship: generated
@@ -200,7 +210,24 @@ rules:
   slug: jarvislabs-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.02
+      facet: regulatory
+      mean: 15.1
+      score: 8.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.55
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.5
@@ -208,15 +235,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 54.0
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 36.6
+    contract_quality: 58.8
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -229,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -239,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/jarvislabs/jarvislabs-2026-07-25T223101.png
 security:
 - kind: authentication
-  name: Jarvislabs Authentication
+  name: JarvisLabs Authentication
   slug: jarvislabs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Jarvislabs Domain Security
+  name: JarvisLabs Domain Security
   slug: jarvislabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: jarvislabs

@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 7
+- acting_count: 8
   human_in_the_loop: 0
-  name: Patch Io Agentic Access
-  operation_count: 12
+  name: Patch Agentic Access
+  operation_count: 13
   slug: patch-io-agentic-access
-  summary_line: 12 operations · 7 acting
+  summary_line: 13 operations · 8 acting
 api_count: 2
 apis:
 - baseURL: https://api.patch.io/
@@ -91,7 +101,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/patch-io/capabilities/patch-io-capability-edges.yml
-  title: ''
+  title: Patch Business Capability Map
   type: CapabilityMap
   url: capabilities/patch-io-capability-edges.yml
 - group: agent
@@ -189,18 +199,18 @@ created: '2026-05-23'
 description: Patch is an API-first climate platform that helps companies procure carbon credits and removals, run climate strategy programs, and embed climate action into their own products. The core Patch API exposes carbon projects, estimates, and orders so developers can build offset purchase flows directly into checkouts, accounting systems, and ESG products. Patch also runs Radius (network-based impact acceleration), Offtake (climate tech funding and long-term credit access), and an RFP tool for carbon credit procurement. Official SDKs are available for Node.js, Python, Ruby, and other languages, and the API is documented with an OpenAPI 3 spec and Swagger UI.
 examples:
 - key_count: 2
-  name: Patch Io Create Order Example
+  name: Patch Create Order Example
   slug: patch-io-create-order-example
 - key_count: 2
-  name: Patch Io Place Order Example
+  name: Patch Place Order Example
   slug: patch-io-place-order-example
 - key_count: 2
-  name: Patch Io Retrieve Projects Example
+  name: Patch Retrieve Projects Example
   slug: patch-io-retrieve-projects-example
 finops:
 - has_sources: false
   method: generated
-  name: Patch Io Finops
+  name: Patch Finops
   primary_unit: ''
   service_category: API
   slug: patch-io-finops
@@ -217,10 +227,10 @@ json_schemas:
   property_count: 3
   slug: patch-io-technology-type
 json_structures:
-- name: Patch Io Order Structure
+- name: Patch Order Structure
   property_count: 9
   slug: patch-io-order-structure
-- name: Patch Io Project Structure
+- name: Patch Project Structure
   property_count: 7
   slug: patch-io-project-structure
 jsonld:
@@ -233,7 +243,7 @@ modified: '2026-08-08'
 name: Patch
 nav: Providers
 network: true
-overview: 'Patch publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Order Line Items API, Orders API, Projects API, and 1 more. Tagged areas include Climate, Carbon Credits, Carbon Removal, Offsets, and API-First.
+overview: 'Patch publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Order Line Items API, Orders API, Projects API, and 1 more. Tagged areas include Climate, Carbon Credits, Carbon Removal, Offsets, and API-First.
 
 
   The Patch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -241,13 +251,13 @@ overview: 'Patch publishes 4 API contracts indexed on the [APIs.io](https://apis
 
   Patch''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 17 more developer resources.'
 plans:
-- name: Patch Io Plans Pricing
+- name: Patch Plans Pricing
   plan_count: 1
   slug: patch-io-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 2
-  name: Patch Io Rate Limits
+  name: Patch Rate Limits
   slug: patch-io-rate-limits
 rules:
 - authorship: generated
@@ -275,23 +285,40 @@ rules:
   slug: patch-io-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.36
   coverage:
     artifact_dirs: 21
-    catalog_earned: 70.0
+    catalog_earned: 65.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.0
+    catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
-    contract_governance: 27.3
-    contract_quality: 63.2
-    developer_ergonomics: 23.8
+    access_clarity: 12.8
+    contract_governance: 13.6
+    contract_quality: 71.5
+    developer_ergonomics: 14.0
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 38.5
+    operational_transparency: 33.3
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -314,15 +341,15 @@ score:
 screenshot: https://apis.io/screenshots/patch-io/patch-io-2026-06-20T191438.png
 security:
 - kind: authentication
-  name: Patch Io Authentication
+  name: Patch Authentication
   slug: patch-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Patch Io Domain Security
+  name: Patch Domain Security
   slug: patch-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Patch Io Vulnerability Disclosure
+  name: Patch Vulnerability Disclosure
   slug: patch-io-vulnerability-disclosure
   summary_line: no policy recorded
 slug: patch-io

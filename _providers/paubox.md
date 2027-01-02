@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-11-06'
+  score: 58.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -56,8 +66,8 @@ apis:
 - description: Hosted Model Context Protocol server exposing 30 Paubox tools across email, forms and email marketing to MCP-compatible AI clients. Reachable over streamable HTTP at https://mcp.paubox.com/mcp with OA
   name: Paubox MCP Server
   slug: paubox-mcp-server
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Campaign analytics and reporting operations
   name: Paubox Analytics API
   phrasing_intents:
@@ -78,8 +88,8 @@ apis:
     question: How do I see the individual deliveries that went out for a campaign?
   phrasing_ops: 5
   slug: paubox-analytics-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Campaign mailing management and sending operations
   name: Paubox Campaign Mailings API
   phrasing_intents:
@@ -109,8 +119,8 @@ apis:
     question: Can I schedule a marketing email to go out at a specific date and time?
   phrasing_ops: 8
   slug: paubox-campaign-mailings-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Drip campaign management and automation operations
   name: Paubox Drip Campaigns API
   phrasing_intents:
@@ -156,8 +166,8 @@ apis:
     question: How do I send an email that fills a template with my own variables?
   phrasing_ops: 6
   slug: paubox-dynamic-templates-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/forms
+  baseurl_source: contract
   description: Create, list, update, copy, and archive forms (requires API key)
   name: Paubox Form management API
   phrasing_intents:
@@ -187,8 +197,8 @@ apis:
     question: Can I restore a form I archived?
   phrasing_ops: 8
   slug: paubox-form-management-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/forms
+  baseurl_source: contract
   description: Retrieve form definitions and accept submissions
   name: Paubox Forms API
   phrasing_intents:
@@ -216,8 +226,8 @@ apis:
     question: Was my email delivered, and did the recipient open it?
   phrasing_ops: 3
   slug: paubox-messages-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/forms
+  baseurl_source: contract
   description: List and export form submissions (requires API key)
   name: Paubox Submissions API
   phrasing_intents:
@@ -235,8 +245,8 @@ apis:
     question: Can I get a PDF copy of a form response, including the signature?
   phrasing_ops: 4
   slug: paubox-submissions-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Subscriber management operations
   name: Paubox Subscribers API
   phrasing_intents:
@@ -263,8 +273,8 @@ apis:
     question: How do I delete several subscribers at once?
   phrasing_ops: 7
   slug: paubox-subscribers-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Subscription list management operations
   name: Paubox Subscription Lists API
   phrasing_intents:
@@ -285,8 +295,8 @@ apis:
     question: Can I patch a subscription list's name instead of using PUT?
   phrasing_ops: 5
   slug: paubox-subscription-lists-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Subscriber opt-in and opt-out operations
   name: Paubox Subscriptions API
   phrasing_intents:
@@ -316,8 +326,8 @@ apis:
     question: How do I globally opt out every member of a subscription list in one call?
   phrasing_ops: 10
   slug: paubox-subscriptions-api
-- baseURL: https://api.paubox.com/v1/email
-  baseurl_source: declared
+- baseURL: https://api.paubox.com/v1/marketing
+  baseurl_source: contract
   description: Tracking link analytics and data operations
   name: Paubox Tracking Links API
   phrasing_intents:
@@ -387,7 +397,7 @@ common:
   url: https://www.paubox.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/paubox/capabilities/paubox-capability-edges.yml
-  title: ''
+  title: Paubox Business Capability Map
   type: CapabilityMap
   url: capabilities/paubox-capability-edges.yml
 - group: other
@@ -568,6 +578,26 @@ common:
   title: ''
   type: Contact
   url: mailto:support@paubox.com
+- group: commercial
+  href: https://artifacts.apis.io/paubox/terms/paubox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paubox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paubox/privacy/paubox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paubox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paubox/compliance/paubox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paubox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/paubox/eligibility/paubox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paubox-eligibility.yml
 created: '2026-08-26'
 description: Paubox is a HIPAA compliant, HITRUST certified email infrastructure company serving healthcare organizations in the United States. Its products encrypt outbound email without recipient portals, passwords, or plugins, and work alongside Google Workspace and Microsoft 365. The developer surface is three REST APIs on api.paubox.com — the Paubox Email API for transactional email (send, bulk send, message receipt, Handlebars dynamic templates, templated messages) with an SMTP relay alternative at smtp.paubox.com:587; the Paubox Marketing API for HIPAA compliant campaign mailings, drip campaigns, subscribers, subscription lists, tracking links and campaign analytics; and the Paubox Forms API for building, hosting and processing secure patient intake forms with public respondent endpoints and scoped management endpoints. Paubox publishes OpenAPI 3.0 definitions for all three, official SDKs for ten languages, a Node-based CLI, delivery webhooks, an llms.txt, an A2A agent card, a published
   Agent Skill, and a hosted MCP server at mcp.paubox.com exposing 30 tools across email, forms and marketing.
@@ -748,18 +778,18 @@ modified: '2026-10-06'
 name: Paubox
 nav: Providers
 network: true
-overview: 'Paubox publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Campaign Mailings API, Drip Campaigns API, and 10 more. Tagged areas include Email, HIPAA, Healthcare, Compliance, and Transactional Email.
+overview: 'Paubox publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Analytics API, Campaign Mailings API, Drip Campaigns API, and 10 more. Tagged areas include Email, HIPAA, Healthcare, Compliance, and Transactional Email.
 
 
   The Paubox catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Paubox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  Paubox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 48 more developer resources.'
 plans:
 - name: Paubox Plans Pricing
   plan_count: 2
   slug: paubox-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Paubox Rate Limits
@@ -779,23 +809,46 @@ rules:
   slug: paubox-rules
 score:
   band: exemplar
-  composite: 75.8
+  composite: 73.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.63
+      facet: regulatory
+      mean: 12.1
+      score: 29.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: -0.4
   facets:
-    access_clarity: 89.5
+    access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 73.5
-    developer_ergonomics: 78.6
+    contract_quality: 73.7
+    developer_ergonomics: 79.1
     discoverability: 80.0
-    operational_transparency: 71.1
-  previous_composite: 76.5
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -819,9 +872,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

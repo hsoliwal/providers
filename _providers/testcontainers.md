@@ -14,30 +14,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Testcontainers Cloud Agent API enables CI/CD pipelines and desktop environments to allocate hosted Docker container workers in the cloud. Authentication is performed via TC_CLOUD_TOKEN service acc
@@ -118,6 +128,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/testcontainers-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/testcontainers/claude-skills
 created: '2026-06-12'
 description: Testcontainers is an open-source library ecosystem that provides throwaway, lightweight Docker container instances for integration testing across more than a dozen programming languages including Java, Go, .NET, Node.js, and Python. Developers define real test dependencies — databases, message brokers, browsers — as code rather than relying on mocks or shared environments. Testcontainers Cloud extends the library to a hosted container runtime service that runs container-backed tests in the cloud, eliminating the need for a local Docker daemon and enabling parallel execution in CI/CD pipelines. The platform authenticates via a TC_CLOUD_TOKEN environment variable or service account token, and usage is metered in Worker Minutes bundled with Docker Pro, Team, and Business subscriptions.
 finops:
@@ -145,19 +159,30 @@ overview: 'Testcontainers is listed with 2 APIs on the [APIs.io](https://apis.io
   The Testcontainers catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Testcontainers'' developer surface includes documentation, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
+  Testcontainers'' developer surface includes documentation, getting-started guide, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Testcontainers Plans Pricing
   plan_count: 5
   slug: testcontainers-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Testcontainers Rate Limits
   slug: testcontainers-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 20.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.46
   coverage:
     artifact_dirs: 10
     catalog_earned: 51.0
@@ -165,23 +190,24 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 10.7
-    developer_ergonomics: 26.2
+    contract_quality: 12.7
+    developer_ergonomics: 31.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 18.9
+    operational_transparency: 11.9
+  previous_composite: 19.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

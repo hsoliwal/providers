@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: FutureInfra REST API documentation covering authentication, server creation, firewall, and payment.
@@ -53,8 +63,13 @@ apis:
   description: 'FutureInfra API as documented publicly: 44 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: FutureInfra API
   slug: futureinfra-ai-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/futureinfra-ai/capabilities/futureinfra-ai-capability-edges.yml
+  title: FutureInfra Business Capability Map
+  type: CapabilityMap
+  url: capabilities/futureinfra-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/futureinfra-ai/plans/futureinfra-ai-plans-pricing.yml
   title: ''
@@ -121,6 +136,7 @@ common:
   type: Hosts
   url: hosts/futureinfra-ai-hosts.yml
 - group: start
+  href: https://futureinfra.ai/console/?signup=1
   title: ''
   type: Sandbox
   url: https://futureinfra.ai/console/?signup=1&utm_source=site&utm_medium=header
@@ -177,6 +193,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/futureinfra
+- group: commercial
+  href: https://artifacts.apis.io/futureinfra-ai/terms/futureinfra-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/futureinfra-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/futureinfra-ai/privacy/futureinfra-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/futureinfra-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/futureinfra-ai/eligibility/futureinfra-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/futureinfra-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/futureinfra-ai/ai-preferences/futureinfra-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/futureinfra-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/futureinfra-ai/data-license/futureinfra-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/futureinfra-ai-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation provides API overview but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files are available.
@@ -227,15 +268,15 @@ overview: 'FutureInfra is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The FutureInfra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FutureInfra''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  FutureInfra''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
 plans:
-- name: Futureinfra Ai Plans Pricing
+- name: FutureInfra Plans Pricing
   plan_count: 11
   slug: futureinfra-ai-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Futureinfra Ai Rate Limits
+  name: FutureInfra Rate Limits
   slug: futureinfra-ai-rate-limits
 rules:
 - authorship: generated
@@ -250,29 +291,35 @@ rules:
     info: 1
     warn: 3
   slug: futureinfra-ai-rules
-scopes:
-- name: Futureinfra Ai Scopes
-  scope_count: 0
-  slug: futureinfra-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 45.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 38.1
+    contract_quality: 30.1
+    developer_ergonomics: 62.8
     discoverability: 66.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,11 +331,11 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.9
+  previous_composite: 45.7
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -298,21 +345,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/futureinfra-ai/futureinfra-ai-2026-11-03T132418.png
 security:
 - kind: authentication
-  name: Futureinfra Ai Authentication
+  name: FutureInfra Authentication
   slug: futureinfra-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Futureinfra Ai Domain Security
+  name: FutureInfra Domain Security
   slug: futureinfra-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: futureinfra-ai

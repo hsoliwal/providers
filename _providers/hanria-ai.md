@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Hanria Ai Agentic Access
+  name: hanria-ai Agentic Access
   operation_count: 1
   slug: hanria-ai-agentic-access
   summary_line: 1 operation · 1 acting
@@ -53,8 +63,13 @@ apis:
 - description: Check a proposed agent action against an operator-authored mandate.
   name: Check
   slug: check
-artifact_total: 9
+artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/hanria-ai/mcp/hanria-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/hanria-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/hanria-ai/agentic-access/hanria-ai-agentic-access.yml
   title: ''
@@ -133,6 +148,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://hanria.ai/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/hanria-ai/terms/hanria-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hanria-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hanria-ai/privacy/hanria-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hanria-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hanria-ai/eligibility/hanria-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hanria-ai-eligibility.yml
 created: '2026-10-30'
 description: HANRIA provides a decision point for agent commerce, enabling verification of AI agents' identities, mandates, and payment eligibility before actions are taken. It offers a mandate check, runtime enforcement, independent review, and record carrying to ensure accountability and compliance. The platform protects users from unauthorized agent actions and maintains transparent audit trails.
 image: https://hanria.ai/brand/hanria-h.svg
@@ -147,15 +177,15 @@ overview: 'hanria-ai is listed with 1 API on the [APIs.io](https://apis.io/) net
   The hanria-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  hanria-ai''s developer surface includes API reference, documentation, getting-started guide, and 14 more developer resources.'
+  hanria-ai''s developer surface includes API reference, documentation, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Hanria Ai Plans Pricing
+- name: hanria-ai Plans Pricing
   plan_count: 0
   slug: hanria-ai-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 0
-  name: Hanria Ai Rate Limits
+  name: hanria-ai Rate Limits
   slug: hanria-ai-rate-limits
 rules:
 - authorship: generated
@@ -170,28 +200,34 @@ rules:
     info: 1
     warn: 1
   slug: hanria-ai-rules
-scopes:
-- name: Hanria Ai Scopes
-  scope_count: 0
-  slug: hanria-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 16.9
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 19.5
+      score: 11.3
+      weight: 0.15
+    base: 23.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.5
-    discoverability: 73.2
+    developer_ergonomics: 43.5
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -199,21 +235,21 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.3
+  previous_composite: 22.6
   provenance:
     agentic_access: derived
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -221,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/hanria-ai/hanria-ai-2026-11-03T133145.png
 security:
 - kind: authentication
-  name: Hanria Ai Authentication
+  name: hanria-ai Authentication
   slug: hanria-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hanria Ai Domain Security
+  name: hanria-ai Domain Security
   slug: hanria-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

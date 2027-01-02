@@ -14,37 +14,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Childrens Hospital Of Philadelphia Agentic Access
+  name: Children's Hospital of Philadelphia Agentic Access
   operation_count: 22
   slug: childrens-hospital-of-philadelphia-agentic-access
   summary_line: 22 operations
@@ -79,6 +89,7 @@ apis:
   slug: childrens-hospital-of-philadelphia-provider-directory-api
 - baseURL: https://epicnsproxy.chop.edu/fhir/api/FHIR/R4
   baseurl_source: declared
+  conformant_ops: 0
   description: SMART on FHIR launch and discovery endpoints.
   name: Children's Hospital of Philadelphia SMART API
   slug: childrens-hospital-of-philadelphia-smart-api
@@ -106,7 +117,7 @@ common:
   url: https://www.chop.edu/
 - group: other
   href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/capabilities/childrens-hospital-of-philadelphia-capability-edges.yml
-  title: ''
+  title: Children's Hospital of Philadelphia Business Capability Map
   type: CapabilityMap
   url: capabilities/childrens-hospital-of-philadelphia-capability-edges.yml
 - group: agent
@@ -134,7 +145,7 @@ common:
   type: Portal
   url: https://www.chop.edu
 - group: start
-  title: ''
+  title: Epic on FHIR (Children's Hospital of Philadelphia — Organization ID 332)
   type: DeveloperPortal
   url: https://fhir.epic.com
 - group: build
@@ -251,14 +262,14 @@ modified: '2026-05-23'
 name: Children's Hospital of Philadelphia
 nav: Providers
 network: true
-overview: 'Children''s Hospital of Philadelphia publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Data API, Patient Access API, Provider Directory API, and 5 more. Tagged areas include Healthcare, Pediatrics, FHIR, SMART on FHIR, and Patient Access.
+overview: 'Children''s Hospital of Philadelphia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Data API, Patient Access API, Provider Directory API, and 5 more. Tagged areas include Healthcare, Pediatrics, FHIR, SMART on FHIR, and Patient Access.
 
 
   The Children''s Hospital of Philadelphia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   Children''s Hospital of Philadelphia''s developer surface includes authentication, developer portal, engineering blog, support, and 14 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -284,15 +295,26 @@ rules:
     warn: 2
   slug: chop-fhir-rules
 scopes:
-- name: Childrens Hospital Of Philadelphia Scopes
+- name: Children's Hospital of Philadelphia Scopes
   scope_count: 6
   slug: childrens-hospital-of-philadelphia-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.92
+      facet: regulatory
+      mean: 12.1
+      score: 24.9
+      weight: 0.15
+    base: 38.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.87
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -300,17 +322,17 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 27.3
-    contract_quality: 59.0
-    developer_ergonomics: 47.6
+    contract_quality: 69.6
+    developer_ergonomics: 51.2
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 38.3
+    operational_transparency: 4.8
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -319,9 +341,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -330,11 +352,11 @@ score:
 screenshot: https://apis.io/screenshots/childrens-hospital-of-philadelphia/childrens-hospital-of-philadelphia-2026-06-20T174310.png
 security:
 - kind: authentication
-  name: Childrens Hospital Of Philadelphia Authentication
+  name: Children's Hospital of Philadelphia Authentication
   slug: childrens-hospital-of-philadelphia-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Childrens Hospital Of Philadelphia Domain Security
+  name: Children's Hospital of Philadelphia Domain Security
   slug: childrens-hospital-of-philadelphia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: childrens-hospital-of-philadelphia

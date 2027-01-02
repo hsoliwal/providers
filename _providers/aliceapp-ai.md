@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Aliceapp Ai Agentic Access
+  name: Alice Agentic Access
   operation_count: 5
   slug: aliceapp-ai-agentic-access
   summary_line: 5 operations · 4 acting
@@ -51,7 +61,7 @@ apis:
 - description: API for Alice voice recorder and transcription service.
   name: Alice API
   slug: alice-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/aliceapp-ai/agentic-access/aliceapp-ai-agentic-access.yml
@@ -171,6 +181,31 @@ common:
   title: ''
   type: Support
   url: https://vbx.to/@alice
+- group: commercial
+  href: https://artifacts.apis.io/aliceapp-ai/terms/aliceapp-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aliceapp-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aliceapp-ai/privacy/aliceapp-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aliceapp-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aliceapp-ai/compliance/aliceapp-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aliceapp-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aliceapp-ai/eligibility/aliceapp-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aliceapp-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aliceapp-ai/ai-preferences/aliceapp-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aliceapp-ai-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -198,15 +233,15 @@ overview: 'Alice is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Alice catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alice''s developer surface includes authentication, getting-started guide, API reference, pricing, support, and 21 more developer resources.'
+  Alice''s developer surface includes authentication, getting-started guide, API reference, pricing, support, and 26 more developer resources.'
 plans:
-- name: Aliceapp Ai Plans Pricing
+- name: Alice Plans Pricing
   plan_count: 3
   slug: aliceapp-ai-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
-  name: Aliceapp Ai Rate Limits
+  name: Alice Rate Limits
   slug: aliceapp-ai-rate-limits
 rules:
 - authorship: generated
@@ -221,30 +256,42 @@ rules:
     info: 2
     warn: 1
   slug: aliceapp-ai-rules
-scopes:
-- name: Aliceapp Ai Scopes
-  scope_count: 0
-  slug: aliceapp-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.4
+  band: developing
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.61
+      facet: regulatory
+      mean: 12.1
+      score: 22.8
+      weight: 0.15
+    base: 39.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.32
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.1
   facets:
-    access_clarity: 65.8
+    access_clarity: 91.5
     contract_governance: 35.6
     contract_quality: 0.0
-    developer_ergonomics: 30.2
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 42.5
+    developer_ergonomics: 41.2
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -263,25 +310,26 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/aliceapp-ai/aliceapp-ai-2026-12-08T191944.png
 security:
 - kind: authentication
-  name: Aliceapp Ai Authentication
+  name: Alice Authentication
   slug: aliceapp-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aliceapp Ai Domain Security
+  name: Alice Domain Security
   slug: aliceapp-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Aliceapp Ai Trust Center
+  name: Alice Trust Center
   slug: aliceapp-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: aliceapp-ai

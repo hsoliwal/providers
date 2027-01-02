@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-12-20'
 api_count: 11
 apis:
 - description: Explore available APIs and their documentation, including Reseller API and Customer API.
@@ -92,7 +102,7 @@ apis:
   description: The Tenant Id API from SJ — 1 operation(s) for tenant id.
   name: SJ Tenant Id API
   slug: sj-se-tenant-id-api
-artifact_total: 20
+artifact_total: 24
 common:
 - group: design
   href: https://artifacts.apis.io/sj-se/rules/sj-se-rules.yml
@@ -160,6 +170,12 @@ coverage:
 created: '2026-10-15'
 description: 'SJ is a company surfaced via the API Evangelist harvest backlog (source: stockholm-trip) and added to the network as a stub for full-pipeline profiling.'
 json_schemas:
+- name: GetBookingsBookingidResponse
+  property_count: 2
+  slug: sj-se-get-bookings-bookingid-response
+- name: GetFulfillmentsFulfillmentidResponse
+  property_count: 2
+  slug: sj-se-get-fulfillments-fulfillmentid-response
 - name: PatchPassengerRequest
   property_count: 2
   slug: sj-se-patch-passenger-request
@@ -172,6 +188,12 @@ json_schemas:
 - name: PostContactsContactidResponse
   property_count: 2
   slug: sj-se-post-contacts-contactid-response
+- name: PostExchangeOffersRequest
+  property_count: 1
+  slug: sj-se-post-exchange-offers-request
+- name: PostExchangeOperationsRequest
+  property_count: 1
+  slug: sj-se-post-exchange-operations-request
 - name: PostOffersRequest
   property_count: 4
   slug: sj-se-post-offers-request
@@ -211,23 +233,40 @@ rules:
   slug: sj-se-rules
 score:
   band: emerging
-  composite: 14.6
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 15.1
+      score: 12.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.84
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.6
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 19.7
-    contract_quality: 24.4
-    developer_ergonomics: 4.8
+    contract_quality: 28.0
+    developer_ergonomics: 9.3
     discoverability: 41.1
-    operational_transparency: 7.9
-  previous_composite: 17.9
+    operational_transparency: 14.3
+  previous_composite: 17.2
   provenance:
     conformance: derived
     contracts:
@@ -241,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -251,7 +290,7 @@ score:
 screenshot: https://apis.io/screenshots/sj-se/sj-se-2026-11-03T143305.png
 security:
 - kind: domain-security
-  name: Sj Se Domain Security
+  name: SJ Domain Security
   slug: sj-se-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: sj-se

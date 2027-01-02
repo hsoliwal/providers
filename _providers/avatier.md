@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Identity and access management API (no machine-readable spec found)
@@ -140,14 +150,26 @@ common:
   title: ''
   type: Website
   url: https://www.avatier.com
-coverage:
-  checked: 2026-09-26
-  detail: Documentation pages are behind JavaScript challenges and no OpenAPI spec is accessible.
-  evidence:
-  - status: 0
-    url: https://api.avatier.com/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/avatier/terms/avatier-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avatier-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avatier/privacy/avatier-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avatier-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avatier/eligibility/avatier-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avatier-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/avatier/data-license/avatier-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avatier-data-license.yml
 created: '2026-09-26'
 description: Avatier provides AI‑powered identity and access management solutions, offering self‑service password reset, lifecycle automation, access governance, SSO, and AI‑driven security workflows. Their platform supports cloud‑hosted and non‑hosted deployments across major clouds and integrates with MFA providers. Avatier targets enterprises seeking scalable, low‑code identity security with customizable APIs.
 image: https://www.avatier.com/images/og.png
@@ -159,30 +181,41 @@ network: true
 overview: 'Avatier is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Identity, Identity and Access Management, Artificial Intelligence, Cloud, and Enterprise.
 
 
-  Avatier''s developer surface includes support, signup flow, pricing, engineering blog, and 17 more developer resources.'
+  Avatier''s developer surface includes support, signup flow, pricing, engineering blog, and 21 more developer resources.'
 plans:
 - name: Avatier Plans Pricing
   plan_count: 4
   slug: avatier-plans-pricing
-random_paper: 4
+random_paper: 28
 score:
-  band: emerging
-  composite: 22.1
+  band: thin
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 15.1
+      score: 25.7
+      weight: 0.15
+    base: 27.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.53
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.4
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 66.1
-    operational_transparency: 10.5
+    developer_ergonomics: 7.0
+    discoverability: 78.6
+    operational_transparency: 9.5
   previous_composite: 29.1
   provenance:
     mcp: unknown
@@ -191,10 +224,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -204,7 +237,7 @@ security:
 - kind: domain-security
   name: Avatier Domain Security
   slug: avatier-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Avatier Vulnerability Disclosure
   slug: avatier-vulnerability-disclosure

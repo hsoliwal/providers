@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Cityalert Live Agentic Access
+  name: CityAlert.live Agentic Access
   operation_count: 15
   slug: cityalert-live-agentic-access
   summary_line: 15 operations · 5 acting
@@ -86,11 +96,17 @@ apis:
   slug: cityalert-live-meta-api
 - baseURL: https://cityalert.live
   baseurl_source: declared
+  conformant_ops: 1
   description: Regional safety news
   name: CityAlert.live News API
   slug: cityalert-live-news-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/cityalert-live/capabilities/cityalert-live-capability-edges.yml
+  title: CityAlert.live Business Capability Map
+  type: CapabilityMap
+  url: capabilities/cityalert-live-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cityalert-live/agentic-access/cityalert-live-agentic-access.yml
   title: ''
@@ -191,15 +207,15 @@ modified: '2026-11-03'
 name: CityAlert.live
 nav: Providers
 network: true
-overview: 'CityAlert.live publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Community API, Feeds API, and 5 more. Tagged areas include Safety, Mapping, Real-Time, Open Data, and Community.
+overview: 'CityAlert.live publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agents API, Community API, Feeds API, and 5 more. Tagged areas include Safety, Mapping, Real-Time, Open Data, and Community.
 
 
   The CityAlert.live catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CityAlert.live''s developer surface includes changelog, API reference, authentication, and 15 more developer resources.'
+  CityAlert.live''s developer surface includes changelog, API reference, authentication, and 16 more developer resources.'
 plans:
-- name: Cityalert Live Plans Pricing
+- name: CityAlert.live Plans Pricing
   plan_count: 8
   slug: cityalert-live-plans-pricing
 random_paper: 14
@@ -218,21 +234,46 @@ rules:
   slug: cityalert-live-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 13.3
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.66
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 17.3
-    discoverability: 65.0
-    operational_transparency: 15.8
+    contract_quality: 52.7
+    developer_ergonomics: 20.3
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -248,20 +289,20 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cityalert Live Authentication
+  name: CityAlert.live Authentication
   slug: cityalert-live-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cityalert Live Domain Security
+  name: CityAlert.live Domain Security
   slug: cityalert-live-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

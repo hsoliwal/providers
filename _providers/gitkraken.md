@@ -12,33 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://github.com
@@ -136,6 +147,29 @@ common:
   title: ''
   type: Blog
   url: https://gitkraken.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/gitkraken/terms/gitkraken-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gitkraken-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gitkraken/privacy/gitkraken-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gitkraken-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gitkraken/compliance/gitkraken-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gitkraken-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/gitkraken/gitbench
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/gitkraken/MCP-Docs
 coverage:
   checked: 2026-09-22
   detail: Documentation is HTML pages without a machine‑readable OpenAPI spec.
@@ -151,7 +185,7 @@ description: GitKraken provides a suite of developer tools for Git workflow, inc
 finops:
 - has_sources: true
   method: derived
-  name: Gitkraken Finops
+  name: GitKraken Finops
   primary_unit: ''
   service_category: ''
   slug: gitkraken-finops
@@ -168,9 +202,9 @@ overview: 'GitKraken is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The GitKraken catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GitKraken''s developer surface includes authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 13 more developer resources.'
+  GitKraken''s developer surface includes authentication, changelog, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
 plans:
-- name: Gitkraken Plans Pricing
+- name: GitKraken Plans Pricing
   plan_count: 5
   slug: gitkraken-plans-pricing
 random_paper: 0
@@ -188,24 +222,35 @@ rules:
     warn: 1
   slug: gitkraken-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    base: 39.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.97
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.3
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 11.9
-    developer_ergonomics: 23.8
-    discoverability: 74.1
-    operational_transparency: 10.5
-  previous_composite: 40.2
+    contract_quality: 14.4
+    developer_ergonomics: 41.2
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 40.7
   provenance:
     conformance: first-party
     contracts:
@@ -219,10 +264,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -230,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/gitkraken/gitkraken-2026-10-11T104919.png
 security:
 - kind: authentication
-  name: Gitkraken Authentication
+  name: GitKraken Authentication
   slug: gitkraken-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Gitkraken Domain Security
+  name: GitKraken Domain Security
   slug: gitkraken-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gitkraken

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Customer-facing REST API for the Alcatraz Admin Portal, used by third-party projects and applications to administer Rock devices, users, profiles and events. Access is authorized with an API key gener
@@ -111,6 +121,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/alcatraz-ai-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/alcatraz-ai/terms/alcatraz-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alcatraz-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alcatraz-ai/privacy/alcatraz-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alcatraz-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alcatraz-ai/compliance/alcatraz-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alcatraz-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/alcatraz-ai/eligibility/alcatraz-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alcatraz-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alcatraz-ai/data-license/alcatraz-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alcatraz-ai-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Alcatraz publishes that a REST API exists at https://platform.alcatraz.ai/api/v2/ behind an x-alcatraz-api-key header, but the endpoint reference is only reachable from the "API Docs" button inside the authenticated Admin Portal, the Help Center tells everyone else to "contact your Alcatraz AI account manager", and the documented API host does not even resolve from the public internet.
@@ -134,27 +169,38 @@ network: true
 overview: 'Alcatraz AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Access Control, Biometrics, Facial Authentication, and Physical Security.
 
 
-  Alcatraz AI''s developer surface includes documentation, support, engineering blog, authentication, and 11 more developer resources.'
+  Alcatraz AI''s developer surface includes documentation, support, engineering blog, authentication, and 16 more developer resources.'
 random_paper: 17
 score:
   band: emerging
-  composite: 24.2
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 17.9
+      score: 24.0
+      weight: 0.15
+    base: 25.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 24.2
+    operational_transparency: 4.8
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -168,9 +214,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -179,15 +225,15 @@ score:
 screenshot: https://apis.io/screenshots/alcatraz-ai/alcatraz-ai-2026-08-07T161150.png
 security:
 - kind: authentication
-  name: Alcatraz Ai Authentication
+  name: Alcatraz AI Authentication
   slug: alcatraz-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Alcatraz Ai Domain Security
+  name: Alcatraz AI Domain Security
   slug: alcatraz-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Alcatraz Ai Trust Center
+  name: Alcatraz AI Trust Center
   slug: alcatraz-ai-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018
 slug: alcatraz-ai

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://webhooks.respondology.io/
@@ -75,7 +85,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/respondology/capabilities/respondology-capability-edges.yml
-  title: ''
+  title: Respondology Business Capability Map
   type: CapabilityMap
   url: capabilities/respondology-capability-edges.yml
 - group: other
@@ -164,6 +174,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/respondology-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/respondology/terms/respondology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/respondology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/respondology/privacy/respondology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/respondology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/respondology/eligibility/respondology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/respondology-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/respondology/ai-preferences/respondology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/respondology-ai-preferences.yml
 created: '2026-08-26'
 description: 'Respondology is a Boulder, Colorado social media Comment Activation Platform that helps brands moderate, analyze, and activate the conversations happening in their comment sections. Its three products share one platform: Moderate hides brand-damaging, spam, and toxic comments in under a second using keyphrase and business rules, generative AI, and human moderators across 100+ languages; Respond centralizes paid and organic social comments into a unified inbox and uses AI agents to reply in the brand voice; and Discover pulls comment data from any public handle for sentiment, theme, and trend analysis. Respondology publishes a public OpenAPI 3.1 contract for its external moderation API, letting customers submit posts and comments for moderation and analysis and receive results asynchronously over webhooks.'
 finops:
@@ -180,13 +210,13 @@ modified: '2026-08-26'
 name: Respondology
 nav: Providers
 network: true
-overview: 'Respondology publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comment Results API, Comments API, Moderation Reasons API, and 2 more. Tagged areas include Company, Content Moderation, Social Media, Comment Moderation, and Trust and Safety.
+overview: 'Respondology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Comment Results API, Comments API, Moderation Reasons API, and 2 more. Tagged areas include Company, Content Moderation, Social Media, Comment Moderation, and Trust and Safety.
 
 
   The Respondology catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Respondology''s developer surface includes pricing, support, engineering blog, changelog, and 16 more developer resources.'
+  Respondology''s developer surface includes pricing, support, engineering blog, changelog, and 20 more developer resources.'
 plans:
 - name: Respondology Plans Pricing
   plan_count: 3
@@ -194,7 +224,7 @@ plans:
 - name: Respondology Price Estimates
   plan_count: 0
   slug: respondology-price-estimates
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Respondology Rate Limits
@@ -214,23 +244,40 @@ rules:
   slug: respondology-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 15.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.3
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 20.8
+    contract_quality: 60.0
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 43.7
+    operational_transparency: 26.2
+  previous_composite: 45.3
   provenance:
     conformance: derived
     contracts:
@@ -245,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

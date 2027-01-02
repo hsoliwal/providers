@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 2
@@ -149,7 +159,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/storm/blob/master/LICENSE
 - group: agent
@@ -199,6 +209,16 @@ common:
   title: ''
   type: Blog
   url: https://storm.apache.org/index.html
+- group: commercial
+  href: https://artifacts.apis.io/apache-storm/terms/apache-storm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-storm-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-storm/data-license/apache-storm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-storm-data-license.yml
 created: '2026-03-16'
 description: Apache Storm is a free and open-source distributed real-time computation system that makes it easy to reliably process unbounded streams of data at scale. It provides a simple programming model (topologies with spouts and bolts), guaranteed message processing, horizontal scalability, and fault tolerance. Storm integrates with queuing and database technologies including Apache Kafka and Apache Cassandra and is governed by the Apache Software Foundation.
 features:
@@ -245,7 +265,7 @@ overview: 'Apache Storm is listed with 8 APIs on the [APIs.io](https://apis.io/)
   The Apache Storm catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Storm''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, engineering blog, and 13 more developer resources.'
+  Apache Storm''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, engineering blog, and 15 more developer resources.'
 plans:
 - name: Apache Storm Plans Pricing
   plan_count: 3
@@ -269,27 +289,49 @@ rules:
     warn: 1
   slug: apache-storm-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    - against: base
+      contribution: 3.89
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.93
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 33.7
-    developer_ergonomics: 45.2
+    contract_quality: 42.0
+    developer_ergonomics: 44.2
     discoverability: 62.5
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 37.6
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

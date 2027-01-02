@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Sportsbook Api Agentic Access
+  name: Sportsbook API Agentic Access
   operation_count: 7
   slug: sportsbook-api-agentic-access
   summary_line: 7 operations
@@ -131,15 +141,15 @@ created: '2026-03-16'
 description: Sportsbook API provides real-time sports betting odds data from major US sportsbooks including FanDuel, DraftKings, BetMGM, Kalshi, theScore, Fanatics, BetRivers, Polymarket, Bovada, and BetOnline. The API aggregates spreads, moneylines, totals, halves, quarters, player props, and futures for NFL, NBA, MLB, NHL, NCAA football, NCAA basketball, and soccer leagues. Includes tools to identify positive expected value (+EV) bets, arbitrage opportunities, and middling situations. Odds update once per minute, with live odds available during games.
 examples:
 - key_count: 4
-  name: Sportsbook Api Get Arbitrage Example
+  name: Sportsbook API Get Arbitrage Example
   slug: sportsbook-api-get-arbitrage-example
 - key_count: 4
-  name: Sportsbook Api Get Odds Example
+  name: Sportsbook API Get Odds Example
   slug: sportsbook-api-get-odds-example
 finops:
 - has_sources: false
   method: generated
-  name: Sportsbook Api Finops
+  name: Sportsbook API Finops
   primary_unit: request
   service_category: API
   slug: sportsbook-api-finops
@@ -153,7 +163,7 @@ json_schemas:
   property_count: 3
   slug: sportsbook-api-odds
 json_structures:
-- name: Sportsbook Api Odds Structure
+- name: Sportsbook API Odds Structure
   property_count: 0
   slug: sportsbook-api-odds-structure
 jsonld:
@@ -166,7 +176,7 @@ modified: '2026-05-19'
 name: Sportsbook API
 nav: Providers
 network: true
-overview: 'Sportsbook API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Betting Analysis API, Odds API, and Reference API. Tagged areas include Sports Betting, Odds, Sports Data, and Gambling.
+overview: 'Sportsbook API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Betting Analysis API, Odds API, and Reference API. Tagged areas include Sports Betting, Odds, Sports Data, and Gambling.
 
 
   The Sportsbook API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -174,13 +184,13 @@ overview: 'Sportsbook API publishes 3 API contracts indexed on the [APIs.io](htt
 
   Sportsbook API''s developer surface includes authentication, developer portal, pricing, engineering blog, and 6 more developer resources.'
 plans:
-- name: Sportsbook Api Plans Pricing
+- name: Sportsbook API Plans Pricing
   plan_count: 3
   slug: sportsbook-api-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
-  name: Sportsbook Api Rate Limits
+  name: Sportsbook API Rate Limits
   slug: sportsbook-api-rate-limits
 rules:
 - authorship: generated
@@ -208,7 +218,18 @@ rules:
   slug: sportsbook-api-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.19
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.5
@@ -216,15 +237,15 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 33.3
+    contract_quality: 62.1
+    developer_ergonomics: 32.6
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 28.7
+    operational_transparency: 7.1
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
     contracts:
@@ -237,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/sportsbook-api/sportsbook-api-2026-06-20T194345.png
 security:
 - kind: authentication
-  name: Sportsbook Api Authentication
+  name: Sportsbook API Authentication
   slug: sportsbook-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sportsbook Api Domain Security
+  name: Sportsbook API Domain Security
   slug: sportsbook-api-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: sportsbook-api

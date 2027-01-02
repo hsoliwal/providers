@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,6 +76,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/trace-neuroscience-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/trace-neuroscience/terms/trace-neuroscience-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trace-neuroscience-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trace-neuroscience/privacy/trace-neuroscience-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trace-neuroscience-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trace-neuroscience/eligibility/trace-neuroscience-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trace-neuroscience-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trace-neuroscience/data-license/trace-neuroscience-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trace-neuroscience-data-license.yml
 created: '2026-07-17'
 description: Trace Neuroscience, Inc. is a biotechnology company developing genetic medicines for neurodegenerative diseases. Its lead investigational medicine, TRCN-1023, is designed to restore the function of the UNC13A protein, which is disrupted in most people living with amyotrophic lateral sclerosis (ALS). The company sponsors the FUNCtion ALS Phase 1/2 trial (NCT07674667) evaluating TRCN-1023 delivered by intrathecal injection. Trace Neuroscience is backed by GV and does not currently publish a public developer portal or APIs.
 image: https://www.traceneuro.com/wp-content/uploads/2024/09/piano.jpg
@@ -75,34 +105,46 @@ name: Trace Neuroscience
 nav: Providers
 network: true
 overview: Trace Neuroscience is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Neuroscience, and ALS.
-random_paper: 7
+random_paper: 15
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 12.1
+      score: 7.8
+      weight: 0.15
+    base: 11.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.86
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.6
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

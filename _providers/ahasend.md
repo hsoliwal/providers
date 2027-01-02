@@ -21,38 +21,48 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: full
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 75.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 25
+- acting_count: 59
   human_in_the_loop: 0
-  name: Ahasend Agentic Access
-  operation_count: 44
+  name: AhaSend Agentic Access
+  operation_count: 100
   slug: ahasend-agentic-access
-  summary_line: 44 operations · 25 acting
-api_count: 3
+  summary_line: 100 operations · 59 acting
+api_count: 2
 apis:
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
@@ -267,26 +277,141 @@ apis:
   baseurl_source: declared
   description: Create, change, read and delete the account's campaign templates, the designs a campaign copies when it is made from one
   name: AhaSend Campaign Templates API
+  phrasing_intents:
+  - id: listCampaignTemplates
+    intent: List campaign templates
+    question: What campaign templates exist in my account?
+  - id: createCampaignTemplate
+    intent: Create a campaign template
+    question: How do I create a reusable campaign template?
+  - id: getCampaignTemplate
+    intent: Get a campaign template's content
+    question: What content does a campaign template hold?
+  - id: updateCampaignTemplate
+    intent: Update a campaign template
+    question: How do I rename a campaign template?
+  - id: deleteCampaignTemplate
+    intent: Delete a campaign template
+    question: How do I delete a campaign template?
+  phrasing_ops: 5
   slug: ahasend-campaign-templates-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Create, change, read, duplicate, delete, test and send the account's marketing campaigns, and read their stats and recipients
   name: AhaSend Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List marketing campaigns
+    question: What marketing campaigns have I created in AhaSend?
+  - id: createCampaign
+    intent: Create a draft marketing campaign
+    question: How do I create a draft email campaign without sending it yet?
+  - id: getCampaign
+    intent: Get a marketing campaign
+    question: What lists, content and issues does a draft campaign have?
+  - id: updateCampaign
+    intent: Update a draft marketing campaign
+    question: How do I change the subject or sender of a draft campaign?
+  - id: deleteCampaign
+    intent: Delete a draft marketing campaign
+    question: How do I delete a draft campaign I no longer need?
+  - id: duplicateCampaign
+    intent: Duplicate a marketing campaign
+    question: How do I make a copy of an existing campaign?
+  - id: sendCampaign
+    intent: Send a draft marketing campaign
+    question: How do I send a draft campaign immediately?
+  - id: unscheduleCampaign
+    intent: Cancel a scheduled campaign
+    question: How do I cancel a campaign that is scheduled to send?
+  phrasing_ops: 11
   slug: ahasend-campaigns-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Read, create, update, batch upsert, and delete account-global contacts
   name: AhaSend Contacts API
+  phrasing_intents:
+  - id: createContact
+    intent: Create an account-wide contact
+    question: How do I add a new contact to my account without adding them to a list?
+  - id: getContacts
+    intent: List account-wide contacts
+    question: Which contacts exist across my whole account?
+  - id: batchUpsertContacts
+    intent: Create or update many contacts at once
+    question: Can I upsert up to 1,000 contacts in one request?
+  - id: getContact
+    intent: Get one account contact
+    question: How do I look up a single contact by email?
+  - id: updateContact
+    intent: Update an existing contact
+    question: How do I change a contact's name or status?
+  - id: deleteContact
+    intent: Permanently delete a contact
+    question: How do I permanently remove a contact from my account?
+  phrasing_ops: 6
   slug: ahasend-contacts-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Manage contact lists and the contacts on them
   name: AhaSend Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List the account's contact lists
+    question: What contact lists exist in my account?
+  - id: createList
+    intent: Create a contact list
+    question: How do I create a new list to send campaigns to?
+  - id: getList
+    intent: Get a contact list
+    question: How many members does a particular list have?
+  - id: updateList
+    intent: Update a contact list
+    question: How do I rename a list or change its description?
+  - id: deleteList
+    intent: Delete a contact list
+    question: How do I delete a list I no longer use?
+  - id: getListContacts
+    intent: List the members of a list
+    question: Who is on a particular list?
+  - id: batchAddListContacts
+    intent: Add many contacts to a list at once
+    question: How do I bulk add existing contacts to a list?
+  - id: upsertListContact
+    intent: Add or update a contact on a list
+    question: How do I add an existing contact to a list?
+  phrasing_ops: 10
   slug: ahasend-lists-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
   description: Create, change, publish and delete the account's transactional templates, and read them with their drafts, their published versions and the variables a send must supply
   name: AhaSend Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List transactional email templates
+    question: Which transactional email templates exist in my account?
+  - id: createTemplate
+    intent: Create a transactional email template
+    question: How do I create a new transactional email template for my account?
+  - id: getTemplate
+    intent: Get a transactional template's published copy
+    question: What subject, from address and content does my published email template have?
+  - id: updateTemplate
+    intent: Update a transactional template's draft
+    question: How do I change the subject line of an email template before it is published?
+  - id: deleteTemplate
+    intent: Delete a transactional template
+    question: How do I delete an email template so no more sends can use it?
+  - id: getTemplateDraft
+    intent: Get a template's unpublished draft
+    question: What changes have I made to a template that aren't published yet?
+  - id: discardTemplateDraft
+    intent: Discard a template's draft
+    question: How do I throw away the draft of an email template without publishing it?
+  - id: publishTemplate
+    intent: Publish a template's draft
+    question: How do I publish the draft of a transactional template so sends use it?
+  phrasing_ops: 11
   slug: ahasend-templates-api
 - baseURL: https://api.ahasend.com
   baseurl_source: declared
@@ -319,7 +444,7 @@ apis:
     question: How do I restore a sub account that I suspended earlier?
   phrasing_ops: 13
   slug: ahasend-subaccounts-api
-artifact_total: 264
+artifact_total: 271
 asyncapis:
 - description: 'AhaSend webhook events documentation. This specification describes all webhook events that AhaSend sends to your configured webhook URLs. ## Overview Webhooks are HTTP callbacks that AhaSend sends to '
   name: AhaSend Webhooks
@@ -398,6 +523,11 @@ collections:
   name: AhaSend Email API
   slug: open-ahasend
 common:
+- group: agent
+  href: https://artifacts.apis.io/ahasend/mcp/ahasend-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ahasend-hosted-mcp.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -409,7 +539,7 @@ common:
   url: finops/ahasend-finops.yml
 - group: other
   href: https://artifacts.apis.io/ahasend/capabilities/ahasend-capability-edges.yml
-  title: ''
+  title: AhaSend Business Capability Map
   type: CapabilityMap
   url: capabilities/ahasend-capability-edges.yml
 - group: other
@@ -455,35 +585,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/ahasend
 - group: commercial
-  title: ''
+  title: AhaSend Pricing
   type: Pricing
   url: https://ahasend.com/pricing
 - group: company
-  title: ''
+  title: AhaSend Blog
   type: Blog
   url: https://ahasend.com/blog
 - group: operate
-  title: ''
+  title: AhaSend Help Center
   type: Support
   url: https://ahasend.com/help
 - group: commercial
-  title: ''
+  title: AhaSend Privacy Policy
   type: PrivacyPolicy
   url: https://ahasend.com/privacy
 - group: commercial
-  title: ''
+  title: AhaSend Terms of Service
   type: TermsOfService
   url: https://ahasend.com/terms
 - group: start
-  title: ''
+  title: AhaSend Sign Up
   type: Signup
   url: https://dash.ahasend.com/user/register
 - group: start
-  title: ''
+  title: AhaSend Login
   type: Login
   url: https://dash.ahasend.com/user/login
 - group: build
-  title: ''
+  title: AhaSend GitHub Organization
   type: GitHubOrganization
   url: https://github.com/AhaSend
 - group: build
@@ -491,146 +621,179 @@ common:
   type: SDKs
   url: https://github.com/AhaSend/ahasend-go
 - group: build
-  title: ''
+  title: AhaSend CLI
   type: CLI
   url: https://github.com/AhaSend/ahasend-cli
+- group: build
+  title: AhaSend WordPress Plugin
+  type: Integrations
+  url: https://github.com/AhaSend/wordpress-plugin
 - group: build
   title: Java SDK
   type: SDKs
   url: https://github.com/AhaSend/ahasend-java-client
 - group: other
-  title: ''
+  title: AhaSend Affiliate Program
   type: Affiliate
   url: https://ahasend.com/affiliates
 - group: design
   href: https://artifacts.apis.io/ahasend/rules/ahasend-spectral-rules.yml
-  title: ''
+  title: AhaSend Spectral Rules
   type: SpectralRules
   url: rules/ahasend-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/vocabulary/ahasend-vocabulary.yaml
-  title: ''
+  title: AhaSend Vocabulary
   type: Vocabulary
   url: vocabulary/ahasend-vocabulary.yaml
 - group: agent
   href: https://artifacts.apis.io/ahasend/llms/ahasend-llms.txt
-  title: ''
+  title: AhaSend llms.txt
   type: LLMsTxt
   url: llms/ahasend-llms.txt
 - group: build
   href: https://artifacts.apis.io/ahasend/packages/ahasend-packages.yml
-  title: ''
+  title: AhaSend Client Libraries
   type: Packages
   url: packages/ahasend-packages.yml
 - group: build
   href: https://artifacts.apis.io/ahasend/packages/ahasend-packages.yml
-  title: ''
+  title: AhaSend SDK Inventory
   type: SDKs
   url: packages/ahasend-packages.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conventions/ahasend-conventions.yml
-  title: ''
+  title: AhaSend API Conventions
   type: Conventions
   url: conventions/ahasend-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conventions/ahasend-conventions.yml
-  title: ''
+  title: AhaSend Request Idempotency
   type: Idempotency
   url: conventions/ahasend-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/errors/ahasend-problem-types.yml
-  title: ''
+  title: AhaSend Error Catalog
   type: ErrorCatalog
   url: errors/ahasend-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/lifecycle/ahasend-lifecycle.yml
-  title: ''
+  title: AhaSend API Lifecycle
   type: Lifecycle
   url: lifecycle/ahasend-lifecycle.yml
 - group: operate
-  title: ''
+  title: AhaSend Status
   type: StatusPage
   url: https://status.ahasend.com
 - group: operate
-  title: ''
+  title: AhaSend Changelog
   type: ChangeLog
   url: https://ahasend.com/docs/changelog
 - group: operate
   href: https://artifacts.apis.io/ahasend/changelog/ahasend-changelog.yml
-  title: ''
+  title: AhaSend Changelog Digest
   type: ChangeLog
   url: changelog/ahasend-changelog.yml
 - group: operate
-  title: ''
+  title: AhaSend Roadmap
   type: Roadmap
   url: https://ahasend.com/docs/roadmap
 - group: auth
   href: https://artifacts.apis.io/ahasend/scopes/ahasend-scopes.yml
-  title: ''
+  title: AhaSend API Key Scopes
   type: OAuthScopes
   url: scopes/ahasend-scopes.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conformance/ahasend-conformance.yml
-  title: ''
+  title: AhaSend Standards Conformance
   type: Conformance
   url: conformance/ahasend-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/ahasend/conformance/ahasend-conformance.yml
-  title: ''
+  title: AhaSend Compliance Posture
   type: Compliance
   url: conformance/ahasend-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/ahasend/security/ahasend-vulnerability-disclosure.yml
-  title: ''
+  title: AhaSend Responsible Disclosure
   type: Security
   url: security/ahasend-vulnerability-disclosure.yml
 - group: start
   href: https://artifacts.apis.io/ahasend/sandbox/ahasend-sandbox.yml
-  title: ''
+  title: AhaSend Sandbox Mode
   type: Sandbox
   url: sandbox/ahasend-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/asyncapi/ahasend-webhooks.yml
-  title: ''
+  title: AhaSend Webhook Events
   type: Webhooks
   url: asyncapi/ahasend-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/data-model/ahasend-data-model.yml
-  title: ''
+  title: AhaSend Data Model
   type: DataModel
   url: data-model/ahasend-data-model.yml
 - group: operate
   href: https://artifacts.apis.io/ahasend/rate-limits/ahasend-rate-limits.yml
-  title: ''
+  title: AhaSend Rate Limits
   type: RateLimits
   url: rate-limits/ahasend-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/ahasend/plans/ahasend-plans-pricing.yml
-  title: ''
+  title: AhaSend Plans and Pricing
   type: Plans
   url: plans/ahasend-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/ahasend/skills/_index.yml
-  title: ''
+  title: AhaSend Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/ahasend/cli/ahasend-cli.yml
-  title: ''
+  title: AhaSend CLI Reference
   type: CLI
   url: cli/ahasend-cli.yml
 - group: start
-  title: ''
+  title: AhaSend Developer Documentation
   type: DeveloperPortal
   url: https://ahasend.com/docs
+- group: build
+  title: AhaSend Integrations
+  type: Integrations
+  url: https://ahasend.com/integration
 - group: operate
-  title: ''
+  title: AhaSend Discord
   type: Community
   url: https://discord.com/invite/WN4puKFqAA
 - group: commercial
-  title: ''
+  title: AhaSend Data Processing Agreement
   type: DataProcessingAgreement
   url: https://ahasend.com/dpa
+- group: commercial
+  href: https://artifacts.apis.io/ahasend/terms/ahasend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ahasend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/privacy/ahasend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ahasend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/compliance/ahasend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ahasend-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ahasend/eligibility/ahasend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ahasend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ahasend/ai-preferences/ahasend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ahasend-ai-preferences.yml
 created: '2025-02-06'
 description: AhaSend is a developer-focused transactional email platform providing fast, reliable email delivery via REST API and SMTP relay. It offers features including email tracking, webhooks, email routing, suppression management, domain management, SMTP credentials, and detailed delivery statistics.
 examples:
@@ -844,12 +1007,27 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ahasend Finops
+  name: AhaSend Finops
   primary_unit: emails
   service_category: ''
   slug: ahasend-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ahasend.png
+integrations:
+- description: Native Node.js integration with code examples and SDK support.
+  name: Node.js
+- description: Python integration examples for sending emails via API or SMTP.
+  name: Python
+- description: PHP integration including Symfony Mailer transport support.
+  name: PHP / Symfony
+- description: Ruby integration with Rails ActionMailer transport.
+  name: Ruby on Rails
+- description: Official Go SDK for the AhaSend API.
+  name: Go
+- description: WordPress plugin for routing site emails through AhaSend.
+  name: WordPress
+- description: Java client generated from OpenAPI spec.
+  name: Java
 json_schemas:
 - name: AccessDeniedResponse
   property_count: 1
@@ -1244,24 +1422,24 @@ modified: '2026-08-30'
 name: AhaSend
 nav: Providers
 network: true
-overview: 'AhaSend publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Domains API, and 14 more. Tagged areas include Email, Transactional Email, Developer Tools, SMTP, and Webhook.
+overview: 'AhaSend publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, API Keys API, Domains API, and 14 more. Tagged areas include Email, Transactional Email, Developer Tools, SMTP, and Webhook.
 
 
   The AhaSend catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 44 more developer resources.'
+  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 52 more developer resources.'
 plans:
-- name: Ahasend Plans Pricing
+- name: AhaSend Plans Pricing
   plan_count: 3
   slug: ahasend-plans-pricing
-- name: Ahasend Price Estimates
+- name: AhaSend Price Estimates
   plan_count: 0
   slug: ahasend-price-estimates
 random_paper: 4
 rate_limits:
 - limit_count: 8
-  name: Ahasend Rate Limits
+  name: AhaSend Rate Limits
   slug: ahasend-rate-limits
 rules:
 - authorship: generated
@@ -1288,47 +1466,74 @@ rules:
     warn: 24
   slug: ahasend-spectral-rules
 scopes:
-- name: Ahasend Scopes
+- name: AhaSend Scopes
   scope_count: 51
   slug: ahasend-scopes
   summary_line: 51 scopes
 score:
   band: exemplar
-  composite: 89.9
+  composite: 91.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 81.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 91.61
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 87.0
+    artifact_dirs: 48
+    catalog_earned: 84.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: -0.1
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 45.5
-    contract_quality: 70.3
-    developer_ergonomics: 91.1
-    discoverability: 78.6
-    operational_transparency: 92.1
-  previous_composite: 91.0
+    contract_quality: 78.0
+    developer_ergonomics: 91.3
+    discoverability: 75.0
+    operational_transparency: 88.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 91.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 29
-    mcp: derived
+      marker_coverage: 94.1
+      total: 17
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1336,19 +1541,19 @@ score:
 screenshot: https://apis.io/screenshots/ahasend/ahasend-2026-06-20T170542.png
 security:
 - kind: authentication
-  name: Ahasend Authentication
+  name: AhaSend Authentication
   slug: ahasend-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ahasend Domain Security
+  name: AhaSend Domain Security
   slug: ahasend-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ahasend Vulnerability Disclosure
+  name: AhaSend Vulnerability Disclosure
   slug: ahasend-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Ahasend Trust Center
+  name: AhaSend Trust Center
   slug: ahasend-trust-center
   summary_line: GDPR, Certified Senders Alliance (CSA), ISO/IEC 27001, SOC 2
 skill_count: 5

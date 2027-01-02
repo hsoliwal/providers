@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -75,7 +85,7 @@ apis:
   description: Service registration and management operations
   name: Allianz Future Cloud Platform Services API
   slug: allianz-future-cloud-platform-services-api
-artifact_total: 70
+artifact_total: 74
 collections:
 - collection_type: open
   name: Allianz Future Cloud Platform Services Deployments API
@@ -241,6 +251,18 @@ integrations:
 - description: AWS MSK for event-driven communication between insurance microservices and downstream systems.
   name: Apache Kafka
 json_schemas:
+- name: InfrastructureResource
+  property_count: 6
+  slug: allianz-future-cloud-platform-infrastructure-resource
+- name: MetricsResponse
+  property_count: 7
+  slug: allianz-future-cloud-platform-metrics-response
+- name: NamespaceList
+  property_count: 2
+  slug: allianz-future-cloud-platform-namespace-list
+- name: ProvisionResourceRequest
+  property_count: 4
+  slug: allianz-future-cloud-platform-provision-resource-request
 - name: DeployServiceRequest
   property_count: 3
   slug: platform-services-deploy-service-request
@@ -331,7 +353,7 @@ overview: 'Allianz Future Cloud Platform is listed with 5 APIs on the [APIs.io](
 
 
   Allianz Future Cloud Platform''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
-random_paper: 1
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -363,23 +385,40 @@ scopes:
   summary_line: 6 scopes · clientCredentials
 score:
   band: thin
-  composite: 27.5
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 16.6
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.38
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 30.5
-    developer_ergonomics: 23.8
+    contract_quality: 34.7
+    developer_ergonomics: 23.3
     discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 27.5
+    operational_transparency: 14.3
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,9 +433,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 35.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

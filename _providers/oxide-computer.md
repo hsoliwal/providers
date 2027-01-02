@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://{oxide-control-plane-host}
@@ -203,7 +213,7 @@ common:
   url: https://oxide.computer/blog/feed/
 - group: other
   href: https://artifacts.apis.io/oxide-computer/capabilities/oxide-computer-capability-edges.yml
-  title: ''
+  title: Oxide Business Capability Map
   type: CapabilityMap
   url: capabilities/oxide-computer-capability-edges.yml
 - group: other
@@ -341,13 +351,26 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/oxide-computer-alerts-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/oxide-computer/privacy/oxide-computer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oxide-computer-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/oxidecomputer/claude-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/oxidecomputer/attend
 created: '2026-08-26'
 description: 'Oxide Computer Company builds a rack-scale cloud computer: integrated server sleds (Gimlet), a rack-level switch (Sidecar), Oxide''s own illumos distribution (Helios), the Propolis/bhyve hypervisor and the Crucible distributed block store, all driven by a single control plane called Nexus. Nexus exposes the Oxide Region API, a 315-operation OpenAPI 3.0.3 REST contract covering silos, projects, instances, disks, snapshots, images, VPCs, subnets, firewall rules, floating and ephemeral IPs, IP pools, affinity groups, alerts and webhook receivers, audit log, metrics/OxQL, hardware inventory, BGP/BFD networking, SAML and SCIM identity, support bundles and system update. Because the product is a rack a customer owns, the API is served from the customer''s own control-plane domain rather than a vendor-hosted endpoint. Oxide publishes first-party Rust, TypeScript and Go SDKs, an `oxide` CLI, a Terraform provider and a Packer plugin, and develops essentially the entire stack in the
   open on GitHub.'
 finops:
 - has_sources: true
   method: derived
-  name: Oxide Computer Finops
+  name: Oxide Finops
   primary_unit: ''
   service_category: ''
   slug: oxide-computer-finops
@@ -358,21 +381,21 @@ modified: '2026-10-06'
 name: Oxide
 nav: Providers
 network: true
-overview: 'Oxide publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affinity API, Console Auth API, Current User API, and 27 more. Tagged areas include Cloud Computing, Infrastructure, Compute, Virtualization, and Networking.
+overview: 'Oxide publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Affinity API, Console Auth API, Current User API, and 27 more. Tagged areas include Cloud Computing, Infrastructure, Compute, Virtualization, and Networking.
 
 
   The Oxide catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Oxide''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, release notes, and 24 more developer resources.'
+  Oxide''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, release notes, and 27 more developer resources.'
 plans:
-- name: Oxide Computer Plans Pricing
+- name: Oxide Plans Pricing
   plan_count: 0
   slug: oxide-computer-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Oxide Computer Rate Limits
+  name: Oxide Rate Limits
   slug: oxide-computer-rate-limits
 rules:
 - authorship: generated
@@ -389,23 +412,40 @@ rules:
   slug: oxide-computer-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 43.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.8
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 47.7
-    developer_ergonomics: 73.2
+    contract_quality: 47.8
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 47.8
+    operational_transparency: 35.7
+  previous_composite: 48.3
   provenance:
     conformance: derived
     contracts:
@@ -420,25 +460,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/oxide-computer/oxide-computer-2026-09-02T150902.png
 security:
 - kind: authentication
-  name: Oxide Computer Authentication
+  name: Oxide Authentication
   slug: oxide-computer-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Oxide Computer Domain Security
+  name: Oxide Domain Security
   slug: oxide-computer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Oxide Computer Vulnerability Disclosure
+  name: Oxide Vulnerability Disclosure
   slug: oxide-computer-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: QUT's self-hosted Shibboleth SAML 2.0 identity provider. Publishes per-entity metadata that dereferences from its own entityID, asserts shibmd:Scope qut.edu.au, and is registered in the Australian Acc
@@ -83,6 +93,7 @@ apis:
   slug: qut-datasets-api
 - baseURL: https://eprints.qut.edu.au/cgi/oai2
   baseurl_source: declared
+  conformant_ops: 3
   description: Provider metadata documents.
   name: Queensland University of Technology Discovery API
   slug: qut-discovery-api
@@ -101,7 +112,7 @@ apis:
   description: Token issuance, inspection and revocation.
   name: Queensland University of Technology Token API
   slug: qut-token-api
-artifact_total: 28
+artifact_total: 27
 common:
 - group: company
   title: ''
@@ -215,12 +226,12 @@ description: 'Queensland University of Technology (QUT) is a public research uni
   discovery document, JWKS, RFC 8414 metadata, dynamic client registration, PAR, CIBA and certificate-bound tokens, brokering interactive login to Microsoft Entra ID. QUT eResearch additionally publishes a public agent plugin marketplace carrying an MCP server definition, which is rare for a university — though the documentation host it targets, docs.eres.qut.edu.au, resolves publicly to an RFC 1918 private address and is unreachable from outside QUT. Everything else is bought: library discovery is an Ex Libris Primo VE tenancy, the LMS is Instructure Canvas, research data is contributed to ARDC''s national registry, and identity is registered in DataCite, Crossref and ROR. Those relationships are recorded here; their contracts are not, because they are not QUT''s. There is no open data portal, no course or timetable API, and no public route to a credential for the one authorization server QUT does run.'
 examples:
 - key_count: 55
-  name: Qut Esoe Openid Configuration
+  name: Queensland University of Technology Esoe Openid Configuration
   slug: qut-esoe-openid-configuration
 finops:
 - has_sources: true
   method: generated
-  name: Qut Finops
+  name: Queensland University of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: qut-finops
@@ -246,7 +257,7 @@ modified: '2026-09-01'
 name: Queensland University of Technology
 nav: Providers
 network: true
-overview: 'Queensland University of Technology publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Client Registration API, Datasets API, and 13 more. Tagged areas include University, Higher Education, Education, Australia, and Research.
+overview: 'Queensland University of Technology publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authorization API, Client Registration API, Datasets API, and 13 more. Tagged areas include University, Higher Education, Education, Australia, and Research.
 
 
   The Queensland University of Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -254,13 +265,13 @@ overview: 'Queensland University of Technology publishes 16 API contracts indexe
 
   Queensland University of Technology''s developer surface includes authentication, documentation, GitHub presence, and 20 more developer resources.'
 plans:
-- name: Qut Plans Pricing
+- name: Queensland University of Technology Plans Pricing
   plan_count: 2
   slug: qut-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Qut Rate Limits
+  name: Queensland University of Technology Rate Limits
   slug: qut-rate-limits
 rules:
 - authorship: derived
@@ -274,14 +285,26 @@ rules:
     info: 0
     warn: 4
   slug: qut-openapi-rules
-scopes:
-- name: Qut Scopes
-  scope_count: 0
-  slug: qut-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 23.3
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.73
+      facet: regulatory
+      mean: 18.4
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.71
   coverage:
     artifact_dirs: 22
     catalog_earned: 64.8
@@ -289,14 +312,14 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 11.4
-    contract_quality: 26.1
-    developer_ergonomics: 21.4
+    contract_quality: 29.2
+    developer_ergonomics: 20.9
     discoverability: 82.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 23.3
+  previous_composite: 21.3
   provenance:
     conformance: first-party
     contracts:
@@ -318,9 +341,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -328,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/qut/qut-2026-10-11T113103.png
 security:
 - kind: authentication
-  name: Qut Authentication
+  name: Queensland University of Technology Authentication
   slug: qut-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Qut Domain Security
+  name: Queensland University of Technology Domain Security
   slug: qut-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: qut

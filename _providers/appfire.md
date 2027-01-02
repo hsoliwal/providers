@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 27
-  human_in_the_loop: 2
+- acting_count: 182
+  human_in_the_loop: 3
   name: Appfire Agentic Access
-  operation_count: 41
+  operation_count: 318
   slug: appfire-agentic-access
-  summary_line: 41 operations · 27 acting · 2 human-in-the-loop
+  summary_line: 318 operations · 182 acting · 3 human-in-the-loop
 api_count: 3
 apis:
 - description: Public REST API for BigPicture, BigGantt and BigTemplate on Atlassian Cloud (Appfire's portfolio and project-management suite). Exposes boxes, box types, tasks, teams, team memberships, resources, ski
@@ -447,7 +457,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/appfire/capabilities/appfire-capability-edges.yml
-  title: ''
+  title: Appfire Business Capability Map
   type: CapabilityMap
   url: capabilities/appfire-capability-edges.yml
 - group: agent
@@ -572,19 +582,24 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/appfire/overlays/appfire-okr-overlay.yaml
-  title: ''
+  title: Appfire OKR API overlay
   type: Overlay
   url: overlays/appfire-okr-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/appfire/overlays/appfire-7pace-timetracker-v2-overlay.yaml
-  title: ''
+  title: 7pace Timetracker v2 overlay
   type: Overlay
   url: overlays/appfire-7pace-timetracker-v2-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/appfire/overlays/appfire-7pace-timetracker-v1-overlay.yaml
-  title: ''
+  title: 7pace Timetracker v1 overlay
   type: Overlay
   url: overlays/appfire-7pace-timetracker-v1-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/appfire/privacy/appfire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appfire-privacy-policy.yml
 created: '2026-08-06'
 description: 'Appfire is a global software company that builds, acquires, and operates a large portfolio of apps that enhance, extend, and connect the platforms enterprise teams already run on — principally Atlassian Jira, Confluence and Jira Service Management (Cloud and Data Center), plus Microsoft Azure DevOps, monday.com and Salesforce. Its product families cover portfolio and project management (BigPicture, BigGantt, BigTemplate), goal setting (OKR for Jira), time tracking (7pace Timetracker for Jira and for Azure DevOps), document workflow and approvals (Comala Document Management), workflow automation and scripting (Jira Misc Workflow Extensions, Power Scripts), and administration tooling (the Appfire/Atlassian Command Line Interface). Public, machine-readable API surface is per-product rather than company-wide: 7pace Timetracker for Jira publishes OpenAPI 3.0 for its v1 and v2 REST APIs, the OKR app serves an OpenAPI 3.1 document for its public export/update API, and BigPicture publishes
   a hosted API reference for its Cloud and Data Center REST APIs.'
@@ -593,13 +608,13 @@ modified: '2026-08-06'
 name: Appfire
 nav: Providers
 network: true
-overview: 'Appfire publishes 77 API contracts indexed on the [APIs.io](https://apis.io/) network, including API query methods API, API update methods API, Settings API, and 74 more. Tagged areas include Atlassian, Jira, Confluence, Project Portfolio Management, and Work Management.
+overview: 'Appfire publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including API query methods API, API update methods API, Settings API, and 74 more. Tagged areas include Atlassian, Jira, Confluence, Project Portfolio Management, and Work Management.
 
 
   The Appfire catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Appfire''s developer surface includes authentication, documentation, API reference, support, engineering blog, CLI, changelog, and 23 more developer resources.'
+  Appfire''s developer surface includes authentication, documentation, API reference, support, engineering blog, CLI, changelog, and 24 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -616,31 +631,48 @@ rules:
   slug: appfire-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 15.1
+      score: 23.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.6
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.3
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 60.1
+    contract_quality: 53.8
+    developer_ergonomics: 61.0
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 40.9
+    operational_transparency: 28.6
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 97.4
       derived: 0
-      marker_coverage: 94.9
-      total: 78
+      marker_coverage: 97.4
+      total: 76
     mcp: derived
     skills: derived
   regulatory:
@@ -648,9 +680,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -664,7 +696,7 @@ security:
 - kind: domain-security
   name: Appfire Domain Security
   slug: appfire-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
   name: Appfire Trust Center
   slug: appfire-trust-center

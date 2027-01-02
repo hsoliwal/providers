@@ -13,30 +13,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -72,6 +82,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/thermondo
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/thermondo/tstack
 created: '2026-07-17'
 description: Thermondo is Germany's largest residential heating installer, focused on heat pumps, photovoltaic (solar) systems, home energy management (thermondo smart), dynamic electricity tariffs, financing and subsidy assistance, and maintenance and repair services for homeowners. Founded in 2013 and headquartered in Berlin, the company employs over 1,200 staff and has completed installations for more than 55,000 customers. Thermondo is a consumer-facing climate-energy provider and a portfolio company of HV Capital. It publishes no public developer API or documentation surface; it does operate a security.txt vulnerability-disclosure program and a GitHub organization. This profile was added to the API Evangelist network from HV Capital's portfolio and enriched with the public security surface that could be verified.
 image: https://www.thermondo.de/favicon.ico
@@ -84,7 +98,18 @@ overview: Thermondo is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 16
 score:
   band: minimal
-  composite: 6.0
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 13.2
+      score: 12.2
+      weight: 0.15
+    base: 7.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.79
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -92,14 +117,14 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -108,15 +133,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 6.0
+  previous_composite: 7.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

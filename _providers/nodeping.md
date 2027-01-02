@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Nodeping Agentic Access
+  name: NodePing Agentic Access
   operation_count: 25
   slug: nodeping-agentic-access
   summary_line: 25 operations · 14 acting
@@ -142,7 +152,7 @@ common:
   url: https://blog.nodeping.com/feed/
 - group: other
   href: https://artifacts.apis.io/nodeping/capabilities/nodeping-capability-edges.yml
-  title: ''
+  title: NodePing Business Capability Map
   type: CapabilityMap
   url: capabilities/nodeping-capability-edges.yml
 - group: agent
@@ -193,7 +203,7 @@ description: NodePing provides uptime monitoring for websites and services with 
 finops:
 - has_sources: false
   method: generated
-  name: Nodeping Finops
+  name: NodePing Finops
   primary_unit: request
   service_category: API
   slug: nodeping-finops
@@ -213,7 +223,7 @@ modified: '2026-10-06'
 name: NodePing
 nav: Providers
 network: true
-overview: 'NodePing publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Checks API, Contacts API, and 5 more. Tagged areas include Monitoring, Uptime, Notification, and Software-as-a-Service.
+overview: 'NodePing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Checks API, Contacts API, and 5 more. Tagged areas include Monitoring, Uptime, Notification, and Software-as-a-Service.
 
 
   The NodePing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -221,13 +231,13 @@ overview: 'NodePing publishes 8 API contracts indexed on the [APIs.io](https://a
 
   NodePing''s developer surface includes authentication, documentation, and 13 more developer resources.'
 plans:
-- name: Nodeping Plans Pricing
+- name: NodePing Plans Pricing
   plan_count: 3
   slug: nodeping-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Nodeping Rate Limits
+  name: NodePing Rate Limits
   slug: nodeping-rate-limits
 rules:
 - authorship: generated
@@ -243,7 +253,24 @@ rules:
   slug: nodeping-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.53
   coverage:
     artifact_dirs: 17
     catalog_earned: 54.7
@@ -251,15 +278,15 @@ score:
     catalog_gap: 60.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 56.0
-    developer_ergonomics: 21.4
+    contract_quality: 63.0
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 27.6
+    operational_transparency: 11.9
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -282,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/nodeping/nodeping-2026-06-20T190350.png
 security:
 - kind: authentication
-  name: Nodeping Authentication
+  name: NodePing Authentication
   slug: nodeping-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Nodeping Domain Security
+  name: NodePing Domain Security
   slug: nodeping-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: nodeping

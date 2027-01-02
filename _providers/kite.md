@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: EVM-compatible JSON-RPC interface for Kite Chain mainnet (chain ID 2366, native token KITE), available over HTTPS and WSS from a global endpoint plus Virginia, Tokyo, and Ireland regional endpoints.
@@ -191,6 +201,30 @@ common:
   title: ''
   type: SecurityOverview
   url: https://docs.gokite.ai/kite-chain/6-reference
+- group: commercial
+  href: https://artifacts.apis.io/kite/terms/kite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kite/privacy/kite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kite/eligibility/kite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kite-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kite/data-license/kite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kite-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/gokite-ai/passport-skills
 created: '2026-07-17'
 description: Kite (gokite.ai, formerly Zettablock) builds agentic payment infrastructure for the machine-to-machine economy. Kite Agent Passport gives autonomous AI agents their own identity, a funded wallet, user-set spending rules, delegated payment authority, and verifiable on-chain receipts, driven from a coding agent through the kpass and ksearch CLIs and a set of published Passport agent skills. Kite also operates Kite Chain, an EVM-compatible Avalanche-subnet Layer 1 (mainnet chain ID 2366, testnet 2368) with public HTTPS and WSS JSON-RPC endpoints, a stablecoin gasless transfer relayer built on EIP-3009 signed authorizations, and an x402 HTTP-402 payment surface with support for the Stripe/Tempo Machine Payments Protocol (MPP). Kite raised an $18M Series A led by PayPal Ventures and General Catalyst in September 2025.
 image: https://gokite.ai/preview-newkiteai.png
@@ -206,27 +240,38 @@ network: true
 overview: 'Kite is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agentic Payments, AI Agents, x402, Stablecoins, and Blockchain.
 
 
-  Kite''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, changelog, and 23 more developer resources.'
-random_paper: 21
+  Kite''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, CLI, changelog, and 28 more developer resources.'
+random_paper: 29
 score:
   band: thin
-  composite: 36.3
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    base: 37.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.56
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.8
+    developer_ergonomics: 74.4
     discoverability: 76.7
-    operational_transparency: 34.2
-  previous_composite: 33.7
+    operational_transparency: 38.1
+  previous_composite: 37.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,9 +281,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

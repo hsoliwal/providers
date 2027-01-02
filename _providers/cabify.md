@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -165,7 +175,7 @@ common:
   url: https://cabify.com/es/empresas/blog
 - group: other
   href: https://artifacts.apis.io/cabify/capabilities/cabify-capability-edges.yml
-  title: ''
+  title: Cabify Business Capability Map
   type: CapabilityMap
   url: capabilities/cabify-capability-edges.yml
 - group: other
@@ -319,7 +329,7 @@ modified: '2026-10-06'
 name: Cabify
 nav: Providers
 network: true
-overview: 'Cabify publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery API, Estimates API, Hubs API, and 10 more. Tagged areas include Company, Transportation, Ride Hailing, Mobility, and Logistics.
+overview: 'Cabify publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Delivery API, Estimates API, Hubs API, and 10 more. Tagged areas include Company, Transportation, Ride Hailing, Mobility, and Logistics.
 
 
   The Cabify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -341,23 +351,40 @@ rules:
     warn: 13
   slug: cabify-rules
 score:
-  band: strong
-  composite: 55.5
+  band: developing
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 59.1
-    developer_ergonomics: 66.1
+    contract_quality: 60.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -366,7 +393,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.5
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,13 +409,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/cabify/cabify-2026-07-25T204159.png
 security:
 - kind: authentication

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -50,39 +60,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/valmont-industries
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.valmont.com
 - group: company
-  title: ''
+  title: Valley Irrigation
   type: Website
   url: https://www.valleyirrigation.com
 - group: other
-  title: ''
+  title: Agriculture Division
   type: Product
   url: https://www.valmont.com/agriculture
 - group: other
-  title: ''
+  title: AgSense 365 Platform
   type: Product
   url: https://www.valleyirrigation.com/precision-ag/agsense-365
 - group: other
-  title: ''
+  title: BaseStation3 Remote Control
   type: Product
   url: https://www.valleyirrigation.com/equipment/remote-devices
 - group: start
-  title: ''
+  title: Valley API Portal
   type: Portal
   url: https://apivalley.valmont.com/
 - group: other
-  title: ''
+  title: iOS App
   type: MobileApp
   url: https://apps.apple.com/us/app/valley-basestation3/id840052082
 - group: other
-  title: ''
+  title: Infrastructure Division
   type: Product
   url: https://www.valmont.com/infrastructure
 - group: other
-  title: ''
+  title: Coatings Division
   type: Product
   url: https://www.valmont.com/coatings
 - group: company
@@ -133,7 +143,7 @@ press:
 - date: ''
   title: Valmont and Prospera Technologies Announce Roadmap ...
   url: https://www.prnewswire.com/news-releases/valmont-and-prospera-technologies-announce-roadmap-to-autonomous-crop-management-technology-through-global-partnership-300797955.html
-random_paper: 16
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -148,7 +158,18 @@ rules:
   slug: valmont-industries-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 12.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.46
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.3
@@ -156,23 +177,24 @@ score:
     catalog_gap: 73.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 14.7
-    developer_ergonomics: 11.9
+    contract_quality: 17.5
+    developer_ergonomics: 11.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.4
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

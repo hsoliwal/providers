@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Screenshot API providing capture, visual diff, and AI analysis.
@@ -158,6 +168,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://snapshot-site.com/terms-policy
+- group: commercial
+  href: https://artifacts.apis.io/snapshot-site-com/terms/snapshot-site-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapshot-site-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapshot-site-com/privacy/snapshot-site-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapshot-site-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapshot-site-com/eligibility/snapshot-site-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapshot-site-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapshot-site-com/ai-preferences/snapshot-site-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapshot-site-com-ai-preferences.yml
 created: '2026-10-31'
 description: Snapshot Site provides a Screenshot API that captures, compares, and analyzes any web page. It offers pixel‑perfect full‑page screenshots with real browser rendering, visual diff, and AI‑powered page analysis. Users can integrate the API to automate website monitoring, SEO checks, ecommerce tracking, and more, with SDKs for TypeScript, Python, PHP and others. The service includes a console, pricing plans, and extensive documentation for quick integration.
 image: https://cdn.snapshot-site.fr/images/banner.jpg
@@ -196,12 +226,12 @@ overview: 'snapshot-site-com is listed with 2 APIs on the [APIs.io](https://apis
   The snapshot-site-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  snapshot-site-com''s developer surface includes CLI, authentication, getting-started guide, documentation, pricing, engineering blog, and 17 more developer resources.'
+  snapshot-site-com''s developer surface includes CLI, authentication, getting-started guide, documentation, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Snapshot Site Com Plans Pricing
+- name: snapshot-site-com Plans Pricing
   plan_count: 4
   slug: snapshot-site-com-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -216,24 +246,41 @@ rules:
     warn: 1
   slug: snapshot-site-com-rules
 score:
-  band: thin
-  composite: 34.0
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 40.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.54
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 42.9
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 43.3
+    contract_quality: 28.9
+    developer_ergonomics: 51.2
+    discoverability: 55.4
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -247,10 +294,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -258,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/snapshot-site-com/snapshot-site-com-2026-11-03T143407.png
 security:
 - kind: authentication
-  name: Snapshot Site Com Authentication
+  name: snapshot-site-com Authentication
   slug: snapshot-site-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Snapshot Site Com Domain Security
+  name: snapshot-site-com Domain Security
   slug: snapshot-site-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: snapshot-site-com

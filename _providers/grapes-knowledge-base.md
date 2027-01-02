@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 3
+- acting_count: 44
   human_in_the_loop: 0
   name: Grapes Knowledge Base Agentic Access
-  operation_count: 8
+  operation_count: 76
   slug: grapes-knowledge-base-agentic-access
-  summary_line: 8 operations · 3 acting
+  summary_line: 76 operations · 44 acting
 api_count: 1
 apis:
 - description: Import and export datasets
@@ -114,6 +124,11 @@ collections:
   name: Grapes Knowledge Base API
   slug: open-grapes-knowledge-base
 common:
+- group: other
+  href: https://artifacts.apis.io/grapes-knowledge-base/capabilities/grapes-knowledge-base-capability-edges.yml
+  title: Grapes Knowledge Base Business Capability Map
+  type: CapabilityMap
+  url: capabilities/grapes-knowledge-base-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/grapes-knowledge-base/plans/grapes-knowledge-base-plans-pricing.yml
   title: ''
@@ -161,11 +176,6 @@ common:
   type: UserGuide
   url: https://docs.data-grapes.com/en/docs/user-guide/
 - group: docs
-  href: https://artifacts.apis.io/grapes-knowledge-base/openapi/_original/grapes-knowledge-base-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/grapes-knowledge-base-openapi.yml
-- group: docs
   href: https://artifacts.apis.io/grapes-knowledge-base/json-schema/grapes-knowledge-base-project-schema.json
   title: ''
   type: JSONSchema
@@ -209,7 +219,7 @@ modified: '2026-05-19'
 name: Grapes Knowledge Base
 nav: Providers
 network: true
-overview: 'Grapes Knowledge Base publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Projects API, Communication Hub API, and 13 more. Tagged areas include Knowledge Management, Knowledge Base, Data Management, Automation, and HATEOAS.
+overview: 'Grapes Knowledge Base publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Datasets API, Projects API, Communication Hub API, and 13 more. Tagged areas include Knowledge Management, Knowledge Base, Data Management, Automation, and HATEOAS.
 
 
   The Grapes Knowledge Base catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -220,7 +230,7 @@ plans:
 - name: Grapes Knowledge Base Plans Pricing
   plan_count: 3
   slug: grapes-knowledge-base-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Grapes Knowledge Base Rate Limits
@@ -239,38 +249,55 @@ rules:
   slug: grapes-knowledge-base-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.35
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 46.2
-    developer_ergonomics: 23.8
+    contract_quality: 50.5
+    developer_ergonomics: 23.3
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 25.9
+    operational_transparency: 16.7
+  previous_composite: 27.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 20.0
+      callable: 0.0
       derived: 0
-      marker_coverage: 80.0
-      total: 20
+      marker_coverage: 100.0
+      total: 16
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -209,7 +219,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lex-machina/capabilities/lex-machina-capability-edges.yml
-  title: ''
+  title: Lex Machina Business Capability Map
   type: CapabilityMap
   url: capabilities/lex-machina-capability-edges.yml
 - group: agent
@@ -310,21 +320,41 @@ common:
   type: TrustCenter
   url: https://www.lexisnexis.com/en-us/about-us/social-responsibility/data-privacy.page
 - group: build
-  title: ''
+  title: Python Sync API Client
   type: SDKs
   url: https://github.com/LexMachinaInc/python-lexmachina-sync-api-client
 - group: build
-  title: ''
+  title: Node.js API Client
   type: SDKs
   url: https://github.com/LexMachinaInc/node-lexmachina-api-client
 - group: other
-  title: ''
+  title: Lex Machina A2A Agent
   type: Agent
   url: https://github.com/LexMachinaInc/lexmachina-agent
 - group: build
-  title: ''
+  title: API Alerting Example
   type: CodeSample
   url: https://github.com/LexMachinaInc/api-alerting-example
+- group: commercial
+  href: https://artifacts.apis.io/lex-machina/terms/lex-machina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lex-machina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lex-machina/eligibility/lex-machina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lex-machina-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lex-machina/ai-preferences/lex-machina-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lex-machina-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lex-machina/data-license/lex-machina-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lex-machina-data-license.yml
 created: '2026-05-25'
 description: Lex Machina is a legal analytics platform owned by LexisNexis that transforms raw court documents and dockets into structured datasets so litigators, corporate legal teams, insurers, and judges can make data-driven decisions about cases, courts, judges, lawyers, parties, and damages. The platform covers all 94 federal district courts, the 13 federal courts of appeals, the PTAB, the ITC, bankruptcy courts, and a growing list of state courts (with 18M+ additional state cases for party analytics), and tracks 8,000+ judges, 6,000+ expert witnesses, 146M+ counsel mentions, and 149M+ party mentions across 10M+ cases and 45M+ documents. Lex Machina exposes its Legal Analytics through a public Litigation Analytics API (OAuth 2.0, JWT bearer tokens) at api.lexmachina.com with synchronous Python and Node.js client libraries plus an A2A (Agent-to-Agent) agent for AI/agent integrations. Practice area coverage includes Antitrust, Bankruptcy, Commercial, Consumer Protection, Contracts, Copyright,
   Employment, ERISA, Insurance, Patent, Product Liability, Securities, Tax, Torts, and Trademark litigation. Lex Machina was founded in 2010 as a Stanford University Law School spin-out and was acquired by LexisNexis (RELX) in 2015.
@@ -364,13 +394,13 @@ modified: '2026-05-25'
 name: Lex Machina
 nav: Providers
 network: true
-overview: 'Lex Machina publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Attorneys API, Authorization API, and 15 more. Tagged areas include Legal, Legal Analytics, Legal Tech, Litigation, and Litigation Analytics.
+overview: 'Lex Machina publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Alerts API, Attorneys API, Authorization API, and 15 more. Tagged areas include Legal, Legal Analytics, Legal Tech, Litigation, and Litigation Analytics.
 
 
   The Lex Machina catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lex Machina''s developer surface includes authentication, developer portal, documentation, engineering blog, YouTube channel, support, and 22 more developer resources.'
+  Lex Machina''s developer surface includes authentication, developer portal, documentation, engineering blog, YouTube channel, support, and 26 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -386,24 +416,41 @@ rules:
     warn: 11
   slug: lex-machina-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.4
+      facet: regulatory
+      mean: 13.3
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.5
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 57.7
-    developer_ergonomics: 28.6
-    discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 32.8
+    contract_quality: 65.1
+    developer_ergonomics: 27.9
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -417,9 +464,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

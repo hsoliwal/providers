@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 51.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 133
   human_in_the_loop: 10
@@ -941,8 +951,8 @@ apis:
     question: Which Snyk user is my API token authenticated as?
   phrasing_ops: 3
   slug: snyk-users-api
-- baseURL: https://api.snyk.io/rest
-  baseurl_source: declared
+- baseURL: https://app.snyk.io
+  baseurl_source: contract
   description: oauth2
   name: Snyk Oauth2 API
   phrasing_intents:
@@ -985,6 +995,7 @@ apis:
   slug: snyk-container-image-api
 - baseURL: https://api.snyk.io/rest
   baseurl_source: declared
+  conformant_ops: 0
   description: The OpenAPI specification for this service.
   name: Snyk Open API
   phrasing_intents:
@@ -1267,12 +1278,12 @@ common:
   type: Overlay
   url: overlays/snyk-oauth2-token-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/snyk/studio-mcp/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/snyk/capabilities/snyk-capability-edges.yml
-  title: ''
+  title: Snyk Business Capability Map
   type: CapabilityMap
   url: capabilities/snyk-capability-edges.yml
 - group: agent
@@ -1335,6 +1346,10 @@ common:
   title: ''
   type: FinOps
   url: finops/snyk-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://snyk.io/integrations/
 - group: agent
   title: ''
   type: LLMsTxt
@@ -1474,6 +1489,60 @@ common:
   title: ''
   type: Blog
   url: https://snyk.io/blog/
+- group: commercial
+  href: https://artifacts.apis.io/snyk/terms/snyk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snyk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snyk/privacy/snyk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snyk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snyk/compliance/snyk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snyk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/snyk/eligibility/snyk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snyk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snyk/ai-preferences/snyk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snyk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snyk/data-license/snyk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snyk-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/agent-scan
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/snyk-intellij-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/snyk-eclipse-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/agentic-cbom-toolkit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/cursor-plugin-snyk
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/snyk/saw-mcp
 created: '2026-05-08'
 description: Snyk is a developer-first security platform covering code, open-source dependencies, container images, and infrastructure-as-code. The Snyk REST API and V1 API expose groups, organizations, projects, issues, targets, integrations, audit logs, SBOMs, container images, custom base images, webhooks, and exports for application-security teams.
 finops:
@@ -1953,13 +2022,13 @@ modified: '2026-08-27'
 name: Snyk
 nav: Providers
 network: true
-overview: 'Snyk publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including AiBom API, Apps API, Asset API, and 47 more. Tagged areas include Security, DevSecOps, Vulnerability Management, Application Security, and Software Composition Analysis.
+overview: 'Snyk publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including AiBom API, Apps API, Asset API, and 47 more. Tagged areas include Security, DevSecOps, Vulnerability Management, Application Security, and Software Composition Analysis.
 
 
   The Snyk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Snyk''s developer surface includes authentication, documentation, API reference, CLI, changelog, getting-started guide, support, and 54 more developer resources.'
+  Snyk''s developer surface includes authentication, documentation, API reference, CLI, changelog, getting-started guide, support, and 67 more developer resources.'
 plans:
 - name: Snyk Plans Pricing
   plan_count: 3
@@ -1967,7 +2036,7 @@ plans:
 - name: Snyk Price Estimates
   plan_count: 0
   slug: snyk-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Snyk Rate Limits
@@ -1992,28 +2061,51 @@ scopes:
   summary_line: 26 scopes · authorization_code/refresh_token/client_credentials
 score:
   band: exemplar
-  composite: 80.5
+  composite: 81.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 75.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.62
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 87.8
     catalog_earned_first_party: 24.0
     catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
-    contract_quality: 74.3
-    developer_ergonomics: 71.4
-    discoverability: 70.0
-    operational_transparency: 92.1
+    contract_quality: 75.8
+    developer_ergonomics: 72.1
+    discoverability: 81.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 81.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2029,9 +2121,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Gene, variant and trait pages and the genome search as JSON. Public and read‑only, no key required.
@@ -136,6 +146,25 @@ common:
   title: ''
   type: Support
   url: https://support.dantelabs.com
+- group: commercial
+  href: https://artifacts.apis.io/dantelabs/terms/dantelabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dantelabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dantelabs/privacy/dantelabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dantelabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dantelabs/eligibility/dantelabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dantelabs-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://dantelabs.com/.well-known/agent-skills/index.json
 created: '2026-10-22'
 description: Dante Labs (operating as Dantelabs) provides clinical‑grade whole genome sequencing and multi‑omics testing services. Customers can order comprehensive genomic analyses, receive detailed health reports, and access their raw data for research or clinical use. The company emphasizes privacy, HIPAA/GDPR compliance, and integrates AI‑driven insights to support proactive health management and hereditary risk assessment.
 image: https://cdn.sanity.io/images/k5ybuy00/production/a1eae9fd2821fae2d259dbf16f3c5e253ae00f21-1200x630.jpg?w=1200&q=80&fm=jpg&fit=crop&h=630
@@ -162,14 +191,14 @@ modified: '2026-10-22'
 name: Dantelabs
 nav: Providers
 network: true
-overview: 'Dantelabs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dante Labs genome data Api API, and 1 more. Tagged areas include Genomics, Health, DNA, Clinical Testing, and Artificial Intelligence.
+overview: 'Dantelabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Dante Labs genome data Api API, and 1 more. Tagged areas include Genomics, Health, DNA, Clinical Testing, and Artificial Intelligence.
 
 
   The Dantelabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dantelabs'' developer surface includes API reference, documentation, engineering blog, support, and 15 more developer resources.'
-random_paper: 6
+  Dantelabs'' developer surface includes API reference, documentation, engineering blog, support, and 19 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -185,23 +214,34 @@ rules:
   slug: dantelabs-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    base: 38.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 37.3
-    catalog_max: 100.0
+    catalog_gap: 52.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.5
   facets:
-    access_clarity: 28.6
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 11.9
-    discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 41.3
+    contract_quality: 57.5
+    developer_ergonomics: 29.5
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 38.4
   provenance:
     conformance: derived
     mcp: derived
@@ -210,10 +250,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -223,7 +263,7 @@ security:
 - kind: domain-security
   name: Dantelabs Domain Security
   slug: dantelabs-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: dantelabs
 tags:
 - Genomics

@@ -19,34 +19,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Hey Api Agentic Access
+  name: Hey API Agentic Access
   operation_count: 38
   slug: hey-api-agentic-access
   summary_line: 38 operations · 23 acting
@@ -148,7 +158,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/hey-api/hey-api/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/hey-api/hey-api/blob/main/LICENSE
 - group: agent
@@ -276,12 +286,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hey-api/data-license/hey-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hey-api-data-license.yml
 created: '2025-05-02'
 description: 'Hey API builds open-source OpenAPI code generators and a hosted specification registry. @hey-api/openapi-ts turns an OpenAPI document into production-grade TypeScript — SDKs, types, Zod/Valibot/TypeBox validators, TanStack Query and SWR hooks, MSW and Playwright test doubles, and Fastify/NestJS/Hono/Express server handlers — across more than twenty plugins and eight HTTP client runtimes, with a sibling Python generator emitting Pydantic models. It draws over four million npm downloads a week and is used by Vercel, PayPal, AWS, Autodesk and OpenCode. The Hey API Platform (api.heyapi.dev) adds a build-attested registry: CI uploads each OpenAPI document with its repository, branch, commit and workflow provenance, and consumers resolve it back by branch, tag, version or exact commit for reproducible client generation.'
 finops:
 - has_sources: false
   method: generated
-  name: Hey Api Finops
+  name: Hey API Finops
   primary_unit: request
   service_category: API
   slug: hey-api-finops
@@ -292,21 +307,21 @@ modified: '2026-09-16'
 name: Hey API
 nav: Providers
 network: true
-overview: 'Hey API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Get API, Hey API, Internal API, and 4 more. Tagged areas include Code Generation, Developer Tools, OpenAPI, SDK, and TypeScript.
+overview: 'Hey API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Get API, Hey API, Internal API, and 4 more. Tagged areas include Code Generation, Developer Tools, OpenAPI, SDK, and TypeScript.
 
 
   The Hey API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hey API''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, changelog, CLI, and 29 more developer resources.'
+  Hey API''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, changelog, CLI, and 30 more developer resources.'
 plans:
-- name: Hey Api Plans Pricing
+- name: Hey API Plans Pricing
   plan_count: 3
   slug: hey-api-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Hey Api Rate Limits
+  name: Hey API Rate Limits
   slug: hey-api-rate-limits
 rules:
 - authorship: generated
@@ -323,26 +338,48 @@ rules:
   slug: hey-api-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: base
+      contribution: -0.43
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 50.2
-    developer_ergonomics: 78.0
+    contract_quality: 52.0
+    developer_ergonomics: 78.5
     discoverability: 64.3
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 43.0
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -367,11 +404,11 @@ score:
 screenshot: https://apis.io/screenshots/hey-api/hey-api-2026-06-20T182713.png
 security:
 - kind: authentication
-  name: Hey Api Authentication
+  name: Hey API Authentication
   slug: hey-api-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Hey Api Domain Security
+  name: Hey API Domain Security
   slug: hey-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

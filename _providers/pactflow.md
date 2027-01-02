@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - baseURL: https://download.pactflow.io
@@ -214,6 +224,15 @@ common:
   title: ''
   type: SignUp
   url: https://pactflow.io/demo
+- group: other
+  href: https://artifacts.apis.io/pactflow/compliance/pactflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pactflow-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pactflow/pactflow-agent-skills
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were found on pactflow.io or its subdomains.
@@ -227,7 +246,7 @@ description: PactFlow provides a comprehensive contract testing platform that en
 finops:
 - has_sources: true
   method: derived
-  name: Pactflow Finops
+  name: PactFlow Finops
   primary_unit: seat
   service_category: ''
   slug: pactflow-finops
@@ -268,15 +287,15 @@ overview: 'PactFlow is listed with 8 APIs on the [APIs.io](https://apis.io/) net
   The PactFlow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PactFlow''s developer surface includes changelog, documentation, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  PactFlow''s developer surface includes changelog, documentation, engineering blog, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Pactflow Plans Pricing
+- name: PactFlow Plans Pricing
   plan_count: 4
   slug: pactflow-plans-pricing
-- name: Pactflow Price Estimates
+- name: PactFlow Price Estimates
   plan_count: 0
   slug: pactflow-price-estimates
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -292,23 +311,40 @@ rules:
   slug: pactflow-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.1
   facets:
-    access_clarity: 73.7
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 32.0
-    developer_ergonomics: 13.1
-    discoverability: 71.4
-    operational_transparency: 35.5
-  previous_composite: 49.3
+    contract_quality: 33.4
+    developer_ergonomics: 24.9
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 48.3
   provenance:
     conformance: derived
     contracts:
@@ -322,21 +358,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/pactflow/pactflow-2026-11-03T140851.png
 security:
 - kind: domain-security
-  name: Pactflow Domain Security
+  name: PactFlow Domain Security
   slug: pactflow-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Pactflow Trust Center
+  name: PactFlow Trust Center
   slug: pactflow-trust-center
   summary_line: ISO 27001, PCI DSS, HIPAA, GDPR
 slug: pactflow

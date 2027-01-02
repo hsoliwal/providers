@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,6 +86,16 @@ common:
   title: ''
   type: Website
   url: https://fluzo.com
+- group: commercial
+  href: https://artifacts.apis.io/fluzo/terms/fluzo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fluzo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fluzo/privacy/fluzo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fluzo-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -98,24 +118,35 @@ network: true
 overview: 'Fluzo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising Measurement, Media Analytics, Brand Lift, and Reach & Frequency.
 
 
-  Fluzo''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 8
+  Fluzo''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 6.4
+  composite: 9.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 15.1
+      score: 13.0
+      weight: 0.15
+    base: 9.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.18
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: -0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
+    developer_ergonomics: 2.3
     discoverability: 39.3
     operational_transparency: 0.0
   needs_work:
@@ -132,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for accessing and administrating all Chatmeter platform data including location listings, review management, social monitoring, surveys, and user administration. Uses JSON Web Token (JWT) aut
@@ -172,10 +182,31 @@ common:
   title: ''
   type: Login
   url: https://live.chatmeter.com/
+- group: commercial
+  href: https://artifacts.apis.io/chatmeter/terms/chatmeter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chatmeter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chatmeter/privacy/chatmeter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chatmeter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chatmeter/eligibility/chatmeter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chatmeter-eligibility.yml
 coverage:
   checked: '2026-10-20'
   detail: The Chatmeter API reference lives in a Zendesk category on support.chatmeter.com that answers 401 and redirects to a customer login, live.chatmeter.com/v5 302s to sign-in, and the public Alchemer help hub carries only end-user Chatmeter articles with no API reference.
   evidence:
+  - status: 401
+    url: https://live.chatmeter.com/api/mcp
+  - status: 401
+    url: https://support.chatmeter.com/mcp/v1
+  - status: 200
+    url: https://www.chatmeter.com
   - status: 401
     url: https://support.chatmeter.com/hc/en-us/categories/4465860037275-Chatmeter-API
   - status: 302
@@ -211,35 +242,46 @@ overview: 'Chatmeter is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Chatmeter catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Chatmeter''s developer surface includes getting-started guide, documentation, engineering blog, pricing, support, and 23 more developer resources.'
+  Chatmeter''s developer surface includes getting-started guide, documentation, engineering blog, pricing, support, and 26 more developer resources.'
 plans:
 - name: Chatmeter Plans Pricing
   plan_count: 3
   slug: chatmeter-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Chatmeter Rate Limits
   slug: chatmeter-rate-limits
 score:
   band: thin
-  composite: 33.1
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 33.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.52
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 54.0
     catalog_earned_first_party: 12.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.3
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 6.7
-    developer_ergonomics: 17.9
-    discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 34.4
+    contract_quality: 7.9
+    developer_ergonomics: 23.3
+    discoverability: 76.8
+    operational_transparency: 11.9
+  previous_composite: 34.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -248,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Amc Entertainment Holdings Agentic Access
+  name: AMC Entertainment Holdings Agentic Access
   operation_count: 82
   slug: amc-entertainment-holdings-agentic-access
   summary_line: 82 operations · 24 acting
@@ -131,7 +141,7 @@ apis:
   description: Vendor webhook subscription and management.
   name: AMC Entertainment Holdings Webhooks API
   slug: amc-entertainment-holdings-webhooks-api
-artifact_total: 59
+artifact_total: 63
 collections:
 - collection_type: open
   name: AMC Theatres Barcodes API
@@ -185,6 +195,56 @@ collections:
   name: AMC Theatres API
   slug: open-amc-theatres-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/rules/amc-theatres-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amc-theatres-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/rules/amc-entertainment-holdings-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amc-entertainment-holdings-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/rules/amc-entertainment-holdings-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amc-entertainment-holdings-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/amc-entertainment-holdings/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/data-model/amc-entertainment-holdings-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amc-entertainment-holdings-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/amc-entertainment-holdings/security/amc-entertainment-holdings-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/amc-entertainment-holdings-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/errors/amc-entertainment-holdings-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amc-entertainment-holdings-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amc-entertainment-holdings/conformance/amc-entertainment-holdings-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amc-entertainment-holdings-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amc-entertainment-holdings/hosts/amc-entertainment-holdings-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amc-entertainment-holdings-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amc-entertainment-holdings/vendors/amc-entertainment-holdings-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amc-entertainment-holdings-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/amc-entertainment-holdings/plans/amc-entertainment-holdings-plans-pricing.yml
   title: ''
@@ -202,7 +262,7 @@ common:
   url: finops/amc-entertainment-holdings-finops.yml
 - group: other
   href: https://artifacts.apis.io/amc-entertainment-holdings/capabilities/amc-entertainment-holdings-capability-edges.yml
-  title: ''
+  title: AMC Entertainment Holdings Business Capability Map
   type: CapabilityMap
   url: capabilities/amc-entertainment-holdings-capability-edges.yml
 - group: agent
@@ -274,7 +334,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Amc Entertainment Holdings Finops
+  name: AMC Entertainment Holdings Finops
   primary_unit: ''
   service_category: API
   slug: amc-entertainment-holdings-finops
@@ -325,21 +385,21 @@ modified: '2026-05-19'
 name: AMC Entertainment Holdings
 nav: Providers
 network: true
-overview: 'AMC Entertainment Holdings publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Barcodes API, Concessions API, Locations API, and 13 more. Tagged areas include Entertainment, Movies, Theatres, Showtimes, and Ticketing.
+overview: 'AMC Entertainment Holdings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Barcodes API, Concessions API, Locations API, and 13 more. Tagged areas include Entertainment, Movies, Theatres, Showtimes, and Ticketing.
 
 
-  The AMC Entertainment Holdings catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The AMC Entertainment Holdings catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  AMC Entertainment Holdings'' developer surface includes authentication, GitHub presence, and 13 more developer resources.'
+  AMC Entertainment Holdings'' developer surface includes authentication, GitHub presence, and 23 more developer resources.'
 plans:
-- name: Amc Entertainment Holdings Plans Pricing
+- name: AMC Entertainment Holdings Plans Pricing
   plan_count: 1
   slug: amc-entertainment-holdings-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Amc Entertainment Holdings Rate Limits
+  name: AMC Entertainment Holdings Rate Limits
   slug: amc-entertainment-holdings-rate-limits
 rules:
 - authorship: generated
@@ -353,6 +413,18 @@ rules:
     info: 2
     warn: 3
   slug: amc-entertainment-holdings-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: AMC Entertainment Holdings API Rules
+  rule_count: 65
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 2
+    warn: 7
+  slug: amc-entertainment-holdings-rules
 - authorship: unmarked
   effective_rule_count: 69
   extends:
@@ -366,10 +438,27 @@ rules:
     warn: 13
   slug: amc-theatres-rules
 score:
-  band: developing
-  composite: 42.9
+  band: thin
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.23
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -377,28 +466,31 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 27.3
-    contract_quality: 65.3
-    developer_ergonomics: 38.1
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 20.6
+    developer_ergonomics: 39.0
     discoverability: 60.7
-    operational_transparency: 21.1
-  previous_composite: 42.9
+    operational_transparency: 19.0
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -406,17 +498,25 @@ score:
 screenshot: https://apis.io/screenshots/amc-entertainment-holdings/amc-entertainment-holdings-2026-06-20T171856.png
 security:
 - kind: authentication
-  name: Amc Entertainment Holdings Authentication
+  name: AMC Entertainment Holdings Authentication
   slug: amc-entertainment-holdings-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amc Entertainment Holdings Domain Security
+  name: AMC Entertainment Holdings Domain Security
   slug: amc-entertainment-holdings-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Amc Entertainment Holdings Vulnerability Disclosure
+  name: AMC Entertainment Holdings Vulnerability Disclosure
   slug: amc-entertainment-holdings-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: amc-entertainment-holdings-apply-loyalty-rewards
+  slug: amc-entertainment-holdings-apply-loyalty-rewards
+- name: amc-entertainment-holdings-create-order-with-payment
+  slug: amc-entertainment-holdings-create-order-with-payment
+- name: amc-entertainment-holdings-manage-webhook-subscription
+  slug: amc-entertainment-holdings-manage-webhook-subscription
 slug: amc-entertainment-holdings
 tags:
 - Entertainment

@@ -18,37 +18,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 10
+- acting_count: 11
   human_in_the_loop: 1
   name: Stainless Agentic Access
-  operation_count: 22
+  operation_count: 25
   slug: stainless-agentic-access
-  summary_line: 22 operations · 10 acting · 1 human-in-the-loop
+  summary_line: 25 operations · 11 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: Generate production-ready SDKs in TypeScript, Python, Go, Java, Kotlin, Ruby, C#, PHP, and Terraform from an OpenAPI specification. Stainless handles HTTP requests, retries with exponential backoff, s
@@ -70,36 +80,107 @@ apis:
   baseurl_source: spec
   description: The Build Target Outputs API from Stainless — 1 operation(s) for build target outputs.
   name: Stainless Build Target Outputs API
+  phrasing_intents:
+  - id: getV0BuildTargetOutputs
+    intent: Download a build target's output
+    question: How do I download the source files for a build target?
+  phrasing_ops: 1
   slug: stainless-build-target-outputs-api
 - baseURL: v1
   baseurl_source: spec
   description: The Builds API from Stainless — 4 operation(s) for builds.
   name: Stainless Builds API
+  phrasing_intents:
+  - id: getV0Builds
+    intent: List builds for a project
+    question: Which builds have been triggered for a project?
+  - id: postV0Builds
+    intent: Trigger a build on a branch
+    question: How do I kick off a new build of a project branch?
+  - id: getV0BuildsByBuildId
+    intent: Get a build
+    question: What is the status of a particular build?
+  - id: postV0BuildsCompare
+    intent: Create two comparable builds
+    question: How do I create two builds whose outputs I can compare?
+  - id: getV0BuildsByBuildIdDiagnostics
+    intent: Get diagnostics for a build
+    question: What diagnostics came back for a build?
+  phrasing_ops: 5
   slug: stainless-builds-api
 - baseURL: v1
   baseurl_source: spec
   description: The Orgs API from Stainless — 2 operation(s) for orgs.
   name: Stainless Orgs API
+  phrasing_intents:
+  - id: getV0Orgs
+    intent: List organizations
+    question: Which organizations can I access?
+  - id: getV0OrgsByOrg
+    intent: Retrieve an organization
+    question: How do I look up an organization by name?
+  phrasing_ops: 2
   slug: stainless-orgs-api
 - baseURL: v1
   baseurl_source: spec
   description: The Projects API from Stainless — 9 operation(s) for projects.
   name: Stainless Projects API
+  phrasing_intents:
+  - id: getV0Projects
+    intent: List projects in an organization
+    question: Which projects exist in my organization?
+  - id: postV0Projects
+    intent: Create a new project
+    question: How do I create a new project from an OpenAPI spec?
+  - id: getV0ProjectsByProject
+    intent: Retrieve a project
+    question: What are the details of a specific project?
+  - id: patchV0ProjectsByProject
+    intent: Update a project's display name
+    question: Can I rename a project's display name?
+  - id: postV0ProjectsByProjectGenerateCommitMessage
+    intent: Generate an AI commit message for a project
+    question: Can AI write a commit message for changes between two refs in a project?
+  - id: getV0ProjectsByProjectBranches
+    intent: List a project's branches
+    question: Which branches exist in a project?
+  - id: postV0ProjectsByProjectBranches
+    intent: Create a branch in a project
+    question: How do I create a new branch in a project?
+  - id: deleteV0ProjectsByProjectBranchesByBranch
+    intent: Delete a project branch
+    question: How do I delete a branch from a project?
+  phrasing_ops: 14
   slug: stainless-projects-api
 - baseURL: v1
   baseurl_source: spec
   description: The User API from Stainless — 1 operation(s) for user.
   name: Stainless User API
+  phrasing_intents:
+  - id: getV0User
+    intent: Get the current user
+    question: Who is the user I'm authenticated as?
+  phrasing_ops: 1
   slug: stainless-user-api
 - baseURL: v1
   baseurl_source: spec
   description: The Spec API from Stainless — 1 operation(s) for spec.
   name: Stainless Spec API
+  phrasing_intents:
+  - id: getV0SpecApplicationByClientIdByProjectName
+    intent: Get an application's decorated spec
+    question: What does the decorated spec look like for my application?
+  phrasing_ops: 1
   slug: stainless-spec-api
 - baseURL: v1
   baseurl_source: spec
   description: The Open API API from Stainless — 1 operation(s) for open api.
   name: Stainless Open API
+  phrasing_intents:
+  - id: getV0Openapi
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document for the v0 API?
+  phrasing_ops: 1
   slug: stainless-open-api-api
 artifact_total: 39
 collections:
@@ -231,7 +312,7 @@ common:
   url: https://www.stainless.com/docs/quickstart-studio
 - group: other
   href: https://artifacts.apis.io/stainless/capabilities/stainless-capability-edges.yml
-  title: ''
+  title: Stainless Business Capability Map
   type: CapabilityMap
   url: capabilities/stainless-capability-edges.yml
 - group: other
@@ -372,7 +453,7 @@ modified: '2026-05-02'
 name: Stainless
 nav: Providers
 network: true
-overview: 'Stainless publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Build Target Outputs API, Builds API, Orgs API, and 9 more. Tagged areas include Code Generation, Documentation, Developer Experience, MCP, and Platform.
+overview: 'Stainless publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Build Target Outputs API, Builds API, Orgs API, and 9 more. Tagged areas include Code Generation, Documentation, Developer Experience, MCP, and Platform.
 
 
   The Stainless catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -402,24 +483,41 @@ rules:
     warn: 2
   slug: stainless-rules
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.74
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.2
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 54.2
-    discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 55.8
+    contract_quality: 57.3
+    developer_ergonomics: 62.2
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,9 +533,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -451,7 +549,7 @@ security:
 - kind: domain-security
   name: Stainless Domain Security
   slug: stainless-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Stainless Vulnerability Disclosure
   slug: stainless-vulnerability-disclosure

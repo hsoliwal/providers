@@ -17,37 +17,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 43.6
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
-- baseURL: https://api.symphonyos.co
-  baseurl_source: spec
-  description: API for SymphonyOS platform, documented at https://symphonyos.co/docs
-  name: SymphonyOS API
-  slug: symphonyos-api
 - baseURL: https://api.symphonyos.co
   baseurl_source: declared
   description: The Campaigns API from SymphonyOS — 2 operation(s) for campaigns.
@@ -58,7 +63,7 @@ apis:
   description: The Sym API from SymphonyOS — 3 operation(s) for sym.
   name: SymphonyOS Sym API
   slug: symphonyos-sym-api
-artifact_total: 19
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Symphonyos Webhooks
@@ -181,6 +186,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://symphonyos.co/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/symphonyos/terms/symphonyos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/symphonyos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/symphonyos/privacy/symphonyos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/symphonyos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/symphonyos/eligibility/symphonyos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/symphonyos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/symphonyos/ai-preferences/symphonyos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/symphonyos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/symphonyos/data-license/symphonyos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/symphonyos-data-license.yml
 coverage:
   checked: '2026-10-12'
   detail: Documentation pages are HTML only and no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -194,7 +224,7 @@ description: SymphonyOS is an AI‑powered music‑industry platform that provid
 finops:
 - has_sources: true
   method: derived
-  name: Symphonyos Finops
+  name: SymphonyOS Finops
   primary_unit: ''
   service_category: ''
   slug: symphonyos-finops
@@ -233,24 +263,24 @@ modified: '2026-10-12'
 name: SymphonyOS
 nav: Providers
 network: true
-overview: 'SymphonyOS is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Campaigns API, Sym API, and 1 more. Tagged areas include Company, Artificial Intelligence, Music, Platform, and Agents.
+overview: 'SymphonyOS is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Campaigns API and Sym API. Tagged areas include Company, Artificial Intelligence, Music, Platform, and Agents.
 
 
   The SymphonyOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SymphonyOS''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, pricing, and 19 more developer resources.'
+  SymphonyOS''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, pricing, and 24 more developer resources.'
 plans:
-- name: Symphonyos Plans Pricing
+- name: SymphonyOS Plans Pricing
   plan_count: 3
   slug: symphonyos-plans-pricing
-- name: Symphonyos Price Estimates
+- name: SymphonyOS Price Estimates
   plan_count: 0
   slug: symphonyos-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Symphonyos Rate Limits
+  name: SymphonyOS Rate Limits
   slug: symphonyos-rate-limits
 rules:
 - authorship: generated
@@ -266,24 +296,41 @@ rules:
     warn: 1
   slug: symphonyos-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.2
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.8
+    artifact_dirs: 27
+    catalog_earned: 79.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 31.9
-    developer_ergonomics: 26.2
-    discoverability: 71.7
-    operational_transparency: 47.4
-  previous_composite: 46.1
+    contract_quality: 32.8
+    developer_ergonomics: 33.7
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 46.2
   provenance:
     conformance: derived
     contracts:
@@ -297,21 +344,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/symphonyos/symphonyos-2026-11-03T144227.png
 security:
 - kind: authentication
-  name: Symphonyos Authentication
+  name: SymphonyOS Authentication
   slug: symphonyos-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Symphonyos Domain Security
+  name: SymphonyOS Domain Security
   slug: symphonyos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: symphonyos

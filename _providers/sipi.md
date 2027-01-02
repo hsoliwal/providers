@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Sipi Agentic Access
+  name: GitDealFlow Agentic Access
   operation_count: 13
   slug: sipi-agentic-access
   summary_line: 13 operations · 5 acting
@@ -55,34 +65,92 @@ apis:
   baseurl_source: spec
   description: Register agents and issue API keys
   name: GitDealFlow Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List registered AI agents
+    question: Which AI agents are registered with sipi?
+  - id: registerAgent
+    intent: Register a new AI agent
+    question: How do I register a new AI agent?
+  phrasing_ops: 2
   slug: sipi-agents-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: Human-in-the-loop approval queue for FLAGGED transactions
   name: GitDealFlow Approvals API
+  phrasing_intents:
+  - id: listApprovals
+    intent: List pending human approvals
+    question: Which FLAGGED transactions are waiting on a human?
+  - id: resolveApproval
+    intent: Approve or deny a pending approval
+    question: How do I approve a FLAGGED transaction?
+  phrasing_ops: 2
   slug: sipi-approvals-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
+  conformant_ops: 0
   description: Live spend activity, budget status, and dashboard aggregates
   name: GitDealFlow Budget API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List recent spend firewall decisions
+    question: What did my AI agent spend recently, and was each transaction approved?
+  - id: getStats
+    intent: Get spend firewall dashboard totals
+    question: How many transactions has my spend firewall approved, blocked or flagged today?
+  - id: billingStatus
+    intent: Check spend firewall billing status
+    question: Is spend firewall billing enabled for my account?
+  phrasing_ops: 3
   slug: sipi-budget-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: The core spend-decision call an agent makes
   name: GitDealFlow Evaluate API
+  phrasing_intents:
+  - id: evaluateTransaction
+    intent: Evaluate a proposed agent spend before it happens
+    question: Will sipi.bot approve a proposed transaction before the agent spends money?
+  phrasing_ops: 1
   slug: sipi-evaluate-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
   description: Create, list, and delete spend-policy rules
   name: GitDealFlow Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List spend rules
+    question: What spend rules are configured for my agents?
+  - id: addRule
+    intent: Add a spend rule
+    question: How do I cap how much an agent can spend in one transaction?
+  - id: deleteRule
+    intent: Delete a spend rule
+    question: How do I remove a spend rule?
+  phrasing_ops: 3
   slug: sipi-rules-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
+  conformant_ops: 1
   description: Service health and metadata
   name: GitDealFlow System API
+  phrasing_intents:
+  - id: health
+    intent: Check the service health
+    question: Is the sipi service up right now?
+  - id: agentCard
+    intent: Get the agent card for A2A discovery
+    question: What skills and endpoints does an agent advertise for agent-to-agent discovery?
+  phrasing_ops: 2
   slug: sipi-system-api
-artifact_total: 22
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/sipi/capabilities/sipi-capability-edges.yml
+  title: GitDealFlow Business Capability Map
+  type: CapabilityMap
+  url: capabilities/sipi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sipi/agentic-access/sipi-agentic-access.yml
   title: ''
@@ -248,10 +316,34 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/kindrat86/workspace/sipi-bot
+- group: commercial
+  href: https://artifacts.apis.io/sipi/terms/sipi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sipi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sipi/privacy/sipi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sipi-privacy-policy.yml
 created: '2026-10-18'
 description: GitDealFlow, operating as sipi.bot, provides a pre‑spend firewall for autonomous AI agents. It lets developers set budget caps, velocity limits, and merchant rules so that every proposed payment is evaluated before execution. The service offers a free live sandbox, detailed pricing, and integrations with major AI frameworks, aiming to prevent uncontrolled spending in the agent economy.
+finops:
+- has_sources: true
+  method: derived
+  name: GitDealFlow Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: sipi-finops
+  template: false
 image: https://sipi.bot/og.png
 json_schemas:
+- name: Agent
+  property_count: 4
+  slug: sipi-agent
+- name: Approval
+  property_count: 7
+  slug: sipi-approval
 - name: EvaluationResponse
   property_count: 8
   slug: sipi-evaluation-response
@@ -284,18 +376,18 @@ modified: '2026-10-18'
 name: GitDealFlow
 nav: Providers
 network: true
-overview: 'GitDealFlow publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Approvals API, Budget API, and 3 more. Tagged areas include Artificial Intelligence, Finance, Security, Automation, and Software-as-a-Service.
+overview: 'GitDealFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Approvals API, Budget API, and 3 more. Tagged areas include Artificial Intelligence, Finance, Security, Automation, and Software-as-a-Service.
 
 
   The GitDealFlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Sipi Plans Pricing
+- name: GitDealFlow Plans Pricing
   plan_count: 2
   slug: sipi-plans-pricing
-random_paper: 5
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -310,24 +402,41 @@ rules:
     warn: 0
   slug: sipi-rules
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.77
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.0
+    artifact_dirs: 35
+    catalog_earned: 68.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 50.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.3
   facets:
-    access_clarity: 55.3
+    access_clarity: 80.9
     contract_governance: 19.7
-    contract_quality: 60.7
-    developer_ergonomics: 43.3
-    discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 58.2
+    contract_quality: 66.7
+    developer_ergonomics: 64.4
+    discoverability: 76.7
+    operational_transparency: 14.3
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,31 +452,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sipi/sipi-2026-11-03T143239.png
 security:
 - kind: authentication
-  name: Sipi Authentication
+  name: GitDealFlow Authentication
   slug: sipi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sipi Domain Security
+  name: GitDealFlow Domain Security
   slug: sipi-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Sipi Vulnerability Disclosure
+  name: GitDealFlow Vulnerability Disclosure
   slug: sipi-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Sipi Trust Center
+  name: GitDealFlow Trust Center
   slug: sipi-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA
+  summary_line: PCI DSS
 skill_count: 1
 skills:
 - name: evaluate-spend

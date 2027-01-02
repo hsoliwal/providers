@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 1.0
+  scored_at: '2026-12-20'
 api_count: 1
 artifact_total: 2
 common:
@@ -115,6 +125,26 @@ common:
   title: ''
   type: SignUp
   url: https://apix-drive.com/en/signup
+- group: commercial
+  href: https://artifacts.apis.io/apix-drive/terms/apix-drive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apix-drive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apix-drive/privacy/apix-drive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apix-drive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apix-drive/eligibility/apix-drive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apix-drive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apix-drive/data-license/apix-drive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apix-drive-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: OpenAPI endpoint https://apix-drive.com/api/openapi.json returns unauthorized error, indicating authentication required.
@@ -134,37 +164,48 @@ network: true
 overview: 'ApiX-Drive publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, No-Code, Automation, and Marketing.
 
 
-  ApiX-Drive''s developer surface includes documentation, API reference, pricing, engineering blog, signup flow, and 12 more developer resources.'
+  ApiX-Drive''s developer surface includes documentation, API reference, pricing, engineering blog, signup flow, and 16 more developer resources.'
 plans:
-- name: Apix Drive Plans Pricing
+- name: ApiX-Drive Plans Pricing
   plan_count: 9
   slug: apix-drive-plans-pricing
-random_paper: 9
+random_paper: 17
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 15.1
+      score: 16.5
+      weight: 0.15
+    base: 30.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.28
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.6
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 32.6
     discoverability: 55.4
-    operational_transparency: 3.9
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.2
+  previous_composite: 29.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -177,10 +218,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -188,7 +229,7 @@ score:
 screenshot: https://apis.io/screenshots/apix-drive/apix-drive-2026-11-03T121015.png
 security:
 - kind: domain-security
-  name: Apix Drive Domain Security
+  name: ApiX-Drive Domain Security
   slug: apix-drive-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: apix-drive

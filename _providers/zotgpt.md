@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.zotgpt.uci.edu/v1
@@ -212,13 +222,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/zotgpt/privacy/zotgpt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zotgpt-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/zotgpt/deprecation/zotgpt-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/zotgpt-deprecation-policy.yml
 created: '2026-07-28'
 description: 'ZotGPT is the University of California, Irvine''s institutionally-operated generative AI platform, built and run in-house by the UCI Office of Information Technology AI Team rather than purchased as a vendor seat. Launched to faculty and staff in early 2024 and to students in April 2024, it now spans four end-user products (Chat, ClassChat, Creator, Prompt Library), a training arm (Academy), and two generations of developer API. The platform is deliberately multi-cloud and multi-model: the interactive applications run on UC Irvine''s own AWS accounts in us-west-2 behind Shibboleth SSO, the first-generation developer API was fronted by Azure API Management, and models are sourced across OpenAI, Anthropic (via AWS Bedrock), Google, Azure, and open-source options such as Mistral and DeepSeek. The deprecated Azure-managed API at api.zotgpt.uci.edu is being retired in favor of the ZotGPT Gateway, a Portkey-specification unified AI gateway that gives the campus one endpoint, virtual
   API keys, per-key spend limits, and provider-agnostic model routing. Data is held under UC Irvine''s P3 protection standard, retained 12 months, and contractually excluded from vendor model training.'
 finops:
 - has_sources: true
   method: searched
-  name: Zotgpt Finops
+  name: ZotGPT (UC Irvine) Finops
   primary_unit: ''
   service_category: ''
   slug: zotgpt-finops
@@ -235,15 +255,15 @@ overview: 'ZotGPT (UC Irvine) publishes 2 API contracts indexed on the [APIs.io]
   The ZotGPT (UC Irvine) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ZotGPT (UC Irvine)''s developer surface includes documentation, API reference, getting-started guide, support, training material, engineering blog, authentication, and 27 more developer resources.'
+  ZotGPT (UC Irvine)''s developer surface includes documentation, API reference, getting-started guide, support, training material, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: Zotgpt Plans Pricing
+- name: ZotGPT (UC Irvine) Plans Pricing
   plan_count: 5
   slug: zotgpt-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 6
-  name: Zotgpt Rate Limits
+  name: ZotGPT (UC Irvine) Rate Limits
   slug: zotgpt-rate-limits
 rules:
 - authorship: generated
@@ -260,9 +280,26 @@ rules:
   slug: zotgpt-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 18.4
+      score: 18.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -270,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 13.6
-    contract_quality: 17.6
-    developer_ergonomics: 66.1
+    contract_quality: 20.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 55.3
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +320,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.9
+  previous_composite: 43.9
   provenance:
     conformance: first-party
     contracts:
@@ -297,9 +334,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -307,13 +344,13 @@ score:
 screenshot: https://apis.io/screenshots/zotgpt/zotgpt-2026-08-17T083120.png
 security:
 - kind: authentication
-  name: Zotgpt Authentication
+  name: ZotGPT (UC Irvine) Authentication
   slug: zotgpt-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Zotgpt Domain Security
+  name: ZotGPT (UC Irvine) Domain Security
   slug: zotgpt-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: zotgpt-gateway

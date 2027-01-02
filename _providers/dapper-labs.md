@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -79,11 +89,13 @@ apis:
   slug: dapper-labs-execution-results-api
 - baseURL: https://rest-mainnet.onflow.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Network API from Dapper Labs — 1 operation(s) for network.
   name: Dapper Labs Network API
   slug: dapper-labs-network-api
 - baseURL: https://rest-mainnet.onflow.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The NodeVersionInfo API from Dapper Labs — 1 operation(s) for nodeversioninfo.
   name: Dapper Labs NodeVersionInfo API
   slug: dapper-labs-nodeversioninfo-api
@@ -252,7 +264,7 @@ modified: '2026-07-18'
 name: Dapper Labs
 nav: Providers
 network: true
-overview: 'Dapper Labs publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Collections API, and 8 more. Tagged areas include Company, Cryptocurrency, Blockchain, Web3, and NFT.
+overview: 'Dapper Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Blocks API, Collections API, and 8 more. Tagged areas include Company, Cryptocurrency, Blockchain, Web3, and NFT.
 
 
   The Dapper Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -275,22 +287,39 @@ rules:
   slug: dapper-labs-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 52.3
-    developer_ergonomics: 63.7
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.4
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

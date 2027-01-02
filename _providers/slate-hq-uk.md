@@ -14,40 +14,55 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Connect AMBI to supported AI tools through remote MCP, explore the Mac CLI, or enquire about the AmbientOS partner API.
   name: AmbientOS Partner API
   slug: ambientos-partner-api
-artifact_total: 4
+artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/slate-hq-uk/mcp/slate-hq-uk-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/slate-hq-uk-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/slate-hq-uk/well-known/slate-hq-uk-well-known.yml
   title: ''
@@ -104,6 +119,25 @@ common:
   title: ''
   type: SignUp
   url: https://slate-hq.uk/ambi-runtime-auth/
+- group: commercial
+  href: https://artifacts.apis.io/slate-hq-uk/terms/slate-hq-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/slate-hq-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/slate-hq-uk/privacy/slate-hq-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/slate-hq-uk-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/slate-hq-uk/data-license/slate-hq-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/slate-hq-uk-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://slate-hq.uk/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: The provider's developer portal does not publish any machine‑readable API contract (no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL) and only describes the partner API in prose.
@@ -123,30 +157,36 @@ network: true
 overview: 'slate-hq-uk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Productivity, AmbientOS, Privacy, and United Kingdom.
 
 
-  slate-hq-uk''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 8 more developer resources.'
-random_paper: 12
-scopes:
-- name: Slate Hq Uk Scopes
-  scope_count: 0
-  slug: slate-hq-uk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  slate-hq-uk''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 28
 score:
   band: emerging
-  composite: 14.2
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 23.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 1.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 57.1
+    developer_ergonomics: 43.5
+    discoverability: 66.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -165,16 +205,16 @@ score:
   previous_composite: 22.0
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -182,13 +222,13 @@ score:
 screenshot: https://apis.io/screenshots/slate-hq-uk/slate-hq-uk-2026-11-03T143331.png
 security:
 - kind: authentication
-  name: Slate Hq Uk Authentication
+  name: slate-hq-uk Authentication
   slug: slate-hq-uk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Slate Hq Uk Domain Security
+  name: slate-hq-uk Domain Security
   slug: slate-hq-uk-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: slate-hq-uk
 tags:
 - Artificial Intelligence

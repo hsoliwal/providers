@@ -16,37 +16,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 144
-  human_in_the_loop: 2
-  name: Growthbook Agentic Access
-  operation_count: 222
+- acting_count: 274
+  human_in_the_loop: 4
+  name: GrowthBook Agentic Access
+  operation_count: 421
   slug: growthbook-agentic-access
-  summary_line: 222 operations · 144 acting · 2 human-in-the-loop
+  summary_line: 421 operations · 274 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.growthbook.io/api
@@ -291,20 +301,20 @@ apis:
   slug: growthbook-saved-group-revisions-api
 - baseURL: https://api.growthbook.io/api
   baseurl_source: declared
-  description: The Custom Fields API from GrowthBook — 2 operation(s) for custom fields.
+  description: The Custom Fields API from GrowthBook, for custom fields.
   name: GrowthBook Custom Fields API
   slug: growthbook-custom-fields-api
 - baseURL: https://api.growthbook.io/api
   baseurl_source: declared
-  description: The Experiment Templates API from GrowthBook — 3 operation(s) for experiment templates.
+  description: The Experiment Templates API from GrowthBook, for experiment templates.
   name: GrowthBook Experiment Templates API
   slug: growthbook-experiment-templates-api
 - baseURL: https://api.growthbook.io/api
   baseurl_source: declared
-  description: The Metric Groups API from GrowthBook — 2 operation(s) for metric groups.
+  description: The Metric Groups API from GrowthBook, for metric groups.
   name: GrowthBook Metric Groups API
   slug: growthbook-metric-groups-api
-artifact_total: 96
+artifact_total: 210
 collections:
 - collection_type: open
   name: GrowthBook REST AnalyticsExplorations API
@@ -415,9 +425,126 @@ collections:
   name: GrowthBook REST AnalyticsExplorations visual-changesets API
   slug: open-growthbook-visual-changesets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/growthbook/rules/growthbook-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/growthbook-rules.yml
+- group: design
+  href: https://artifacts.apis.io/growthbook/json-ld/growthbook-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/growthbook-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/growthbook/vocabulary/growthbook-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/growthbook-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/growthbook/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/growthbook/data-model/growthbook-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/growthbook-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/growthbook/conventions/growthbook-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/growthbook-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.growthbook.io/platform/security
+- group: design
+  href: https://artifacts.apis.io/growthbook/errors/growthbook-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/growthbook-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/growthbook/conformance/growthbook-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/growthbook-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/growthbook/llms/growthbook-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/growthbook-llms.txt
+- group: other
+  href: https://artifacts.apis.io/growthbook/a2a/growthbook-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/growthbook-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/growthbook/mcp/growthbook-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/growthbook-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/growthbook/well-known/growthbook-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/growthbook-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/growthbook/hosts/growthbook-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/growthbook-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/growthbook/integrations/growthbook-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/growthbook-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/growthbook/vendors/growthbook-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/growthbook-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/growthbook/packages/growthbook-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/growthbook-packages.yml
+- group: build
+  href: https://artifacts.apis.io/growthbook/packages/growthbook-packages.yml
+  title: ''
+  type: Packages
+  url: packages/growthbook-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.growthbook.io/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.growthbook.io/platform/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.growthbook.io/legal/privacy-notice
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.growthbook.io/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.growthbook.io/tags/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.growthbook.io/get-started
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.growthbook.io/tags/releases
 - group: other
   href: https://artifacts.apis.io/growthbook/capabilities/growthbook-capability-edges.yml
-  title: ''
+  title: GrowthBook Business Capability Map
   type: CapabilityMap
   url: capabilities/growthbook-capability-edges.yml
 - group: agent
@@ -479,17 +606,376 @@ common:
   title: ''
   type: Blog
   url: https://www.growthbook.io/blog
+- group: other
+  href: https://artifacts.apis.io/growthbook/compliance/growthbook-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/growthbook-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/growthbook/skills
+coverage:
+  checked: '2026-12-09'
+  detail: API spec endpoint requires authentication (401 Unauthorized).
+  evidence:
+  - status: 401
+    url: https://api.growthbook.io/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-08'
-description: GrowthBook is an open source feature flagging and experimentation platform with a warehouse-native statistics engine.
+description: GrowthBook is an open source feature flagging and experimentation platform with a warehouse-native statistics engine. It enables product teams to ship features confidently by allowing them to run A/B tests, target releases, and analyze results using data they own. The platform offers a robust API for managing flags, experiments, and metrics, and integrates with modern data warehouses for real‑time analytics.
 finops:
 - has_sources: true
   method: generated
-  name: Growthbook Finops
+  name: GrowthBook Finops
   primary_unit: ''
   service_category: A/B Testing
   slug: growthbook-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/growthbook.png
+json_schemas:
+- name: AggregatedFactTable
+  property_count: 10
+  slug: growthbook-aggregated-fact-table
+- name: AggregatedTableRun
+  property_count: 12
+  slug: growthbook-aggregated-table-run
+- name: AggregatedTableRunSummary
+  property_count: 9
+  slug: growthbook-aggregated-table-run-summary
+- name: AnalyticsExploration
+  property_count: 10
+  slug: growthbook-analytics-exploration
+- name: approvalFlows
+  property_count: 1
+  slug: growthbook-approval-flows
+- name: Archetype
+  property_count: 11
+  slug: growthbook-archetype
+- name: artifacts
+  property_count: 8
+  slug: growthbook-artifacts
+- name: Attribute
+  property_count: 10
+  slug: growthbook-attribute
+- name: AutoRun
+  property_count: 13
+  slug: growthbook-auto-run
+- name: bypassedGates
+  property_count: 3
+  slug: growthbook-bypassed-gates
+- name: checklistItems
+  property_count: 6
+  slug: growthbook-checklist-items
+- name: checks
+  property_count: 3
+  slug: growthbook-checks
+- name: CodeRef
+  property_count: 7
+  slug: growthbook-code-ref
+- name: columns
+  property_count: 3
+  slug: growthbook-columns
+- name: ConfigRevision
+  property_count: 27
+  slug: growthbook-config-revision
+- name: ConfigSchemaSource
+  property_count: 0
+  slug: growthbook-config-schema-source
+- name: ConfigSchemaWarning
+  property_count: 3
+  slug: growthbook-config-schema-warning
+- name: Config
+  property_count: 23
+  slug: growthbook-config
+- name: Confirmation
+  property_count: 8
+  slug: growthbook-confirmation
+- name: conflicts
+  property_count: 6
+  slug: growthbook-conflicts
+- name: ConstantRevisionRef
+  property_count: 3
+  slug: growthbook-constant-revision-ref
+- name: ConstantRevision
+  property_count: 27
+  slug: growthbook-constant-revision
+- name: Constant
+  property_count: 13
+  slug: growthbook-constant
+- name: constants
+  property_count: 4
+  slug: growthbook-constants
+- name: ContextualBanditQuery
+  property_count: 11
+  slug: growthbook-contextual-bandit-query
+- name: ContextualBandit
+  property_count: 44
+  slug: growthbook-contextual-bandit
+- name: currentLeafWeights
+  property_count: 3
+  slug: growthbook-current-leaf-weights
+- name: CustomField
+  property_count: 15
+  slug: growthbook-custom-field
+- name: CustomHook
+  property_count: 13
+  slug: growthbook-custom-hook
+- name: Dashboard
+  property_count: 23
+  slug: growthbook-dashboard
+- name: DataSource
+  property_count: 12
+  slug: growthbook-data-source
+- name: Dimension
+  property_count: 11
+  slug: growthbook-dimension
+- name: drift
+  property_count: 2
+  slug: growthbook-drift
+- name: endActions
+  property_count: 3
+  slug: growthbook-end-actions
+- name: Environment
+  property_count: 6
+  slug: growthbook-environment
+- name: EventUser
+  property_count: 7
+  slug: growthbook-event-user
+- name: events
+  property_count: 6
+  slug: growthbook-events
+- name: ExperimentResults
+  property_count: 10
+  slug: growthbook-experiment-results
+- name: Experiment_Rule
+  property_count: 11
+  slug: growthbook-experiment-rule
+- name: Experiment
+  property_count: 44
+  slug: growthbook-experiment
+- name: ExperimentTemplate
+  property_count: 27
+  slug: growthbook-experiment-template
+- name: ExperimentWithEnhancedStatus
+  property_count: 45
+  slug: growthbook-experiment-with-enhanced-status
+- name: FactMetric
+  property_count: 32
+  slug: growthbook-fact-metric
+- name: FactTableColumnInput
+  property_count: 14
+  slug: growthbook-fact-table-column-input
+- name: FactTableColumn
+  property_count: 19
+  slug: growthbook-fact-table-column
+- name: FactTable
+  property_count: 22
+  slug: growthbook-fact-table
+- name: featureDraftPublishFailures
+  property_count: 3
+  slug: growthbook-feature-draft-publish-failures
+- name: FeatureRevisionRef
+  property_count: 3
+  slug: growthbook-feature-revision-ref
+- name: FeatureRevisionV1
+  property_count: 17
+  slug: growthbook-feature-revision-v1
+- name: FeatureRevisionV2
+  property_count: 29
+  slug: growthbook-feature-revision-v2
+- name: FeatureV1
+  property_count: 20
+  slug: growthbook-feature-v1
+- name: FeatureV2
+  property_count: 20
+  slug: growthbook-feature-v2
+- name: FeatureWithRevisionsV1
+  property_count: 21
+  slug: growthbook-feature-with-revisions-v1
+- name: FeatureWithRevisionsV2
+  property_count: 21
+  slug: growthbook-feature-with-revisions-v2
+- name: features
+  property_count: 0
+  slug: growthbook-features
+- name: gates
+  property_count: 9
+  slug: growthbook-gates
+- name: healthSummary
+  property_count: 7
+  slug: growthbook-health-summary
+- name: Holdout
+  property_count: 33
+  slug: growthbook-holdout
+- name: implementations
+  property_count: 14
+  slug: growthbook-implementations
+- name: InformationSchema
+  property_count: 7
+  slug: growthbook-information-schema
+- name: InformationSchemaTable
+  property_count: 10
+  slug: growthbook-information-schema-table
+- name: Learning
+  property_count: 14
+  slug: growthbook-learning
+- name: learnings
+  property_count: 15
+  slug: growthbook-learnings
+- name: log
+  property_count: 6
+  slug: growthbook-log
+- name: Member
+  property_count: 13
+  slug: growthbook-member
+- name: metadata
+  property_count: 0
+  slug: growthbook-metadata
+- name: MetricAnalysis
+  property_count: 3
+  slug: growthbook-metric-analysis
+- name: MetricGroup
+  property_count: 12
+  slug: growthbook-metric-group
+- name: Metric
+  property_count: 17
+  slug: growthbook-metric
+- name: MetricUsage
+  property_count: 4
+  slug: growthbook-metric-usage
+- name: metrics
+  property_count: 3
+  slug: growthbook-metrics
+- name: NamespaceExperimentMember
+  property_count: 5
+  slug: growthbook-namespace-experiment-member
+- name: Namespace
+  property_count: 7
+  slug: growthbook-namespace
+- name: nodes
+  property_count: 10
+  slug: growthbook-nodes
+- name: Organization
+  property_count: 5
+  slug: growthbook-organization
+- name: PaginationFields
+  property_count: 6
+  slug: growthbook-pagination-fields
+- name: Population
+  property_count: 11
+  slug: growthbook-population
+- name: Project
+  property_count: 11
+  slug: growthbook-project
+- name: Query
+  property_count: 12
+  slug: growthbook-query
+- name: RampSchedule
+  property_count: 32
+  slug: growthbook-ramp-schedule
+- name: RampScheduleTemplate
+  property_count: 10
+  slug: growthbook-ramp-schedule-template
+- name: Report
+  property_count: 18
+  slug: growthbook-report
+- name: RequireReviewRuleInput
+  property_count: 9
+  slug: growthbook-require-review-rule-input
+- name: RequireReviewRule
+  property_count: 9
+  slug: growthbook-require-review-rule
+- name: result
+  property_count: 7
+  slug: growthbook-result
+- name: results
+  property_count: 5
+  slug: growthbook-results
+- name: RevisionIdRef
+  property_count: 2
+  slug: growthbook-revision-id-ref
+- name: Safe_Rollout_Rule
+  property_count: 14
+  slug: growthbook-safe-rollout-rule
+- name: SavedGroupApprovalRule
+  property_count: 7
+  slug: growthbook-saved-group-approval-rule
+- name: SavedGroupReferenceResource
+  property_count: 3
+  slug: growthbook-saved-group-reference-resource
+- name: SavedGroupRevisionRef
+  property_count: 3
+  slug: growthbook-saved-group-revision-ref
+- name: SavedGroupRevision
+  property_count: 27
+  slug: growthbook-saved-group-revision
+- name: SavedGroup
+  property_count: 14
+  slug: growthbook-saved-group
+- name: savedGroups
+  property_count: 3
+  slug: growthbook-saved-groups
+- name: ScheduledStopPlan
+  property_count: 4
+  slug: growthbook-scheduled-stop-plan
+- name: SdkConnection
+  property_count: 33
+  slug: growthbook-sdk-connection
+- name: Segment
+  property_count: 15
+  slug: growthbook-segment
+- name: Settings
+  property_count: 44
+  slug: growthbook-settings
+- name: snapshot
+  property_count: 3
+  slug: growthbook-snapshot
+- name: snapshots
+  property_count: 7
+  slug: growthbook-snapshots
+- name: startActions
+  property_count: 3
+  slug: growthbook-start-actions
+- name: steps
+  property_count: 5
+  slug: growthbook-steps
+- name: suppressed
+  property_count: 2
+  slug: growthbook-suppressed
+- name: tables
+  property_count: 4
+  slug: growthbook-tables
+- name: TargetingReviewRule
+  property_count: 2
+  slug: growthbook-targeting-review-rule
+- name: Targeting_Rule
+  property_count: 15
+  slug: growthbook-targeting-rule
+- name: Team
+  property_count: 14
+  slug: growthbook-team
+- name: updatedMember
+  property_count: 6
+  slug: growthbook-updated-member
+- name: values
+  property_count: 0
+  slug: growthbook-values
+- name: versions
+  property_count: 6
+  slug: growthbook-versions
+- name: VisualChangeset
+  property_count: 6
+  slug: growthbook-visual-changeset
+- name: VisualEditorCbExperimentStub
+  property_count: 9
+  slug: growthbook-visual-editor-cb-experiment-stub
+jsonld:
+- class_count: 120
+  name: Growthbook Context
+  property_count: 487
+  slug: growthbook-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.growthbook.io over HTTP.
@@ -499,21 +985,21 @@ modified: '2026-05-19'
 name: GrowthBook
 nav: Providers
 network: true
-overview: 'GrowthBook publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including AnalyticsExplorations API, Archetypes API, Attributes API, and 48 more. Tagged areas include Feature Flags, Experimentation, Open Source, A/B Testing, and Analytics.
+overview: 'GrowthBook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including AnalyticsExplorations API, Archetypes API, Attributes API, and 48 more. Tagged areas include Feature Flags, Experimentation, Open Source, A/B Testing, and Analytics.
 
 
-  The GrowthBook catalog on APIs.io includes 1 Spectral governance ruleset.
+  The GrowthBook catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GrowthBook''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  GrowthBook''s developer surface includes support, pricing, getting-started guide, changelog, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
-- name: Growthbook Plans Pricing
+- name: GrowthBook Plans Pricing
   plan_count: 1
   slug: growthbook-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Growthbook Rate Limits
+  name: GrowthBook Rate Limits
   slug: growthbook-rate-limits
 rules:
 - authorship: generated
@@ -529,40 +1015,63 @@ rules:
     warn: 9
   slug: growthbook-rules
 score:
-  band: thin
-  composite: 35.1
+  band: strong
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 15.1
+      score: 26.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 53.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.23
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 40.5
+    artifact_dirs: 34
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.1
   facets:
-    access_clarity: 13.2
-    contract_governance: 13.6
-    contract_quality: 50.8
-    developer_ergonomics: 23.8
-    discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 34.3
+    access_clarity: 38.3
+    contract_governance: 35.6
+    contract_quality: 74.6
+    developer_ergonomics: 52.8
+    discoverability: 76.7
+    operational_transparency: 33.3
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 58.0
-      total: 88
+      marker_coverage: 100.0
+      total: 51
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -570,17 +1079,21 @@ score:
 screenshot: https://apis.io/screenshots/growthbook/growthbook-2026-06-20T182422.png
 security:
 - kind: authentication
-  name: Growthbook Authentication
+  name: GrowthBook Authentication
   slug: growthbook-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Growthbook Domain Security
+  name: GrowthBook Domain Security
   slug: growthbook-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Growthbook Trust Center
+  name: GrowthBook Trust Center
   slug: growthbook-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: feature-management
+  slug: growthbook-feature-management
 slug: growthbook
 tags:
 - Feature Flags

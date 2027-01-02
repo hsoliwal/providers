@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,6 +114,10 @@ common:
   title: ''
   type: Contact
   url: https://www.ul.com/contact-us
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.ul.com/resources/apps
 - group: company
   title: ''
   type: Blog
@@ -132,6 +146,11 @@ common:
   title: ''
   type: Login
   url: https://my.ul.com/
+- group: other
+  href: https://artifacts.apis.io/ul-solutions/privacy/ul-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ul-solutions-privacy-policy.yml
 coverage:
   checked: '2026-10-20'
   detail: UL Solutions runs an Azure APIM developer portal at developer.ul.com whose anonymous catalog shows only the default Echo API, and every docs.ul.com page redirects to the login.ul.com Azure B2C sign-in.
@@ -155,35 +174,47 @@ network: true
 overview: 'UL Solutions is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Safety Science, Certification, Testing, Compliance, and Standards.
 
 
-  UL Solutions'' developer surface includes developer portal, product news, engineering blog, documentation, support, and 17 more developer resources.'
-random_paper: 6
+  UL Solutions'' developer surface includes developer portal, product news, engineering blog, documentation, support, and 19 more developer resources.'
+random_paper: 38
 score:
   band: emerging
-  composite: 11.1
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 16.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.02
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 24.0
     catalog_earned_first_party: 0.0
     catalog_gap: 91.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.4
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 50.9
+    developer_ergonomics: 25.6
+    discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 11.6
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +223,7 @@ score:
 screenshot: https://apis.io/screenshots/ul-solutions/ul-solutions-2026-06-20T200006.png
 security:
 - kind: domain-security
-  name: Ul Solutions Domain Security
+  name: UL Solutions Domain Security
   slug: ul-solutions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ul-solutions

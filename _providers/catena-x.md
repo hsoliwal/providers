@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,29 +17,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 12
+artifact_total: 13
 common:
+- group: auth
+  href: https://artifacts.apis.io/catena-x/security/catena-x-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/catena-x-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -64,7 +80,7 @@ common:
   type: SourceCode
   url: https://github.com/catenax-eV
 - group: docs
-  title: ''
+  title: Eclipse Tractus-X
   type: ReferenceImplementation
   url: https://github.com/eclipse-tractusx
 - group: auth
@@ -72,7 +88,7 @@ common:
   type: Certification
   url: https://catena-x.net/ecosystem/certification/
 - group: design
-  title: ''
+  title: Conformity Assessment Framework Handbook (Saturn)
   type: Conformance
   url: https://catena-x.net/wp-content/uploads/2025/10/CatenaX_CAF_Handbook_Eng_Release-Saturn-1.pdf
 - group: other
@@ -84,15 +100,15 @@ common:
   type: Membership
   url: https://catena-x.net/association/membership-benefits/
 - group: other
-  title: ''
+  title: List of Catena-X Association Members
   type: Participants
   url: https://catena-x.net/wp-content/uploads/2026/08/Catena-X_Mitgliederliste_260803.pdf
 - group: other
-  title: ''
+  title: Articles of Association
   type: Charter
   url: https://catena-x.net/wp-content/uploads/2026/03/260128_Catena-X-Articles-of-Association-2.pdf
 - group: commercial
-  title: ''
+  title: Intellectual Property Regulations
   type: License
   url: https://catena-x.net/wp-content/uploads/2026/02/260128_Catena-X_IP-Regulations.pdf
 - group: other
@@ -151,7 +167,7 @@ common:
   url: repositories/catena-x-repositories.yml
 - group: other
   href: https://artifacts.apis.io/catena-x/repositories/catena-x-tractusx-repositories.yml
-  title: ''
+  title: Eclipse Tractus-X repositories
   type: Repositories
   url: repositories/catena-x-tractusx-repositories.yml
 - group: operate
@@ -161,7 +177,7 @@ common:
   url: releases/catena-x-releases.yml
 - group: operate
   href: https://artifacts.apis.io/catena-x/releases/catena-x-tractusx-releases.yml
-  title: ''
+  title: Eclipse Tractus-X releases
   type: Releases
   url: releases/catena-x-tractusx-releases.yml
 - group: other
@@ -171,9 +187,19 @@ common:
   url: contributors/catena-x-contributors.yml
 - group: other
   href: https://artifacts.apis.io/catena-x/contributors/catena-x-tractusx-contributors.yml
-  title: ''
+  title: Eclipse Tractus-X contributors
   type: Contributors
   url: contributors/catena-x-tractusx-contributors.yml
+- group: commercial
+  href: https://artifacts.apis.io/catena-x/terms/catena-x-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catena-x-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/catena-x/data-license/catena-x-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/catena-x-data-license.yml
 created: '2026-08-03'
 description: 'Catena-X is the automotive industry''s data space standard, published by Catena-X Automotive Network e.V. — a non-commercial German registered association founded on 15 May 2021 by BMW, Mercedes-Benz, Volkswagen, Bosch, SAP, Siemens, Schaeffler, ZF, BASF, Henkel, Deutsche Telekom and Fraunhofer, with backing from the German Federal Ministry for Economic Affairs and Climate Action. It publishes a numbered CX-xxxx library of 77 standards covering how a supply chain exchanges part data, carbon footprints, quality records, demand and capacity signals and digital product passports without any participant surrendering its data to a central platform. Standards move forward together in named releases — Jupiter, Io, Saturn, Titan — gated by a Technical Committee for Standardization, and conformance is certified by nominated third-party assessment bodies including TÜV Rheinland and TÜV SÜD. The reference implementation is open source as Eclipse Tractus-X, and the network is operated
   commercially by Cofinity-X. It is the most institutionally complete industry API standard in Europe, and the one whose endpoints an outside developer can never call: in a data space every participant runs its own connector and registry, so there is nothing to call until you are onboarded, credentialed and certified.'
@@ -199,52 +225,63 @@ network: true
 overview: 'Catena-X is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include API Standards, Asset Administration Shell, Automotive, Catena-X, and Certification.
 
 
-  Catena-X''s developer surface includes developer portal, documentation, product news, YouTube channel, and 27 more developer resources.'
-random_paper: 17
+  Catena-X''s developer surface includes developer portal, documentation, product news, YouTube channel, and 30 more developer resources.'
+random_paper: 25
 score:
-  band: minimal
-  composite: 9.2
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    base: 12.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.24
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 49.1
-    operational_transparency: 18.4
+    developer_ergonomics: 18.6
+    discoverability: 50.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 9.2
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/catena-x/catena-x-2026-08-07T163133.png
+security:
+- kind: domain-security
+  name: Catena-X Domain Security
+  slug: catena-x-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: catena-x
 tags:
 - API Standards

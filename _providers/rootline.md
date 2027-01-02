@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Rootline Payment API providing endpoints for payments, accounts, webhooks, and more.
@@ -60,6 +70,11 @@ apis:
   slug: payments-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/rootline/capabilities/rootline-capability-edges.yml
+  title: Rootline Business Capability Map
+  type: CapabilityMap
+  url: capabilities/rootline-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/rootline/rules/rootline-rules.yml
   title: ''
@@ -207,6 +222,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/rootline
+- group: commercial
+  href: https://artifacts.apis.io/rootline/terms/rootline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rootline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rootline/privacy/rootline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rootline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rootline/eligibility/rootline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rootline-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rootline/data-license/rootline-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rootline-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation provides endpoint information but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -283,8 +318,8 @@ overview: 'Rootline is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The Rootline catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rootline''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, API reference, engineering blog, and 25 more developer resources.'
-random_paper: 12
+  Rootline''s developer surface includes changelog, authentication, signup flow, getting-started guide, documentation, API reference, engineering blog, and 30 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -299,24 +334,35 @@ rules:
     warn: 1
   slug: rootline-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.62
+      facet: regulatory
+      mean: 19.5
+      score: 30.3
+      weight: 0.15
+    base: 44.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.4
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 41.7
-    discoverability: 69.6
-    operational_transparency: 31.6
-  previous_composite: 43.4
+    contract_quality: 28.7
+    developer_ergonomics: 62.8
+    discoverability: 80.4
+    operational_transparency: 47.6
+  previous_composite: 45.9
   provenance:
     conformance: derived
     contracts:
@@ -330,13 +376,14 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/rootline/rootline-2026-11-03T142406.png
 security:
 - kind: authentication

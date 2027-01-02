@@ -17,46 +17,86 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://connect.wealthx.com/rest/v1
   baseurl_source: declared
   description: Retrieve individual and company wealth-intelligence dossiers.
   name: Wealth-X Dossiers API
+  phrasing_intents:
+  - id: getDossier
+    intent: Get one Wealth-X dossier
+    question: Can I fetch a single person or company dossier by its ID?
+  - id: getAllDossiers
+    intent: Bulk-download dossiers
+    question: How do I download every dossier in a net-worth range?
+  phrasing_ops: 2
   slug: wealth-x-dossiers-api
 - baseURL: https://connect.wealthx.com/rest/v1
   baseurl_source: declared
   description: Reference / lookup data used to build searches.
   name: Wealth-X Reference API
+  phrasing_intents:
+  - id: getLastDossierId
+    intent: Get the highest dossier ID for sync
+    question: What is the most recent dossier ID for a given dossier type?
+  - id: listCountries
+    intent: List countries for search
+    question: Which countries can I search on?
+  - id: listStates
+    intent: List states within a country
+    question: What states or regions exist in a given country?
+  - id: listIndustryTypes
+    intent: List industry types for search
+    question: What industry types can I search on?
+  - id: listPositions
+    intent: List career positions for search
+    question: Which career titles can I search on?
+  phrasing_ops: 5
   slug: wealth-x-reference-api
 - baseURL: https://connect.wealthx.com/rest/v1
   baseurl_source: declared
   description: Advanced search across the Wealth-X database.
   name: Wealth-X Search API
+  phrasing_intents:
+  - id: searchDossiersAdvanced
+    intent: Search ultra-high-net-worth dossiers
+    question: How do I find ultra-high-net-worth individuals with a given net worth and industry?
+  phrasing_ops: 1
   slug: wealth-x-search-api
 - description: 'GraphQL search and enrichment across Altrata person and organization profiles, including the wealth dataset that Wealth-X contributes — net worth, wealth tier, wealth assets, charitable and political '
   name: Altrata Profile API
@@ -70,7 +110,7 @@ apis:
 - description: 'Asynchronous bulk matching of a customer dataset against the Altrata dataset. Submit a personsMatch or organizations mutation, receive a requestId, poll until matched, then page the results as unique '
   name: Altrata Matching API
   slug: altrata-matching-api
-artifact_total: 20
+artifact_total: 19
 collections:
 - collection_type: open
   name: Wealth-X Connect Dossiers API
@@ -239,12 +279,32 @@ common:
   title: ''
   type: Blog
   url: https://altrata.com/resources/types/articles
+- group: commercial
+  href: https://artifacts.apis.io/wealth-x/terms/wealth-x-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wealth-x-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wealth-x/compliance/wealth-x-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wealth-x-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/wealth-x/ai-preferences/wealth-x-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wealth-x-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wealth-x/data-license/wealth-x-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wealth-x-data-license.yml
 created: '2026-07-17'
 description: Wealth-X, an Altrata company founded in 2010, provides curated wealth intelligence on ultra-high-net-worth (UHNW) and very-high-net-worth (VHNW) individuals and their privately held companies. Its Connect API delivers Wealth-X dossiers — net worth, careers, interests, philanthropy and relationship networks — plus advanced prospect search and bulk/incremental sync directly into a subscriber's CRM or data platform. Wealth-X serves financial services, luxury, nonprofit and education clients for prospect qualification, relationship intelligence and compliance. Altrata's developer documentation names Wealth-X as a legacy product migrating to the unified Altrata GraphQL platform (Profile, Relationship, Events and Matching APIs), which also fronts a live OAuth-protected remote MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Wealth X Finops
+  name: Wealth-X Finops
   primary_unit: ''
   service_category: ''
   slug: wealth-x-finops
@@ -255,21 +315,21 @@ modified: '2026-08-14'
 name: Wealth-X
 nav: Providers
 network: true
-overview: 'Wealth-X publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dossiers API, Reference API, Search API, and 4 more. Tagged areas include Company, Wealth Intelligence, Data, UHNW, and Prospecting.
+overview: 'Wealth-X publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Dossiers API, Reference API, Search API, and 4 more. Tagged areas include Company, Wealth Intelligence, Data, UHNW, and Prospecting.
 
 
   The Wealth-X catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wealth-X''s developer surface includes pricing, documentation, API reference, developer portal, support, authentication, changelog, and 27 more developer resources.'
+  Wealth-X''s developer surface includes pricing, documentation, API reference, developer portal, support, authentication, changelog, and 31 more developer resources.'
 plans:
-- name: Wealth X Plans Pricing
+- name: Wealth-X Plans Pricing
   plan_count: 5
   slug: wealth-x-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Wealth X Rate Limits
+  name: Wealth-X Rate Limits
   slug: wealth-x-rate-limits
 rules:
 - authorship: generated
@@ -284,30 +344,42 @@ rules:
     info: 1
     warn: 1
   slug: wealth-x-rules
-scopes:
-- name: Wealth X Scopes
-  scope_count: 0
-  slug: wealth-x-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.5
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.1
   facets:
-    access_clarity: 80.3
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 13.9
-    developer_ergonomics: 63.7
+    contract_quality: 15.2
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 54.5
+    operational_transparency: 50.0
+  previous_composite: 53.3
   provenance:
     conformance: first-party
     contracts:
@@ -326,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -336,15 +408,15 @@ score:
 screenshot: https://apis.io/screenshots/wealth-x/wealth-x-2026-08-17T082844.png
 security:
 - kind: authentication
-  name: Wealth X Authentication
+  name: Wealth-X Authentication
   slug: wealth-x-authentication
   summary_line: apiKey/http/oauth2 · 7 schemes
 - kind: domain-security
-  name: Wealth X Domain Security
+  name: Wealth-X Domain Security
   slug: wealth-x-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Wealth X Trust Center
+  name: Wealth-X Trust Center
   slug: wealth-x-trust-center
   summary_line: SOC 2, CCPA Validation
 skill_count: 2

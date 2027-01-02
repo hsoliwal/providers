@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +101,31 @@ common:
   title: ''
   type: Security
   url: https://www.doorfeed.com/security-policy
+- group: commercial
+  href: https://artifacts.apis.io/doorfeed/terms/doorfeed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doorfeed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doorfeed/privacy/doorfeed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doorfeed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doorfeed/eligibility/doorfeed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doorfeed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doorfeed/ai-preferences/doorfeed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doorfeed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doorfeed/data-license/doorfeed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doorfeed-data-license.yml
 created: '2026-07-17'
 description: DoorFeed is a technology-led residential real estate investment platform, founded in 2021 and headquartered in Paris, that helps institutional investors, funds, and family offices source and manage single-family rental portfolios at scale across the UK and France. The platform ingests roughly 150,000 new property listings and over 1,000,000 property images every day, structuring market data, comparable transactions, valuation signals, and energy-performance data into a single acquisition and asset-management workflow that takes investors from market screening to investment decision in minutes. DoorFeed is backed by HV Capital, Seedcamp, and Motive Partners. This profile was added to the API Evangelist network as a portfolio-company lead and enriched by the pipeline; DoorFeed publishes no public API or developer program at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/doorfeed.png
@@ -102,26 +137,37 @@ network: true
 overview: 'DoorFeed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, PropTech, Real Estate, and Investment.
 
 
-  DoorFeed''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  DoorFeed''s developer surface includes engineering blog, support, and 14 more developer resources.'
 random_paper: 0
 score:
   band: emerging
-  composite: 13.8
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    base: 15.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.82
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +178,16 @@ score:
     - europe
     - france-iberia
     - united-kingdom-ireland
-  previous_composite: 13.8
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -149,11 +196,11 @@ score:
 screenshot: https://apis.io/screenshots/doorfeed/doorfeed-2026-07-25T212303.png
 security:
 - kind: domain-security
-  name: Doorfeed Domain Security
+  name: DoorFeed Domain Security
   slug: doorfeed-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Doorfeed Vulnerability Disclosure
+  name: DoorFeed Vulnerability Disclosure
   slug: doorfeed-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: doorfeed

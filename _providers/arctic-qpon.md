@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Arctic provides an OpenAI‑compatible API for accessing AI models and blockchain‑linked data.
@@ -51,8 +61,13 @@ apis:
 - description: 'Arctic API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Arctic API
   slug: arctic-qpon-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/arctic-qpon/capabilities/arctic-qpon-capability-edges.yml
+  title: Arctic Business Capability Map
+  type: CapabilityMap
+  url: capabilities/arctic-qpon-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/arctic-qpon/rate-limits/arctic-qpon-rate-limits.yml
   title: ''
@@ -202,15 +217,15 @@ overview: 'Arctic is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Arctic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arctic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  Arctic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
 plans:
-- name: Arctic Qpon Plans Pricing
+- name: Arctic Plans Pricing
   plan_count: 4
   slug: arctic-qpon-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Arctic Qpon Rate Limits
+  name: Arctic Rate Limits
   slug: arctic-qpon-rate-limits
 rules:
 - authorship: generated
@@ -225,30 +240,42 @@ rules:
     info: 1
     warn: 1
   slug: arctic-qpon-rules
-scopes:
-- name: Arctic Qpon Scopes
-  scope_count: 0
-  slug: arctic-qpon-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.2
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 15.1
+      score: 10.5
+      weight: 0.15
+    base: 34.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 35.7
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 36.8
+    contract_quality: 24.6
+    developer_ergonomics: 53.5
+    discoverability: 60.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
   provenance:
     conformance: derived
     contracts:
@@ -262,23 +289,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arctic-qpon/arctic-qpon-2026-12-08T192800.png
 security:
 - kind: authentication
-  name: Arctic Qpon Authentication
+  name: Arctic Authentication
   slug: arctic-qpon-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arctic Qpon Domain Security
+  name: Arctic Domain Security
   slug: arctic-qpon-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: arctic-qpon
 tags:
 - Artificial Intelligence

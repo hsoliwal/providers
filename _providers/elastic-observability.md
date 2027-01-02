@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -57,21 +67,71 @@ apis:
   baseurl_source: declared
   description: The Server Info API from Elastic Observability — 1 operation(s) for server info.
   name: Elastic Observability Server Info API
+  phrasing_intents:
+  - id: getServerHealth
+    intent: Check the APM server health
+    question: Is the APM server up and responding?
+  - id: postServerHealth
+    intent: Check the APM server health with a POST
+    question: Can I check APM server health with a POST request?
+  phrasing_ops: 2
   slug: elastic-observability-server-info-api
 - baseURL: https://{deployment}.apm.{region}.cloud.es.io:443
   baseurl_source: declared
   description: APIs that query the APM Server for configuration changes.
   name: Elastic Observability agent config API
+  phrasing_intents:
+  - id: getAgentConfig
+    intent: Get agent config changes for a service
+    question: How do I see what agent configuration changes were made for a service?
+  - id: postAgentConfig
+    intent: Send agent configuration changes
+    question: How do I push a new agent configuration for a service?
+  - id: getRumAgentConfig
+    intent: Get RUM agent config changes
+    question: How do I get the agent configuration changes for RUM?
+  phrasing_ops: 3
   slug: elastic-observability-agent-config-api
 - baseURL: https://{deployment}.apm.{region}.cloud.es.io:443
   baseurl_source: declared
   description: The events intake API is the internal protocol that APM agents use to talk to the APM Server.
   name: Elastic Observability event intake API
+  phrasing_intents:
+  - id: postEventIntake
+    intent: Send APM agent events
+    question: How do I send APM transactions, spans and errors to the APM Server?
+  - id: postRumEventIntakeV2
+    intent: Send RUM events (v2)
+    question: How do I send browser RUM events to the intake v2 endpoint?
+  - id: postRumEventIntakeV3
+    intent: Send RUM events (v3)
+    question: How do I send RUM events to the intake v3 endpoint?
+  phrasing_ops: 3
   slug: elastic-observability-event-intake-api
 - baseURL: https://{deployment}.apm.{region}.cloud.es.io:443
   baseurl_source: declared
   description: The OpenTelemetry intake API uses the OpenTelemetry Protocol (OTLP) to send traces, metrics, and logs to APM Server. OTLP is the default transfer protocol for OpenTelemetry and is supported natively b
   name: Elastic Observability opentelemetry intake API
+  phrasing_intents:
+  - id: postOtlpGrpcMetrics
+    intent: Send metrics over gRPC OTLP
+    question: How do I send metrics to APM Server over gRPC OTLP?
+  - id: postOtlpGrpcTraces
+    intent: Send traces over gRPC OTLP
+    question: How do I send traces to APM Server over gRPC OTLP?
+  - id: postOtlpGrpcLogs
+    intent: Send logs over gRPC OTLP
+    question: How do I send logs to APM Server over gRPC OTLP?
+  - id: postOtlpHttpMetrics
+    intent: Send metrics over HTTP OTLP
+    question: How do I send metrics to APM Server over HTTP OTLP?
+  - id: postOtlpHttpTraces
+    intent: Send traces over HTTP OTLP
+    question: How do I send traces to APM Server over HTTP OTLP?
+  - id: postOtlpHttpLogs
+    intent: Send logs over HTTP OTLP
+    question: How do I send logs to APM Server over HTTP OTLP?
+  phrasing_ops: 6
   slug: elastic-observability-opentelemetry-intake-api
 artifact_total: 25
 collections:
@@ -93,7 +153,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/elastic-observability/capabilities/elastic-observability-capability-edges.yml
-  title: ''
+  title: Elastic Observability Business Capability Map
   type: CapabilityMap
   url: capabilities/elastic-observability-capability-edges.yml
 - group: agent
@@ -124,6 +184,10 @@ common:
   title: ''
   type: Documentation
   url: https://www.elastic.co/docs/solutions/observability
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.elastic.co/integrations
 - group: build
   href: https://artifacts.apis.io/elastic-observability/packages/elastic-observability-packages.yml
   title: ''
@@ -285,6 +349,45 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.elastic.co/legal/privacy-statement
+- group: commercial
+  href: https://artifacts.apis.io/elastic-observability/terms/elastic-observability-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elastic-observability-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/privacy/elastic-observability-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elastic-observability-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/elastic-observability/deprecation/elastic-observability-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/elastic-observability-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/compliance/elastic-observability-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elastic-observability-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/eligibility/elastic-observability-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elastic-observability-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elastic-observability/ai-preferences/elastic-observability-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elastic-observability-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elastic-observability/data-license/elastic-observability-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elastic-observability-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/elastic/example-mcp-app-observability
 created: '2026-03-27'
 description: 'Elastic Observability is Elastic''s unified logs, metrics, traces and profiling solution, built on the Elastic Stack. Its published machine-readable contract is the Observability Intake API served by APM Server: a newline-delimited JSON event intake for Elastic APM agents, a central agent-configuration endpoint, and native OpenTelemetry Protocol ingest over both OTLP/HTTP and OTLP/gRPC. Analysis of the telemetry once it has landed happens through Kibana and, for agents, through the Elastic Agent Builder MCP server, which exposes sixteen observability.* tools over a deployment-scoped endpoint.'
 finops:
@@ -305,13 +408,13 @@ modified: '2026-08-29'
 name: Elastic Observability
 nav: Providers
 network: true
-overview: 'Elastic Observability publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Server Info API, agent config API, event intake API, and 2 more. Tagged areas include AIOps, Observability, APM, Logging, and Metrics.
+overview: 'Elastic Observability publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Server Info API, agent config API, event intake API, and 2 more. Tagged areas include AIOps, Observability, APM, Logging, and Metrics.
 
 
   The Elastic Observability catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elastic Observability''s developer surface includes authentication, documentation, changelog, CLI, sandbox, API reference, getting-started guide, and 35 more developer resources.'
+  Elastic Observability''s developer surface includes authentication, documentation, changelog, CLI, sandbox, API reference, getting-started guide, and 44 more developer resources.'
 plans:
 - name: Elastic Observability Plans Pricing
   plan_count: 17
@@ -319,7 +422,7 @@ plans:
 - name: Elastic Observability Price Estimates
   plan_count: 0
   slug: elastic-observability-price-estimates
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Elastic Observability Rate Limits
@@ -338,10 +441,27 @@ rules:
     warn: 2
   slug: elastic-observability-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.82
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -349,18 +469,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 43.4
-    developer_ergonomics: 80.4
-    discoverability: 60.0
-    operational_transparency: 52.6
+    contract_quality: 49.9
+    developer_ergonomics: 80.8
+    discoverability: 70.0
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.3
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,12 +493,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fedramp
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

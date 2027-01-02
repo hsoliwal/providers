@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://location-api.insights.telus.com/product/insightsRequest/v1
@@ -57,6 +67,31 @@ asyncapis:
   name: Telus Chr Event Notifications
   slug: telus-chr-event-notifications
 common:
+- group: operate
+  href: https://artifacts.apis.io/telus/lifecycle/telus-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/telus-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/telus/hosts/telus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/telus-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/telus/integrations/telus-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/telus-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/telus/vendors/telus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/telus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/telus/packages/telus-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/telus-packages.yml
 - group: company
   title: ''
   type: Website
@@ -180,11 +215,6 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  href: https://artifacts.apis.io/telus/llms/telus-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/telus-llms.txt
-- group: agent
   href: https://artifacts.apis.io/telus/well-known/telus-well-known.yml
   title: ''
   type: WellKnown
@@ -194,11 +224,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/telus-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/telus/security/telus-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/telus-vulnerability-disclosure.yml
 created: '2026-07-25'
 description: 'TELUS Corporation is one of Canada''s three national facilities-based telecommunications carriers, operating a nationwide mobile network alongside broadband, TV, security, health (TELUS Health) and agriculture (TELUS Agriculture & Consumer Goods) businesses from its Vancouver headquarters. In the API value chain TELUS is a network owner rather than a developer-facing platform: its API Marketplace at api.telus.com sits behind the TELUS Client Identity login, its developers.telus.com "Simplify" portal is an internal/partner surface that refuses anonymous requests, and its IoT Marketplace is a login wall. Two TELUS APIs are nonetheless documented in the open, and neither is on a telus.com property. The TELUS Insights Location API publishes a 27-operation reference through Postman Documenter and runs a live OAuth2-protected gateway. The TELUS Health Collaborative Health Record (CHR) Enterprise API is a substantial GraphQL platform — 505 types, 64 queries, 49 mutations and a 21-topic
   signed webhook service — whose full introspection document is anonymously fetchable from apidocs.ca.inputhealth.com, making it the only machine-readable API contract TELUS publishes anywhere. Both are gated commercially: Insights credentials come from a sales-led ticket in the Insights Portal, and CHR Enterprise API access is a paid feature enabled per clinic account after a contract and a privacy questionnaire. TELUS is a named participant in the CAMARA project and appears in the CAMARA landscape as an operator, but it publishes no first-party CAMARA endpoint — its Number Verification and SIM Swap network APIs reach developers indirectly through EnStream LP, the Bell/Rogers/TELUS identity joint venture, which feeds Aduna and from there CPaaS channels such as Vonage. TELUS is partner-gated and, for network APIs, reachable only through aggregators.'
@@ -214,35 +239,46 @@ overview: 'TELUS is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The TELUS catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TELUS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 24 more developer resources.'
-random_paper: 5
+  TELUS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
+random_paper: 37
 rate_limits:
 - limit_count: 4
-  name: Telus Rate Limits
+  name: TELUS Rate Limits
   slug: telus-rate-limits
 scopes:
-- name: Telus Scopes
-  scope_count: 0
+- name: TELUS Scopes
+  scope_count: 1
   slug: telus-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 1 scope · clientCredentials
 score:
   band: developing
   composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.4
+      facet: regulatory
+      mean: 20.4
+      score: 29.7
+      weight: 0.15
+    base: 48.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.38
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
-    access_clarity: 21.1
-    contract_governance: 4.5
+    access_clarity: 17.0
+    contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 68.5
+    developer_ergonomics: 73.8
     discoverability: 66.1
-    operational_transparency: 68.4
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -250,18 +286,23 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.4
+  previous_composite: 51.8
   provenance:
-    conformance: derived
+    conformance: first-party
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 45.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -269,24 +310,24 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Telus Authentication
+  name: TELUS Authentication
   slug: telus-authentication
   summary_line: oauth2/http · 4 schemes
 - kind: domain-security
-  name: Telus Domain Security
+  name: TELUS Domain Security
   slug: telus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Telus Vulnerability Disclosure
+  name: TELUS Vulnerability Disclosure
   slug: telus-vulnerability-disclosure
-  summary_line: Hackerone · security.txt
+  summary_line: no policy recorded
 skill_count: 3
 skills:
-- name: Book a CHR appointment
+- name: book-a-chr-appointment
   slug: telus-chr-book-appointment
-- name: Consume CHR event notifications
+- name: consume-chr-event-notifications
   slug: telus-chr-event-notifications
-- name: Run a TELUS Insights study-zone analysis
+- name: run-a-telus-insights-study-zone-analysis
   slug: telus-insights-study-zone-analysis
 slug: telus
 tags:

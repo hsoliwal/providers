@@ -15,32 +15,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
-    mcp_server: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.mintmcp.com
@@ -50,6 +61,11 @@ apis:
   slug: mintmcp-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/mintmcp/mcp/mintmcp-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mintmcp-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/mintmcp/well-known/mintmcp-status-security.txt
   title: ''
@@ -180,6 +196,35 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mintmcp.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mintmcp/terms/mintmcp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mintmcp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mintmcp/privacy/mintmcp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mintmcp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mintmcp/eligibility/mintmcp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mintmcp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mintmcp/ai-preferences/mintmcp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mintmcp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mintmcp/data-license/mintmcp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mintmcp-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mintmcp/mintmcp-claude-code
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found at known endpoints.
@@ -217,8 +262,8 @@ overview: 'MintMCP is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The MintMCP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MintMCP''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, support, engineering blog, and 22 more developer resources.'
-random_paper: 16
+  MintMCP''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, support, engineering blog, and 29 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -233,24 +278,35 @@ rules:
     warn: 2
   slug: mintmcp-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    base: 48.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.13
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 21.6
-    developer_ergonomics: 41.7
-    discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 46.3
+    contract_quality: 23.9
+    developer_ergonomics: 71.4
+    discoverability: 86.7
+    operational_transparency: 28.6
+  previous_composite: 49.9
   provenance:
     conformance: derived
     contracts:
@@ -258,32 +314,32 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mintmcp/mintmcp-2026-11-03T135654.png
 security:
 - kind: authentication
-  name: Mintmcp Authentication
+  name: MintMCP Authentication
   slug: mintmcp-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mintmcp Domain Security
+  name: MintMCP Domain Security
   slug: mintmcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mintmcp Trust Center
+  name: MintMCP Trust Center
   slug: mintmcp-trust-center
   summary_line: SOC 2, HIPAA
 slug: mintmcp

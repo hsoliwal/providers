@@ -16,37 +16,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 11
+- acting_count: 9
   human_in_the_loop: 0
-  name: Apimatic Agentic Access
+  name: APIMatic Agentic Access
   operation_count: 25
   slug: apimatic-agentic-access
-  summary_line: 25 operations · 11 acting
+  summary_line: 25 operations · 9 acting
 api_count: 5
 apis:
 - description: APIMatic API Transformer converts API definition files between more than 15 supported API specification formats including OpenAPI, RAML, API Blueprint, WSDL, WADL, and Postman Collections.
@@ -56,21 +66,80 @@ apis:
   baseurl_source: declared
   description: Generate an APIMatic developer portal from a build input, synchronously (POST /portal) or asynchronously (POST /portal/v2 with status polling and download) — 4 operations, read from the reference data
   name: APIMatic Portals API
+  phrasing_intents:
+  - id: generateOnPremPortalViaBuildInput
+    intent: Generate an on-premise documentation portal
+    question: How do I package SDKs, docs and specs into a zip for an on-premise portal?
+  phrasing_ops: 1
   slug: apimatic-portals-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Generate SDKs from an API definition uploaded as a file or given by URL, list, fetch, download and delete code generations, and run asynchronous SDK generation from a build input — 10 operations, read
   name: APIMatic SDK Generation API
+  phrasing_intents:
+  - id: generateSdkViaFile
+    intent: Generate an SDK from an uploaded API spec
+    question: How do I generate an SDK from an API specification file I upload?
+  - id: generateSdkViaUrl
+    intent: Generate an SDK from a public API spec URL
+    question: Can I generate an SDK from an API specification hosted at a public URL?
+  - id: downloadSdk
+    intent: Download a generated SDK
+    question: Where do I download the SDK my code generation produced?
+  - id: listAllCodeGenerations
+    intent: List all external API code generations
+    question: Which SDK generations have I run on external APIs?
+  - id: downloadInputFile
+    intent: Download the input API spec for a generation
+    question: What API specification file did a particular SDK generation use?
+  - id: getACodeGeneration
+    intent: Get details of an external API code generation
+    question: What are the details of one SDK generation for an external API?
+  - id: deleteCodeGenerationForExternalApis
+    intent: Delete an external API code generation
+    question: Can I delete an SDK generation I no longer need?
+  phrasing_ops: 7
   slug: apimatic-sdk-generation-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Transform an API definition from one specification format to another, by file or by URL, then list, fetch, download and delete transformations — 7 operations, read from the reference data APIMatic ser
   name: APIMatic Transformation API
+  phrasing_intents:
+  - id: transformViaFile
+    intent: Transform an API spec file into another format
+    question: How do I convert an uploaded API specification into a different format?
+  - id: transformViaUrl
+    intent: Transform an API spec from a URL into another format
+    question: Can I transform an API specification by pointing to its URL instead of uploading it?
+  - id: downloadTransformedFile
+    intent: Download a transformed API spec
+    question: Where do I download the converted API specification after a transformation?
+  - id: downloadInputFile
+    intent: Download the original API spec used in a transformation
+    question: Can I download the original API specification file that was transformed?
+  - id: listAllTransformations
+    intent: List all API transformations performed
+    question: Which API transformations have I run so far?
+  - id: getATransformation
+    intent: Get details of one API transformation
+    question: What are the details of a specific API transformation?
+  - id: deleteTransformation
+    intent: Delete an API transformation
+    question: Can I delete an API transformation I no longer need?
+  phrasing_ops: 7
   slug: apimatic-transformation-api
 - baseURL: https://api.apimatic.io
   baseurl_source: declared
   description: Validate an API definition by file or by URL, in the original and V2 validation endpoints — 4 operations, read from the reference data APIMatic serves for its own Platform API portal.
   name: APIMatic Validation API
+  phrasing_intents:
+  - id: validateApiViaFile
+    intent: Validate an API by uploading its spec file
+    question: How do I validate an API when I have the spec file on my computer?
+  - id: validateApiViaUrl
+    intent: Validate an API from a public spec URL
+    question: Can I validate an API by pointing to its spec file on a public URL?
+  phrasing_ops: 2
   slug: apimatic-validation-api
 artifact_total: 43
 common:
@@ -190,149 +259,186 @@ common:
   type: PrivacyPolicy
   url: https://www.apimatic.io/privacy
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/apimatic/apimatic-validator-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimatic/skills
 - group: build
   href: https://artifacts.apis.io/apimatic/packages/apimatic-packages.yml
-  title: ''
+  title: APIMatic first-party packages
   type: Packages
   url: packages/apimatic-packages.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/packages/apimatic-packages.yml
-  title: ''
+  title: APIMatic SDKs
   type: SDKs
   url: packages/apimatic-packages.yml
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (TypeScript)
   type: SDKs
   url: https://www.npmjs.com/package/@apimatic/sdk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Java)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/java/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (.NET)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/net-standard-library/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (PHP)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/php/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Python)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/python/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Ruby)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/ruby/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: agent
   href: https://artifacts.apis.io/apimatic/well-known/apimatic-well-known.yml
-  title: ''
+  title: APIMatic .well-known discovery probe
   type: WellKnown
   url: well-known/apimatic-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/mcp/apimatic-mcp.yml
-  title: ''
+  title: APIMatic MCP servers (hosted Integration Agent + local validator)
   type: MCPServer
   url: mcp/apimatic-mcp.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/mcp/apimatic-tool-crosswalk.yml
-  title: ''
+  title: APIMatic MCP tool crosswalk
   type: ToolCrosswalk
   url: mcp/apimatic-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/llms/apimatic-llms.txt
-  title: ''
+  title: APIMatic llms.txt
   type: LLMsTxt
   url: llms/apimatic-llms.txt
 - group: design
   href: https://artifacts.apis.io/apimatic/conformance/apimatic-conformance.yml
-  title: ''
+  title: APIMatic standards conformance
   type: Conformance
   url: conformance/apimatic-conformance.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/errors/apimatic-problem-types.yml
-  title: ''
+  title: APIMatic problem types (RFC 9457)
   type: ErrorCatalog
   url: errors/apimatic-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/lifecycle/apimatic-lifecycle.yml
-  title: ''
+  title: APIMatic lifecycle
   type: Lifecycle
   url: lifecycle/apimatic-lifecycle.yml
 - group: operate
-  title: ''
+  title: Web Dashboard retirement notice
   type: Deprecation
   url: https://docs.apimatic.io/web-dashboard-retired/
 - group: auth
   href: https://artifacts.apis.io/apimatic/scopes/apimatic-scopes.yml
-  title: ''
+  title: APIMatic OAuth scopes (MCP resource server)
   type: OAuthScopes
   url: scopes/apimatic-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/apimatic/authentication/apimatic-authentication.yml
-  title: ''
+  title: APIMatic authentication profile
   type: Authentication
   url: authentication/apimatic-authentication.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/conventions/apimatic-conventions.yml
-  title: ''
+  title: APIMatic API conventions
   type: Conventions
   url: conventions/apimatic-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/apimatic/changelog/apimatic-changelog.yml
-  title: ''
+  title: APIMatic changelog (structured)
   type: ChangeLog
   url: changelog/apimatic-changelog.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/cli/apimatic-cli.yml
-  title: ''
+  title: APIMatic CLI command surface
   type: CLI
   url: cli/apimatic-cli.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/components/apimatic-components.yml
-  title: ''
+  title: APIMatic embeddable components
   type: Components
   url: components/apimatic-components.yml
 - group: start
   href: https://artifacts.apis.io/apimatic/sandbox/apimatic-sandbox.yml
-  title: ''
+  title: APIMatic sandbox, console and free tools
   type: Sandbox
   url: sandbox/apimatic-sandbox.yml
 - group: commercial
   href: https://artifacts.apis.io/apimatic/plans/apimatic-plans-pricing.yml
-  title: ''
+  title: APIMatic plans and pricing
   type: Plans
   url: plans/apimatic-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/apimatic/rate-limits/apimatic-rate-limits.yml
-  title: ''
+  title: APIMatic published limits
   type: RateLimits
   url: rate-limits/apimatic-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/apimatic/finops/apimatic-finops.yml
-  title: ''
+  title: APIMatic FinOps framework
   type: FinOps
   url: finops/apimatic-finops.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/skills/_index.yml
-  title: ''
+  title: APIMatic Agent Skills (provider-authored)
   type: AgentSkill
   url: skills/_index.yml
 - group: start
-  title: ''
+  title: APIMatic developer documentation
   type: DeveloperPortal
   url: https://docs.apimatic.io/
 - group: docs
-  title: ''
+  title: APIMatic Platform API reference
   type: APIReference
   url: https://docs.apimatic.io/platform-api/
+- group: commercial
+  href: https://artifacts.apis.io/apimatic/terms/apimatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apimatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apimatic/privacy/apimatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apimatic-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/apimatic/deprecation/apimatic-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/apimatic-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apimatic/eligibility/apimatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apimatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apimatic/ai-preferences/apimatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apimatic-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apimatic/plugin-marketplace
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apimatic/context-plugins-installer
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apimatic/areach-plugin
 created: '2025-01-08'
 description: APIMatic is a developer experience platform for APIs that specializes in automated SDK generation, API documentation portal creation, specification validation and linting, and API format transformation. It supports 15+ API specification formats and generates idiomatic SDKs in 7+ programming languages with CI/CD integration for automating the developer experience suite.
 features:
@@ -353,7 +459,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apimatic Finops
+  name: APIMatic Finops
   primary_unit: language
   service_category: ''
   slug: apimatic-finops
@@ -411,18 +517,18 @@ overview: 'APIMatic is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The APIMatic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 50 more developer resources.'
+  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 58 more developer resources.'
 plans:
-- name: Apimatic Plans Pricing
+- name: APIMatic Plans Pricing
   plan_count: 3
   slug: apimatic-plans-pricing
-- name: Apimatic Price Estimates
+- name: APIMatic Price Estimates
   plan_count: 0
   slug: apimatic-price-estimates
 random_paper: 0
 rate_limits:
 - limit_count: 7
-  name: Apimatic Rate Limits
+  name: APIMatic Rate Limits
   slug: apimatic-rate-limits
 rules:
 - authorship: generated
@@ -438,29 +544,46 @@ rules:
     warn: 0
   slug: apimatic-rules
 scopes:
-- name: Apimatic Scopes
+- name: APIMatic Scopes
   scope_count: 1
   slug: apimatic-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 63.2
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.42
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 92.0
     catalog_earned_first_party: 24.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 33.3
-    contract_quality: 27.7
-    developer_ergonomics: 95.2
+    contract_quality: 32.2
+    developer_ergonomics: 95.3
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 63.2
+    operational_transparency: 59.5
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -476,9 +599,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -486,11 +609,11 @@ score:
 screenshot: https://apis.io/screenshots/apimatic/apimatic-2026-07-25T200631.png
 security:
 - kind: authentication
-  name: Apimatic Authentication
+  name: APIMatic Authentication
   slug: apimatic-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Apimatic Domain Security
+  name: APIMatic Domain Security
   slug: apimatic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -57,27 +67,27 @@ common:
   type: Website
   url: https://www.heartfocus.ai/
 - group: other
-  title: ''
+  title: HeartFocus
   type: Product
   url: https://www.heartfocus.ai/product
 - group: other
-  title: ''
+  title: HeartFocus Link
   type: Product
   url: https://www.heartfocus.ai/heartfocus-link
 - group: other
-  title: ''
+  title: POCUS HeartFocus Certification
   type: Product
   url: https://www.heartfocus.ai/pocus-heartfocus-certification
 - group: docs
-  title: ''
+  title: User manuals (electronic instructions for use)
   type: Documentation
   url: https://www.heartfocus.ai/user-manuals
 - group: operate
-  title: ''
+  title: FAQ - HeartFocus
   type: FAQ
   url: https://www.heartfocus.ai/faq-heartfocus
 - group: operate
-  title: ''
+  title: FAQ - HeartFocus Link
   type: FAQ
   url: https://www.heartfocus.ai/faq-heartfocus-link
 - group: learn
@@ -106,7 +116,7 @@ common:
   type: Support
   url: https://www.heartfocus.ai/contact-us
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.heartfocus.ai/news
 - group: other
@@ -114,11 +124,11 @@ common:
   type: Whitepapers
   url: https://www.heartfocus.ai/white-papers-and-publications
 - group: commercial
-  title: ''
+  title: HeartFocus Software License Agreement
   type: TermsOfService
   url: https://www.heartfocus.ai/heartfocus-software-license-agreement
 - group: commercial
-  title: ''
+  title: Portal Terms and Conditions
   type: TermsOfService
   url: https://www.heartfocus.ai/portal-terms-conditions
 - group: commercial
@@ -126,7 +136,7 @@ common:
   type: PrivacyPolicy
   url: https://www.heartfocus.ai/privacy-policy
 - group: auth
-  title: ''
+  title: Coordinated Vulnerability Disclosure (CVD)
   type: Security
   url: https://www.heartfocus.ai/security/cvd
 - group: auth
@@ -135,7 +145,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/deski-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: HIPAA & HBNR Applicability Statement
   type: Compliance
   url: https://www.heartfocus.ai/hipaa-hbnr-applicability-statement
 - group: design
@@ -169,6 +179,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/deski/
+- group: commercial
+  href: https://artifacts.apis.io/deski/terms/deski-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deski-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deski/privacy/deski-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deski-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deski/eligibility/deski-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deski-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/deski/data-license/deski-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deski-data-license.yml
 coverage:
   checked: '2026-08-17'
   detail: 'DESKi ships regulated end-user software, not a platform: HeartFocus is an FDA-cleared iPhone/iPad app whose only machine-facing interface is a DICOM push to a PACS the customer configures in-app, and the DICOM conformance statement that would describe it is available only by emailing support@deski.ai — /openapi.json, /graphql, /llms.txt and every /.well-known/* path return a real 404 on www.heartfocus.ai and deski.ai, api./developer./link.heartfocus.ai do not resolve in DNS, docs.heartfocus.ai is an S3 bucket returning 403 AccessDenied, and portal.heartfocus.ai is a licence-management SPA that answers 200 with the same 467-byte HTML shell for every path probed.'
@@ -207,34 +237,45 @@ network: true
 overview: 'DESKi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Medical Imaging, Cardiology, and Ultrasound.
 
 
-  DESKi''s developer surface includes documentation, FAQ, training material, pricing, signup flow, support, engineering blog, and 23 more developer resources.'
+  DESKi''s developer surface includes documentation, FAQ, training material, pricing, signup flow, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Deski Plans Pricing
+- name: DESKi Plans Pricing
   plan_count: 3
   slug: deski-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Deski Rate Limits
+  name: DESKi Rate Limits
   slug: deski-rate-limits
 score:
   band: thin
-  composite: 29.4
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.58
+      facet: regulatory
+      mean: 12.1
+      score: 29.3
+      weight: 0.15
+    base: 26.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.84
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +284,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 29.4
+  previous_composite: 27.8
   provenance:
     conformance: first-party
   regulatory:
@@ -251,9 +292,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -262,11 +303,11 @@ score:
 screenshot: https://apis.io/screenshots/deski/deski-2026-09-02T145230.png
 security:
 - kind: domain-security
-  name: Deski Domain Security
+  name: DESKi Domain Security
   slug: deski-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Deski Vulnerability Disclosure
+  name: DESKi Vulnerability Disclosure
   slug: deski-vulnerability-disclosure
   summary_line: contact published
 slug: deski

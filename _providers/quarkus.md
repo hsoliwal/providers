@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -148,13 +158,25 @@ common:
   type: Blog
   url: https://quarkus.io/blog/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/quarkusio/quarkus-agent-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/quarkusio/quarkus-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/quarkusio/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/quarkusio/quarkusdev-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/quarkusio/quarkus-workshop-langchain4j
 created: '2026-03-26'
 description: Quarkus is a Kubernetes-native Java framework tailored for GraalVM and OpenJDK HotSpot, designed to build cloud-native microservices and serverless applications with fast startup times and low memory footprint.
 finops:
@@ -179,18 +201,18 @@ modified: '2026-05-19'
 name: Quarkus
 nav: Providers
 network: true
-overview: 'Quarkus publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dev UI API, Health API, Info API, and 2 more. Tagged areas include Cloud-Native, Framework, GraalVM, Java, and Kubernetes.
+overview: 'Quarkus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Dev UI API, Health API, Info API, and 2 more. Tagged areas include Cloud-Native, Framework, GraalVM, Java, and Kubernetes.
 
 
   The Quarkus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quarkus'' developer surface includes documentation, getting-started guide, engineering blog, and 11 more developer resources.'
+  Quarkus'' developer surface includes documentation, getting-started guide, engineering blog, and 14 more developer resources.'
 plans:
 - name: Quarkus Plans Pricing
   plan_count: 3
   slug: quarkus-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Quarkus Rate Limits
@@ -209,7 +231,18 @@ rules:
   slug: quarkus-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 28.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.7
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.7
@@ -217,15 +250,15 @@ score:
     catalog_gap: 68.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 42.2
-    developer_ergonomics: 30.2
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 27.3
+    contract_quality: 46.0
+    developer_ergonomics: 29.5
+    discoverability: 63.3
+    operational_transparency: 21.4
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

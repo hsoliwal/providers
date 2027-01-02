@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -61,36 +71,152 @@ apis:
   baseurl_source: declared
   description: Build and operate agents over Vectara corpora.
   name: Vectara Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List my agents
+    question: Which agents have I created in Vectara?
+  - id: createAgent
+    intent: Create an agent
+    question: How do I create a new agent with instructions?
+  - id: getAgent
+    intent: Get an agent
+    question: What instructions and tools does a particular agent have?
+  - id: updateAgent
+    intent: Update an agent
+    question: Can I change the instructions of an existing agent?
+  - id: deleteAgent
+    intent: Delete an agent
+    question: How do I delete an agent I no longer use?
+  - id: listAgentSessions
+    intent: List an agent's sessions
+    question: What conversation sessions have been run with an agent?
+  - id: createAgentSession
+    intent: Start a conversation session with an agent
+    question: How do I start a new chat session with an agent?
+  - id: addAgentTurn
+    intent: Send a message to an agent session
+    question: How do I send a question to an agent in a session?
+  phrasing_ops: 8
   slug: vectara-agents-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: OAuth 2.0 client credentials flow for obtaining JWT tokens.
   name: Vectara Authentication API
+  phrasing_intents:
+  - id: getOauthToken
+    intent: Get an OAuth access token
+    question: How do I get an access token for the Vectara API?
+  phrasing_ops: 1
   slug: vectara-authentication-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: Create, list, update, and delete corpora that hold indexed documents.
   name: Vectara Corpora API
+  phrasing_intents:
+  - id: listCorpora
+    intent: List corpora
+    question: Which corpora do I have in Vectara?
+  - id: createCorpus
+    intent: Create a corpus
+    question: How do I create a new corpus for my documents?
+  - id: getCorpus
+    intent: Get a corpus's metadata
+    question: What are the settings of a particular corpus?
+  - id: updateCorpus
+    intent: Update a corpus
+    question: How do I rename an existing corpus?
+  - id: deleteCorpus
+    intent: Delete a corpus
+    question: How do I delete a corpus I no longer need?
+  - id: resetCorpus
+    intent: Reset a corpus
+    question: How do I clear all documents out of a corpus but keep the corpus?
+  - id: computeCorpusSize
+    intent: Compute a corpus's size
+    question: How many documents does a corpus hold?
+  phrasing_ops: 7
   slug: vectara-corpora-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: Upload, index, retrieve, update, and delete documents in a corpus.
   name: Vectara Documents API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload an unstructured file to a corpus
+    question: How do I upload a PDF or DOCX file so it gets parsed and indexed?
+  - id: listDocuments
+    intent: List documents in a corpus
+    question: Which documents are in my Vectara corpus?
+  - id: addDocument
+    intent: Add a structured document to a corpus
+    question: How do I add a structured document with parts and metadata to a corpus?
+  - id: bulkDeleteDocuments
+    intent: Delete corpus documents by metadata filter
+    question: How do I remove all documents in a corpus that match a metadata filter?
+  - id: getDocument
+    intent: Retrieve a document from a corpus
+    question: How do I fetch a document by its ID from a corpus?
+  - id: updateDocument
+    intent: Update a document's metadata
+    question: How do I change the metadata on an existing corpus document?
+  - id: deleteDocument
+    intent: Delete a document from a corpus
+    question: How do I remove one document from a corpus by its ID?
+  - id: summarizeDocument
+    intent: Summarize a document in a corpus
+    question: How do I get a LLM-generated summary of a corpus document?
+  phrasing_ops: 8
   slug: vectara-documents-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: Manage pipelines and inspect pipeline runs.
   name: Vectara Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List pipelines
+    question: Which pipelines are available in my account?
+  - id: createPipeline
+    intent: Create a pipeline
+    question: How do I create a new pipeline?
+  - id: listPipelineRuns
+    intent: List pipeline runs
+    question: Which runs have been executed on my pipelines?
+  phrasing_ops: 3
   slug: vectara-pipelines-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: Semantic, keyword, and hybrid queries with optional grounded generation.
   name: Vectara Query API
+  phrasing_intents:
+  - id: queryCorpus
+    intent: Ask a question over a corpus
+    question: How do I ask a question over a single Vectara corpus?
+  - id: searchCorpus
+    intent: Search documents in a corpus
+    question: How do I search documents in a corpus without a generation answer?
+  - id: queriesCorpus
+    intent: Run a multi-stage query over a corpus
+    question: How do I run a multi-stage query over a corpus?
+  phrasing_ops: 3
   slug: vectara-query-api
 - baseURL: https://api.vectara.io/v2
   baseurl_source: declared
   description: Manage tools and tool servers used by agents.
   name: Vectara Tools API
+  phrasing_intents:
+  - id: listTools
+    intent: List tools
+    question: Which tools are available for my agents to use?
+  - id: createTool
+    intent: Create a tool
+    question: How do I add a new tool for my agents to use?
+  - id: listToolServers
+    intent: List tool servers
+    question: Which tool servers are registered?
+  - id: createToolServer
+    intent: Register a custom tool server
+    question: How do I register a custom tool server so my agents can call it?
+  phrasing_ops: 4
   slug: vectara-tools-api
 artifact_total: 45
 collections:
@@ -142,7 +268,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/vectara/capabilities/vectara-capability-edges.yml
-  title: ''
+  title: Vectara Business Capability Map
   type: CapabilityMap
   url: capabilities/vectara-capability-edges.yml
 - group: build
@@ -191,75 +317,75 @@ common:
   type: OpenAPI
   url: https://docs.vectara.com/vectara-oas-v2.yaml
 - group: build
-  title: ''
+  title: Vectara Python SDK
   type: SDKs
   url: https://github.com/vectara/python-sdk
 - group: build
-  title: ''
+  title: Vectara TypeScript SDK
   type: SDKs
   url: https://github.com/vectara/typescript-sdk
 - group: build
-  title: ''
+  title: Vectara Agentic (Python)
   type: SDKs
   url: https://github.com/vectara/py-vectara-agentic
 - group: build
-  title: ''
+  title: LangChain Vectara
   type: SDKs
   url: https://github.com/vectara/langchain-vectara
 - group: build
-  title: ''
+  title: Vectara MCP Server
   type: Tools
   url: https://github.com/vectara/vectara-mcp
 - group: build
-  title: ''
+  title: Vectara Ingest
   type: Tools
   url: https://github.com/vectara/vectara-ingest
 - group: build
-  title: ''
+  title: Vectara UI
   type: Tools
   url: https://github.com/vectara/vectara-ui
 - group: build
-  title: ''
+  title: React Search Widget
   type: Tools
   url: https://github.com/vectara/react-search
 - group: build
-  title: ''
+  title: React Chatbot Widget
   type: Tools
   url: https://github.com/vectara/react-chatbot
 - group: build
-  title: ''
+  title: Stream Query Client
   type: Tools
   url: https://github.com/vectara/stream-query-client
 - group: build
-  title: ''
+  title: Create UI Generator
   type: Tools
   url: https://github.com/vectara/create-ui
 - group: build
-  title: ''
+  title: Vectara Answer Reference App
   type: Tools
   url: https://github.com/vectara/vectara-answer
 - group: build
-  title: ''
+  title: Open RAG Evaluation
   type: Tools
   url: https://github.com/vectara/open-rag-eval
 - group: build
-  title: ''
+  title: Hallucination Leaderboard (HHEM)
   type: Tools
   url: https://github.com/vectara/hallucination-leaderboard
 - group: build
-  title: ''
+  title: Vectara Agent Skills
   type: Tools
   url: https://github.com/vectara/agent-skills
 - group: build
-  title: ''
+  title: Getting Started Examples
   type: Examples
   url: https://github.com/vectara/getting-started
 - group: build
-  title: ''
+  title: Example Notebooks
   type: Examples
   url: https://github.com/vectara/example-notebooks
 - group: build
-  title: ''
+  title: Design Patterns
   type: Examples
   url: https://github.com/vectara/design-patterns
 - group: build
@@ -298,6 +424,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.vectara.com/docs/release-notes
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.vectara.com/docs/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -327,6 +457,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/vectara-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectara/terms/vectara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vectara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vectara/privacy/vectara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vectara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vectara/eligibility/vectara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vectara-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectara/data-license/vectara-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vectara-data-license.yml
 created: '2026-05-23'
 description: Vectara is a Retrieval Augmented Generation (RAG) as a service platform that provides grounded generative AI for enterprises. The API-first platform exposes a unified REST API v2 for managing corpora, ingesting documents, performing semantic and hybrid search, generating answers with hallucination detection via the Hughes Hallucination Evaluation Model (HHEM), and building agents and pipelines on top of enterprise data. Headquartered in Mountain View, California and founded by former Google Search engineers, Vectara ships first-party Python and TypeScript SDKs, a public MCP server, React UI widgets, and an open ingestion framework.
 examples:
@@ -378,13 +528,13 @@ modified: '2026-05-25'
 name: Vectara
 nav: Providers
 network: true
-overview: 'Vectara publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Authentication API, Corpora API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Corpora, Embeddings, and Enterprise Search.
+overview: 'Vectara publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Authentication API, Corpora API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Corpora, Embeddings, and Enterprise Search.
 
 
   The Vectara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 37 more developer resources.'
+  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Vectara Plans Pricing
   plan_count: 4
@@ -416,7 +566,7 @@ rules:
   name: Vectara API Rules
   rule_count: 4
   severity_counts:
-    error: 2
+    error: 5
     hint: 0
     info: 0
     warn: 2
@@ -428,22 +578,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.2
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 17.9
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.7
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 27.3
-    contract_quality: 61.4
-    developer_ergonomics: 29.8
+    contract_quality: 68.9
+    developer_ergonomics: 40.7
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -451,7 +618,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.2
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     contracts:
@@ -464,9 +631,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 96
+- acting_count: 94
   human_in_the_loop: 1
-  name: Iota Agentic Access
+  name: IOTA Agentic Access
   operation_count: 138
   slug: iota-agentic-access
-  summary_line: 138 operations · 96 acting · 1 human-in-the-loop
+  summary_line: 138 operations · 94 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: 'GraphQL RPC interface for the IOTA blockchain, providing an alternative to the JSON-RPC API. Supports querying transaction blocks, objects, checkpoints, events, and on-chain state using GraphQL query '
@@ -190,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/iota/capabilities/iota-capability-edges.yml
-  title: ''
+  title: IOTA Business Capability Map
   type: CapabilityMap
   url: capabilities/iota-capability-edges.yml
 - group: operate
@@ -210,7 +220,7 @@ common:
   type: ContributionGuide
   url: https://github.com/iotaledger/iota/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/iotaledger/iota/blob/develop/LICENSE
 - group: agent
@@ -340,6 +350,21 @@ common:
   title: IOTA GraphQL RPC Schema and Docs
   type: GraphQL
   url: graphql/iota-graphql.md
+- group: commercial
+  href: https://artifacts.apis.io/iota/terms/iota-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iota-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iota/privacy/iota-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iota-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/iota/data-license/iota-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iota-data-license.yml
 created: '2026-06-14'
 description: IOTA is an open-source distributed ledger technology built to bring real-world applications on-chain. It is the first internet-scale programmable blockchain platform powered by the Move programming language with horizontal scaling, feeless transactions, and a unique parallel transaction processing model. IOTA exposes a JSON-RPC 2.0 API over HTTP and a GraphQL RPC for querying objects, checkpoints, transactions, coins, events, and on-chain state on Mainnet, Testnet, and Devnet networks. The platform targets trade and supply chains, decentralized finance, digital identity, real-world asset tokenization, and product lifecycle management.
 features:
@@ -362,7 +387,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Iota Finops
+  name: IOTA Finops
   primary_unit: transaction / request
   service_category: Blockchain Infrastructure
   slug: iota-finops
@@ -382,21 +407,21 @@ modified: '2026-06-14'
 name: IOTA
 nav: Providers
 network: true
-overview: 'IOTA publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Chains API, Coin Query API, and 14 more. Tagged areas include Blockchain, Distributed Ledger, Web3, DeFi, and Cryptocurrency.
+overview: 'IOTA publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Auth API, Chains API, Coin Query API, and 14 more. Tagged areas include Blockchain, Distributed Ledger, Web3, DeFi, and Cryptocurrency.
 
 
   The IOTA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IOTA''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, CLI, engineering blog, and 28 more developer resources.'
+  IOTA''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, CLI, engineering blog, and 31 more developer resources.'
 plans:
-- name: Iota Plans
+- name: IOTA Plans
   plan_count: 3
   slug: iota-plans
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 4
-  name: Iota Rate Limits
+  name: IOTA Rate Limits
   slug: iota-rate-limits
 rules:
 - authorship: generated
@@ -413,26 +438,48 @@ rules:
   slug: iota-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: base
+      contribution: 3.82
+      facet: open_source
+      score: 86.5
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.05
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 53.8
-    developer_ergonomics: 76.2
-    discoverability: 66.1
-    operational_transparency: 36.8
+    contract_quality: 58.9
+    developer_ergonomics: 76.7
+    discoverability: 73.2
+    operational_transparency: 35.7
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 48.4
+    score: 86.5
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     contracts:
@@ -445,9 +492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -455,11 +502,11 @@ score:
 screenshot: https://apis.io/screenshots/iota/iota-2026-06-20T183535.png
 security:
 - kind: authentication
-  name: Iota Authentication
+  name: IOTA Authentication
   slug: iota-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Iota Domain Security
+  name: IOTA Domain Security
   slug: iota-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: iota

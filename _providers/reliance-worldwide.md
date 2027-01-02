@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-06'
+  score: 10.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for RWC's Streamlabs smart water monitor brand, covering locations (get, list, update home/away mode), water usage and usage summaries, and alert subscriptions delivered to a customer endpoin
@@ -132,6 +142,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/reliance-worldwide-corporation
+- group: other
+  href: https://artifacts.apis.io/reliance-worldwide/privacy/reliance-worldwide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reliance-worldwide-privacy-policy.yml
 created: '2026-10-22'
 description: 'Reliance Worldwide Corporation Limited (RWC, ASX: RWC) is a global manufacturer of plumbing, heating and water control solutions, founded in Brisbane, Australia in 1949. Through a family of brands including SharkBite, HoldRite, Cash Acme, John Guest, Eastman, EZ-FLO, RMC, Holman and Auspex, it sells plumbing, water management, irrigation and building services products into residential and commercial new construction, repair and remodel markets across the Americas, EMEA and APAC, distributed through wholesale, retail and OEM channels. RWC publishes no public developer portal or API documentation on rwc.com.'
 image: https://www.rwc.com/themes/custom/rwc_theme/components/images/favicon/favicon-196x196.png
@@ -147,33 +162,44 @@ network: true
 overview: 'Reliance Worldwide is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Plumbing, Manufacturing, Building Products, and Water Control.
 
 
-  Reliance Worldwide''s developer surface includes authentication, support, and 17 more developer resources.'
+  Reliance Worldwide''s developer surface includes authentication, support, and 18 more developer resources.'
 plans:
 - name: Reliance Worldwide Plans Pricing
   plan_count: 0
   slug: reliance-worldwide-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Reliance Worldwide Rate Limits
   slug: reliance-worldwide-rate-limits
 score:
   band: emerging
-  composite: 15.1
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 17.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 75.8
+    developer_ergonomics: 25.6
+    discoverability: 76.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -188,7 +214,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.0
+  previous_composite: 17.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -197,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -214,7 +240,7 @@ security:
 - kind: domain-security
   name: Reliance Worldwide Domain Security
   slug: reliance-worldwide-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: reliance-worldwide
 tags:
 - Company

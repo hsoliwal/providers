@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
@@ -10,39 +13,49 @@ access_model:
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 63.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Mailsenpai Agentic Access
+  name: MailSenpai Agentic Access
   operation_count: 13
   slug: mailsenpai-agentic-access
   summary_line: 13 operations · 6 acting
@@ -50,45 +63,121 @@ api_count: 1
 apis:
 - baseURL: https://app.mailsenpai.com/relay/v1
   baseurl_source: declared
-  description: The Account API from SMTP Senpai (MailSenpai) — 1 operation(s) for account.
-  name: SMTP Senpai (MailSenpai) Account API
-  slug: mailsenpai-account-api
-- baseURL: https://app.mailsenpai.com/relay/v1
-  baseurl_source: declared
-  description: The Log API from SMTP Senpai (MailSenpai) — 2 operation(s) for log.
-  name: SMTP Senpai (MailSenpai) Log API
+  description: The Log surface of the SMTP Senpai REST API, MailSenpai's transactional email relay (authenticated SMTP or REST).
+  name: SMTP Senpai Log API
+  phrasing_intents:
+  - id: statistiche
+    intent: Summarize recent sending activity
+    question: How many emails has Mailsenpai sent in the last 30 days?
+  - id: eventi
+    intent: List email events
+    question: What were the latest opens and clicks on my emails?
+  phrasing_ops: 2
   slug: mailsenpai-log-api
 - baseURL: https://app.mailsenpai.com/relay/v1
   baseurl_source: declared
-  description: The Sending API from SMTP Senpai (MailSenpai) — 1 operation(s) for sending.
-  name: SMTP Senpai (MailSenpai) Sending API
+  description: The Sending surface of the SMTP Senpai REST API, MailSenpai's transactional email relay (authenticated SMTP or REST).
+  name: SMTP Senpai Sending API
+  phrasing_intents:
+  - id: invio
+    intent: Send an email to recipients
+    question: How do I send an email to a list of recipients?
+  phrasing_ops: 1
   slug: mailsenpai-sending-api
 - baseURL: https://app.mailsenpai.com/relay/v1
   baseurl_source: declared
-  description: The SMTP Senpai API API from SMTP Senpai (MailSenpai) — 0 operation(s) for smtp senpai api.
-  name: SMTP Senpai (MailSenpai) SMTP Senpai API
-  slug: mailsenpai-smtp-senpai-api-api
-- baseURL: https://app.mailsenpai.com/relay/v1
-  baseurl_source: declared
-  description: The Suppression API from SMTP Senpai (MailSenpai) — 3 operation(s) for suppression.
-  name: SMTP Senpai (MailSenpai) Suppression API
+  description: The Suppression surface of the SMTP Senpai REST API, MailSenpai's transactional email relay (authenticated SMTP or REST).
+  name: SMTP Senpai Suppression API
+  phrasing_intents:
+  - id: soppressi
+    intent: List suppressed addresses and domains
+    question: Which email addresses and domains are on the suppression list?
+  - id: sopprimi
+    intent: Suppress an address or domain
+    question: How do I stop emails going to a specific address?
+  - id: riammetti
+    intent: Remove a suppression entry
+    question: How do I undo a suppression I added myself?
+  phrasing_ops: 3
   slug: mailsenpai-suppression-api
 - baseURL: https://app.mailsenpai.com/relay/v1
   baseurl_source: declared
-  description: The Webhooks API from SMTP Senpai (MailSenpai) — 2 operation(s) for webhooks.
-  name: SMTP Senpai (MailSenpai) Webhooks API
+  description: The Webhooks surface of the SMTP Senpai REST API, MailSenpai's transactional email relay (authenticated SMTP or REST).
+  name: SMTP Senpai Webhooks API
+  phrasing_intents:
+  - id: webhookLeggi
+    intent: Get webhook settings
+    question: What URL and events is my webhook set to?
+  - id: webhookImposta
+    intent: Set or turn off the webhook
+    question: How do I turn on webhooks for my events?
+  - id: webhookProva
+    intent: Send a test event
+    question: Can I send a test event to my webhook right now?
+  phrasing_ops: 3
   slug: mailsenpai-webhooks-api
 - baseURL: https://app.mailsenpai.com/relay/v1
   baseurl_source: declared
-  description: The Website forms API from SMTP Senpai (MailSenpai) — 1 operation(s) for website forms.
-  name: SMTP Senpai (MailSenpai) Website forms API
+  description: The Website forms surface of the SMTP Senpai REST API, MailSenpai's transactional email relay (authenticated SMTP or REST).
+  name: SMTP Senpai Website forms API
+  phrasing_intents:
+  - id: moduloInfo
+    intent: Get the form's instructions
+    question: How do I use a form address I copied from the customer area?
+  - id: moduloInvia
+    intent: Submit a form and send the email
+    question: How do I send the form submission as an email?
+  - id: moduloPreflight
+    intent: Check CORS for a form
+    question: What CORS preflight does a form's submission need?
+  phrasing_ops: 3
   slug: mailsenpai-website-forms-api
-artifact_total: 25
+- baseURL: https://app.mailsenpai.com/relay/v1
+  baseurl_source: declared
+  description: The Account API from MailSenpai, for account.
+  name: MailSenpai Account API
+  phrasing_intents:
+  - id: stato
+    intent: Check SMTP credentials, volume and account status
+    question: What SMTP credentials and monthly volume does my account have?
+  phrasing_ops: 1
+  slug: mailsenpai-account-api
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Mailsenpai Webhooks
   slug: mailsenpai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mailsenpai/overlays/mailsenpai-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mailsenpai-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mailsenpai/mcp/mailsenpai-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mailsenpai-hosted-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/mailsenpai/well-known/mailsenpai-mcp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mailsenpai-mcp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mailsenpai/well-known/mailsenpai-mcp-claude-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mailsenpai-mcp-claude-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mailsenpai/well-known/mailsenpai-gitlab-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mailsenpai-gitlab-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mailsenpai/mcp/mailsenpai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mailsenpai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/mailsenpai/finops/mailsenpai-finops.yml
   title: ''
@@ -101,7 +190,7 @@ common:
   url: integrations/mailsenpai-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/mailsenpai/capabilities/mailsenpai-capability-edges.yml
-  title: ''
+  title: SMTP Senpai (MailSenpai) Business Capability Map
   type: CapabilityMap
   url: capabilities/mailsenpai-capability-edges.yml
 - group: agent
@@ -244,28 +333,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://en.mailsenpai.com/privacy-policy/
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: 200
-    url: https://en.mailsenpai.com/
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/mailsenpai/terms/mailsenpai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailsenpai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailsenpai/privacy/mailsenpai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailsenpai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailsenpai/eligibility/mailsenpai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailsenpai-eligibility.yml
 created: '2026-10-12'
-description: 'MailSenpai is an Italian email service for businesses, operating since 2016 with servers and data hosted in the European Union. It offers two products: an email marketing platform for newsletters and campaigns, and SMTP Senpai, a transactional email relay service with REST API and SMTP access. The service supports Italian and English support, provides DKIM signing, SPF/DKIM/DMARC checks, and detailed sending logs. Plans are tiered with a free trial and pricing in euros, targeting B2B outreach and marketing automation.'
+description: 'MailSenpai offers two distinct products: MailSenpai for email marketing, and SMTP Senpai for transactional email over authenticated SMTP or REST API. SMTP Senpai is not the route for marketing or cold-email campaigns. Product-specific limits, access requirements and prices are documented on the linked service pages. MailSenpai is an Italian email service with servers and data in the European Union, and its official remote MCP server (OAuth) serves the email marketing platform.'
 finops:
 - has_sources: true
   method: derived
-  name: Mailsenpai Finops
-  primary_unit: seat
+  name: MailSenpai Finops
+  primary_unit: ''
   service_category: ''
   slug: mailsenpai-finops
-  template: false
+  template: true
 image: https://en.mailsenpai.com/wp-content/uploads/2026/10/mailsenpai-og-en.jpg
 json_schemas:
 - name: Conteggi
   property_count: 11
   slug: mailsenpai-conteggi
+- name: Esito
+  property_count: 1
+  slug: mailsenpai-esito
 - name: Evento
   property_count: 11
   slug: mailsenpai-evento
@@ -278,71 +378,93 @@ json_schemas:
 - name: ModuloCampi
   property_count: 6
   slug: mailsenpai-modulo-campi
+- name: Soppresso
+  property_count: 6
+  slug: mailsenpai-soppresso
 - name: Stato
   property_count: 6
   slug: mailsenpai-stato
+- name: Webhook
+  property_count: 6
+  slug: mailsenpai-webhook
 jsonld:
 - class_count: 16
   name: Mailsenpai Context
   property_count: 77
   slug: mailsenpai-context
 layout: provider
-modified: '2026-10-12'
-name: SMTP Senpai (MailSenpai)
+mcp_servers:
+- description: Remote MCP server at mcp.mailsenpai.com requiring OAuth.
+  name: MailSenpai MCP Server
+  slug: mailsenpai-hosted-mcp-yml
+modified: '2026-12-06'
+name: MailSenpai
 nav: Providers
 network: true
-overview: 'SMTP Senpai (MailSenpai) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Log API, Sending API, and 4 more. Tagged areas include Email Marketing, B2B outreach, SMTP relay, Artificial Intelligence, and Newsletter platform.
+overview: 'MailSenpai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including SMTP Senpai Log API, SMTP Senpai Sending API, SMTP Senpai Suppression API, and 3 more. Tagged areas include Email Marketing, SMTP relay, Artificial Intelligence, Newsletter platform, and Transactional Email.
 
 
-  The SMTP Senpai (MailSenpai) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The MailSenpai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SMTP Senpai (MailSenpai)''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  MailSenpai''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
-- name: Mailsenpai Plans Pricing
-  plan_count: 4
+- name: MailSenpai Plans Pricing
+  plan_count: 2
   slug: mailsenpai-plans-pricing
-- name: Mailsenpai Price Estimates
+- name: MailSenpai Price Estimates
   plan_count: 0
   slug: mailsenpai-price-estimates
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 102
   extends:
   - spectral:oas
-  name: SMTP Senpai (MailSenpai) API Rules
+  name: MailSenpai API Rules
   rule_count: 61
   severity_counts:
-    error: 51
+    error: 50
     hint: 0
-    info: 2
+    info: 3
     warn: 8
   slug: mailsenpai-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.58
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 77.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    artifact_dirs: 40
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.2
   facets:
-    access_clarity: 61.8
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 72.2
-    developer_ergonomics: 38.7
-    discoverability: 73.2
-    operational_transparency: 18.4
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - italy
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.6
+    contract_quality: 74.4
+    developer_ergonomics: 55.2
+    discoverability: 91.7
+    operational_transparency: 16.7
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -350,8 +472,8 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
-    mcp: derived
+      total: 6
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -362,21 +484,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mailsenpai/mailsenpai-2026-11-03T135252.png
 security:
 - kind: authentication
-  name: Mailsenpai Authentication
+  name: MailSenpai Authentication
   slug: mailsenpai-authentication
-  summary_line: 1 scheme
+  summary_line: 4 schemes
 - kind: domain-security
-  name: Mailsenpai Domain Security
+  name: MailSenpai Domain Security
   slug: mailsenpai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
@@ -390,9 +512,9 @@ skills:
 slug: mailsenpai
 tags:
 - Email Marketing
-- B2B outreach
 - SMTP relay
 - Artificial Intelligence
 - Newsletter platform
+- Transactional Email
 website: https://en.mailsenpai.com/
 ---

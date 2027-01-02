@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: near-conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 7.9
+  scored_at: '2026-12-20'
 api_count: 17
 apis:
 - description: The authoritative protocol definition for the Model Context Protocol, maintained at modelcontextprotocol.io and in the modelcontextprotocol/ specification GitHub repository. The TypeScript schema (sch
@@ -118,7 +128,7 @@ common:
   url: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/CONTRIBUTING.md
 - group: other
   href: https://artifacts.apis.io/mcp/a2a/mcp-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/mcp-a2a.yml
 - group: auth
@@ -161,41 +171,49 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/mcp-context.jsonld
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://modelcontextprotocol.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://modelcontextprotocol.io/.well-known/skills/index.json
 created: '2026-05-22'
 description: Model Context Protocol is an open, JSON-RPC 2.0 protocol from Anthropic that standardizes how AI applications (hosts) connect to external systems via servers that expose tools, resources, and prompts. MCP is positioned as "a USB-C port for AI applications" and has become the de-facto integration layer for Claude, ChatGPT, Cursor, Visual Studio Code, and a growing ecosystem of agent runtimes. This topic repo catalogs the canonical specification, the official multi-language SDKs, the reference server collection, community registries (Smithery, Pulse MCP, Naftiko Sandbox), and major MCP-aware clients, plus the vocabulary, JSON Schema, JSON-LD, and example payloads needed to reason about the protocol.
 examples:
 - key_count: 3
-  name: Mcp Error Response Example
+  name: Model Context Protocol (MCP) Error Response Example
   slug: mcp-error-response-example
 - key_count: 4
-  name: Mcp Initialize Request Example
+  name: Model Context Protocol (MCP) Initialize Request Example
   slug: mcp-initialize-request-example
 - key_count: 3
-  name: Mcp Initialize Result Example
+  name: Model Context Protocol (MCP) Initialize Result Example
   slug: mcp-initialize-result-example
 - key_count: 3
-  name: Mcp Progress Notification Example
+  name: Model Context Protocol (MCP) Progress Notification Example
   slug: mcp-progress-notification-example
 - key_count: 2
-  name: Mcp Prompts Get Example
+  name: Model Context Protocol (MCP) Prompts Get Example
   slug: mcp-prompts-get-example
 - key_count: 2
-  name: Mcp Resources List Example
+  name: Model Context Protocol (MCP) Resources List Example
   slug: mcp-resources-list-example
 - key_count: 2
-  name: Mcp Resources Read Example
+  name: Model Context Protocol (MCP) Resources Read Example
   slug: mcp-resources-read-example
 - key_count: 2
-  name: Mcp Roots List Example
+  name: Model Context Protocol (MCP) Roots List Example
   slug: mcp-roots-list-example
 - key_count: 2
-  name: Mcp Sampling Create Message Example
+  name: Model Context Protocol (MCP) Sampling Create Message Example
   slug: mcp-sampling-create-message-example
 - key_count: 2
-  name: Mcp Tools Call Example
+  name: Model Context Protocol (MCP) Tools Call Example
   slug: mcp-tools-call-example
 - key_count: 2
-  name: Mcp Tools List Example
+  name: Model Context Protocol (MCP) Tools List Example
   slug: mcp-tools-list-example
 features:
 - description: MCP defines request, response, and notification message shapes on top of JSON-RPC 2.0 with strict rules on IDs and structure.
@@ -274,8 +292,8 @@ overview: 'Model Context Protocol (MCP) is listed with 17 APIs on the [APIs.io](
   The Model Context Protocol (MCP) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Model Context Protocol (MCP)''s developer surface includes engineering blog, developer portal, documentation, and 13 more developer resources.'
-random_paper: 8
+  Model Context Protocol (MCP)''s developer surface includes engineering blog, developer portal, documentation, and 15 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -290,31 +308,43 @@ rules:
   slug: mcp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    base: 29.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.18
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 57.2
     catalog_earned_first_party: 0.0
     catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 21.9
-    developer_ergonomics: 42.9
-    discoverability: 58.9
-    operational_transparency: 28.9
-  previous_composite: 26.8
+    contract_quality: 26.0
+    developer_ergonomics: 50.5
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 30.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -323,11 +353,11 @@ score:
 screenshot: https://apis.io/screenshots/mcp/mcp-2026-06-20T185104.png
 security:
 - kind: domain-security
-  name: Mcp Domain Security
+  name: Model Context Protocol (MCP) Domain Security
   slug: mcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mcp Vulnerability Disclosure
+  name: Model Context Protocol (MCP) Vulnerability Disclosure
   slug: mcp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mcp

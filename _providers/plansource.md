@@ -17,34 +17,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 10
-  name: Plansource Agentic Access
+  name: PlanSource Agentic Access
   operation_count: 80
   slug: plansource-agentic-access
   summary_line: 80 operations · 44 acting · 10 human-in-the-loop
@@ -147,7 +157,7 @@ common:
   url: https://plansource.com/feed/
 - group: other
   href: https://artifacts.apis.io/plansource/capabilities/plansource-capability-edges.yml
-  title: ''
+  title: PlanSource Business Capability Map
   type: CapabilityMap
   url: capabilities/plansource-capability-edges.yml
 - group: other
@@ -283,6 +293,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/plansource-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/plansource/terms/plansource-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plansource-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plansource/privacy/plansource-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plansource-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plansource/eligibility/plansource-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plansource-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plansource/ai-preferences/plansource-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plansource-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plansource/data-license/plansource-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plansource-data-license.yml
 created: '2026-08-06'
 description: PlanSource is a benefits administration and employee-benefits engagement platform used by employers, brokers, carriers and HR/payroll partners to run enrollment, eligibility, billing and benefits communication. Its public developer surface is the PlanSource Benefits Administration API (Admin API v2), a RESTful HTTPS API of 80 operations across 62 paths covering employee (subscriber) demographics, dependents, beneficiaries, coverages and stacked coverage lines, payroll deductions with lookup codes and pre-tax/post-tax/employer/imputed amounts, Evidence of Insurability decisions and form completions, ACA offer and enrollee reporting data, administrator accounts, and organization portal page content. It is designed to replace fixed-schedule EDI files with near real-time sync between an HCM/payroll system of record and PlanSource. Authentication is OAuth 2.0 client credentials (scope admin_api_v2) or a legacy AuthenticationString + Signature header pair, with OpenID Connect and
   SAML 2.0 available for end-user single sign-on. The API is documented on a ReadMe developer portal that publishes llms.txt, an agent-skills manifest and an OAuth-gated MCP server, and PlanSource maintains a SafeBase trust center listing SOC 2 Type 2, ISO/IEC 27001:2022, HIPAA, CCPA and 23 NYCRR 500.
@@ -296,13 +331,13 @@ modified: '2026-10-06'
 name: PlanSource
 nav: Providers
 network: true
-overview: 'PlanSource publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACA API, Administrators API, Collections API, and 6 more. Tagged areas include Employee Benefits, Benefits Administration, Insurance, Human Resources, and Payroll.
+overview: 'PlanSource publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ACA API, Administrators API, Collections API, and 6 more. Tagged areas include Employee Benefits, Benefits Administration, Insurance, Human Resources, and Payroll.
 
 
   The PlanSource catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PlanSource''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 25 more developer resources.'
+  PlanSource''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 30 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -318,29 +353,46 @@ rules:
     warn: 13
   slug: plansource-rules
 scopes:
-- name: Plansource Scopes
+- name: PlanSource Scopes
   scope_count: 8
   slug: plansource-scopes
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 48.7
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.9
+      facet: regulatory
+      mean: 16.6
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -1.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 56.9
-    developer_ergonomics: 57.7
+    contract_quality: 62.3
+    developer_ergonomics: 56.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 47.1
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,9 +414,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -372,15 +424,15 @@ score:
 screenshot: https://apis.io/screenshots/plansource/plansource-2026-08-17T081304.png
 security:
 - kind: authentication
-  name: Plansource Authentication
+  name: PlanSource Authentication
   slug: plansource-authentication
   summary_line: oauth2/apiKey/openIdConnect/saml2 · 5 schemes
 - kind: domain-security
-  name: Plansource Domain Security
+  name: PlanSource Domain Security
   slug: plansource-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Plansource Trust Center
+  name: PlanSource Trust Center
   slug: plansource-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, HIPAA, CCPA, 23 NYCRR 500
 skill_count: 4

@@ -18,29 +18,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 2
+artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/tasklet-2/security/tasklet-2-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tasklet-2-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/tasklet-2/plans/tasklet-2-plans-pricing.yml
   title: ''
@@ -130,6 +145,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/taskletai
+- group: commercial
+  href: https://artifacts.apis.io/tasklet-2/terms/tasklet-2-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tasklet-2-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tasklet-2/privacy/tasklet-2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tasklet-2-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tasklet-2/compliance/tasklet-2-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tasklet-2-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tasklet-2/eligibility/tasklet-2-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tasklet-2-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tasklet-2/data-license/tasklet-2-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tasklet-2-data-license.yml
 created: '2026-07-17'
 description: Tasklet is a cloud AI agent operating system for knowledge work. Teams describe tasks in plain English and Tasklet builds autonomous agents that connect to thousands of apps, any HTTP API, or MCP servers, then take real actions on their behalf — pulling reports, updating CRMs, triaging email, processing data, running browser automation, executing code, and generating custom apps. Agents run in the cloud 24/7 on schedules or event triggers so they can own ongoing workflows. Founded in 2025 by Andrew Lee and Jonny Dimond (ex-Firebase / Shortwave), Tasklet is a Y Combinator company (S26) that has raised $20M from Union Square Ventures, Lightspeed, Jeff Dean, and the Collison brothers. Tasklet is a consumer of APIs and MCP servers rather than a public developer-API provider; it exposes no OpenAPI, SDKs, or REST reference of its own.
 image: https://tasklet.ai/og-image.png
@@ -141,39 +181,51 @@ network: true
 overview: 'Tasklet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Agent Platform, Workflow Automation, and Knowledge Work.
 
 
-  Tasklet''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 14 more developer resources.'
+  Tasklet''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 20 more developer resources.'
 plans:
-- name: Tasklet 2 Plans Pricing
+- name: Tasklet Plans Pricing
   plan_count: 4
   slug: tasklet-2-plans-pricing
 random_paper: 15
 score:
   band: thin
-  composite: 29.6
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 31.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 77.6
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 29.6
+    operational_transparency: 14.3
+  previous_composite: 30.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -181,8 +233,12 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/tasklet-2/tasklet-2-2026-09-02T162549.png
 security:
+- kind: domain-security
+  name: Tasklet Domain Security
+  slug: tasklet-2-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tasklet 2 Trust Center
+  name: Tasklet Trust Center
   slug: tasklet-2-trust-center
   summary_line: SOC 2
 slug: tasklet-2

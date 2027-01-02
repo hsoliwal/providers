@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Air Native is a conversion service that transforms Bubble web applications into native iOS and Android mobile apps. It delivers ready-made app builds within 24 hours (business days) at a one-time pric
@@ -73,23 +83,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zeroqode
 - group: company
-  title: ''
+  title: Zeroqode Website
   type: Website
   url: https://zeroqode.com/
 - group: docs
-  title: ''
+  title: Zeroqode Documentation
   type: Documentation
   url: https://docs.zeroqode.com/
+- group: build
+  title: Zeroqode Plugins for Bubble
+  type: Integrations
+  url: https://zeroqode.com/plugins
 - group: operate
-  title: ''
+  title: Zeroqode Community Forum
   type: Forums
   url: https://forum.zeroqode.com/
 - group: build
-  title: ''
+  title: Zeroqode GitHub
   type: GitHub
   url: https://github.com/zeroqode
 - group: other
-  title: ''
+  title: Zeroqode on Product Hunt
   type: Social
   url: https://www.producthunt.com/products/zeroqode
 created: '2025-03-01'
@@ -111,19 +125,30 @@ network: true
 overview: 'Zeroqode is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include App Development, Automation, Bubble, Mobile, and No-Code.
 
 
-  Zeroqode''s developer surface includes documentation, GitHub presence, and 8 more developer resources.'
+  Zeroqode''s developer surface includes documentation, GitHub presence, and 9 more developer resources.'
 plans:
 - name: Zeroqode Plans Pricing
   plan_count: 3
   slug: zeroqode-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Zeroqode Rate Limits
   slug: zeroqode-rate-limits
 score:
   band: minimal
-  composite: 10.5
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 11.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.57
   coverage:
     artifact_dirs: 7
     catalog_earned: 38.0
@@ -131,23 +156,24 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 10.5
+    operational_transparency: 11.9
+  previous_composite: 9.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

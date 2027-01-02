@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Public machine-readable files Gravie posts on behalf of its plan sponsors under the CMS Transparency in Coverage rule (45 CFR 147.211). Files cover in-network negotiated rates for the Cigna and Cigna '
@@ -155,6 +165,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/gravie_stock/
+- group: commercial
+  href: https://artifacts.apis.io/gravie/terms/gravie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gravie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gravie/privacy/gravie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gravie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gravie/eligibility/gravie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gravie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gravie/ai-preferences/gravie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gravie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gravie/data-license/gravie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gravie-data-license.yml
 created: '2026-08-01'
 description: Gravie is a Minneapolis, Minnesota health benefits company founded in 2013 that designs and administers health plans for small and midsize employers. Its flagship product, Comfort, is a level-funded group health plan with zero deductibles and zero copays on most common healthcare services (preventive and primary care, specialist visits, labs and imaging, generic prescriptions and virtual care), paired with Gravie ICHRA (Individual Coverage Health Reimbursement Arrangement) administration, Gravie Pay for out-of-pocket cost financing, Gravie Care member navigation, and a pharmacy benefit. Gravie acts as a third-party administrator on top of partner provider networks (Aetna Signature Administrators, Cigna, Cigna OAP, HPS/Paymedix, and historically PreferredOne), settling claims under payer IDs GRV01 and 62308. Gravie publishes no public developer program or documented API; its machine-readable public surface is the CMS Transparency in Coverage in-network rate and allowed-amount
   files it posts on behalf of plan sponsors, alongside member, employer and provider portals and native iOS/Android member apps served from a private api.gravie.com backend.
@@ -167,37 +202,54 @@ network: true
 overview: 'Gravie is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Insurance, Health Benefits, Employee Benefits, and Third-Party Administrator.
 
 
-  Gravie''s developer surface includes documentation, support, engineering blog, and 24 more developer resources.'
-random_paper: 14
+  Gravie''s developer surface includes documentation, support, engineering blog, and 29 more developer resources.'
+random_paper: 38
 score:
   band: emerging
-  composite: 21.0
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 16.6
+      score: 18.0
+      weight: 0.15
+    base: 23.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.38
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 21.0
+    operational_transparency: 4.8
+  previous_composite: 23.0
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: ccpa-cpra
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

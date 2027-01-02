@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -17,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Retrofit is a type-safe HTTP client for the JVM that turns annotated Java/Kotlin interfaces into HTTP API calls. Supports all HTTP methods via annotations. Built on OkHttp with support for synchronous
@@ -51,8 +62,43 @@ apis:
 - description: Provides behavior-simulating implementations of Retrofit interfaces for local testing without requiring a network connection.
   name: Retrofit Mock
   slug: retrofit-mock
-artifact_total: 11
+artifact_total: 12
 common:
+- group: design
+  href: https://artifacts.apis.io/retrofit/rules/retrofit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/retrofit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/retrofit/json-ld/retrofit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/retrofit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/retrofit/vocabulary/retrofit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/retrofit-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/retrofit/hosts/retrofit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/retrofit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/retrofit/integrations/retrofit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/retrofit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/retrofit/vendors/retrofit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/retrofit-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/retrofit/security/retrofit-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/retrofit-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/retrofit/plans/retrofit-plans-pricing.yml
   title: ''
@@ -71,11 +117,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://square.github.io/retrofit/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://square.github.io/retrofit/
+  url: https://lysine.dev/retrofit/
 - group: build
   title: ''
   type: GitHub
@@ -100,16 +142,26 @@ common:
   title: ''
   type: License
   url: https://github.com/square/retrofit/blob/trunk/LICENSE.txt
-- group: other
+- group: commercial
+  href: https://artifacts.apis.io/retrofit/terms/retrofit-terms-of-service.yml
   title: ''
-  type: JavaDoc
-  url: https://square.github.io/retrofit/2.x/retrofit/
-- group: design
+  type: UsageTerms
+  url: terms/retrofit-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/retrofit/data-license/retrofit-data-license.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/retrofit/refs/heads/main/vocabulary/retrofit-vocabulary.yml
+  type: DataLicense
+  url: data-license/retrofit-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Retrofit is a client library, not a provider of a public API service.
+  evidence:
+  - status: 200
+    url: https://lysine.dev/retrofit/
+  reason: not-a-software-company
+  state: none
 created: '2026-03-27'
-description: Retrofit is a type-safe HTTP client for Android and the JVM (Java and Kotlin) built by Square, turning HTTP API interfaces into callable Java objects with annotation-based configuration and pluggable serialization. Retrofit is built on top of OkHttp and supports synchronous/asynchronous execution, JSON/XML/Protobuf converters, RxJava adapters, and Kotlin coroutines. Current stable version is 3.0.0.
+description: Retrofit is a type-safe HTTP client library for Android, Java, and Kotlin, developed by Square. It simplifies network communication by allowing developers to define REST API interfaces with annotations, which Retrofit then turns into concrete HTTP calls. Built on top of OkHttp, it supports synchronous and asynchronous execution, multiple converters (JSON, XML, Protobuf, Moshi, Gson, etc.), and call adapters for RxJava, Kotlin coroutines, and Java 8 CompletableFuture. The library includes features such as request/response logging, customizable converters, and easy integration with popular serialization frameworks. Retrofit is widely used in mobile and server‑side applications to reduce boilerplate code and improve maintainability of network layers.
 finops:
 - has_sources: false
   method: generated
@@ -143,12 +195,12 @@ overview: 'Retrofit is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The Retrofit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Retrofit''s developer surface includes documentation, GitHub presence, changelog, and 10 more developer resources.'
+  Retrofit''s developer surface includes GitHub presence, changelog, and 17 more developer resources.'
 plans:
 - name: Retrofit Plans Pricing
   plan_count: 3
   slug: retrofit-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Retrofit Rate Limits
@@ -167,37 +219,55 @@ rules:
   slug: retrofit-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.07
+      facet: regulatory
+      mean: 18.4
+      score: 4.6
+      weight: 0.15
+    base: 18.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.65
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 62.2
+    artifact_dirs: 20
+    catalog_earned: 57.7
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.9
+    catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 23.5
-    contract_quality: 17.9
+    access_clarity: 12.8
+    contract_governance: 9.8
+    contract_quality: 21.3
     developer_ergonomics: 0.0
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 16.5
+    operational_transparency: 26.2
+  previous_composite: 16.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/retrofit/retrofit-2026-06-20T193038.png
+security:
+- kind: domain-security
+  name: Retrofit Domain Security
+  slug: retrofit-domain-security
+  summary_line: TLSv1.3
 slug: retrofit
 tags:
 - Android
@@ -209,5 +279,5 @@ tags:
 - Open Source
 - SDK
 - Square
-website: https://square.github.io/retrofit/
+website: https://lysine.dev/retrofit/
 ---

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Huginn platform is a self-hosted Ruby on Rails application that orchestrates agents, scenarios, and events. Operators install and run their own instance and configure agents to consume and produce
@@ -90,6 +100,11 @@ common:
   title: ''
   type: Rules
   url: https://raw.githubusercontent.com/api-evangelist/huginn/refs/heads/main/huginn-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/huginn/data-license/huginn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/huginn-data-license.yml
 created: '2026-03-27'
 description: Huginn is an open-source system for building agents that perform automated tasks online. Self-hosted agents can monitor the web, send and receive events, and trigger workflows. Each Huginn instance exposes a JSON-based HTTP interface (the Web Requests API) that lets external systems trigger scenarios and post events into the platform.
 finops:
@@ -109,21 +124,37 @@ network: true
 overview: 'Huginn is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, Automation, Open Source, Self-Hosted, and Workflow Automation.
 
 
-  Huginn''s developer surface includes documentation and 9 more developer resources.'
+  Huginn''s developer surface includes documentation and 10 more developer resources.'
 plans:
 - name: Huginn Plans Pricing
   plan_count: 3
   slug: huginn-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Huginn Rate Limits
   slug: huginn-rate-limits
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 7.16
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 13.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.29
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -131,21 +162,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 10.7
+    developer_ergonomics: 9.3
+    discoverability: 64.3
+    operational_transparency: 26.2
+  open_source:
+    applies: true
+    score: 85.0
+  previous_composite: 18.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

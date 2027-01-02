@@ -19,37 +19,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Edmunds Agentic Access
-  operation_count: 5
+  operation_count: 7
   slug: edmunds-agentic-access
-  summary_line: 5 operations
+  summary_line: 7 operations
 api_count: 2
 apis:
 - description: The Edmunds Dealership API is a tool that provides real-time access to data on cars for sale at dealerships across the country. By connecting to the API, users can search for specific makes and models
@@ -68,7 +78,7 @@ apis:
   description: The Aiplugin API from Edmunds — 2 operation(s) for aiplugin.
   name: Edmunds Aiplugin API
   slug: edmunds-aiplugin-api
-artifact_total: 16
+artifact_total: 20
 collections:
 - collection_type: open
   name: Edmunds Vehicle API
@@ -77,6 +87,31 @@ collections:
   name: Edmunds Vehicle API
   slug: open-edmunds
 common:
+- group: design
+  href: https://artifacts.apis.io/edmunds/rules/edmunds-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/edmunds-rules.yml
+- group: design
+  href: https://artifacts.apis.io/edmunds/json-ld/edmunds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/edmunds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/edmunds/vocabulary/edmunds-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/edmunds-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/hosts/edmunds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/edmunds-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/vendors/edmunds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/edmunds-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/edmunds/plans/edmunds-plans-pricing.yml
   title: ''
@@ -130,27 +165,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/edmunds-com
 - group: start
-  title: ''
+  title: Edmunds Developer Network
   type: Portal
   url: https://developer.edmunds.com/
 - group: commercial
-  title: ''
+  title: The Edmunds API Terms of Service
   type: TermsOfService
   url: https://developer.edmunds.com/terms_of_service.html
 - group: docs
-  title: ''
+  title: API Branding Guide
   type: Documentation
   url: https://developer.edmunds.com/api_branding_guide.html
 - group: operate
-  title: ''
+  title: Edmunds Developer FAQ
   type: FAQ
   url: https://developer.edmunds.com/faq.html
 - group: operate
-  title: ''
+  title: Contact Us | Edmunds Developer Portal
   type: Contact
   url: https://developer.edmunds.com/contact_us.html
 - group: build
-  title: ''
+  title: SDKs and Code Samples
   type: SDKs
   url: https://developer.edmunds.com/api-documentation/overview/#sec-9
 - group: build
@@ -160,7 +195,7 @@ common:
   url: packages/edmunds-packages.yml
 - group: build
   href: https://artifacts.apis.io/edmunds/packages/edmunds-packages.yml
-  title: ''
+  title: Edmunds first-party client libraries
   type: SDKs
   url: packages/edmunds-packages.yml
 - group: agent
@@ -170,14 +205,9 @@ common:
   url: well-known/edmunds-well-known.yml
 - group: build
   href: https://artifacts.apis.io/edmunds/well-known/edmunds-ai-plugin.json
-  title: ''
+  title: Edmunds Cars plugin manifest
   type: OpenAIPluginManifest
   url: well-known/edmunds-ai-plugin.json
-- group: agent
-  href: https://artifacts.apis.io/edmunds/llms/edmunds-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/edmunds-llms.txt
 - group: design
   href: https://artifacts.apis.io/edmunds/conventions/edmunds-conventions.yml
   title: ''
@@ -195,7 +225,7 @@ common:
   url: lifecycle/edmunds-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/edmunds/lifecycle/edmunds-lifecycle.yml
-  title: ''
+  title: Edmunds open API program retirement notice
   type: Deprecation
   url: lifecycle/edmunds-lifecycle.yml
 - group: agent
@@ -204,23 +234,50 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: company
-  title: ''
+  title: The Edmunds Tech Blog
   type: Blog
   url: https://technology.edmunds.com/
 - group: docs
-  title: ''
+  title: Api documentation
   type: APIReference
   url: https://developer.edmunds.com/api-documentation/overview/
 - group: operate
-  title: ''
+  title: Contact Us | Edmunds Developer Portal
   type: Support
   url: https://developer.edmunds.com/contact_us.html
 - group: docs
-  title: ''
+  title: Special Requirements | Edmunds Developer Portal
   type: Documentation
   url: https://developer.edmunds.com/special_requirements.html
+- group: commercial
+  href: https://artifacts.apis.io/edmunds/terms/edmunds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edmunds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/eligibility/edmunds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edmunds-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/edmunds/data-license/edmunds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edmunds-data-license.yml
+coverage:
+  checked: '2026-12-02'
+  detail: Edmunds documents its Dealer, True Market Value and inventory endpoints only as HTML api-description pages on developer.edmunds.com (URL lines with no HTTP method), while the only published contract, api.edmunds.com/openapi.yaml, covers two aiplugin operations.
+  evidence:
+  - status: 200
+    url: https://api.edmunds.com/openapi.yaml
+  - status: 200
+    url: https://developer.edmunds.com/api-documentation/dealer/details_and_location/v5/
+  - status: 200
+    url: https://developer.edmunds.com/api-documentation/vehicle/price_tmv/v1/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-07-11T00:00:00.000Z'
-description: Edmunds is a popular automotive resource website that provides consumers with valuable information and tools to help them make informed decisions about buying and selling cars. They offer expert reviews, comparison tools, price guides, and a variety of resources to help users research and find the perfect vehicle for their needs.
+description: Edmunds is a leading automotive data and technology platform that offers comprehensive vehicle information, expert reviews, pricing guides, and tools for consumers and partners. Through its developer portal, Edmunds provides APIs that deliver detailed specifications, editorial content, true market value (TMV), and total cost of ownership (TCO) data for millions of vehicles. The platform supports dealership integrations, market analysis, and consumer applications, emphasizing accurate, up-to-date automotive data and a partner‑focused API program.
 finops:
 - has_sources: false
   method: generated
@@ -230,6 +287,18 @@ finops:
   slug: edmunds-finops
   template: true
 image: https://kinlane-productions2.s3.amazonaws.com/apis-json-icons/edmunds-developer-network-welcome-to-the-edmunds-api-edmunds-developer-portal.png
+json_schemas:
+- name: findInventoryResponse
+  property_count: 1
+  slug: edmunds-find-inventory-response
+- name: getExpertReviewResponse
+  property_count: 7
+  slug: edmunds-get-expert-review-response
+jsonld:
+- class_count: 2
+  name: Edmunds Context
+  property_count: 8
+  slug: edmunds-context
 layout: provider
 mcp_servers:
 - description: MCP server; 2 tools listed. A candidate, not confirmed as published by the provider.
@@ -239,18 +308,18 @@ modified: '2026-09-06'
 name: Edmunds
 nav: Providers
 network: true
-overview: 'Edmunds publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Vehicle API, Aiplugin API, and 2 more. Tagged areas include Automobiles, Cars, Vehicles, Vehicle Data, and Dealership.
+overview: 'Edmunds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Vehicle API, Aiplugin API, and 2 more. Tagged areas include Automobiles, Cars, Vehicles, Vehicle Data, and Dealership.
 
 
-  The Edmunds catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Edmunds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Edmunds'' developer surface includes authentication, developer portal, documentation, FAQ, engineering blog, API reference, support, and 24 more developer resources.'
+  Edmunds'' developer surface includes authentication, developer portal, documentation, FAQ, engineering blog, API reference, support, and 31 more developer resources.'
 plans:
 - name: Edmunds Plans Pricing
   plan_count: 0
   slug: edmunds-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Edmunds Rate Limits
@@ -270,23 +339,34 @@ rules:
   slug: edmunds-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 34.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.29
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 41.5
+    artifact_dirs: 36
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
-    access_clarity: 10.5
-    contract_governance: 18.2
-    contract_quality: 22.1
-    developer_ergonomics: 54.2
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 34.6
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.8
+    operational_transparency: 11.9
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +382,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -320,10 +400,12 @@ security:
   name: Edmunds Domain Security
   slug: edmunds-domain-security
   summary_line: TLSv1.3 · DMARC
-skill_count: 2
+skill_count: 3
 skills:
 - name: edmunds-find-local-inventory
   slug: edmunds-find-local-inventory
+- name: get-expert-review
+  slug: edmunds-get_expert_review
 - name: edmunds-vehicle-expert-review
   slug: edmunds-vehicle-expert-review
 slug: edmunds

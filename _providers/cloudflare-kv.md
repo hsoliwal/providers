@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Cloudflare Kv Agentic Access
+  name: Cloudflare KV Agentic Access
   operation_count: 14
   slug: cloudflare-kv-agentic-access
   summary_line: 14 operations · 8 acting
@@ -71,7 +81,7 @@ common:
   type: ContributionGuide
   url: https://github.com/cloudflare/.github/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/cloudflare/api-schemas/blob/main/LICENSE
 - group: agent
@@ -177,7 +187,7 @@ description: Cloudflare Workers KV is a globally distributed key-value store tha
 finops:
 - has_sources: false
   method: generated
-  name: Cloudflare Kv Finops
+  name: Cloudflare KV Finops
   primary_unit: ''
   service_category: ''
   slug: cloudflare-kv-finops
@@ -271,7 +281,7 @@ jsonld:
   property_count: 23
   slug: cloudflare-kv-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Cloudflare KV
 nav: Providers
 network: true
@@ -283,13 +293,13 @@ overview: 'Cloudflare KV publishes 1 API contract indexed on the [APIs.io](https
 
   Cloudflare KV''s developer surface includes documentation, getting-started guide, engineering blog, pricing, release notes, and 22 more developer resources.'
 plans:
-- name: Cloudflare Kv Plans Pricing
+- name: Cloudflare KV Plans Pricing
   plan_count: 2
   slug: cloudflare-kv-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 21
-  name: Cloudflare Kv Rate Limits
+  name: Cloudflare KV Rate Limits
   slug: cloudflare-kv-rate-limits
 rules:
 - authorship: generated
@@ -305,7 +315,29 @@ rules:
   slug: cloudflare-kv-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 15.1
+      score: 21.3
+      weight: 0.15
+    - against: base
+      contribution: 0.28
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.7
   coverage:
     artifact_dirs: 17
     catalog_earned: 53.3
@@ -313,33 +345,33 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 52.6
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 55.3
+    contract_quality: 59.9
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 36.0
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 1
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -347,11 +379,11 @@ score:
 screenshot: https://apis.io/screenshots/cloudflare-kv/cloudflare-kv-2026-06-20T174555.png
 security:
 - kind: domain-security
-  name: Cloudflare Kv Domain Security
+  name: Cloudflare KV Domain Security
   slug: cloudflare-kv-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudflare Kv Vulnerability Disclosure
+  name: Cloudflare KV Vulnerability Disclosure
   slug: cloudflare-kv-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: cloudflare-kv

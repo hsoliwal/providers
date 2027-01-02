@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The HAMi WebUI backend API. Four gRPC services — Card, Node, Container and Monitor — expose cluster accelerator inventory, node inventory, GPU-consuming workloads and Prometheus-backed range/instant/s
@@ -54,6 +64,7 @@ apis:
   slug: hami-robots-txt-api
 - baseURL: http://{hami-webui-host}:8000
   baseurl_source: declared
+  conformant_ops: 1
   description: The .well Known API from HAMi — 3 operation(s) for .well known.
   name: HAMi .well Known API
   slug: hami-well-known-api
@@ -197,12 +208,24 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/hami-mcp.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/project-hami/HAMi
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.project-hami.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://project-hami.io/.well-known/agent-skills/index.json
 created: '2025-01-01'
 description: 'HAMi (Heterogeneous AI Computing Virtualization Middleware) is a CNCF incubating open-source project that brings device sharing, memory and core isolation, and topology-aware scheduling to heterogeneous AI accelerators on Kubernetes. It lets several containers share one physical GPU or NPU with hard memory limits and enforced compute quotas, across NVIDIA, Huawei Ascend, Cambricon MLU, Hygon DCU, Enflame GCU, Iluvatar, Moore Threads, MetaX, Kunlunxin and Vastai devices. HAMi ships a scheduler, a device plugin, an in-container enforcement library (HAMi-core/libvgpu), a DRA driver, and HAMi WebUI — an observability dashboard whose backend exposes a gRPC and grpc-gateway REST API over cluster GPU, node, workload and Prometheus-backed monitoring data. The project also publishes a machine-readable discovery surface on its documentation site: an RFC 9727 API catalog, an OpenAPI 3.1 service description, an Agent Skills discovery index, and Content-Signal directives in robots.txt.'
 finops:
 - has_sources: true
   method: derived
-  name: Hami Finops
+  name: HAMi Finops
   primary_unit: ''
   service_category: ''
   slug: hami-finops
@@ -213,21 +236,21 @@ modified: '2026-09-12'
 name: HAMi
 nav: Providers
 network: true
-overview: 'HAMi publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Robots.txt API, .well Known API, and 1 more. Tagged areas include AI Computing, CNCF, GPU Virtualization, Kubernetes, and GPU Sharing.
+overview: 'HAMi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Robots.txt API, .well Known API, and 1 more. Tagged areas include AI Computing, CNCF, GPU Virtualization, Kubernetes, and GPU Sharing.
 
 
   The HAMi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HAMi''s developer surface includes documentation, engineering blog, getting-started guide, support, changelog, authentication, and 24 more developer resources.'
+  HAMi''s developer surface includes documentation, engineering blog, getting-started guide, support, changelog, authentication, and 27 more developer resources.'
 plans:
-- name: Hami Plans Pricing
+- name: HAMi Plans Pricing
   plan_count: 0
   slug: hami-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Hami Rate Limits
+  name: HAMi Rate Limits
   slug: hami-rate-limits
 rules:
 - authorship: generated
@@ -244,23 +267,34 @@ rules:
   slug: hami-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    base: 41.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 42.9
-    developer_ergonomics: 57.1
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 42.5
+    contract_quality: 48.9
+    developer_ergonomics: 46.5
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 43.8
   provenance:
     conformance: first-party
     contracts:
@@ -275,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -286,15 +320,15 @@ score:
 screenshot: https://apis.io/screenshots/hami/hami-2026-06-20T182500.png
 security:
 - kind: authentication
-  name: Hami Authentication
+  name: HAMi Authentication
   slug: hami-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hami Domain Security
+  name: HAMi Domain Security
   slug: hami-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Hami Vulnerability Disclosure
+  name: HAMi Vulnerability Disclosure
   slug: hami-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

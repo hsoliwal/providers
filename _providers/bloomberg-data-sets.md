@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Bloomberg Open API (BLPAPI) provides programmatic access to Bloomberg's market data, reference data, historical data and intraday tick data. It is an event-driven session protocol rather than an H
@@ -48,12 +58,22 @@ apis:
   slug: bloomberg-data-license
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/bloomberg-data-sets/hosts/bloomberg-data-sets-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-data-sets-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-data-sets/vendors/bloomberg-data-sets-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-data-sets-vendors.yml
 - group: company
   title: ''
   type: Website
   url: https://bloomberg.com
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: start
@@ -170,11 +190,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bloomberg-data-sets-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/bloomberg-data-sets/llms/bloomberg-data-sets-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/bloomberg-data-sets-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-data-sets/plans/bloomberg-data-sets-plans-pricing.yml
   title: ''
@@ -190,6 +205,31 @@ common:
   title: ''
   type: FinOps
   url: finops/bloomberg-data-sets-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-data-sets/terms/bloomberg-data-sets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-data-sets-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/bloomberg-data-sets/deprecation/bloomberg-data-sets-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bloomberg-data-sets-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-data-sets/eligibility/bloomberg-data-sets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-data-sets-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-data-sets/ai-preferences/bloomberg-data-sets-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-data-sets-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-data-sets/data-license/bloomberg-data-sets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-data-sets-data-license.yml
 created: '2024-01-01'
 description: Bloomberg L.P. delivers financial market data, reference data, pricing, regulatory and alternative data to financial professionals through two machine-facing surfaces. The Bloomberg Open API (BLPAPI) is a native session protocol with first-party SDKs in C++, Java, C# (.NET) and Python, covering real-time market data, reference data, historical data and intraday tick data across the Desktop API, Server API and B-PIPE products. Bloomberg Data License adds bulk and per-security delivery of the same content catalogue over a JWT-authenticated hypermedia REST API at api.bloomberg.com/eap, over SFTP, and natively in the major cloud providers. Bloomberg publishes no OpenAPI, AsyncAPI, GraphQL schema or MCP server; its API reference for the REST surface sits behind the Bloomberg Enterprise Console, while the BLPAPI SDK reference, downloads and version archive are fully public.
 finops:
@@ -209,12 +249,12 @@ network: true
 overview: 'Bloomberg Data Sets is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, Datasets, Financial Services, Market Data, and Reference Data.
 
 
-  Bloomberg Data Sets'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 24 more developer resources.'
+  Bloomberg Data Sets'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 30 more developer resources.'
 plans:
 - name: Bloomberg Data Sets Plans Pricing
   plan_count: 0
   slug: bloomberg-data-sets-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Bloomberg Data Sets Rate Limits
@@ -226,23 +266,34 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.7
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.6
+      score: 44.4
+      weight: 0.15
+    base: 33.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 64.3
-    operational_transparency: 31.6
-  previous_composite: 34.7
+    operational_transparency: 35.7
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -251,9 +302,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

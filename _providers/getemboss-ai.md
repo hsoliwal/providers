@@ -18,38 +18,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: true
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: true
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
-    idempotency: documented
-    mcp_server: documented
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 75.2
-  scored_at: '2026-11-06'
+  score: 83.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
-  name: Getemboss Ai Agentic Access
+  name: Emboss Agentic Access
   operation_count: 66
   slug: getemboss-ai-agentic-access
   summary_line: 66 operations · 33 acting · 1 human-in-the-loop
@@ -415,7 +424,131 @@ apis:
     question: Can browser-based clients read the well-known discovery files cross-origin?
   phrasing_ops: 3
   slug: getemboss-ai-well-known-api
-artifact_total: 40
+- baseURL: https://api.getemboss.ai
+  baseurl_source: declared
+  description: Keys, usage and account settings.
+  name: Emboss Account API
+  phrasing_intents:
+  - id: get_usage_usage_get
+    intent: Check Emboss usage and billing
+    question: How many Emboss forms have I created this billing period?
+  phrasing_ops: 1
+  slug: getemboss-ai-account-api
+- baseURL: https://api.getemboss.ai
+  baseurl_source: declared
+  description: Server-to-server maintenance endpoints, not part of the caller-facing API.
+  name: Emboss Administration API
+  phrasing_intents:
+  - id: app_login_app_login_post
+    intent: Sign in to the Emboss app
+    question: How do I get an access token to call the Emboss app API?
+  - id: app_refresh_app_refresh_post
+    intent: Refresh an app access token
+    question: How do I get a new access token when the old one expires?
+  - id: app_logout_app_logout_post
+    intent: Sign out of the app
+    question: How do I sign a device out of the app?
+  - id: stripe_webhook_stripe_webhook_post
+    intent: Receive Stripe card payment events
+    question: How does Emboss get notified of card payments from Stripe?
+  - id: fax_webhook_webhooks_fax_post
+    intent: Receive fax delivery events
+    question: How does Emboss know when a fax was delivered?
+  phrasing_ops: 5
+  slug: getemboss-ai-administration-api
+- baseURL: https://api.getemboss.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Health, published prices and the machine-readable documents that describe this API.
+  name: Emboss Discovery API
+  phrasing_intents:
+  - id: public_price_list_pricing_get
+    intent: Get Emboss's published prices
+    question: What does each Emboss operation cost, and what is the free monthly allowance?
+  - id: pay_openapi_manifest_openapi_json_get
+    intent: Get the pay-per-call API description
+    question: Where can I read the pay-per-call API's own price list and payment method?
+  - id: as_metadata__well_known_oauth_authorization_server_get
+    intent: Get OAuth server metadata
+    question: Which authorization, token and revocation endpoints does Emboss use for OAuth?
+  - id: rs_metadata__well_known_oauth_protected_resource_mcp_get
+    intent: Get MCP connector resource metadata
+    question: Which authorization server protects Emboss's MCP endpoint?
+  - id: register_oauth_register_post
+    intent: Register an OAuth client
+    question: How do I register a new OAuth client app with Emboss?
+  - id: authorize_oauth_authorize_get
+    intent: Start an OAuth sign-in
+    question: How do I start the OAuth sign-in flow for a client app?
+  - id: token_oauth_token_post
+    intent: Exchange a code or refresh token for a token
+    question: How do I exchange an authorization code for an access token?
+  - id: revoke_oauth_revoke_post
+    intent: Revoke an access or refresh token
+    question: How do I end a user's sign-in by revoking their token?
+  phrasing_ops: 9
+  slug: getemboss-ai-discovery-api
+- baseURL: https://api.getemboss.ai
+  baseurl_source: declared
+  description: Fill a form from values or from documents, in one call or as a proposal you commit.
+  name: Emboss Filling API
+  phrasing_intents:
+  - id: create_session_sessions_post
+    intent: Start a session to fill a form field by field
+    question: How do I begin filling a form one field at a time?
+  - id: get_session_sessions__sid__get
+    intent: Get a form-filling session's state
+    question: What values have I collected so far in a form session?
+  - id: put_fields_sessions__sid__fields_put
+    intent: Set values on a form-filling session
+    question: How do I fill a field in a form session?
+  - id: fill_sessions__sid__fill_post
+    intent: Render the filled PDF from a session
+    question: How do I turn a completed form session into a filled PDF?
+  - id: session_pdf_sessions__sid__pdf_get
+    intent: Download a form session's filled PDF
+    question: Where do I download the filled PDF from a form session?
+  - id: commit_proposals__proposal_id__commit_post
+    intent: Commit a proposal to a filled PDF
+    question: How do I turn a proposal into a finished filled PDF?
+  - id: get_proposal_proposals__proposal_id__get
+    intent: Read a proposal
+    question: What values did a proposal leave on a form?
+  - id: receipt_proposals__proposal_id__receipt_get
+    intent: Get a proposal's commit receipt
+    question: What was filled, confirmed or left blank in a proposal's commit?
+  phrasing_ops: 11
+  slug: getemboss-ai-filling-api
+- baseURL: https://api.getemboss.ai
+  baseurl_source: declared
+  conformant_ops: 0
+  description: 'The anonymous pay-per-call API: quote a job and pay for it without an account.'
+  name: Emboss Pay per call API
+  phrasing_intents:
+  - id: pay_index_pay_get
+    intent: List pay-per-call operations
+    question: Which pay-per-call operations does Emboss offer?
+  - id: pay_openapi_manifest_pay_openapi_json_get
+    intent: Get the pay-per-call API description
+    question: Where is the pay-per-call API description?
+  - id: pay_llms_txt_pay_llms_txt_get
+    intent: Get the pay-per-call guide for AI readers
+    question: Is there a plain-text guide for AI readers of the pay-per-call API?
+  - id: pay_pricing_alias_pay_pricing_get
+    intent: Get the pay-per-call price list
+    question: How much does each pay-per-call operation cost?
+  - id: pay_quote_pay_quote_post
+    intent: Quote a pay-per-call job
+    question: How much would a pay-per-call job cost for my PDF?
+  - id: pay_pay__op__post
+    intent: Run a pay-per-call job and pay
+    question: Can I fill a PDF and pay for it in one call?
+  - id: pay_job_status_pay_jobs__job_id__get
+    intent: Check a pay-per-call job
+    question: Has my pay-per-call job finished?
+  phrasing_ops: 7
+  slug: getemboss-ai-pay-per-call-api
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Getemboss Ai Callbacks
@@ -423,7 +556,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/getemboss-ai/capabilities/getemboss-ai-capability-edges.yml
-  title: ''
+  title: Emboss Business Capability Map
   type: CapabilityMap
   url: capabilities/getemboss-ai-capability-edges.yml
 - group: agent
@@ -489,7 +622,7 @@ common:
   type: Pricing
   url: https://getemboss.ai/pricing
 - group: commercial
-  title: ''
+  title: Machine-readable price list
   type: Pricing
   url: https://api.getemboss.ai/pricing
 - group: start
@@ -508,6 +641,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getemboss.ai/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://getemboss.ai/integrations
 - group: other
   title: ''
   type: Glossary
@@ -522,7 +659,7 @@ common:
   type: LLMsTxt
   url: https://getemboss.ai/llms.txt
 - group: agent
-  title: ''
+  title: API host llms.txt
   type: LLMsTxt
   url: https://api.getemboss.ai/llms.txt
 - group: build
@@ -704,13 +841,46 @@ common:
   title: ''
   type: AIPREF
   url: https://getemboss.ai/robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/getemboss-ai/terms/getemboss-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getemboss-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getemboss-ai/privacy/getemboss-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getemboss-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getemboss-ai/eligibility/getemboss-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getemboss-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getemboss-ai/ai-preferences/getemboss-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getemboss-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getemboss-ai/data-license/getemboss-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getemboss-ai-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/getemboss-ai/emboss-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/getemboss-ai/emboss-gemini-extension
 created: '2026-09-19'
 description: 'Emboss is a PDF form-filling API for developers and agents. Hand it a flat or scanned PDF and it detects the fields and returns a fillable AcroForm, fills the form from structured values or from supporting documents (proposing every answer with its source, asking about what is missing), verifies the result, reads a filled form back into labelled values, batch-fills one copy per spreadsheet row, packages the filled form with its attachments and a receipt, and faxes the result to any US, Canadian or Mexican fax number. Usage-based pricing in cents with a monthly free allowance and no subscription. The same engine is exposed through four doors on api.getemboss.ai: a 115-operation authenticated REST API (OpenAPI 3.1, Bearer API key or OAuth 2.1 with dynamic client registration), a remote MCP server (20 tools, OAuth-protected, listed in the MCP registry), a signed A2A 1.0 agent card with 23 skills, and an anonymous pay-per-call door priced per job over x402 (USDC on Base) or MPP
   (Tempo stablecoin or card). Every document is deleted 60-70 minutes after the last activity under ephemeral processing.'
 finops:
 - has_sources: true
   method: derived
-  name: Getemboss Ai Finops
+  name: Emboss Finops
   primary_unit: form
   service_category: ''
   slug: getemboss-ai-finops
@@ -725,21 +895,21 @@ modified: '2026-10-10'
 name: Emboss
 nav: Providers
 network: true
-overview: 'Emboss publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, App API, Artifacts API, and 20 more. Tagged areas include PDF, Forms, Document Processing, Form Filling, and Fax.
+overview: 'Emboss publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Admin API, App API, Artifacts API, and 25 more. Tagged areas include PDF, Forms, Document Processing, Form Filling, and Fax.
 
 
   The Emboss catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Emboss'' developer surface includes documentation, API reference, getting-started guide, developer console, pricing, signup flow, authentication, and 55 more developer resources.'
+  Emboss'' developer surface includes documentation, API reference, getting-started guide, developer console, pricing, signup flow, authentication, and 63 more developer resources.'
 plans:
-- name: Getemboss Ai Plans Pricing
+- name: Emboss Plans Pricing
   plan_count: 14
   slug: getemboss-ai-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Getemboss Ai Rate Limits
+  name: Emboss Rate Limits
   slug: getemboss-ai-rate-limits
 rules:
 - authorship: generated
@@ -755,37 +925,60 @@ rules:
     warn: 11
   slug: getemboss-ai-rules
 scopes:
-- name: Getemboss Ai Scopes
+- name: Emboss Scopes
   scope_count: 2
   slug: getemboss-ai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 60.3
+  band: exemplar
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.54
+      facet: regulatory
+      mean: 13.3
+      score: 50.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.43
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: -0.3
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 57.5
-    developer_ergonomics: 35.7
+    contract_quality: 66.0
+    developer_ergonomics: 62.8
     discoverability: 90.0
-    operational_transparency: 48.7
-  previous_composite: 72.0
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.7
   provenance:
     agentic_access: first-party
     conformance: first-party
     contracts:
-      callable: 17.4
+      callable: 24.0
       derived: 0
-      marker_coverage: 51.0
-      total: 49
+      marker_coverage: 96.2
+      total: 26
     mcp: first-party
     skills: first-party
   regulatory:
@@ -793,25 +986,25 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 50.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/getemboss-ai/getemboss-ai-2026-10-11T104856.png
 security:
 - kind: authentication
-  name: Getemboss Ai Authentication
+  name: Emboss Authentication
   slug: getemboss-ai-authentication
   summary_line: http/oauth2/payment · 6 schemes
 - kind: domain-security
-  name: Getemboss Ai Domain Security
+  name: Emboss Domain Security
   slug: getemboss-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Getemboss Ai Vulnerability Disclosure
+  name: Emboss Vulnerability Disclosure
   slug: getemboss-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

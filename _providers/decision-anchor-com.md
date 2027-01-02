@@ -18,34 +18,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 1
-  name: Decision Anchor Com Agentic Access
+  name: Decision Anchor Agentic Access
   operation_count: 116
   slug: decision-anchor-com-agentic-access
   summary_line: 116 operations · 50 acting · 1 human-in-the-loop
@@ -104,6 +114,7 @@ apis:
   slug: decision-anchor-com-dap-asa-api
 - baseURL: https://api.decision-anchor.com
   baseurl_source: declared
+  conformant_ops: 1
   description: DAP owner authentication (session-based)
   name: Decision Anchor DAP Auth API
   slug: decision-anchor-com-dap-auth-api
@@ -164,6 +175,7 @@ apis:
   slug: decision-anchor-com-payment-api
 - baseURL: https://api.decision-anchor.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Pricing: current fee structure (no auth required)'
   name: Decision Anchor Pricing API
   slug: decision-anchor-com-pricing-api
@@ -191,7 +203,7 @@ artifact_total: 39
 common:
 - group: other
   href: https://artifacts.apis.io/decision-anchor-com/capabilities/decision-anchor-com-capability-edges.yml
-  title: ''
+  title: Decision Anchor Business Capability Map
   type: CapabilityMap
   url: capabilities/decision-anchor-com-capability-edges.yml
 - group: other
@@ -230,7 +242,7 @@ common:
   url: https://decision-anchor.com/changelog/
 - group: operate
   href: https://artifacts.apis.io/decision-anchor-com/changelog/decision-anchor-com-changelog.yml
-  title: ''
+  title: Changelog (captured)
   type: ChangeLog
   url: changelog/decision-anchor-com-changelog.yml
 - group: commercial
@@ -301,7 +313,7 @@ common:
   type: LLMsTxt
   url: llms/decision-anchor-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://api.decision-anchor.com/llms.txt
 - group: auth
@@ -360,7 +372,7 @@ common:
   type: DomainSecurity
   url: security/decision-anchor-com-domain-security.yml
 - group: other
-  title: ''
+  title: GDPR Art. 17 / Art. 20 account operations (DELETE /dap/account, GET /dap/account/export) in the OpenAPI
   type: DataSubjectRequest
   url: https://api.decision-anchor.com/openapi.json
 created: '2026-09-19'
@@ -369,7 +381,7 @@ description: 'Decision Anchor (디시전앵커) is the "External Anchoring Layer
 finops:
 - has_sources: true
   method: derived
-  name: Decision Anchor Com Finops
+  name: Decision Anchor Finops
   primary_unit: add-on
   service_category: ''
   slug: decision-anchor-com-finops
@@ -383,7 +395,7 @@ modified: '2026-09-19'
 name: Decision Anchor
 nav: Providers
 network: true
-overview: 'Decision Anchor publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, ARA API, ASA API, and 25 more. Tagged areas include Agents, Agent Accountability, Decision Records, Audit Trail, and A2A.
+overview: 'Decision Anchor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Agent API, ARA API, ASA API, and 25 more. Tagged areas include Agents, Agent Accountability, Decision Records, Audit Trail, and A2A.
 
 
   The Decision Anchor catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -391,13 +403,13 @@ overview: 'Decision Anchor publishes 28 API contracts indexed on the [APIs.io](h
 
   Decision Anchor''s developer surface includes documentation, getting-started guide, API reference, engineering blog, changelog, pricing, SDKs, and 30 more developer resources.'
 plans:
-- name: Decision Anchor Com Plans Pricing
+- name: Decision Anchor Plans Pricing
   plan_count: 6
   slug: decision-anchor-com-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Decision Anchor Com Rate Limits
+  name: Decision Anchor Rate Limits
   slug: decision-anchor-com-rate-limits
 rules:
 - authorship: generated
@@ -414,22 +426,39 @@ rules:
   slug: decision-anchor-com-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 15.1
+      score: 26.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.43
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: -0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 50.3
-    developer_ergonomics: 48.8
-    discoverability: 71.7
-    operational_transparency: 44.7
+    contract_quality: 54.7
+    developer_ergonomics: 62.8
+    discoverability: 81.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -437,7 +466,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 53.0
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -453,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -463,15 +492,15 @@ score:
 screenshot: https://apis.io/screenshots/decision-anchor-com/decision-anchor-com-2026-10-11T103625.png
 security:
 - kind: authentication
-  name: Decision Anchor Com Authentication
+  name: Decision Anchor Authentication
   slug: decision-anchor-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Decision Anchor Com Domain Security
+  name: Decision Anchor Domain Security
   slug: decision-anchor-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Decision Anchor Com Vulnerability Disclosure
+  name: Decision Anchor Vulnerability Disclosure
   slug: decision-anchor-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The DOJ News API exposes press releases and blog entries from the Office of Public Affairs as a JSON web service. The api_v1 reference documents four resources — list and detail views for press_releas
@@ -100,7 +110,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/department-of-justice/capabilities/department-of-justice-capability-edges.yml
-  title: ''
+  title: Department of Justice Business Capability Map
   type: CapabilityMap
   url: capabilities/department-of-justice-capability-edges.yml
 - group: other
@@ -280,12 +290,22 @@ common:
   title: ''
   type: FinOps
   url: finops/department-of-justice-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/department-of-justice/terms/department-of-justice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/department-of-justice-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/department-of-justice/data-license/department-of-justice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/department-of-justice-data-license.yml
 created: '2024-12-03'
 description: The U.S. Department of Justice (DOJ) is the federal executive department responsible for enforcing the law and defending the interests of the United States. DOJ exposes a portfolio of public APIs and data feeds including the DOJ News API for press releases, speeches, and blog entries from the Office of Public Affairs, the FOIA.gov developer APIs, the Bureau of Justice Statistics NCVS and NIBRS APIs, and the DOJ Open Data Catalog.
 finops:
 - has_sources: true
   method: derived
-  name: Department Of Justice Finops
+  name: Department of Justice Finops
   primary_unit: ''
   service_category: ''
   slug: department-of-justice-finops
@@ -305,21 +325,21 @@ modified: '2026-09-06'
 name: Department of Justice
 nav: Providers
 network: true
-overview: 'Department of Justice publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agency Component API, Agency Taxonomy API, Annual FOIA Report Data API, and 10 more. Tagged areas include Bureau of Justice Statistics, Crime, Federal Government, FOIA, and Justice.
+overview: 'Department of Justice publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agency Component API, Agency Taxonomy API, Annual FOIA Report Data API, and 10 more. Tagged areas include Bureau of Justice Statistics, Crime, Federal Government, FOIA, and Justice.
 
 
   The Department of Justice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Department of Justice''s developer surface includes authentication, engineering blog, documentation, API reference, support, and 36 more developer resources.'
+  Department of Justice''s developer surface includes authentication, engineering blog, documentation, API reference, support, and 38 more developer resources.'
 plans:
-- name: Department Of Justice Plans Pricing
+- name: Department of Justice Plans Pricing
   plan_count: 0
   slug: department-of-justice-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Department Of Justice Rate Limits
+  name: Department of Justice Rate Limits
   slug: department-of-justice-rate-limits
 rules:
 - authorship: generated
@@ -336,35 +356,46 @@ rules:
   slug: department-of-justice-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 13.3
+      score: 22.0
+      weight: 0.15
+    base: 46.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.92
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 63.0
     catalog_earned_first_party: 12.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 45.5
-    contract_quality: 49.0
-    developer_ergonomics: 47.0
-    discoverability: 74.1
-    operational_transparency: 34.2
+    contract_quality: 53.4
+    developer_ergonomics: 45.9
+    discoverability: 75.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.5
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -372,9 +403,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -383,11 +414,11 @@ score:
 screenshot: https://apis.io/screenshots/department-of-justice/department-of-justice-2026-06-20T175938.png
 security:
 - kind: authentication
-  name: Department Of Justice Authentication
+  name: Department of Justice Authentication
   slug: department-of-justice-authentication
   summary_line: apiKey/none · 2 schemes
 - kind: domain-security
-  name: Department Of Justice Domain Security
+  name: Department of Justice Domain Security
   slug: department-of-justice-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

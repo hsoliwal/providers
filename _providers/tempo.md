@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -113,7 +123,7 @@ common:
   url: finops/tempo-finops.yml
 - group: other
   href: https://artifacts.apis.io/tempo/capabilities/tempo-capability-edges.yml
-  title: ''
+  title: Tempo Business Capability Map
   type: CapabilityMap
   url: capabilities/tempo-capability-edges.yml
 - group: operate
@@ -129,7 +139,7 @@ common:
   type: ContributionGuide
   url: https://github.com/grafana/tempo/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/grafana/tempo/blob/main/LICENSE
 - group: agent
@@ -225,6 +235,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/tempo-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://grafana.com/integrations/
 created: '2026-03-25'
 description: Tempo is an open source, high-scale distributed tracing backend from Grafana Labs. Designed for cost-efficient, object storage-backed trace storage with minimal operational overhead. Integrates with popular open telemetry standards including OpenTelemetry, Jaeger, Zipkin, and W3C Trace Context. Provides HTTP query APIs for trace retrieval, search, tag discovery, and metrics generation.
 examples:
@@ -261,18 +275,18 @@ modified: '2026-05-19'
 name: Tempo
 nav: Providers
 network: true
-overview: 'Tempo publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Metrics API, Search API, and 3 more. Tagged areas include Distributed Tracing, Observability, OpenTelemetry, Grafana, and Monitoring.
+overview: 'Tempo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Health API, Metrics API, Search API, and 3 more. Tagged areas include Distributed Tracing, Observability, OpenTelemetry, Grafana, and Monitoring.
 
 
   The Tempo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tempo''s developer surface includes documentation, release notes, engineering blog, getting-started guide, and 25 more developer resources.'
+  Tempo''s developer surface includes documentation, release notes, engineering blog, getting-started guide, and 26 more developer resources.'
 plans:
 - name: Tempo Plans Pricing
   plan_count: 3
   slug: tempo-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Tempo Rate Limits
@@ -303,7 +317,23 @@ rules:
   slug: tempo-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    - against: base
+      contribution: 2.86
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 36.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.9
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.0
@@ -311,18 +341,18 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 50.2
-    developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 26.3
+    contract_quality: 56.9
+    developer_ergonomics: 32.6
+    discoverability: 64.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 37.5
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

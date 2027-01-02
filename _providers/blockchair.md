@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -78,6 +88,7 @@ apis:
   slug: blockchair-raw-data-api
 - baseURL: https://api.blockchair.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Network and chain statistics.
   name: Blockchair Stats API
   slug: blockchair-stats-api
@@ -175,7 +186,7 @@ modified: '2026-06-21'
 name: Blockchair
 nav: Providers
 network: true
-overview: 'Blockchair publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Dashboards API, Block Dashboards API, Broadcast API, and 4 more. Tagged areas include Blockchain, Cryptocurrency, Explorer, Bitcoin, and Ethereum.
+overview: 'Blockchair publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Address Dashboards API, Block Dashboards API, Broadcast API, and 4 more. Tagged areas include Blockchain, Cryptocurrency, Explorer, Bitcoin, and Ethereum.
 
 
   The Blockchair catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -186,7 +197,7 @@ plans:
 - name: Blockchair Plans Pricing
   plan_count: 6
   slug: blockchair-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Blockchair Rate Limits
@@ -206,23 +217,40 @@ rules:
   slug: blockchair-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.49
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.9
-    developer_ergonomics: 25.0
+    contract_quality: 52.7
+    developer_ergonomics: 24.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.5
+    operational_transparency: 11.9
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -251,7 +279,7 @@ security:
 - kind: domain-security
   name: Blockchair Domain Security
   slug: blockchair-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: blockchair
 tags:
 - Blockchain

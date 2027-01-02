@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Sherpa provides AI‑powered website platform APIs as described on their documentation site.
@@ -103,6 +113,19 @@ common:
   title: ''
   type: About
   url: https://www.withsherpa.ai/about
+- group: other
+  href: https://artifacts.apis.io/withsherpa-ai/privacy/withsherpa-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/withsherpa-ai-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://withsherpa.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.withsherpa.ai/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages are JavaScript‑rendered and no OpenAPI spec is accessible via GET.
@@ -122,31 +145,42 @@ network: true
 overview: 'Sherpa is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Website Platform, Low-Code, and Collaboration.
 
 
-  Sherpa''s developer surface includes pricing and 12 more developer resources.'
+  Sherpa''s developer surface includes pricing and 15 more developer resources.'
 plans:
-- name: Withsherpa Ai Plans Pricing
+- name: Sherpa Plans Pricing
   plan_count: 2
   slug: withsherpa-ai-plans-pricing
 random_paper: 14
 score:
   band: emerging
-  composite: 15.1
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 15.1
+      score: 12.8
+      weight: 0.15
+    base: 19.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.6
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.6
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 6.3
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 20.1
+    operational_transparency: 19.0
+  previous_composite: 19.0
   provenance:
     mcp: first-party
   regulatory:
@@ -154,10 +188,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -165,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/withsherpa-ai/withsherpa-ai-2026-11-03T150219.png
 security:
 - kind: domain-security
-  name: Withsherpa Ai Domain Security
+  name: Sherpa Domain Security
   slug: withsherpa-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: withsherpa-ai

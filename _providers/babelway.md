@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Babelway provides a REST API for its integration platform, documented at the REST API client guide.
@@ -103,6 +113,26 @@ common:
   title: ''
   type: Website
   url: https://babelway.com/
+- group: commercial
+  href: https://artifacts.apis.io/babelway/terms/babelway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/babelway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/babelway/privacy/babelway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/babelway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/babelway/eligibility/babelway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/babelway-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/babelway/data-license/babelway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/babelway-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: The REST API documentation page is rendered via JavaScript and provides no machine‑readable OpenAPI spec.
@@ -122,31 +152,42 @@ network: true
 overview: 'Tradeshift is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 
 
-  Tradeshift''s developer surface includes pricing, documentation, engineering blog, and 10 more developer resources.'
+  Tradeshift''s developer surface includes pricing, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Babelway Plans Pricing
+- name: Tradeshift Plans Pricing
   plan_count: 8
   slug: babelway-plans-pricing
-random_paper: 23
+random_paper: 39
 score:
   band: emerging
-  composite: 18.4
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    base: 22.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.85
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 56.3
+    developer_ergonomics: 11.6
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 23.4
+  previous_composite: 22.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -155,10 +196,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -166,7 +207,7 @@ score:
 screenshot: https://apis.io/screenshots/babelway/babelway-2026-11-03T121513.png
 security:
 - kind: domain-security
-  name: Babelway Domain Security
+  name: Tradeshift Domain Security
   slug: babelway-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: babelway

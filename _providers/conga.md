@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-12-20'
 api_count: 31
 apis:
 - description: A hosted, remote Model Context Protocol server on every regional Conga Advantage Platform gateway. It answers MCP JSON-RPC over Streamable HTTP, rejects anonymous calls with an RFC 6750 bearer challen
@@ -427,8 +437,8 @@ apis:
     question: What signing events happened on an Adobe Sign transaction?
   phrasing_ops: 1
   slug: conga-adobesign-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for Agreements
   name: Conga Agreement API
   phrasing_intents:
@@ -455,8 +465,8 @@ apis:
     question: What record type is a given agreement?
   phrasing_ops: 7
   slug: conga-agreement-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class holds APIs related to agreement clauses
   name: Conga Agreement Clause API
   phrasing_intents:
@@ -480,8 +490,8 @@ apis:
     question: Can I create original clause entries using a document's metadata file?
   phrasing_ops: 6
   slug: conga-agreementclause-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs related to agreement documents.
   name: Conga Agreement Document API
   phrasing_intents:
@@ -499,8 +509,8 @@ apis:
     question: Which tags are attached to a document on an agreement?
   phrasing_ops: 4
   slug: conga-agreementdocument-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs related to agreement document checkins
   name: Conga Agreement Document Checkin API
   phrasing_intents:
@@ -509,8 +519,8 @@ apis:
     question: How do I check my edited document back into an agreement?
   phrasing_ops: 1
   slug: conga-agreementdocumentcheckin-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for Agreement Document's Lock.
   name: Conga Agreement Lock API
   phrasing_intents:
@@ -525,8 +535,8 @@ apis:
     question: How do I lock an agreement document so nobody else edits it while I work?
   phrasing_ops: 3
   slug: conga-agreementlock-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs for agreement metadata.
   name: Conga Agreement Metadata API
   phrasing_intents:
@@ -535,8 +545,8 @@ apis:
     question: Which fields and values are defined on an agreement?
   phrasing_ops: 1
   slug: conga-agreementmetadata-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs related to offline agreements.
   name: Conga Agreement Offline API
   phrasing_intents:
@@ -557,8 +567,8 @@ apis:
     question: Can I upload a file into an existing agreement and convert a PDF to Word?
   phrasing_ops: 5
   slug: conga-agreementoffline-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs for Agreement Review Controller.
   name: Conga Agreement Review API
   phrasing_intents:
@@ -577,8 +587,8 @@ apis:
     question: How many times has an agreement been sent out for signature?
   phrasing_ops: 1
   slug: conga-agreementsigningcycle-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs related to agreement and template related operations.
   name: Conga Agreement Template API
   phrasing_intents:
@@ -587,8 +597,8 @@ apis:
     question: Which templates can be used to generate a given agreement's document?
   phrasing_ops: 1
   slug: conga-agreementtemplate-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for documents AI operation
   name: Conga AI Redline API
   phrasing_intents:
@@ -606,8 +616,8 @@ apis:
     question: What risks did AI find in a specific agreement attachment?
   phrasing_ops: 4
   slug: conga-airedline-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for alternate clauses related operations.
   name: Conga Alternate Clause API
   phrasing_intents:
@@ -622,8 +632,8 @@ apis:
     question: Can I change the order in which alternate clauses are presented?
   phrasing_ops: 3
   slug: conga-alternateclause-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class holds APIs related to application usage
   name: Conga Analytics API
   phrasing_intents:
@@ -1275,8 +1285,8 @@ apis:
     question: How do I upload a file to the Conga CDN store?
   phrasing_ops: 4
   slug: conga-cdn-store-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for clauses.
   name: Conga Clause API
   phrasing_intents:
@@ -1319,8 +1329,8 @@ apis:
     question: What's the way to edit an obligation that is attached to a clause?
   phrasing_ops: 6
   slug: conga-clause-obligations-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for clause semantic comparison
   name: Conga Clause Comparison API
   phrasing_intents:
@@ -1338,8 +1348,8 @@ apis:
     question: Is my single clause comparison still running or complete?
   phrasing_ops: 4
   slug: conga-clausecomparison-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for clause's content.
   name: Conga Clause Content API
   phrasing_intents:
@@ -1354,8 +1364,8 @@ apis:
     question: How do I pull a library clause's content so I can insert it into a document?
   phrasing_ops: 3
   slug: conga-clausecontent-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for clauses.
   name: Conga Clause Library API
   phrasing_intents:
@@ -1370,8 +1380,8 @@ apis:
     question: Which reusable clauses in the library fit a given category and locale?
   phrasing_ops: 3
   slug: conga-clauselibrary-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for template clause metadata
   name: Conga Clause Metadata API
   phrasing_intents:
@@ -1383,8 +1393,8 @@ apis:
     question: Where do I find metadata for the clauses in a template?
   phrasing_ops: 2
   slug: conga-clausemetadata-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for clause's version-related operations.
   name: Conga Clause Version API
   phrasing_intents:
@@ -2118,8 +2128,8 @@ apis:
     question: What does a single document requirement setting contain?
   phrasing_ops: 4
   slug: conga-contract-type-document-requirement-settings-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs related to agreement document checkins
   name: Conga Contract Checkin API
   phrasing_intents:
@@ -2359,8 +2369,8 @@ apis:
     question: How do I delete a whole flow?
   phrasing_ops: 25
   slug: conga-customsettings-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: To do the operation reated to Discovery extraction and checking the status and marking
   name: Conga DAI API
   phrasing_intents:
@@ -2372,8 +2382,8 @@ apis:
     question: Can Discovery AI tag the clauses and fields it found inside my contract document?
   phrasing_ops: 2
   slug: conga-dai-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for data correction-related operations.
   name: Conga Data Correction API
   phrasing_intents:
@@ -2569,8 +2579,8 @@ apis:
     question: Can I change which dependent values show for a controlling picklist value?
   phrasing_ops: 4
   slug: conga-dependent-picklist-definition-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for Document.
   name: Conga Document API
   phrasing_intents:
@@ -2653,8 +2663,8 @@ apis:
     question: Can I copy one role's document protection settings to other roles?
   phrasing_ops: 11
   slug: conga-document-settings-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for document metadata.
   name: Conga Document Metadata API
   phrasing_intents:
@@ -2675,8 +2685,8 @@ apis:
     question: Which merge fields and clauses are embedded in a document?
   phrasing_ops: 5
   slug: conga-documentmetadata-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for Document protection.
   name: Conga Document Protection API
   phrasing_intents:
@@ -2725,8 +2735,8 @@ apis:
     question: How do I hide a document from certain signers in a package?
   phrasing_ops: 51
   slug: conga-documents-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for Document Transfer Metadata Sync.
   name: Conga Document Sync API
   phrasing_intents:
@@ -2880,8 +2890,8 @@ apis:
     question: How do I rename an existing template category?
   phrasing_ops: 5
   slug: conga-email-template-category-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Encryption controller which will be used to create all the methods for encrypt/decrypt.
   name: Conga Encryption API
   phrasing_intents:
@@ -3078,8 +3088,8 @@ apis:
     question: How do I change one product's value for a feature?
   phrasing_ops: 7
   slug: conga-features-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Controller to fetch the feature settings
   name: Conga Feature Settings API
   phrasing_intents:
@@ -3207,8 +3217,8 @@ apis:
     question: How do I edit a single field permission record?
   phrasing_ops: 8
   slug: conga-field-permission-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for field's marking-related operations.
   name: Conga Field Data API
   phrasing_intents:
@@ -3217,8 +3227,8 @@ apis:
     question: Can X-Author return field values formatted for a document's locale?
   phrasing_ops: 1
   slug: conga-fielddata-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for retrieving document field data related operations.
   name: Conga Field Data Retrieval API
   phrasing_intents:
@@ -3227,8 +3237,8 @@ apis:
     question: Can I fetch a record's field values formatted for a locale?
   phrasing_ops: 1
   slug: conga-fielddataretrieval-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for field's marking-related operations.
   name: Conga Field Mark API
   phrasing_intents:
@@ -3240,8 +3250,8 @@ apis:
     question: Is there a newer way to mark selected text as a field using document metadata?
   phrasing_ops: 2
   slug: conga-fieldmark-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for the document field's related operations.
   name: Conga Fields API
   phrasing_intents:
@@ -3278,8 +3288,8 @@ apis:
     question: How do I change which fields a field set includes?
   phrasing_ops: 3
   slug: conga-fieldsetsettings-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for document field validation operations.
   name: Conga Fields Validate API
   phrasing_intents:
@@ -3420,8 +3430,8 @@ apis:
     question: Can I search every configured object for a term?
   phrasing_ops: 1
   slug: conga-globalsearch-runtime-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for google configurations such as google drive enabled and service configuration info
   name: Conga Google Config API
   phrasing_intents:
@@ -3878,8 +3888,8 @@ apis:
     question: How do I create billing schedules for newly sold line items?
   phrasing_ops: 13
   slug: conga-initiate-billing-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: The IntelligentImport API from Conga — 5 operation(s) for intelligentimport.
   name: Conga Intelligent Import API
   phrasing_intents:
@@ -3900,8 +3910,8 @@ apis:
     question: What is the status of the IDE job for an attachment?
   phrasing_ops: 5
   slug: conga-intelligentimport-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: The IntelligentImportRisk API from Conga — 4 operation(s) for intelligentimportrisk.
   name: Conga Intelligent Import Risk API
   phrasing_intents:
@@ -4041,8 +4051,8 @@ apis:
     question: How do I release my edit lock on a cart?
   phrasing_ops: 2
   slug: conga-lock-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs for application logs.
   name: Conga Log API
   phrasing_intents:
@@ -4547,8 +4557,8 @@ apis:
     question: Is my package deployment finished?
   phrasing_ops: 8
   slug: conga-package-deployment-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for package migration.
   name: Conga Package Migration API
   phrasing_intents:
@@ -4645,8 +4655,8 @@ apis:
     question: Is a given Composer feature flag turned on for our Salesforce org?
   phrasing_ops: 1
   slug: conga-platformcomposerfeatureflag-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Provides API endpoints for managing playbooks associated with a contract. Supports retrieving available playbooks, playbook rules, and matched playbooks based on contract metadata.
   name: Conga Playbook API
   phrasing_intents:
@@ -4661,8 +4671,8 @@ apis:
     question: Which playbook rules apply to a contract?
   phrasing_ops: 3
   slug: conga-playbook-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Provides API endpoints for executing playbooks against contract documents and retrieving playbook execution results including clause and document rule outcomes.
   name: Conga Playbook Execution API
   phrasing_intents:
@@ -5447,8 +5457,8 @@ apis:
     question: What's the call to change one location on a proposal?
   phrasing_ops: 7
   slug: conga-proposal-locations-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs for querying objects
   name: Conga Query API
   phrasing_intents:
@@ -5653,8 +5663,8 @@ apis:
     question: How do I edit one rebate's details?
   phrasing_ops: 9
   slug: conga-rebates-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints related to document reconciliation
   name: Conga Reconciliation API
   phrasing_intents:
@@ -5722,8 +5732,8 @@ apis:
     question: Can I edit a record type permission using its permission ID?
   phrasing_ops: 8
   slug: conga-record-type-permission-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains APIs for the record type object
   name: Conga Record Type API
   phrasing_intents:
@@ -5745,8 +5755,8 @@ apis:
     question: Is there a way to update all the record type values on an object at once?
   phrasing_ops: 2
   slug: conga-recordtype-definition-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Provides API endpoints for polling the status of a redline execution. Tracks extraction and redlining progress for rules applied against a contract document.
   name: Conga Redline Execution Status API
   phrasing_intents:
@@ -6080,8 +6090,8 @@ apis:
     question: How do I fetch a single approval rule entry?
   phrasing_ops: 4
   slug: conga-ruleentries-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: Provides API endpoints for executing individual playbook rules against contract documents and retrieving clause-level and document-level rule execution results.
   name: Conga Rule Execution API
   phrasing_intents:
@@ -6564,8 +6574,8 @@ apis:
     question: Which CLM templates match a given name or type?
   phrasing_ops: 1
   slug: conga-template-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: This class contains API endpoints for template migration.
   name: Conga Template Migrate API
   phrasing_intents:
@@ -6608,8 +6618,8 @@ apis:
     question: What time-of-day formats, 12-hour or 24-hour, are available for users?
   phrasing_ops: 9
   slug: conga-timezone-and-locale-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: The Token API from Conga — 3 operation(s) for token.
   name: Conga Token API
   phrasing_intents:
@@ -6710,8 +6720,8 @@ apis:
     question: Can I get autocomplete suggestions for records of an object as a user types?
   phrasing_ops: 1
   slug: conga-typeahead-api
-- baseURL: https://rls.congacloud.com
-  baseurl_source: declared
+- baseURL: https://xauthor-prod-rls10.congacloud.com
+  baseurl_source: contract
   description: The UFC API from Conga — 2 operation(s) for ufc.
   name: Conga UFC API
   phrasing_intents:
@@ -7536,7 +7546,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/conga/capabilities/conga-capability-edges.yml
-  title: ''
+  title: Conga Business Capability Map
   type: CapabilityMap
   url: capabilities/conga-capability-edges.yml
 - group: auth
@@ -7724,6 +7734,31 @@ common:
   title: ''
   type: Website
   url: https://conga.com/
+- group: commercial
+  href: https://artifacts.apis.io/conga/terms/conga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/conga/privacy/conga-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conga-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conga/compliance/conga-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/conga-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/conga/eligibility/conga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/conga-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/conga/ai-preferences/conga-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/conga-ai-preferences.yml
 created: '2026-07-17'
 description: 'Conga (formerly Apttus + Conga) is an enterprise Revenue Lifecycle Management vendor whose Conga Advantage Platform unifies Configure-Price-Quote (CPQ), Contract Lifecycle Management (CLM), document generation and e-signature, X-Author authoring, approvals, billing and incentives, and AI-assisted contract intelligence. It is one of the largest documented API surfaces in the catalog: Conga publishes a complete OpenAPI 3.0.1 definition for every operation on its ReadMe-hosted developer portal at developer.conga.com - 2,136 operations across 31 services, captured here in openapi/. The platform is regionally partitioned (NA/EU/AU), secured with OAuth 2.0 bearer tokens minted from region-specific Conga login services that publish OIDC discovery and a real per-service scope set (api.cart, api.catalog, api.quote, api.order, api.user-management, api.revenue-admin, sign, doc-gen.composer and more), and uses JSON bodies, page/limit pagination with Content-Range headers, URI filter functions
   and a JSON:API-style error envelope. Conga also runs two machine surfaces it documents nowhere: a hosted, OAuth-gated MCP server at /mcp on every regional gateway, and a multi-tenant GraphQL API evidenced only by its own first-party npm client @conga-cloud/graphql. Conga is backed by ICONIQ Capital and Insight Partners.'
@@ -7745,18 +7780,18 @@ modified: '2026-09-16'
 name: Conga
 nav: Providers
 network: true
-overview: 'Conga publishes 345 API contracts indexed on the [APIs.io](https://apis.io/) network, including 2. Order Actions API, 3. Order Line Items API, Account API, and 342 more. Tagged areas include Company, Enterprise Software, Contract Lifecycle Management, CPQ, and Revenue Lifecycle Management.
+overview: 'Conga publishes 31 API contracts, indexed on the [APIs.io](https://apis.io/) network as 345 APIs, including 2. Order Actions API, 3. Order Line Items API, Account API, and 342 more. Tagged areas include Company, Enterprise Software, Contract Lifecycle Management, CPQ, and Revenue Lifecycle Management.
 
 
   The Conga catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Conga''s developer surface includes CLI, documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 34 more developer resources.'
+  Conga''s developer surface includes CLI, documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 39 more developer resources.'
 plans:
 - name: Conga Plans Pricing
   plan_count: 0
   slug: conga-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Conga Rate Limits
@@ -7781,23 +7816,46 @@ scopes:
   summary_line: 28 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 71.1
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.95
+      facet: regulatory
+      mean: 15.1
+      score: 48.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.28
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.5
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 60.9
-    developer_ergonomics: 70.8
+    contract_quality: 61.0
+    developer_ergonomics: 71.5
     discoverability: 80.0
-    operational_transparency: 71.1
-  previous_composite: 70.2
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.8
   provenance:
     conformance: first-party
     contracts:
@@ -7812,9 +7870,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

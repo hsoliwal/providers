@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -55,96 +65,305 @@ apis:
   baseurl_source: declared
   description: Disburse funds globally across bank account transfers, mobile money transfers, and wallet-to-wallet transfers spanning 30+ African countries plus US/UK/EU/Asia corridors. Manage transfer recipients, t
   name: Flutterwave Transfers API
+  phrasing_intents:
+  - id: listTransfers
+    intent: List payout transfers
+    question: Which transfers have I sent out?
+  - id: createTransfer
+    intent: Send a payout transfer
+    question: How do I send money to a recipient with a transfer?
+  - id: getTransfer
+    intent: Retrieve a payout transfer
+    question: Has a transfer I sent been processed?
+  - id: updateTransfer
+    intent: Change deferred payout instructions
+    question: Can I change the instructions on a payout that is waiting to go out?
+  - id: retryTransfer
+    intent: Retry or duplicate a failed transfer
+    question: Can I retry a payout transfer that failed?
+  phrasing_ops: 5
   slug: flutterwave-transfers-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Reconcile transaction volume with merchant payouts. Manage settlements, refunds, chargebacks (dispute handling), and fee computation for cards, mobile money, and other rails. The finance-and-ops surfa
   name: Flutterwave Settlements API
+  phrasing_intents:
+  - id: listSettlements
+    intent: List settlements
+    question: Which settlements have been paid out?
+  - id: getSettlement
+    intent: Retrieve a settlement
+    question: What happened in a particular settlement?
+  phrasing_ops: 2
   slug: flutterwave-settlements-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Inspect multi-currency wallet balances, retrieve wallet statements, and resolve mobile money wallet account details. Backs the FAAS (Finance as a Service) and capital flows for merchants holding balan
   name: Flutterwave Wallets API
+  phrasing_intents:
+  - id: listWalletBalances
+    intent: List balances across all currencies
+    question: What is the balance in each currency in my Flutterwave wallet?
+  - id: getWalletBalance
+    intent: Get one currency's wallet balance
+    question: How much money is in my wallet in a specific currency?
+  - id: getWalletStatement
+    intent: Get a wallet statement for a currency
+    question: Can I pull a statement of transactions in my wallet for a currency?
+  phrasing_ops: 3
   slug: flutterwave-wallets-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Reference data for banks, bank branches, and mobile networks supported by country, plus bank account name-enquiry endpoints. Used to populate checkout dropdowns and validate destination accounts befor
   name: Flutterwave Banks API
+  phrasing_intents:
+  - id: listBanks
+    intent: List supported banks
+    question: Which Nigerian banks can I pay out to?
+  - id: listBankBranches
+    intent: List branches of a bank
+    question: What branches does a particular bank have?
+  phrasing_ops: 2
   slug: flutterwave-banks-api
 - baseURL: https://your-webhook-endpoint.example.com
   baseurl_source: declared
   description: Outbound webhook callbacks delivered by Flutterwave for charges, transfers, refunds, chargebacks, and virtual account funding. Receivers validate the `verif-hash` header against the merchant's configu
   name: Flutterwave Webhooks API
+  phrasing_intents:
+  - id: receiveWebhook
+    intent: Receive a Flutterwave webhook
+    question: How does Flutterwave notify me of a payout event?
+  phrasing_ops: 1
   slug: flutterwave-webhooks-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Manage and respond to chargebacks raised by customers.
   name: Flutterwave Chargebacks API
+  phrasing_intents:
+  - id: listChargebacks
+    intent: List chargebacks
+    question: Which chargebacks have I filed?
+  - id: createChargeback
+    intent: File a chargeback
+    question: How do I dispute a card transaction with a chargeback?
+  - id: getChargeback
+    intent: Get a chargeback
+    question: What is the status of a chargeback I filed?
+  - id: updateChargeback
+    intent: Update a chargeback
+    question: Can I add evidence to a chargeback after filing it?
+  phrasing_ops: 4
   slug: flutterwave-chargebacks-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Create and manage charges across supported payment methods.
   name: Flutterwave Charges API
+  phrasing_intents:
+  - id: listCharges
+    intent: List charges
+    question: Which charges have I collected?
+  - id: createCharge
+    intent: Charge a customer
+    question: How do I charge a customer's card?
+  - id: getCharge
+    intent: Retrieve a charge
+    question: What is the status of a charge?
+  - id: updateCharge
+    intent: Update a charge
+    question: Can I update a charge after it is created?
+  phrasing_ops: 4
   slug: flutterwave-charges-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Create and manage customers that own charges, orders, and transfers.
   name: Flutterwave Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: Who are the customers in my Flutterwave account?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my account?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: What details are stored for one customer?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email?
+  - id: searchCustomers
+    intent: Search customers by email or phone
+    question: Can I find a customer by email?
+  phrasing_ops: 5
   slug: flutterwave-customers-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Retrieve Flutterwave's fee calculation for a transaction.
   name: Flutterwave Fees API
+  phrasing_intents:
+  - id: getFees
+    intent: Get the fee for a payment
+    question: What fee will a payout of a given amount carry?
+  phrasing_ops: 1
   slug: flutterwave-fees-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Mobile money networks supported by country.
   name: Flutterwave MobileNetworks API
+  phrasing_intents:
+  - id: listMobileNetworks
+    intent: List mobile networks in a country
+    question: Which mobile networks can I send airtime to in a given country?
+  phrasing_ops: 1
   slug: flutterwave-mobilenetworks-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Orchestrator helpers that combine customer, payment method, and charge in one call.
   name: Flutterwave Orchestration API
+  phrasing_intents:
+  - id: initiateOrchestratorCharge
+    intent: Charge a customer in one call
+    question: How do I charge a customer's card in a single request?
+  - id: initiateOrchestratorOrder
+    intent: Create an order with the Orchestrator helper
+    question: Can I create an order and its items in one call?
+  - id: initiateOrchestratorTransfer
+    intent: Transfer money with the Orchestrator helper
+    question: Can I send money to a recipient in one call?
+  phrasing_ops: 3
   slug: flutterwave-orchestration-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Server-side cart and order objects backing checkout sessions.
   name: Flutterwave Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List payment orders
+    question: Which payment orders have I created?
+  - id: createOrder
+    intent: Create a payment order
+    question: How do I create an order for a customer?
+  - id: getOrder
+    intent: Retrieve a payment order
+    question: How do I look up one order by its ID?
+  - id: updateOrder
+    intent: Update a payment order
+    question: Can I change the amount or currency of an existing order?
+  phrasing_ops: 4
   slug: flutterwave-orders-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Real-time FX conversion rates for international transfers.
   name: Flutterwave Rates API
+  phrasing_intents:
+  - id: createTransferRate
+    intent: Get an international transfer rate
+    question: How many naira is 100 US dollars for an international transfer?
+  - id: getTransferRate
+    intent: Look up a transfer rate
+    question: What is the rate for a transfer I already looked up?
+  phrasing_ops: 2
   slug: flutterwave-rates-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Manage transfer recipients (the destination of a payout).
   name: Flutterwave Recipients API
+  phrasing_intents:
+  - id: listTransferRecipients
+    intent: List payout recipients
+    question: Which recipients have I saved for payouts?
+  - id: createTransferRecipient
+    intent: Create a payout recipient
+    question: How do I save a bank account as a recipient for payouts?
+  - id: getTransferRecipient
+    intent: Retrieve a payout recipient
+    question: What bank account and country does a recipient have?
+  - id: deleteTransferRecipient
+    intent: Delete a payout recipient
+    question: How do I remove a saved recipient?
+  phrasing_ops: 4
   slug: flutterwave-recipients-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Initiate and inspect refunds against successful charges.
   name: Flutterwave Refunds API
+  phrasing_intents:
+  - id: listRefunds
+    intent: List refunds
+    question: Which refunds have been issued?
+  - id: createRefund
+    intent: Refund a charge
+    question: How do I refund a customer's charge?
+  - id: getRefund
+    intent: Retrieve a refund
+    question: What is the status of a refund?
+  phrasing_ops: 3
   slug: flutterwave-refunds-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Manage transfer senders (the originator of a cross-border payout).
   name: Flutterwave Senders API
+  phrasing_intents:
+  - id: listTransferSenders
+    intent: List payout senders
+    question: Which payout senders have I set up?
+  - id: createTransferSender
+    intent: Add a payout sender
+    question: How do I add a sender account for payouts?
+  - id: getTransferSender
+    intent: Retrieve a payout sender
+    question: How do I look up one sender account?
+  - id: deleteTransferSender
+    intent: Delete a payout sender
+    question: Can I remove a sender account?
+  phrasing_ops: 4
   slug: flutterwave-senders-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Bank account name resolution before initiating payouts.
   name: Flutterwave Account Resolution API
+  phrasing_intents:
+  - id: resolveBankAccount
+    intent: Look up a bank account holder
+    question: How do I confirm a customer's name before paying a bank account?
+  - id: resolveWalletAccount
+    intent: Verify a mobile wallet account
+    question: How do I confirm a mobile wallet account is valid before sending a payout?
+  phrasing_ops: 2
   slug: flutterwave-account-resolution-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Tokenize, register, and look up payment methods (cards, mobile money, bank, USSD).
   name: Flutterwave Payment Methods API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List saved payment methods
+    question: Which cards and bank accounts have my customers saved?
+  - id: createPaymentMethod
+    intent: Save a card or bank account
+    question: How do I save a card for a customer to pay later?
+  - id: getPaymentMethod
+    intent: Retrieve a saved payment method
+    question: How do I look up one saved payment method by ID?
+  phrasing_ops: 3
   slug: flutterwave-payment-methods-api
 - baseURL: https://api.flutterwave.cloud/f4b/production
   baseurl_source: declared
   description: Issue virtual NUBANs for pay-with-bank-transfer collections.
   name: Flutterwave Virtual Accounts API
+  phrasing_intents:
+  - id: listVirtualAccounts
+    intent: List virtual accounts
+    question: Which virtual accounts have I created?
+  - id: createVirtualAccount
+    intent: Create a virtual account
+    question: How do I create a virtual bank account for a customer?
+  - id: getVirtualAccount
+    intent: Retrieve a virtual account
+    question: What are the details of a specific virtual account?
+  - id: updateVirtualAccount
+    intent: Update a virtual account
+    question: Can I change the amount or expiry of an existing virtual account?
+  phrasing_ops: 4
   slug: flutterwave-virtual-accounts-api
 arazzos:
 - description: Look up supported banks for a country, resolve the destination account, then create a recipient and send a payout.
@@ -207,7 +426,7 @@ arazzos:
 - description: Check a currency wallet balance, then only send a transfer to an existing recipient when funds are sufficient.
   name: Flutterwave Wallet Balance Guarded Payout
   slug: flutterwave-wallet-balance-guarded-payout-workflow
-artifact_total: 108
+artifact_total: 122
 collections:
 - collection_type: postman
   name: Flutterwave Banks API
@@ -288,9 +507,86 @@ collections:
   name: Flutterwave Banks AccountResolution Webhooks API
   slug: open-flutterwave-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/flutterwave/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/rules/flutterwave-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flutterwave-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/rules/flutterwave-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flutterwave-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/data-model/flutterwave-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flutterwave-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conventions/flutterwave-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/flutterwave-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conventions/flutterwave-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/flutterwave-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/errors/flutterwave-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/flutterwave-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/flutterwave/conformance/flutterwave-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flutterwave-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/overlays/flutterwave-account-resolution-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/flutterwave-account-resolution-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/hosts/flutterwave-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flutterwave-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flutterwave/integrations/flutterwave-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flutterwave-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/vendors/flutterwave-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flutterwave-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/flutterwave/packages/flutterwave-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flutterwave-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.flutterwave.com/register
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.flutterwave.com/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.flutterwave.com/api
 - group: other
   href: https://artifacts.apis.io/flutterwave/capabilities/flutterwave-capability-edges.yml
-  title: ''
+  title: Flutterwave Business Capability Map
   type: CapabilityMap
   url: capabilities/flutterwave-capability-edges.yml
 - group: company
@@ -312,113 +608,108 @@ common:
   title: ''
   type: Authentication
   url: authentication/flutterwave-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/flutterwave/scopes/flutterwave-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/flutterwave-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/flutterwave/overview
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-bank-directory-then-payout-workflow.yml
-  title: ''
+  title: Flutterwave Bank Directory Then Payout
   type: Arazzo
   url: arazzo/flutterwave-bank-directory-then-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-and-verify-status-workflow.yml
-  title: ''
+  title: Flutterwave Charge And Verify Status
   type: Arazzo
   url: arazzo/flutterwave-charge-and-verify-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-then-dispute-chargeback-workflow.yml
-  title: ''
+  title: Flutterwave Charge Then Dispute Chargeback
   type: Arazzo
   url: arazzo/flutterwave-charge-then-dispute-chargeback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-then-refund-workflow.yml
-  title: ''
+  title: Flutterwave Charge Then Refund
   type: Arazzo
   url: arazzo/flutterwave-charge-then-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-create-recipient-transfer-verify-workflow.yml
-  title: ''
+  title: Flutterwave Create Recipient Transfer And Verify
   type: Arazzo
   url: arazzo/flutterwave-create-recipient-transfer-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-cross-border-rate-locked-transfer-workflow.yml
-  title: ''
+  title: Flutterwave Cross-Border Rate-Locked Transfer
   type: Arazzo
   url: arazzo/flutterwave-cross-border-rate-locked-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-direct-orchestrator-transfer-verify-workflow.yml
-  title: ''
+  title: Flutterwave Direct Orchestrator Transfer And Verify
   type: Arazzo
   url: arazzo/flutterwave-direct-orchestrator-transfer-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-mobile-money-payout-workflow.yml
-  title: ''
+  title: Flutterwave Mobile Money Payout
   type: Arazzo
   url: arazzo/flutterwave-mobile-money-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-orchestrator-charge-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Orchestrator Charge And Verify
   type: Arazzo
   url: arazzo/flutterwave-orchestrator-charge-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-orchestrator-order-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Orchestrator Order And Verify
   type: Arazzo
   url: arazzo/flutterwave-orchestrator-order-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-order-checkout-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Order Checkout And Verify
   type: Arazzo
   url: arazzo/flutterwave-order-checkout-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-quote-fee-then-charge-workflow.yml
-  title: ''
+  title: Flutterwave Quote Fee Then Charge
   type: Arazzo
   url: arazzo/flutterwave-quote-fee-then-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-resolve-account-then-payout-workflow.yml
-  title: ''
+  title: Flutterwave Resolve Account Then Payout
   type: Arazzo
   url: arazzo/flutterwave-resolve-account-then-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-reuse-recipient-payout-workflow.yml
-  title: ''
+  title: Flutterwave Reuse Recipient Payout
   type: Arazzo
   url: arazzo/flutterwave-reuse-recipient-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-settlement-reconciliation-refund-workflow.yml
-  title: ''
+  title: Flutterwave Settlement Reconciliation Refund
   type: Arazzo
   url: arazzo/flutterwave-settlement-reconciliation-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-tokenized-recurring-charge-workflow.yml
-  title: ''
+  title: Flutterwave Tokenized Recurring Charge
   type: Arazzo
   url: arazzo/flutterwave-tokenized-recurring-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-transfer-verify-and-retry-workflow.yml
-  title: ''
+  title: Flutterwave Transfer Verify And Retry
   type: Arazzo
   url: arazzo/flutterwave-transfer-verify-and-retry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-upsert-customer-and-charge-workflow.yml
-  title: ''
+  title: Flutterwave Upsert Customer And Charge
   type: Arazzo
   url: arazzo/flutterwave-upsert-customer-and-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-virtual-account-collection-workflow.yml
-  title: ''
+  title: Flutterwave Virtual Account Collection
   type: Arazzo
   url: arazzo/flutterwave-virtual-account-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-wallet-balance-guarded-payout-workflow.yml
-  title: ''
+  title: Flutterwave Wallet Balance Guarded Payout
   type: Arazzo
   url: arazzo/flutterwave-wallet-balance-guarded-payout-workflow.yml
 - group: start
@@ -426,91 +717,91 @@ common:
   type: Portal
   url: https://flutterwave.com
 - group: start
-  title: ''
+  title: Flutterwave Developer Portal
   type: Portal
   url: https://developer.flutterwave.com
 - group: docs
-  title: ''
+  title: Flutterwave Documentation
   type: Documentation
   url: https://developer.flutterwave.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://developer.flutterwave.com/reference
 - group: docs
-  title: ''
+  title: LLM-friendly Documentation Index
   type: Documentation
   url: https://developer.flutterwave.com/llms.txt
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.flutterwave.com/docs/getting-started.md
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://developer.flutterwave.com/docs/authentication.md
 - group: docs
-  title: ''
+  title: API Headers
   type: Documentation
   url: https://developer.flutterwave.com/docs/api-headers.md
 - group: docs
-  title: ''
+  title: Encryption
   type: Documentation
   url: https://developer.flutterwave.com/docs/encryption.md
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://developer.flutterwave.com/docs/common-errors.md
 - group: docs
-  title: ''
+  title: Webhooks
   type: Documentation
   url: https://developer.flutterwave.com/docs/webhooks.md
 - group: docs
-  title: ''
+  title: Idempotency
   type: Documentation
   url: https://developer.flutterwave.com/docs/idempotency.md
 - group: docs
-  title: ''
+  title: Testing
   type: Documentation
   url: https://developer.flutterwave.com/docs/testing.md
 - group: docs
-  title: ''
+  title: Best Practices
   type: Documentation
   url: https://developer.flutterwave.com/docs/best-practices.md
 - group: docs
-  title: ''
+  title: Environments
   type: Documentation
   url: https://developer.flutterwave.com/docs/environments.md
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://onboarding.flutterwave.com/signup
 - group: operate
-  title: ''
+  title: Flutterwave Status
   type: StatusPage
   url: https://status.flutterwave.com
 - group: operate
-  title: ''
+  title: Flutterwave Support
   type: Support
   url: https://support.flutterwave.com
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://flutterwave.com/us/pricing
 - group: company
-  title: ''
+  title: Flutterwave Blog
   type: Blog
   url: https://flutterwave.com/us/blog
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://flutterwave.com/us/terms
 - group: commercial
-  title: ''
+  title: Privacy Notice
   type: PrivacyPolicy
   url: https://flutterwave.com/us/privacy-notice
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://flutterwave.com/us/contact-sales
 - group: company
@@ -526,59 +817,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Flutterwave
 - group: build
-  title: ''
+  title: Node.js SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Node-v3
 - group: build
-  title: ''
+  title: PHP SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/PHP-v3
 - group: build
-  title: ''
+  title: Python SDK (v2)
   type: SDKs
   url: https://github.com/Flutterwave/Python-v2
 - group: build
-  title: ''
+  title: Ruby SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Ruby-v3
 - group: build
-  title: ''
+  title: Java SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Java-v3
 - group: build
-  title: ''
+  title: .NET SDK (v2)
   type: SDKs
   url: https://github.com/Flutterwave/Dotnet-v2
 - group: build
-  title: ''
+  title: React SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/React-v3
 - group: build
-  title: ''
+  title: Angular SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Angular-v3
 - group: build
-  title: ''
+  title: Vue.js SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Vue-v3
 - group: build
-  title: ''
+  title: Flutter SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Flutter-v3
 - group: build
-  title: ''
+  title: React Native SDK
   type: SDKs
   url: https://github.com/Flutterwave/React-Native
 - group: build
-  title: ''
+  title: Android SDK
   type: SDKs
   url: https://github.com/Flutterwave/AndroidSDK
 - group: build
-  title: ''
+  title: iOS SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/iOS-v3
 - group: build
-  title: ''
+  title: WordPress Plugin (v2)
   type: Plugin
   url: https://github.com/Flutterwave/WordPress-v2
 - group: commercial
@@ -606,6 +897,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/flutterwave-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/flutterwave/terms/flutterwave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flutterwave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/privacy/flutterwave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flutterwave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flutterwave/eligibility/flutterwave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flutterwave-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flutterwave/data-license/flutterwave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flutterwave-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API hosts return 504/404 for OpenAPI files and no spec is published on the developer portal.
+  evidence:
+  - status: 504
+    url: https://api.flutterwave.cloud/openapi.json
+  - status: 404
+    url: https://api.flutterwave.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-24'
 description: Flutterwave is a pan-African payment infrastructure company providing the rails for businesses to accept, send, and manage money across Africa and globally. The Flutterwave for Business (F4B) v4 API exposes a unified surface for collections (cards, mobile money, bank transfer, USSD, OPay, virtual NUBANs), payouts (bank, mobile money, wallet-to-wallet across 30+ countries), real-time FX conversion, settlements, refunds, chargebacks, multi-currency wallets, KYC, card issuing, and bill payments. Flutterwave is one of the most valuable African fintech companies (unicorn status) and processes 20M+ API calls and 500k+ payments per day.
 examples:
@@ -660,21 +981,48 @@ graphqls:
   slug: flutterwave-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flutterwave.png
 json_schemas:
+- name: BankList
+  property_count: 1
+  slug: flutterwave-bank-list
+- name: BranchList
+  property_count: 1
+  slug: flutterwave-branch-list
 - name: Flutterwave Charge
   property_count: 11
   slug: flutterwave-charge
 - name: Flutterwave Customer
   property_count: 7
   slug: flutterwave-customer
+- name: PaymentMethodList
+  property_count: 1
+  slug: flutterwave-payment-method-list
+- name: PaymentMethodRequest
+  property_count: 6
+  slug: flutterwave-payment-method-request
+- name: PaymentMethod
+  property_count: 8
+  slug: flutterwave-payment-method
 - name: Flutterwave Settlement
   property_count: 10
   slug: flutterwave-settlement
 - name: Flutterwave Transfer
   property_count: 12
   slug: flutterwave-transfer
+- name: VirtualAccountList
+  property_count: 1
+  slug: flutterwave-virtual-account-list
+- name: VirtualAccountRequest
+  property_count: 8
+  slug: flutterwave-virtual-account-request
+- name: VirtualAccount
+  property_count: 10
+  slug: flutterwave-virtual-account
 - name: Flutterwave Wallet Balance
   property_count: 4
   slug: flutterwave-wallet
+- name: WebhookEvent
+  property_count: 2
+  slug: flutterwave-webhook-event
 json_structures:
 - name: Flutterwave Charge Structure
   property_count: 0
@@ -689,20 +1037,20 @@ modified: '2026-05-30'
 name: Flutterwave
 nav: Providers
 network: true
-overview: 'Flutterwave publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Transfers API, Settlements API, Wallets API, and 16 more. Tagged areas include Payments, Payouts, Mobile Money, Cards, and Africa.
+overview: 'Flutterwave publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Transfers API, Settlements API, Wallets API, and 16 more. Tagged areas include Payments, Payouts, Mobile Money, Cards, and Africa.
 
 
   The Flutterwave catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Flutterwave''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, pricing, and 65 more developer resources.'
+  Flutterwave''s developer surface includes signup flow, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 84 more developer resources.'
 plans:
 - name: Flutterwave Plans Pricing
   plan_count: 9
   slug: flutterwave-plans-pricing
 random_paper: 9
 rate_limits:
-- limit_count: 0
+- limit_count: 8
   name: Flutterwave Rate Limits
   slug: flutterwave-rate-limits
 rules:
@@ -735,44 +1083,64 @@ scopes:
   slug: flutterwave-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 19.5
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.23
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.0
+    artifact_dirs: 45
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 60.5
-    contract_governance: 27.3
-    contract_quality: 58.9
-    developer_ergonomics: 67.9
+    access_clarity: 61.7
+    contract_governance: 31.8
+    contract_quality: 66.2
+    developer_ergonomics: 65.7
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 54.1
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 19
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -786,7 +1154,19 @@ security:
 - kind: domain-security
   name: Flutterwave Domain Security
   slug: flutterwave-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: flutterwave-charge-create-and-retrieve
+  slug: flutterwave-charge-create-and-retrieve
+- name: flutterwave-customers-create-and-retrieve
+  slug: flutterwave-customers-create-and-retrieve
+- name: flutterwave-orders-create-and-retrieve
+  slug: flutterwave-orders-create-and-retrieve
+- name: flutterwave-transfer-create-and-retrieve
+  slug: flutterwave-transfer-create-and-retrieve
+- name: flutterwave-virtual-accounts-create-and-retrieve
+  slug: flutterwave-virtual-accounts-create-and-retrieve
 slug: flutterwave
 tags:
 - Payments

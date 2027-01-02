@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -109,7 +119,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/defence-bank/capabilities/defence-bank-capability-edges.yml
-  title: ''
+  title: Defence Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/defence-bank-capability-edges.yml
 - group: agent
@@ -213,6 +223,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/defence-bank-cds-banking-products-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/defence-bank/privacy/defence-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/defence-bank-privacy-policy.yml
 created: '2026-07-20'
 description: Defence Bank Limited is an Australian customer-owned (mutual) bank established in 1975 and headquartered in Melbourne, serving current and former Australian Defence Force personnel, Department of Defence employees, and their families as well as the broader community. As an APRA-regulated Authorised Deposit-taking Institution (ADI), it exists to return value to members rather than external shareholders. Under Australia's Consumer Data Right (CDR / Open Banking), Defence Bank operates as a data holder and exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the DSB Consumer Data Standards; deeper consumer-data sharing requires an accredited data recipient and the OAuth2/OIDC FAPI CDR authorization model.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/defence-bank.png
@@ -221,14 +236,14 @@ modified: '2026-07-21'
 name: Defence Bank
 nav: Providers
 network: true
-overview: 'Defence Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Defence Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Defence Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Defence Bank''s developer surface includes documentation, engineering blog, support, getting-started guide, authentication, and 18 more developer resources.'
-random_paper: 19
+  Defence Bank''s developer surface includes documentation, engineering blog, support, getting-started guide, authentication, and 19 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -248,23 +263,34 @@ scopes:
   slug: defence-bank-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 20.4
+      score: 34.9
+      weight: 0.15
+    base: 41.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.09
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 39.1
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 49.4
+    contract_quality: 49.5
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +298,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 38.9
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -285,16 +311,21 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 38.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/defence-bank/defence-bank-2026-07-21T114721.png
 security:
 - kind: authentication

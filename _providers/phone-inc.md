@@ -22,30 +22,41 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.phone.inc
   baseurl_source: declared
+  conformant_ops: 3
   description: 'Phone Inc API as documented publicly: 46 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
   name: Phone Inc API
   slug: phone-inc-api
@@ -55,6 +66,11 @@ asyncapis:
   name: Phone Inc Webhooks
   slug: phone-inc-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/phone-inc/capabilities/phone-inc-capability-edges.yml
+  title: Phone Inc Business Capability Map
+  type: CapabilityMap
+  url: capabilities/phone-inc-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/phone-inc/plans/phone-inc-plans-pricing.yml
   title: ''
@@ -162,6 +178,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.phone.inc/privacy
+- group: commercial
+  href: https://artifacts.apis.io/phone-inc/terms/phone-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phone-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phone-inc/privacy/phone-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phone-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phone-inc/eligibility/phone-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phone-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phone-inc/ai-preferences/phone-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phone-inc-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -211,12 +247,12 @@ overview: 'Phone Inc is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Phone Inc catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Phone Inc''s developer surface includes authentication, getting-started guide, documentation, pricing, support, and 18 more developer resources.'
+  Phone Inc''s developer surface includes authentication, getting-started guide, documentation, pricing, support, and 23 more developer resources.'
 plans:
 - name: Phone Inc Plans Pricing
   plan_count: 2
   slug: phone-inc-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -231,30 +267,41 @@ rules:
     warn: 1
   slug: phone-inc-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 39.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.26
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 37.4
-    developer_ergonomics: 25.0
+    contract_quality: 36.8
+    developer_ergonomics: 37.2
     discoverability: 64.3
-    operational_transparency: 15.8
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.0
+  previous_composite: 40.1
   provenance:
     conformance: derived
     contracts:
@@ -268,13 +315,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 27.8
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/phone-inc/phone-inc-2026-11-03T141156.png
 security:
 - kind: authentication

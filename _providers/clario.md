@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Clario provides clinical trial endpoint data solutions and a developer portal with documentation.
@@ -104,6 +114,11 @@ common:
   title: ''
   type: Contact
   url: https://clario.com/contact/
+- group: other
+  href: https://artifacts.apis.io/clario/privacy/clario-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clario-privacy-policy.yml
 coverage:
   detail: No OpenAPI or other machine‑readable contract was found on the provider's domain despite probing common spec endpoints.
   evidence:
@@ -122,27 +137,38 @@ network: true
 overview: 'Clario is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Clinical Trials, Data Management, Healthcare, Technology, and Services.
 
 
-  Clario''s developer surface includes support, getting-started guide, documentation, engineering blog, and 10 more developer resources.'
-random_paper: 10
+  Clario''s developer surface includes support, getting-started guide, documentation, engineering blog, and 11 more developer resources.'
+random_paper: 34
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.96
+      facet: regulatory
+      mean: 12.1
+      score: 5.7
+      weight: 0.15
+    base: 15.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.59
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 14.7
+    developer_ergonomics: 27.9
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 14.2
   provenance:
     mcp: unknown
   regulatory:
@@ -150,9 +176,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

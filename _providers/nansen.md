@@ -16,32 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -130,6 +141,10 @@ common:
   title: ''
   type: Blog
   url: https://nansen.ai/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nansen-ai/nansen-skills
 created: '2026-05-08'
 description: Nansen is an onchain analytics platform with wallet labeling, smart-money tracking, token screener, portfolio, prediction markets, and AI Agent endpoints across 30+ chains. The Nansen API exposes REST endpoints under api.nansen.ai with Smart Money, Profiler, Token Screener, Portfolio, Points, Hyperliquid, Agent, and Prediction Markets categories.
 finops:
@@ -153,18 +168,18 @@ modified: '2026-05-08'
 name: Nansen
 nav: Providers
 network: true
-overview: 'Nansen publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Smart Money API, and 1 more. Tagged areas include Web3, Cryptocurrency, Onchain, Wallet Labels, and Smart Money.
+overview: 'Nansen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Smart Money API, and 1 more. Tagged areas include Web3, Cryptocurrency, Onchain, Wallet Labels, and Smart Money.
 
 
   The Nansen catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nansen''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 9 more developer resources.'
+  Nansen''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 10 more developer resources.'
 plans:
 - name: Nansen Plans Pricing
   plan_count: 2
   slug: nansen-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Nansen Rate Limits
@@ -184,7 +199,18 @@ rules:
   slug: nansen-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 31.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.61
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.5
@@ -192,15 +218,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 33.3
+    contract_quality: 48.7
+    developer_ergonomics: 38.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 27.6
+    operational_transparency: 11.9
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +240,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

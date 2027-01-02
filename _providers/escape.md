@@ -19,38 +19,48 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 53.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 104
-  human_in_the_loop: 0
+- acting_count: 134
+  human_in_the_loop: 1
   name: Escape Agentic Access
-  operation_count: 168
+  operation_count: 221
   slug: escape-agentic-access
-  summary_line: 168 operations · 104 acting
-api_count: 2
+  summary_line: 221 operations · 134 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://public.escape.tech/v3
   baseurl_source: declared
@@ -197,12 +207,15 @@ apis:
   description: Saved views The public API provides CRUDs operations to manage saved views and list the issues matching an issue view.
   name: Escape Views API
   slug: escape-views-api
+- description: GraphQL endpoint for Escape platform.
+  name: Escape GraphQL API
+  slug: escape-graphql-api
 - baseURL: https://public.escape.tech/v3
   baseurl_source: declared
   description: Manage your custom rules. The public API provides basic CRUDs operations to manage custom rules. See our documentation for more details.
   name: Escape Custom Rules API
   slug: escape-custom-rules-api
-artifact_total: 59
+artifact_total: 62
 collections:
 - collection_type: open
   name: Escape Public Asm API
@@ -268,6 +281,105 @@ collections:
   name: Escape Public API
   slug: open-escape
 common:
+- group: agent
+  href: https://artifacts.apis.io/escape/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/escape/changelog/escape-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/escape-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/escape/conventions/escape-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/escape-conventions.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://app.escape.tech/login/
+- group: design
+  href: https://artifacts.apis.io/escape/rules/escape-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/escape-rules.yml
+- group: design
+  href: https://artifacts.apis.io/escape/vocabulary/escape-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/escape-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/escape/security/escape-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/escape-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/escape/errors/escape-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/escape-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/escape/conformance/escape-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/escape-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/escape/llms/escape-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/escape-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/escape/mcp/escape-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/escape-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/escape/well-known/escape-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/escape-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/escape/hosts/escape-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/escape-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/escape/integrations/escape-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/escape-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/escape/vendors/escape-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/escape-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.escape.tech/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.escape.tech/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://escape.tech/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.escape.tech/release-notes/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.escape.tech/documentation/ai-pentesting/quickstart/
+- group: auth
+  href: https://artifacts.apis.io/escape/security/escape-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/escape-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/escape/plans/escape-plans-pricing.yml
   title: ''
@@ -285,7 +397,7 @@ common:
   url: finops/escape-finops.yml
 - group: other
   href: https://artifacts.apis.io/escape/capabilities/escape-capability-edges.yml
-  title: ''
+  title: Escape Business Capability Map
   type: CapabilityMap
   url: capabilities/escape-capability-edges.yml
 - group: agent
@@ -312,29 +424,49 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/escapetech
 - group: docs
-  title: ''
+  title: Home - Escape Documentation
   type: Documentation
   url: https://docs.escape.tech/
 - group: company
-  title: ''
+  title: Escape - The API Security Blog
   type: Blog
   url: https://escape.tech/blog/
 - group: other
-  title: ''
+  title: Case Study - Escape
   type: CaseStudies
   url: https://escape.tech/blog/tag/case-study/
 - group: commercial
-  title: ''
+  title: Privacy Policy - Escape
   type: PrivacyPolicy
   url: https://escape.tech/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://escape.tech/terms
 - group: company
-  title: ''
+  title: Escape - The only DAST that works with your modern stack
   type: Website
   url: https://escape.tech/
+- group: commercial
+  href: https://artifacts.apis.io/escape/terms/escape-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/escape-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/escape/privacy/escape-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/escape-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/escape/eligibility/escape-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/escape-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/escape/data-license/escape-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/escape-data-license.yml
 created: '2025-01-08'
 description: Escape was founded in 2020 after one of our co-founders experienced a cyberattack and saw firsthand how vulnerable exposed APIs can be. Driven by a belief in the power of AI to transform cybersecurity, we built a platform that emulates hacker behavior to identify vulnerabilities before they can be exploited. Escape is a DAST (Dynamic Application Security Testing) platform that helps you document all your APIs, detect complex business logic flaws across modern applications like APIs, SPAs, and Microservices, and seamlessly integrate security into your CI/CD pipeline.
 finops:
@@ -355,74 +487,99 @@ modified: '2026-05-19'
 name: Escape
 nav: Providers
 network: true
-overview: 'Escape publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asm API, Assets API, Audit API, and 27 more. Tagged areas include Platform and Security.
+overview: 'Escape publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Asm API, Assets API, Audit API, and 28 more. Tagged areas include Platform, Security, DAST, and Automation.
 
 
   The Escape catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Escape''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Escape''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Escape Plans Pricing
   plan_count: 3
   slug: escape-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Escape Rate Limits
   slug: escape-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Escape API Rules
-  rule_count: 53
+  rule_count: 55
   severity_counts:
-    error: 44
+    error: 42
     hint: 0
     info: 1
-    warn: 8
+    warn: 12
   slug: escape-rules
 score:
-  band: thin
-  composite: 35.6
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.71
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 42.5
+    artifact_dirs: 34
+    catalog_earned: 43.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.7
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 53.2
-    developer_ergonomics: 23.8
-    discoverability: 60.0
-    operational_transparency: 10.5
-  previous_composite: 35.5
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 36.6
+    discoverability: 66.7
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 51
+      marker_coverage: 100.0
+      total: 30
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/escape/escape-2026-06-20T180822.png
 security:
 - kind: authentication
@@ -433,9 +590,19 @@ security:
   name: Escape Domain Security
   slug: escape-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Escape Vulnerability Disclosure
+  slug: escape-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: list-projects
+  slug: escape-list-projects
 slug: escape
 tags:
 - Platform
 - Security
+- DAST
+- Automation
 website: https://escape.tech/
 ---

@@ -12,39 +12,50 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 3
-  name: Opticodds Agentic Access
+  name: OpticOdds Agentic Access
   operation_count: 51
   slug: opticodds-agentic-access
-  summary_line: 51 operations · 8 acting · 3 human-in-the-loop
+  summary_line: 51 operations · 7 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - description: First-party Model Context Protocol server exposing 16 read-only OpticOdds tools — odds, fixtures, player props, injuries, results, line history, best-price and outlier detection, line comparison and b
@@ -166,6 +177,11 @@ collections:
   name: OpticOdds Sports Betting API
   slug: open-opticodds
 common:
+- group: other
+  href: https://artifacts.apis.io/opticodds/capabilities/opticodds-capability-edges.yml
+  title: OpticOdds Business Capability Map
+  type: CapabilityMap
+  url: capabilities/opticodds-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -317,12 +333,27 @@ common:
   title: ''
   type: WellKnownProbe
   url: well-known/opticodds-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/opticodds/terms/opticodds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opticodds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opticodds/privacy/opticodds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opticodds-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opticodds/eligibility/opticodds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opticodds-eligibility.yml
 created: '2025-02-08'
 description: OpticOdds is a B2B sports betting data provider whose v3 REST API delivers real-time and historical odds aggregated from 200+ sportsbooks, covering main lines, player props, alternate markets, futures, injuries and injury predictions, fixtures, results, and same-game-parlay pricing. The platform serves sportsbook operators and traders, prediction markets, platform providers, DFS operators, betting apps, and media and affiliate businesses. Alongside the polling API it publishes Server-Sent Events streaming endpoints and RabbitMQ push queues, a bet-settlement grader, and a first-party Model Context Protocol server available both as a hosted endpoint and as an npm package. OpticOdds is part of Gambling.com Group.
 finops:
 - has_sources: true
   method: derived
-  name: Opticodds Finops
+  name: OpticOdds Finops
   primary_unit: ''
   service_category: ''
   slug: opticodds-finops
@@ -337,21 +368,21 @@ modified: '2026-08-27'
 name: OpticOdds
 nav: Providers
 network: true
-overview: 'OpticOdds publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fixtures API, Futures API, Injuries API, and 17 more. Tagged areas include Odds, Sports Betting, Sports Data, Real-Time Data, and Streaming.
+overview: 'OpticOdds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Fixtures API, Futures API, Injuries API, and 17 more. Tagged areas include Odds, Sports Betting, Sports Data, Real-Time Data, and Streaming.
 
 
   The OpticOdds catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpticOdds'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, changelog, and 26 more developer resources.'
+  OpticOdds'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, changelog, and 30 more developer resources.'
 plans:
-- name: Opticodds Plans Pricing
+- name: OpticOdds Plans Pricing
   plan_count: 0
   slug: opticodds-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Opticodds Rate Limits
+  name: OpticOdds Rate Limits
   slug: opticodds-rate-limits
 rules:
 - authorship: generated
@@ -368,23 +399,40 @@ rules:
   slug: opticodds-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 51.0
-    developer_ergonomics: 54.2
+    contract_quality: 60.2
+    developer_ergonomics: 52.9
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 42.9
+    operational_transparency: 59.5
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -410,11 +458,11 @@ score:
 screenshot: https://apis.io/screenshots/opticodds/opticodds-2026-06-20T191108.png
 security:
 - kind: authentication
-  name: Opticodds Authentication
+  name: OpticOdds Authentication
   slug: opticodds-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Opticodds Domain Security
+  name: OpticOdds Domain Security
   slug: opticodds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

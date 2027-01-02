@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 2
@@ -245,7 +255,7 @@ common:
   url: plans/capmo-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/capmo/capabilities/capmo-capability-edges.yml
-  title: ''
+  title: Capmo Business Capability Map
   type: CapabilityMap
   url: capabilities/capmo-capability-edges.yml
 - group: company
@@ -379,6 +389,26 @@ common:
   title: ''
   type: Authentication
   url: authentication/capmo-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/capmo/terms/capmo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capmo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capmo/privacy/capmo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capmo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capmo/eligibility/capmo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capmo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/capmo/data-license/capmo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/capmo-data-license.yml
 created: '2026-07-17'
 description: Capmo is a Munich-based construction project management platform ("Bauprojektmanagement-Software") for the DACH market, backed by Bessemer Venture Partners. Its web and mobile apps cover defect and task management (tickets), site journals (Bautagebuch), plans, documents, change orders, project and organisation contact books, and reporting for construction teams. Capmo exposes a public REST API (api.capmo.de, /api/v1) documented on ReadMe, with API-key authentication, cursor pagination, a 600 requests/minute rate limit, HMAC-signed webhooks for change-order events, and downloadable OpenAPI specifications for both the REST and Webhook surfaces.
 finops:
@@ -395,18 +425,18 @@ modified: '2026-07-18'
 name: Capmo
 nav: Providers
 network: true
-overview: 'Capmo publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organisation Companies API, Organisation Memberships API, Organisation People API, and 20 more. Tagged areas include Company, Vertical Software, Construction, Project Management, and Construction Technology.
+overview: 'Capmo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Organisation Companies API, Organisation Memberships API, Organisation People API, and 20 more. Tagged areas include Company, Vertical Software, Construction, Project Management, and Construction Technology.
 
 
   The Capmo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Capmo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 24 more developer resources.'
+  Capmo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 28 more developer resources.'
 plans:
 - name: Capmo Plans Pricing
   plan_count: 1
   slug: capmo-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -422,22 +452,39 @@ rules:
   slug: capmo-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.2
   facets:
-    access_clarity: 59.2
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 53.7
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -446,7 +493,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 47.6
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

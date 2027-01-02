@@ -1,56 +1,90 @@
 ---
-access_model:
-  confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  - sandbox
-  trial: false
-  try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: documented
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 60.2
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 17
+  human_in_the_loop: 0
+  name: Stackin Agentic Access
+  operation_count: 44
+  slug: stackin-io-agentic-access
+  summary_line: 44 operations · 17 acting
 api_count: 1
 apis:
-- baseURL: https://mcp.stackin.io
+- baseURL: https://api.stackin.io/api/v1
   baseurl_source: declared
-  description: 'stackin-io API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
-  name: stackin-io API
+  description: REST API for Brazilian fiscal documents - issue, consult, cancel and correct NF-e (goods) and NFS-e (services), manage clients and items, look up taxpayers and fiscal reference codes, calculate IBS/CB
+  name: Stackin API
   slug: stackin-io-api
-artifact_total: 11
+- description: Hosted remote MCP server (streamable HTTP, OAuth) exposing Stackin fiscal-document tools - issuing, consulting, cancelling and correcting NF-e and NFS-e, received invoices, fiscal code lookups, client
+  name: Stackin MCP Server
+  slug: stackin-io-mcp
+artifact_total: 22
 common:
+- group: agent
+  href: https://artifacts.apis.io/stackin-io/agentic-access/stackin-io-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/stackin-io-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackin-io/finops/stackin-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/stackin-io-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/stackin-io/llms/stackin-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/stackin-io-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/stackin-io/well-known/stackin-io-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/stackin-io-app-security.txt
+- group: build
+  href: https://artifacts.apis.io/stackin-io/integrations/stackin-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/stackin-io-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://app.stackin.io/status
 - group: operate
   href: https://artifacts.apis.io/stackin-io/rate-limits/stackin-io-rate-limits.yml
   title: ''
@@ -196,26 +230,79 @@ common:
   title: ''
   type: Blog
   url: https://docs.stackin.io/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.stackin.io/en/api
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://docs.stackin.io/llms.txt
+- group: build
+  title: ''
+  type: Postman
+  url: https://docs.stackin.io/stackin.postman_collection.json
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/stackin-io
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: null
-    url: https://docs.stackin.io/mcp
-  - status: 200
-    url: https://stackin.io/
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/stackin-io/terms/stackin-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stackin-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stackin-io/privacy/stackin-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackin-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stackin-io/eligibility/stackin-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stackin-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stackin-io/ai-preferences/stackin-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stackin-io-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stackin-io/stackin-mcp-plugin
 created: '2026-10-31'
 description: Stackin provides a Brazilian fiscal API platform that enables developers to issue electronic invoices (NF-e) and service invoices (NFS-e) via a simple REST interface. The service handles document generation, tax calculation, and submission to government tax authorities, offering both sandbox (free) and production environments with dashboards for tracking. It aims to simplify compliance for SaaS, e‑commerce, and ERP solutions in Brazil.
+finops:
+- has_sources: true
+  method: derived
+  name: Stackin Finops
+  primary_unit: ''
+  service_category: ''
+  slug: stackin-io-finops
+  template: true
 image: https://app.stackin.io/logo.svg
 json_schemas:
+- name: CatalogItem
+  property_count: 30
+  slug: stackin-io-catalog-item
+- name: CatalogItemUpdate
+  property_count: 23
+  slug: stackin-io-catalog-item-update
+- name: CatalogItemUpsert
+  property_count: 23
+  slug: stackin-io-catalog-item-upsert
+- name: CompanyReadiness
+  property_count: 16
+  slug: stackin-io-company-readiness
+- name: IssueRequest
+  property_count: 35
+  slug: stackin-io-issue-request
 - name: PostStackinRequest
   property_count: 4
   slug: stackin-io-post-stackin-request
+- name: UpdatedCompany
+  property_count: 18
+  slug: stackin-io-updated-company
 jsonld:
 - class_count: 1
   name: Stackin Io Context
@@ -223,65 +310,77 @@ jsonld:
   slug: stackin-io-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at mcp.stackin.io.
-  name: stackin-io MCP Server
-  slug: stackin-io-mcp-yml
-modified: '2026-10-31'
-name: stackin-io
+- description: Stackin hosted remote MCP server (serverInfo stackin 0.24.0) for issuing, consulting and cancelling Brazilian NF-e and NFS-e fiscal documents.
+  name: Stackin MCP server
+  slug: stackin
+modified: '2026-12-07'
+name: Stackin
 nav: Providers
 network: true
-overview: 'stackin-io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Tax, Brazil, Invoicing, and Software-as-a-Service.
+overview: 'Stackin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Finance, Tax, Brazil, Invoicing, and Software-as-a-Service.
 
 
-  The stackin-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Stackin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stackin-io''s developer surface includes sandbox, authentication, getting-started guide, documentation, pricing, support, signup flow, and 25 more developer resources.'
+  Stackin''s developer surface includes sandbox, authentication, getting-started guide, documentation, pricing, support, signup flow, and 39 more developer resources.'
 plans:
-- name: Stackin Io Plans Pricing
+- name: Stackin Plans Pricing
   plan_count: 4
   slug: stackin-io-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Stackin Io Rate Limits
+  name: Stackin Rate Limits
   slug: stackin-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 107
   extends:
   - spectral:oas
-  name: stackin-io API Rules
-  rule_count: 11
+  name: Stackin API Rules
+  rule_count: 66
   severity_counts:
-    error: 9
+    error: 54
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 10
   slug: stackin-io-rules
-scopes:
-- name: Stackin Io Scopes
-  scope_count: 0
-  slug: stackin-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 42.4
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.1
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 77.2
+    artifact_dirs: 41
+    catalog_earned: 80.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 37.9
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 6.4
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 19.0
-    developer_ergonomics: 46.9
-    discoverability: 65.0
-    operational_transparency: 34.2
+    contract_quality: 79.7
+    developer_ergonomics: 66.9
+    discoverability: 85.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -289,43 +388,55 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
       total: 1
     mcp: first-party
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/stackin-io/stackin-io-2026-11-03T143710.png
 security:
 - kind: authentication
-  name: Stackin Io Authentication
+  name: Stackin Authentication
   slug: stackin-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Stackin Io Domain Security
+  name: Stackin Domain Security
   slug: stackin-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 1
+skill_count: 4
 skills:
+- name: stackin-io-cancel-or-correct-invoice
+  slug: stackin-io-cancel-or-correct-invoice
 - name: invoice
   slug: stackin-io-invoice
+- name: stackin-io-issue-invoice
+  slug: stackin-io-issue-invoice
+- name: stackin-io-received-invoices
+  slug: stackin-io-received-invoices
 slug: stackin-io
 tags:
 - Finance

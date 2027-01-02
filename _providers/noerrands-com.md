@@ -16,37 +16,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 42
+- acting_count: 39
   human_in_the_loop: 0
-  name: Noerrands Com Agentic Access
+  name: noerrands-com Agentic Access
   operation_count: 76
   slug: noerrands-com-agentic-access
-  summary_line: 76 operations · 42 acting
+  summary_line: 76 operations · 39 acting
 api_count: 8
 apis:
 - baseURL: https://api.noerrands.com/c/booking
@@ -91,6 +101,11 @@ apis:
   slug: noerrands-com-tables-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/noerrands-com/capabilities/noerrands-com-capability-edges.yml
+  title: noerrands-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/noerrands-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/noerrands-com/agentic-access/noerrands-com-agentic-access.yml
   title: ''
@@ -226,6 +241,26 @@ common:
   title: ''
   type: SignUp
   url: https://noerrands.com/get-key/
+- group: commercial
+  href: https://artifacts.apis.io/noerrands-com/terms/noerrands-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noerrands-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noerrands-com/privacy/noerrands-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noerrands-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noerrands-com/eligibility/noerrands-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noerrands-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/noerrands-com/ai-preferences/noerrands-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/noerrands-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -258,15 +293,15 @@ overview: 'noerrands-com publishes 8 API contracts indexed on the [APIs.io](http
   The noerrands-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  noerrands-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
+  noerrands-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Noerrands Com Plans Pricing
+- name: noerrands-com Plans Pricing
   plan_count: 0
   slug: noerrands-com-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Noerrands Com Rate Limits
+  name: noerrands-com Rate Limits
   slug: noerrands-com-rate-limits
 rules:
 - authorship: generated
@@ -282,35 +317,52 @@ rules:
     warn: 1
   slug: noerrands-com-rules
 scopes:
-- name: Noerrands Com Scopes
-  scope_count: 0
+- name: noerrands-com Scopes
+  scope_count: 2
   slug: noerrands-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 2 scopes
 score:
   band: developing
-  composite: 46.0
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.64
+      facet: regulatory
+      mean: 15.1
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.55
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 39.8
+    contract_quality: 66.1
+    developer_ergonomics: 59.8
     discoverability: 80.0
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.2
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,21 +378,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/noerrands-com/noerrands-com-2026-11-03T140246.png
 security:
 - kind: authentication
-  name: Noerrands Com Authentication
+  name: noerrands-com Authentication
   slug: noerrands-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Noerrands Com Domain Security
+  name: noerrands-com Domain Security
   slug: noerrands-com-domain-security
   summary_line: TLSv1.3
 skill_count: 8

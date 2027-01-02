@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -189,7 +199,7 @@ common:
   url: https://greencheckverified.com/feed/
 - group: other
   href: https://artifacts.apis.io/green-check-verified/capabilities/green-check-verified-capability-edges.yml
-  title: ''
+  title: Green Check Verified Business Capability Map
   type: CapabilityMap
   url: capabilities/green-check-verified-capability-edges.yml
 - group: auth
@@ -310,6 +320,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/green-check-verified/terms/green-check-verified-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/green-check-verified-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/green-check-verified/privacy/green-check-verified-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/green-check-verified-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/green-check-verified/eligibility/green-check-verified-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/green-check-verified-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/green-check-verified/ai-preferences/green-check-verified-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/green-check-verified-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/green-check-verified/data-license/green-check-verified-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/green-check-verified-data-license.yml
 created: '2026-08-22'
 description: Green Check Verified (Green Check) is a New Haven, Connecticut specialty-banking compliance platform founded in 2017 that sits between financial institutions and the cannabis and other cash-intensive businesses they serve. Banks and credit unions use it to onboard cannabis-related businesses (CRBs), collect and review due-diligence documentation, validate that deposits trace to legally licensed sales, monitor licenses and negative news, and produce the BSA/AML oversight reporting examiners require. Its public developer product, Green Check Access, is a REST API suite that normalizes compliance, company and transactional data across more than twenty point-of-sale and seed-to-sale systems — Dutchie, Treez, Flowhub, Biotrack, Metrc, Cova, Canix, Greenbits and others — so service providers such as payroll companies, CRMs, lenders and fintechs can programmatically create and onboard CRBs and read their sales, products, inventory, customer and document data through one contract instead
   of one integration per POS.
@@ -419,18 +454,18 @@ modified: '2026-10-06'
 name: Green Check Verified
 nav: Providers
 network: true
-overview: 'Green Check Verified publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, CRB API, CRB Customers API, and 15 more. Tagged areas include Company, Cannabis, Compliance, Banking, and Financial Services.
+overview: 'Green Check Verified publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Authentication API, CRB API, CRB Customers API, and 15 more. Tagged areas include Company, Cannabis, Compliance, Banking, and Financial Services.
 
 
   The Green Check Verified catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Green Check Verified''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 29 more developer resources.'
+  Green Check Verified''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 34 more developer resources.'
 plans:
 - name: Green Check Verified Plans Pricing
   plan_count: 0
   slug: green-check-verified-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Green Check Verified Rate Limits
@@ -455,23 +490,40 @@ scopes:
   summary_line: 10 scopes · client_credentials
 score:
   band: developing
-  composite: 48.9
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 20.4
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 64.7
-    developer_ergonomics: 66.1
+    contract_quality: 70.4
+    developer_ergonomics: 64.5
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 48.9
+    operational_transparency: 11.9
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -487,9 +539,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

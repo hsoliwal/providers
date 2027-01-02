@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -68,28 +78,95 @@ apis:
   baseurl_source: spec
   description: The Cart API from Wix — 3 operation(s) for cart.
   name: Wix Cart API
+  phrasing_intents:
+  - id: createCart
+    intent: Create an empty cart
+    question: How do I start a new shopping cart for a visitor?
+  - id: getCart
+    intent: Get a cart's contents
+    question: What items are in a given cart?
+  - id: deleteCart
+    intent: Delete a cart
+    question: How do I clear a visitor's abandoned cart?
+  - id: updateCart
+    intent: Update a cart's items
+    question: How do I add or remove items from a cart?
+  phrasing_ops: 4
   slug: wix-cart-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Checkout API from Wix — 2 operation(s) for checkout.
   name: Wix Checkout API
+  phrasing_intents:
+  - id: createCheckout
+    intent: Create a checkout
+    question: How do I create a checkout for a customer's cart?
+  - id: getCheckout
+    intent: Get a checkout
+    question: What are the details of a checkout I created?
+  - id: updateCheckout
+    intent: Update a checkout
+    question: Can I change a checkout after it's created?
+  phrasing_ops: 3
   slug: wix-checkout-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Orders API from Wix — 3 operation(s) for orders.
   name: Wix Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order
+    question: How do I create a new order for a customer?
+  - id: getOrder
+    intent: Get an order
+    question: How do I look up one order by its ID?
+  - id: updateOrder
+    intent: Update an order
+    question: How do I change the status of an existing order?
+  - id: searchOrders
+    intent: Search orders
+    question: How do I find orders matching a filter?
+  phrasing_ops: 4
   slug: wix-orders-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Products API from Wix — 4 operation(s) for products.
   name: Wix Products API
+  phrasing_intents:
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my online store?
+  - id: queryProducts
+    intent: List products
+    question: Which products are in my store?
+  - id: searchProducts
+    intent: Search products
+    question: How do I search products in a store?
+  - id: getProduct
+    intent: Get a product
+    question: How do I look up one product by its ID?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change the price or description of an existing product?
+  phrasing_ops: 5
   slug: wix-products-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The OAuth API from Wix — 3 operation(s) for oauth.
   name: Wix O Auth API
+  phrasing_intents:
+  - id: requestAccessToken
+    intent: Request an OAuth access token
+    question: How does an app get an access token to call Wix APIs?
+  - id: refreshAccessToken
+    intent: Refresh an OAuth access token
+    question: How do I get a fresh access token once the old one expires?
+  - id: getTokenInfo
+    intent: Get information about the current access token
+    question: What scopes and expiry does my current access token have?
+  phrasing_ops: 3
   slug: wix-oauth-api
-artifact_total: 49
+artifact_total: 53
 asyncapis:
 - description: AsyncAPI specification for the documented Wix webhook surface. Wix delivers webhook events as signed JSON Web Tokens (JWTs) POSTed to subscriber URLs registered in the Wix Dev Center. The JWT body dec
   name: Wix Webhooks
@@ -116,7 +193,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wix/capabilities/wix-capability-edges.yml
-  title: ''
+  title: Wix Business Capability Map
   type: CapabilityMap
   url: capabilities/wix-capability-edges.yml
 - group: commercial
@@ -220,14 +297,22 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/wix
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.wix.com/marketplace
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/wix/wix-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wix/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/wix/booking-agent
 created: '2025-02-08'
 description: Wix is a cloud-based web development platform that allows users to create professional websites and online businesses. The Wix developer platform provides a comprehensive REST API, JavaScript SDK, and CLI for building custom apps, headless storefronts, and site extensions across eCommerce, CRM, bookings, blog, events, and more. Developers can customize Wix sites, build marketplace apps, and integrate Wix capabilities into any frontend.
 features:
@@ -260,6 +345,15 @@ graphqls:
   name: Wix GraphQL API
   slug: wix-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wix.png
+integrations:
+- description: Authorization framework for Wix App authentication and user consent.
+  name: OAuth 2.0
+- description: Official SDK support for React-based headless applications.
+  name: React
+- description: Starter templates for headless Wix commerce with Next.js.
+  name: Next.js
+- description: Event-driven notifications for order, contact, and site events.
+  name: Webhooks
 layout: provider
 mcp_servers:
 - description: ''
@@ -272,18 +366,18 @@ modified: '2026-10-06'
 name: Wix
 nav: Providers
 network: true
-overview: 'Wix publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Cart API, Checkout API, and 6 more. Tagged areas include CMS, E-Commerce, Headless, and Website Builder.
+overview: 'Wix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Webhooks, Cart API, Checkout API, and 6 more. Tagged areas include CMS, E-Commerce, Headless, and Website Builder.
 
 
   The Wix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wix''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, GitHub presence, tooling, and 19 more developer resources.'
+  Wix''s developer surface includes engineering blog, authentication, documentation, getting-started guide, signup flow, GitHub presence, tooling, and 21 more developer resources.'
 plans:
 - name: Wix Plans Pricing
   plan_count: 3
   slug: wix-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Wix Rate Limits
@@ -308,23 +402,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.6
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 15.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.79
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 37.4
-    discoverability: 51.7
-    operational_transparency: 21.1
-  previous_composite: 35.6
+    contract_quality: 54.4
+    developer_ergonomics: 36.5
+    discoverability: 58.3
+    operational_transparency: 21.4
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -338,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

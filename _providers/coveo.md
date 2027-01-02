@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 478
+- acting_count: 452
   human_in_the_loop: 13
   name: Coveo Agentic Access
   operation_count: 1009
   slug: coveo-agentic-access
-  summary_line: 1009 operations · 478 acting · 13 human-in-the-loop
+  summary_line: 1009 operations · 452 acting · 13 human-in-the-loop
 api_count: 31
 apis:
 - baseURL: https://platform.cloud.coveo.com
@@ -53,8 +63,8 @@ apis:
   description: The Activities API from Coveo — 7 operation(s) for activities.
   name: Coveo Activities API
   slug: coveo-activities-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Administration API - Version 15 API from Coveo — 2 operation(s) for administration api - version 15.
   name: Coveo Administration API - Version 15 API
   slug: coveo-administration-api-version-15-api
@@ -78,13 +88,14 @@ apis:
   description: The Analysis V3 API from Coveo — 2 operation(s) for analysis v3.
   name: Coveo Analysis V3 API
   slug: coveo-analysis-v3-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Analytics API - Version 14 API from Coveo — 7 operation(s) for analytics api - version 14.
   name: Coveo Analytics API - Version 14 API
   slug: coveo-analytics-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Analytics API - Version 15 API from Coveo — 9 operation(s) for analytics api - version 15.
   name: Coveo Analytics API - Version 15 API
   slug: coveo-analytics-api-version-15-api
@@ -100,6 +111,7 @@ apis:
   slug: coveo-api-keys-api
 - baseURL: https://platform.cloud.coveo.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Atlassian Connect App API from Coveo — 3 operation(s) for atlassian connect app.
   name: Coveo Atlassian Connect App API
   slug: coveo-atlassian-connect-app-api
@@ -173,8 +185,9 @@ apis:
   description: The CRGA For Cases API from Coveo — 1 operation(s) for crga for cases.
   name: Coveo CRGA For Cases API
   slug: coveo-crga-for-cases-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Data Health API - Version 15 API from Coveo — 9 operation(s) for data health api - version 15.
   name: Coveo Data Health API - Version 15 API
   slug: coveo-data-health-api-version-15-api
@@ -183,13 +196,14 @@ apis:
   description: The Diagnostic Logs API from Coveo — 2 operation(s) for diagnostic logs.
   name: Coveo Diagnostic Logs API
   slug: coveo-diagnostic-logs-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Dimensions API - Version 14 API from Coveo — 11 operation(s) for dimensions api - version 14.
   name: Coveo Dimensions API - Version 14 API
   slug: coveo-dimensions-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Dimensions API - Version 15 API from Coveo — 12 operation(s) for dimensions api - version 15.
   name: Coveo Dimensions API - Version 15 API
   slug: coveo-dimensions-api-version-15-api
@@ -203,13 +217,14 @@ apis:
   description: The [Coveo Cloud Event API](https://docs.coveo.com/en/o3r90189/) allows you to log all events from end-user interactions. The event protocol reference can be found [here](https://docs.coveo.com/en/n9d
   name: Coveo Event API
   slug: coveo-event-api-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Exports API - Version 14 API from Coveo — 7 operation(s) for exports api - version 14.
   name: Coveo Exports API - Version 14 API
   slug: coveo-exports-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Exports API - Version 15 API from Coveo — 14 operation(s) for exports api - version 15.
   name: Coveo Exports API - Version 15 API
   slug: coveo-exports-api-version-15-api
@@ -223,8 +238,8 @@ apis:
   description: The Facet Field Configurations API from Coveo — 3 operation(s) for facet field configurations.
   name: Coveo Facet Field Configurations API
   slug: coveo-facet-field-configurations-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Retrieve indexing pipeline log filters
   name: Coveo Facets API
   slug: coveo-facets-api
@@ -233,18 +248,19 @@ apis:
   description: The Fields API from Coveo — 9 operation(s) for fields.
   name: Coveo Fields API
   slug: coveo-fields-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Create a file container
   name: Coveo File Container API
   slug: coveo-file-container-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Filters API - Version 14 API from Coveo — 7 operation(s) for filters api - version 14.
   name: Coveo Filters API - Version 14 API
   slug: coveo-filters-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Filters API - Version 15 API from Coveo — 8 operation(s) for filters api - version 15.
   name: Coveo Filters API - Version 15 API
   slug: coveo-filters-api-version-15-api
@@ -268,8 +284,9 @@ apis:
   description: The Groups API from Coveo — 3 operation(s) for groups.
   name: Coveo Groups API
   slug: coveo-groups-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Groups API - Version 15 API from Coveo — 6 operation(s) for groups api - version 15.
   name: Coveo Groups API - Version 15 API
   slug: coveo-groups-api-version-15-api
@@ -313,8 +330,8 @@ apis:
   description: The IPX loader API from Coveo — 1 operation(s) for ipx loader.
   name: Coveo IPX loader API
   slug: coveo-ipx-loader-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Manage items in a Push source
   name: Coveo Item API
   slug: coveo-item-api
@@ -353,8 +370,8 @@ apis:
   description: The Listings API from Coveo — 1 operation(s) for listings.
   name: Coveo Listings API
   slug: coveo-listings-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Retrieve indexing pipeline logs
   name: Coveo Logs API
   slug: coveo-logs-api
@@ -378,13 +395,13 @@ apis:
   description: The Metadata API from Coveo — 2 operation(s) for metadata.
   name: Coveo Metadata API
   slug: coveo-metadata-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Metrics API - Version 14 API from Coveo — 4 operation(s) for metrics api - version 14.
   name: Coveo Metrics API - Version 14 API
   slug: coveo-metrics-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Metrics API - Version 15 API from Coveo — 4 operation(s) for metrics api - version 15.
   name: Coveo Metrics API - Version 15 API
   slug: coveo-metrics-api-version-15-api
@@ -513,8 +530,8 @@ apis:
   description: The Raw Metrics API from Coveo — 4 operation(s) for raw metrics.
   name: Coveo Raw Metrics API
   slug: coveo-raw-metrics-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Reader Account API - Version 15 API from Coveo — 9 operation(s) for reader account api - version 15.
   name: Coveo Reader Account API - Version 15 API
   slug: coveo-reader-account-api-version-15-api
@@ -538,13 +555,13 @@ apis:
   description: The Relevance Generative Answering Configuration API from Coveo — 1 operation(s) for relevance generative answering configuration.
   name: Coveo Relevance Generative Answering Configuration API
   slug: coveo-relevance-generative-answering-configuration-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Reports API - Version 14 API from Coveo — 5 operation(s) for reports api - version 14.
   name: Coveo Reports API - Version 14 API
   slug: coveo-reports-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Reports API - Version 15 API from Coveo — 8 operation(s) for reports api - version 15.
   name: Coveo Reports API - Version 15 API
   slug: coveo-reports-api-version-15-api
@@ -633,8 +650,8 @@ apis:
   description: The Search V3 API from Coveo — 14 operation(s) for search v3.
   name: Coveo Search V3 API
   slug: coveo-search-v3-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Secure Data Sharing API - Version 15 API from Coveo — 2 operation(s) for secure data sharing api - version 15.
   name: Coveo Secure Data Sharing API - Version 15 API
   slug: coveo-secure-data-sharing-api-version-15-api
@@ -643,8 +660,8 @@ apis:
   description: The Security Cache API from Coveo — 18 operation(s) for security cache.
   name: Coveo Security Cache API
   slug: coveo-security-cache-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Manage security identities in a security identity provider
   name: Coveo Security Identity API
   slug: coveo-security-identity-api
@@ -698,8 +715,8 @@ apis:
   description: The Source Item Types API from Coveo — 1 operation(s) for source item types.
   name: Coveo Source Item Types API
   slug: coveo-source-item-types-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Update the status of a Push source
   name: Coveo Source Status API
   slug: coveo-source-status-api
@@ -723,18 +740,18 @@ apis:
   description: The Statements V2 API from Coveo — 10 operation(s) for statements v2.
   name: Coveo Statements V2 API
   slug: coveo-statements-v2-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Statistics API - Version 14 API from Coveo — 7 operation(s) for statistics api - version 14.
   name: Coveo Statistics API - Version 14 API
   slug: coveo-statistics-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Statistics API - Version 15 API from Coveo — 10 operation(s) for statistics api - version 15.
   name: Coveo Statistics API - Version 15 API
   slug: coveo-statistics-api-version-15-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://api.cloud.coveo.com/push/v1
+  baseurl_source: contract
   description: Manage streams
   name: Coveo Stream API
   slug: coveo-stream-api
@@ -773,8 +790,8 @@ apis:
   description: Validate usage analytics events from the [Coveo Usage Analytics Write API](https://docs.coveo.com/en/1373)
   name: Coveo Usage Analytics Event Validation API
   slug: coveo-usage-analytics-event-validation-api-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The User Statistics API - Version 15 API from Coveo — 2 operation(s) for user statistics api - version 15.
   name: Coveo User Statistics API - Version 15 API
   slug: coveo-user-statistics-api-version-15-api
@@ -783,13 +800,13 @@ apis:
   description: The Users API from Coveo — 2 operation(s) for users.
   name: Coveo Users API
   slug: coveo-users-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Users API - Version 14 API from Coveo — 5 operation(s) for users api - version 14.
   name: Coveo Users API - Version 14 API
   slug: coveo-users-api-version-14-api
-- baseURL: https://platform.cloud.coveo.com
-  baseurl_source: declared
+- baseURL: https://analytics.cloud.coveo.com/rest/ua
+  baseurl_source: contract
   description: The Users API - Version 15 API from Coveo — 5 operation(s) for users api - version 15.
   name: Coveo Users API - Version 15 API
   slug: coveo-users-api-version-15-api
@@ -1731,7 +1748,7 @@ common:
   url: https://www.coveo.com/en/pricing
 - group: other
   href: https://artifacts.apis.io/coveo/capabilities/coveo-capability-edges.yml
-  title: ''
+  title: Coveo Business Capability Map
   type: CapabilityMap
   url: capabilities/coveo-capability-edges.yml
 - group: build
@@ -1799,98 +1816,107 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/coveo
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.coveo.com/en/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://www.coveo.com/blog/conversational-analytics/
 - group: build
-  title: ''
+  title: platform-client (JavaScript)
   type: SDKs
   url: https://github.com/coveo/platform-client
 - group: build
-  title: ''
+  title: push-api-client (JavaScript)
   type: SDKs
   url: https://github.com/coveo/push-api-client.js
 - group: build
-  title: ''
+  title: push-api-client (Java)
   type: SDKs
   url: https://github.com/coveo/push-api-client.java
 - group: build
-  title: ''
+  title: push-api-client (Python)
   type: SDKs
   url: https://github.com/coveo/push-api-client.py
 - group: build
-  title: ''
+  title: coveo.analytics.js
   type: SDKs
   url: https://github.com/coveo/coveo.analytics.js
 - group: build
-  title: ''
+  title: Coveo CLI
   type: CLI
   url: https://github.com/coveo/cli
 - group: build
-  title: ''
+  title: Coveo Atomic / Headless (ui-kit)
   type: Tools
   url: https://github.com/coveo/ui-kit
 - group: build
-  title: ''
+  title: Coveo Search UI Framework
   type: Tools
   url: https://github.com/coveo/search-ui
 - group: build
-  title: ''
+  title: Plasma (React components)
   type: Tools
   url: https://github.com/coveo/plasma
 - group: build
-  title: ''
+  title: Coveo SAP Commerce Connector
   type: Tools
   url: https://github.com/coveo/coveo-sap-commerce-connector
 - group: company
-  title: ''
+  title: source.coveo.com
   type: DeveloperBlog
   url: https://source.coveo.com/
 - group: commercial
   href: https://artifacts.apis.io/coveo/plans/coveo-plans-pricing.yml
-  title: ''
+  title: Plans Pricing
   type: Plans
   url: plans/coveo-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/coveo/rate-limits/coveo-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/coveo-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/coveo/finops/coveo-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/coveo-finops.yml
 - group: design
   href: https://artifacts.apis.io/coveo/rules/coveo-spectral-rules.yml
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: rules/coveo-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/coveo/vocabulary/coveo-vocabulary.yaml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/coveo-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-analytics-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-analytics-context.jsonld
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-commerce-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-commerce-context.jsonld
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-context.jsonld
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.coveo.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/coveo/terms/coveo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coveo-terms-of-service.yml
 created: '2025-02-08'
 description: Coveo is a cloud-based AI-relevance platform that delivers personalized search, recommendations, and discovery experiences across digital workplaces, customer service portals, websites, and commerce storefronts. The Coveo platform exposes a family of REST APIs covering search, content indexing (Push and Stream), usage analytics, machine learning, commerce, and platform administration.
 examples:
@@ -2044,18 +2070,18 @@ modified: '2026-10-06'
 name: Coveo
 nav: Providers
 network: true
-overview: 'Coveo publishes 152 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Administration API - Version 15 API, Advanced Model Configurations API, and 149 more. Tagged areas include Artificial Intelligence, Analytics, Catalog, Commerce, and Customers.
+overview: 'Coveo publishes 31 API contracts, indexed on the [APIs.io](https://apis.io/) network as 152 APIs, including Activities API, Administration API - Version 15 API, Advanced Model Configurations API, and 149 more. Tagged areas include Artificial Intelligence, Analytics, Catalog, Commerce, and Customers.
 
 
   The Coveo catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Coveo''s developer surface includes engineering blog, pricing, authentication, documentation, GitHub presence, support, CLI, and 33 more developer resources.'
+  Coveo''s developer surface includes engineering blog, pricing, authentication, documentation, GitHub presence, support, CLI, and 35 more developer resources.'
 plans:
 - name: Coveo Plans Pricing
   plan_count: 0
   slug: coveo-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Coveo Rate Limits
@@ -2091,22 +2117,39 @@ scopes:
   summary_line: 1 scope · authorizationCode/implicit
 score:
   band: developing
-  composite: 51.0
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.14
+      facet: regulatory
+      mean: 15.1
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 46.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.4
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 63.9
-    developer_ergonomics: 53.6
+    contract_quality: 70.2
+    developer_ergonomics: 54.7
     discoverability: 76.7
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2114,7 +2157,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     contracts:
@@ -2127,9 +2176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

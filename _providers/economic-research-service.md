@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Access ERS data products in machine-readable formats for analysis or integration into your own applications. Delivered via api.data.gov as REST endpoints. Requires an api.data.gov key.
@@ -177,6 +187,11 @@ common:
   title: ''
   type: FinOps
   url: finops/economic-research-service-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/economic-research-service/terms/economic-research-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/economic-research-service-terms-of-service.yml
 created: '2024-12-25'
 description: The Economic Research Service (ERS) is a division of the United States Department of Agriculture (USDA) that conducts economic research and analysis related to agriculture, food, and rural development. ERS provides policymakers, stakeholders, and the public with valuable information and data to help inform decision-making and policy development.
 finops:
@@ -196,7 +211,7 @@ network: true
 overview: 'Economic Research Service is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agriculture, Economics, Federal Government, Research, and Open Data.
 
 
-  Economic Research Service''s developer surface includes documentation, engineering blog, support, authentication, changelog, sandbox, and 21 more developer resources.'
+  Economic Research Service''s developer surface includes documentation, engineering blog, support, authentication, changelog, sandbox, and 22 more developer resources.'
 plans:
 - name: Economic Research Service Plans Pricing
   plan_count: 0
@@ -208,28 +223,39 @@ rate_limits:
   slug: economic-research-service-rate-limits
 score:
   band: developing
-  composite: 41.0
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 13.3
+      score: 22.0
+      weight: 0.15
+    base: 38.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 52.4
-    discoverability: 73.2
-    operational_transparency: 50.0
+    contract_quality: 28.6
+    developer_ergonomics: 51.2
+    discoverability: 66.1
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.0
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,9 +264,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

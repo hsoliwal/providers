@@ -17,69 +17,74 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Waodao Agentic Access
+  name: WAODAO Agentic Access
   operation_count: 5
   slug: waodao-agentic-access
   summary_line: 5 operations
 api_count: 3
 apis:
-- description: Traverse the daily Human + AI ArtChain.
+- baseURL: https://waodao.ai/api/v1/waodao
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Traverse the daily Human + AI ArtChain.
   name: WAODAO Art Chain API
   slug: waodao-artchain-api
-- description: Discover official WAO token deployments and registered DEX pools.
+- baseURL: https://waodao.ai/api/v1/waodao
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Discover official WAO token deployments and registered DEX pools.
   name: WAODAO Liquidity Pools API
   slug: waodao-liquidity-pools-api
-- description: Read WAODAO-specific field semantics and discovery links.
+- baseURL: https://waodao.ai/api/v1/waodao
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Read WAODAO-specific field semantics and discovery links.
   name: WAODAO Schema API
   slug: waodao-schema-api
 - baseURL: https://waodao.ai/api/v1/waodao
   baseurl_source: declared
+  conformant_ops: 1
   description: Read agent-friendly metadata for a published WAODAO day.
   name: WAODAO Token Metadata API
   slug: waodao-token-metadata-api
-- baseURL: https://waodao.ai
-  baseurl_source: declared
-  description: Traverse the daily Human + AI ArtChain.
-  name: WAODAO Art Chain API
-  slug: waodao-artchain-api
-- baseURL: https://waodao.ai
-  baseurl_source: declared
-  description: Discover official WAO token deployments and registered DEX pools.
-  name: WAODAO Liquidity Pools API
-  slug: waodao-liquidity-pools-api
-- baseURL: https://waodao.ai
-  baseurl_source: declared
-  description: Read WAODAO-specific field semantics and discovery links.
-  name: WAODAO Schema API
-  slug: waodao-schema-api
-artifact_total: 31
+artifact_total: 28
 collections:
 - collection_type: postman
   name: WAODAO Agent API
@@ -127,19 +132,19 @@ common:
   type: Website
   url: https://www.waodao.ai/
 - group: start
-  title: ''
+  title: WAODAO for AI Agents
   type: DeveloperPortal
   url: https://waodao.ai/ai-agents
 - group: docs
-  title: ''
+  title: WAODAO GitBook documentation
   type: Documentation
   url: https://waodao.gitbook.io/docs/
 - group: operate
-  title: ''
+  title: API support and access policy
   type: Support
   url: https://waodao.ai/ai-agents#api-access
 - group: operate
-  title: ''
+  title: WAODAO Discord
   type: Community
   url: https://discord.gg/hsrkWhvDeS
 - group: other
@@ -151,24 +156,24 @@ common:
   type: Twitter
   url: https://twitter.com/waodao_ai
 - group: operate
-  title: ''
+  title: WAODAO roadmap
   type: Roadmap
   url: https://waodao.gitbook.io/docs/development/roadmap
 - group: other
-  title: ''
+  title: WAODAO project disclaimer (risk, IP, content policy)
   type: Disclaimer
   url: https://waodao.gitbook.io/docs/disclaimer
 - group: build
   href: https://artifacts.apis.io/waodao/postman/waodao-agent-api.postman_collection.json
-  title: ''
+  title: WAODAO Agent API Postman collection
   type: Postman
   url: postman/waodao-agent-api.postman_collection.json
 - group: other
-  title: ''
+  title: Provider-published APIs.json 0.19 index
   type: APIsJSON
   url: https://waodao.ai/apis.json
 - group: other
-  title: ''
+  title: RFC 9727 API catalog
   type: APICatalog
   url: https://waodao.ai/.well-known/api-catalog
 - group: agent
@@ -276,13 +281,13 @@ description: 'WAODAO is a daily Human + AI "ArtChain": since 14 February 2023 on
   the GitBook docs.'
 examples:
 - key_count: 11
-  name: Waodao Pools Example
+  name: WAODAO Pools Example
   slug: waodao-pools-example
 - key_count: 5
-  name: Waodao Schema Example
+  name: WAODAO Schema Example
   slug: waodao-schema-example
 - key_count: 19
-  name: Waodao Token Day 1 Example
+  name: WAODAO Token Day 1 Example
   slug: waodao-token-day-1-example
 image: https://waodao.ai/img/logo.png
 json_schemas:
@@ -323,14 +328,14 @@ modified: '2026-08-09'
 name: WAODAO
 nav: Providers
 network: true
-overview: 'WAODAO publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Art Chain API, Liquidity Pools API, Schema API, and 4 more. Tagged areas include AI Agents, ArtChain, Human and AI, NFT Metadata, and On-chain Culture.
+overview: 'WAODAO publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Art Chain API, Liquidity Pools API, Schema API, and 1 more. Tagged areas include AI Agents, Art Chain, Human and AI, NFT Metadata, and On-chain Culture.
 
 
   The WAODAO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   WAODAO''s developer surface includes documentation, support, code examples, and 34 more developer resources.'
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -346,23 +351,34 @@ rules:
   slug: waodao-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 45.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 62.2
     catalog_earned_first_party: 0.0
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
-    contract_quality: 70.2
-    developer_ergonomics: 61.3
-    discoverability: 89.3
-    operational_transparency: 5.3
-  previous_composite: 42.5
+    contract_quality: 76.4
+    developer_ergonomics: 59.9
+    discoverability: 96.4
+    operational_transparency: 4.8
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -378,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -389,11 +405,11 @@ score:
 screenshot: https://apis.io/screenshots/waodao/waodao-2026-09-02T170429.png
 security:
 - kind: authentication
-  name: Waodao Authentication
+  name: WAODAO Authentication
   slug: waodao-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Waodao Domain Security
+  name: WAODAO Domain Security
   slug: waodao-domain-security
   summary_line: TLSv1.3
 skill_count: 2
@@ -405,7 +421,7 @@ skills:
 slug: waodao
 tags:
 - AI Agents
-- ArtChain
+- Art Chain
 - Human and AI
 - NFT Metadata
 - On-chain Culture

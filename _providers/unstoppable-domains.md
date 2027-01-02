@@ -16,138 +16,149 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 73
-  human_in_the_loop: 5
+  human_in_the_loop: 3
   name: Unstoppable Domains Agentic Access
   operation_count: 136
   slug: unstoppable-domains-agentic-access
-  summary_line: 136 operations · 73 acting · 5 human-in-the-loop
+  summary_line: 136 operations · 73 acting · 3 human-in-the-loop
 api_count: 4
 apis:
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Manage your account details
   name: Unstoppable Domains Account API
   slug: unstoppable-domains-account-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Generate, manage, and remove AI-powered landing pages for domains (requires authentication)
   name: Unstoppable Domains AI Lander API
   slug: unstoppable-domains-ai-lander-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Create and manage domain backorders, and browse expired or pending-delete domains.
   name: Unstoppable Domains Backorders API
   slug: unstoppable-domains-backorders-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Shopping cart management, payment methods, and checkout (requires authentication)
   name: Unstoppable Domains Cart API
   slug: unstoppable-domains-cart-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Create and manage ICANN-required contacts for domain registration. Contacts represent individuals or organizations associated with domain roles (owner, admin, tech, billing). New contacts are automati
   name: Unstoppable Domains Contacts API
   slug: unstoppable-domains-contacts-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Manage DNS records, nameservers, and hosting configurations for owned domains (requires authentication)
   name: Unstoppable Domains DNS Management API
   slug: unstoppable-domains-dns-management-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Create, read, update and delete DNS records for your domains. Also includes DNS metadata, nameserver management, and DNSSEC configuration.
   name: Unstoppable Domains Dns Records API
   slug: unstoppable-domains-dns-records-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: View and update the ICANN-required contacts (owner, admin, tech, billing) assigned to a specific domain.
   name: Unstoppable Domains Domain Contacts API
   slug: unstoppable-domains-domain-contacts-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: View and manage domain flags that control behavior and security settings such as DNS resolution, transfer locks, WHOIS privacy, and more.
   name: Unstoppable Domains Domain Flags API
   slug: unstoppable-domains-domain-flags-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Comprehensive domain updates — modify nameservers, DNSSEC, contacts, flags, and DNS records in a single request.
   name: Unstoppable Domains Domain Management API
   slug: unstoppable-domains-domain-management-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Domain details/availability lookups and registration.
   name: Unstoppable Domains Domain Registration API
   slug: unstoppable-domains-domain-registration-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Search for domain availability and retrieve details for one or more domains. Use the `$expand` parameter to include registration details and flags in the response.
   name: Unstoppable Domains Domain Search API
   slug: unstoppable-domains-domain-search-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Check transfer eligibility and retrieve authorization codes for transferring domains to another registrar.
   name: Unstoppable Domains Domain Transfers API
   slug: unstoppable-domains-domain-transfers-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Manage your custody domains.
   name: Unstoppable Domains API
   slug: unstoppable-domains-domains-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: 'Manage domains that are owned in external, self-custody wallets. The key difference between Custody and Self-Custody operations is that all Self-Custody operations require a signature from the domain '
   name: Unstoppable Domains External Domains API
   slug: unstoppable-domains-external-domains-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: 'Manage self-custody wallets to allow for management of self-custody domains. ## Verifying Self-Custody Wallets Before you can initiate self-custody operations, you must first [verify the self-custody '
   name: Unstoppable Domains External Wallets API
   slug: unstoppable-domains-external-wallets-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Configure how your domains serve content on the web. Hosting configurations control what happens when someone visits your domain — whether it redirects to another URL or proxies content from another s
   name: Unstoppable Domains Hosting API
   slug: unstoppable-domains-hosting-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Domain conversations and messaging between buyers and sellers (requires authentication)
   name: Unstoppable Domains Leads API
   slug: unstoppable-domains-leads-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Browse and search the Unstoppable Domains secondary marketplace. Retrieve paginated listings of domains available for purchase from existing owners, with filtering by TLD and sorting options.
   name: Unstoppable Domains Marketplace API
   slug: unstoppable-domains-marketplace-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: All asynchronous processes handled by the API are represented as Operations. This includes registering a domain, updating a domain's records, changing a domain's owner, returning a domain and more.
   name: Unstoppable Domains Operations API
   slug: unstoppable-domains-operations-api
@@ -156,18 +167,18 @@ apis:
   description: The Owner API from Unstoppable Domains — 1 operation(s) for owner.
   name: Unstoppable Domains Owner API
   slug: unstoppable-domains-owner-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Search for owned domains
   name: Unstoppable Domains Owners API
   slug: unstoppable-domains-owners-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Manage owned domains (requires authentication)
   name: Unstoppable Domains Portfolio API
   slug: unstoppable-domains-portfolio-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Retrieve pricing information for domain registration, renewal, transfer, and restoration by domain name or TLD.
   name: Unstoppable Domains Pricing API
   slug: unstoppable-domains-pricing-api
@@ -181,38 +192,39 @@ apis:
   description: The Rpc Proxy API from Unstoppable Domains — 2 operation(s) for rpc proxy.
   name: Unstoppable Domains Rpc Proxy API
   slug: unstoppable-domains-rpc-proxy-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Search for owned entities
   name: Unstoppable Domains Search API
   slug: unstoppable-domains-search-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com
+  baseurl_source: contract
   description: Generate authenticated browser URLs for account and checkout flows that require web handoff.
   name: Unstoppable Domains Session API
   slug: unstoppable-domains-session-api
 - baseURL: https://api.unstoppabledomains.com/resolve
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from Unstoppable Domains — 2 operation(s) for status.
   name: Unstoppable Domains Status API
   slug: unstoppable-domains-status-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Suggestions for finding available domains
   name: Unstoppable Domains Suggestions API
   slug: unstoppable-domains-suggestions-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Browse available top-level domains (TLDs), their details, and DNS security configuration.
   name: Unstoppable Domains Tlds API
   slug: unstoppable-domains-tlds-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: Manage custody wallets used for storing and managing domains without any signature collection. These wallets provide the most streamlined way to interact with domains since the initial management requ
   name: Unstoppable Domains Wallets API
   slug: unstoppable-domains-wallets-api
-- baseURL: https://api.unstoppabledomains.com/resolve
-  baseurl_source: declared
+- baseURL: https://api.unstoppabledomains.com/partner/v3
+  baseurl_source: contract
   description: 'Manage webhooks used for asynchronous updates to your server. You can follow our getting started guide here: [Webhooks in the Partner API](https://docs.unstoppabledomains.com/domain-distribution-and-m'
   name: Unstoppable Domains Webhooks API
   slug: unstoppable-domains-webhooks-api
@@ -320,7 +332,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/unstoppable-domains/capabilities/unstoppable-domains-capability-edges.yml
-  title: ''
+  title: Unstoppable Domains Business Capability Map
   type: CapabilityMap
   url: capabilities/unstoppable-domains-capability-edges.yml
 - group: agent
@@ -402,6 +414,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/unstoppable-domains
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/unstoppabledomains/skills
 created: '2026-06-14'
 description: Web3 domain name service providing REST APIs for resolving crypto domain names, managing NFT domains, reverse lookups, cross-chain address resolution, domain registration, and DNS management across 150+ TLDs on multiple blockchains.
 finops:
@@ -418,18 +434,18 @@ modified: '2026-09-16'
 name: Unstoppable Domains
 nav: Providers
 network: true
-overview: 'Unstoppable Domains publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI Lander API, Backorders API, and 30 more. Tagged areas include Web3, Blockchain, Domain Names, NFT Domains, and Cryptocurrency.
+overview: 'Unstoppable Domains publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Account API, AI Lander API, Backorders API, and 30 more. Tagged areas include Web3, Blockchain, Domain Names, NFT Domains, and Cryptocurrency.
 
 
   The Unstoppable Domains catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unstoppable Domains'' developer surface includes authentication, documentation, API reference, sandbox, pricing, engineering blog, and 13 more developer resources.'
+  Unstoppable Domains'' developer surface includes authentication, documentation, API reference, sandbox, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: Unstoppable Domains Plans Pricing
   plan_count: 4
   slug: unstoppable-domains-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 2
   name: Unstoppable Domains Rate Limits
@@ -449,7 +465,24 @@ rules:
   slug: unstoppable-domains-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 15.1
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.99
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.5
@@ -457,15 +490,21 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 54.0
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 35.8
+    contract_quality: 59.7
+    developer_ergonomics: 36.5
+    discoverability: 78.6
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -478,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

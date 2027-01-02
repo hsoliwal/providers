@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Server-side API for sending advertiser conversion events (Purchase, AddToCart, Lead, ViewContent, etc.) to Teads for measurement and optimization, using a Conversion API Token generated in Teads Ad Ma
@@ -202,6 +212,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.teads.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/teads/terms/teads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teads/privacy/teads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teads-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teads/compliance/teads-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/teads-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/teads/eligibility/teads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/teads/ai-preferences/teads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/teads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/teads/data-license/teads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teads-data-license.yml
 created: '2026-07-17'
 description: Teads is an omnichannel advertising technology platform (combined with Outbrain since 2024) that helps brands reach audiences across video, display, CTV, and conversational surfaces on 10,000+ premium publisher properties in 50+ markets. For developers and advertisers Teads exposes a server-side Conversions API for privacy-safe conversion event delivery, an In-Chat Recommendations API (V2.0) for injecting contextual ad recommendations into chatbots and LLM experiences, and first-party mobile ad SDKs for iOS, Android, React Native, and Flutter used to build premium outstream inventory inside apps. This profile catalogs those developer-facing surfaces for API discovery.
 finops:
@@ -221,35 +261,46 @@ network: true
 overview: 'Teads is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Video Advertising, and Conversions API.
 
 
-  Teads'' developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
+  Teads'' developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
 plans:
 - name: Teads Plans Pricing
   plan_count: 0
   slug: teads-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Teads Rate Limits
   slug: teads-rate-limits
 score:
   band: developing
-  composite: 39.9
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 17.9
+      score: 36.7
+      weight: 0.15
+    base: 40.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 39.9
+    operational_transparency: 35.7
+  previous_composite: 42.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,9 +315,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

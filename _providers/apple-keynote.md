@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -76,7 +86,7 @@ apis:
   description: Presentation themes and templates
   name: Apple Keynote Themes API
   slug: apple-keynote-themes-api
-artifact_total: 47
+artifact_total: 54
 collections:
 - collection_type: open
   name: Apple Keynote iCloud Export API
@@ -172,6 +182,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apple-keynote-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.apple.com/apps/
 created: '2024-01-01'
 description: Apple Keynote is a presentation software application developed by Apple Inc. as part of the iWork productivity suite, available on macOS, iOS, iPadOS, and the web via iCloud. It enables creating visually rich presentations with animations, transitions, charts, and real-time collaboration. Keynote supports automation via AppleScript, JavaScript for Automation (JXA), and Apple Shortcuts, and provides iCloud-based access for cross-device sync and sharing.
 examples:
@@ -215,6 +229,21 @@ finops:
   slug: apple-keynote-finops
   template: false
 image: https://www.apple.com/v/keynote/o/images/overview/keynote_icon__e6u8i7ju7e2e_large.jpg
+integrations:
+- description: Automatic sync and storage of presentations across Apple devices
+  name: iCloud Drive
+- description: Import live chart data from Numbers spreadsheets
+  name: Apple Numbers
+- description: Cross-link documents and share content between Pages and Keynote
+  name: Apple Pages
+- description: Import and export PPTX files for cross-platform compatibility
+  name: Microsoft PowerPoint
+- description: Present directly from Keynote in Zoom video calls
+  name: Zoom
+- description: Automate presentation creation and export workflows on iOS and macOS
+  name: Apple Shortcuts
+- description: Index and search Keynote presentation content via macOS Spotlight
+  name: Spotlight
 json_schemas:
 - name: ExportRequest
   property_count: 3
@@ -251,13 +280,13 @@ modified: '2026-05-19'
 name: Apple Keynote
 nav: Providers
 network: true
-overview: 'Apple Keynote is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Export API, Presentations API, Slides API, and 4 more. Tagged areas include Apple, Design, iWork, Presentations, and Productivity.
+overview: 'Apple Keynote is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Export API, Presentations API, Slides API, and 4 more. Tagged areas include Apple, Design, I Work, Presentations, and Productivity.
 
 
   The Apple Keynote catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apple Keynote''s developer surface includes developer portal, documentation, support, Stack Overflow tag, YouTube channel, and 13 more developer resources.'
+  Apple Keynote''s developer surface includes developer portal, documentation, support, Stack Overflow tag, YouTube channel, and 14 more developer resources.'
 plans:
 - name: Apple Keynote Plans Pricing
   plan_count: 7
@@ -293,23 +322,40 @@ rules:
   slug: apple-keynote-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.2
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 29.3
-    developer_ergonomics: 32.1
-    discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 32.9
+    contract_quality: 33.5
+    developer_ergonomics: 31.4
+    discoverability: 62.5
+    operational_transparency: 16.7
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -343,7 +389,7 @@ slug: apple-keynote
 tags:
 - Apple
 - Design
-- iWork
+- I Work
 - Presentations
 - Productivity
 - Slides

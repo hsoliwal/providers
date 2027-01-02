@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Enables incorporation partners and law firms to programmatically onboard new companies onto the Carta platform, streamlining the company formation and cap table initialisation workflow.
@@ -69,6 +79,11 @@ apis:
   slug: carta-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/carta/capabilities/carta-capability-edges.yml
+  title: Carta Business Capability Map
+  type: CapabilityMap
+  url: capabilities/carta-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/carta/skills/_index.yml
   title: ''
@@ -256,6 +271,40 @@ common:
   title: ''
   type: FinOps
   url: finops/carta-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/carta/terms/carta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carta/privacy/carta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carta/compliance/carta-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/carta-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/carta/eligibility/carta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carta/ai-preferences/carta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carta/data-license/carta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carta-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/carta/plugins
 created: '2026-06-13'
 description: Carta is an equity management platform offering a REST API for cap table management, 409A valuations, fund administration, employee equity plans, and investor portfolio management. Carta's Developer Platform exposes four API suites — Launch, Investor, Issuer, and Portfolio — authenticated via OAuth 2.0 (Authorization Code and Client Credentials flows). Partner access is invite-only and requires SOC 2 Type 2 certification; Carta customers may request access to their own data on demand. A mock API environment at mock-api.carta.com is provided for sandbox development.
 finops:
@@ -306,12 +355,12 @@ overview: 'Carta is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The Carta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carta''s developer surface includes sandbox, authentication, API reference, getting-started guide, support, documentation, engineering blog, and 34 more developer resources.'
+  Carta''s developer surface includes sandbox, authentication, API reference, getting-started guide, support, documentation, engineering blog, and 42 more developer resources.'
 plans:
 - name: Carta Plans Pricing
   plan_count: 3
   slug: carta-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Carta Rate Limits
@@ -331,23 +380,34 @@ rules:
   slug: carta-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 49.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 23.7
-    developer_ergonomics: 39.9
-    discoverability: 81.7
-    operational_transparency: 47.4
-  previous_composite: 49.2
+    contract_quality: 27.2
+    developer_ergonomics: 55.2
+    discoverability: 93.3
+    operational_transparency: 47.6
+  previous_composite: 51.0
   provenance:
     conformance: derived
     contracts:
@@ -362,13 +422,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/carta/carta-2026-06-20T174019.png
 security:
 - kind: authentication

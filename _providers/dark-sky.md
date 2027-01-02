@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -165,7 +175,7 @@ modified: '2026-06-13'
 name: Dark Sky
 nav: Providers
 network: true
-overview: 'Dark Sky publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Forecast API and Time Machine API. Tagged areas include Weather, Forecast, Hyperlocal, Precipitation, and Machine Learning.
+overview: 'Dark Sky publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Forecast API and Time Machine API. Tagged areas include Weather, Forecast, Hyperlocal, Precipitation, and Machine Learning.
 
 
   The Dark Sky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -176,7 +186,7 @@ plans:
 - name: Dark Sky Plans Pricing
   plan_count: 2
   slug: dark-sky-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Dark Sky Rate Limits
@@ -225,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

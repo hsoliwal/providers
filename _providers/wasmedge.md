@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: The WasmEdge C API provides a low-level interface for embedding the WasmEdge runtime into C/C++ host applications. It exposes the full WasmEdge runtime capabilities including module instantiation, fun
@@ -93,7 +103,7 @@ common:
   type: ContributionGuide
   url: https://github.com/WasmEdge/WasmEdge/blob/master/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/WasmEdge/WasmEdge/blob/master/LICENSE
 - group: auth
@@ -162,19 +172,29 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/wasmedge-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/wasmedge/terms/wasmedge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wasmedge-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/wasmedge/data-license/wasmedge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wasmedge-data-license.yml
 created: '2026-03-26'
 description: WasmEdge is a lightweight, high-performance, and extensible WebAssembly runtime for cloud native, edge, and decentralized applications. It powers serverless apps, embedded functions, microservices, smart contracts, and IoT devices. WasmEdge is a CNCF sandbox project providing an LLVM-based AoT compiler for maximum performance, and supporting WASI extensions for non-blocking networking, database access, and AI inference via TensorFlow, PyTorch, and OpenVINO.
 examples:
 - key_count: 3
-  name: Wasmedge Cli Example
+  name: WasmEdge Cli Example
   slug: wasmedge-cli-example
 - key_count: 4
-  name: Wasmedge Rust Sdk Example
+  name: WasmEdge Rust Sdk Example
   slug: wasmedge-rust-sdk-example
 finops:
 - has_sources: false
   method: generated
-  name: Wasmedge Finops
+  name: WasmEdge Finops
   primary_unit: request
   service_category: API
   slug: wasmedge-finops
@@ -185,7 +205,7 @@ json_schemas:
   property_count: 4
   slug: wasmedge-config
 json_structures:
-- name: Wasmedge Config Structure
+- name: WasmEdge Config Structure
   property_count: 0
   slug: wasmedge-config-structure
 jsonld:
@@ -204,15 +224,15 @@ overview: 'WasmEdge is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The WasmEdge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WasmEdge''s developer surface includes documentation, getting-started guide, engineering blog, and 21 more developer resources.'
+  WasmEdge''s developer surface includes documentation, getting-started guide, engineering blog, and 23 more developer resources.'
 plans:
-- name: Wasmedge Plans Pricing
+- name: WasmEdge Plans Pricing
   plan_count: 3
   slug: wasmedge-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Wasmedge Rate Limits
+  name: WasmEdge Rate Limits
   slug: wasmedge-rate-limits
 rules:
 - authorship: generated
@@ -228,9 +248,25 @@ rules:
   slug: wasmedge-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: base
+      contribution: 7.66
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 23.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.53
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -238,24 +274,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 14.7
-    developer_ergonomics: 14.3
-    discoverability: 69.6
-    operational_transparency: 36.8
+    contract_quality: 17.5
+    developer_ergonomics: 14.0
+    discoverability: 62.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 29.8
+  previous_composite: 30.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -264,7 +301,7 @@ score:
 screenshot: https://apis.io/screenshots/wasmedge/wasmedge-2026-06-20T201238.png
 security:
 - kind: domain-security
-  name: Wasmedge Domain Security
+  name: WasmEdge Domain Security
   slug: wasmedge-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: wasmedge

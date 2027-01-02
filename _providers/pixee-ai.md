@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://app.pixee.ai/api/v1
@@ -201,12 +211,40 @@ common:
   title: ''
   type: Compliance
   url: security/pixee-ai-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixee-ai/terms/pixee-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixee-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixee-ai/compliance/pixee-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pixee-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pixee-ai/eligibility/pixee-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixee-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixee-ai/data-license/pixee-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pixee-ai-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pixee/pixee-cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pixee/compaction-laundering
 created: '2026-07-17'
 description: Pixee is an agentic security engineering (AppSec) platform — "your automated product security engineer." It ingests findings from SAST, SCA, and IaC scanners as SARIF, runs a three-tier triage engine that classifies each vulnerability with auditable, timestamped evidence, and delivers remediations as native pull requests across GitHub, GitLab, Azure DevOps, and Bitbucket using deterministic codemods plus quality-evaluated AI fixes. Pixee exposes a HAL-based REST API (organization-scoped bearer tokens), documented webhooks, a first-party CLI with bundled agent skills, and the open-source Codemodder framework (Java and Python). It is backed by Wing Venture Capital.
 finops:
 - has_sources: true
   method: derived
-  name: Pixee Ai Finops
+  name: Pixee Finops
   primary_unit: ''
   service_category: ''
   slug: pixee-ai-finops
@@ -217,18 +255,18 @@ modified: '2026-10-06'
 name: Pixee
 nav: Providers
 network: true
-overview: 'Pixee is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Findings API, Fixes API, Repositories API, and 2 more. Tagged areas include Company, Security, Application Security, AppSec, and Vulnerability Remediation.
+overview: 'Pixee is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Findings API, Fixes API, Repositories API, and 2 more. Tagged areas include Company, Security, Application Security, AppSec, and Vulnerability-Remediation.
 
 
   The Pixee catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pixee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 18 more developer resources.'
+  Pixee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 24 more developer resources.'
 plans:
-- name: Pixee Ai Plans Pricing
+- name: Pixee Plans Pricing
   plan_count: 1
   slug: pixee-ai-plans-pricing
-random_paper: 18
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -244,23 +282,40 @@ rules:
   slug: pixee-ai-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.33
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.3
   facets:
-    access_clarity: 75.0
+    access_clarity: 64.9
     contract_governance: 18.2
-    contract_quality: 20.3
-    developer_ergonomics: 73.8
+    contract_quality: 22.3
+    developer_ergonomics: 74.4
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 48.1
+    operational_transparency: 26.2
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -275,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -285,15 +340,15 @@ score:
 screenshot: https://apis.io/screenshots/pixee-ai/pixee-ai-2026-08-17T081243.png
 security:
 - kind: authentication
-  name: Pixee Ai Authentication
+  name: Pixee Authentication
   slug: pixee-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pixee Ai Domain Security
+  name: Pixee Domain Security
   slug: pixee-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Pixee Ai Trust Center
+  name: Pixee Trust Center
   slug: pixee-ai-trust-center
   summary_line: SOC 2, ISO 27001, CSA STAR
 skill_count: 10
@@ -324,7 +379,7 @@ tags:
 - Security
 - Application Security
 - AppSec
-- Vulnerability Remediation
+- Vulnerability-Remediation
 - Static Analysis
 - SARIF
 - Code Security

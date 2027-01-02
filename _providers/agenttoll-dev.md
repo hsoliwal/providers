@@ -20,32 +20,42 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 2
-  name: Agenttoll Dev Agentic Access
+  name: AgentToll Agentic Access
   operation_count: 121
   slug: agenttoll-dev-agentic-access
   summary_line: 121 operations · 91 acting · 2 human-in-the-loop
@@ -63,6 +73,7 @@ apis:
   slug: agenttoll-dev-agenttoll-receipt-v1-md-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The Info API from AgentToll — 1 operation(s) for info.
   name: AgentToll Info API
   slug: agenttoll-dev-info-api
@@ -78,6 +89,7 @@ apis:
   slug: agenttoll-dev-mcp-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from AgentToll — 1 operation(s) for openapi.json.
   name: AgentToll Openapi.json API
   slug: agenttoll-dev-openapi-json-api
@@ -88,6 +100,7 @@ apis:
   slug: agenttoll-dev-paid-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Quote API from AgentToll — 1 operation(s) for quote.
   name: AgentToll Quote API
   slug: agenttoll-dev-quote-api
@@ -98,21 +111,29 @@ apis:
   slug: agenttoll-dev-receipt-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Routes API from AgentToll — 1 operation(s) for routes.
   name: AgentToll Routes API
   slug: agenttoll-dev-routes-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The System API from AgentToll — 1 operation(s) for system.
   name: AgentToll System API
   slug: agenttoll-dev-system-api
 - baseURL: https://agenttoll.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: The .well Known API from AgentToll — 2 operation(s) for .well known.
   name: AgentToll .well Known API
   slug: agenttoll-dev-well-known-api
-artifact_total: 19
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/agenttoll-dev/capabilities/agenttoll-dev-capability-edges.yml
+  title: AgentToll Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agenttoll-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agenttoll-dev/agentic-access/agenttoll-dev-agentic-access.yml
   title: ''
@@ -195,15 +216,15 @@ modified: '2026-11-01'
 name: AgentToll
 nav: Providers
 network: true
-overview: 'AgentToll publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agenttoll Receipt V1.md API, Info API, and 9 more. Tagged areas include Artificial Intelligence, Marketplace, Payments, USDC, and Data Feed.
+overview: 'AgentToll publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Admin API, Agenttoll Receipt V1.md API, Info API, and 9 more. Tagged areas include Artificial Intelligence, Marketplace, Payments, USDC, and Data Feed.
 
 
   The AgentToll catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentToll''s developer surface includes documentation, engineering blog, API reference, and 12 more developer resources.'
+  AgentToll''s developer surface includes documentation, engineering blog, API reference, and 13 more developer resources.'
 plans:
-- name: Agenttoll Dev Plans Pricing
+- name: AgentToll Plans Pricing
   plan_count: 1
   slug: agenttoll-dev-plans-pricing
 random_paper: 14
@@ -220,30 +241,48 @@ rules:
     info: 1
     warn: 3
   slug: agenttoll-dev-rules
-scopes:
-- name: Agenttoll Dev Scopes
-  scope_count: 0
-  slug: agenttoll-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.19
+      facet: regulatory
+      mean: 19.5
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.01
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 40.5
-    developer_ergonomics: 9.5
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 27.2
+    contract_quality: 45.9
+    developer_ergonomics: 18.6
+    discoverability: 85.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -258,21 +297,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agenttoll Dev Authentication
+  name: AgentToll Authentication
   slug: agenttoll-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agenttoll Dev Domain Security
+  name: AgentToll Domain Security
   slug: agenttoll-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agenttoll-dev

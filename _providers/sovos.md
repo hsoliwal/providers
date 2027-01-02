@@ -17,33 +17,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
-api_count: 6
+  score: 16.6
+  scored_at: '2026-12-20'
+api_count: 5
 apis:
-- baseURL: https://api.sovos.com
-  baseurl_source: declared
-  description: Sovos provides tax compliance, e‑invoicing, and filing APIs.
-  name: Sovos API
-  slug: sovos-api
 - baseURL: https://api.sovos.com
   baseurl_source: declared
   description: The Configurations API from Sovos — 24 operation(s) for configurations.
@@ -69,7 +74,7 @@ apis:
   description: The Taxid Checks API from Sovos — 1 operation(s) for taxid checks.
   name: Sovos Taxid Checks API
   slug: sovos-taxid-checks-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/sovos/rules/sovos-rules.yml
@@ -139,6 +144,11 @@ common:
   title: ''
   type: Website
   url: https://sovos.com
+- group: other
+  href: https://artifacts.apis.io/sovos/privacy/sovos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sovos-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -178,14 +188,14 @@ modified: '2026-10-13'
 name: Sovos
 nav: Providers
 network: true
-overview: 'Sovos is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Configurations API, Documents API, and 4 more. Tagged areas include Tax, Compliance, Cloud, and Global.
+overview: 'Sovos is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Configurations API, Documents API, Notifications API, and 2 more. Tagged areas include Tax, Compliance, Cloud, and Global.
 
 
   The Sovos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sovos'' developer surface includes signup flow, changelog, engineering blog, documentation, and 11 more developer resources.'
-random_paper: 18
+  Sovos'' developer surface includes signup flow, changelog, engineering blog, documentation, and 12 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -201,28 +211,45 @@ rules:
   slug: sovos-rules
 score:
   band: emerging
-  composite: 19.8
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 15.1
+      score: 9.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.11
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.1
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 25.5
-    developer_ergonomics: 6.0
-    discoverability: 62.5
-    operational_transparency: 15.8
+    contract_quality: 29.4
+    developer_ergonomics: 11.6
+    discoverability: 69.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 25.7
+  previous_composite: 26.0
   provenance:
     conformance: derived
     contracts:
@@ -236,10 +263,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

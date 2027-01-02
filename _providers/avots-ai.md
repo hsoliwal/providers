@@ -14,39 +14,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Drop-in OpenAI API offering 40+ models via a single base URL and av_mcp_ key.
   name: OpenAI-compatible API
   slug: openai-compatible-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/avots-ai/llms/avots-ai-llms.txt
@@ -89,6 +99,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://avots.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/avots-ai/terms/avots-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avots-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avots-ai/privacy/avots-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avots-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avots-ai/eligibility/avots-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avots-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avots-ai/ai-preferences/avots-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avots-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avots-ai/data-license/avots-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avots-ai-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: The provider documents an OpenAI-compatible API at https://avots.ai/openai but offers no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract.
@@ -105,43 +140,55 @@ modified: '2026-11-02'
 name: avots.ai
 nav: Providers
 network: true
-overview: 'avots.ai is listed with 1 API on the [APIs.io](https://apis.io/) network: OpenAI-compatible API. Tagged areas include Artificial Intelligence, Subscription, Generative AI, Platform, and Aggregator.
+overview: 'avots.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Subscription, Generative AI, Platform, and Aggregator.
 
 
-  avots.ai''s developer surface includes pricing and 8 more developer resources.'
+  avots.ai''s developer surface includes pricing and 13 more developer resources.'
 plans:
-- name: Avots Ai Plans Pricing
+- name: avots.ai Plans Pricing
   plan_count: 0
   slug: avots-ai-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Avots Ai Rate Limits
+  name: avots.ai Rate Limits
   slug: avots-ai-rate-limits
-scopes:
-- name: Avots Ai Scopes
-  scope_count: 0
-  slug: avots-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 16.6
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 17.9
+      score: 14.1
+      weight: 0.15
+    base: 15.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: -7.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 20.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -150,21 +197,22 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/avots-ai/avots-ai-2026-12-08T193515.png
 security:
 - kind: authentication
-  name: Avots Ai Authentication
+  name: avots.ai Authentication
   slug: avots-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Avots Ai Domain Security
+  name: avots.ai Domain Security
   slug: avots-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: avots-ai

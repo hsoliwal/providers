@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app2.logiless.com/api/v1
@@ -246,6 +256,31 @@ common:
   title: ''
   type: Website
   url: https://www.logiless.com
+- group: commercial
+  href: https://artifacts.apis.io/logiless/terms/logiless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logiless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logiless/privacy/logiless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logiless-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logiless/eligibility/logiless-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logiless-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/logiless/ai-preferences/logiless-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/logiless-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/logiless/data-license/logiless-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/logiless-data-license.yml
 created: '2026-07-17'
 description: LOGILESS (ロジレス) is a Japanese cloud EC logistics platform that unifies order management (OMS) and warehouse management (WMS) for e-commerce merchants — automating order intake from marketplaces and shopping carts (Rakuten, Shopify, ColorMe, futureshop, ec-force and more), inventory synchronization, allocation, shipping-label issuance and warehouse operations. LOGILESS exposes a RESTful, OAuth2-protected API (scoped per merchant) for reading and writing sales orders, outbound and inbound deliveries, sales returns, inter-warehouse transfers, articles (product master), multi-layer inventory summaries, warehouses, stores and suppliers. The company is a 500 Global portfolio company. This profile was enriched by the API Evangelist pipeline from LOGILESS's public developer documentation; the OpenAPI here is derived and not an official LOGILESS artifact.
 image: https://support.logiless.com/wp-content/uploads/2021/06/ogp.png
@@ -254,14 +289,14 @@ modified: '2026-07-20'
 name: Logiless
 nav: Providers
 network: true
-overview: 'Logiless publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Inbound Deliveries API, Inter-Warehouse Transfers API, and 6 more. Tagged areas include Logistics, E-Commerce, Order Management, Warehouse Management, and Inventory.
+overview: 'Logiless publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Articles API, Inbound Deliveries API, Inter-Warehouse Transfers API, and 6 more. Tagged areas include Logistics, E-Commerce, Order Management, Warehouse Management, and Inventory.
 
 
   The Logiless catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Logiless'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
-random_paper: 2
+  Logiless'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Logiless Rate Limits
@@ -287,21 +322,38 @@ scopes:
 score:
   band: developing
   composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.14
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 11.6
-    developer_ergonomics: 58.9
+    contract_quality: 12.7
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -309,7 +361,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 40.1
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -324,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -340,7 +392,7 @@ security:
 - kind: domain-security
   name: Logiless Domain Security
   slug: logiless-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Create and fulfill a sales order

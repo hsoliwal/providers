@@ -13,70 +13,156 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
   name: Adaptive Security Agentic Access
-  operation_count: 15
+  operation_count: 21
   slug: adaptive-security-agentic-access
-  summary_line: 15 operations
+  summary_line: 21 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Admin audit lo'
   name: Adaptive Security Audit Logs API
+  phrasing_intents:
+  - id: listAuditLogs
+    intent: List admin audit log entries
+    question: Who created or changed a training campaign in our tenant?
+  - id: getAuditLog
+    intent: Get an admin audit log entry
+    question: What exactly happened in a specific audit log entry?
+  phrasing_ops: 2
   slug: adaptive-security-audit-logs-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>User group man'
   name: Adaptive Security Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups
+    question: Which user groups exist in Adaptive?
+  - id: getGroup
+    intent: Get a user group
+    question: What are the details of a specific user group?
+  - id: getGroupMembers
+    intent: List users in a group
+    question: Who are the users in a particular group?
+  phrasing_ops: 3
   slug: adaptive-security-groups-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Phishing campa'
   name: Adaptive Security Phishing API
+  phrasing_intents:
+  - id: listPhishingCampaigns
+    intent: List phishing campaigns
+    question: What phishing campaigns have we run?
+  - id: getPhishingEnrollments
+    intent: Get phishing enrollment details
+    question: Which users enrolled in a phishing campaign?
+  - id: getPhishingCampaign
+    intent: Get a phishing campaign's details
+    question: What simulations were run in a phishing campaign?
+  - id: listCampaignSimulations
+    intent: List a phishing campaign's simulations
+    question: Which simulation executions ran in a campaign?
+  - id: getSimulation
+    intent: Get a phishing simulation execution
+    question: What happened in one phishing simulation execution?
+  phrasing_ops: 5
   slug: adaptive-security-phishing-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>Training campa'
   name: Adaptive Security Training API
+  phrasing_intents:
+  - id: listTrainingCampaigns
+    intent: List training campaigns
+    question: Which security awareness training campaigns are running?
+  - id: getTrainingCampaignEnrollments
+    intent: Get training campaign enrollments
+    question: Who is enrolled in a particular training campaign?
+  - id: getTrainingCampaign
+    intent: Get a training campaign
+    question: What are the details of one training campaign?
+  phrasing_ops: 3
   slug: adaptive-security-training-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: '<span style="background-color: #ff9500; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; text-transform: uppercase; margin-right: 8px;">BETA</span>User managemen'
   name: Adaptive Security Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Which users are in my Adaptive tenant?
+  - id: getUser
+    intent: Get a user's details
+    question: What details are stored for one user?
+  phrasing_ops: 2
   slug: adaptive-security-users-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
   description: Email Security detections and company-configured email security rules
   name: Adaptive Security Email Security API
+  phrasing_intents:
+  - id: getSecurityEvent
+    intent: Get an email security event
+    question: What happened in a particular email security event?
+  - id: remediateSecurityEvent
+    intent: Remediate an email security event
+    question: How do I move a phishing email out of every recipient's inbox?
+  - id: undoSecurityEventRemediation
+    intent: Undo remediation of an email security event
+    question: How do I restore a phishing email to recipients' inboxes after it was moved?
+  - id: listRules
+    intent: List email security sender rules
+    question: Which sender rules are currently enabled?
+  - id: createRule
+    intent: Create an email security sender rule
+    question: How do I block emails from a specific sender?
+  - id: deleteRule
+    intent: Delete an email security sender rule
+    question: How do I remove a sender rule I no longer need?
+  phrasing_ops: 6
   slug: adaptive-security-email-security-api
 - baseURL: https://api.adaptivesecurity.com
   baseurl_source: declared
@@ -112,7 +198,7 @@ common:
   url: rate-limits/adaptive-security-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/adaptive-security/capabilities/adaptive-security-capability-edges.yml
-  title: ''
+  title: Adaptive Security Business Capability Map
   type: CapabilityMap
   url: capabilities/adaptive-security-capability-edges.yml
 - group: start
@@ -133,6 +219,26 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/adaptive-security-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-security/terms/adaptive-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptive-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-security/privacy/adaptive-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-security/eligibility/adaptive-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptive-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adaptive-security/ai-preferences/adaptive-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adaptive-security-ai-preferences.yml
 - group: company
   title: ''
   type: Website
@@ -189,6 +295,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/adaptivesecurity
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.adaptivesecurity.com/integrations
 - group: company
   title: ''
   type: LinkedIn
@@ -284,18 +394,18 @@ modified: '2026-07-17'
 name: Adaptive Security
 nav: Providers
 network: true
-overview: 'Adaptive Security publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Logs API, Groups API, Phishing API, and 4 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness Training, and Phishing Simulation.
+overview: 'Adaptive Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audit Logs API, Groups API, Phishing API, and 4 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness Training, and Phishing Simulation.
 
 
   The Adaptive Security catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 29 more developer resources.'
+  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 34 more developer resources.'
 plans:
 - name: Adaptive Security Plans Pricing
   plan_count: 2
   slug: adaptive-security-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Adaptive Security Rate Limits
@@ -315,31 +425,48 @@ rules:
   slug: adaptive-security-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
-    access_clarity: 75.0
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 63.1
-    developer_ergonomics: 20.8
+    contract_quality: 67.4
+    developer_ergonomics: 20.3
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 49.6
+    operational_transparency: 33.3
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.2
-      total: 13
+      marker_coverage: 85.7
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -353,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,11 +65,13 @@ apis:
   slug: orca-protocol-api
 - baseURL: https://api.orca.so/v2/solana
   baseurl_source: declared
+  conformant_ops: 0
   description: Token information endpoints
   name: Orca Tokens API
   slug: orca-tokens-api
 - baseURL: https://api.orca.so/v2/solana
   baseurl_source: declared
+  conformant_ops: 0
   description: Whirlpool information endpoints
   name: Orca Whirlpools API
   slug: orca-whirlpools-api
@@ -198,7 +210,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/orca/arazzo/orca-find-pool.yml
-  title: ''
+  title: Find an Orca pool by token pair
   type: Arazzo
   url: arazzo/orca-find-pool.yml
 created: '2026-07-17'
@@ -213,14 +225,14 @@ modified: '2026-10-06'
 name: Orca
 nav: Providers
 network: true
-overview: 'Orca publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Protocol API, Tokens API, and Whirlpools API. Tagged areas include Company, Defi Dex, DeFi, Decentralized Exchange, and Solana.
+overview: 'Orca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Protocol API, Tokens API, and Whirlpools API. Tagged areas include Company, Defi Dex, DeFi, Decentralized Exchange, and Solana.
 
 
   The Orca catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Orca''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, changelog, and 19 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -235,24 +247,35 @@ rules:
     warn: 8
   slug: orca-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    base: 40.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.48
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.5
-    developer_ergonomics: 78.0
+    contract_quality: 53.1
+    developer_ergonomics: 78.5
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 37.7
+    operational_transparency: 19.0
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,9 +291,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

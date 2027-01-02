@@ -17,37 +17,48 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1
+- acting_count: 0
   human_in_the_loop: 0
-  name: Une Education Agentic Access
+  name: une-education Agentic Access
   operation_count: 5
   slug: une-education-agentic-access
-  summary_line: 5 operations · 1 acting
+  summary_line: 5 operations
 api_count: 1
 apis:
 - baseURL: https://customs.une.education
   baseurl_source: declared
+  conformant_ops: 0
   description: The Api.php API from une-education — 3 operation(s) for api.php.
   name: une-education Api.php API
   slug: une-education-api-php-api
@@ -63,6 +74,11 @@ apis:
   slug: une-education-restrictions-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/une-education/capabilities/une-education-capability-edges.yml
+  title: une-education Business Capability Map
+  type: CapabilityMap
+  url: capabilities/une-education-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/une-education/agentic-access/une-education-agentic-access.yml
   title: ''
@@ -142,13 +158,13 @@ modified: '2026-10-30'
 name: une-education
 nav: Providers
 network: true
-overview: 'une-education publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Api.php API, Calculate Duties API, and Restrictions API. Tagged areas include Company, Compliance, Trade, and Automation.
+overview: 'une-education publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Api.php API, Calculate Duties API, and Restrictions API. Tagged areas include Company, Compliance, Trade, and Automation.
 
 
   The une-education catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  une-education''s developer surface includes API reference and 12 more developer resources.'
+  une-education''s developer surface includes API reference and 13 more developer resources.'
 random_paper: 9
 rules:
 - authorship: generated
@@ -165,20 +181,37 @@ rules:
   slug: une-education-rules
 score:
   band: emerging
-  composite: 19.6
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.33
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 45.2
-    developer_ergonomics: 3.6
+    contract_quality: 51.6
+    developer_ergonomics: 7.0
     discoverability: 63.3
     operational_transparency: 0.0
   needs_work:
@@ -187,7 +220,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.2
+  previous_composite: 21.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -202,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -212,7 +245,7 @@ score:
 screenshot: https://apis.io/screenshots/une-education/une-education-2026-11-03T145415.png
 security:
 - kind: domain-security
-  name: Une Education Domain Security
+  name: une-education Domain Security
   slug: une-education-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: une-education

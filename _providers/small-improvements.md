@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 311
+- acting_count: 310
   human_in_the_loop: 10
   name: Small Improvements Agentic Access
   operation_count: 575
   slug: small-improvements-agentic-access
-  summary_line: 575 operations · 311 acting · 10 human-in-the-loop
+  summary_line: 575 operations · 310 acting · 10 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.small-improvements.com/api/v2
@@ -941,7 +951,7 @@ common:
   url: https://www.postman.com/kinlaneapi/small-improvements/overview
 - group: other
   href: https://artifacts.apis.io/small-improvements/capabilities/small-improvements-capability-edges.yml
-  title: ''
+  title: Small Improvements Business Capability Map
   type: CapabilityMap
   url: capabilities/small-improvements-capability-edges.yml
 - group: agent
@@ -3489,11 +3499,11 @@ jsonld:
   property_count: 294
   slug: small-improvements-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Small Improvements
 nav: Providers
 network: true
-overview: 'Small Improvements publishes 115 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Item Resource API, Activity Stream Resource API, Admin Overview Link Resource API, and 112 more. Tagged areas include Performance Management, Human Resources, Employee Feedback, OKRs, and 1:1 Meetings.
+overview: 'Small Improvements publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 115 APIs, including Action Item Resource API, Activity Stream Resource API, Admin Overview Link Resource API, and 112 more. Tagged areas include Performance Management, Human Resources, Employee Feedback, OKRs, and 1:1 Meetings.
 
 
   The Small Improvements catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -3504,7 +3514,7 @@ plans:
 - name: Small Improvements Plans Pricing
   plan_count: 3
   slug: small-improvements-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Small Improvements Rate Limits
@@ -3523,7 +3533,24 @@ rules:
   slug: small-improvements-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 18.8
+      score: 13.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.22
   coverage:
     artifact_dirs: 20
     catalog_earned: 67.2
@@ -3531,15 +3558,15 @@ score:
     catalog_gap: 47.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 62.8
-    developer_ergonomics: 25.0
+    contract_quality: 68.4
+    developer_ergonomics: 24.4
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 36.5
+    operational_transparency: 26.2
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -3552,9 +3579,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -14,37 +14,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Avasis Ai Agentic Access
+  name: Avasis Agentic Access
   operation_count: 13
   slug: avasis-ai-agentic-access
   summary_line: 13 operations · 3 acting
@@ -95,7 +105,7 @@ apis:
   description: The Stats API from Avasis — 1 operation(s) for stats.
   name: Avasis Stats API
   slug: avasis-ai-stats-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/avasis-ai/vocabulary/avasis-ai-vocabulary.yml
@@ -185,14 +195,14 @@ modified: '2026-11-02'
 name: Avasis
 nav: Providers
 network: true
-overview: 'Avasis publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Authors API, Avasis Exchange API, and 6 more. Tagged areas include Artificial Intelligence, Edge Computing, Privacy, Research Lab, and Device AI.
+overview: 'Avasis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Admin API, Authors API, Avasis Exchange API, and 6 more. Tagged areas include Artificial Intelligence, Edge Computing, Privacy, Research Lab, and Device AI.
 
 
   The Avasis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Avasis'' developer surface includes documentation and 15 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -206,30 +216,48 @@ rules:
     info: 1
     warn: 1
   slug: avasis-ai-rules
-scopes:
-- name: Avasis Ai Scopes
-  scope_count: 0
-  slug: avasis-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 15.1
+      score: 6.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.96
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 36.4
-    developer_ergonomics: 16.0
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 24.6
+    contract_quality: 41.6
+    developer_ergonomics: 15.6
+    discoverability: 75.0
+    operational_transparency: 2.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -245,21 +273,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Avasis Ai Authentication
+  name: Avasis Authentication
   slug: avasis-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Avasis Ai Domain Security
+  name: Avasis Domain Security
   slug: avasis-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

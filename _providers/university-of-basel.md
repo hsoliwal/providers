@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Public DSpace REST API for "edoc", the open-access institutional repository of the University of Basel, running DSpace-CRIS 7.6.2 (cris-2023.02.06) on the university's own host. The API root reports d
@@ -173,13 +183,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-basel/terms/university-of-basel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-basel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-basel/privacy/university-of-basel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-basel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-basel/eligibility/university-of-basel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-basel-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-basel/data-license/university-of-basel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-basel-data-license.yml
 created: '2026-06-03'
 description: 'The University of Basel (Universität Basel) is the oldest university in Switzerland, founded in 1460, and a canton-funded public research university. It operates no developer portal, no self-serve API program and no public product API; every machine-readable surface it runs is scholarly infrastructure, federated identity, or the back end of one of its own administrative systems. Exactly one OpenAPI contract is served under unibas.ch — the REST back end of UNIverse, the research information system, which publishes an OpenAPI 3.1.0 description and a Swagger UI anonymously while enforcing a bearer token on every data path. Beyond it, verified live on the university''s own hosts: "edoc", the open-access institutional repository running DSpace-CRIS 7.6.2, which answers on both a DSpace REST API and an OAI-PMH 2.0 interface carrying eleven metadata formats and an OpenAIRE-CRIS profile; a SWITCHaai / eduGAIN SAML 2.0 identity provider scoped to unibas.ch, alongside thirty-two registered
   service providers under the same domain; an OpenID Connect issuer at the sciCORE scientific computing centre; and an LTI launch endpoint on ADAM, the university''s ILIAS learning platform. Library discovery is a tenancy, not a Basel system — swisscovery is operated by SLSP on Ex Libris Alma, with Basel holding the 41SLSP_UBS institution zone. The DaSCH Service Platform API (api.dasch.swiss), previously catalogued here as Basel''s, is not: DaSCH is a legally independent association hosted at the university, and that contract and its derived artifacts were removed in the 2026-08-30 pass.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Basel Finops
+  name: University of Basel Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-basel-finops
@@ -193,34 +223,45 @@ network: true
 overview: 'University of Basel is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Switzerland, and Basel.
 
 
-  University of Basel''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+  University of Basel''s developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Basel Plans Pricing
+- name: University of Basel Plans Pricing
   plan_count: 1
   slug: university-of-basel-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: University Of Basel Rate Limits
+  name: University of Basel Rate Limits
   slug: university-of-basel-rate-limits
 score:
   band: thin
-  composite: 29.9
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 18.4
+      score: 37.2
+      weight: 0.15
+    base: 29.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.98
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 4.4
-    developer_ergonomics: 37.5
+    contract_quality: 5.2
+    developer_ergonomics: 36.6
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -229,7 +270,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.9
+  previous_composite: 31.0
   provenance:
     conformance: first-party
     skills: derived
@@ -238,9 +279,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -249,15 +290,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-basel/university-of-basel-2026-06-20T200131.png
 security:
 - kind: authentication
-  name: University Of Basel Authentication
+  name: University of Basel Authentication
   slug: university-of-basel-authentication
   summary_line: none/http_bearer/openid_connect/saml · 6 schemes
 - kind: domain-security
-  name: University Of Basel Domain Security
+  name: University of Basel Domain Security
   slug: university-of-basel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Basel Vulnerability Disclosure
+  name: University of Basel Vulnerability Disclosure
   slug: university-of-basel-vulnerability-disclosure
   summary_line: Intigriti
 skill_count: 1

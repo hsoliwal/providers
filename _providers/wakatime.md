@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: half
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Wakatime Agentic Access
+  name: WakaTime Agentic Access
   operation_count: 51
   slug: wakatime-agentic-access
   summary_line: 51 operations · 11 acting
@@ -55,101 +65,295 @@ apis:
   baseurl_source: declared
   description: Per-project commits enriched with coding time.
   name: WakaTime Commits API
+  phrasing_intents:
+  - id: listProjectCommits
+    intent: List commits with coding time for a project
+    question: How much time did my team spend coding on each commit in a project?
+  - id: getProjectCommit
+    intent: Get one commit with coding time
+    question: How much time did I spend coding on a specific commit?
+  phrasing_ops: 2
   slug: wakatime-commits-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User and organization custom-rule definitions for time attribution.
   name: WakaTime Custom Rules API
+  phrasing_intents:
+  - id: listCustomRules
+    intent: List my custom attribution rules
+    question: What custom time-attribution rules have I set up?
+  - id: putCustomRules
+    intent: Create or update custom attribution rules
+    question: How do I add a custom rule to attribute time to a project?
+  - id: deleteCustomRule
+    intent: Delete a custom attribution rule
+    question: How do I remove a custom rule I no longer use?
+  - id: getCustomRulesProgress
+    intent: Check custom rules reprocessing progress
+    question: Is my custom rules reprocessing job still running?
+  - id: abortCustomRulesProgress
+    intent: Abort custom rules reprocessing
+    question: How do I stop a custom rules reprocessing job that's taking too long?
+  phrasing_ops: 5
   slug: wakatime-custom-rules-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Full data exports.
   name: WakaTime Data Dumps API
+  phrasing_intents:
+  - id: listDataDumps
+    intent: List my data exports
+    question: Which data exports have I requested?
+  - id: createDataDump
+    intent: Request a new data export
+    question: How do I get a copy of my WakaTime data?
+  phrasing_ops: 2
   slug: wakatime-data-dumps-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Continuous time-on-task spans derived from heartbeats.
   name: WakaTime Durations API
+  phrasing_intents:
+  - id: listDurations
+    intent: Get daily coding time by project
+    question: How much time did I spend coding on a project today?
+  phrasing_ops: 1
   slug: wakatime-durations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Available editor plugins and versions.
   name: WakaTime Editors API
+  phrasing_intents:
+  - id: listEditors
+    intent: List available editor plugins
+    question: Which editor plugins and versions does WakaTime support?
+  phrasing_ops: 1
   slug: wakatime-editors-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Non-IDE activity durations created via the API.
   name: WakaTime External Durations API
+  phrasing_intents:
+  - id: listExternalDurations
+    intent: List external durations for a day
+    question: How much time did I spend on a meeting or design tool today?
+  - id: createExternalDuration
+    intent: Record a meeting or design tool session
+    question: How do I log time spent in a meeting that wasn't in my editor?
+  - id: createExternalDurationsBulk
+    intent: Log many external durations at once
+    question: Can I send up to 1,000 external durations in one request?
+  - id: deleteExternalDurationsBulk
+    intent: Delete external durations by id and date
+    question: How do I remove external durations I recorded by mistake?
+  phrasing_ops: 4
   slug: wakatime-external-durations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User coding goals and their progress.
   name: WakaTime Goals API
+  phrasing_intents:
+  - id: listGoals
+    intent: List my coding goals
+    question: What coding goals have I set?
+  - id: getGoal
+    intent: Get one goal's progress
+    question: How far am I toward a specific goal?
+  phrasing_ops: 2
   slug: wakatime-goals-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Coding-activity pings sent by editor plugins.
   name: WakaTime Heartbeats API
+  phrasing_intents:
+  - id: listHeartbeats
+    intent: List my daily heartbeats
+    question: What did I code on a given day?
+  - id: createHeartbeat
+    intent: Send a single heartbeat from my editor
+    question: How does my editor plugin send a heartbeat?
+  - id: createHeartbeatsBulk
+    intent: Send many heartbeats in one request
+    question: Can I send several heartbeats at once?
+  - id: deleteHeartbeatsBulk
+    intent: Delete many heartbeats at once
+    question: How do I delete several heartbeats by date?
+  phrasing_ops: 4
   slug: wakatime-heartbeats-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Curated analytics views (weekdays, days, projects, languages, editors, machines, operating systems, AI days, best day, daily average).
   name: WakaTime Insights API
+  phrasing_intents:
+  - id: getInsight
+    intent: Get a time-tracking insight
+    question: How much time did I spend on a language last week?
+  phrasing_ops: 1
   slug: wakatime-insights-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: Programming languages.
   name: WakaTime Languages API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List all languages WakaTime recognizes
+    question: Which programming languages does WakaTime recognize?
+  - id: listProgramLanguages
+    intent: List programming-language metadata
+    question: What metadata is available for each programming language?
+  - id: listUserLanguages
+    intent: List languages I've logged time in
+    question: Which languages have I logged time in?
+  phrasing_ops: 3
   slug: wakatime-languages-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: Public and private leaderboard rankings.
   name: WakaTime Leaderboards API
+  phrasing_intents:
+  - id: listLeaders
+    intent: Get the public WakaTime leaderboard
+    question: Who is on the public WakaTime leaderboard?
+  - id: listPrivateLeaderboards
+    intent: List my private leaderboards
+    question: What private leaderboards have I created?
+  - id: listPrivateLeaderboardLeaders
+    intent: Get rankings on a private leaderboard
+    question: Who is leading on one of my private leaderboards?
+  phrasing_ops: 3
   slug: wakatime-leaderboards-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Devices that have sent heartbeats.
   name: WakaTime Machines API
+  phrasing_intents:
+  - id: listMachineNames
+    intent: List devices that sent heartbeats
+    question: Which devices have sent heartbeats for my user?
+  phrasing_ops: 1
   slug: wakatime-machines-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: WakaTime infrastructure metadata.
   name: WakaTime Meta API
+  phrasing_intents:
+  - id: getMeta
+    intent: Get WakaTime infrastructure metadata
+    question: What IP ranges does WakaTime use for its servers?
+  phrasing_ops: 1
   slug: wakatime-meta-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Team/organization dashboards and member analytics.
   name: WakaTime Organizations API
+  phrasing_intents:
+  - id: listOrgs
+    intent: List the organizations I belong to
+    question: Which organizations does my WakaTime account belong to?
+  - id: listOrgCustomRules
+    intent: List an organization's custom rules
+    question: What custom rules are defined at the organization level?
+  - id: putOrgCustomRules
+    intent: Replace an organization's custom rules
+    question: How do I replace the custom rules for an organization?
+  - id: listOrgDashboards
+    intent: List the dashboards in an organization
+    question: Which dashboards are available in my organization?
+  - id: listDashboardMembers
+    intent: List the members of an organization dashboard
+    question: Who is included in a particular organization dashboard?
+  - id: listDashboardSummaries
+    intent: Get aggregated daily summaries for an organization dashboard
+    question: How much time did my organization spend on a project each day?
+  - id: listDashboardMemberSummaries
+    intent: Get one member's time summaries for a date range
+    question: How much time did a team member spend on the dashboard in a given period?
+  - id: listDashboardDurations
+    intent: Get daily durations for an organization dashboard
+    question: How many hours did my organization spend on a dashboard on a given day?
+  phrasing_ops: 9
   slug: wakatime-organizations-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Projects the authenticated user has logged time against.
   name: WakaTime Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my tracked projects
+    question: Which projects have I logged time against?
+  - id: getProject
+    intent: Get a project's details
+    question: How do I see the details of one project?
+  phrasing_ops: 2
   slug: wakatime-projects-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: User-wide statistics over preset and custom ranges.
   name: WakaTime Stats API
+  phrasing_intents:
+  - id: getAllTimeSinceTodayCurrent
+    intent: Get my all-time coding time
+    question: How many hours have I coded since I started using WakaTime?
+  - id: getAllTimeSinceToday
+    intent: Get another user's all-time coding time
+    question: How much has a teammate coded since their account started?
+  - id: getStatsForRange
+    intent: Get my coding stats for a date range
+    question: How much time did I spend coding last month?
+  - id: getStatsByRange
+    intent: Get my coding stats for a preset range
+    question: How many hours did I code last week?
+  - id: getStatsAggregated
+    intent: Get aggregated coding stats across all users
+    question: What's the average coding time across all WakaTime users?
+  phrasing_ops: 5
   slug: wakatime-stats-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Cached today-only stats for status-bar displays.
   name: WakaTime Status Bar API
+  phrasing_intents:
+  - id: getStatusBar
+    intent: Get today's status bar stats
+    question: How do I get today's time-tracking stats for my editor status bar?
+  phrasing_ops: 1
   slug: wakatime-status-bar-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Daily aggregations of coding activity by project, language, editor, OS, machine, branch, and category.
   name: WakaTime Summaries API
+  phrasing_intents:
+  - id: listSummaries
+    intent: Summarize coding activity by project and language
+    question: How much time did I spend coding in a given project last month?
+  phrasing_ops: 1
   slug: wakatime-summaries-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Editor + OS user-agent inventory.
   name: WakaTime User Agents API
+  phrasing_intents:
+  - id: listUserAgents
+    intent: List the editors and operating systems I've used
+    question: Which editors and operating systems have I used?
+  phrasing_ops: 1
   slug: wakatime-user-agents-api
 - baseURL: https://wakatime.com/api/v1/
   baseurl_source: declared
   description: Authenticated user profile and public user lookups.
   name: WakaTime Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: How do I see my own WakaTime profile?
+  - id: getUser
+    intent: Get another user's public profile
+    question: How do I see another developer's public profile?
+  phrasing_ops: 2
   slug: wakatime-users-api
 arazzos:
 - description: Pull the status-bar today snapshot, then the day's raw heartbeats and computed durations.
@@ -182,7 +386,7 @@ arazzos:
 - description: Assemble a snapshot of the authenticated user's profile, all-time totals, recent stats, and projects.
   name: WakaTime User Profile Overview
   slug: wakatime-user-profile-overview-workflow
-artifact_total: 73
+artifact_total: 86
 collections:
 - collection_type: postman
   name: WakaTime API
@@ -251,6 +455,92 @@ collections:
   name: WakaTime Commits Users API
   slug: open-wakatime-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wakatime/vendors/wakatime-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wakatime-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/rules/wakatime-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wakatime-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/rules/wakatime-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wakatime-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/wakatime/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/data-model/wakatime-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wakatime-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/cli/wakatime-cli.yml
+  title: ''
+  type: CLI
+  url: cli/wakatime-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://wakatime.com/legal/data-security
+- group: auth
+  title: ''
+  type: Security
+  url: https://wakatime.com/report-a-vulnerability
+- group: design
+  href: https://artifacts.apis.io/wakatime/conformance/wakatime-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wakatime-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/overlays/wakatime-commits-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wakatime-commits-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/wakatime/llms/wakatime-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wakatime-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/wakatime/well-known/wakatime-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wakatime-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wakatime/well-known/wakatime-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wakatime-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/hosts/wakatime-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wakatime-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/integrations/wakatime-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wakatime-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/packages/wakatime-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wakatime-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.wakatime.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.toggl.com/quickstart-for-guests
 - group: agent
   href: https://artifacts.apis.io/wakatime/agentic-access/wakatime-agentic-access.yml
   title: ''
@@ -287,52 +577,52 @@ common:
   url: https://www.postman.com/kinlaneapi/wakatime/overview
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-daily-activity-audit-workflow.yml
-  title: ''
+  title: WakaTime Daily Activity Audit
   type: Arazzo
   url: arazzo/wakatime-daily-activity-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-data-dump-export-workflow.yml
-  title: ''
+  title: WakaTime Data Dump Export
   type: Arazzo
   url: arazzo/wakatime-data-dump-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-goals-review-workflow.yml
-  title: ''
+  title: WakaTime Goals Review
   type: Arazzo
   url: arazzo/wakatime-goals-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-leaderboard-to-user-workflow.yml
-  title: ''
+  title: WakaTime Leaderboard To User
   type: Arazzo
   url: arazzo/wakatime-leaderboard-to-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-private-leaderboard-rankings-workflow.yml
-  title: ''
+  title: WakaTime Private Leaderboard Rankings
   type: Arazzo
   url: arazzo/wakatime-private-leaderboard-rankings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-project-deep-dive-workflow.yml
-  title: ''
+  title: WakaTime Project Deep Dive
   type: Arazzo
   url: arazzo/wakatime-project-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-send-heartbeat-and-verify-workflow.yml
-  title: ''
+  title: WakaTime Send Heartbeat And Verify
   type: Arazzo
   url: arazzo/wakatime-send-heartbeat-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-stats-range-comparison-workflow.yml
-  title: ''
+  title: WakaTime Stats Range Comparison
   type: Arazzo
   url: arazzo/wakatime-stats-range-comparison-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-summaries-to-durations-workflow.yml
-  title: ''
+  title: WakaTime Summaries To Durations Drilldown
   type: Arazzo
   url: arazzo/wakatime-summaries-to-durations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-user-profile-overview-workflow.yml
-  title: ''
+  title: WakaTime User Profile Overview
   type: Arazzo
   url: arazzo/wakatime-user-profile-overview-workflow.yml
 - group: commercial
@@ -404,16 +694,8 @@ common:
   url: https://github.com/wakatime/wakatime-blog
 - group: operate
   title: ''
-  type: Status
-  url: https://wakatime.com/status
-- group: operate
-  title: ''
   type: StatusRepo
   url: https://github.com/wakatime/statuspage
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://wakatime.com/changelog
 - group: operate
   title: ''
   type: Support
@@ -454,14 +736,10 @@ common:
   title: ''
   type: Embeddable
   url: https://wakatime.com/share
-- group: company
+- group: build
   title: ''
-  type: PartnerProgram
-  url: https://wakatime.com/partners
-- group: other
-  title: ''
-  type: Affiliates
-  url: https://wakatime.com/affiliates
+  type: Integrations
+  url: https://wakatime.com/integrations
 - group: build
   title: wakatime-cli (Go, shared by all editor plugins)
   type: CLI
@@ -710,6 +988,10 @@ common:
   title: WakaTime Mobile (dashboard viewer)
   type: Tools
   url: https://github.com/wakatime/wakatime-mobile
+- group: build
+  title: WakaTime + Slack chat relay demo
+  type: Integrations
+  url: https://github.com/wakatime/slack-demo-chat
 - group: other
   title: Wakapi (self-hosted WakaTime-compatible backend)
   type: SimilarAPIs
@@ -738,34 +1020,105 @@ common:
   title: MCP Server (pipeworx-io, third-party)
   type: Tools
   url: https://github.com/pipeworx-io/mcp-wakatime
+- group: commercial
+  href: https://artifacts.apis.io/wakatime/terms/wakatime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wakatime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/privacy/wakatime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wakatime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/compliance/wakatime-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wakatime-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/eligibility/wakatime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wakatime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wakatime/ai-preferences/wakatime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wakatime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wakatime/data-license/wakatime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wakatime-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Documentation is served as a JavaScript‑rendered site (docs.toggl.com) with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.toggl.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: WakaTime is an automated time-tracking and productivity analytics service for software developers. IDE plugins (VS Code, JetBrains, Vim, Emacs, Sublime, Xcode, Visual Studio, Eclipse, and many more) send heartbeats describing the file, project, language, branch, and editor a developer is working in, and the WakaTime API v1 aggregates that data into dashboards, summaries, stats, goals, leaderboards, and team/organization dashboards. WakaTime also offers private leaderboards, code-time-on-commit enrichment for GitHub/GitLab/Bitbucket, embeddable charts, and a full data export.
 examples:
 - key_count: 2
-  name: Wakatime Create Heartbeat Example
+  name: WakaTime Create Heartbeat Example
   slug: wakatime-create-heartbeat-example
 - key_count: 2
-  name: Wakatime Get Stats Last 7 Days Example
+  name: WakaTime Get Stats Last 7 Days Example
   slug: wakatime-get-stats-last-7-days-example
 - key_count: 2
-  name: Wakatime List Leaders Example
+  name: WakaTime List Leaders Example
   slug: wakatime-list-leaders-example
 - key_count: 2
-  name: Wakatime List Summaries Example
+  name: WakaTime List Summaries Example
   slug: wakatime-list-summaries-example
 finops:
 - has_sources: true
   method: derived
-  name: Wakatime Finops
+  name: WakaTime Finops
   primary_unit: developer
   service_category: ''
   slug: wakatime-finops
   template: false
 image: https://wakatime.com/static/img/wakatime.svg
 json_schemas:
+- name: AllTimeSinceToday
+  property_count: 7
+  slug: wakatime-all-time-since-today
+- name: Commit
+  property_count: 23
+  slug: wakatime-commit
+- name: CustomRuleInput
+  property_count: 4
+  slug: wakatime-custom-rule-input
+- name: CustomRule
+  property_count: 6
+  slug: wakatime-custom-rule
+- name: DataDump
+  property_count: 10
+  slug: wakatime-data-dump
+- name: Duration
+  property_count: 10
+  slug: wakatime-duration
+- name: ExternalDurationInput
+  property_count: 10
+  slug: wakatime-external-duration-input
+- name: ExternalDuration
+  property_count: 14
+  slug: wakatime-external-duration
+- name: Goal
+  property_count: 22
+  slug: wakatime-goal
 - name: Heartbeat
   property_count: 21
   slug: wakatime-heartbeat
+- name: Project
+  property_count: 12
+  slug: wakatime-project
+- name: Stats
+  property_count: 31
+  slug: wakatime-stats
 - name: SummaryDay
   property_count: 11
   slug: wakatime-summary
@@ -773,7 +1126,7 @@ json_schemas:
   property_count: 27
   slug: wakatime-user
 json_structures:
-- name: Wakatime Heartbeat Structure
+- name: WakaTime Heartbeat Structure
   property_count: 21
   slug: wakatime-heartbeat-structure
 jsonld:
@@ -792,18 +1145,18 @@ overview: 'WakaTime is listed with 20 APIs on the [APIs.io](https://apis.io/) ne
   The WakaTime catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WakaTime''s developer surface includes authentication, code examples, documentation, API reference, signup flow, pricing, engineering blog, and 109 more developer resources.'
+  WakaTime''s developer surface includes CLI, getting-started guide, authentication, code examples, documentation, API reference, signup flow, and 131 more developer resources.'
 plans:
-- name: Wakatime Plans Pricing
+- name: WakaTime Plans Pricing
   plan_count: 9
   slug: wakatime-plans-pricing
-- name: Wakatime Price Estimates
+- name: WakaTime Price Estimates
   plan_count: 0
   slug: wakatime-price-estimates
 random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Wakatime Rate Limits
+  name: WakaTime Rate Limits
   slug: wakatime-rate-limits
 rules:
 - authorship: generated
@@ -830,66 +1183,92 @@ rules:
     warn: 26
   slug: wakatime-rules
 scopes:
-- name: Wakatime Scopes
+- name: WakaTime Scopes
   scope_count: 8
   slug: wakatime-scopes
   summary_line: 8 scopes · authorizationCode/implicit
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 49
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 27.3
-    developer_ergonomics: 51.2
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 53.9
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 28.6
+    developer_ergonomics: 65.7
+    discoverability: 89.3
+    operational_transparency: 35.7
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 21
       marker_coverage: 100.0
       total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/wakatime/wakatime-2026-06-20T201207.png
 security:
 - kind: authentication
-  name: Wakatime Authentication
+  name: WakaTime Authentication
   slug: wakatime-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Wakatime Domain Security
+  name: WakaTime Domain Security
   slug: wakatime-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wakatime Vulnerability Disclosure
+  name: WakaTime Vulnerability Disclosure
   slug: wakatime-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Wakatime Trust Center
+  name: WakaTime Trust Center
   slug: wakatime-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: wakatime-data-dumps-manage
+  slug: wakatime-data-dumps-manage
+- name: wakatime-external-durations-create-and-list
+  slug: wakatime-external-durations-create-and-list
 slug: wakatime
 tags:
 - Developer Productivity

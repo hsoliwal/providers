@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Streamnative Agentic Access
+  name: StreamNative Agentic Access
   operation_count: 59
   slug: streamnative-agentic-access
   summary_line: 59 operations · 32 acting
@@ -52,16 +62,79 @@ apis:
   baseurl_source: declared
   description: The cloudStreamnativeIo_v1alpha1 API from StreamNative — 20 operation(s) for cloudstreamnativeio_v1alpha1.
   name: StreamNative Cloud Streamnative Io V1alpha1 API
+  phrasing_intents:
+  - id: listCloudStreamnativeIoV1alpha1NamespacedAPIKey
+    intent: List API keys in a namespace
+    question: Which API keys are issued in my namespace?
+  - id: readCloudStreamnativeIoV1alpha1NamespacedAPIKey
+    intent: Get an API key
+    question: What are the details of one API key?
+  - id: replaceCloudStreamnativeIoV1alpha1NamespacedAPIKey
+    intent: Replace an API key
+    question: How do I overwrite an API key's spec?
+  - id: deleteCloudStreamnativeIoV1alpha1NamespacedAPIKey
+    intent: Delete an API key
+    question: How do I revoke an API key?
+  - id: patchCloudStreamnativeIoV1alpha1NamespacedAPIKey
+    intent: Patch an API key
+    question: Can I rotate an API key's secret without replacing it?
+  - id: listCloudStreamnativeIoV1alpha1NamespacedCloudConnection
+    intent: List cloud connections in a namespace
+    question: Which cloud connections exist in my namespace?
+  - id: readCloudStreamnativeIoV1alpha1NamespacedCloudConnection
+    intent: Get a cloud connection
+    question: What are the details of one cloud connection?
+  - id: replaceCloudStreamnativeIoV1alpha1NamespacedCloudConnection
+    intent: Replace a cloud connection
+    question: How do I overwrite a cloud connection's spec?
+  phrasing_ops: 48
   slug: streamnative-cloudstreamnativeio-v1alpha1-api
 - baseURL: https://api.streamnative.cloud
   baseurl_source: declared
   description: The ksn-consumer-group API from StreamNative — 4 operation(s) for ksn-consumer-group.
   name: StreamNative Ksn Consumer Group API
+  phrasing_intents:
+  - id: listConsumerGroups
+    intent: List consumer groups in the cluster
+    question: Which consumer groups exist in my Kafka cluster?
+  - id: getConsumerGroupLags
+    intent: Get consumer lag for a group
+    question: How far behind are the consumers in a group?
+  - id: listConsumerGroupsSpecifiedByTheConsumerGroupId
+    intent: Get a consumer group's details
+    question: What state is a particular consumer group in?
+  - id: listConsumersBySpecifiedConsumerGroup
+    intent: List consumers in a group
+    question: Which consumers are members of a consumer group?
+  phrasing_ops: 4
   slug: streamnative-ksn-consumer-group-api
 - baseURL: https://api.streamnative.cloud
   baseurl_source: declared
   description: The ksn-topics API from StreamNative — 5 operation(s) for ksn-topics.
   name: StreamNative Ksn Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List topics in a namespace
+    question: Which topics exist in my Kafka namespace?
+  - id: createTopic
+    intent: Create a Kafka topic
+    question: How do I create a new topic with a given number of partitions?
+  - id: getTopic
+    intent: Get a topic's configuration
+    question: What is the replication factor and partition count of a topic?
+  - id: deleteTopic
+    intent: Delete a topic
+    question: How do I permanently delete a topic and its data?
+  - id: getTopicMessages
+    intent: Read messages from a topic
+    question: How do I read messages from a topic starting at a given offset?
+  - id: produceRecords
+    intent: Produce records to a topic
+    question: How do I send messages to a Kafka topic?
+  - id: unloadTopic
+    intent: Unload a topic from memory
+    question: How do I free memory used by a topic that isn't being read?
+  phrasing_ops: 7
   slug: streamnative-ksn-topics-api
 artifact_total: 40
 common:
@@ -77,7 +150,7 @@ common:
   url: integrations/streamnative-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/streamnative/capabilities/streamnative-capability-edges.yml
-  title: ''
+  title: StreamNative Business Capability Map
   type: CapabilityMap
   url: capabilities/streamnative-capability-edges.yml
 - group: agent
@@ -216,12 +289,48 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://streamnative.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/streamnative/terms/streamnative-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/streamnative-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/streamnative/privacy/streamnative-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/streamnative-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/streamnative/eligibility/streamnative-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/streamnative-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/streamnative/ai-preferences/streamnative-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/streamnative-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/streamnative/streamnative-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/streamnative/dataplusagent-hackathon-tutorial
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.streamnative.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.streamnative.io/.well-known/skills/index.json
 created: '2026-10-13'
 description: StreamNative is the company founded by the original creators of Apache Pulsar, offering StreamNative Cloud - a managed data streaming platform that runs Apache Pulsar and Apache Kafka-compatible (Kafka protocol) clusters as Serverless, Dedicated, BYOC and self-managed Private Cloud deployments, with Lakehouse storage integration, connectors and Pulsar Functions. It publishes a Kubernetes-style Cloud API at api.streamnative.cloud for managing API keys, service accounts, Pulsar instances, clusters and gateways, a Kafka REST API, and an MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Streamnative Finops
+  name: StreamNative Finops
   primary_unit: ''
   service_category: ''
   slug: streamnative-finops
@@ -326,21 +435,21 @@ modified: '2026-10-13'
 name: StreamNative
 nav: Providers
 network: true
-overview: 'StreamNative publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Cloud Streamnative Io V1alpha1 API, Ksn Consumer Group API, and Ksn Topics API. Tagged areas include Company, Data Streaming, Apache Pulsar, Apache Kafka, and Messaging.
+overview: 'StreamNative publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Cloud Streamnative Io V1alpha1 API, Ksn Consumer Group API, and Ksn Topics API. Tagged areas include Company, Data Streaming, Apache Pulsar, Apache Kafka, and Messaging.
 
 
   The StreamNative catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  StreamNative''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
+  StreamNative''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Streamnative Plans Pricing
+- name: StreamNative Plans Pricing
   plan_count: 3
   slug: streamnative-plans-pricing
-- name: Streamnative Price Estimates
+- name: StreamNative Price Estimates
   plan_count: 0
   slug: streamnative-price-estimates
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -356,23 +465,40 @@ rules:
   slug: streamnative-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.55
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.1
   facets:
-    access_clarity: 57.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 29.8
-    discoverability: 80.8
-    operational_transparency: 2.6
-  previous_composite: 53.8
+    contract_quality: 63.3
+    developer_ergonomics: 52.8
+    discoverability: 81.7
+    operational_transparency: 4.8
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,21 +513,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/streamnative/streamnative-2026-11-03T143922.png
 security:
 - kind: authentication
-  name: Streamnative Authentication
+  name: StreamNative Authentication
   slug: streamnative-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Streamnative Domain Security
+  name: StreamNative Domain Security
   slug: streamnative-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: streamnative

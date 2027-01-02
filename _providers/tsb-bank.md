@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Tsb Bank Agentic Access
+  name: TSB Bank Agentic Access
   operation_count: 31
   slug: tsb-bank-agentic-access
   summary_line: 31 operations · 6 acting · 1 human-in-the-loop
@@ -64,6 +74,7 @@ apis:
   slug: tsb-bank-atm-api
 - baseURL: https://apis.tsb.co.uk
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authorization Server APIs API from TSB Bank — 9 operation(s) for authorization server apis.
   name: TSB Bank Authorization Server APIs API
   slug: tsb-bank-authorization-server-apis-api
@@ -113,7 +124,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tsb-bank/capabilities/tsb-bank-capability-edges.yml
-  title: ''
+  title: TSB Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/tsb-bank-capability-edges.yml
 - group: other
@@ -243,6 +254,11 @@ common:
   title: ''
   type: Support
   url: https://www.tsb.co.uk/help-and-support/
+- group: other
+  href: https://artifacts.apis.io/tsb-bank/privacy/tsb-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tsb-bank-privacy-policy.yml
 created: '2026-07-23'
 description: 'TSB Bank plc is a British retail and commercial bank headquartered in Edinburgh, offering current accounts, savings, mortgages, personal loans, credit cards, and insurance to personal and business customers across the United Kingdom. Spun out of Lloyds Banking Group in 2013 and listed before being acquired in 2015, TSB is a wholly owned subsidiary of the Spanish banking group Banco Sabadell. It is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the PRA. As an FCA-authorised account servicing payment service provider (ASPSP) under PSD2, TSB participates in UK Open Banking and publishes its APIs conformant to the Open Banking Implementation Entity (OBIE) standards through a public developer portal at apis.developer.tsb.co.uk. TSB is not one of the nine CMA-mandated banks (CMA9) but implements the same OBIE Open Data and Read/Write API family: unauthenticated Open Data reference APIs plus FAPI-secured Account and Transaction
   Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CBPII) services secured with OAuth2/OIDC, mutual-TLS, and PSD2 strong customer authentication.'
@@ -252,14 +268,14 @@ modified: '2026-07-23'
 name: TSB Bank
 nav: Providers
 network: true
-overview: 'TSB Bank publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, Authorization Server APIs API, BCA API, and 9 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'TSB Bank publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including ATM API, Authorization Server APIs API, BCA API, and 9 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The TSB Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TSB Bank''s developer surface includes authentication, documentation, support, and 25 more developer resources.'
-random_paper: 18
+  TSB Bank''s developer surface includes authentication, documentation, support, and 26 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -274,28 +290,45 @@ rules:
     warn: 9
   slug: tsb-bank-rules
 scopes:
-- name: Tsb Bank Scopes
+- name: TSB Bank Scopes
   scope_count: 9
   slug: tsb-bank-scopes
   summary_line: 9 scopes · implicit
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.59
+      facet: regulatory
+      mean: 20.4
+      score: 51.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.62
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 39.2
-    developer_ergonomics: 44.6
+    contract_quality: 44.0
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,12 +337,12 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.3
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 33.3
       derived: 0
       marker_coverage: 0.0
       total: 9
@@ -320,13 +353,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 51.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -334,15 +369,15 @@ score:
 screenshot: https://apis.io/screenshots/tsb-bank/tsb-bank-2026-09-02T164446.png
 security:
 - kind: authentication
-  name: Tsb Bank Authentication
+  name: TSB Bank Authentication
   slug: tsb-bank-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Tsb Bank Domain Security
+  name: TSB Bank Domain Security
   slug: tsb-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tsb Bank Vulnerability Disclosure
+  name: TSB Bank Vulnerability Disclosure
   slug: tsb-bank-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

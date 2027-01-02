@@ -11,37 +11,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
+    agentic_commerce: self
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 67.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Factline Dev Agentic Access
+  name: factline-dev Agentic Access
   operation_count: 95
   slug: factline-dev-agentic-access
   summary_line: 95 operations
@@ -49,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://factline.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: The Free API from factline-dev — 52 operation(s) for free.
   name: factline-dev Free API
   slug: factline-dev-free-api
@@ -59,6 +70,11 @@ apis:
   slug: factline-dev-paid-x402-api
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/factline-dev/mcp/factline-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/factline-dev-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/factline-dev/agentic-access/factline-dev-agentic-access.yml
   title: ''
@@ -187,6 +203,31 @@ common:
   title: ''
   type: Pricing
   url: https://factline.dev/#prices
+- group: commercial
+  href: https://artifacts.apis.io/factline-dev/terms/factline-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/factline-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/factline-dev/privacy/factline-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/factline-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/factline-dev/eligibility/factline-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/factline-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/factline-dev/ai-preferences/factline-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/factline-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/factline-dev/data-license/factline-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/factline-dev-data-license.yml
 created: '2026-10-29'
 description: Factline provides a unified API for financial teams and AI agents to verify suppliers and payees against official records. It offers KYB, invoice validation, IBAN, VAT, sanctions, and PEP checks in a single call, enabling compliance and risk management. Pricing starts from $0.001 per check, with a free trial available. The service aims to streamline due diligence and reduce fraud in payments.
 image: https://factline.dev/og.png
@@ -200,13 +241,13 @@ modified: '2026-10-29'
 name: factline-dev
 nav: Providers
 network: true
-overview: 'factline-dev publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Free API and Paid (x402) API. Tagged areas include Company, Finance, Compliance, and KYB.
+overview: 'factline-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Free API and Paid (x402) API. Tagged areas include Company, Finance, Compliance, and KYB.
 
 
   The factline-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  factline-dev''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, changelog, pricing, and 21 more developer resources.'
+  factline-dev''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, changelog, pricing, and 27 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -222,30 +263,41 @@ rules:
     warn: 1
   slug: factline-dev-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    base: 47.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.15
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.3
   facets:
-    access_clarity: 26.3
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 26.2
-    discoverability: 64.3
-    operational_transparency: 13.2
+    contract_quality: 63.2
+    developer_ergonomics: 39.5
+    discoverability: 76.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.1
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,16 +306,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -271,15 +323,15 @@ score:
 screenshot: https://apis.io/screenshots/factline-dev/factline-dev-2026-11-03T131809.png
 security:
 - kind: authentication
-  name: Factline Dev Authentication
+  name: factline-dev Authentication
   slug: factline-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Factline Dev Domain Security
+  name: factline-dev Domain Security
   slug: factline-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Factline Dev Vulnerability Disclosure
+  name: factline-dev Vulnerability Disclosure
   slug: factline-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: factline-dev

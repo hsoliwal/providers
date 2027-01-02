@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 2
-  name: Mail In A Box Agentic Access
+  name: Mail-in-a-Box Agentic Access
   operation_count: 49
   slug: mail-in-a-box-agentic-access
   summary_line: 49 operations · 28 acting · 2 human-in-the-loop
@@ -82,8 +92,13 @@ apis:
   description: Static web hosting operations, which include getting domain information and updating domain root directories.
   name: Mail-in-a-Box Web API
   slug: mail-in-a-box-web-api
-artifact_total: 23
+artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/mail-in-a-box/capabilities/mail-in-a-box-capability-edges.yml
+  title: Mail-in-a-Box Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mail-in-a-box-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mail-in-a-box/agentic-access/mail-in-a-box-agentic-access.yml
   title: ''
@@ -165,9 +180,48 @@ common:
 created: '2026-10-27'
 description: Mail-in-a-Box provides an easy-to-deploy, self-hosted mail server solution that includes a web-based control panel and a RESTful HTTP API for managing email accounts, DNS records, backups, and system monitoring. It aims to give users control over their email infrastructure while simplifying setup and maintenance.
 json_schemas:
+- name: DNSCustomRecordsResponse
+  property_count: 0
+  slug: mail-in-a-box-dnscustom-records-response
+- name: DNSDumpResponse
+  property_count: 0
+  slug: mail-in-a-box-dnsdump-response
+- name: DNSSecondaryNameserverAddRequest
+  property_count: 1
+  slug: mail-in-a-box-dnssecondary-nameserver-add-request
+- name: DNSSecondaryNameserverAddResponse
+  property_count: 0
+  slug: mail-in-a-box-dnssecondary-nameserver-add-response
+- name: DNSSecondaryNameserverResponse
+  property_count: 1
+  slug: mail-in-a-box-dnssecondary-nameserver-response
+- name: DNSUpdateRequest
+  property_count: 1
+  slug: mail-in-a-box-dnsupdate-request
+- name: LogoutResponse
+  property_count: 1
+  slug: mail-in-a-box-logout-response
 - name: MailAliasUpsertRequest
   property_count: 4
   slug: mail-in-a-box-mail-alias-upsert-request
+- name: MeResponse
+  property_count: 5
+  slug: mail-in-a-box-me-response
+- name: MfaDisableRequest
+  property_count: 1
+  slug: mail-in-a-box-mfa-disable-request
+- name: MfaDisableSuccessResponse
+  property_count: 0
+  slug: mail-in-a-box-mfa-disable-success-response
+- name: MfaEnableRequest
+  property_count: 3
+  slug: mail-in-a-box-mfa-enable-request
+- name: MfaEnableSuccessResponse
+  property_count: 0
+  slug: mail-in-a-box-mfa-enable-success-response
+- name: MfaStatusResponse
+  property_count: 2
+  slug: mail-in-a-box-mfa-status-response
 - name: SSLCertificateInstallRequest
   property_count: 3
   slug: mail-in-a-box-sslcertificate-install-request
@@ -193,14 +247,14 @@ modified: '2026-10-27'
 name: Mail-in-a-Box
 nav: Providers
 network: true
-overview: 'Mail-in-a-Box publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including DNS API, Mail API, MFA API, and 4 more. Tagged areas include Company, Email, Self-Hosted, Open Source, and Automation.
+overview: 'Mail-in-a-Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including DNS API, Mail API, MFA API, and 4 more. Tagged areas include Company, Email, Self-Hosted, Open Source, and Automation.
 
 
   The Mail-in-a-Box catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mail-in-a-Box''s developer surface includes authentication and 15 more developer resources.'
-random_paper: 19
+  Mail-in-a-Box''s developer surface includes authentication and 16 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -216,29 +270,46 @@ rules:
   slug: mail-in-a-box-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 63.3
-    developer_ergonomics: 20.8
+    contract_quality: 69.6
+    developer_ergonomics: 20.3
     discoverability: 69.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.1
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -264,11 +335,11 @@ score:
 screenshot: https://apis.io/screenshots/mail-in-a-box/mail-in-a-box-2026-11-03T135237.png
 security:
 - kind: authentication
-  name: Mail In A Box Authentication
+  name: Mail-in-a-Box Authentication
   slug: mail-in-a-box-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mail In A Box Domain Security
+  name: Mail-in-a-Box Domain Security
   slug: mail-in-a-box-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

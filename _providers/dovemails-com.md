@@ -15,34 +15,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Dovemails Com Agentic Access
+  name: dovemails-com Agentic Access
   operation_count: 3
   slug: dovemails-com-agentic-access
   summary_line: 3 operations · 2 acting
@@ -60,6 +70,11 @@ apis:
   slug: dovemails-com-status-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/dovemails-com/capabilities/dovemails-com-capability-edges.yml
+  title: dovemails-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/dovemails-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/dovemails-com/data-model/dovemails-com-data-model.yml
   title: ''
@@ -183,6 +198,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dovemails.com/#privacy
+- group: other
+  href: https://artifacts.apis.io/dovemails-com/privacy/dovemails-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dovemails-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -216,13 +236,13 @@ modified: '2026-10-30'
 name: dovemails-com
 nav: Providers
 network: true
-overview: 'dovemails-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Send API and Status API. Tagged areas include Company, Email, Software-as-a-Service, and Marketing.
+overview: 'dovemails-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Send API and Status API. Tagged areas include Company, Email, Software-as-a-Service, and Marketing.
 
 
   The dovemails-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  dovemails-com''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 21 more developer resources.'
+  dovemails-com''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 23 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -239,23 +259,46 @@ rules:
   slug: dovemails-com-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.57
+      facet: regulatory
+      mean: 15.1
+      score: 18.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.1
   facets:
-    access_clarity: 15.8
+    access_clarity: 14.9
     contract_governance: 35.6
-    contract_quality: 44.1
-    developer_ergonomics: 39.8
-    discoverability: 56.7
+    contract_quality: 50.0
+    developer_ergonomics: 52.8
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,22 +314,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/dovemails-com/dovemails-com-2026-11-03T131001.png
 security:
 - kind: authentication
-  name: Dovemails Com Authentication
+  name: dovemails-com Authentication
   slug: dovemails-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dovemails Com Domain Security
+  name: dovemails-com Domain Security
   slug: dovemails-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

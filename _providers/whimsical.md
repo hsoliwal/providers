@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -145,6 +155,10 @@ common:
   title: ''
   type: Pricing
   url: https://whimsical.com/pricing
+- group: build
+  title: ''
+  type: Integrations
+  url: https://help.whimsical.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/whimsical/plans/whimsical-plans-pricing.yml
   title: ''
@@ -164,6 +178,14 @@ common:
   title: ''
   type: Blog
   url: https://whimsical.com/_next_public/feed.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/whimsicalcode/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/whimsicalcode/wlens
 created: '2026-05-08'
 description: Whimsical is a visual workspace for boards, mind maps, flowcharts, wireframes, and documents. The Whimsical API is in limited beta with read-only endpoints for users, teams, comments, and files; user provisioning is exposed only through SCIM 2.0.
 finops:
@@ -184,13 +206,13 @@ modified: '2026-05-08'
 name: Whimsical
 nav: Providers
 network: true
-overview: 'Whimsical publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments.list API, Files.get API, Files.list API, and 4 more. Tagged areas include Collaboration, Diagramming, Flowcharts, Wireframes, and Mind Maps.
+overview: 'Whimsical publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Comments.list API, Files.get API, Files.list API, and 4 more. Tagged areas include Collaboration, Diagramming, Flowcharts, Wireframes, and Mind Maps.
 
 
   The Whimsical catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Whimsical''s developer surface includes authentication, pricing, engineering blog, and 10 more developer resources.'
+  Whimsical''s developer surface includes authentication, pricing, engineering blog, and 13 more developer resources.'
 plans:
 - name: Whimsical Plans Pricing
   plan_count: 1
@@ -220,7 +242,24 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.7
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.16
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.5
@@ -228,15 +267,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 23.8
+    contract_quality: 48.7
+    developer_ergonomics: 29.5
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 30.7
+    operational_transparency: 19.0
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -266,7 +305,7 @@ security:
 - kind: domain-security
   name: Whimsical Domain Security
   slug: whimsical-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Whimsical Vulnerability Disclosure
   slug: whimsical-vulnerability-disclosure

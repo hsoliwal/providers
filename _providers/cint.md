@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 64
+- acting_count: 61
   human_in_the_loop: 0
   name: Cint Agentic Access
   operation_count: 158
   slug: cint-agentic-access
-  summary_line: 158 operations · 64 acting
+  summary_line: 158 operations · 61 acting
 api_count: 1
 apis:
 - baseURL: https://api.cint.com/v1
@@ -264,7 +274,7 @@ common:
   url: https://www.cint.com/feed/
 - group: other
   href: https://artifacts.apis.io/cint/capabilities/cint-capability-edges.yml
-  title: ''
+  title: Cint Business Capability Map
   type: CapabilityMap
   url: capabilities/cint-capability-edges.yml
 - group: company
@@ -397,9 +407,14 @@ common:
   url: overlays/cint-demand-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/cint/arazzo/cint-launch-target-group.yml
-  title: ''
+  title: Launch a Cint Exchange Target Group
   type: Arazzo
   url: arazzo/cint-launch-target-group.yml
+- group: other
+  href: https://artifacts.apis.io/cint/privacy/cint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cint-privacy-policy.yml
 created: '2026-07-17'
 description: 'Cint is the world''s largest global research marketplace, connecting researchers, brands, and agencies with millions of survey respondents across 130+ countries. The Cint Exchange Demand API is a REST API for buying market-research sample programmatically: create projects and target groups, run feasibility, launch and manage fielding runs, handle respondent exclusions and recontacts, reconcile completed interviews, and receive event notifications via webhooks. Cint also operates Lucid Measurement (ad-campaign brand lift) and Cint Engage (audience monetization). Surfaced as a Creandum portfolio company and enriched from Cint''s public developer portal.'
 image: https://www.cint.com/favicon.ico
@@ -408,14 +423,14 @@ modified: '2026-10-06'
 name: Cint
 nav: Providers
 network: true
-overview: 'Cint publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Allocation Templates Admin API, Definitions API, and 22 more. Tagged areas include Company, Market Research, Survey Sample, Consumer Insights, and Data Collection.
+overview: 'Cint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, Allocation Templates Admin API, Definitions API, and 22 more. Tagged areas include Company, Market Research, Survey Sample, Consumer Insights, and Data Collection.
 
 
   The Cint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cint''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 24 more developer resources.'
-random_paper: 22
+  Cint''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 25 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -430,24 +445,41 @@ rules:
     warn: 16
   slug: cint-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.49
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 58.3
-    developer_ergonomics: 58.9
+    contract_quality: 59.2
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 54.7
+    operational_transparency: 35.7
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -463,9 +495,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -479,7 +511,7 @@ security:
 - kind: domain-security
   name: Cint Domain Security
   slug: cint-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Cint Trust Center
   slug: cint-trust-center

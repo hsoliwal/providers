@@ -16,32 +16,42 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bnm Farm Agentic Access
+  name: BNM Data Shop Agentic Access
   operation_count: 462
   slug: bnm-farm-agentic-access
   summary_line: 462 operations · 2 acting
@@ -49,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://ticks.bnm.farm
   baseurl_source: declared
+  conformant_ops: 0
   description: The free API from BNM Data Shop — 153 operation(s) for free.
   name: BNM Data Shop Free API
   slug: bnm-farm-free-api
@@ -59,6 +70,11 @@ apis:
   slug: bnm-farm-paid-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/bnm-farm/capabilities/bnm-farm-capability-edges.yml
+  title: BNM Data Shop Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bnm-farm-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bnm-farm/agentic-access/bnm-farm-agentic-access.yml
   title: ''
@@ -142,6 +158,16 @@ common:
   title: ''
   type: Support
   url: https://bnm.farm/support
+- group: commercial
+  href: https://artifacts.apis.io/bnm-farm/terms/bnm-farm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bnm-farm-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bnm-farm/data-license/bnm-farm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bnm-farm-data-license.yml
 created: '2026-11-02'
 description: BNM Data Shop provides official data access for agents, offering tables such as ticks and import alerts with a pay‑per‑use pricing model. Users can retrieve documents via simple GET requests, with pricing per door and per document. The service includes free search endpoints and cross‑door firm checks covering regulatory filings and enforcement actions. It aims to be a transparent, low‑cost data marketplace for compliance and research purposes.
 layout: provider
@@ -153,14 +179,14 @@ modified: '2026-11-02'
 name: BNM Data Shop
 nav: Providers
 network: true
-overview: 'BNM Data Shop publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Free API and Paid API. Tagged areas include Data, Marketplace, Compliance, and Agents.
+overview: 'BNM Data Shop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Free API and Paid API. Tagged areas include Data, Marketplace, Compliance, and Agents.
 
 
   The BNM Data Shop catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BNM Data Shop''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 13 more developer resources.'
-random_paper: 16
+  BNM Data Shop''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 16 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -175,22 +201,47 @@ rules:
     warn: 2
   slug: bnm-farm-rules
 score:
-  band: thin
-  composite: 28.6
+  band: emerging
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.54
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 6.4
     contract_governance: 22.0
-    contract_quality: 50.5
-    developer_ergonomics: 20.2
-    discoverability: 53.3
+    contract_quality: 57.0
+    developer_ergonomics: 11.6
+    discoverability: 63.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -205,20 +256,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bnm Farm Authentication
+  name: BNM Data Shop Authentication
   slug: bnm-farm-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bnm Farm Domain Security
+  name: BNM Data Shop Domain Security
   slug: bnm-farm-domain-security
   summary_line: TLSv1.3
 slug: bnm-farm

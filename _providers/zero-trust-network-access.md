@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Cloudflare Zero Trust (formerly Cloudflare for Teams / Cloudflare Access) provides ZTNA, secure web gateway, browser isolation, CASB, and DLP through a single global edge platform. The Cloudflare API '
@@ -88,7 +98,7 @@ apis:
   description: Global Cloudflare WARP override state.
   name: Zero Trust Network Access WARP Override API
   slug: zero-trust-network-access-warp-override-api
-artifact_total: 45
+artifact_total: 53
 collections:
 - collection_type: open
   name: Cloudflare Zero Trust Network Access Deployment Groups API
@@ -126,7 +136,7 @@ common:
   url: finops/zero-trust-network-access-finops.yml
 - group: other
   href: https://artifacts.apis.io/zero-trust-network-access/capabilities/zero-trust-network-access-capability-edges.yml
-  title: ''
+  title: Zero Trust Network Access Business Capability Map
   type: CapabilityMap
   url: capabilities/zero-trust-network-access-capability-edges.yml
 - group: auth
@@ -227,6 +237,10 @@ common:
   title: ZTNA Vocabulary
   type: Resources
   url: vocabulary/zero-trust-network-access-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cloudflare.com/partners/technology-partners/
 created: '2025'
 description: Zero Trust Network Access (ZTNA) is a security framework and product category that grants access to private applications and resources based on identity, device posture, and context, rather than network location. ZTNA replaces the implicit trust of legacy VPNs with explicit per-request verification, creating one-to-one encrypted tunnels between authenticated users and the specific applications they are authorized to use. This topic collects the leading ZTNA vendors, the standards bodies that govern the underlying primitives, and the data schemas used to describe access policies, identities, devices, and resources.
 examples:
@@ -262,6 +276,23 @@ finops:
   slug: zero-trust-network-access-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zero-trust-network-access.png
+integrations:
+- description: Enterprise identity provider used by virtually all ZTNA platforms.
+  name: Okta
+- description: Cloud identity platform integrated as IdP for ZTNA brokers.
+  name: Microsoft Entra ID
+- description: EDR signals fed into ZTNA device-posture rules.
+  name: CrowdStrike Falcon
+- description: EDR signals fed into ZTNA device-posture rules.
+  name: SentinelOne
+- description: macOS / iOS MDM signals integrated into device posture for ZTNA.
+  name: Jamf
+- description: Microsoft Endpoint Manager signals integrated into device posture for ZTNA.
+  name: Intune
+- description: SIEM destination for ZTNA access and audit logs.
+  name: Splunk
+- description: ITSM workflow integration for granting and revoking ZTNA access.
+  name: ServiceNow
 json_schemas:
 - name: ZTNA Protected Application
   property_count: 9
@@ -286,18 +317,18 @@ modified: '2026-05-03'
 name: Zero Trust Network Access
 nav: Providers
 network: true
-overview: 'Zero Trust Network Access publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deployment Groups API, Devices API, DEX Tests API, and 9 more. Tagged areas include Access Control, Cloud Security, Cybersecurity, Identity and Access Management, and Network Access.
+overview: 'Zero Trust Network Access publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Deployment Groups API, Devices API, DEX Tests API, and 9 more. Tagged areas include Access Control, Cloud Security, Cybersecurity, Identity and Access Management, and Network Access.
 
 
   The Zero Trust Network Access catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zero Trust Network Access'' developer surface includes documentation, developer portal, code examples, and 23 more developer resources.'
+  Zero Trust Network Access'' developer surface includes documentation, developer portal, code examples, and 24 more developer resources.'
 plans:
 - name: Zero Trust Network Access Plans Pricing
   plan_count: 3
   slug: zero-trust-network-access-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Zero Trust Network Access Rate Limits
@@ -316,7 +347,24 @@ rules:
   slug: zero-trust-network-access-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 15.1
+      score: 31.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.65
   coverage:
     artifact_dirs: 16
     catalog_earned: 49.3
@@ -324,15 +372,15 @@ score:
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 54.1
-    developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 35.8
+    contract_quality: 60.9
+    developer_ergonomics: 37.2
+    discoverability: 57.1
+    operational_transparency: 21.4
+  previous_composite: 36.0
   provenance:
     contracts:
       callable: 100.0
@@ -344,9 +392,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

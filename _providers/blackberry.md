@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -104,6 +114,11 @@ common:
   title: ''
   type: Security
   url: https://www.blackberry.com/en/secure-communications/blackberry-coordinated-vulnerability-disclosure-policy
+- group: other
+  href: https://artifacts.apis.io/blackberry/privacy/blackberry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackberry-privacy-policy.yml
 created: '2026-07-17'
 description: BlackBerry Limited is a Canadian intelligent security software and services company headquartered in Waterloo, Ontario, and listed on the NYSE and TSX as BB. Once known for its smartphones, BlackBerry today builds embedded and cybersecurity software for enterprises and governments. Its portfolio spans QNX (a real-time operating system for automotive and embedded/IoT systems), Cylance AI-driven endpoint protection, BlackBerry UEM (Unified Endpoint Management), BlackBerry AtHoc critical event management and mass notification, BlackBerry SecuSUITE secure voice and messaging, BlackBerry Workspaces secure file sharing, and the BlackBerry Dynamics secure mobility platform. Developers integrate with these products through REST APIs and SDKs, including the BlackBerry UEM Web Services REST API, the BlackBerry AtHoc API (v2, REST with OpenID Connect / OAuth 2 auth), and the BlackBerry Dynamics SDKs for iOS, Android, Cordova, and React Native. This profile was added to the API Evangelist
   network as a portfolio-company lead and enriched by the pipeline from BlackBerry's public developer surface.
@@ -116,26 +131,37 @@ network: true
 overview: 'Blackberry is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Unified Endpoint Management, Mobile Security, and Secure Communications.
 
 
-  Blackberry''s developer surface includes documentation, API reference, support, engineering blog, and 11 more developer resources.'
-random_paper: 1
+  Blackberry''s developer surface includes documentation, API reference, support, engineering blog, and 12 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 15.1
+      score: 21.9
+      weight: 0.15
+    base: 15.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.14
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,15 +169,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.7
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

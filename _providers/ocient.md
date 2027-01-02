@@ -15,41 +15,97 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://docs.ocient.com/api-playgrounds/ocient-http-query-api
   baseurl_source: declared
   description: The Ocient HTTP Query API API from Ocient — 10 operation(s) for ocient http query api.
   name: Ocient HTTP Query API
+  phrasing_intents:
+  - id: postOcientHttpQueryApiExecute
+    intent: Run a SQL statement and stream results
+    question: How do I run a complex SQL query and get results back as they arrive?
+  - id: getOcientHttpQueryApiExecute
+    intent: Run a simple SQL query via GET
+    question: Can I run a short SQL statement by passing it in the URL?
+  - id: getOcientHttpQueryApiInfo
+    intent: Get system version and API info
+    question: What version of the Ocient System and HTTP Query API server am I connected to?
+  - id: postOcientHttpQueryApiLogin
+    intent: Log in and get an access token
+    question: How do I authenticate a username and password to get an access token?
+  - id: postOcientHttpQueryApiLogout
+    intent: End the current session
+    question: How do I end my current SQL session without invalidating my access token?
+  - id: postOcientHttpQueryApiSsoAuthentication
+    intent: Start single sign-on authentication
+    question: How do I start SSO authentication and get redirected to the identity provider?
+  - id: getOcientHttpQueryApiCallback
+    intent: Exchange the SSO code for a token
+    question: After logging in with SSO, how do I exchange the authorization code for a token?
+  - id: postOcientHttpQueryApiSsoToken
+    intent: Exchange an SSO token for an Ocient token
+    question: How do I trade an OpenID identity or access token for an Ocient access token?
+  phrasing_ops: 11
   slug: ocient-ocient-http-query-api-api
 - baseURL: https://docs.ocient.com/api-playgrounds/ocient-http-query-api
   baseurl_source: declared
   description: The System Information REST Endpoints API from Ocient — 6 operation(s) for system information rest endpoints.
   name: Ocient System Information REST Endpoints API
+  phrasing_intents:
+  - id: getSystemInformationRestEndpointsGetStatistics
+    intent: Get node statistics
+    question: What are the statistics for each node in the database?
+  - id: getSystemInformationRestEndpointsGetVersion
+    intent: Get the software version
+    question: Which version of the software is running?
+  - id: getSystemInformationRestEndpointsGetStatus
+    intent: Get the software status
+    question: Is the software running and healthy?
+  - id: getSystemInformationRestEndpointsGetConfiguration
+    intent: Get this node's configuration
+    question: What configuration does this node use?
+  - id: getSystemInformationRestEndpointsGetConfigurationOfWholeSystem
+    intent: Get the system-wide configuration
+    question: What is the configuration of the whole system?
+  - id: getSystemInformationRestEndpointsGetConfigurationParameters
+    intent: Get configuration parameter values
+    question: What are the current values of the configuration parameters?
+  phrasing_ops: 6
   slug: ocient-system-information-rest-endpoints-api
 artifact_total: 15
 collections:
@@ -234,6 +290,36 @@ common:
   title: ''
   type: Contact
   url: mailto:info@ocient.com
+- group: commercial
+  href: https://artifacts.apis.io/ocient/terms/ocient-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ocient-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/privacy/ocient-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ocient-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/compliance/ocient-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ocient-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ocient/eligibility/ocient-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ocient-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ocient/ai-preferences/ocient-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ocient-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocient/data-license/ocient-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ocient-data-license.yml
 created: '2026-08-02'
 description: Ocient is a Chicago-based data platform company founded in 2016 that builds OcientAIQ, a unified data platform for petabyte-scale analytics and production AI. Its Compute-Adjacent Storage Architecture (CASA) colocates NVMe storage with compute so that ingest, query optimization, machine learning, geospatial analysis, security and governance run against very large datasets without moving the data. The platform is reached with standard SQL over a JDBC driver, the pyocient Python DB-API 2.0 driver, a SQLAlchemy dialect, an Apache Spark connector, and an HTTP Query API that executes SQL statements over REST and returns JSON. Ocient serves communications service providers, national security and intelligence, adtech, and financial services customers, and offers OcientCloud, customer-deployed, and hybrid deployment models.
 finops:
@@ -254,18 +340,18 @@ modified: '2026-09-16'
 name: Ocient
 nav: Providers
 network: true
-overview: 'Ocient publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: HTTP Query API and System Information REST Endpoints API. Tagged areas include Company, Data, Analytics, Data Warehouse, and Database.
+overview: 'Ocient publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: HTTP Query API and System Information REST Endpoints API. Tagged areas include Company, Data, Analytics, Data Warehouse, and Database.
 
 
   The Ocient catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ocient''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 31 more developer resources.'
+  Ocient''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, CLI, and 37 more developer resources.'
 plans:
 - name: Ocient Plans Pricing
   plan_count: 3
   slug: ocient-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -281,22 +367,39 @@ rules:
   slug: ocient-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.26
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 46.3
-    developer_ergonomics: 78.6
+    contract_quality: 52.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.7
+  previous_composite: 58.0
   provenance:
     conformance: first-party
     contracts:
@@ -319,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The CrowdStrike Falcon API — 1,463 documented operations across 128 service collections covering hosts, detections, incidents, real-time response, threat intelligence, cloud and container security, id
@@ -139,7 +149,7 @@ common:
   url: packages/crowdstrike-packages.yml
 - group: build
   href: https://artifacts.apis.io/crowdstrike/packages/crowdstrike-packages.yml
-  title: ''
+  title: Six official Falcon SDKs
   type: SDKs
   url: packages/crowdstrike-packages.yml
 - group: build
@@ -154,7 +164,7 @@ common:
   url: components/crowdstrike-components.yml
 - group: agent
   href: https://artifacts.apis.io/crowdstrike/skills/_index.yml
-  title: ''
+  title: CrowdStrike-published Foundry Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -204,7 +214,7 @@ common:
   url: lifecycle/crowdstrike-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/crowdstrike/changelog/crowdstrike-changelog.yml
-  title: ''
+  title: Falcon MCP server changelog (no platform-API changelog is published)
   type: ChangeLog
   url: changelog/crowdstrike-changelog.yml
 - group: design
@@ -213,7 +223,7 @@ common:
   type: Conformance
   url: conformance/crowdstrike-conformance.yml
 - group: auth
-  title: ''
+  title: CrowdStrike Trust Center — SOC 2, ISO 27001/27017, PCI DSS, FedRAMP, CSA STAR
   type: Compliance
   url: https://trust.crowdstrike.com/
 - group: auth
@@ -227,7 +237,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/crowdstrike-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Report a security bug
   type: Security
   url: https://www.crowdstrike.com/en-us/report-a-security-bug/
 - group: auth
@@ -260,15 +270,60 @@ common:
   url: https://www.crowdstrike.com/en-us/legal/privacy-notice/
 - group: other
   href: https://artifacts.apis.io/crowdstrike/asyncapi/crowdstrike-event-streams.yml
-  title: ''
+  title: Falcon Event Streams
   type: StreamingEndpoint
   url: asyncapi/crowdstrike-event-streams.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowdstrike/terms/crowdstrike-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crowdstrike-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crowdstrike/privacy/crowdstrike-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crowdstrike-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crowdstrike/eligibility/crowdstrike-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crowdstrike-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crowdstrike/ai-preferences/crowdstrike-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crowdstrike-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowdstrike/data-license/crowdstrike-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crowdstrike-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdstrike/foundry-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdstrike/fusion-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdstrike/crowdstrike-mcp-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdstrike/agentworks-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/crowdstrike/codestrike
 created: '2026-04-19'
 description: 'CrowdStrike is a US cybersecurity company and Fortune 1000 constituent whose Falcon platform delivers endpoint, cloud, identity and data protection from a single cloud-native agent. Its developer surface is substantial and public: a 1,463-operation OAuth2 REST API spanning 128 service collections, documented operation by operation on developer.crowdstrike.com, with 187 named permission scopes; six official SDKs (Python, PowerShell, Go, TypeScript/JavaScript, Rust, Ruby); a Terraform provider for Configuration as Code; Falcon Foundry, an app platform with its own CLI; a first-party open-source MCP server (falcon-mcp) exposing 166 agent tools across 28 modules; and a published set of Agent Skills for building Foundry apps. CrowdStrike does not publish an OpenAPI document, and API access requires a Falcon subscription — the API itself is included in every paid bundle.'
 finops:
 - has_sources: true
   method: derived
-  name: Crowdstrike Finops
+  name: CrowdStrike Finops
   primary_unit: device
   service_category: ''
   slug: crowdstrike-finops
@@ -289,26 +344,37 @@ overview: 'CrowdStrike is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The CrowdStrike catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CrowdStrike''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  CrowdStrike''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 48 more developer resources.'
 plans:
-- name: Crowdstrike Plans Pricing
+- name: CrowdStrike Plans Pricing
   plan_count: 8
   slug: crowdstrike-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Crowdstrike Rate Limits
+  name: CrowdStrike Rate Limits
   slug: crowdstrike-rate-limits
 scopes:
-- name: Crowdstrike Scopes
+- name: CrowdStrike Scopes
   scope_count: 187
   slug: crowdstrike-scopes
   summary_line: 187 scopes
 score:
   band: exemplar
-  composite: 67.2
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.73
+      facet: regulatory
+      mean: 15.1
+      score: 53.3
+      weight: 0.15
+    base: 61.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.31
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -316,18 +382,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 78.6
-    discoverability: 73.3
-    operational_transparency: 50.0
+    developer_ergonomics: 79.1
+    discoverability: 85.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  previous_composite: 67.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -337,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 52.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 53.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -348,19 +414,19 @@ score:
 screenshot: https://apis.io/screenshots/crowdstrike/crowdstrike-2026-06-20T175254.png
 security:
 - kind: authentication
-  name: Crowdstrike Authentication
+  name: CrowdStrike Authentication
   slug: crowdstrike-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Crowdstrike Domain Security
+  name: CrowdStrike Domain Security
   slug: crowdstrike-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Crowdstrike Vulnerability Disclosure
+  name: CrowdStrike Vulnerability Disclosure
   slug: crowdstrike-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Crowdstrike Trust Center
+  name: CrowdStrike Trust Center
   slug: crowdstrike-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, PCI DSS, FedRAMP, GDPR, CSA STAR
 skill_count: 12

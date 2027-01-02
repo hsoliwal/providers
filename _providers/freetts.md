@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'REST/JSON API for text-to-speech synthesis, audio and SRT subtitle download, and voice listing. Uses x-api-key header auth. Endpoints: POST /api/v1/tts, GET /api/audio/{file_id}, GET /api/srt/{file_id'
@@ -50,6 +60,11 @@ apis:
   slug: freetts-rest-api
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/freetts/mcp/freetts-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/freetts-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/freetts/rate-limits/freetts-rate-limits.yml
   title: ''
@@ -122,12 +137,37 @@ common:
   title: ''
   type: Components
   url: components/freetts-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/freetts/terms/freetts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freetts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freetts/privacy/freetts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freetts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freetts/eligibility/freetts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freetts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freetts/ai-preferences/freetts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freetts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/freetts/data-license/freetts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freetts-data-license.yml
 created: '2026-08-28'
 description: 'Cloud text-to-speech / AI voice service (freetts.org) offering neural voices across 75+ languages via a small REST/JSON API, plus speech-to-text, AI video and voiceover, audiobook generation, an SRT subtitle surface, and first-party Chrome, Edge and Firefox extensions. Built and operated by Outline Technologies (outline.ad), bootstrapped, founded 2025, hosted on Hetzner in Falkenstein DE behind Cloudflare. The API is a proxy over third-party neural TTS: the live GET /api/voices catalogue probed 2026-08-28 returned 1,410 voices across 152 locales sourced from Google (788), Microsoft Edge (318) and Microsoft Azure (304), of which the 318 Edge voices are the free tier. FreeTTS publishes no OpenAPI, no apis.json, no MCP server and no agent card.'
 finops:
 - has_sources: true
   method: derived
-  name: Freetts Finops
+  name: FreeTTS Finops
   primary_unit: subscription
   service_category: ''
   slug: freetts-finops
@@ -145,49 +185,60 @@ network: true
 overview: 'FreeTTS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Text-to-Speech, Speech Synthesis, AI-voice, Audio, and Media.
 
 
-  FreeTTS''s developer surface includes pricing, signup flow, support, engineering blog, and 12 more developer resources.'
+  FreeTTS''s developer surface includes pricing, signup flow, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Freetts Plans Pricing
+- name: FreeTTS Plans Pricing
   plan_count: 3
   slug: freetts-plans-pricing
-- name: Freetts Price Estimates
+- name: FreeTTS Price Estimates
   plan_count: 0
   slug: freetts-price-estimates
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Freetts Rate Limits
+  name: FreeTTS Rate Limits
   slug: freetts-rate-limits
 score:
   band: developing
-  composite: 44.7
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 17.9
+      score: 19.8
+      weight: 0.15
+    base: 43.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 69.4
     catalog_earned_first_party: 24.0
     catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 7.2
-    developer_ergonomics: 57.1
-    discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 44.7
+    contract_quality: 8.6
+    developer_ergonomics: 55.8
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 43.4
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -196,11 +247,11 @@ score:
 screenshot: https://apis.io/screenshots/freetts/freetts-2026-09-02T145541.png
 security:
 - kind: authentication
-  name: Freetts Authentication
+  name: FreeTTS Authentication
   slug: freetts-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Freetts Domain Security
+  name: FreeTTS Domain Security
   slug: freetts-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: freetts

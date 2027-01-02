@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,7 +70,7 @@ apis:
   description: Hudi timeline and commit operations
   name: Apache Hudi Timeline API
   slug: apache-hudi-timeline-api
-artifact_total: 46
+artifact_total: 51
 collections:
 - collection_type: open
   name: Apache Hudi Timeline Server Tables API
@@ -104,7 +114,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/hudi/blob/master/LICENSE
 - group: agent
@@ -152,10 +162,24 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-hudi-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hudi.apache.org/ecosystem/
 - group: company
   title: ''
   type: Blog
   url: https://hudi.apache.org/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/apache-hudi/terms/apache-hudi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-hudi-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-hudi/data-license/apache-hudi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-hudi-data-license.yml
 created: '2026-03-16'
 description: Apache Hudi is a data lake platform that provides incremental data processing primitives including upserts and incremental queries. It manages storage of large analytical datasets on distributed file systems with ACID transactions, timeline-based versioning, and integrations for Spark, Flink, and Hive.
 examples:
@@ -203,6 +227,17 @@ finops:
   slug: apache-hudi-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apache-hudi.png
+integrations:
+- description: Primary write and read engine with Hudi DataSource and Spark SQL extensions.
+  name: Apache Spark
+- description: Flink sink and source connectors for streaming writes and incremental reads.
+  name: Apache Flink
+- description: Hive Metastore sync for making Hudi tables queryable from HiveQL.
+  name: Apache Hive
+- description: Native Hudi input format support for querying Hudi tables from Presto and Trino.
+  name: Presto / Trino
+- description: Athena supports reading Hudi COW and MOR tables stored in Amazon S3.
+  name: AWS Athena
 json_schemas:
 - name: CleanConfig
   property_count: 4
@@ -251,13 +286,13 @@ modified: '2026-05-19'
 name: Apache Hudi
 nav: Providers
 network: true
-overview: 'Apache Hudi publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tables API, Timeline API, and 1 more. Tagged areas include ACID, Apache, Big Data, Data Lake, and Incremental Processing.
+overview: 'Apache Hudi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Tables API, Timeline API, and 1 more. Tagged areas include ACID, Apache, Big Data, Data Lake, and Incremental Processing.
 
 
   The Apache Hudi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Hudi''s developer surface includes documentation, getting-started guide, engineering blog, and 16 more developer resources.'
+  Apache Hudi''s developer surface includes documentation, getting-started guide, engineering blog, and 19 more developer resources.'
 plans:
 - name: Apache Hudi Plans Pricing
   plan_count: 3
@@ -293,41 +328,63 @@ rules:
   slug: apache-hudi-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: base
+      contribution: 0.44
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.06
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 46.5
-    developer_ergonomics: 31.0
+    contract_quality: 53.3
+    developer_ergonomics: 30.2
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 33.4
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 2
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

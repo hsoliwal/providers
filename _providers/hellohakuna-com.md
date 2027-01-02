@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.hellohakuna.com
@@ -147,6 +157,11 @@ common:
   title: ''
   type: Legal
   url: https://www.hellohakuna.com/impressum
+- group: other
+  href: https://artifacts.apis.io/hellohakuna-com/privacy/hellohakuna-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hellohakuna-com-privacy-policy.yml
 created: '2026-10-24'
 description: Hakuna provides a product protection platform for retail businesses, enabling merchants to create customized protection plans, set pricing and branding, and manage claims. The platform helps increase revenue and customer satisfaction by offering flexible protection options across sales channels. Founded in Germany, Hakuna serves merchants worldwide with a focus on seamless integration and excellent support.
 json_schemas:
@@ -184,8 +199,8 @@ overview: 'Hakuna is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Hakuna catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hakuna''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, support, legal docs, and 15 more developer resources.'
-random_paper: 16
+  Hakuna''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, support, legal docs, and 16 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -200,23 +215,34 @@ rules:
     warn: 1
   slug: hellohakuna-com-rules
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 31.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.27
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 26.1
-    developer_ergonomics: 29.8
-    discoverability: 70.5
-    operational_transparency: 2.6
+    contract_quality: 28.9
+    developer_ergonomics: 46.5
+    discoverability: 71.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +257,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.4
+  previous_composite: 31.1
   provenance:
     conformance: first-party
     contracts:
@@ -249,21 +275,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hellohakuna-com/hellohakuna-com-2026-11-03T133340.png
 security:
 - kind: authentication
-  name: Hellohakuna Com Authentication
+  name: Hakuna Authentication
   slug: hellohakuna-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hellohakuna Com Domain Security
+  name: Hakuna Domain Security
   slug: hellohakuna-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hellohakuna-com

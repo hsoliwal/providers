@@ -12,64 +12,155 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: Exchange access/secret keys for an access token.
   name: Airmeet Authentication API
+  phrasing_intents:
+  - id: authenticate
+    intent: Get an access token for the Airmeet API
+    question: How do I get an access token to call the Airmeet API?
+  phrasing_ops: 1
   slug: airmeet-authentication-api
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: Read events, participants, sessions, engagement and attendance data.
   name: Airmeet Event Details API
+  phrasing_intents:
+  - id: listAirmeets
+    intent: List events I can access
+    question: Which events can I see with my credentials?
+  - id: getAirmeetInfo
+    intent: Get an event's sessions and metadata
+    question: What sessions are in a particular event?
+  - id: getParticipants
+    intent: List an event's registrants
+    question: Who has registered for an event?
+  - id: getCustomFields
+    intent: Get an event's custom registration fields
+    question: What custom fields did we ask registrants to fill in for an event?
+  - id: getAttendees
+    intent: Get an event's attendance data (async)
+    question: How many people actually attended an event?
+  - id: getSessionAttendees
+    intent: Get attendance for one session (async)
+    question: How many people attended a specific session?
+  - id: listBooths
+    intent: List the booths in an event
+    question: What booths are set up for an event?
+  - id: getBoothAttendance
+    intent: Get attendance at one booth (async)
+    question: How many people visited a specific booth?
+  phrasing_ops: 14
   slug: airmeet-event-details-api
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: Create and manage events, speakers, sessions, booths and landing pages.
   name: Airmeet Manage Event API
+  phrasing_intents:
+  - id: createBooth
+    intent: Add a booth to an event
+    question: How do I add a sponsor booth to my Airmeet?
+  - id: createAirmeet
+    intent: Create an Airmeet event
+    question: How do I create a virtual event for my community?
+  - id: addSpeaker
+    intent: Add a speaker to an event
+    question: How do I add a speaker to my Airmeet?
+  - id: createSession
+    intent: Add a session to an event
+    question: How do I schedule a session on my Airmeet?
+  - id: deleteSession
+    intent: Delete a session
+    question: How do I remove a session from my Airmeet?
+  - id: updateAirmeetStatus
+    intent: Start, pause or end an event
+    question: How do I start or end an Airmeet programmatically?
+  - id: customizeLandingPage
+    intent: Customize an event's landing page
+    question: How do I change the landing page color and layout of my Airmeet?
+  - id: duplicateAirmeet
+    intent: Duplicate an event
+    question: How do I copy an existing Airmeet to a new event?
+  phrasing_ops: 8
   slug: airmeet-manage-event-api
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: List event series and the events within a series.
   name: Airmeet Manage Event Series API
+  phrasing_intents:
+  - id: listEventSeries
+    intent: List event series
+    question: Which event series exist in my community?
+  - id: listEventSeriesEvents
+    intent: List events in an event series
+    question: What events are part of a given event series?
+  phrasing_ops: 2
   slug: airmeet-manage-event-series-api
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: Add authorized attendees and block or unblock them.
   name: Airmeet Manage Registrations API
+  phrasing_intents:
+  - id: addAttendee
+    intent: Add an attendee to an event
+    question: How do I add a new attendee to an Airmeet?
+  - id: blockAttendee
+    intent: Block an attendee from an event
+    question: How do I stop an attendee from entering an Airmeet?
+  - id: unblockAttendee
+    intent: Unblock an attendee
+    question: How do I lift the block on an attendee?
+  phrasing_ops: 3
   slug: airmeet-manage-registrations-api
 - baseURL: https://api-gateway.airmeet.com/prod
   baseurl_source: declared
   description: Register webhook subscriptions for Airmeet event triggers.
   name: Airmeet Webhooks API
+  phrasing_intents:
+  - id: registerWebhook
+    intent: Subscribe a URL to Airmeet event triggers
+    question: How do I get Airmeet to send event notifications to my server?
+  phrasing_ops: 1
   slug: airmeet-webhooks-api
 artifact_total: 31
 asyncapis:
@@ -237,6 +328,10 @@ common:
   title: ''
   type: Security
   url: https://www.airmeet.com/hub/responsible-disclosure/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.airmeet.com/hub/product-integrations/
 - group: operate
   title: ''
   type: Support
@@ -261,6 +356,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.airmeet.com/hub/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/airmeet/terms/airmeet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airmeet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airmeet/privacy/airmeet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airmeet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airmeet/compliance/airmeet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/airmeet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/airmeet/eligibility/airmeet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airmeet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airmeet/ai-preferences/airmeet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airmeet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airmeet/data-license/airmeet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airmeet-data-license.yml
 created: '2026-07-17'
 description: 'Airmeet is a virtual, hybrid and in-person events platform used to run webinars, conferences, summits, meetups, workshops and trade shows with interactive stages, networking lounges, booths, polls, Q&A and engagement analytics. Its Public API lets developers create and manage events (Airmeets), sessions, speakers, booths and event series; manage registrations (add, block and unblock attendees with custom fields); pull engagement and attendance data including polls, questions, UTMs, recordings and replay attendance; and subscribe to 24+ webhook event triggers. Authentication is a two-step flow: exchange an access key and secret key for a 30-day access token, then send it as the X-Airmeet-Access-Token header. The API is served from regional gateways (default Mumbai, EU and US). Airmeet is backed by Accel, Prosus Ventures and Redpoint Ventures.'
 finops:
@@ -277,13 +402,13 @@ modified: '2026-10-06'
 name: Airmeet
 nav: Providers
 network: true
-overview: 'Airmeet publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Event Details API, Manage Event API, and 3 more. Tagged areas include Company, Cloud Saas, Event, Virtual Events, and Webinars.
+overview: 'Airmeet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Event Details API, Manage Event API, and 3 more. Tagged areas include Company, Cloud Saas, Event, Virtual Events, and Webinars.
 
 
   The Airmeet catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Airmeet''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 26 more developer resources.'
+  Airmeet''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Airmeet Plans Pricing
   plan_count: 5
@@ -307,23 +432,40 @@ rules:
   slug: airmeet-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.89
+      facet: regulatory
+      mean: 15.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.19
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 57.9
-    developer_ergonomics: 50.6
+    contract_quality: 60.3
+    developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 59.9
+    operational_transparency: 31.0
+  previous_composite: 60.3
   provenance:
     conformance: first-party
     contracts:
@@ -342,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

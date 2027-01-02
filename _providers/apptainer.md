@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,7 +71,7 @@ apis:
   description: Running container instance management
   name: Apptainer Instances API
   slug: apptainer-instances-api
-artifact_total: 16
+artifact_total: 17
 collections:
 - collection_type: open
   name: Apptainer Container Runtime Images API
@@ -129,11 +139,11 @@ common:
   type: Authentication
   url: authentication/apptainer-authentication.yml
 - group: docs
-  title: ''
+  title: Apptainer Documentation
   type: Documentation
   url: https://apptainer.org/docs/
 - group: build
-  title: ''
+  title: Apptainer GitHub
   type: GitHubOrg
   url: https://github.com/apptainer
 created: '2026-03-16'
@@ -152,6 +162,9 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apptainer.png
 json_schemas:
+- name: ContainerInstance
+  property_count: 6
+  slug: apptainer-container-instance
 - name: ContainerImage
   property_count: 8
   slug: container-image
@@ -169,7 +182,7 @@ modified: '2026-10-06'
 name: Apptainer
 nav: Providers
 network: true
-overview: 'Apptainer publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Images API and Instances API. Tagged areas include Containers, HPC, Scientific Computing, Open Source, and Linux Foundation.
+overview: 'Apptainer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Images API and Instances API. Tagged areas include Containers, HPC, Scientific Computing, Open Source, and Linux Foundation.
 
 
   The Apptainer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -211,23 +224,40 @@ rules:
   slug: apptainer-spectral-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 61.4
-    developer_ergonomics: 19.0
+    contract_quality: 66.9
+    developer_ergonomics: 18.6
     discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 34.4
+    operational_transparency: 35.7
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -240,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

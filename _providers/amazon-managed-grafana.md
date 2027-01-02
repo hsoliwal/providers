@@ -1,16 +1,17 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: true
   try_now: true
@@ -22,61 +23,135 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 12
+- acting_count: 16
   human_in_the_loop: 0
   name: Amazon Managed Grafana Agentic Access
-  operation_count: 19
+  operation_count: 25
   slug: amazon-managed-grafana-agentic-access
-  summary_line: 19 operations · 12 acting
-api_count: 1
+  summary_line: 25 operations · 16 acting
+api_count: 5
 apis:
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Managed Grafana — 2 operation(s) for tags.
   name: Amazon Managed Grafana Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Grafana workspace
+    question: Which tags are attached to my Grafana workspace?
+  - id: TagResource
+    intent: Tag a Grafana workspace
+    question: How do I add a tag to a Grafana workspace?
+  - id: UntagResource
+    intent: Remove tags from a Grafana workspace
+    question: Can I remove a tag from a Grafana workspace?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-tags-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Versions API from Amazon Managed Grafana — 1 operation(s) for versions.
   name: Amazon Managed Grafana Versions API
+  phrasing_intents:
+  - id: ListVersions
+    intent: List Grafana versions available for workspaces
+    question: Which Grafana versions can I create a workspace with?
+  phrasing_ops: 1
   slug: amazon-managed-grafana-versions-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Workspaces API from Amazon Managed Grafana — 8 operation(s) for workspaces.
   name: Amazon Managed Grafana Workspaces API
+  phrasing_intents:
+  - id: CreateWorkspace
+    intent: Create a Managed Grafana workspace
+    question: How do I spin up a new Grafana workspace without managing servers?
+  - id: ListWorkspaces
+    intent: List Managed Grafana workspaces
+    question: Which Amazon Managed Grafana workspaces exist in my account?
+  - id: DescribeWorkspace
+    intent: Describe a Managed Grafana workspace
+    question: What are the details of one Grafana workspace?
+  - id: UpdateWorkspace
+    intent: Update a Managed Grafana workspace
+    question: How do I rename an existing Grafana workspace?
+  - id: DeleteWorkspace
+    intent: Delete a Managed Grafana workspace
+    question: How do I delete a Grafana workspace I no longer use?
+  - id: CreateWorkspaceApiKey
+    intent: Create a Grafana API key for a workspace
+    question: How do I generate an API key to call a Grafana workspace's HTTP API?
+  - id: DeleteWorkspaceApiKey
+    intent: Delete a Grafana API key from a workspace
+    question: How do I revoke an API key from a Grafana workspace?
+  - id: DescribeWorkspaceAuthentication
+    intent: Describe a workspace's SSO authentication
+    question: Which SSO identity provider does my Grafana workspace use?
+  phrasing_ops: 15
   slug: amazon-managed-grafana-workspaces-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Managed Grafana Serviceaccounts API from Amazon Managed Grafana — 2 operation(s) for managed grafana serviceaccounts.
   name: Amazon Managed Grafana Managed Grafana Serviceaccounts API
+  phrasing_intents:
+  - id: CreateWorkspaceServiceAccount
+    intent: Create a service account in a workspace
+    question: How do I create a service account for automated Grafana API calls?
+  - id: ListWorkspaceServiceAccounts
+    intent: List a workspace's service accounts
+    question: Which service accounts exist in my Grafana workspace?
+  - id: DeleteWorkspaceServiceAccount
+    intent: Delete a workspace service account
+    question: Can I delete a service account from a workspace?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-serviceaccounts-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Managed Grafana Tokens API from Amazon Managed Grafana — 2 operation(s) for managed grafana tokens.
   name: Amazon Managed Grafana Managed Grafana Tokens API
+  phrasing_intents:
+  - id: CreateWorkspaceServiceAccountToken
+    intent: Create a token for a service account
+    question: How do I generate a key for a workspace service account?
+  - id: ListWorkspaceServiceAccountTokens
+    intent: List a service account's API tokens
+    question: Which API tokens exist for a workspace service account?
+  - id: DeleteWorkspaceServiceAccountToken
+    intent: Delete a service account token
+    question: Can I revoke a service account's API token?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-tokens-api
-artifact_total: 415
+artifact_total: 429
 collections:
 - collection_type: postman
   name: Amazon Managed Grafana Tags API
@@ -97,6 +172,131 @@ collections:
   name: Amazon Managed Grafana Tags Workspaces API
   slug: open-amazon-managed-grafana-workspaces-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/rules/amazon-managed-grafana-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-grafana-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/rules/amazon-managed-grafana-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-grafana-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/rules/amazon-managed-grafana-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-grafana-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/vocabulary/amazon-managed-grafana-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-managed-grafana-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/data-model/amazon-managed-grafana-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-managed-grafana-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-grafana/cli/amazon-managed-grafana-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-managed-grafana-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-managed-grafana/changelog/amazon-managed-grafana-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-managed-grafana-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/conventions/amazon-managed-grafana-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-managed-grafana-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/conventions/amazon-managed-grafana-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-managed-grafana-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/grafana/latest/userguide/doc-history.html
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/lifecycle/amazon-managed-grafana-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-managed-grafana-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/errors/amazon-managed-grafana-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-managed-grafana-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/errors/amazon-managed-grafana-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-managed-grafana-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-grafana/conformance/amazon-managed-grafana-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-managed-grafana-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-grafana/llms/amazon-managed-grafana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-managed-grafana-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-grafana/mcp/amazon-managed-grafana-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-managed-grafana-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-managed-grafana/well-known/amazon-managed-grafana-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-managed-grafana-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-grafana/well-known/amazon-managed-grafana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-managed-grafana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-grafana/hosts/amazon-managed-grafana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-managed-grafana-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-grafana/vendors/amazon-managed-grafana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-managed-grafana-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-grafana/packages/amazon-managed-grafana-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-managed-grafana-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-grafana/packages/amazon-managed-grafana-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-managed-grafana-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-managed-grafana/plans/amazon-managed-grafana-plans-pricing.yml
   title: ''
@@ -114,7 +314,7 @@ common:
   url: finops/amazon-managed-grafana-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-managed-grafana/capabilities/amazon-managed-grafana-capability-edges.yml
-  title: ''
+  title: Amazon Managed Grafana Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-managed-grafana-capability-edges.yml
 - group: company
@@ -208,6 +408,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-managed-grafana-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-managed-grafana/terms/amazon-managed-grafana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-managed-grafana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-grafana/privacy/amazon-managed-grafana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-managed-grafana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-grafana/compliance/amazon-managed-grafana-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-managed-grafana-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-grafana/eligibility/amazon-managed-grafana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-managed-grafana-eligibility.yml
 created: '2026-03-16'
 description: Amazon Managed Grafana is a fully managed service for open source Grafana developed in collaboration with Grafana Labs. It enables interactive data visualizations and dashboards for operational metrics, logs, and traces from multiple sources including AWS services, third-party ISVs, and on-premises data. The service handles provisioning, setup, scaling, and maintenance of Grafana, allowing teams to focus on creating dashboards and analyzing data.
 examples:
@@ -693,6 +913,18 @@ json_schemas:
 - name: CreateWorkspaceResponse
   property_count: 1
   slug: amazon-managed-grafana-create-workspace-response
+- name: CreateWorkspaceServiceAccountRequest
+  property_count: 3
+  slug: amazon-managed-grafana-create-workspace-service-account-request
+- name: CreateWorkspaceServiceAccountResponse
+  property_count: 4
+  slug: amazon-managed-grafana-create-workspace-service-account-response
+- name: CreateWorkspaceServiceAccountTokenRequest
+  property_count: 4
+  slug: amazon-managed-grafana-create-workspace-service-account-token-request
+- name: CreateWorkspaceServiceAccountTokenResponse
+  property_count: 3
+  slug: amazon-managed-grafana-create-workspace-service-account-token-response
 - name: DataSourceType
   property_count: 0
   slug: amazon-managed-grafana-data-source-type
@@ -711,6 +943,18 @@ json_schemas:
 - name: DeleteWorkspaceResponse
   property_count: 1
   slug: amazon-managed-grafana-delete-workspace-response
+- name: DeleteWorkspaceServiceAccountRequest
+  property_count: 2
+  slug: amazon-managed-grafana-delete-workspace-service-account-request
+- name: DeleteWorkspaceServiceAccountResponse
+  property_count: 2
+  slug: amazon-managed-grafana-delete-workspace-service-account-response
+- name: DeleteWorkspaceServiceAccountTokenRequest
+  property_count: 3
+  slug: amazon-managed-grafana-delete-workspace-service-account-token-request
+- name: DeleteWorkspaceServiceAccountTokenResponse
+  property_count: 3
+  slug: amazon-managed-grafana-delete-workspace-service-account-token-response
 - name: DescribeWorkspaceAuthenticationRequest
   property_count: 0
   slug: amazon-managed-grafana-describe-workspace-authentication-request
@@ -786,6 +1030,18 @@ json_schemas:
 - name: ListVersionsResponse
   property_count: 2
   slug: amazon-managed-grafana-list-versions-response
+- name: ListWorkspaceServiceAccountTokensRequest
+  property_count: 4
+  slug: amazon-managed-grafana-list-workspace-service-account-tokens-request
+- name: ListWorkspaceServiceAccountTokensResponse
+  property_count: 4
+  slug: amazon-managed-grafana-list-workspace-service-account-tokens-response
+- name: ListWorkspaceServiceAccountsRequest
+  property_count: 3
+  slug: amazon-managed-grafana-list-workspace-service-accounts-request
+- name: ListWorkspaceServiceAccountsResponse
+  property_count: 3
+  slug: amazon-managed-grafana-list-workspace-service-accounts-response
 - name: ListWorkspacesRequestMaxResultsInteger
   property_count: 0
   slug: amazon-managed-grafana-list-workspaces-request-max-results-integer
@@ -1381,24 +1637,28 @@ jsonld:
   property_count: 77
   slug: amazon-managed-grafana-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon Managed Grafana MCP
+  slug: amazon-managed-grafana-mcp
 modified: '2026-09-16'
 name: Amazon Managed Grafana
 nav: Providers
 network: true
-overview: 'Amazon Managed Grafana publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tags API, Versions API, Workspaces API, and 2 more. Tagged areas include Amazon Web Services, Dashboards, Monitoring, Observability, and Visualization.
+overview: 'Amazon Managed Grafana is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Tags API, Versions API, Workspaces API, and 2 more. Tagged areas include Amazon Web Services, Dashboards, Monitoring, Observability, and Visualization.
 
 
-  The Amazon Managed Grafana catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Managed Grafana catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Managed Grafana''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 18 more developer resources.'
+  Amazon Managed Grafana''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 48 more developer resources.'
 plans:
 - name: Amazon Managed Grafana Plans Pricing
   plan_count: 4
   slug: amazon-managed-grafana-plans-pricing
 random_paper: 13
 rate_limits:
-- limit_count: 5
+- limit_count: 19
   name: Amazon Managed Grafana Rate Limits
   slug: amazon-managed-grafana-rate-limits
 rules:
@@ -1414,6 +1674,18 @@ rules:
     warn: 3
   slug: amazon-managed-grafana-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Managed Grafana API Rules
+  rule_count: 61
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-managed-grafana-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -1426,39 +1698,58 @@ rules:
     warn: 11
   slug: amazon-managed-grafana-spectral-rules
 score:
-  band: strong
-  composite: 60.5
+  band: exemplar
+  composite: 80.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 77.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.5
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    artifact_dirs: 46
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 68.4
-    developer_ergonomics: 46.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 60.0
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 85.2
+    developer_ergonomics: 73.3
+    discoverability: 88.3
+    operational_transparency: 78.6
+  previous_composite: 80.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 40.0
+      marker_coverage: 100.0
       total: 5
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

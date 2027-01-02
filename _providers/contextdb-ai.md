@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
-  name: Contextdb Ai Agentic Access
+  name: ContextDB Agentic Access
   operation_count: 24
   slug: contextdb-ai-agentic-access
   summary_line: 24 operations · 15 acting · 1 human-in-the-loop
@@ -73,8 +83,13 @@ apis:
   description: OAuth discovery, dynamic registration, tokens, and revocation for MCP
   name: ContextDB OAuth API
   slug: contextdb-ai-oauth-api
-artifact_total: 21
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/contextdb-ai/capabilities/contextdb-ai-capability-edges.yml
+  title: ContextDB Business Capability Map
+  type: CapabilityMap
+  url: capabilities/contextdb-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/contextdb-ai/agentic-access/contextdb-ai-agentic-access.yml
   title: ''
@@ -236,10 +251,25 @@ common:
   title: ''
   type: Login
   url: https://app.contextdb.ai/login
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://contextdb.ai/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: ContextDB provides a customer memory platform for AI agents, enabling them to retain context across calls, chats, and days. The service records interactions, stores evidence, and allows agents to act, ask for clarification, or abstain based on verified data, improving reliability and compliance for automated decision-making.
+finops:
+- has_sources: true
+  method: derived
+  name: ContextDB Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: contextdb-ai-finops
+  template: false
 image: https://cdn.contextdb.ai/v1/og/20260921-1/index-1200x630.png
 json_schemas:
+- name: AuditPublicKeys
+  property_count: 2
+  slug: contextdb-ai-audit-public-keys
 - name: EvolveRequest
   property_count: 11
   slug: contextdb-ai-evolve-request
@@ -255,6 +285,18 @@ json_schemas:
 - name: FormationResponse
   property_count: 13
   slug: contextdb-ai-formation-response
+- name: HealthResponse
+  property_count: 3
+  slug: contextdb-ai-health-response
+- name: JsonRpcRequest
+  property_count: 4
+  slug: contextdb-ai-json-rpc-request
+- name: JsonRpcResponse
+  property_count: 4
+  slug: contextdb-ai-json-rpc-response
+- name: ReadyResponse
+  property_count: 2
+  slug: contextdb-ai-ready-response
 - name: RecallRequest
   property_count: 10
   slug: contextdb-ai-recall-request
@@ -268,15 +310,15 @@ modified: '2026-11-04'
 name: ContextDB
 nav: Providers
 network: true
-overview: 'ContextDB publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Decisions API, MCP API, Memory API, and 2 more. Tagged areas include Artificial Intelligence, Memory, Customer Data, Agent Platform, and Context.
+overview: 'ContextDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Decisions API, MCP API, Memory API, and 2 more. Tagged areas include Artificial Intelligence, Memory, Customer Data, Agent Platform, and Context.
 
 
   The ContextDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ContextDB''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 28 more developer resources.'
+  ContextDB''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 30 more developer resources.'
 plans:
-- name: Contextdb Ai Plans Pricing
+- name: ContextDB Plans Pricing
   plan_count: 6
   slug: contextdb-ai-plans-pricing
 random_paper: 18
@@ -294,27 +336,52 @@ rules:
     warn: 5
   slug: contextdb-ai-rules
 scopes:
-- name: Contextdb Ai Scopes
+- name: ContextDB Scopes
   scope_count: 3
   slug: contextdb-ai-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.8
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 15.1
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 58.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.2
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
+    artifact_dirs: 31
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 70.8
-    discoverability: 66.1
-    operational_transparency: 42.1
+    contract_quality: 69.9
+    developer_ergonomics: 69.2
+    discoverability: 73.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,26 +397,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Contextdb Ai Authentication
+  name: ContextDB Authentication
   slug: contextdb-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Contextdb Ai Domain Security
+  name: ContextDB Domain Security
   slug: contextdb-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Contextdb Ai Trust Center
+  name: ContextDB Trust Center
   slug: contextdb-ai-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 skill_count: 2
 skills:
 - name: contextdb-ai-decisions-workflow

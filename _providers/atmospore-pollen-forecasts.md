@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,21 +70,42 @@ apis:
   baseurl_source: declared
   description: The Pollen API from Atmospore Pollen Forecasts — 1 operation(s) for pollen.
   name: Atmospore Pollen Forecasts Pollen API
+  phrasing_intents:
+  - id: getPollenForecast
+    intent: Get a pollen forecast for a location
+    question: What is the pollen forecast for a city today?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
   description: The Pollen Area API from Atmospore Pollen Forecasts — 1 operation(s) for pollen area.
   name: Atmospore Pollen Forecasts Pollen Area API
+  phrasing_intents:
+  - id: getPollenArea
+    intent: Get area pollen averages
+    question: What is the average, minimum and maximum pollen level over a radius around a location?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-area-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
   description: The Pollen Top API from Atmospore Pollen Forecasts — 1 operation(s) for pollen top.
   name: Atmospore Pollen Forecasts Pollen Top API
+  phrasing_intents:
+  - id: getPollenTop
+    intent: Rank the top pollen species for a location
+    question: Which pollen species are most severe in a city over the next week?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-pollen-top-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Species API from Atmospore Pollen Forecasts — 1 operation(s) for species.
   name: Atmospore Pollen Forecasts Species API
+  phrasing_intents:
+  - id: getSpecies
+    intent: List pollen species with risk thresholds
+    question: Which pollen species are forecasted and what are their risk thresholds?
+  phrasing_ops: 1
   slug: atmospore-pollen-forecasts-species-api
 arazzos:
 - description: 'Resolve the Atmospore species catalogue, rank the worst allergens for the coming week at a coordinate, then pull the day-by-day forecast for the species the user actually reacts to. Every operationId '
@@ -107,7 +138,7 @@ common:
   type: IssueTracker
   url: https://github.com/atmospore/atmospore-mcp/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/atmospore/atmospore-mcp/blob/main/LICENSE
 - group: company
@@ -251,14 +282,39 @@ common:
   url: llms/atmospore-pollen-forecasts-llms.txt
 - group: design
   href: https://artifacts.apis.io/atmospore-pollen-forecasts/arazzo/atmospore-pollen-forecasts-allergy-week-plan.yml
-  title: ''
+  title: Plan an allergy week for a location
   type: Arazzo
   url: arazzo/atmospore-pollen-forecasts-allergy-week-plan.yml
 - group: design
   href: https://artifacts.apis.io/atmospore-pollen-forecasts/arazzo/atmospore-pollen-forecasts-regional-risk-board.yml
-  title: ''
+  title: Build a regional pollen risk board
   type: Arazzo
   url: arazzo/atmospore-pollen-forecasts-regional-risk-board.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/terms/atmospore-pollen-forecasts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atmospore-pollen-forecasts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/privacy/atmospore-pollen-forecasts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atmospore-pollen-forecasts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/eligibility/atmospore-pollen-forecasts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atmospore-pollen-forecasts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/ai-preferences/atmospore-pollen-forecasts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atmospore-pollen-forecasts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/data-license/atmospore-pollen-forecasts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atmospore-pollen-forecasts-data-license.yml
 created: '2026-08-03'
 description: 'Atmospore is an Oslo-based provider of AI-driven global pollen and allergy forecasting. Its model combines GFS weather data with ground-truth observations from professional aerobiology networks to produce species-level forecasts on a ~28 km global grid, covering 25 individual tree, grass and weed species with multilingual metadata (English, Norwegian, Swedish) and published concentration thresholds for low/moderate/high/very-high risk. The surface is delivered three ways: a four-operation REST API at pollenapi.com with a live OpenAPI 3.0.3 contract, a hosted Model Context Protocol server at mcp.atmospore.com exposing the same capability as four agent tools, and a keyless embeddable iframe widget that consumes no API quota. Point forecasts, area averages with min/max across a radius, and severity-ranked top species are all available up to 14 days ahead; species metadata is served unauthenticated.'
 examples:
@@ -289,13 +345,13 @@ modified: '2026-10-06'
 name: Atmospore Pollen Forecasts
 nav: Providers
 network: true
-overview: 'Atmospore Pollen Forecasts publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pollen API, Pollen Area API, Pollen Top API, and 2 more. Tagged areas include Weather, Pollen, Allergy, Environmental Data, and Health.
+overview: 'Atmospore Pollen Forecasts publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Pollen API, Pollen Area API, Pollen Top API, and 2 more. Tagged areas include Weather, Pollen, Allergy, Environmental Data, and Health.
 
 
   The Atmospore Pollen Forecasts catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Atmospore Pollen Forecasts'' developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 28 more developer resources.'
+  Atmospore Pollen Forecasts'' developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Atmospore Pollen Forecasts Plans
   plan_count: 5
@@ -303,7 +359,7 @@ plans:
 - name: Atmospore Pollen Forecasts Price Estimates
   plan_count: 0
   slug: atmospore-pollen-forecasts-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Atmospore Pollen Forecasts Rate Limits
@@ -322,23 +378,39 @@ rules:
     warn: 1
   slug: atmospore-pollen-forecasts-rules
 score:
-  band: strong
-  composite: 58.7
+  band: developing
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    - against: base
+      contribution: -5.78
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 57.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -1.7
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.5
-    developer_ergonomics: 61.3
+    contract_quality: 63.7
+    developer_ergonomics: 59.9
     discoverability: 68.3
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +419,10 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 57.3
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,9 +438,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

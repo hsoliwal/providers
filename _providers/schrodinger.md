@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 15
 common:
@@ -91,103 +101,115 @@ common:
   type: Portal
   url: https://my.schrodinger.com
 - group: docs
-  title: ''
+  title: Schrödinger Learn (Documentation Hub)
   type: Documentation
   url: https://learn.schrodinger.com
 - group: docs
-  title: ''
+  title: Python API Overview
   type: Documentation
   url: https://www.schrodinger.com/python-api/
 - group: docs
-  title: ''
+  title: Python API 2026-1 Reference
   type: Documentation
   url: https://learn.schrodinger.com/public/python_api/2026-1/intro.html
 - group: docs
-  title: ''
+  title: Python API 2026-1 Module Index
   type: Documentation
   url: https://learn.schrodinger.com/public/python_api/2026-1/api/schrodinger.html
 - group: docs
-  title: ''
+  title: Platform Products
   type: Documentation
   url: https://www.schrodinger.com/platform/products/
 - group: other
-  title: ''
+  title: Maestro
   type: Product
   url: https://www.schrodinger.com/platform/products/maestro/
 - group: other
-  title: ''
+  title: LiveDesign
   type: Product
   url: https://www.schrodinger.com/platform/products/livedesign/
 - group: other
-  title: ''
+  title: Glide
   type: Product
   url: https://www.schrodinger.com/platform/products/glide/
 - group: other
-  title: ''
+  title: FEP+
   type: Product
   url: https://www.schrodinger.com/platform/products/fep/
 - group: other
-  title: ''
+  title: Desmond
   type: Product
   url: https://www.schrodinger.com/platform/products/desmond/
 - group: other
-  title: ''
+  title: Jaguar
   type: Product
   url: https://www.schrodinger.com/platform/products/jaguar/
 - group: other
-  title: ''
+  title: BioLuminate
   type: Product
   url: https://www.schrodinger.com/platform/products/bioluminate/
 - group: other
-  title: ''
+  title: Prime
   type: Product
   url: https://www.schrodinger.com/platform/products/prime/
 - group: other
-  title: ''
+  title: LigPrep
   type: Product
   url: https://www.schrodinger.com/platform/products/ligprep/
 - group: other
-  title: ''
+  title: QikProp
   type: Product
   url: https://www.schrodinger.com/platform/products/qikprop/
 - group: other
-  title: ''
+  title: SiteMap
   type: Product
   url: https://www.schrodinger.com/platform/products/sitemap/
 - group: other
-  title: ''
+  title: WaterMap
   type: Product
   url: https://www.schrodinger.com/platform/products/watermap/
 - group: other
-  title: ''
+  title: PyMOL
   type: Product
   url: https://www.schrodinger.com/platform/products/pymol/
 - group: other
-  title: ''
+  title: MS Maestro (Materials Science)
   type: Product
   url: https://www.schrodinger.com/platform/products/ms-maestro/
 - group: other
-  title: ''
+  title: MS LiveDesign (Materials Science)
   type: Product
   url: https://www.schrodinger.com/platform/products/ms-livedesign/
 - group: other
-  title: ''
+  title: MS Surface
   type: Product
   url: https://www.schrodinger.com/platform/products/ms-surface/
 - group: other
-  title: ''
+  title: MS Morph
   type: Product
   url: https://www.schrodinger.com/platform/products/ms-morph/
 - group: other
-  title: ''
+  title: Life Science
+  type: Solutions
+  url: https://www.schrodinger.com/life-science/
+- group: other
+  title: Materials Science
+  type: Solutions
+  url: https://www.schrodinger.com/materials-science/
+- group: other
+  title: Pipeline (Drug Discovery)
+  type: Solutions
+  url: https://www.schrodinger.com/pipeline/
+- group: other
+  title: Release Downloads
   type: Downloads
   url: https://www.schrodinger.com/release-download/
 - group: operate
-  title: ''
+  title: Customer Support Portal
   type: Support
   url: https://my.schrodinger.com/support
 - group: operate
-  title: ''
+  title: Contact Support
   type: Support
   url: https://my.schrodinger.com/support/contact
 - group: operate
@@ -195,15 +217,15 @@ common:
   type: KnownIssues
   url: https://my.schrodinger.com/download/known-issues
 - group: learn
-  title: ''
+  title: Online Certification Courses
   type: Training
   url: https://www.schrodinger.com/life-science/learn/education/courses/
 - group: learn
-  title: ''
+  title: Free Learning Resources
   type: Training
   url: https://www.schrodinger.com/life-science/learn/education/free-learning-resources/
 - group: learn
-  title: ''
+  title: Teaching with Schrödinger
   type: Training
   url: https://www.schrodinger.com/teaching-with-schrodinger/
 - group: build
@@ -211,33 +233,37 @@ common:
   type: GitHubOrganization
   url: https://github.com/schrodinger
 - group: build
-  title: ''
+  title: PyMOL (Open Source)
   type: Tools
   url: https://github.com/schrodinger/pymol-open-source
 - group: build
-  title: ''
+  title: maeparser (Maestro File Parser)
   type: Tools
   url: https://github.com/schrodinger/maeparser
 - group: build
-  title: ''
+  title: coordgenlibs (2D Coordinate Generation)
   type: Tools
   url: https://github.com/schrodinger/coordgenlibs
 - group: build
-  title: ''
+  title: Sketcher
   type: Tools
   url: https://github.com/schrodinger/sketcher
 - group: build
-  title: ''
+  title: gpusimilarity (CUDA Fingerprint Similarity)
   type: Tools
   url: https://github.com/schrodinger/gpusimilarity
 - group: build
-  title: ''
+  title: csmiles (Conformer SMILES)
   type: Tools
   url: https://github.com/schrodinger/csmiles
 - group: build
-  title: ''
+  title: fixed-data-table-2 (React)
   type: Tools
   url: https://github.com/schrodinger/fixed-data-table-2
+- group: build
+  title: KNIME Extensions
+  type: Integrations
+  url: https://www.knime.com/sites/default/files/17%20-%20J.Mozziconacci%20-%20Schroedinger.pdf
 - group: other
   title: ''
   type: Sales
@@ -255,7 +281,7 @@ common:
   type: PressReleases
   url: https://ir.schrodinger.com/press-releases/
 - group: company
-  title: ''
+  title: News & Press
   type: Blog
   url: https://www.schrodinger.com/news/
 - group: start
@@ -266,6 +292,21 @@ common:
   title: ''
   type: SignUp
   url: https://my.schrodinger.com/request-account
+- group: commercial
+  href: https://artifacts.apis.io/schrodinger/terms/schrodinger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/schrodinger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/schrodinger/privacy/schrodinger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/schrodinger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/schrodinger/eligibility/schrodinger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/schrodinger-eligibility.yml
 coverage:
   checked: '2026-10-20'
   detail: Schrödinger publishes no HTTP API or contract; its developer surface is the Python API bundled with the licensed Suite, and access starts at a my.schrodinger.com account request.
@@ -303,26 +344,37 @@ network: true
 overview: 'Schrödinger is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Drug Discovery, Computational Chemistry, Molecular Simulation, Physics-Based Modeling, and Free Energy Perturbation.
 
 
-  Schrödinger''s developer surface includes developer portal, documentation, support, training material, tooling, engineering blog, signup flow, and 48 more developer resources.'
-random_paper: 0
+  Schrödinger''s developer surface includes developer portal, documentation, support, training material, tooling, engineering blog, signup flow, and 55 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 16.9
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 12.1
+      score: 16.7
+      weight: 0.15
+    base: 22.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 50.0
-    operational_transparency: 13.2
+    developer_ergonomics: 32.6
+    discoverability: 62.5
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -330,15 +382,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.8
+  previous_composite: 22.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -347,7 +400,7 @@ score:
 screenshot: https://apis.io/screenshots/schrodinger/schrodinger-2026-06-20T193532.png
 security:
 - kind: domain-security
-  name: Schrodinger Domain Security
+  name: Schrödinger Domain Security
   slug: schrodinger-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: schrodinger
@@ -366,7 +419,7 @@ tags:
 - Life Sciences
 - Pharmaceuticals
 - Maestro
-- LiveDesign
+- Live Design
 - PyMOL
 - Python API
 - KNIME

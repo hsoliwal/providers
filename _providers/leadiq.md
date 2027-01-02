@@ -21,38 +21,48 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 57.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 8
+- acting_count: 15
   human_in_the_loop: 0
-  name: Leadiq Agentic Access
-  operation_count: 15
+  name: LeadIQ Agentic Access
+  operation_count: 25
   slug: leadiq-agentic-access
-  summary_line: 15 operations · 8 acting
-api_count: 4
+  summary_line: 25 operations · 15 acting
+api_count: 2
 apis:
 - description: Remote Model Context Protocol server at https://mcp.leadiq.com/mcp exposing LeadIQ's verified B2B contact and company intelligence to AI agents over Streamable HTTP. Seventeen tools — EnrichPeople, En
   name: LeadIQ MCP Server
@@ -61,23 +71,117 @@ apis:
   baseurl_source: declared
   description: The account API from LeadIQ — 1 operation(s) for account.
   name: LeadIQ Account API
+  phrasing_intents:
+  - id: getV1Whoami
+    intent: Identify the account behind my credentials
+    question: Which account does my API key belong to?
+  phrasing_ops: 1
   slug: leadiq-account-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The lists API from LeadIQ — 5 operation(s) for lists.
   name: LeadIQ Lists API
+  phrasing_intents:
+  - id: postV1Lists
+    intent: Create a prospect list
+    question: How do I create a new list to store prospects?
+  - id: getV1Lists
+    intent: List my prospect lists
+    question: Which prospect lists do I own or collaborate on?
+  - id: getV1ListsByListId
+    intent: Get a prospect list
+    question: What are the details of one prospect list?
+  - id: getV1ListsByListIdProspects
+    intent: List prospects in a list
+    question: Who are the prospects in one of my lists?
+  - id: postV1ListsByListIdProspects
+    intent: Save a prospect to a list
+    question: How do I add a person to a prospect list?
+  - id: postV1ListsByListIdProspectsBatch
+    intent: Save many prospects to a list in one call
+    question: Can I add up to 100 prospects to a list in a single request?
+  - id: postV1ListsByListIdProspectsByProspectId
+    intent: Attach an existing prospect to a list
+    question: How do I attach a prospect I already own to a list?
+  phrasing_ops: 7
   slug: leadiq-lists-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
   description: The prospects API from LeadIQ — 5 operation(s) for prospects.
   name: LeadIQ Prospects API
+  phrasing_intents:
+  - id: getV1Prospects
+    intent: Search or list prospects across all leads
+    question: How do I find a person across every lead I own?
+  - id: postV1Prospects
+    intent: Save a prospect without a list
+    question: How do I add a person to my leads without putting them on a list?
+  - id: getV1VerifyEmail
+    intent: Verify an email address without creating a lead
+    question: Can I check whether an email address is valid before saving a prospect?
+  - id: getV1ProspectsByProspectId
+    intent: Get a prospect by prospect ID
+    question: How do I look up one prospect by its prospect ID?
+  - id: postV1ProspectsByProspectIdVerifyEmail
+    intent: Verify the email on an existing prospect
+    question: How do I re-verify the email on a prospect I already have?
+  - id: postV1ProspectsByProspectIdExportSalesforce
+    intent: Export a prospect into Salesforce
+    question: How do I create or enrich a Lead or Contact in Salesforce from a prospect?
+  phrasing_ops: 6
   slug: leadiq-prospects-api
 - baseURL: https://mcp.leadiq.com/mcp
   baseurl_source: declared
+  description: The company-lists API from LeadIQ — 5 operation(s) for company-lists.
+  name: LeadIQ Company Lists API
+  phrasing_intents:
+  - id: getV1CompanyLists
+    intent: List company lists
+    question: What company lists have I saved?
+  - id: postV1CompanyLists
+    intent: Create a company list
+    question: How do I create a new company list?
+  - id: getV1CompanyListsByListId
+    intent: Get a company list
+    question: What is in one of my company lists?
+  - id: patchV1CompanyListsByListId
+    intent: Rename or redescribe a company list
+    question: Can I rename a company list?
+  - id: deleteV1CompanyListsByListId
+    intent: Delete a company list
+    question: How do I permanently delete a company list?
+  - id: getV1CompanyListsByListIdCompanies
+    intent: List the companies in a company list
+    question: Which companies are in one of my company lists?
+  - id: postV1CompanyListsByListIdCompanies
+    intent: Add a company to a company list
+    question: How do I add a company to a company list?
+  - id: postV1CompanyListsByListIdCompaniesBatch
+    intent: Add many companies to a company list
+    question: Can I add up to 100 companies to a list in one call?
+  phrasing_ops: 9
+  slug: leadiq-company-lists-api
+- baseURL: https://mcp.leadiq.com/mcp
+  baseurl_source: declared
+  description: The salesforce API from LeadIQ — 1 operation(s) for salesforce.
+  name: LeadIQ Salesforce API
+  phrasing_intents:
+  - id: postV1SalesforceFindDuplicates
+    intent: Check people against Salesforce for duplicates
+    question: Does this person already exist as a Lead or Contact in my Salesforce?
+  phrasing_ops: 1
+  slug: leadiq-salesforce-api
+- baseURL: https://api.leadiq.com
+  baseurl_source: declared
   description: Single GraphQL endpoint exposing all LeadIQ queries and mutations.
   name: LeadIQ Graph QL API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query or mutation
+    question: How do I search people or companies with LeadIQ?
+  phrasing_ops: 1
   slug: leadiq-graph-ql-api
-artifact_total: 23
+artifact_total: 25
 collections:
 - collection_type: open
   name: LeadIQ Data API
@@ -91,7 +195,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/leadiq/capabilities/leadiq-capability-edges.yml
-  title: ''
+  title: LeadIQ Business Capability Map
   type: CapabilityMap
   url: capabilities/leadiq-capability-edges.yml
 - group: operate
@@ -282,8 +386,12 @@ common:
   title: ''
   type: Contact
   url: https://leadiq.com/contact
-- group: other
+- group: build
   title: ''
+  type: Integrations
+  url: https://leadiq.com/integrations/overview
+- group: other
+  title: LeadIQ MCP
   type: Product
   url: https://leadiq.com/leadiq-mcp
 - group: other
@@ -318,6 +426,31 @@ common:
   title: ''
   type: G2
   url: https://www.g2.com/products/leadiq/reviews
+- group: commercial
+  href: https://artifacts.apis.io/leadiq/terms/leadiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadiq/privacy/leadiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadiq/eligibility/leadiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leadiq/ai-preferences/leadiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leadiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadiq/data-license/leadiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadiq-data-license.yml
 created: '2026-05-25'
 description: 'LeadIQ is a B2B sales intelligence and contact data platform headquartered in Santa Clara, California (with engineering in Singapore and Brisbane) that helps outbound sales teams identify, capture, enrich, and engage prospects across Salesforce, HubSpot, Outreach, Salesloft, Gong, and other revenue tools. The product portfolio includes Prospector (Chrome extension for contact capture with verified work emails and direct-dial mobile phones), Scribe (AI message writer), Refresh / CRM Enrichment (continuous contact and account hygiene for Salesforce and HubSpot), Champion Tracking (job-change alerts on existing contacts), AI Account Prospecting (ICP-fit account and persona discovery), and Lando — an agentic AI assistant that fuses first-party CRM data with LeadIQ''s third-party intelligence behind a conversational interface. LeadIQ exposes a public GraphQL Data API at https://api.leadiq.com/graphql for programmatic people search, company search, advanced grouped search, prospect-list
   management, usage reporting, and data-feedback submission, authenticated via HTTP Basic auth with an API key issued in the LeadIQ dashboard. The same API surface is also reachable through a Model Context Protocol (MCP) server so AI agents (including Claude) can query verified contact and account data conversationally. LeadIQ actually runs three programmable surfaces over one data core: the GraphQL Data API, a REST Prospector API at https://prospector.leadiq.com described by an OpenAPI 3.1.0 document LeadIQ serves publicly (14 operations for lists, prospects, email verification, Salesforce export and caller identity), and a remote MCP connector at https://mcp.leadiq.com/mcp with seventeen tools behind OAuth 2.0 and dynamic client registration. The published rate limit is 60 requests/minute (Standard), with credit-based metering in Universal Credits where a verified work email costs 1 UC, a direct phone 10 UC, company firmographics 3 UC and a profile 0.1 UC. All plans get 50 one-off test
@@ -325,7 +458,7 @@ description: 'LeadIQ is a B2B sales intelligence and contact data platform headq
 finops:
 - has_sources: true
   method: derived
-  name: Leadiq Finops
+  name: LeadIQ Finops
   primary_unit: 1 user/50 credits
   service_category: ''
   slug: leadiq-finops
@@ -344,24 +477,24 @@ modified: '2026-08-13'
 name: LeadIQ
 nav: Providers
 network: true
-overview: 'LeadIQ publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Lists API, Prospects API, and 2 more. Tagged areas include Sales Intelligence, B2B Data, Contact Data, Lead Generation, and Prospecting.
+overview: 'LeadIQ publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Lists API, Prospects API, and 4 more. Tagged areas include Sales Intelligence, B2B Data, Contact Data, Lead Generation, and Prospecting.
 
 
   The LeadIQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeadIQ''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 45 more developer resources.'
+  LeadIQ''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 51 more developer resources.'
 plans:
-- name: Leadiq Plans Pricing
+- name: LeadIQ Plans Pricing
   plan_count: 3
   slug: leadiq-plans-pricing
-- name: Leadiq Price Estimates
+- name: LeadIQ Price Estimates
   plan_count: 0
   slug: leadiq-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Leadiq Rate Limits
+  name: LeadIQ Rate Limits
   slug: leadiq-rate-limits
 rules:
 - authorship: generated
@@ -377,28 +510,45 @@ rules:
     warn: 5
   slug: leadiq-rules
 scopes:
-- name: Leadiq Scopes
+- name: LeadIQ Scopes
   scope_count: 2
   slug: leadiq-scopes
   summary_line: 2 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 60.0
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.88
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 67.5
+    artifact_dirs: 39
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.3
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.3
-    developer_ergonomics: 58.9
-    discoverability: 73.3
-    operational_transparency: 39.5
+    contract_quality: 65.6
+    developer_ergonomics: 57.6
+    discoverability: 68.3
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -406,15 +556,21 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 20.0
+      callable: 16.7
       derived: 0
-      marker_coverage: 50.0
-      total: 10
+      marker_coverage: 83.3
+      total: 6
     mcp: first-party
     skills: derived
   regulatory:
@@ -422,9 +578,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -432,11 +588,11 @@ score:
 screenshot: https://apis.io/screenshots/leadiq/leadiq-2026-06-20T184350.png
 security:
 - kind: authentication
-  name: Leadiq Authentication
+  name: LeadIQ Authentication
   slug: leadiq-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Leadiq Domain Security
+  name: LeadIQ Domain Security
   slug: leadiq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

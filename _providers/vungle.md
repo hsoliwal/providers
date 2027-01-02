@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'Automated access to Vungle/Liftoff campaign performance reports — impressions, clicks, installs, and in-app events — with configurable groupings, metrics, and cohort (look-back window) analysis. HTTP '
@@ -163,6 +173,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Vungle
+- group: commercial
+  href: https://artifacts.apis.io/vungle/terms/vungle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vungle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vungle/privacy/vungle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vungle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vungle/eligibility/vungle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vungle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vungle/ai-preferences/vungle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vungle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vungle/data-license/vungle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vungle-data-license.yml
 created: '2026-07-17'
 description: Vungle is a mobile app monetization and user-acquisition platform, now operated as part of Liftoff (the merged Liftoff + Vungle mobile growth company). Vungle's in-app advertising SDKs help mobile publishers monetize with performance-focused ad formats (video, interactive, and playable ads), while Liftoff's advertiser APIs let growth teams launch and manage user-acquisition campaigns, assemble creatives, ingest audiences, and pull automated performance reporting. The programmatic surface is documented at docs.liftoff.io and includes a Reporting API, a closed-beta Campaign Management API, an Audiences Integration API, a GDPR Opt-Out API, and a server-to-server (S2S) postback integration. All advertiser APIs authenticate with an HTTP Basic API key and secret issued by a Liftoff Account Manager.
 image: https://liftoff.ai/wp-content/uploads/2025/01/B-Meta-Image-20240912-122239.jpg
@@ -177,31 +212,42 @@ overview: 'Vungle is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Vungle catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Vungle''s developer surface includes documentation, getting-started guide, authentication, sandbox, engineering blog, and 17 more developer resources.'
-random_paper: 9
+  Vungle''s developer surface includes documentation, getting-started guide, authentication, sandbox, engineering blog, and 22 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Vungle Rate Limits
   slug: vungle-rate-limits
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 38.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.03
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 48.8
     discoverability: 78.6
-    operational_transparency: 31.6
-  previous_composite: 39.8
+    operational_transparency: 31.0
+  previous_composite: 38.8
   provenance:
     conformance: derived
     mcp: derived
@@ -214,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -231,7 +277,7 @@ security:
 - kind: domain-security
   name: Vungle Domain Security
   slug: vungle-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: vungle
 tags:
 - Company

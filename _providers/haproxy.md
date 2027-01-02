@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The HAProxy Runtime API (formerly known as the stats socket) is a socket-based interface for dynamically managing HAProxy at runtime. It allows operators to enable or disable servers, adjust weights, '
@@ -381,7 +391,7 @@ artifact_total: 78
 common:
 - group: other
   href: https://artifacts.apis.io/haproxy/capabilities/haproxy-capability-edges.yml
-  title: ''
+  title: HAProxy Business Capability Map
   type: CapabilityMap
   url: capabilities/haproxy-capability-edges.yml
 - group: other
@@ -403,7 +413,7 @@ common:
   type: ContributionGuide
   url: https://github.com/haproxytech/dataplaneapi/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/haproxytech/dataplaneapi/blob/master/LICENSE
 - group: auth
@@ -535,12 +545,17 @@ common:
   title: ''
   type: Login
   url: https://my.haproxy.com/portal/cust/login
+- group: other
+  href: https://artifacts.apis.io/haproxy/privacy/haproxy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/haproxy-privacy-policy.yml
 created: '2026-03-16'
 description: HAProxy is a free, very fast and reliable reverse-proxy offering high availability, load balancing, and proxying for TCP and HTTP-based applications. It exposes a Data Plane API for dynamic configuration management and a stats socket for runtime management.
 finops:
 - has_sources: true
   method: derived
-  name: Haproxy Finops
+  name: HAProxy Finops
   primary_unit: ''
   service_category: ''
   slug: haproxy-finops
@@ -551,21 +566,21 @@ modified: '2026-08-28'
 name: HAProxy
 nav: Providers
 network: true
-overview: 'HAProxy publishes 68 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACL API, ACL Runtime API, Acme API, and 65 more. Tagged areas include High Availability, Load Balancing, Networking, Reverse Proxy, and Proxy.
+overview: 'HAProxy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 68 APIs, including ACL API, ACL Runtime API, Acme API, and 65 more. Tagged areas include High Availability, Load Balancing, Networking, Reverse Proxy, and Proxy.
 
 
   The HAProxy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HAProxy''s developer surface includes authentication, documentation, engineering blog, support, CLI, changelog, and 28 more developer resources.'
+  HAProxy''s developer surface includes authentication, documentation, engineering blog, support, CLI, changelog, and 29 more developer resources.'
 plans:
-- name: Haproxy Plans Pricing
+- name: HAProxy Plans Pricing
   plan_count: 0
   slug: haproxy-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Haproxy Rate Limits
+  name: HAProxy Rate Limits
   slug: haproxy-rate-limits
 rules:
 - authorship: generated
@@ -582,9 +597,31 @@ rules:
   slug: haproxy-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: base
+      contribution: 1.5
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.34
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -592,16 +629,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 48.9
-    developer_ergonomics: 63.7
+    contract_quality: 54.1
+    developer_ergonomics: 64.5
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 44.1
+    score: 60.0
+  previous_composite: 46.3
   provenance:
     conformance: derived
     contracts:
@@ -616,9 +653,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -626,11 +663,11 @@ score:
 screenshot: https://apis.io/screenshots/haproxy/haproxy-2026-06-20T182509.png
 security:
 - kind: authentication
-  name: Haproxy Authentication
+  name: HAProxy Authentication
   slug: haproxy-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Haproxy Domain Security
+  name: HAProxy Domain Security
   slug: haproxy-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

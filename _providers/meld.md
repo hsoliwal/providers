@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Meld Agentic Access
+  name: Meld.io Agentic Access
   operation_count: 9
   slug: meld-agentic-access
   summary_line: 9 operations · 5 acting
@@ -64,6 +74,11 @@ asyncapis:
   name: Meld Webhooks
   slug: meld-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/meld/capabilities/meld-capability-edges.yml
+  title: Meld.io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/meld-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/meld/agentic-access/meld-agentic-access.yml
   title: ''
@@ -195,6 +210,29 @@ common:
   title: ''
   type: Pricing
   url: https://www.meld.io/partner-application
+- group: commercial
+  href: https://artifacts.apis.io/meld/terms/meld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meld/privacy/meld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meld/eligibility/meld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meld-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.meld.io/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.meld.io/.well-known/skills/index.json
 created: '2026-10-21'
 description: Meld.io provides a modern data integration platform that enables businesses to connect, transform, and orchestrate data flows across a wide variety of sources and destinations. The platform offers real-time streaming, batch processing, and powerful transformation capabilities, all accessible via a robust RESTful API. Meld.io focuses on security, scalability, and ease of use, allowing developers to build data pipelines quickly while maintaining compliance with industry standards. With extensive documentation, SDKs, and support, Meld.io aims to simplify complex data integration challenges for enterprises of all sizes.
 image: https://meld.io/images/meld-icon-wordmark.png
@@ -245,14 +283,14 @@ modified: '2026-10-21'
 name: Meld.io
 nav: Providers
 network: true
-overview: 'Meld.io publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Headless API and Retail Ramp API. Tagged areas include Data Integration, Fintech, API Platform, Stablecoins, and Digital Assets.
+overview: 'Meld.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Headless API and Retail Ramp API. Tagged areas include Data Integration, Fintech, API Platform, Stablecoins, and Digital Assets.
 
 
   The Meld.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Meld.io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
-random_paper: 10
+  Meld.io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -267,30 +305,47 @@ rules:
     warn: 3
   slug: meld-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.25
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 73.7
-    developer_ergonomics: 36.9
+    contract_quality: 75.8
+    developer_ergonomics: 59.8
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,21 +360,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/meld/meld-2026-11-03T135443.png
 security:
 - kind: authentication
-  name: Meld Authentication
+  name: Meld.io Authentication
   slug: meld-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Meld Domain Security
+  name: Meld.io Domain Security
   slug: meld-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: meld

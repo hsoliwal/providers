@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Barcodes Gg Agentic Access
+  name: Barcodes.GG Agentic Access
   operation_count: 19
   slug: barcodes-gg-agentic-access
   summary_line: 19 operations
@@ -73,8 +83,18 @@ apis:
   description: Product search, lookup, details and release lists (v2).
   name: Barcodes.GG Products API
   slug: barcodes-gg-products-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: commercial
+  href: https://artifacts.apis.io/barcodes-gg/finops/barcodes-gg-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/barcodes-gg-finops.yml
+- group: build
+  href: https://artifacts.apis.io/barcodes-gg/integrations/barcodes-gg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/barcodes-gg-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/barcodes-gg/agentic-access/barcodes-gg-agentic-access.yml
   title: ''
@@ -186,8 +206,41 @@ common:
   title: ''
   type: Documentation
   url: https://barcodes.gg/guide/docs/introduction
+- group: commercial
+  href: https://artifacts.apis.io/barcodes-gg/terms/barcodes-gg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/barcodes-gg-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/barcodes-gg/privacy/barcodes-gg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/barcodes-gg-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/barcodes-gg/eligibility/barcodes-gg-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/barcodes-gg-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/barcodes-gg/ai-preferences/barcodes-gg-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/barcodes-gg-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/barcodes-gg/data-license/barcodes-gg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/barcodes-gg-data-license.yml
 created: '2026-10-21'
 description: Barcodes.GG provides a sneaker and streetwear barcode lookup API that translates UPC, EAN, or style codes into detailed product information such as model, colorway, size, release date, retail price, and images. The service powers developers and retailers with access to over 3 million barcodes covering more than 1.5 million products. Plans start at €19 per month with a free trial, and the API is designed for production use, offering clean, normalized data through simple GET requests.
+finops:
+- has_sources: true
+  method: derived
+  name: Barcodes.GG Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: barcodes-gg-finops
+  template: false
 image: https://barcodes.gg/og/pages/barcode-lookup-api.png?v=7d6ad42c84d3
 json_schemas:
 - name: Barcode
@@ -218,47 +271,58 @@ modified: '2026-10-21'
 name: Barcodes.GG
 nav: Providers
 network: true
-overview: 'Barcodes.GG publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Barcodes API, Images API, and 2 more. Tagged areas include Company, Barcodes, Sneaker, and Streetwear.
+overview: 'Barcodes.GG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Barcodes API, Images API, and 2 more. Tagged areas include Company, Barcodes, Sneaker, and Streetwear.
 
 
   The Barcodes.GG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Barcodes.GG''s developer surface includes authentication, support, engineering blog, getting-started guide, API reference, documentation, and 18 more developer resources.'
+  Barcodes.GG''s developer surface includes authentication, support, engineering blog, getting-started guide, API reference, documentation, and 25 more developer resources.'
 plans:
-- name: Barcodes Gg Plans Pricing
+- name: Barcodes.GG Plans Pricing
   plan_count: 8
   slug: barcodes-gg-plans-pricing
 random_paper: 6
 rules:
 - authorship: generated
-  effective_rule_count: 60
+  effective_rule_count: 115
   extends:
   - spectral:oas
   name: Barcodes.GG API Rules
-  rule_count: 19
+  rule_count: 74
   severity_counts:
-    error: 17
+    error: 67
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 3
   slug: barcodes-gg-rules
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 54.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.06
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.8
+    artifact_dirs: 36
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.4
   facets:
-    access_clarity: 48.7
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 68.6
-    developer_ergonomics: 38.7
+    contract_quality: 76.7
+    developer_ergonomics: 55.2
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -267,7 +331,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.3
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,23 +347,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/barcodes-gg/barcodes-gg-2026-11-03T121541.png
 security:
 - kind: authentication
-  name: Barcodes Gg Authentication
+  name: Barcodes.GG Authentication
   slug: barcodes-gg-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Barcodes Gg Domain Security
+  name: Barcodes.GG Domain Security
   slug: barcodes-gg-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: barcodes-gg-search-and-detail

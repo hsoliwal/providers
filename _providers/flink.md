@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
-  name: Flink Agentic Access
+  name: Apache Flink Agentic Access
   operation_count: 29
   slug: flink-agentic-access
   summary_line: 29 operations · 7 acting · 2 human-in-the-loop
@@ -130,7 +140,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/flink/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/flink/blob/master/LICENSE
 - group: agent
@@ -172,12 +182,16 @@ common:
   title: ''
   type: Community
   url: https://flink.apache.org/community/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://flink.apache.org/ecosystem/
 created: '2025-01-01'
 description: Apache Flink is an open-source framework and distributed processing engine for stateful computations over unbounded and bounded data streams. It is designed to run in all common cluster environments and to perform computations at in-memory speed and at any scale. Flink exposes a REST API on the JobManager Dispatcher that allows external systems to query cluster status, submit and manage jobs, trigger savepoints and checkpoints, upload and run JARs, and inspect metrics, accumulators, and exception histories. The same REST endpoints power the Flink Web UI.
 finops:
 - has_sources: false
   method: generated
-  name: Flink Finops
+  name: Apache Flink Finops
   primary_unit: request
   service_category: API
   slug: flink-finops
@@ -188,21 +202,21 @@ modified: '2026-05-19'
 name: Apache Flink
 nav: Providers
 network: true
-overview: 'Apache Flink publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkpoints API, Cluster API, Datasets API, and 4 more. Tagged areas include Big Data, Distributed Computing, Real-Time Analytics, Stream Processing, and Workflows.
+overview: 'Apache Flink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Checkpoints API, Cluster API, Datasets API, and 4 more. Tagged areas include Big Data, Distributed Computing, Real-Time Analytics, Stream Processing, and Workflows.
 
 
   The Apache Flink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Flink''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
+  Apache Flink''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Flink Plans Pricing
+- name: Apache Flink Plans Pricing
   plan_count: 3
   slug: flink-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Flink Rate Limits
+  name: Apache Flink Rate Limits
   slug: flink-rate-limits
 rules:
 - authorship: generated
@@ -219,7 +233,29 @@ rules:
   slug: flink-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    - against: base
+      contribution: 1.5
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.68
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.5
@@ -227,33 +263,33 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 36.1
-    developer_ergonomics: 14.3
+    contract_quality: 41.3
+    developer_ergonomics: 16.3
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 24.3
+  previous_composite: 25.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 15
+      total: 7
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/flink/flink-2026-06-20T181313.png
 security:
 - kind: domain-security
-  name: Flink Domain Security
+  name: Apache Flink Domain Security
   slug: flink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Flink Vulnerability Disclosure
+  name: Apache Flink Vulnerability Disclosure
   slug: flink-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: flink

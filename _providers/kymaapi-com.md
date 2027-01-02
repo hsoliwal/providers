@@ -1,8 +1,11 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
   pricing: paid
   public: false
   source:
@@ -14,35 +17,45 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: unknown
+    agent_card: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: full
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 57.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Kymaapi Com Agentic Access
+  name: kymaapi-com Agentic Access
   operation_count: 52
   slug: kymaapi-com-agentic-access
   summary_line: 52 operations · 28 acting
@@ -52,59 +65,166 @@ apis:
   baseurl_source: declared
   description: The Audio API from kymaapi-com — 5 operation(s) for audio.
   name: kymaapi-com Audio API
+  phrasing_intents:
+  - id: createAudioTranscription
+    intent: Transcribe speech to text
+    question: How do I turn an audio recording into text?
+  - id: createAudioUnderstand
+    intent: Answer questions about audio (retired)
+    question: Can I still ask questions about an audio file, like what music or tone it contains?
+  - id: createSpeech
+    intent: Synthesize speech from text
+    question: How do I turn written text into spoken audio?
+  - id: createMusic
+    intent: Generate a music track from text
+    question: Can I generate a music track just by describing it?
+  - id: createSoundEffect
+    intent: Generate a sound effect from text
+    question: Can I generate a sound effect like a door slam or explosion from a description?
+  phrasing_ops: 5
   slug: kymaapi-com-audio-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: Account management and API keys
   name: kymaapi-com Auth API
+  phrasing_intents:
+  - id: register
+    intent: Create an account and get an API key
+    question: How do I sign up for a new account and get an API key?
+  - id: login
+    intent: Sign in and get a session token
+    question: How do I log in and get a session token?
+  - id: getMe
+    intent: Get my own account identity
+    question: Which account am I signed in as?
+  - id: listKeys
+    intent: List my API keys
+    question: Which API keys do I have, and how much have they cost?
+  - id: getLimits
+    intent: Check my rate limits and tier
+    question: What rate limits apply to my account tier?
+  phrasing_ops: 5
   slug: kymaapi-com-auth-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: Chat completion endpoints (OpenAI + Anthropic format)
   name: kymaapi-com Chat API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion with structured outputs
+    question: How do I get a model to answer a chat conversation with structured output?
+  - id: createMessage
+    intent: Generate an Anthropic-style chat response
+    question: Can I send a chat request to the Anthropic Messages API format?
+  phrasing_ops: 2
   slug: kymaapi-com-chat-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: The Completions API from kymaapi-com — 1 operation(s) for completions.
   name: kymaapi-com Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Get a text completion (legacy)
+    question: How do I get a prompt completed with the older text-completion endpoint?
+  phrasing_ops: 1
   slug: kymaapi-com-completions-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: Balance and pricing
   name: kymaapi-com Credits API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check my credit balance
+    question: How many credits do I have left?
+  phrasing_ops: 1
   slug: kymaapi-com-credits-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: The Decisions API from kymaapi-com — 1 operation(s) for decisions.
   name: kymaapi-com Decisions API
+  phrasing_intents:
+  - id: createDecision
+    intent: Ask a model to pick options for questions
+    question: Can a model pick one option per question instead of writing prose?
+  phrasing_ops: 1
   slug: kymaapi-com-decisions-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Auto-configuration and capability discovery (no auth required)
   name: kymaapi-com Discovery API
+  phrasing_intents:
+  - id: getConfig
+    intent: Get full agent auto-configuration
+    question: What base URL and default model should my agent use?
+  - id: getCapabilities
+    intent: Get the gateway's AI capabilities
+    question: How many models does the gateway support and what are its limits?
+  - id: getPricing
+    intent: Get per-model token pricing
+    question: How much does each model cost per million input and output tokens?
+  - id: getUptime
+    intent: Get per-model uptime percentages
+    question: Which models have the highest uptime over the last 7 days?
+  - id: getStatus
+    intent: Check the service status
+    question: Is the service up and running right now?
+  phrasing_ops: 5
   slug: kymaapi-com-discovery-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: The Embeddings API from kymaapi-com — 1 operation(s) for embeddings.
   name: kymaapi-com Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Create vector embeddings for text
+    question: How do I turn a search phrase into a vector for retrieval?
+  phrasing_ops: 1
   slug: kymaapi-com-embeddings-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: The Images API from kymaapi-com — 2 operation(s) for images.
   name: kymaapi-com Images API
+  phrasing_intents:
+  - id: createImageGeneration
+    intent: Generate or edit images asynchronously
+    question: How do I generate a logo or poster from a text prompt?
+  - id: getJob
+    intent: Check an image generation job
+    question: Has my image generation job finished?
+  phrasing_ops: 2
   slug: kymaapi-com-images-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Model catalog, recommendations, and filtering
   name: kymaapi-com Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available models with pricing and context windows
+    question: Which models support vision and reasoning, and what do they cost?
+  - id: recommendModel
+    intent: Recommend a model for a use case or agent
+    question: Which model is recommended for coding agents?
+  phrasing_ops: 2
   slug: kymaapi-com-models-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
   description: The Video API from kymaapi-com — 1 operation(s) for video.
   name: kymaapi-com Video API
+  phrasing_intents:
+  - id: createVideoGeneration
+    intent: Generate a video from text
+    question: How do I generate a short cartoon video from a text prompt?
+  phrasing_ops: 1
   slug: kymaapi-com-video-api
-artifact_total: 27
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/kymaapi-com/capabilities/kymaapi-com-capability-edges.yml
+  title: kymaapi-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kymaapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kymaapi-com/agentic-access/kymaapi-com-agentic-access.yml
   title: ''
@@ -261,8 +381,65 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kymaapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kymaapi-com/terms/kymaapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kymaapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kymaapi-com/privacy/kymaapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kymaapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kymaapi-com/eligibility/kymaapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kymaapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kymaapi-com/ai-preferences/kymaapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kymaapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kymaapi-com/data-license/kymaapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kymaapi-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kyma-api/kyma-gen-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kyma-api/kyma-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kyma-api/kyma-mcp-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://kymaapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.kymaapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.kymaapi.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: Kyma API is an LLM API gateway that provides a single API key to access over 119 AI models across text, image, video, speech, and transcription domains. It offers real-time uptime metrics per model, a developer dashboard, pricing transparency, and extensive documentation. The platform emphasizes ease of integration, scalability, and monitoring for developers building AI-powered applications.
+finops:
+- has_sources: true
+  method: derived
+  name: kymaapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: kymaapi-com-finops
+  template: true
 image: https://mintcdn.com/kyma/Ir71WrmY8XrY4SLl/logo/light.svg?fit=max&auto=format&n=Ir71WrmY8XrY4SLl&q=85&s=dcfc23077ffc3b8109d9c3d5d8c4cfc3
 json_schemas:
 - name: AnthropicMessageRequest
@@ -280,6 +457,9 @@ json_schemas:
 - name: ImageJob
   property_count: 11
   slug: kymaapi-com-image-job
+- name: ModelList
+  property_count: 3
+  slug: kymaapi-com-model-list
 - name: VideoJob
   property_count: 11
   slug: kymaapi-com-video-job
@@ -297,21 +477,21 @@ modified: '2026-10-30'
 name: kymaapi-com
 nav: Providers
 network: true
-overview: 'kymaapi-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Auth API, Chat API, and 8 more. Tagged areas include LLM, API Gateway, Artificial Intelligence, Machine Learning, and Developer Tools.
+overview: 'kymaapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Audio API, Auth API, Chat API, and 8 more. Tagged areas include LLM, API Gateway, Artificial Intelligence, Machine Learning, and Developer Tools.
 
 
   The kymaapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kymaapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  kymaapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
 plans:
-- name: Kymaapi Com Plans Pricing
+- name: kymaapi-com Plans Pricing
   plan_count: 1
   slug: kymaapi-com-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
-  name: Kymaapi Com Rate Limits
+  name: kymaapi-com Rate Limits
   slug: kymaapi-com-rate-limits
 rules:
 - authorship: generated
@@ -326,30 +506,48 @@ rules:
     info: 1
     warn: 5
   slug: kymaapi-com-rules
-scopes:
-- name: Kymaapi Com Scopes
-  scope_count: 0
-  slug: kymaapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.76
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 47
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.5
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 41.0
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 58.7
+    contract_quality: 74.7
+    developer_ergonomics: 62.1
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,22 +563,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/kymaapi-com/kymaapi-com-2026-11-03T134617.png
 security:
 - kind: authentication
-  name: Kymaapi Com Authentication
+  name: kymaapi-com Authentication
   slug: kymaapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Kymaapi Com Domain Security
+  name: kymaapi-com Domain Security
   slug: kymaapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

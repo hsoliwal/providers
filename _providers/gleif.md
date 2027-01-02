@@ -21,30 +21,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Gleif Agentic Access
+  name: GLEIF Agentic Access
   operation_count: 16
   slug: gleif-agentic-access
   summary_line: 16 operations
@@ -57,16 +67,19 @@ apis:
   slug: gleif-corporate-relationships-api
 - baseURL: https://api.gleif.org/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Operations on accredited LEI Issuers (Local Operating Units)
   name: GLEIF LEI Issuers API
   slug: gleif-lei-issuers-api
 - baseURL: https://api.gleif.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations on Legal Entity Identifier records
   name: GLEIF LEI Records API
   slug: gleif-lei-records-api
 - baseURL: https://api.gleif.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Reference data including entity legal forms and registration authorities
   name: GLEIF Reference Data API
   slug: gleif-reference-data-api
@@ -95,7 +108,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gleif/capabilities/gleif-capability-edges.yml
-  title: ''
+  title: GLEIF Business Capability Map
   type: CapabilityMap
   url: capabilities/gleif-capability-edges.yml
 - group: agent
@@ -169,15 +182,15 @@ created: '2026-06-12'
 description: The Global Legal Entity Identifier Foundation (GLEIF) provides a free, open REST API that gives developers access to the full LEI Data search engine functionality. The API supports filters, full-text and single-field searches of legal entity and ownership data, and fuzzy matching of relevant data fields such as entity names and addresses. In addition to LEI reference data, the API exposes reference data for LEI issuers, code lists, and mapped identifiers including BIC and ISIN codes. The API requires no authentication or registration, making LEI data freely accessible to any interested party for searching, validating, and retrieving legal entity identifiers and associated organizational reference data.
 examples:
 - key_count: 2
-  name: Gleif Lei Record Example
+  name: GLEIF Lei Record Example
   slug: gleif-lei-record-example
 - key_count: 3
-  name: Gleif Lei Records List Example
+  name: GLEIF Lei Records List Example
   slug: gleif-lei-records-list-example
 finops:
 - has_sources: false
   method: generated
-  name: Gleif Finops
+  name: GLEIF Finops
   primary_unit: ''
   service_category: ''
   slug: gleif-finops
@@ -197,7 +210,7 @@ modified: '2026-06-12'
 name: GLEIF
 nav: Providers
 network: true
-overview: 'GLEIF publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Corporate Relationships API, LEI Issuers API, LEI Records API, and 2 more. Tagged areas include Legal Entity Identifier, LEI, vLEI, Financial Data, and Corporate Identity.
+overview: 'GLEIF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Corporate Relationships API, LEI Issuers API, LEI Records API, and 2 more. Tagged areas include Legal Entity Identifier, LEI, vLEI, Financial Data, and Corporate Identity.
 
 
   The GLEIF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -205,13 +218,13 @@ overview: 'GLEIF publishes 5 API contracts indexed on the [APIs.io](https://apis
 
   GLEIF''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Gleif Plans Pricing
+- name: GLEIF Plans Pricing
   plan_count: 1
   slug: gleif-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
-  name: Gleif Rate Limits
+  name: GLEIF Rate Limits
   slug: gleif-rate-limits
 rules:
 - authorship: generated
@@ -227,7 +240,18 @@ rules:
   slug: gleif-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.8
+      facet: regulatory
+      mean: 13.3
+      score: 8.0
+      weight: 0.15
+    base: 34.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.36
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.2
@@ -235,15 +259,15 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 59.8
-    developer_ergonomics: 11.9
+    contract_quality: 67.0
+    developer_ergonomics: 11.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 33.0
+    operational_transparency: 23.8
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +280,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -267,7 +291,7 @@ score:
 screenshot: https://apis.io/screenshots/gleif/gleif-2026-06-20T181909.png
 security:
 - kind: domain-security
-  name: Gleif Domain Security
+  name: GLEIF Domain Security
   slug: gleif-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: gleif

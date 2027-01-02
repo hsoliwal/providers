@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,11 +63,21 @@ apis:
   baseurl_source: declared
   description: The Activities API from Active Network — 1 operation(s) for activities.
   name: Active Network Activities API
+  phrasing_intents:
+  - id: searchActivities
+    intent: Search public activities and events
+    question: What races, camps and classes are happening near a location?
+  phrasing_ops: 1
   slug: active-network-activities-api
 - baseURL: http://api.amp.active.com
   baseurl_source: declared
   description: The Camping API from Active Network — 1 operation(s) for camping.
   name: Active Network Camping API
+  phrasing_intents:
+  - id: searchCampgrounds
+    intent: Search campgrounds by state or landmark
+    question: Which campgrounds in Colorado have electric hookups and a waterfront view?
+  phrasing_ops: 1
   slug: active-network-camping-api
 artifact_total: 15
 collections:
@@ -225,6 +245,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/active-network-activity-search-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/active-network/privacy/active-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/active-network-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: No OpenAPI/AsyncAPI/GraphQL spec found; API documentation is HTML only.
@@ -266,7 +291,7 @@ overview: 'Active Network publishes 2 API contracts indexed on the [APIs.io](htt
   The Active Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Active Network''s developer surface includes changelog, pricing, documentation, API reference, getting-started guide, signup flow, support, and 27 more developer resources.'
+  Active Network''s developer surface includes changelog, pricing, documentation, API reference, getting-started guide, signup flow, support, and 28 more developer resources.'
 plans:
 - name: Active Network Plans Pricing
   plan_count: 3
@@ -291,23 +316,34 @@ rules:
   slug: active-network-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 55.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.19
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 76.2
     catalog_earned_first_party: 20.0
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.2
   facets:
-    access_clarity: 71.1
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 58.9
+    contract_quality: 65.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 57.9
+    operational_transparency: 33.3
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,9 +359,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

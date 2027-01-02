@@ -14,54 +14,58 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dbnomics Agentic Access
+  name: DBnomics Agentic Access
   operation_count: 9
   slug: dbnomics-agentic-access
   summary_line: 9 operations
-api_count: 1
+api_count: 2
 apis:
+- description: This is the documentation of DBnomics Web API. Each endpoint is listed below.
+  name: DBnomics API
+  slug: dbnomics-api
 - baseURL: https://api.db.nomics.world/v22
   baseurl_source: declared
-  description: Dataset metadata within a provider, plus the last-updates feed.
-  name: DBnomics Datasets API
-  slug: dbnomics-datasets-api
-- baseURL: https://api.db.nomics.world/v22
-  baseurl_source: declared
-  description: Statistical agencies, central banks, and institutions aggregated by DBnomics.
-  name: DBnomics Providers API
-  slug: dbnomics-providers-api
-- baseURL: https://api.db.nomics.world/v22
-  baseurl_source: declared
+  conformant_ops: 1
   description: Full-text search across all datasets.
   name: DBnomics Search API
   slug: dbnomics-search-api
@@ -70,7 +74,24 @@ apis:
   description: Economic time series and their observations.
   name: DBnomics Series API
   slug: dbnomics-series-api
-artifact_total: 15
+- baseURL: https://api.db.nomics.world/v22
+  baseurl_source: declared
+  description: The Last Updates API from DBnomics — 1 operation(s) for last updates.
+  name: DBnomics Last Updates API
+  slug: dbnomics-last-updates-api
+- baseURL: https://api.db.nomics.world/v22
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Dataset metadata within a provider, plus the last-updates feed.
+  name: DBnomics Datasets API
+  slug: dbnomics-datasets-api
+- baseURL: https://api.db.nomics.world/v22
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Statistical agencies, central banks, and institutions aggregated by DBnomics.
+  name: DBnomics Providers API
+  slug: dbnomics-providers-api
+artifact_total: 23
 collections:
 - collection_type: open
   name: DBnomics Datasets API
@@ -88,6 +109,66 @@ collections:
   name: DBnomics API
   slug: open-dbnomics
 common:
+- group: design
+  href: https://artifacts.apis.io/dbnomics/rules/dbnomics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dbnomics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dbnomics/json-ld/dbnomics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dbnomics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dbnomics/vocabulary/dbnomics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dbnomics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dbnomics/data-model/dbnomics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dbnomics-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/dbnomics/errors/dbnomics-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dbnomics-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dbnomics/conformance/dbnomics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dbnomics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/dbnomics/llms/dbnomics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dbnomics-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/dbnomics/well-known/dbnomics-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dbnomics-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dbnomics/hosts/dbnomics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dbnomics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/dbnomics/vendors/dbnomics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dbnomics-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dbnomics/packages/dbnomics-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/dbnomics-packages.yml
+- group: build
+  href: https://artifacts.apis.io/dbnomics/packages/dbnomics-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dbnomics-packages.yml
 - group: agent
   href: https://artifacts.apis.io/dbnomics/agentic-access/dbnomics-agentic-access.yml
   title: ''
@@ -130,80 +211,114 @@ description: DBnomics is the world's economic database - a free, open-source agg
 finops:
 - has_sources: true
   method: generated
-  name: Dbnomics Finops
+  name: DBnomics Finops
   primary_unit: ''
   service_category: Analytics and Open Data
   slug: dbnomics-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dbnomics.png
+json_schemas:
+- name: Dataset
+  property_count: 10
+  slug: dbnomics-dataset
+- name: DatasetsResponse
+  property_count: 2
+  slug: dbnomics-datasets-response
+- name: Meta
+  property_count: 2
+  slug: dbnomics-meta
+- name: Provider
+  property_count: 7
+  slug: dbnomics-provider
+- name: SeriesResponse
+  property_count: 4
+  slug: dbnomics-series-response
+jsonld:
+- class_count: 7
+  name: Dbnomics Context
+  property_count: 29
+  slug: dbnomics-context
 layout: provider
 modified: '2026-07-11'
 name: DBnomics
 nav: Providers
 network: true
-overview: 'DBnomics publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Providers API, Search API, and 1 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
+overview: 'DBnomics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Search API, Series API, Last Updates API, and 3 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
 
 
-  The DBnomics catalog on APIs.io includes 1 Spectral governance ruleset.
+  The DBnomics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DBnomics'' developer surface includes documentation and 7 more developer resources.'
+  DBnomics'' developer surface includes documentation and 19 more developer resources.'
 plans:
-- name: Dbnomics Plans Pricing
+- name: DBnomics Plans Pricing
   plan_count: 2
   slug: dbnomics-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Dbnomics Rate Limits
+  name: DBnomics Rate Limits
   slug: dbnomics-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 79
   extends:
   - spectral:oas
   name: DBnomics API Rules
-  rule_count: 55
+  rule_count: 38
   severity_counts:
-    error: 53
+    error: 32
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 3
   slug: dbnomics-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 13.3
+      score: 11.3
+      weight: 0.15
+    base: 34.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.83
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 46.5
+    artifact_dirs: 27
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.8
   facets:
-    access_clarity: 5.3
-    contract_governance: 13.6
-    contract_quality: 51.4
-    developer_ergonomics: 16.7
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 24.4
+    access_clarity: 4.3
+    contract_governance: 22.0
+    contract_quality: 68.4
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 80.0
       derived: 0
       marker_coverage: 100.0
-      total: 4
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -212,7 +327,7 @@ score:
 screenshot: https://apis.io/screenshots/dbnomics/dbnomics-2026-07-25T211453.png
 security:
 - kind: domain-security
-  name: Dbnomics Domain Security
+  name: DBnomics Domain Security
   slug: dbnomics-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dbnomics

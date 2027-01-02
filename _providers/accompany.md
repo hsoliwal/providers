@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Accompany API as documented publicly: 41 operations. Contract generated from the documentation by API Evangelist (2026-10-27); not the provider''s own document.'
@@ -44,6 +54,11 @@ apis:
   slug: accompany-api
 artifact_total: 10
 common:
+- group: auth
+  href: https://artifacts.apis.io/accompany/security/accompany-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/accompany-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/accompany/rules/accompany-rules.yml
   title: ''
@@ -107,6 +122,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/accompany
+- group: commercial
+  href: https://artifacts.apis.io/accompany/terms/accompany-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accompany-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accompany/privacy/accompany-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accompany-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accompany/eligibility/accompany-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accompany-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accompany/ai-preferences/accompany-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accompany-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accompany/data-license/accompany-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accompany-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Accompany was acquired by Cisco and its website is a static acquisition announcement page with no API or developer documentation.
@@ -153,8 +193,8 @@ overview: 'Accompany is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Accompany catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Accompany''s developer surface includes getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 19
+  Accompany''s developer surface includes getting-started guide, documentation, and 18 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -172,7 +212,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -201,13 +241,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/accompany/accompany-2026-07-25T181434.png
 security:
 - kind: domain-security

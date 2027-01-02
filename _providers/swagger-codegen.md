@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -57,18 +67,71 @@ apis:
   slug: swagger-codegen-cli
 - baseURL: https://generator3.swagger.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The clients API from Swagger Codegen — 9 operation(s) for clients.
   name: Swagger Codegen Clients API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a generated client library file
+    question: How do I download a pre-generated client library file?
+  - id: getClientOptions
+    intent: Get client library generation options for a language
+    question: What options can I pass when generating a client library in a given language?
+  - id: generateClient
+    intent: Generate a client library from a spec
+    question: How do I generate a client library from an OpenAPI or Swagger spec?
+  - id: clientOptions
+    intent: List languages the client generator supports
+    question: Which programming languages can the client generator produce?
+  - id: generateFromURL
+    intent: Generate and download code from a URL
+    question: Can I generate a client library from a spec URL and download it in one step?
+  - id: generate
+    intent: Generate and download code from a spec
+    question: How do I generate client code for a new API?
+  - id: clientLanguages
+    intent: List client languages (deprecated)
+    question: Which languages can the deprecated client generator return?
+  - id: languages
+    intent: List languages for a generator type and version
+    question: Which languages does a given generator type support at a specific version?
+  phrasing_ops: 11
   slug: swagger-codegen-clients-api
 - baseURL: https://generator3.swagger.io/api
   baseurl_source: declared
   description: The documentation API from Swagger Codegen — 2 operation(s) for documentation.
   name: Swagger Codegen Documentation API
+  phrasing_intents:
+  - id: documentationLanguages
+    intent: Get documentation for a generator version
+    question: Which languages does the codegen generator support for a given version?
+  - id: renderTemplate
+    intent: Render a template with context
+    question: How do I render a template with a context object?
+  phrasing_ops: 2
   slug: swagger-codegen-documentation-api
 - baseURL: https://generator3.swagger.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The servers API from Swagger Codegen — 4 operation(s) for servers.
   name: Swagger Codegen Servers API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a generated server library file
+    question: How do I download a server library file I generated?
+  - id: getServerOptions
+    intent: List server framework options for a language
+    question: What options does the server generator offer for a given framework?
+  - id: generateServerForLanguage
+    intent: Generate a server library for a framework
+    question: How do I generate a server library for a framework from a spec?
+  - id: serverOptions
+    intent: List languages the server generator supports
+    question: Which languages can the server generator produce libraries for?
+  - id: serverLanguages
+    intent: List server languages (deprecated)
+    question: Which server languages did the deprecated server endpoint list?
+  phrasing_ops: 5
   slug: swagger-codegen-servers-api
 artifact_total: 27
 collections:
@@ -105,7 +168,7 @@ common:
   url: finops/swagger-codegen-finops.yml
 - group: other
   href: https://artifacts.apis.io/swagger-codegen/capabilities/swagger-codegen-capability-edges.yml
-  title: ''
+  title: Swagger Codegen Business Capability Map
   type: CapabilityMap
   url: capabilities/swagger-codegen-capability-edges.yml
 - group: other
@@ -311,6 +374,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://smartbear.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/swagger-codegen/terms/swagger-codegen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swagger-codegen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swagger-codegen/privacy/swagger-codegen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swagger-codegen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/swagger-codegen/eligibility/swagger-codegen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/swagger-codegen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/swagger-codegen/data-license/swagger-codegen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swagger-codegen-data-license.yml
 created: '2026-03-16'
 description: Swagger Codegen is an open-source template-driven code generation tool that automatically generates client libraries, server stubs, and API documentation from OpenAPI Specification definitions. It supports 40+ client languages and 20+ server frameworks. Available as a CLI, Docker image, Maven/Gradle plugin, and online REST API at generator3.swagger.io.
 examples:
@@ -347,18 +430,18 @@ modified: '2026-08-06'
 name: Swagger Codegen
 nav: Providers
 network: true
-overview: 'Swagger Codegen publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Documentation API, Servers API, and 1 more. Tagged areas include Client Library, Code Generation, Open Source, OpenAPI, and SDK.
+overview: 'Swagger Codegen publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Clients API, Documentation API, Servers API, and 1 more. Tagged areas include Client Library, Code Generation, Open Source, OpenAPI, and SDK.
 
 
   The Swagger Codegen catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Swagger Codegen''s developer surface includes developer portal, documentation, release notes, CLI, authentication, changelog, sandbox, and 42 more developer resources.'
+  Swagger Codegen''s developer surface includes developer portal, documentation, release notes, CLI, authentication, changelog, sandbox, and 46 more developer resources.'
 plans:
 - name: Swagger Codegen Plans Pricing
   plan_count: 3
   slug: swagger-codegen-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Swagger Codegen Rate Limits
@@ -389,26 +472,48 @@ rules:
   slug: swagger-codegen-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 18.4
+      score: 34.4
+      weight: 0.15
+    - against: base
+      contribution: 1.02
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -0.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 44.4
-    developer_ergonomics: 80.4
+    contract_quality: 49.2
+    developer_ergonomics: 80.8
     discoverability: 62.5
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 55.7
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -424,9 +529,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

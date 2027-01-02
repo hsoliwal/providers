@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Three Model Context Protocol endpoints registered under the mcp REST namespace on thepicklr.com, exposed by the Novamira WordPress plugin (v1.11.4). The canonical one, /wp-json/mcp/novamira-oauth, is '
@@ -155,6 +165,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-picklr/terms/the-picklr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-picklr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-picklr/privacy/the-picklr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-picklr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-picklr/eligibility/the-picklr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-picklr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-picklr/ai-preferences/the-picklr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-picklr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-picklr/data-license/the-picklr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-picklr-data-license.yml
 created: '2026-08-30'
 description: 'The Picklr is the largest indoor pickleball club franchise in North America, founded in 2021 in Utah by Jorge Barragan and Austin Wood and franchising since March 2023. It operates membership-based indoor facilities offering unlimited court reservations, open play, adult and junior coaching academies, leagues, tournaments and corporate events, with a single membership valid at every club nationwide. The company publishes no developer programme and sells no API product. It does, however, serve a genuine machine-readable surface from its own domain: a public WordPress REST API exposing 157 club locations plus pages, posts, press and events; a published llms.txt; and three live Model Context Protocol endpoints advertised through RFC 8414 and RFC 9728 discovery documents and gated by an OAuth 2.1 authorization server with PKCE and dynamic client registration. Court booking, membership billing and reservations run on PlayByPoint, a third-party platform, and are outside any Picklr-owned
   contract.'
@@ -168,15 +203,15 @@ modified: '2026-08-30'
 name: The Picklr
 nav: Providers
 network: true
-overview: 'The Picklr publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Pickleball, Fitness, and Franchising.
+overview: 'The Picklr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Sports, Pickleball, Fitness, and Franchising.
 
 
-  The Picklr''s developer surface includes engineering blog, pricing, authentication, and 19 more developer resources.'
+  The Picklr''s developer surface includes engineering blog, pricing, authentication, and 24 more developer resources.'
 plans:
 - name: The Picklr Plans Pricing
   plan_count: 6
   slug: the-picklr-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: The Picklr Rate Limits
@@ -188,23 +223,34 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.24
+      facet: regulatory
+      mean: 12.1
+      score: 20.4
+      weight: 0.15
+    base: 24.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: -0.7
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 22.0
+    developer_ergonomics: 21.5
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 26.3
+  previous_composite: 26.6
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -214,9 +260,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

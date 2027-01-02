@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 17
+- acting_count: 21
   human_in_the_loop: 1
   name: Flyte Agentic Access
-  operation_count: 45
+  operation_count: 57
   slug: flyte-agentic-access
-  summary_line: 45 operations · 17 acting · 1 human-in-the-loop
+  summary_line: 57 operations · 21 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: http://localhost:30080
@@ -111,7 +121,7 @@ common:
   url: finops/flyte-finops.yml
 - group: other
   href: https://artifacts.apis.io/flyte/capabilities/flyte-capability-edges.yml
-  title: ''
+  title: Flyte Business Capability Map
   type: CapabilityMap
   url: capabilities/flyte-capability-edges.yml
 - group: operate
@@ -127,7 +137,7 @@ common:
   type: ContributionGuide
   url: https://github.com/flyteorg/flyte/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/flyteorg/flyte/blob/main/LICENSE
 - group: agent
@@ -172,6 +182,14 @@ common:
   title: ''
   type: Slack
   url: https://slack.flyte.org
+- group: build
+  title: ''
+  type: Integrations
+  url: https://flyte.org/integrations
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flyteorg/flyte-agent-plugins
 created: '2026-03-27'
 description: Flyte is a Kubernetes-native, open-source workflow orchestration platform for machine learning, data, and analytics pipelines. It provides reproducibility, type safety, strong versioning of tasks and workflows, and a multi-tenant control plane with native first-class scheduling on Kubernetes. Flyte is a Cloud Native Computing Foundation (CNCF) incubating project. Beyond the Python and Go SDKs, Flyte exposes a JSON-over-HTTP REST control-plane API (the Flyte Admin API) generated from the flyteidl protocol buffer definitions via gRPC-Gateway, which is used to register and manage projects, tasks, workflows, and launch plans, to create and inspect executions, to receive lifecycle events, and to read and write matchable attribute overrides.
 finops:
@@ -194,12 +212,12 @@ overview: 'Flyte publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Flyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Flyte''s developer surface includes documentation, engineering blog, and 16 more developer resources.'
+  Flyte''s developer surface includes documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Flyte Plans Pricing
   plan_count: 3
   slug: flyte-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Flyte Rate Limits
@@ -219,7 +237,29 @@ rules:
   slug: flyte-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.95
+      facet: regulatory
+      mean: 15.1
+      score: 2.1
+      weight: 0.15
+    - against: base
+      contribution: 2.38
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.9
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -227,33 +267,33 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 33.7
-    developer_ergonomics: 11.9
+    contract_quality: 40.4
+    developer_ergonomics: 20.2
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 23.6
+  previous_composite: 25.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 7.1
-      total: 14
+      marker_coverage: 100.0
+      total: 1
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -263,7 +303,7 @@ security:
 - kind: domain-security
   name: Flyte Domain Security
   slug: flyte-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: flyte
 tags:
 - CNCF

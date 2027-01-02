@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.indico.io/restapi
@@ -85,7 +95,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/indico-data/capabilities/indico-data-capability-edges.yml
-  title: ''
+  title: Indico Data Business Capability Map
   type: CapabilityMap
   url: capabilities/indico-data-capability-edges.yml
 - group: commercial
@@ -209,6 +219,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/indico-data-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/indico-data/terms/indico-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/indico-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/indico-data/privacy/indico-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/indico-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/indico-data/compliance/indico-data-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/indico-data-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/indico-data/eligibility/indico-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/indico-data-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/indico-data/data-license/indico-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/indico-data-data-license.yml
 created: '2026-07-17'
 description: Indico Data is an enterprise intelligent document processing (IDP) and intelligent process automation (IPA) company that turns unstructured content — documents, emails, images, and free text — into structured, usable data. Its Agents & Workflows platform lets teams build extraction and classification models from as few as ~200 sample documents (no rules or templates) and deploy them as document-processing pipelines. Developers integrate via a REST API and a companion GraphQL API, authenticating with an API token exchanged for a short-lived JWT, and via first-party Python, C#, and Java client libraries. The platform is commonly deployed on a dedicated per-customer cluster and is used to automate high-volume unstructured-data workflows across insurance, financial services, and other document-heavy industries.
 finops:
@@ -225,13 +260,13 @@ modified: '2026-07-19'
 name: Indico Data
 nav: Providers
 network: true
-overview: 'Indico Data publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Datasets API, Storage API, and 2 more. Tagged areas include Company, Intelligent Document Processing, Intelligent Process Automation, Document AI, and Machine Learning.
+overview: 'Indico Data publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Datasets API, Storage API, and 2 more. Tagged areas include Company, Intelligent Document Processing, Intelligent Process Automation, Document AI, and Machine Learning.
 
 
   The Indico Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Indico Data''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 21 more developer resources.'
+  Indico Data''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 26 more developer resources.'
 plans:
 - name: Indico Data Plans Pricing
   plan_count: 0
@@ -252,23 +287,40 @@ rules:
   slug: indico-data-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.88
+      facet: regulatory
+      mean: 16.6
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.93
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.4
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 48.4
-    developer_ergonomics: 61.3
+    contract_quality: 54.7
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 43.7
+    operational_transparency: 19.0
+  previous_composite: 51.5
   provenance:
     conformance: derived
     contracts:
@@ -283,9 +335,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

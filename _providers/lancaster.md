@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Lancaster Agentic Access
-  operation_count: 1
+  name: Lancaster University Agentic Access
+  operation_count: 2
   slug: lancaster-agentic-access
-  summary_line: 1 operation
+  summary_line: 2 operations
 api_count: 2
 apis:
 - baseURL: https://eprints.lancs.ac.uk/cgi/oai2
@@ -161,7 +171,7 @@ common:
   url: authentication/lancaster-authentication.yml
 - group: other
   href: https://artifacts.apis.io/lancaster/capabilities/lancaster-capability-edges.yml
-  title: ''
+  title: Lancaster University Business Capability Map
   type: CapabilityMap
   url: capabilities/lancaster-capability-edges.yml
 - group: agent
@@ -209,20 +219,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/lancaster/terms/lancaster-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lancaster-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lancaster/eligibility/lancaster-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lancaster-eligibility.yml
 created: '2026-06-03'
 description: 'Lancaster University is a collegiate public research university in Lancaster, United Kingdom, a member of the N8 Research Partnership and, at the time of writing, not a Russell Group member. It operates no central developer portal, no API gateway, no API key programme and no published API programme, and this profile records that plainly. What it does operate, on hosts it owns, is a small but genuine set of machine-readable surfaces: the Lancaster EPrints institutional repository answers a complete, unauthenticated OAI-PMH 2.0 interface at eprints.lancs.ac.uk with seven metadata formats including RIOXX and uketd_dc, and Lancaster runs its own Shibboleth Identity Provider at idp.lancs.ac.uk, self-publishing SAML 2.0 metadata and registered with the UK Access Federation since 2014 and exported to eduGAIN. Both are institution-operated and both are recorded here as such. Two further surfaces look like Lancaster''s and are not: the research directory at research.lancaster-university.uk
   CNAMEs to lancaster.elsevierpure.com and the OneSearch discovery layer CNAMEs to lancaster.primo.exlibrisgroup.com, so Elsevier Pure and Ex Libris Primo VE wrote those contracts, not Lancaster — they are recorded as tenant relationships and their specifications are deliberately not saved under this slug. Lancaster''s most substantial public engineering output is not an API at all: the github.com/lancaster-university organisation is where the BBC micro:bit runtime (microbit-dal) and its successor CODAL were written, and github.com/lulibrary holds the University Library''s own open-source Alma, Pure and research-data tooling.'
 examples:
 - key_count: 2
-  name: Lancaster Getrecord Example
+  name: Lancaster University Getrecord Example
   slug: lancaster-getrecord-example
 - key_count: 2
-  name: Lancaster Identify Example
+  name: Lancaster University Identify Example
   slug: lancaster-identify-example
 finops:
 - has_sources: true
   method: generated
-  name: Lancaster Finops
+  name: Lancaster University Finops
   primary_unit: ''
   service_category: Education
   slug: lancaster-finops
@@ -236,7 +256,7 @@ json_schemas:
   property_count: 2
   slug: lancaster-record
 json_structures:
-- name: Lancaster Record Structure
+- name: Lancaster University Record Structure
   property_count: 2
   slug: lancaster-record-structure
 jsonld:
@@ -249,21 +269,21 @@ modified: '2026-10-06'
 name: Lancaster University
 nav: Providers
 network: true
-overview: 'Lancaster University publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lancaster EPrints OAI-PMH 2.0 Interface, Idp API, and 3 more. Tagged areas include University, Higher Education, Education, United Kingdom, and N8 Research Partnership.
+overview: 'Lancaster University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Lancaster EPrints OAI-PMH 2.0 Interface, Idp API, and 3 more. Tagged areas include University, Higher Education, Education, United Kingdom, and N8 Research Partnership.
 
 
   The Lancaster University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Lancaster University''s developer surface includes engineering blog, documentation, API reference, support, authentication, and 26 more developer resources.'
+  Lancaster University''s developer surface includes engineering blog, documentation, API reference, support, authentication, and 28 more developer resources.'
 plans:
-- name: Lancaster Plans Pricing
+- name: Lancaster University Plans Pricing
   plan_count: 2
   slug: lancaster-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 1
-  name: Lancaster Rate Limits
+  name: Lancaster University Rate Limits
   slug: lancaster-rate-limits
 rules:
 - authorship: generated
@@ -290,23 +310,34 @@ rules:
     warn: 3
   slug: lancaster-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 18.4
+      score: 30.9
+      weight: 0.15
+    base: 37.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 53.9
     catalog_earned_first_party: 0.0
     catalog_gap: 61.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 35.7
+    contract_quality: 62.6
+    developer_ergonomics: 34.9
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,7 +346,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.2
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,9 +360,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -340,15 +371,15 @@ score:
 screenshot: https://apis.io/screenshots/lancaster/lancaster-2026-06-20T184256.png
 security:
 - kind: authentication
-  name: Lancaster Authentication
+  name: Lancaster University Authentication
   slug: lancaster-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Lancaster Domain Security
+  name: Lancaster University Domain Security
   slug: lancaster-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lancaster Vulnerability Disclosure
+  name: Lancaster University Vulnerability Disclosure
   slug: lancaster-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: lancaster

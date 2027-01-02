@@ -17,27 +17,37 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'RESTful API for Bitsight security ratings, portfolio and company data, findings, alerts, and cyber threat intelligence. Authenticated with an API token via HTTP Basic over HTTPS; versioned in the URL '
@@ -148,6 +158,36 @@ common:
   title: ''
   type: Security
   url: security/bitsight-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitsight/terms/bitsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitsight/privacy/bitsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitsight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitsight/compliance/bitsight-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitsight-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bitsight/eligibility/bitsight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitsight-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitsight/ai-preferences/bitsight-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitsight-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitsight/data-license/bitsight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitsight-data-license.yml
 created: '2026-07-17'
 description: Bitsight is a global cyber risk intelligence platform that combines security ratings, external attack surface management (EASM), third-party risk management (TPRM), and cyber threat intelligence (CTI) in a single data model. Its outside-in, agentless monitoring produces continuously updated security ratings validated against real-world breach likelihood, powering vendor risk workflows, insurance underwriting, and capital-markets portfolio oversight for more than 3,500 organizations across 60+ countries. Bitsight exposes a RESTful HTTP API at api.bitsighttech.com (companies, portfolios, ratings, findings, alerts, and CTI) authenticated with an API token over HTTP Basic, documented in the Bitsight Knowledge Base and an interactive Stoplight reference.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bitsight.png
@@ -163,27 +203,38 @@ network: true
 overview: 'BitSight is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cyber Risk, Security Ratings, and Third-Party Risk Management.
 
 
-  BitSight''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 17 more developer resources.'
+  BitSight''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 23 more developer resources.'
 random_paper: 22
 score:
   band: thin
-  composite: 31.3
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 31.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.19
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 31.3
+    operational_transparency: 9.5
+  previous_composite: 34.1
   provenance:
     mcp: first-party
   regulatory:
@@ -191,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -202,19 +253,19 @@ score:
 screenshot: https://apis.io/screenshots/bitsight/bitsight-2026-07-25T203206.png
 security:
 - kind: authentication
-  name: Bitsight Authentication
+  name: BitSight Authentication
   slug: bitsight-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bitsight Domain Security
+  name: BitSight Domain Security
   slug: bitsight-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bitsight Vulnerability Disclosure
+  name: BitSight Vulnerability Disclosure
   slug: bitsight-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
-  name: Bitsight Trust Center
+  name: BitSight Trust Center
   slug: bitsight-trust-center
   summary_line: SOC 2 Type 2, ISO 27001, HIPAA
 slug: bitsight

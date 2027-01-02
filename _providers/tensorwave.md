@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://gpt-oss.cray-lm.com
@@ -88,7 +98,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tensorwave/capabilities/tensorwave-capability-edges.yml
-  title: ''
+  title: TensorWave Business Capability Map
   type: CapabilityMap
   url: capabilities/tensorwave-capability-edges.yml
 - group: operate
@@ -217,6 +227,36 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/tensorwave-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/tensorwave/terms/tensorwave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tensorwave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tensorwave/privacy/tensorwave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tensorwave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tensorwave/compliance/tensorwave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tensorwave-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tensorwave/eligibility/tensorwave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tensorwave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tensorwave/ai-preferences/tensorwave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tensorwave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tensorwave/data-license/tensorwave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tensorwave-data-license.yml
 created: '2026-08-02'
 description: TensorWave is a Las Vegas-headquartered AI cloud provider that builds and operates bare-metal GPU infrastructure exclusively on AMD Instinct accelerators (MI300X, MI325X, MI355X and MI455X) with AMD's open ROCm software stack. The company sells dedicated GPU nodes, high-speed network storage, and managed Slurm and Kubernetes clusters for AI model training, fine-tuning and inference, with observability, job scheduling, alerting and expert support layered on top. Access to the compute platform itself is delivered over SSH, Slurm and Kubernetes rather than a public REST control-plane API. TensorWave's public API surface is ScalarLM, the CC0-licensed unified training-and-inference stack it maintains and sponsors alongside RelationalAI, which exposes an OpenAI-compatible inference endpoint backed by vLLM together with a Megatron-LM training surface from a single deployment.
 image: https://cdn.builder.io/api/v1/image/assets%2Ff941d509b8ea45f8972dd215996c7055%2Fdb1d4443bf134999962dbc3ab17eb3e6
@@ -225,13 +265,13 @@ modified: '2026-08-02'
 name: TensorWave
 nav: Providers
 network: true
-overview: 'TensorWave publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Generate API, Health API, Open AI API, and 2 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Cloud Computing, and GPU.
+overview: 'TensorWave publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Generate API, Health API, Open AI API, and 2 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Cloud Computing, and GPU.
 
 
   The TensorWave catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TensorWave''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, changelog, and 23 more developer resources.'
+  TensorWave''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, changelog, and 29 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -248,22 +288,39 @@ rules:
   slug: tensorwave-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.55
+      facet: regulatory
+      mean: 15.1
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 73.2
+    contract_quality: 49.3
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +328,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.7
+  previous_composite: 53.7
   provenance:
     conformance: first-party
     contracts:
@@ -286,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -296,19 +353,19 @@ score:
 screenshot: https://apis.io/screenshots/tensorwave/tensorwave-2026-08-17T082314.png
 security:
 - kind: authentication
-  name: Tensorwave Authentication
+  name: TensorWave Authentication
   slug: tensorwave-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tensorwave Domain Security
+  name: TensorWave Domain Security
   slug: tensorwave-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tensorwave Vulnerability Disclosure
+  name: TensorWave Vulnerability Disclosure
   slug: tensorwave-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Tensorwave Trust Center
+  name: TensorWave Trust Center
   slug: tensorwave-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA
 skill_count: 3

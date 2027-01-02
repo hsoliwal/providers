@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 3
@@ -149,6 +159,7 @@ apis:
   slug: paxos-limits-api
 - baseURL: https://api.paxos.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Market data provides various parameters of the order book and historical order data.
   name: Paxos Market Data API
   slug: paxos-market-data-api
@@ -405,7 +416,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/paxos/capabilities/paxos-capability-edges.yml
-  title: ''
+  title: Paxos Business Capability Map
   type: CapabilityMap
   url: capabilities/paxos-capability-edges.yml
 - group: start
@@ -554,6 +565,31 @@ common:
   title: ''
   type: Website
   url: https://paxos.com
+- group: commercial
+  href: https://artifacts.apis.io/paxos/terms/paxos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paxos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paxos/privacy/paxos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paxos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paxos/eligibility/paxos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paxos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paxos/ai-preferences/paxos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paxos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paxos/data-license/paxos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paxos-data-license.yml
 created: '2026-07-17'
 description: Paxos is a regulated blockchain and stablecoin infrastructure company that lets enterprises move any asset, any time, through a single API. The Paxos v2 REST/FIX/WebSocket platform covers stablecoin issuance and 1:1 conversion (USDG, PYUSD, USDP, PAXG), crypto brokerage and order-book trading, held-rate quotes, custody, fiat and crypto transfers, identity/KYC and account onboarding, orchestration workflows, rewards, tax forms, and Travel Rule compliance. Authentication is OAuth 2.0 client credentials, errors are RFC 9457 problem+json, and a full sandbox with test tooling is provided. Paxos issues PayPal USD (PYUSD) and the Global Dollar (USDG).
 image: https://framerusercontent.com/assets/vwdNglaGheOU0cQGcNuxFH2LUHQ.jpg
@@ -562,14 +598,14 @@ modified: '2026-09-16'
 name: Paxos
 nav: Providers
 network: true
-overview: 'Paxos publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Members API, Accounts API, Address Verification API, and 40 more. Tagged areas include Company, Stablecoins, Cryptocurrency, Payments, and Crypto Brokerage.
+overview: 'Paxos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account Members API, Accounts API, Address Verification API, and 40 more. Tagged areas include Company, Stablecoins, Cryptocurrency, Payments, and Crypto Brokerage.
 
 
   The Paxos catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Paxos'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 26 more developer resources.'
-random_paper: 3
+  Paxos'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 31 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -590,23 +626,40 @@ scopes:
   summary_line: 66 scopes · clientCredentials
 score:
   band: developing
-  composite: 48.8
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 19.5
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.91
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 57.3
-    developer_ergonomics: 66.1
+    contract_quality: 57.7
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 48.8
+    operational_transparency: 47.6
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -622,9 +675,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

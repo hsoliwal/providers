@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,8 +65,13 @@ apis:
   baseurl_source: declared
   description: The Query API from Alpha Vantage — 1 operation(s) for query.
   name: Alpha Vantage Query API
+  phrasing_intents:
+  - id: getQuery
+    intent: Get financial data for a stock
+    question: Can I get the income statement for a company?
+  phrasing_ops: 1
   slug: alpha-vantage-query-api
-artifact_total: 45
+artifact_total: 46
 collections:
 - collection_type: postman
   name: Alpha Vantage API
@@ -74,6 +89,61 @@ collections:
   name: Alpha Vantage API
   slug: open-alpha-vantage
 common:
+- group: agent
+  href: https://artifacts.apis.io/alpha-vantage/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/alpha-vantage/rules/alpha-vantage-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alpha-vantage-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alpha-vantage/rules/alpha-vantage-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alpha-vantage-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alpha-vantage/rules/alpha-vantage-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alpha-vantage-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alpha-vantage/json-ld/alpha-vantage-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alpha-vantage-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alpha-vantage/vocabulary/alpha-vantage-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alpha-vantage-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/alpha-vantage/lifecycle/alpha-vantage-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/alpha-vantage-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/alpha-vantage/hosts/alpha-vantage-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alpha-vantage-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alpha-vantage/integrations/alpha-vantage-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alpha-vantage-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alpha-vantage/vendors/alpha-vantage-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alpha-vantage-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/alpha-vantage/capabilities/alpha-vantage-capability-edges.yml
+  title: Alpha Vantage Business Capability Map
+  type: CapabilityMap
+  url: capabilities/alpha-vantage-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -117,11 +187,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/alpha-vantage-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/alpha-vantage/llms/alpha-vantage-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/alpha-vantage-llms.txt
 - group: other
   href: https://artifacts.apis.io/alpha-vantage/overlays/alpha-vantage-stock-time-series-api-overlay.yaml
   title: ''
@@ -167,11 +232,6 @@ common:
   title: ''
   type: SDKs
   url: packages/alpha-vantage-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/alpha-vantage/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/alpha-vantage/vocabulary/alpha-vantage-vocabulary.yaml
   title: ''
@@ -245,6 +305,18 @@ common:
   title: ''
   type: FinOps
   url: finops/alpha-vantage-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alphavantage/alpha_vantage_mcp
+coverage:
+  checked: '2026-12-07'
+  detail: Provider's documentation pages are public HTML without any downloadable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://www.alphavantage.co/documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
 description: Alpha Vantage provides a single REST market-data API at https://www.alphavantage.co/query exposing 100+ functions across stocks (intraday/daily/weekly/monthly time series, global quote), fundamentals (income statement, balance sheet, cash flow, earnings), forex, crypto, commodities, economic indicators, technical indicators (50+ TA functions), Alpha Intelligence (news, sentiment, insider transactions, top gainers/losers), and options data. Authentication is by apikey query parameter; output is JSON or CSV.
 examples:
@@ -348,10 +420,10 @@ network: true
 overview: 'Alpha Vantage publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Query API. Tagged areas include Fintech, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
 
 
-  The Alpha Vantage catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Alpha Vantage catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Alpha Vantage''s developer surface includes authentication, sandbox, developer portal, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+  Alpha Vantage''s developer surface includes authentication, sandbox, developer portal, documentation, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
 - name: Alpha Vantage Plans Pricing
   plan_count: 10
@@ -359,7 +431,7 @@ plans:
 - name: Alpha Vantage Price Estimates
   plan_count: 0
   slug: alpha-vantage-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 7
   name: Alpha Vantage Rate Limits
@@ -376,6 +448,18 @@ rules:
     info: 1
     warn: 3
   slug: alpha-vantage-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: Alpha Vantage API Rules
+  rule_count: 35
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 1
+  slug: alpha-vantage-rules
 - authorship: generated
   effective_rule_count: 61
   extends:
@@ -394,24 +478,35 @@ scopes:
   slug: alpha-vantage-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 20.6
+      score: 31.8
+      weight: 0.15
+    base: 50.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.77
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 31.6
-    developer_ergonomics: 72.0
+    contract_quality: 34.5
+    developer_ergonomics: 70.3
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 54.4
+    operational_transparency: 19.0
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,9 +522,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -447,11 +542,11 @@ security:
   summary_line: TLSv1.3
 skill_count: 3
 skills:
-- name: Research company fundamentals
+- name: research-company-fundamentals
   slug: alpha-vantage-company-fundamentals
-- name: Get a stock quote and price history
+- name: get-a-stock-quote-and-price-history
   slug: alpha-vantage-quote-and-history
-- name: Run technical analysis on a ticker
+- name: run-technical-analysis-on-a-ticker
   slug: alpha-vantage-technical-analysis
 slug: alpha-vantage
 tags:

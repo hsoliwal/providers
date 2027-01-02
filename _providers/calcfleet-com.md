@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 123
   human_in_the_loop: 0
-  name: Calcfleet Com Agentic Access
+  name: CalcFleet Agentic Access
   operation_count: 124
   slug: calcfleet-com-agentic-access
   summary_line: 124 operations · 123 acting
@@ -109,6 +119,7 @@ apis:
   slug: calcfleet-com-photography-api
 - baseURL: https://calcfleet.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The pro API from CalcFleet — 2 operation(s) for pro.
   name: CalcFleet Pro API
   slug: calcfleet-com-pro-api
@@ -129,6 +140,11 @@ apis:
   slug: calcfleet-com-sport-api
 artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/calcfleet-com/capabilities/calcfleet-com-capability-edges.yml
+  title: CalcFleet Business Capability Map
+  type: CapabilityMap
+  url: capabilities/calcfleet-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/calcfleet-com/agentic-access/calcfleet-com-agentic-access.yml
   title: ''
@@ -217,6 +233,31 @@ common:
   title: ''
   type: Website
   url: https://calcfleet.com/
+- group: commercial
+  href: https://artifacts.apis.io/calcfleet-com/terms/calcfleet-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calcfleet-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calcfleet-com/privacy/calcfleet-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calcfleet-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calcfleet-com/eligibility/calcfleet-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calcfleet-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calcfleet-com/ai-preferences/calcfleet-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calcfleet-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calcfleet-com/data-license/calcfleet-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calcfleet-com-data-license.yml
 created: '2026-11-03'
 description: CalcFleet provides a suite of free, accurate online calculators that are also available via API and MCP. It executes versioned formulas, issues portable VCC receipts showing inputs, rules, sources, and outputs, and leverages AI to interpret results. The platform aims to make important calculations provable and transparent for developers and enterprises alike.
 image: https://calcfleet.com/opengraph-image?3316bd7bd03b74b1
@@ -225,18 +266,18 @@ modified: '2026-11-03'
 name: CalcFleet
 nav: Providers
 network: true
-overview: 'CalcFleet publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Auto API, Business API, and 13 more. Tagged areas include Calculator, Artificial Intelligence, VCC, and Free.
+overview: 'CalcFleet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including AI API, Auto API, Business API, and 13 more. Tagged areas include Calculator, Artificial Intelligence, VCC, and Free.
 
 
   The CalcFleet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CalcFleet''s developer surface includes pricing, API reference, and 17 more developer resources.'
+  CalcFleet''s developer surface includes pricing, API reference, and 23 more developer resources.'
 plans:
-- name: Calcfleet Com Plans Pricing
+- name: CalcFleet Plans Pricing
   plan_count: 5
   slug: calcfleet-com-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -251,22 +292,47 @@ rules:
     warn: 4
   slug: calcfleet-com-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.15
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 23
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 47.1
-    developer_ergonomics: 3.6
+    contract_quality: 53.3
+    developer_ergonomics: 7.0
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,26 +347,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/calcfleet-com/calcfleet-com-2026-12-08T195158.png
 security:
 - kind: domain-security
-  name: Calcfleet Com Domain Security
+  name: CalcFleet Domain Security
   slug: calcfleet-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Calcfleet Com Vulnerability Disclosure
+  name: CalcFleet Vulnerability Disclosure
   slug: calcfleet-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Calcfleet Com Trust Center
+  name: CalcFleet Trust Center
   slug: calcfleet-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: calcfleet-com
 tags:
 - Calculator

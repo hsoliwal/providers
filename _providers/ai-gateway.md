@@ -6,7 +6,9 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,34 +16,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Ai Gateway Agentic Access
+  name: AI Gateway Agentic Access
   operation_count: 60
   slug: ai-gateway-agentic-access
   summary_line: 60 operations · 32 acting
@@ -196,27 +208,31 @@ apis:
   description: The Workspaces API from AI Gateway — 4 operation(s) for workspaces.
   name: AI Gateway Workspaces API
   slug: ai-gateway-workspaces-api
-- baseURL: https://api.portkey.ai
+- baseURL: https://api.portkey.ai/v1
   baseurl_source: declared
   description: The API Keys API from AI Gateway — 1 operation(s) for api keys.
   name: AI Gateway API Keys API
   slug: ai-gateway-api-keys-api
-- baseURL: https://api.portkey.ai
+- baseURL: https://api.portkey.ai/v1
   baseurl_source: declared
   description: The Chat Completions API from AI Gateway — 1 operation(s) for chat completions.
   name: AI Gateway Chat Completions API
   slug: ai-gateway-chat-completions-api
-- baseURL: https://api.portkey.ai
+- baseURL: https://api.portkey.ai/v1
   baseurl_source: declared
   description: The Fine Tuning API from AI Gateway — 2 operation(s) for fine tuning.
   name: AI Gateway Fine Tuning API
   slug: ai-gateway-fine-tuning-api
-- baseURL: https://api.portkey.ai
+- baseURL: https://api.portkey.ai/v1
   baseurl_source: declared
   description: The Virtual Keys API from AI Gateway — 1 operation(s) for virtual keys.
   name: AI Gateway Virtual Keys API
   slug: ai-gateway-virtual-keys-api
-artifact_total: 110
+artifact_total: 118
+asyncapis:
+- description: ''
+  name: Ai Gateway Webhooks
+  slug: ai-gateway-webhooks
 collections:
 - collection_type: open
   name: Portkey AI Gateway Analytics API
@@ -291,9 +307,111 @@ collections:
   name: Portkey AI Gateway API
   slug: open-ai-gateway
 common:
+- group: operate
+  href: https://artifacts.apis.io/ai-gateway/rate-limits/ai-gateway-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ai-gateway-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/asyncapi/ai-gateway-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/ai-gateway-webhooks.yml
+- group: auth
+  href: https://artifacts.apis.io/ai-gateway/security/ai-gateway-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/ai-gateway-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-gateway/plans/ai-gateway-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ai-gateway-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/rules/ai-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ai-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/rules/ai-gateway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ai-gateway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/json-ld/ai-gateway-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ai-gateway-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/vocabulary/ai-gateway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ai-gateway-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ai-gateway/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ai-gateway/conformance/ai-gateway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ai-gateway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ai-gateway/llms/spillway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spillway-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ai-gateway/well-known/ai-gateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ai-gateway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ai-gateway/well-known/ai-gateway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ai-gateway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ai-gateway/hosts/ai-gateway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ai-gateway-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ai-gateway/integrations/ai-gateway-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ai-gateway-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ai-gateway/vendors/ai-gateway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ai-gateway-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ai-gateway/packages/ai-gateway-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ai-gateway-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ai-gateway/packages/ai-gateway-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ai-gateway-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://portkey.ai/docs/introduction/make-your-first-request
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.portkey.ai/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://portkey.ai/docs/introduction/what-is-portkey
 - group: other
   href: https://artifacts.apis.io/ai-gateway/capabilities/ai-gateway-capability-edges.yml
-  title: ''
+  title: AI Gateway Business Capability Map
   type: CapabilityMap
   url: capabilities/ai-gateway-capability-edges.yml
 - group: operate
@@ -317,7 +435,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Portkey-AI/gateway/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Portkey-AI/gateway/blob/main/LICENSE
 - group: agent
@@ -335,70 +453,45 @@ common:
   title: ''
   type: Authentication
   url: authentication/ai-gateway-authentication.yml
-- group: docs
-  title: AI Gateway Route Schema
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-schema/ai-gateway-route-schema.json
-- group: docs
-  title: AI Gateway Provider Schema
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-schema/ai-gateway-provider-schema.json
-- group: docs
-  title: AI Gateway Policy Schema
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-schema/ai-gateway-policy-schema.json
-- group: design
-  title: AI Gateway Route Structure
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-structure/ai-gateway-route-structure.json
-- group: design
-  title: AI Gateway Provider Structure
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-structure/ai-gateway-provider-structure.json
-- group: design
-  title: AI Gateway Policy Structure
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-structure/ai-gateway-policy-structure.json
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/json-ld/ai-gateway-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/vocabulary/ai-gateway-vocabulary.yml
-- group: build
-  title: ''
-  type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/ai-gateway/refs/heads/main/examples/
 - group: start
   title: ''
   type: Portal
   url: https://github.com/api-evangelist/ai-gateway
-- group: company
+- group: commercial
+  href: https://artifacts.apis.io/ai-gateway/data-license/ai-gateway-data-license.yml
   title: ''
-  type: Blog
-  url: https://apievangelist.com/category/ai-gateway/
+  type: DataLicense
+  url: data-license/ai-gateway-data-license.yml
+coverage:
+  checked: '2026-12-06'
+  detail: GitHub repository provides documentation but no OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://github.com/Artemy-And/spillway
+  - status: 200
+    url: https://raw.githubusercontent.com/Artemy-And/spillway/main/README.md
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-22'
 description: An API Evangelist landscape index of AI gateways — the LLM routers, prompt firewalls, model fallback proxies, cost-control planes, and policy engines that sit between applications and AI providers. AI gateways unify access across OpenAI, Anthropic, Google, AWS Bedrock, Azure OpenAI, and self-hosted models behind a common interface and apply caching, routing, guardrails, observability, rate limiting, budgets, RBAC, and audit controls. This index catalogs commercial SaaS gateways, open-source projects, API gateway AI plugins, and cloud-provider AI proxies, with a shared schema and vocabulary for describing model routes, fallbacks, guardrails, and budgets across vendors.
 examples:
 - key_count: 9
-  name: Ai Gateway Cost Route Example
+  name: AI Gateway Cost Route Example
   slug: ai-gateway-cost-route-example
 - key_count: 9
-  name: Ai Gateway Fanout Route Example
+  name: AI Gateway Fanout Route Example
   slug: ai-gateway-fanout-route-example
 - key_count: 7
-  name: Ai Gateway Policy Budget Example
+  name: AI Gateway Policy Budget Example
   slug: ai-gateway-policy-budget-example
 - key_count: 7
-  name: Ai Gateway Policy Pii Example
+  name: AI Gateway Policy Pii Example
   slug: ai-gateway-policy-pii-example
 - key_count: 10
-  name: Ai Gateway Provider Example
+  name: AI Gateway Provider Example
   slug: ai-gateway-provider-example
 - key_count: 12
-  name: Ai Gateway Route Example
+  name: AI Gateway Route Example
   slug: ai-gateway-route-example
 features:
 - description: A unified, typically OpenAI-compatible API surface that lets clients call any supported LLM provider without provider-specific SDK juggling.
@@ -458,13 +551,13 @@ json_schemas:
   property_count: 12
   slug: ai-gateway-route
 json_structures:
-- name: Ai Gateway Policy Structure
+- name: AI Gateway Policy Structure
   property_count: 12
   slug: ai-gateway-policy-structure
-- name: Ai Gateway Provider Structure
+- name: AI Gateway Provider Structure
   property_count: 9
   slug: ai-gateway-provider-structure
-- name: Ai Gateway Route Structure
+- name: AI Gateway Route Structure
   property_count: 10
   slug: ai-gateway-route-structure
 jsonld:
@@ -477,14 +570,22 @@ modified: '2026-10-05'
 name: AI Gateway
 nav: Providers
 network: true
-overview: 'AI Gateway publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Assistants API, Audio API, and 38 more. Tagged areas include AI Gateway, LLM Router, LLM Proxy, Model Routing, and Prompt Firewall.
+overview: 'AI Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Analytics API, Assistants API, Audio API, and 38 more. Tagged areas include AI Gateway, LLM Router, LLM Proxy, Model Routing, and Prompt Firewall.
 
 
-  The AI Gateway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The AI Gateway catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  AI Gateway''s developer surface includes authentication, code examples, developer portal, engineering blog, and 17 more developer resources.'
-random_paper: 17
+  AI Gateway''s developer surface includes getting-started guide, documentation, API reference, authentication, developer portal, and 28 more developer resources.'
+plans:
+- name: AI Gateway Plans Pricing
+  plan_count: 1
+  slug: ai-gateway-plans-pricing
+random_paper: 1
+rate_limits:
+- limit_count: 11
+  name: AI Gateway Rate Limits
+  slug: ai-gateway-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -497,43 +598,84 @@ rules:
     info: 2
     warn: 3
   slug: ai-gateway-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: AI Gateway API Rules
+  rule_count: 43
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 5
+  slug: ai-gateway-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 15.1
+      score: 24.6
+      weight: 0.15
+    - against: base
+      contribution: 1.52
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.02
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 50.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 64.3
+    artifact_dirs: 32
+    catalog_earned: 67.5
+    catalog_earned_first_party: 20.0
+    catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 0.0
-    contract_governance: 23.5
-    contract_quality: 56.1
-    developer_ergonomics: 42.9
-    discoverability: 57.1
-    operational_transparency: 28.9
+    access_clarity: 19.1
+    contract_governance: 31.8
+    contract_quality: 61.9
+    developer_ergonomics: 57.6
+    discoverability: 67.9
+    operational_transparency: 64.3
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 37.4
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -541,13 +683,25 @@ score:
 screenshot: https://apis.io/screenshots/ai-gateway/ai-gateway-2026-06-20T170650.png
 security:
 - kind: authentication
-  name: Ai Gateway Authentication
+  name: AI Gateway Authentication
   slug: ai-gateway-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Ai Gateway Domain Security
+  name: AI Gateway Domain Security
   slug: ai-gateway-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: AI Gateway Vulnerability Disclosure
+  slug: ai-gateway-vulnerability-disclosure
+  summary_line: Hackerone · security.txt · contact published
+skill_count: 3
+skills:
+- name: ai-gateway-create-and-list-api-keys
+  slug: ai-gateway-create-and-list-api-keys
+- name: ai-gateway-create-run-thread
+  slug: ai-gateway-create-run-thread
+- name: ai-gateway-virtual-keys-provision
+  slug: ai-gateway-virtual-keys-provision
 slug: ai-gateway
 tags:
 - AI Gateway

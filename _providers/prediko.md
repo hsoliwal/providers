@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Prediko''s public REST API for inventory operations: manage orders and deliveries, read SKUs and procurement suggestions, manage bill-of-materials and production consumption, and sync suppliers and war'
@@ -104,6 +114,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.prediko.io/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.prediko.io/integrations
 - group: auth
   href: https://artifacts.apis.io/prediko/authentication/prediko-authentication.yml
   title: ''
@@ -168,6 +182,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/prediko-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/prediko/privacy/prediko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prediko-privacy-policy.yml
 created: '2026-07-17'
 description: Prediko is an AI-powered inventory management and planning platform for Shopify D2C and B2B brands, covering demand forecasting, supply and replenishment planning, purchase-order management, raw-materials and bill-of-materials tracking, and multi-location inventory. Prediko exposes a public REST API (https://api.prediko.io/api/v1) authenticated with pk_live_ bearer API keys, letting merchants and integrators manage orders, read SKU stock levels and procurement suggestions, sync suppliers and warehouses, and automate inventory workflows. "Pia" is Prediko's AI inventory agent. The company is backed by Techstars.
 image: https://cdn.prod.website-files.com/68ceeb4f2c25c399d42f4726/696653966c56edb6b763849e_predikoinventorymanagement.png
@@ -179,31 +198,42 @@ network: true
 overview: 'Prediko is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Inventory, Demand Forecasting, Supply Chain, and E-Commerce.
 
 
-  Prediko''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, changelog, and 20 more developer resources.'
+  Prediko''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, changelog, and 22 more developer resources.'
 plans:
 - name: Prediko Plans Pricing
   plan_count: 2
   slug: prediko-plans-pricing
-random_paper: 6
+random_paper: 30
 score:
   band: thin
-  composite: 34.6
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 15.1
+      score: 25.3
+      weight: 0.15
+    base: 31.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.16
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 34.6
+    operational_transparency: 38.1
+  previous_composite: 33.0
   provenance:
     conformance: derived
     mcp: derived
@@ -212,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

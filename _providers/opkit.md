@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -96,7 +106,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/opkit/capabilities/opkit-capability-edges.yml
-  title: ''
+  title: Opkit Business Capability Map
   type: CapabilityMap
   url: capabilities/opkit-capability-edges.yml
 - group: agent
@@ -157,7 +167,7 @@ modified: '2026-06-21'
 name: Opkit
 nav: Providers
 network: true
-overview: 'Opkit publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benefits API, Eligibility Inquiries API, Patients API, and 2 more. Tagged areas include Healthcare, Insurance, Eligibility, Benefits, and Verification.
+overview: 'Opkit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Benefits API, Eligibility Inquiries API, Patients API, and 2 more. Tagged areas include Healthcare, Insurance, Eligibility, Benefits, and Verification.
 
 
   The Opkit catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -168,7 +178,7 @@ plans:
 - name: Opkit Plans Pricing
   plan_count: 1
   slug: opkit-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Opkit Rate Limits
@@ -218,9 +228,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

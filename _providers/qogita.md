@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Qogita's REST API for retailers and integration partners on api.qogita.com, covering catalog, ordering, and fulfilment workflows. Documented via the developer portal (hosted on Notion).
@@ -137,6 +147,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/qogita-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/qogita/privacy/qogita-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qogita-privacy-policy.yml
 created: '2026-07-17'
 description: Qogita is Europe's B2B wholesale marketplace for the health and beauty sector, connecting retailers to a combined catalog of more than 500 suppliers and distributors and over 10,000 brands with guaranteed authenticity for EU and UK retail. Qogita handles sourcing, ordering, payment, and logistics across borders, and exposes a REST API at api.qogita.com (documented at developers.qogita.com) alongside a hosted, OAuth-protected Model Context Protocol (MCP) server for agent access. The company is backed by Accel and Bessemer Venture Partners.
 image: https://www.qogita.com/
@@ -152,8 +167,8 @@ network: true
 overview: 'Qogita is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Wholesale, Marketplace, and Health and Beauty.
 
 
-  Qogita''s developer surface includes engineering blog, documentation, support, authentication, and 16 more developer resources.'
-random_paper: 21
+  Qogita''s developer surface includes engineering blog, documentation, support, authentication, and 17 more developer resources.'
+random_paper: 5
 scopes:
 - name: Qogita Scopes
   scope_count: 1
@@ -162,22 +177,33 @@ scopes:
 score:
   band: emerging
   composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 12.1
+      score: 21.3
+      weight: 0.15
+    base: 20.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.93
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 21.9
+    operational_transparency: 19.0
+  previous_composite: 22.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -186,9 +212,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

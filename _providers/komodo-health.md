@@ -16,36 +16,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.3
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Marmot Development Kit is Komodo Health's developer surface — a Python SDK and `komodo` CLI published to PyPI that handle OAuth 2.0 authentication, account selection, service-principal credentials
   name: Komodo Health Marmot Development Kit
   slug: komodo-health-marmot-development-kit
-artifact_total: 15
+artifact_total: 16
 common:
 - group: operate
   href: https://artifacts.apis.io/komodo-health/lifecycle/komodo-health-lifecycle.yml
@@ -222,6 +232,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/komodo-health/terms/komodo-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/komodo-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/komodo-health/compliance/komodo-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/komodo-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/komodo-health/eligibility/komodo-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/komodo-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/komodo-health/ai-preferences/komodo-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/komodo-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/komodo-health/data-license/komodo-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/komodo-health-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -236,6 +271,14 @@ coverage:
 created: '2026-07-17'
 description: 'Komodo Health is a healthcare technology company that combines a de-identified real-world data foundation — the Healthcare Map, over one trillion linked records covering 330M+ patients and refreshed daily — with a validated healthcare AI layer called Marmot, serving life sciences, payers, providers, financial services and consultancies. Its developer surface is the Marmot Development Kit: a first-party Python SDK and `komodo` CLI distributed on PyPI that authenticate with OAuth 2.0 (device flow for users, service-principal client credentials for machines) and broker access to a dedicated, per-account Komodo-managed Snowflake warehouse. The same package ships a first-party Model Context Protocol server that lets AI assistants explore warehouse schemas and drive the Komodo App Builder, a Marmot Analysis API reachable from `client.marmot` and `komodo marmot -c`, and a beta Cohort API for interactive patient-cohort exploration over ICD-10, CPT/HCPCS and NDC codes. Authentication
   runs against Komodo''s own OpenID Connect authorization server at auth.komodohealth.com, which publishes anonymous OIDC and RFC 8414 discovery documents.'
+finops:
+- has_sources: true
+  method: derived
+  name: Komodo Health Finops
+  primary_unit: ''
+  service_category: ''
+  slug: komodo-health-finops
+  template: true
 image: https://www.komodohealth.com/wp-content/uploads/2026/04/Default-New.png
 layout: provider
 mcp_servers:
@@ -249,7 +292,7 @@ network: true
 overview: 'Komodo Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, Life Sciences, and Real-World Data.
 
 
-  Komodo Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 31 more developer resources.'
+  Komodo Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 36 more developer resources.'
 plans:
 - name: Komodo Health Plans Pricing
   plan_count: 0
@@ -266,35 +309,52 @@ scopes:
   summary_line: 14 scopes · deviceCode/clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 39.3
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.76
+      facet: regulatory
+      mean: 12.1
+      score: 23.8
+      weight: 0.15
+    base: 37.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.4
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 70.8
-    discoverability: 72.5
-    operational_transparency: 34.2
-  previous_composite: 39.4
+    developer_ergonomics: 71.5
+    discoverability: 73.3
+    operational_transparency: 33.3
+  previous_composite: 40.1
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server that lets business partners find hourly workers and book shifts on Instawork using natural language via an AI assistant. Secured with OAuth 2.1 (PKCE + dynamic cli
@@ -124,6 +134,35 @@ common:
   title: ''
   type: Website
   url: https://instawork.com
+- group: commercial
+  href: https://artifacts.apis.io/instawork/terms/instawork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instawork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instawork/privacy/instawork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instawork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instawork/eligibility/instawork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instawork-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/instawork/ai-preferences/instawork-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/instawork-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/instawork/data-license/instawork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instawork-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/instawork/llm-proxy
 created: '2026-07-17'
 description: 'Instawork is a flexible-staffing marketplace that connects businesses in hospitality, warehouse, events, retail, and food service with vetted hourly workers ("Pros") for short-term shifts across the USA and Canada. Businesses post or rebook shifts and Instawork''s ML-driven "Smart assign" matching fills them, often within hours. Instawork''s developer surface is agent-native: rather than a public REST API it ships a hosted Partner MCP server (finch.instawork.com/mcp/partner) secured with OAuth 2.1, plus a published Agent Skill (github.com/instawork/skills) that lets AI assistants such as Claude and Cursor search locations and positions, price shifts, and create bookings on a business partner''s behalf. Backed by Craft Ventures, Greylock, GV, and Y Combinator.'
 image: https://cdn.prod.website-files.com/63fd26f2fd0da53e0276079c/649a16c8f69460000a219a25_Instawork-OG-Image-blue.png
@@ -139,8 +178,8 @@ network: true
 overview: 'Instawork is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Staffing, Gig Economy, and Hospitality.
 
 
-  Instawork''s developer surface includes authentication, documentation, support, engineering blog, pricing, signup flow, and 11 more developer resources.'
-random_paper: 10
+  Instawork''s developer surface includes authentication, documentation, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
+random_paper: 34
 scopes:
 - name: Instawork Scopes
   scope_count: 2
@@ -148,23 +187,34 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.3
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 26.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 28.3
+    operational_transparency: 4.8
+  previous_composite: 28.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -174,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Telehealth platform offering video calls for clinicians and patients.
@@ -137,6 +147,31 @@ common:
   title: ''
   type: Website
   url: https://doxy.me/
+- group: commercial
+  href: https://artifacts.apis.io/doxy-me/terms/doxy-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doxy-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doxy-me/privacy/doxy-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doxy-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doxy-me/eligibility/doxy-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doxy-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doxy-me/ai-preferences/doxy-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doxy-me-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doxy-me/data-license/doxy-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doxy-me-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Doxy.me provides a telehealth platform but no OpenAPI or other machine‑readable API spec is publicly available.
@@ -156,33 +191,44 @@ network: true
 overview: 'Doxy.me is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telehealth, Video, HIPAA, and Free.
 
 
-  Doxy.me''s developer surface includes signup flow, changelog, support, pricing, engineering blog, documentation, and 15 more developer resources.'
-random_paper: 11
+  Doxy.me''s developer surface includes signup flow, changelog, support, pricing, engineering blog, documentation, and 20 more developer resources.'
+random_paper: 27
 score:
-  band: emerging
-  composite: 18.8
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.86
+      facet: regulatory
+      mean: 12.1
+      score: 17.8
+      weight: 0.15
+    base: 26.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.29
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.5
   facets:
-    access_clarity: 28.9
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 65.2
-    operational_transparency: 21.1
+    developer_ergonomics: 7.0
+    discoverability: 76.8
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.3
+  previous_composite: 26.8
   provenance:
     conformance: first-party
     mcp: unknown
@@ -199,10 +245,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -210,7 +256,7 @@ score:
 screenshot: https://apis.io/screenshots/doxy-me/doxy-me-2026-11-03T131009.png
 security:
 - kind: domain-security
-  name: Doxy Me Domain Security
+  name: Doxy.me Domain Security
   slug: doxy-me-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: doxy-me

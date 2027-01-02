@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Chase Uk Agentic Access
+  name: Chase UK Agentic Access
   operation_count: 74
   slug: chase-uk-agentic-access
   summary_line: 74 operations · 20 acting
@@ -195,7 +205,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/chase-uk/capabilities/chase-uk-capability-edges.yml
-  title: ''
+  title: Chase UK Business Capability Map
   type: CapabilityMap
   url: capabilities/chase-uk-capability-edges.yml
 - group: auth
@@ -311,19 +321,39 @@ common:
   url: mcp/chase-uk-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/chase-uk/overlays/chase-uk-account-info-overlay.yaml
-  title: ''
+  title: AIS OpenAPI overlay
   type: Overlay
   url: overlays/chase-uk-account-info-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/chase-uk/overlays/chase-uk-payment-initiation-overlay.yaml
-  title: ''
+  title: PIS OpenAPI overlay
   type: Overlay
   url: overlays/chase-uk-payment-initiation-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/chase-uk/overlays/chase-uk-confirmation-funds-overlay.yaml
-  title: ''
+  title: CBPII OpenAPI overlay
   type: Overlay
   url: overlays/chase-uk-confirmation-funds-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/chase-uk/terms/chase-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chase-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chase-uk/privacy/chase-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chase-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chase-uk/compliance/chase-uk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chase-uk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chase-uk/eligibility/chase-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chase-uk-eligibility.yml
 created: '2026-07-23'
 description: Chase UK is the digital retail bank operated in the United Kingdom by J.P. Morgan Europe Limited, a wholly owned subsidiary of JPMorgan Chase & Co. that launched the Chase consumer brand in the UK in September 2021. It is an app-only challenger bank with no physical branches or ATM estate, offering current accounts, savings, and round-up features to personal customers, and is authorised and regulated in the UK by the Financial Conduct Authority (FCA) and the Prudential Regulation Authority (PRA). As a Payment Services Regulations 2017 account provider (ASPSP), Chase UK operates a dedicated Open Banking interface conformant to the UK Open Banking Implementation Entity (OBIE) Read/Write API Standard, exposing Account Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CBPII) services to FCA-authorised third-party providers. It is not one of the CMA9 mandated banks; access is granted through its developer sandbox and secured with FAPI-grade OAuth2/OIDC, PSD2
   strong customer authentication, and mutual-TLS using eIDAS QWAC or OBWAC certificates from the Open Banking Certificate Authority.
@@ -333,14 +363,14 @@ modified: '2026-07-23'
 name: Chase UK
 nav: Providers
 network: true
-overview: 'Chase UK publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Chase UK publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Chase UK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chase UK''s developer surface includes authentication, documentation, getting-started guide, support, sandbox, and 23 more developer resources.'
-random_paper: 17
+  Chase UK''s developer surface includes authentication, documentation, getting-started guide, support, sandbox, and 27 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -355,26 +385,43 @@ rules:
     warn: 5
   slug: chase-uk-rules
 scopes:
-- name: Chase Uk Scopes
+- name: Chase UK Scopes
   scope_count: 3
   slug: chase-uk-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.9
+      facet: regulatory
+      mean: 20.4
+      score: 39.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.17
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 47.0
+    contract_quality: 56.0
+    developer_ergonomics: 45.9
     discoverability: 69.6
     operational_transparency: 0.0
   jurisdiction:
@@ -385,7 +432,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.1
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -401,13 +448,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2-sca
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -415,11 +464,11 @@ score:
 screenshot: https://apis.io/screenshots/chase-uk/chase-uk-2026-07-25T205111.png
 security:
 - kind: authentication
-  name: Chase Uk Authentication
+  name: Chase UK Authentication
   slug: chase-uk-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Chase Uk Domain Security
+  name: Chase UK Domain Security
   slug: chase-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

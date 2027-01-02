@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,10 +84,21 @@ overview: 'Trumark Financial is profiled on the [APIs.io](https://apis.io/) netw
 
 
   Trumark Financial''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 0
+random_paper: 32
 score:
   band: minimal
-  composite: 2.7
+  composite: 2.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 20.4
+      score: 9.0
+      weight: 0.15
+    base: 4.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.49
   coverage:
     artifact_dirs: 5
     catalog_earned: 14.0
@@ -90,18 +111,19 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 25.0
-    operational_transparency: 10.5
-  previous_composite: 2.7
+    operational_transparency: 9.5
+  previous_composite: 2.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

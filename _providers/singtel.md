@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Network-based verification that the mobile number a user declares is the number of the SIM the request is actually coming from, used to replace or reinforce SMS OTP. Singtel documents this as the CAMA
@@ -65,6 +75,48 @@ apis:
   slug: singtel-cpaas-voice-api
 artifact_total: 9
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.singtel.com/business/products-services/mobility/plans
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.singtel.com/business/smb/solutions/media
+- group: agent
+  href: https://artifacts.apis.io/singtel/llms/singtel-support-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/singtel-support-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/singtel/llms/singtel-consumer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/singtel-consumer-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/singtel/llms/singtel-about-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/singtel-about-llms.txt
+- group: other
+  href: https://artifacts.apis.io/singtel/hosts/singtel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/singtel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/singtel/integrations/singtel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/singtel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/singtel/vendors/singtel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/singtel-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.singtel.com/personal/products-services/tv/eform/sign-up
 - group: auth
   href: https://artifacts.apis.io/singtel/security/singtel-domain-security.yml
   title: ''
@@ -84,11 +136,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/singtel-llms.txt
-- group: build
-  href: https://artifacts.apis.io/singtel/packages/singtel-packages.yml
-  title: ''
-  type: Packages
-  url: packages/singtel-packages.yml
 - group: design
   href: https://artifacts.apis.io/singtel/conformance/singtel-conformance.yml
   title: ''
@@ -163,6 +210,39 @@ common:
   title: ''
   type: Standard
   url: https://camaraproject.org/
+- group: commercial
+  href: https://artifacts.apis.io/singtel/terms/singtel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/singtel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/singtel/privacy/singtel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/singtel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/singtel/eligibility/singtel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/singtel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/singtel/ai-preferences/singtel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/singtel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/singtel/data-license/singtel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/singtel-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: API documentation pages require enterprise enquiry forms, and no OpenAPI spec is publicly available (api.singtel.com/openapi.json returned 404).
+  evidence:
+  - status: 404
+    url: https://api.singtel.com/openapi.json
+  reason: partner-login
+  state: gated
 created: '2026-07-25'
 description: 'Singtel (Singapore Telecommunications Limited) is Singapore''s largest mobile network operator and the anchor communications group of Southeast Asia, with a regional footprint that includes Optus in Australia and associate stakes in Airtel, AIS, Globe and Telkomsel. In the network-API value chain Singtel sits on the supply side: it owns the mobile network signals — SIM, line, device, location, call state — that the CAMARA specifications turn into callable APIs, and it packages them for Singapore as SingVerify, a five-API anti-fraud and identity suite built on the GSMA Open Gateway framework. It also operates Paragon, its own 5G/edge/network orchestration platform, which powers the Bridge Alliance API Exchange (BAEx) federating network APIs across Bridge Alliance member operators, and it is one of the twelve carrier equity partners in Aduna, the Ericsson-led joint venture that aggregates operator network APIs into a single global commercial channel. Its API posture, however,
   is partner-gated and sales-led: as of July 2026 there is no first-party developer portal (developer., developers., docs. and opengateway. subdomains do not resolve), no published OpenAPI, no sandbox, no SDKs and no self-serve signup. Every SingVerify and CPaaS API page on singtel.com terminates in an enterprise enquiry form, and the BAEx portal is an explicit login wall for approved partners. Developers reach Singtel''s network capabilities through aggregators — Aduna and its platform partners (Vonage, Sinch, Infobip, Google Cloud), the Bridge Alliance exchange, or identity vendors such as IPification — rather than directly from Singtel. Two surfaces do exist and are captured here: www.singtel.com publishes a first-party llms.txt family (root plus consumer, support and corporate companion files, last updated 2026-06-30) that indexes its marketing and support estate for AI systems while naming none of its APIs, and Singtel runs a footer-linked vulnerability disclosure programme at vdp.singtel.com
@@ -176,26 +256,37 @@ network: true
 overview: 'Singtel is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Singapore, Mobile Network Operator, Network APIs, and CAMARA.
 
 
-  Singtel''s developer surface includes engineering blog, support, documentation, and 20 more developer resources.'
-random_paper: 14
+  Singtel''s developer surface includes pricing, signup flow, engineering blog, support, documentation, and 31 more developer resources.'
+random_paper: 38
 score:
   band: emerging
-  composite: 18.6
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 20.4
+      score: 35.7
+      weight: 0.15
+    base: 24.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.33
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 69.6
-    operational_transparency: 10.5
+    developer_ergonomics: 16.3
+    discoverability: 71.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,17 +294,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 18.6
+  previous_composite: 23.0
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 23.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

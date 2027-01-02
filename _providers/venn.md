@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Venn's tenant-facing GraphQL API, served through an Apollo Federation gateway on AWS API Gateway. Anonymous introspection returns the full contract — 1,983 types, 320 query fields, 357 mutation fields
@@ -126,6 +136,11 @@ common:
   title: ''
   type: Listing
   url: https://forgeglobal.com/venn_stock/
+- group: other
+  href: https://artifacts.apis.io/venn/privacy/venn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/venn-privacy-policy.yml
 created: '2026-09-02'
 description: Venn is a multifamily resident-experience operating system for owner-operators of rental housing. Founded in 2016 and co-headquartered in New York and Tel Aviv, it merges a resident-facing mobile app, an operator dashboard and a single data layer over the resident lifecycle — leasing, onboarding, living, renewals, maintenance, payments, community programming and an AI concierge — synced with the property management system of record (Yardi, RealPage, Entrata, AppFolio). Venn runs an unversioned Apollo Federation GraphQL API at api.venn.city with anonymous introspection enabled, 320 query fields and 357 mutation fields across 468 object types, authenticated with AWS Cognito bearer tokens. It publishes no developer portal, API reference, OpenAPI or pricing; the contract is discoverable but the data and the docs are not public.
 image: https://cdn.prod.website-files.com/6914773f376e5aaadf703caa/6914773f376e5aaadf703de2_logo.svg
@@ -137,12 +152,12 @@ network: true
 overview: 'Venn is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Property Management, Multifamily, Resident Experience, and PropTech.
 
 
-  Venn''s developer surface includes changelog, release notes, and 15 more developer resources.'
+  Venn''s developer surface includes changelog, release notes, and 16 more developer resources.'
 plans:
 - name: Venn Plans Pricing
   plan_count: 0
   slug: venn-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Venn Rate Limits
@@ -154,22 +169,33 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 29.8
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 19.5
+      score: 26.6
+      weight: 0.15
+    base: 30.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.89
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 35.1
-    developer_ergonomics: 20.8
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 40.2
+    developer_ergonomics: 20.3
+    discoverability: 73.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -177,7 +203,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.8
+  previous_composite: 31.8
   provenance:
     conformance: derived
     mcp: derived
@@ -187,9 +213,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

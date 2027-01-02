@@ -19,29 +19,64 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/admagica-ai/mcp/admagica-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/admagica-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/admagica-ai/well-known/admagica-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/admagica-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/hosts/admagica-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/admagica-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/admagica-ai/integrations/admagica-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/admagica-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/vendors/admagica-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/admagica-ai-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/admagica-ai/security/admagica-ai-domain-security.yml
   title: ''
@@ -85,11 +120,25 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/admagica-ai-rate-limits.yml
-- group: agent
-  href: https://artifacts.apis.io/admagica-ai/llms/admagica-ai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/admagica-ai/terms/admagica-ai-terms-of-service.yml
   title: ''
-  type: LLMsTxt
-  url: llms/admagica-ai-llms.txt
+  type: UsageTerms
+  url: terms/admagica-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/privacy/admagica-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admagica-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/eligibility/admagica-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/admagica-ai-eligibility.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://admagica.ai/docs
 coverage:
   checked: '2026-08-12'
   detail: AdMagica AI ships an end-user marketing SaaS with no developer program at all — the sitemap lists only marketing, blog, case-study and signup routes, /docs and /redoc return the site's 200-with-404 Next.js shell, and the one live backend host (api.admagica.ai) is disallowed to crawlers in robots.txt, serves no OpenAPI at any conventional path, and answers 401 Authentication required on every non-pricing route.
@@ -123,21 +172,32 @@ network: true
 overview: 'AdMagica AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, Artificial Intelligence, and Creative.
 
 
-  AdMagica AI''s developer surface includes pricing, engineering blog, signup flow, and 8 more developer resources.'
+  AdMagica AI''s developer surface includes pricing, engineering blog, signup flow, documentation, and 15 more developer resources.'
 plans:
-- name: Admagica Ai Plans Pricing
+- name: AdMagica AI Plans Pricing
   plan_count: 37
   slug: admagica-ai-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Admagica Ai Rate Limits
+  name: AdMagica AI Rate Limits
   slug: admagica-ai-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 15.1
+      score: 14.1
+      weight: 0.15
+    base: 20.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.3
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 20
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -145,12 +205,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 2.1
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 11.6
     discoverability: 51.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -159,7 +219,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.6
+  previous_composite: 18.2
   provenance:
     mcp: first-party
   regulatory:
@@ -167,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +238,7 @@ score:
 screenshot: https://apis.io/screenshots/admagica-ai/admagica-ai-2026-07-25T181639.png
 security:
 - kind: domain-security
-  name: Admagica Ai Domain Security
+  name: AdMagica AI Domain Security
   slug: admagica-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: admagica-ai

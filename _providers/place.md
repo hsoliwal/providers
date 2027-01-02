@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -136,6 +146,26 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/place_stock/
+- group: commercial
+  href: https://artifacts.apis.io/place/terms/place-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/place-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/place/privacy/place-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/place-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/place/eligibility/place-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/place-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/place/ai-preferences/place-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/place-ai-preferences.yml
 coverage:
   checked: '2026-08-05'
   detail: PLACE ships its real-estate operating platform only to contracted teams behind Okta single sign-on — there is no developer.place.com, docs.place.com or api.place.com host in DNS, the platform page never mentions an API, and the only machine-readable documents on any PLACE host are the OIDC/OAuth discovery blobs its sign-on servers emit.
@@ -163,32 +193,43 @@ network: true
 overview: 'PLACE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, CRM, and Transaction Management.
 
 
-  PLACE''s developer surface includes authentication, engineering blog, support, signup flow, and 18 more developer resources.'
-random_paper: 13
+  PLACE''s developer surface includes authentication, engineering blog, support, signup flow, and 22 more developer resources.'
+random_paper: 37
 scopes:
-- name: Place Scopes
+- name: PLACE Scopes
   scope_count: 8
   slug: place-scopes
   summary_line: 8 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.03
+      facet: regulatory
+      mean: 20.6
+      score: 27.5
+      weight: 0.15
+    base: 18.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.71
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 49.1
-    operational_transparency: 2.6
-  previous_composite: 18.2
+    developer_ergonomics: 18.6
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 19.6
   provenance:
     conformance: derived
   regulatory:
@@ -196,9 +237,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -207,13 +248,13 @@ score:
 screenshot: https://apis.io/screenshots/place/place-2026-09-02T151347.png
 security:
 - kind: authentication
-  name: Place Authentication
+  name: PLACE Authentication
   slug: place-authentication
   summary_line: openIdConnect/oauth2 · 3 schemes
 - kind: domain-security
-  name: Place Domain Security
+  name: PLACE Domain Security
   slug: place-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: place
 tags:
 - Company

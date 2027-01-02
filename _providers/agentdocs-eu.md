@@ -17,33 +17,42 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: AgentDocs API provides REST endpoints for managing workspaces, spaces, pages, and more.
@@ -236,13 +245,13 @@ overview: 'agentdocs-eu is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
   agentdocs-eu''s developer surface includes authentication, documentation, engineering blog, support, pricing, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Agentdocs Eu Plans Pricing
+- name: agentdocs-eu Plans Pricing
   plan_count: 2
   slug: agentdocs-eu-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Agentdocs Eu Rate Limits
+  name: agentdocs-eu Rate Limits
   slug: agentdocs-eu-rate-limits
 rules:
 - authorship: generated
@@ -259,23 +268,40 @@ rules:
   slug: agentdocs-eu-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 15.1
+      score: 21.9
+      weight: 0.15
+    base: 35.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 71.0
     catalog_earned_first_party: 20.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 27.7
     contract_governance: 19.7
-    contract_quality: 20.1
-    developer_ergonomics: 38.1
-    discoverability: 56.7
-    operational_transparency: 44.7
-  previous_composite: 45.8
+    contract_quality: 22.4
+    developer_ergonomics: 48.8
+    discoverability: 76.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.8
   provenance:
     conformance: derived
     contracts:
@@ -289,10 +315,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -300,15 +326,15 @@ score:
 screenshot: https://apis.io/screenshots/agentdocs-eu/agentdocs-eu-2026-11-03T120354.png
 security:
 - kind: authentication
-  name: Agentdocs Eu Authentication
+  name: agentdocs-eu Authentication
   slug: agentdocs-eu-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Agentdocs Eu Domain Security
+  name: agentdocs-eu Domain Security
   slug: agentdocs-eu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentdocs Eu Vulnerability Disclosure
+  name: agentdocs-eu Vulnerability Disclosure
   slug: agentdocs-eu-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agentdocs-eu

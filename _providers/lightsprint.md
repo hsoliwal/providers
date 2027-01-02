@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API over the Lightsprint workspace board — tasks, comments, projects, stacks, and cloud coding agents. Authenticated with OAuth 2.0 authorization-code tokens bound to a single workspace; the repo
@@ -50,6 +60,11 @@ apis:
   slug: lightsprint-api
 artifact_total: 14
 common:
+- group: auth
+  href: https://artifacts.apis.io/lightsprint/security/lightsprint-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lightsprint-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/lightsprint/plans/lightsprint-plans-pricing.yml
   title: ''
@@ -101,7 +116,7 @@ common:
   type: PrivacyPolicy
   url: https://lightsprint.ai/privacy
 - group: operate
-  title: ''
+  title: Discord community
   type: Support
   url: https://discord.com/invite/AhK9EBPkqt
 - group: build
@@ -160,7 +175,7 @@ common:
   url: packages/lightsprint-packages.yml
 - group: build
   href: https://artifacts.apis.io/lightsprint/packages/lightsprint-packages.yml
-  title: ''
+  title: Lightsprint client packages
   type: SDKs
   url: packages/lightsprint-packages.yml
 - group: build
@@ -175,7 +190,7 @@ common:
   url: llms/lightsprint-llms.txt
 - group: agent
   href: https://artifacts.apis.io/lightsprint/skills/_index.yml
-  title: ''
+  title: Lightsprint Claude Code Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -199,6 +214,36 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/lightsprintai
+- group: commercial
+  href: https://artifacts.apis.io/lightsprint/terms/lightsprint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightsprint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightsprint/privacy/lightsprint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightsprint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightsprint/compliance/lightsprint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightsprint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightsprint/eligibility/lightsprint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightsprint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightsprint/ai-preferences/lightsprint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightsprint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightsprint/data-license/lightsprint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightsprint-data-license.yml
 created: '2026-07-17'
 description: Lightsprint is an AI-native product-development platform where developers, product managers, and designers plan, build, and ship together against a codebase a team already runs, rather than a greenfield prototype. Its three surfaces are Plan Mode, which turns plain-English requirements into structured, reviewable visual plans; infinite parallel cloud agents that execute those plans on the team's real repository using Anthropic, Cursor, or Codex models in managed cloud infrastructure instead of on a developer's machine; and per-change preview environments that give every pull request a live URL so non-engineers review a running app instead of a diff. Work is tracked on a workspace board of stacks, projects, tasks, and dependencies exposed through an OAuth 2.0 REST API, a `lightsprint` CLI, a set of published Claude Code Agent Skills, and an n8n community node. Lightsprint was founded by Ben Ong, Benedict Chan, and Heng Hong Lee, and went through Y Combinator's Spring 2026 batch.
 finops:
@@ -218,7 +263,7 @@ network: true
 overview: 'Lightsprint is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Artificial Intelligence, Agents, and Software Development.
 
 
-  Lightsprint''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, authentication, and 26 more developer resources.'
+  Lightsprint''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, authentication, and 33 more developer resources.'
 plans:
 - name: Lightsprint Plans Pricing
   plan_count: 3
@@ -234,23 +279,34 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.4
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 15.1
+      score: 30.3
+      weight: 0.15
+    base: 41.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.9
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 44.4
+    operational_transparency: 4.8
+  previous_composite: 44.0
   provenance:
     conformance: derived
     mcp: derived
@@ -260,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

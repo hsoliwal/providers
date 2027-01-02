@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +112,21 @@ common:
   title: ''
   type: Support
   url: https://cardealertracker.app/support/
+- group: commercial
+  href: https://artifacts.apis.io/cardealertracker-app/terms/cardealertracker-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cardealertracker-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cardealertracker-app/privacy/cardealertracker-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardealertracker-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cardealertracker-app/eligibility/cardealertracker-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cardealertracker-app-eligibility.yml
 coverage:
   checked: '2026-11-03'
   detail: Documentation at https://cardealertracker.app/mcp/ is a JavaScript‑rendered site with no machine‑readable spec.
@@ -121,44 +146,59 @@ network: true
 overview: 'Car Dealer Tracker is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Dealership Software, Inventory, Vehicle Expenses, Profit Tracking, and CRM.
 
 
-  Car Dealer Tracker''s developer surface includes changelog, documentation, pricing, support, and 10 more developer resources.'
+  Car Dealer Tracker''s developer surface includes changelog, documentation, pricing, support, and 13 more developer resources.'
 plans:
-- name: Cardealertracker App Plans Pricing
+- name: Car Dealer Tracker Plans Pricing
   plan_count: 4
   slug: cardealertracker-app-plans-pricing
 random_paper: 5
 score:
   band: emerging
-  composite: 17.3
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 24.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 7.9
+    developer_ergonomics: 14.0
+    discoverability: 55.4
+    operational_transparency: 14.3
+  previous_composite: 23.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cardealertracker App Domain Security
+  name: Car Dealer Tracker Domain Security
   slug: cardealertracker-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cardealertracker-app

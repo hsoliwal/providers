@@ -13,30 +13,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,6 +111,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fhenix-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/fhenixprotocol/fhenix-toolkit
 created: '2026-07-17'
 description: 'Fhenix is a blockchain R&D company building confidential computing for EVM-compatible chains using Fully Homomorphic Encryption (FHE). Its CoFHE (FHE Coprocessor) lets Solidity smart contracts compute directly on encrypted data — encrypt inputs client-side, operate on ciphertexts on-chain via the FHE.sol Solidity libraries, and unseal results through a threshold decryption network, so sensitive state stays private without ever being decrypted on-chain. The developer stack is a smart-contract-plus-client-library surface (not a REST API): the cofhejs TypeScript SDK, Hardhat/Foundry plugins and starters, the fhenix-contracts Solidity libraries, and mock contracts for local testing. CoFHE is live on public testnets (Ethereum Sepolia, Arbitrum Sepolia, Base Sepolia) with mainnet planned. Fhenix is backed by Multicoin Capital.'
 image: https://cdn.prod.website-files.com/6864e9aed9e0a3fac7810db8/68ad4072103ad564b44f3854_Slide%2016_9%20-%20145.jpg
@@ -112,11 +126,22 @@ network: true
 overview: 'Fhenix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Blockchain, Fully Homomorphic Encryption, and Confidential Computing.
 
 
-  Fhenix''s developer surface includes documentation, getting-started guide, engineering blog, support, and 10 more developer resources.'
-random_paper: 18
+  Fhenix''s developer surface includes documentation, getting-started guide, engineering blog, support, and 11 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 13.2
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    base: 16.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.62
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -124,23 +149,24 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 13.2
+    operational_transparency: 23.8
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Apiboost provides a multi‑gateway developer portal platform with API management features.
@@ -118,6 +128,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.apiboost.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/apiboost/terms/apiboost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiboost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiboost/privacy/apiboost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiboost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiboost/eligibility/apiboost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiboost-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apiboost/ai-preferences/apiboost-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apiboost-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiboost/data-license/apiboost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiboost-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: Documentation pages return 404 for OpenAPI spec URLs.
@@ -137,31 +172,42 @@ network: true
 overview: 'Apiboost Developer Portals is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, API Portal, Developer Tools, Multi-Gateway, and API Management.
 
 
-  Apiboost Developer Portals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
+  Apiboost Developer Portals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Apiboost Plans Pricing
+- name: Apiboost Developer Portals Plans Pricing
   plan_count: 3
   slug: apiboost-plans-pricing
-random_paper: 1
+random_paper: 25
 score:
-  band: emerging
-  composite: 21.3
+  band: thin
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 31.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.5
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
+    developer_ergonomics: 44.2
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 31.2
+    operational_transparency: 4.8
+  previous_composite: 30.1
   provenance:
     mcp: unknown
   regulatory:
@@ -169,10 +215,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -180,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/apiboost/apiboost-2026-11-03T120938.png
 security:
 - kind: domain-security
-  name: Apiboost Domain Security
+  name: Apiboost Developer Portals Domain Security
   slug: apiboost-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: apiboost

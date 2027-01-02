@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
-  name: Admit Coach Com Agentic Access
+  name: Admit Coach Agentic Access
   operation_count: 242
   slug: admit-coach-com-agentic-access
   summary_line: 242 operations · 58 acting · 2 human-in-the-loop
@@ -648,8 +658,13 @@ apis:
   description: The .well Known API from Admit Coach — 3 operation(s) for .well known.
   name: Admit Coach .well Known API
   slug: admit-coach-com-well-known-api
-artifact_total: 134
+artifact_total: 153
 common:
+- group: other
+  href: https://artifacts.apis.io/admit-coach-com/capabilities/admit-coach-com-capability-edges.yml
+  title: Admit Coach Business Capability Map
+  type: CapabilityMap
+  url: capabilities/admit-coach-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/admit-coach-com/agentic-access/admit-coach-com-agentic-access.yml
   title: ''
@@ -753,6 +768,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://admit-coach.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/admit-coach-com/terms/admit-coach-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/admit-coach-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/admit-coach-com/privacy/admit-coach-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admit-coach-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/admit-coach-com/eligibility/admit-coach-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/admit-coach-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/admit-coach-com/ai-preferences/admit-coach-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/admit-coach-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/admit-coach-com/data-license/admit-coach-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/admit-coach-com-data-license.yml
 created: '2026-10-31'
 description: Admit Coach is a free AI-powered college counseling platform that helps high school students build reach, target, and safety school lists, assess admission fit, receive essay feedback, compare costs, and track application deadlines—all without a credit card or paywall. Powered by GPTKIDS LLC, the service offers personalized guidance, historical cost comparisons, and a unified planning tool to simplify the college admission process.
 image: https://admit-coach.com/og-image.png
@@ -760,21 +800,81 @@ json_schemas:
 - name: ApplicationUpdate
   property_count: 8
   slug: admit-coach-com-application-update
+- name: Body_admission_chance_calculator_submit_admission_chance_calculator_post
+  property_count: 5
+  slug: admit-coach-com-body-admission-chance-calculator-submit-admission-chance-calculator-post
+- name: Body_submit_feedback_api_feedback_post
+  property_count: 4
+  slug: admit-coach-com-body-submit-feedback-api-feedback-post
+- name: Body__vault_upload_impl_api_vault_post
+  property_count: 2
+  slug: admit-coach-com-body-vault-upload-impl-api-vault-post
+- name: Body__vault_upload_impl_api_vault_upload_post
+  property_count: 2
+  slug: admit-coach-com-body-vault-upload-impl-api-vault-upload-post
+- name: ChatGPTSessionCreate
+  property_count: 2
+  slug: admit-coach-com-chat-gptsession-create
+- name: ChatRequest
+  property_count: 3
+  slug: admit-coach-com-chat-request
+- name: CollegeListItem
+  property_count: 2
+  slug: admit-coach-com-college-list-item
+- name: CollegeListUpdate
+  property_count: 2
+  slug: admit-coach-com-college-list-update
+- name: CompressRequest
+  property_count: 3
+  slug: admit-coach-com-compress-request
 - name: EssayDraftSave
   property_count: 9
   slug: admit-coach-com-essay-draft-save
+- name: EssayRequest
+  property_count: 2
+  slug: admit-coach-com-essay-request
+- name: EssayScoreRequest
+  property_count: 3
+  slug: admit-coach-com-essay-score-request
+- name: ForgotPasswordRequest
+  property_count: 1
+  slug: admit-coach-com-forgot-password-request
+- name: LoginRequest
+  property_count: 2
+  slug: admit-coach-com-login-request
+- name: PlanImport
+  property_count: 3
+  slug: admit-coach-com-plan-import
 - name: PlanState
   property_count: 5
   slug: admit-coach-com-plan-state
+- name: PlanningPreferences
+  property_count: 1
+  slug: admit-coach-com-planning-preferences
+- name: PortfolioRequest
+  property_count: 2
+  slug: admit-coach-com-portfolio-request
 - name: ProductEvent
   property_count: 5
   slug: admit-coach-com-product-event
 - name: ProfileUpdateRequest
   property_count: 9
   slug: admit-coach-com-profile-update-request
+- name: RecyclingRequest
+  property_count: 1
+  slug: admit-coach-com-recycling-request
 - name: RegisterRequest
   property_count: 11
   slug: admit-coach-com-register-request
+- name: ReportOutcomeRequest
+  property_count: 7
+  slug: admit-coach-com-report-outcome-request
+- name: ResetPasswordRequest
+  property_count: 2
+  slug: admit-coach-com-reset-password-request
+- name: SchoolResearchRequest
+  property_count: 2
+  slug: admit-coach-com-school-research-request
 jsonld:
 - class_count: 32
   name: Admit Coach Com Context
@@ -785,17 +885,17 @@ modified: '2026-10-31'
 name: Admit Coach
 nav: Providers
 network: true
-overview: 'Admit Coach publishes 120 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Account API, Accreditations API, and 117 more. Tagged areas include Artificial Intelligence, Education, College Admissions, Counseling, and Software-as-a-Service.
+overview: 'Admit Coach publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 120 APIs, including About API, Account API, Accreditations API, and 117 more. Tagged areas include Artificial Intelligence, Education, College Admissions, Counseling, and Software-as-a-Service.
 
 
   The Admit Coach catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Admit Coach''s developer surface includes documentation, API reference, and 20 more developer resources.'
+  Admit Coach''s developer surface includes documentation, API reference, and 26 more developer resources.'
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Admit Coach Com Rate Limits
+  name: Admit Coach Rate Limits
   slug: admit-coach-com-rate-limits
 rules:
 - authorship: generated
@@ -810,30 +910,48 @@ rules:
     info: 1
     warn: 1
   slug: admit-coach-com-rules
-scopes:
-- name: Admit Coach Com Scopes
-  scope_count: 0
-  slug: admit-coach-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 18.4
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 49.6
-    developer_ergonomics: 13.1
-    discoverability: 67.0
-    operational_transparency: 31.6
-  previous_composite: 37.4
+    contract_quality: 56.5
+    developer_ergonomics: 25.6
+    discoverability: 85.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -848,25 +966,25 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/admit-coach-com/admit-coach-com-2026-12-08T091157.png
 security:
 - kind: authentication
-  name: Admit Coach Com Authentication
+  name: Admit Coach Authentication
   slug: admit-coach-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Admit Coach Com Domain Security
+  name: Admit Coach Domain Security
   slug: admit-coach-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Admit Coach Com Vulnerability Disclosure
+  name: Admit Coach Vulnerability Disclosure
   slug: admit-coach-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: admit-coach-com

@@ -20,33 +20,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.4
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 25
+- acting_count: 62
   human_in_the_loop: 0
-  name: Extend Ai Agentic Access
-  operation_count: 41
+  name: Extend Agentic Access
+  operation_count: 111
   slug: extend-ai-agentic-access
-  summary_line: 41 operations · 25 acting
+  summary_line: 111 operations · 62 acting
 api_count: 1
 apis:
 - baseURL: https://api.extend.ai
@@ -259,7 +269,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/extend-ai/capabilities/extend-ai-capability-edges.yml
-  title: ''
+  title: Extend Business Capability Map
   type: CapabilityMap
   url: capabilities/extend-ai-capability-edges.yml
 - group: agent
@@ -309,12 +319,17 @@ common:
   title: ''
   type: FinOps
   url: finops/extend-ai-finops.yml
+- group: other
+  href: https://artifacts.apis.io/extend-ai/compliance/extend-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/extend-ai-compliance.yml
 created: '2026-06-20'
 description: Extend is an intelligent document processing platform that turns documents into high quality, structured data. Its REST API at api.extend.ai exposes parsing, extraction, classification, and splitting processors, durable multi-step workflows, evaluation sets, and batch processing for automating document-heavy operations.
 finops:
 - has_sources: true
   method: generated
-  name: Extend Ai Finops
+  name: Extend Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: extend-ai-finops
@@ -329,21 +344,21 @@ modified: '2026-06-20'
 name: Extend
 nav: Providers
 network: true
-overview: 'Extend publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Classify API, Extract API, Files API, and 32 more. Tagged areas include Document Processing, Document AI, Intelligent Document Processing, OCR, and Extraction.
+overview: 'Extend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Classify API, Extract API, Files API, and 32 more. Tagged areas include Document Processing, Document AI, Intelligent Document Processing, OCR, and Extraction.
 
 
   The Extend catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Extend''s developer surface includes authentication, documentation, and 9 more developer resources.'
+  Extend''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Extend Ai Plans Pricing
+- name: Extend Plans Pricing
   plan_count: 3
   slug: extend-ai-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Extend Ai Rate Limits
+  name: Extend Rate Limits
   slug: extend-ai-rate-limits
 rules:
 - authorship: generated
@@ -360,39 +375,56 @@ rules:
   slug: extend-ai-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.45
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 56.2
-    developer_ergonomics: 29.8
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 32.2
+    contract_quality: 64.7
+    developer_ergonomics: 29.1
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.6
-      total: 45
+      marker_coverage: 97.1
+      total: 35
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -400,15 +432,15 @@ score:
 screenshot: https://apis.io/screenshots/extend-ai/extend-ai-2026-06-20T180945.png
 security:
 - kind: authentication
-  name: Extend Ai Authentication
+  name: Extend Authentication
   slug: extend-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Extend Ai Domain Security
+  name: Extend Domain Security
   slug: extend-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Extend Ai Trust Center
+  name: Extend Trust Center
   slug: extend-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: extend-ai

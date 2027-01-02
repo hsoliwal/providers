@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -165,7 +175,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tango/capabilities/tango-capability-edges.yml
-  title: ''
+  title: Tango Business Capability Map
   type: CapabilityMap
   url: capabilities/tango-capability-edges.yml
 - group: commercial
@@ -204,52 +214,52 @@ common:
   url: https://www.postman.com/kinlaneapi/tango/overview
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-branded-order-with-template-workflow.yml
-  title: ''
+  title: Tango Branded Order with Email Template
   type: Arazzo
   url: arazzo/tango-branded-order-with-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-explore-catalog-choice-product-workflow.yml
-  title: ''
+  title: Tango Explore Catalog and Choice Product
   type: Arazzo
   url: arazzo/tango-explore-catalog-choice-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-freeze-and-cancel-line-item-workflow.yml
-  title: ''
+  title: Tango Freeze and Cancel a Line Item
   type: Arazzo
   url: arazzo/tango-freeze-and-cancel-line-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-fund-account-credit-card-workflow.yml
-  title: ''
+  title: Tango Fund Account by Credit Card
   type: Arazzo
   url: arazzo/tango-fund-account-credit-card-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-low-balance-alert-workflow.yml
-  title: ''
+  title: Tango Configure Low Balance Alert
   type: Arazzo
   url: arazzo/tango-low-balance-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-onboard-customer-account-workflow.yml
-  title: ''
+  title: Tango Onboard Customer and Account
   type: Arazzo
   url: arazzo/tango-onboard-customer-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-place-order-with-balance-check-workflow.yml
-  title: ''
+  title: Tango Place Order with Balance Check
   type: Arazzo
   url: arazzo/tango-place-order-with-balance-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-place-reward-order-workflow.yml
-  title: ''
+  title: Tango Place Reward Order
   type: Arazzo
   url: arazzo/tango-place-reward-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-resend-order-workflow.yml
-  title: ''
+  title: Tango Resend Order
   type: Arazzo
   url: arazzo/tango-resend-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tango/arazzo/tango-resolve-line-item-workflow.yml
-  title: ''
+  title: Tango Resolve a Failed Line Item
   type: Arazzo
   url: arazzo/tango-resolve-line-item-workflow.yml
 - group: company
@@ -336,6 +346,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/tango-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tangocard.com/solutions/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -393,18 +407,18 @@ modified: '2026-05-19'
 name: Tango
 nav: Providers
 network: true
-overview: 'Tango publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
+overview: 'Tango publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
 
 
   The Tango catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tango''s developer surface includes authentication, developer portal, getting-started guide, sandbox, changelog, engineering blog, and 33 more developer resources.'
+  Tango''s developer surface includes authentication, developer portal, getting-started guide, sandbox, changelog, engineering blog, and 34 more developer resources.'
 plans:
 - name: Tango Plans Pricing
   plan_count: 3
   slug: tango-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tango Rate Limits
@@ -435,23 +449,40 @@ rules:
   slug: tango-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.2
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 57.2
-    developer_ergonomics: 47.6
+    contract_quality: 64.2
+    developer_ergonomics: 46.5
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 40.0
+    operational_transparency: 21.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -465,9 +496,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

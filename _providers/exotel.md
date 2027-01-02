@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -60,26 +70,72 @@ apis:
   baseurl_source: declared
   description: Retrieve details of past and in-progress calls.
   name: Exotel Call Details API
+  phrasing_intents:
+  - id: getCallDetails
+    intent: Get a single call's details
+    question: How long did a specific call last and how much did it cost?
+  - id: listCalls
+    intent: List calls in an account
+    question: Which calls did my account make or receive on a given day?
+  phrasing_ops: 2
   slug: exotel-call-details-api
 - baseURL: https://api.exotel.com/v1/Accounts
   baseurl_source: declared
   description: Create and manage bulk outbound call campaigns (v2).
   name: Exotel Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List outbound call campaigns
+    question: Which outbound call campaigns do I have set up?
+  - id: createCampaign
+    intent: Create an outbound calling campaign
+    question: How do I dial a list of numbers in bulk with my own caller ID?
+  - id: getCampaign
+    intent: Get a calling campaign's status
+    question: Is my calling campaign running or paused?
+  - id: updateCampaign
+    intent: Pause, resume or reconfigure a campaign
+    question: Can I pause an outbound campaign without deleting it?
+  - id: deleteCampaign
+    intent: Delete a campaign
+    question: How do I permanently remove a campaign?
+  - id: getCampaignCallDetails
+    intent: List calls made by a campaign
+    question: Which numbers did my calling campaign dial and what was the outcome for each?
+  phrasing_ops: 6
   slug: exotel-campaigns-api
 - baseURL: https://api.exotel.com/v1/Accounts
   baseurl_source: declared
   description: Look up telecom metadata for phone numbers.
   name: Exotel Numbers API
+  phrasing_intents:
+  - id: getNumberMetadata
+    intent: Look up telecom metadata for an Indian number
+    question: Which operator and circle is a given Indian phone number on?
+  phrasing_ops: 1
   slug: exotel-numbers-api
 - baseURL: https://api.exotel.com/v1/Accounts
   baseurl_source: declared
   description: Send SMS and retrieve message details.
   name: Exotel SMS API
+  phrasing_intents:
+  - id: sendSms
+    intent: Send an SMS
+    question: How do I SMS a customer from my Exotel number?
+  - id: getSmsDetails
+    intent: Check an SMS delivery status
+    question: Was a particular SMS delivered to the recipient?
+  phrasing_ops: 2
   slug: exotel-sms-api
 - baseURL: https://api.exotel.com/v1/Accounts
   baseurl_source: declared
   description: Place and control outbound voice calls.
   name: Exotel Voice API
+  phrasing_intents:
+  - id: connectCall
+    intent: Place an outbound call or connect to a call flow
+    question: How do I make Exotel call one number and then connect it to another?
+  phrasing_ops: 1
   slug: exotel-voice-api
 artifact_total: 20
 asyncapis:
@@ -106,6 +162,11 @@ collections:
   name: Exotel API
   slug: open-exotel
 common:
+- group: other
+  href: https://artifacts.apis.io/exotel/capabilities/exotel-capability-edges.yml
+  title: Exotel Business Capability Map
+  type: CapabilityMap
+  url: capabilities/exotel-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/exotel/agentic-access/exotel-agentic-access.yml
   title: ''
@@ -168,18 +229,18 @@ modified: '2026-07-12'
 name: Exotel
 nav: Providers
 network: true
-overview: 'Exotel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AgentStream Voice Streaming API, Call Details API, Campaigns API, and 3 more. Tagged areas include Cloud Telephony, Voice, SMS, India, and CPaaS.
+overview: 'Exotel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AgentStream Voice Streaming API, Call Details API, Campaigns API, and 3 more. Tagged areas include Cloud Telephony, Voice, SMS, India, and CPaaS.
 
 
   The Exotel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Exotel''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Exotel''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Exotel Plans Pricing
   plan_count: 4
   slug: exotel-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Exotel Rate Limits
@@ -199,22 +260,39 @@ rules:
   slug: exotel-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 20.4
+      score: 7.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.94
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 56.4
-    developer_ergonomics: 32.1
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +300,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 28.8
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +313,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -251,7 +329,7 @@ security:
 - kind: domain-security
   name: Exotel Domain Security
   slug: exotel-domain-security
-  summary_line: HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: exotel
 tags:
 - Cloud Telephony

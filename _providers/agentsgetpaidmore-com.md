@@ -20,42 +20,95 @@ agent_readiness:
     agent_card: flavored
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
+    agentic_commerce: self
+    auth_clarity: bearer
+    cli: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
-  name: Agentsgetpaidmore Com Agentic Access
-  operation_count: 1
+  name: Agents Get Paid More Agentic Access
+  operation_count: 15
   slug: agentsgetpaidmore-com-agentic-access
-  summary_line: 1 operation
+  summary_line: 15 operations · 4 acting
 api_count: 2
 apis:
 - description: Sales site API for Agents Get Paid Kit providing MCP tools and payment concepts.
   name: Agents Get Paid Kit API
   slug: agents-get-paid-kit-api
-artifact_total: 8
+- baseURL: https://agentsgetpaidmore.com
+  baseurl_source: declared
+  description: The Agents Get Paid Kit Sales Site API from Agents Get Paid More, for agents get paid kit sales site.
+  name: Agents Get Paid More Agents Get Paid Kit Sales Site API
+  slug: agentsgetpaidmore-com-agents-get-paid-kit-sales-site-api
+- baseURL: https://wren-unlock-mcp.randall-75d.workers.dev
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Public discovery and health
+  name: Agents Get Paid More Discovery API
+  slug: agentsgetpaidmore-com-discovery-api
+- baseURL: https://agentsgetpaidmore.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Health API from Agents Get Paid More, for health.
+  name: Agents Get Paid More Health API
+  slug: agentsgetpaidmore-com-health-api
+- baseURL: https://agentsgetpaidmore.com
+  baseurl_source: declared
+  description: The Llms.txt API from Agents Get Paid More, for llms.txt.
+  name: Agents Get Paid More Llms.txt API
+  slug: agentsgetpaidmore-com-llms-txt-api
+- baseURL: https://wren-unlock-mcp.randall-75d.workers.dev
+  baseurl_source: declared
+  description: Model Context Protocol streamable-http
+  name: Agents Get Paid More MCP API
+  slug: agentsgetpaidmore-com-mcp-api
+- baseURL: https://wren-unlock-mcp.randall-75d.workers.dev
+  baseurl_source: declared
+  description: Paid REST probe endpoints that return HTTP 402 x402 challenges when unpaid; settle/execute via /mcp paidTool
+  name: Agents Get Paid More Paid Tools API
+  slug: agentsgetpaidmore-com-paidtools-api
+- baseURL: https://agentsgetpaidmore.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The .well Known API from Agents Get Paid More, for .well known.
+  name: Agents Get Paid More .well Known API
+  slug: agentsgetpaidmore-com-well-known-api
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/agentsgetpaidmore-com/capabilities/agentsgetpaidmore-com-capability-edges.yml
+  title: Agents Get Paid More Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agentsgetpaidmore-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentsgetpaidmore-com/agentic-access/agentsgetpaidmore-com-agentic-access.yml
   title: ''
@@ -128,21 +181,21 @@ modified: '2026-11-01'
 name: Agents Get Paid More
 nav: Providers
 network: true
-overview: 'Agents Get Paid More publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Payments, Monetization, x402, and MCP.
+overview: 'Agents Get Paid More publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agents Get Paid Kit Sales Site API, Discovery API, Health API, and 5 more. Tagged areas include Fintech, Payments, Monetization, x402, and MCP.
 
 
   The Agents Get Paid More catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agents Get Paid More''s developer surface includes API reference, pricing, FAQ, support, and 10 more developer resources.'
+  Agents Get Paid More''s developer surface includes API reference, pricing, FAQ, support, and 11 more developer resources.'
 plans:
-- name: Agentsgetpaidmore Com Plans Pricing
+- name: Agents Get Paid More Plans Pricing
   plan_count: 2
   slug: agentsgetpaidmore-com-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Agentsgetpaidmore Com Rate Limits
+  name: Agents Get Paid More Rate Limits
   slug: agentsgetpaidmore-com-rate-limits
 rules:
 - authorship: generated
@@ -157,30 +210,42 @@ rules:
     info: 1
     warn: 1
   slug: agentsgetpaidmore-com-rules
-scopes:
-- name: Agentsgetpaidmore Com Scopes
-  scope_count: 0
-  slug: agentsgetpaidmore-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.6
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.13
+      facet: regulatory
+      mean: 19.5
+      score: 5.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 6.0
-    developer_ergonomics: 10.7
-    discoverability: 66.1
+    contract_quality: 47.4
+    developer_ergonomics: 11.6
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 20.8
+  previous_composite: 24.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -195,23 +260,23 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/agentsgetpaidmore-com/agentsgetpaidmore-com-2026-12-08T091841.png
 security:
 - kind: authentication
-  name: Agentsgetpaidmore Com Authentication
+  name: Agents Get Paid More Authentication
   slug: agentsgetpaidmore-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentsgetpaidmore Com Domain Security
+  name: Agents Get Paid More Domain Security
   slug: agentsgetpaidmore-com-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: agentsgetpaidmore-com
 tags:
 - Fintech

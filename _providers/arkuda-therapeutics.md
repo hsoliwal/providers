@@ -16,31 +16,41 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Arkuda Therapeutics website (archived 2025-03-27)
   type: Archive
   url: https://web.archive.org/web/20250327032458/http://arkudatx.com/
 - group: company
@@ -48,15 +58,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/arkudatx
 - group: company
-  title: ''
+  title: Johnson & Johnson exercises option and acquires Arkuda portfolio (2025-01-09)
   type: Press
   url: https://www.prnewswire.com/news-releases/arkuda-therapeutics-announces-option-exercise-and-asset-purchase-302346524.html
 - group: company
-  title: ''
+  title: Johnson & Johnson Innovation — option and asset purchase agreement
   type: Press
   url: https://jnjinnovation.com/news/press-releases/arkuda-therapeutics-announces-option-and-asset-purchase
 - group: company
-  title: ''
+  title: Atlas Venture portfolio profile
   type: Investor
   url: https://atlasventure.com/company/arkuda-therapeutics/
 coverage:
@@ -82,12 +92,23 @@ name: Arkuda Therapeutics
 nav: Providers
 network: true
 overview: Arkuda Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Drug Discovery.
-random_paper: 6
+random_paper: 14
 score:
   band: minimal
   composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 4.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.83
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 2
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -117,14 +138,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 2.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

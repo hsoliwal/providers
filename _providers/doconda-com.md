@@ -14,35 +14,45 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: unknown
+    agent_card: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 61.8
-  scored_at: '2026-11-06'
+  score: 60.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 4
-  name: Doconda Com Agentic Access
+  name: doconda-com Agentic Access
   operation_count: 49
   slug: doconda-com-agentic-access
   summary_line: 49 operations · 30 acting · 4 human-in-the-loop
@@ -52,28 +62,113 @@ apis:
   baseurl_source: declared
   description: Used by the Doconda dashboard with a signed-in user. Not available with API keys.
   name: doconda-com Dashboard API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my user and organization details
+    question: Which organizations do I belong to and what projects does my current org have?
+  - id: acceptTerms
+    intent: Accept the terms of use
+    question: How do I accept the current terms of use and privacy policy?
+  - id: updateOrganization
+    intent: Rename my organization
+    question: Can I rename the organization I own?
+  - id: listMembers
+    intent: List members and pending invites
+    question: Who are the members of my organization and who has a pending invitation?
+  - id: inviteMember
+    intent: Invite someone to my organization
+    question: How do I invite a colleague to my organization by email?
+  - id: updateMember
+    intent: Change a member's role
+    question: Can I change an existing member's role from member to owner?
+  - id: removeMember
+    intent: Remove a member or cancel an invitation
+    question: How do I remove a member from my organization?
+  - id: listProjects
+    intent: List my organization's projects
+    question: What projects exist under my current organization?
+  phrasing_ops: 29
   slug: doconda-com-dashboard-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Create and edit documents.
   name: doconda-com Documents API
+  phrasing_intents:
+  - id: createDocument
+    intent: Create or edit a Office document from a prompt
+    question: Can I turn a Markdown prompt into a Word document with a table of contents?
+  - id: listDocuments
+    intent: List my documents
+    question: Which documents have I created?
+  - id: getDocument
+    intent: Get a document's status and links
+    question: Has my document finished processing?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I delete a document I no longer need?
+  - id: cancelDocument
+    intent: Cancel a document
+    question: Can I cancel a document that's still processing?
+  - id: updateDocumentFile
+    intent: Save an edited file over a document
+    question: How do I save changes I made to a document by hand?
+  - id: streamDocumentEvents
+    intent: Follow a document's events in real time
+    question: Can I watch a document's events as they happen?
+  - id: listDocumentOutputs
+    intent: Get download links for a document
+    question: Where do I download the Word, PDF or page previews of a document?
+  phrasing_ops: 11
   slug: doconda-com-documents-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Calls your backend makes for the editor plugin.
   name: doconda-com Editor API
+  phrasing_intents:
+  - id: createEditorCollabToken
+    intent: Get a real-time co-editing token
+    question: How do I let several people edit a document together in real time?
+  phrasing_ops: 1
   slug: doconda-com-editor-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: 'Your own files: convert them, or use them as a source or to edit.'
   name: doconda-com Files API
+  phrasing_intents:
+  - id: convertFile
+    intent: Convert a file to another format
+    question: How do I turn a scanned PDF into editable Word or Markdown?
+  - id: getConversion
+    intent: Pick up a long-running conversion
+    question: My file conversion took over two minutes, how do I get the result?
+  - id: uploadFile
+    intent: Upload a document file
+    question: How do I upload a Word document so an AI agent can edit it?
+  - id: getFile
+    intent: Get a file's metadata
+    question: What format and size is one of my uploaded files?
+  - id: deleteFile
+    intent: Delete a file
+    question: How do I remove a document I uploaded by mistake?
+  phrasing_ops: 5
   slug: doconda-com-files-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Be notified when a document is ready.
   name: doconda-com Webhooks API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I get notified when a document is ready?
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop receiving document events at a URL?
+  phrasing_ops: 3
   slug: doconda-com-webhooks-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/doconda-com/agentic-access/doconda-com-agentic-access.yml
@@ -237,6 +332,39 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://doconda.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/doconda-com/terms/doconda-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doconda-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doconda-com/privacy/doconda-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doconda-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doconda-com/eligibility/doconda-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doconda-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doconda-com/ai-preferences/doconda-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doconda-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doconda-com/data-license/doconda-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doconda-com-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.doconda.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.doconda.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -269,17 +397,17 @@ modified: '2026-10-30'
 name: doconda-com
 nav: Providers
 network: true
-overview: 'doconda-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboard API, Documents API, Editor API, and 2 more. Tagged areas include Document Generation, Conversion, Automation, and Artificial Intelligence.
+overview: 'doconda-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Dashboard API, Documents API, Editor API, and 2 more. Tagged areas include Document Generation, Conversion, Automation, and Artificial Intelligence.
 
 
   The doconda-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  doconda-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 28 more developer resources.'
+  doconda-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 35 more developer resources.'
 random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Doconda Com Rate Limits
+  name: doconda-com Rate Limits
   slug: doconda-com-rate-limits
 rules:
 - authorship: generated
@@ -294,30 +422,48 @@ rules:
     info: 1
     warn: 4
   slug: doconda-com-rules
-scopes:
-- name: Doconda Com Scopes
-  scope_count: 0
-  slug: doconda-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.2
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 42
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 52.9
-    developer_ergonomics: 42.1
-    discoverability: 56.7
-    operational_transparency: 39.5
-  previous_composite: 54.7
+    contract_quality: 60.3
+    developer_ergonomics: 57.4
+    discoverability: 66.7
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -333,22 +479,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/doconda-com/doconda-com-2026-11-03T130843.png
 security:
 - kind: authentication
-  name: Doconda Com Authentication
+  name: doconda-com Authentication
   slug: doconda-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Doconda Com Domain Security
+  name: doconda-com Domain Security
   slug: doconda-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

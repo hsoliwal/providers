@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 6.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for programmatically managing GPU deployments across the Spheron marketplace. Covers provider and GPU-offer discovery, deployment lifecycle (create, list, get, rename, terminate, can-terminat
@@ -153,6 +163,14 @@ common:
   title: ''
   type: Telegram
   url: https://t.me/SpheronFdn
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.spheron.network/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://spheron.network/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Spheron Network is a decentralized GPU and cloud compute marketplace that aggregates enterprise-grade NVIDIA GPU capacity from certified Tier 3/4 data centers worldwide and exposes it through a single on-demand, per-minute billed interface. The marketplace covers H100, H200, B200, B300, A100, GH200, L40S, RTX PRO 6000, RTX 5090, RTX 4090, and pre-order GB200/GB300/ R100 inventory, priced 40-60% below hyperscaler rates with spot, reserved, and custom-cluster (8-512+ GPU) options. Teams access the platform through a web dashboard, a documented REST API at app.spheron.ai/api, a TypeScript Protocol SDK, an MCP plugin for Claude, SkyPilot integration, and Helm charts for self-hosted provider nodes. The Spheron Foundation also maintains an open compute protocol with Fizz nodes, provider nodes, ICL YAML configuration, and an on-chain payment system supporting both traditional payment rails and USDC/USDT stablecoin settlement. The company is transitioning from a pure decentralized protocol
   model toward an enterprise GPU procurement and aggregation marketplace while keeping the underlying provider network open and community-operated.
@@ -165,11 +183,22 @@ network: true
 overview: 'Spheron is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Compute, GPU, GPU Cloud, Decentralized Compute, and AI Infrastructure.
 
 
-  Spheron''s developer surface includes pricing, developer console, signup flow, documentation, API reference, engineering blog, GitHub presence, and 20 more developer resources.'
-random_paper: 23
+  Spheron''s developer surface includes pricing, developer console, signup flow, documentation, API reference, engineering blog, GitHub presence, and 22 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 20.7
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.71
+      facet: regulatory
+      mean: 19.5
+      score: 8.1
+      weight: 0.15
+    base: 22.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.07
   coverage:
     artifact_dirs: 4
     catalog_earned: 37.0
@@ -177,23 +206,24 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
-    discoverability: 66.1
-    operational_transparency: 5.3
+    developer_ergonomics: 55.1
+    discoverability: 73.2
+    operational_transparency: 4.8
   previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -204,7 +234,7 @@ security:
 - kind: domain-security
   name: Spheron Domain Security
   slug: spheron-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: spheron
 tags:
 - Compute

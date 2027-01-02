@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 10.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public REST API for the Wordsmith legal AI platform. Lets developers ask questions of Wordsmith Assistants with optional file attachments, poll question status, list available assistants, generate pre
@@ -158,6 +168,10 @@ common:
   url: https://www.wordsmith.ai/diversity-and-inclusion
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.wordsmith.ai/integrations
+- group: build
+  title: ''
   type: SlackIntegration
   url: https://www.wordsmith.ai/integrations/slack
 - group: agent
@@ -172,6 +186,35 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/wordsmithai
+- group: commercial
+  href: https://artifacts.apis.io/wordsmith/terms/wordsmith-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wordsmith-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wordsmith/privacy/wordsmith-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wordsmith-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wordsmith/compliance/wordsmith-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wordsmith-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wordsmith/eligibility/wordsmith-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wordsmith-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wordsmith/ai-preferences/wordsmith-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wordsmith-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/wordsmith-ai/claude-plugin
 created: '2026-05-24'
 description: Wordsmith is an Edinburgh-based legal AI platform built for in-house legal teams, marketed as a Slack-native legal copilot that lets non-legal staff self-serve compliant answers, templates, and contract reviews directly in the tools they already use. The product line includes the Wordsmith Assistant (a chat surface that answers routine legal questions, summarises documents, and runs contract review against organisation-specific Playbooks), Templates (parameterised DOCX/Markdown document generation with placeholder fields and fallback clause logic), Playbooks (codified review rules used to flag non-standard terms in NDAs, MSAs, DPAs and similar agreements and to propose pre-approved compromise positions), and a growing set of channel integrations centred on Slack, Microsoft Teams, Gmail, Outlook, Microsoft Word, Google Docs/Drive, SharePoint, OneDrive, Notion, Confluence, Dropbox, Salesforce, HubSpot, Attio, Ironclad, Juro, Asana, Monday.com, Jira, Linear, Granola, Google Sheets,
   and Excel, plus programmatic reach via an MCP server, Zapier, and n8n. Wordsmith exposes a public REST API documented at wordsmithai.mintlify.app with Bearer-token authentication and resources for Assistants (ask a question with optional file attachments, poll question status, list assistants available to the account), Files (presigned upload URLs for documents), Playbooks (list accessible review playbooks), Templates (list accessible templates), User (get-me for the authenticated user and organisation), plus signed Webhooks for asynchronous notifications. The company was founded in October 2023 by Ross McNairn (CEO, formerly Head of Product at Skyscanner and CPTO at TravelPerk), Robbie Falkenthal (COO), and Volodymyr Giginyak (CTO), is headquartered in Edinburgh with offices in London and New York, raised a $25M Series A from Index Ventures in June 2025 at a reported $100M valuation, and counts Trustpilot, Skyscanner, AutoTrader, Deliveroo, BT, Trip.com, Coursera, Canva, The Financial
@@ -185,26 +228,37 @@ network: true
 overview: 'Wordsmith is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Legal, Legal Tech, Legal AI, In-House Legal, and General Counsel.
 
 
-  Wordsmith''s developer surface includes engineering blog, documentation, API reference, authentication, getting-started guide, pricing, academy / training, and 24 more developer resources.'
-random_paper: 9
+  Wordsmith''s developer surface includes engineering blog, documentation, API reference, authentication, getting-started guide, pricing, academy / training, and 31 more developer resources.'
+random_paper: 33
 score:
-  band: emerging
-  composite: 23.9
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 17.9
+      score: 21.9
+      weight: 0.15
+    base: 27.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.95
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
-    discoverability: 57.1
-    operational_transparency: 23.7
+    developer_ergonomics: 48.1
+    discoverability: 64.3
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -213,16 +267,17 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.1
+  previous_composite: 27.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

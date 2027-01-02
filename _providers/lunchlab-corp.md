@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +71,31 @@ common:
   title: ''
   type: Support
   url: https://lunchlab.me/contact
+- group: commercial
+  href: https://artifacts.apis.io/lunchlab-corp/terms/lunchlab-corp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lunchlab-corp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lunchlab-corp/privacy/lunchlab-corp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lunchlab-corp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lunchlab-corp/eligibility/lunchlab-corp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lunchlab-corp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lunchlab-corp/ai-preferences/lunchlab-corp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lunchlab-corp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lunchlab-corp/data-license/lunchlab-corp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lunchlab-corp-data-license.yml
 created: '2026-07-17'
 description: lunchlab Corp. (런치랩) is a Seoul-based corporate lunch subscription and delivery service that brings daily meals to office teams across South Korea. It offers two rotating meal lines — a traditional home-style Korean lunch box and a "Fresh Meal" line of poke bowls and sandwiches — with delivery and pickup included for a flat per-meal price, employees choosing their meals through a mobile app while administrators manage orders and billing from a web dashboard. Surfaced as a 500 Global portfolio company and added to the API Evangelist network, lunchlab operates in the food-service / corporate-catering space and does not currently publish a public developer API, developer portal, or SDKs.
 image: https://www.lunchlab.me/opengraph-image.jpg
@@ -72,24 +107,35 @@ network: true
 overview: 'lunchlab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food Service, Corporate Catering, Meal Delivery, and Subscription.
 
 
-  lunchlab''s developer surface includes support and 4 more developer resources.'
+  lunchlab''s developer surface includes support and 9 more developer resources.'
 random_paper: 2
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    base: 12.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.15
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -99,15 +145,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 9.8
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -116,7 +163,7 @@ score:
 screenshot: https://apis.io/screenshots/lunchlab-corp/lunchlab-corp-2026-07-25T225730.png
 security:
 - kind: domain-security
-  name: Lunchlab Corp Domain Security
+  name: lunchlab Domain Security
   slug: lunchlab-corp-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: lunchlab-corp

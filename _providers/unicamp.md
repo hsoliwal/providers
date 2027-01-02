@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REDU (Repositorio de Dados de Pesquisa da Unicamp) is Unicamp's institutional research data repository, self-hosted on the open-source Dataverse platform at redu.unicamp.br - a Unicamp-owned host, not
@@ -77,11 +87,13 @@ apis:
   slug: ror-registration
 - baseURL: https://redu.unicamp.br/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Role and permission metadata backing the EDAT Superset dashboards.
   name: University of Campinas Authorization API
   slug: unicamp-authorization-api
 - baseURL: https://redu.unicamp.br/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Support desk system registry.
   name: University of Campinas Support API
   slug: unicamp-support-api
@@ -167,7 +179,7 @@ description: 'The University of Campinas (Universidade Estadual de Campinas, Uni
 finops:
 - has_sources: true
   method: generated
-  name: Unicamp Finops
+  name: University of Campinas Finops
   primary_unit: ''
   service_category: Education
   slug: unicamp-finops
@@ -183,7 +195,7 @@ modified: '2026-10-06'
 name: University of Campinas
 nav: Providers
 network: true
-overview: 'University of Campinas publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Support API, and 10 more. Tagged areas include Education, Higher Education, University, Public Research University, and Brazil.
+overview: 'University of Campinas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Authorization API, Support API, and 10 more. Tagged areas include Education, Higher Education, University, Public Research University, and Brazil.
 
 
   The University of Campinas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -191,13 +203,13 @@ overview: 'University of Campinas publishes 12 API contracts indexed on the [API
 
   University of Campinas'' developer surface includes support and 16 more developer resources.'
 plans:
-- name: Unicamp Plans Pricing
+- name: University of Campinas Plans Pricing
   plan_count: 2
   slug: unicamp-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
-  name: Unicamp Rate Limits
+  name: University of Campinas Rate Limits
   slug: unicamp-rate-limits
 rules:
 - authorship: generated
@@ -213,28 +225,39 @@ rules:
     warn: 1
   slug: unicamp-rules
 scopes:
-- name: Unicamp Edat Oidc Scopes
+- name: University of Campinas Edat Oidc Scopes
   scope_count: 13
   slug: unicamp-edat-oidc-scopes
   summary_line: 13 scopes
 score:
   band: developing
-  composite: 40.1
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 18.4
+      score: 35.0
+      weight: 0.15
+    base: 37.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.27
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 59.8
-    developer_ergonomics: 26.2
+    contract_quality: 67.7
+    developer_ergonomics: 25.6
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +265,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.8
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     contracts:
@@ -255,9 +278,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -266,13 +289,13 @@ score:
 screenshot: https://apis.io/screenshots/unicamp/unicamp-2026-06-20T200024.png
 security:
 - kind: authentication
-  name: Unicamp Edat Oidc Authentication
+  name: University of Campinas Edat Oidc Authentication
   slug: unicamp-edat-oidc-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Unicamp Domain Security
+  name: University of Campinas Domain Security
   slug: unicamp-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: unicamp
 tags:
 - Education

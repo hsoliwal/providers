@@ -12,33 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -124,7 +135,7 @@ common:
   url: https://turvo.com/pricing/
 - group: other
   href: https://artifacts.apis.io/turvo/capabilities/turvo-capability-edges.yml
-  title: ''
+  title: Turvo Business Capability Map
   type: CapabilityMap
   url: capabilities/turvo-capability-edges.yml
 - group: agent
@@ -185,7 +196,7 @@ modified: '2026-10-06'
 name: Turvo
 nav: Providers
 network: true
-overview: 'Turvo publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Carriers API, and 4 more. Tagged areas include Logistics, Transportation Management System, TMS, Supply Chain, and Freight.
+overview: 'Turvo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Authentication API, Carriers API, and 4 more. Tagged areas include Logistics, Transportation Management System, TMS, Supply Chain, and Freight.
 
 
   The Turvo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,7 +210,7 @@ plans:
 - name: Turvo Price Estimates
   plan_count: 0
   slug: turvo-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Turvo Rate Limits
@@ -219,7 +230,24 @@ rules:
   slug: turvo-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 20.4
+      score: 7.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.43
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.5
@@ -227,15 +255,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.4
   facets:
-    access_clarity: 26.3
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 53.2
-    developer_ergonomics: 27.4
+    contract_quality: 60.6
+    developer_ergonomics: 26.7
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 32.1
+    operational_transparency: 7.1
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +276,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,36 +15,46 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for Synento video platform
   name: Synento API
   slug: synento-api
-artifact_total: 5
+artifact_total: 6
 asyncapis:
 - description: ''
   name: Synento Com Webhooks
@@ -185,6 +195,14 @@ common:
   title: ''
   type: OpenAPI
   url: https://synento.com/openapi.json
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/synento/cursor-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/synento/hermes-plugin
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -198,41 +216,68 @@ coverage:
   state: gated
 created: '2026-11-04'
 description: Synento provides an agent‑native video API that lets developers capture live video streams directly from browsers using WebCodecs, transmit binary frames over WebSocket, and store each session as a durable stream. The platform offers replay, windowed playback, and MP4 export, all accessible via REST, webhooks, and SDKs without requiring separate media servers. Documentation, pricing, and an OpenAPI 3.1 spec are publicly available.
+finops:
+- has_sources: true
+  method: derived
+  name: Synento Finops
+  primary_unit: ''
+  service_category: ''
+  slug: synento-com-finops
+  template: true
 image: https://synento.com/og/en/home
 layout: provider
 modified: '2026-11-04'
 name: Synento
 nav: Providers
 network: true
-overview: 'Synento is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Video, WebRTC, WebCodecs, WebSocket, and Streaming.
+overview: 'Synento is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Video, WebRTC, Web Codecs, WebSocket, and Streaming.
 
 
   The Synento catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Synento''s developer surface includes CLI, changelog, signup flow, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
+  Synento''s developer surface includes CLI, changelog, signup flow, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
 plans:
-- name: Synento Com Plans Pricing
+- name: Synento Plans Pricing
   plan_count: 2
   slug: synento-com-plans-pricing
-random_paper: 20
+random_paper: 28
 score:
   band: developing
-  composite: 48.0
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 45.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.24
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 52.4
-    discoverability: 66.1
-    operational_transparency: 39.5
+    developer_ergonomics: 55.1
+    discoverability: 91.1
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     conformance: derived
     mcp: derived
@@ -241,27 +286,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Synento Com Domain Security
+  name: Synento Domain Security
   slug: synento-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Synento Com Vulnerability Disclosure
+  name: Synento Vulnerability Disclosure
   slug: synento-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: synento-com
 tags:
 - Video
 - WebRTC
-- WebCodecs
+- Web Codecs
 - WebSocket
 - Streaming
 website: https://synento.com

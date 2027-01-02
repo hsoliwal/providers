@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Documented product APIs across Token Hub tokenization, the Areion Payment Gateway (3-D Secure authentication and authorization), Prepaid card issuance/lifecycle/transaction management, Fraud Risk Mana
@@ -111,6 +121,11 @@ common:
   title: ''
   type: SDKs
   url: packages/wibmo-packages.yml
+- group: other
+  href: https://artifacts.apis.io/wibmo/compliance/wibmo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wibmo-compliance.yml
 created: '2026-07-17'
 description: Wibmo is a full-stack PayTech company (acquired by PayU / Naspers in 2019) providing payment security, digital payments, and digital financial services to banks, fintechs, and businesses worldwide. Its platforms and products include the Areion Payment Gateway, Token Hub tokenization, Trident FRM fraud risk management, Tridentity identity and multi-factor authentication, the ACCOSA IVS 3-D Secure authentication server, and a white-label digital wallet and prepaid card-issuing platform. The Wibmo developer portal documents Token Hub, Payment Gateway (3-D Secure authentication and authorization), Prepaid card issuance and lifecycle management, Fraud Risk Management, DFS/Wallet, and Android and iOS MFA (Tridentity) SDKs.
 image: https://wibmo.com/wp-content/uploads/2023/01/wibmo-logo.png
@@ -122,24 +137,35 @@ network: true
 overview: 'WIBMO is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Payments, Fintech, and Payment Gateway.
 
 
-  WIBMO''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 9 more developer resources.'
-random_paper: 14
+  WIBMO''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 25.3
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 19.5
+      score: 27.6
+      weight: 0.15
+    base: 23.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.95
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -149,7 +175,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.3
+  previous_composite: 24.7
   provenance:
     conformance: first-party
   regulatory:
@@ -161,9 +187,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +198,11 @@ score:
 screenshot: https://apis.io/screenshots/wibmo/wibmo-2026-10-11T195725.png
 security:
 - kind: authentication
-  name: Wibmo Authentication
+  name: WIBMO Authentication
   slug: wibmo-authentication
   summary_line: payload-encryption · 1 scheme
 - kind: domain-security
-  name: Wibmo Domain Security
+  name: WIBMO Domain Security
   slug: wibmo-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: wibmo

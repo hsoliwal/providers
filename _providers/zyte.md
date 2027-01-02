@@ -15,32 +15,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The HTTP API for Scrapy Cloud, Zyte's hosted platform for running Scrapy spiders. Schedule, stop, update and delete jobs; list and count queued work; read job metadata, logs, requests and scraped item
@@ -50,17 +61,30 @@ apis:
   baseurl_source: declared
   description: The Extract API from Zyte — 1 operation(s) for extract.
   name: Zyte Extract API
+  phrasing_intents:
+  - id: extract
+    intent: Extract structured data from a URL
+    question: How do I pull structured data out of a web page in one request?
+  phrasing_ops: 1
   slug: zyte-extract-api
-- baseURL: https://api.zyte.com/v1
-  baseurl_source: declared
+- baseURL: https://zyte-api-stats.zyte.com
+  baseurl_source: contract
   description: The Stats API from Zyte — 2 operation(s) for stats.
   name: Zyte Stats API
+  phrasing_intents:
+  - id: getApiStats
+    intent: Get usage stats for an organization
+    question: How much traffic and cost has my organization used?
+  - id: getApiV1Stats
+    intent: Get multicurrency usage stats
+    question: How do I see costs in my own currency instead of USD?
+  phrasing_ops: 2
   slug: zyte-stats-api
 artifact_total: 27
 common:
 - group: other
   href: https://artifacts.apis.io/zyte/capabilities/zyte-capability-edges.yml
-  title: ''
+  title: Zyte Business Capability Map
   type: CapabilityMap
   url: capabilities/zyte-capability-edges.yml
 - group: other
@@ -227,13 +251,63 @@ common:
   url: packages/zyte-packages.yml
 - group: agent
   href: https://artifacts.apis.io/zyte/skills/_index.yml
-  title: ''
+  title: Zyte Agentic Web Data
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   title: ''
   type: LLMsTxt
   url: https://docs.zyte.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/zyte/terms/zyte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zyte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zyte/privacy/zyte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zyte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zyte/compliance/zyte-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zyte-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zyte/eligibility/zyte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zyte-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zyte/ai-preferences/zyte-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zyte-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zyte/data-license/zyte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zyte-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zytedata/claude-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zytedata/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zytedata/copilot-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zytedata/codex-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/zytedata/claude-measure-usage
 created: '2026-03-29'
 description: 'Zyte (formerly Scrapinghub, the company behind the Scrapy framework) is a web data extraction platform. Its flagship Zyte API is a single POST endpoint that fetches any URL through an automatic anti-ban network, optionally rendering it in a browser, running interaction actions, capturing network traffic and screenshots, and returning AI-extracted structured data for products, articles, job postings, forum threads and search results. Alongside it Zyte runs Scrapy Cloud, a hosted platform for deploying and scheduling Scrapy spiders, a Stats API for usage and spend reporting, and the sunsetting Smart Proxy Manager. Zyte''s agent strategy is Agent Skills rather than MCP: it publishes an official 15-skill "Agentic Web Data" plugin for Claude Code, Codex CLI and GitHub Copilot CLI.'
 finops:
@@ -250,13 +324,13 @@ modified: '2026-08-29'
 name: Zyte
 nav: Providers
 network: true
-overview: 'Zyte publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Extract API, Stats API, and 1 more. Tagged areas include Crawling, Data Extraction, Web Scraping, Proxies, and Browser Automation.
+overview: 'Zyte publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Extract API, Stats API, and 1 more. Tagged areas include Crawling, Data Extraction, Web Scraping, Proxies, and Browser Automation.
 
 
   The Zyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Zyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Zyte Plans Pricing
   plan_count: 5
@@ -264,7 +338,7 @@ plans:
 - name: Zyte Price Estimates
   plan_count: 0
   slug: zyte-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Zyte Rate Limits
@@ -284,23 +358,46 @@ rules:
   slug: zyte-rules
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 15.1
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.3
+  delta: 0.4
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 78.6
+    contract_quality: 53.3
+    developer_ergonomics: 79.1
     discoverability: 73.2
-    operational_transparency: 76.3
-  previous_composite: 59.1
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.1
   provenance:
     conformance: derived
     contracts:
@@ -315,10 +412,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

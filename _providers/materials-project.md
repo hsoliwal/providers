@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -291,7 +301,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/materials-project/capabilities/materials-project-capability-edges.yml
-  title: ''
+  title: Materials Project Business Capability Map
   type: CapabilityMap
   url: capabilities/materials-project-capability-edges.yml
 - group: commercial
@@ -368,7 +378,7 @@ modified: '2026-09-16'
 name: Materials Project
 nav: Providers
 network: true
-overview: 'Materials Project publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Defect Tasks API, JCESR Electrolyte Genome API, Materials Absorption API, and 26 more. Tagged areas include Chemistry, Materials Science, Physics, Research, and Scientific Computing.
+overview: 'Materials Project publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Defect Tasks API, JCESR Electrolyte Genome API, Materials Absorption API, and 26 more. Tagged areas include Chemistry, Materials Science, Physics, Research, and Scientific Computing.
 
 
   The Materials Project catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -379,7 +389,7 @@ plans:
 - name: Materials Project Plans Pricing
   plan_count: 3
   slug: materials-project-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Materials Project Rate Limits
@@ -399,7 +409,24 @@ rules:
   slug: materials-project-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.32
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -407,15 +434,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.6
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 46.9
-    developer_ergonomics: 42.9
+    contract_quality: 55.3
+    developer_ergonomics: 41.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 32.6
+    operational_transparency: 11.9
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -429,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

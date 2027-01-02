@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -108,14 +118,31 @@ common:
   title: ''
   type: Website
   url: https://diggle.com
-coverage:
-  checked: '2026-10-23'
-  detail: The provider's main site returns Cloudflare interstitial pages, preventing access to any machine‑readable API specifications.
-  evidence:
-  - status: 200
-    url: https://diggle.com
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/diggle/terms/diggle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diggle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diggle/privacy/diggle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diggle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diggle/eligibility/diggle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diggle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diggle/ai-preferences/diggle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diggle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diggle/data-license/diggle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diggle-data-license.yml
 created: '2026-10-23'
 description: Diggle provides an all‑in‑one platform for interactive learning, remote surveys, and real‑time participant engagement. Users can create quizzes, polls, workshops, and collaborative sessions with drag‑and‑drop tools, then analyze results via reporting dashboards. The service offers free, basic, and pro plans for varying participant counts, and includes AI‑assisted content creation, data export, and branding options.
 layout: provider
@@ -126,7 +153,7 @@ network: true
 overview: 'Diggle is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Collaboration, Surveys, and Software-as-a-Service.
 
 
-  Diggle''s developer surface includes support, pricing, engineering blog, documentation, and 11 more developer resources.'
+  Diggle''s developer surface includes support, pricing, engineering blog, documentation, and 16 more developer resources.'
 plans:
 - name: Diggle Plans Pricing
   plan_count: 4
@@ -134,23 +161,34 @@ plans:
 random_paper: 20
 score:
   band: emerging
-  composite: 19.3
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 18.4
+      score: 24.3
+      weight: 0.15
+    base: 24.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.58
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.3
     discoverability: 44.6
-    operational_transparency: 10.5
-  previous_composite: 25.9
+    operational_transparency: 9.5
+  previous_composite: 25.6
   provenance:
     mcp: unknown
   regulatory:
@@ -158,10 +196,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -179,7 +217,7 @@ security:
 - kind: trust-center
   name: Diggle Trust Center
   slug: diggle-trust-center
-  summary_line: ISO 27001, PCI DSS, GDPR
+  summary_line: ISO 27001, GDPR
 slug: diggle
 tags:
 - Company

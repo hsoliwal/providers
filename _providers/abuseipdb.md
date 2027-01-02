@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,34 +16,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Abuseipdb Agentic Access
+  name: AbuseIPDB Agentic Access
   operation_count: 7
   slug: abuseipdb-agentic-access
   summary_line: 7 operations · 3 acting
@@ -52,21 +63,50 @@ apis:
   baseurl_source: declared
   description: Endpoints for downloading the community blacklist.
   name: AbuseIPDB Blacklist API
+  phrasing_intents:
+  - id: getBlacklist
+    intent: Download the AbuseIPDB blacklist
+    question: Where can I download the AbuseIPDB community blacklist?
+  phrasing_ops: 1
   slug: abuseipdb-blacklist-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for managing your own reports.
   name: AbuseIPDB Management API
+  phrasing_intents:
+  - id: clearAddress
+    intent: Clear my own reports for an IP
+    question: How do I remove all the reports I filed about an IP address?
+  phrasing_ops: 1
   slug: abuseipdb-management-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for submitting and retrieving abuse reports.
   name: AbuseIPDB Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List reports filed against an IP
+    question: What reports have been filed against a particular IP address?
+  - id: reportIp
+    intent: Report an abusive IP address
+    question: How do I report a single IP address as abusive?
+  - id: bulkReportIps
+    intent: Report many IPs in one upload
+    question: Can I submit abuse reports for a whole list of IPs in one request?
+  phrasing_ops: 3
   slug: abuseipdb-reports-api
 - baseURL: https://api.abuseipdb.com/api/v2/
   baseurl_source: declared
   description: Endpoints for looking up the abuse data of an IP or CIDR network.
   name: AbuseIPDB Reputation API
+  phrasing_intents:
+  - id: checkIp
+    intent: Check an IP address for abuse
+    question: Is this IP address known for abuse?
+  - id: checkBlock
+    intent: Check a CIDR block for abuse reports
+    question: How do I find out whether a /24 network range has any abuse reports?
+  phrasing_ops: 2
   slug: abuseipdb-reputation-api
 arazzos:
 - description: Download the community blacklist and enrich its top entry with a full single-IP check.
@@ -90,7 +130,7 @@ arazzos:
 - description: Submit an abuse report for an IP and immediately re-check it to confirm the updated score.
   name: AbuseIPDB Report Then Verify
   slug: abuseipdb-report-then-verify-workflow
-artifact_total: 68
+artifact_total: 69
 collections:
 - collection_type: postman
   name: AbuseIPDB APIv2
@@ -111,9 +151,69 @@ collections:
   name: AbuseIPDB APIv2 Blacklist Reputation API
   slug: open-abuseipdb-reputation-api
 common:
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/rules/abuseipdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abuseipdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/rules/abuseipdb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abuseipdb-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/abuseipdb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/data-model/abuseipdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/abuseipdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/errors/abuseipdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/abuseipdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/abuseipdb/conformance/abuseipdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/abuseipdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/overlays/abuseipdb-blacklist-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/abuseipdb-blacklist-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/abuseipdb/llms/abuseipdb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/abuseipdb-llms.txt
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/hosts/abuseipdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abuseipdb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/abuseipdb/integrations/abuseipdb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/abuseipdb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/abuseipdb/vendors/abuseipdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abuseipdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/abuseipdb/packages/abuseipdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/abuseipdb-packages.yml
 - group: other
   href: https://artifacts.apis.io/abuseipdb/capabilities/abuseipdb-capability-edges.yml
-  title: ''
+  title: AbuseIPDB Business Capability Map
   type: CapabilityMap
   url: capabilities/abuseipdb-capability-edges.yml
 - group: agent
@@ -137,37 +237,37 @@ common:
   url: https://www.postman.com/kinlaneapi/abuseipdb/overview
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-blacklist-triage-workflow.yml
-  title: ''
+  title: AbuseIPDB Blacklist Triage
   type: Arazzo
   url: arazzo/abuseipdb-blacklist-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-block-scan-and-check-workflow.yml
-  title: ''
+  title: AbuseIPDB Block Scan And Check
   type: Arazzo
   url: arazzo/abuseipdb-block-scan-and-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-bulk-report-then-verify-workflow.yml
-  title: ''
+  title: AbuseIPDB Bulk Report Then Verify
   type: Arazzo
   url: arazzo/abuseipdb-bulk-report-then-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-check-then-report-workflow.yml
-  title: ''
+  title: AbuseIPDB Check Then Report
   type: Arazzo
   url: arazzo/abuseipdb-check-then-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-clear-false-positive-workflow.yml
-  title: ''
+  title: AbuseIPDB Clear False Positive
   type: Arazzo
   url: arazzo/abuseipdb-clear-false-positive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-investigate-ip-workflow.yml
-  title: ''
+  title: AbuseIPDB Investigate IP
   type: Arazzo
   url: arazzo/abuseipdb-investigate-ip-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abuseipdb/arazzo/abuseipdb-report-then-verify-workflow.yml
-  title: ''
+  title: AbuseIPDB Report Then Verify
   type: Arazzo
   url: arazzo/abuseipdb-report-then-verify-workflow.yml
 - group: company
@@ -186,10 +286,6 @@ common:
   title: ''
   type: Login
   url: https://www.abuseipdb.com/login
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://www.abuseipdb.com/account/api
 - group: commercial
   title: ''
   type: Pricing
@@ -220,7 +316,7 @@ common:
   type: FinOps
   url: finops/abuseipdb-finops.yml
 - group: commercial
-  title: ''
+  title: Account Plans
   type: Plans
   url: https://www.abuseipdb.com/account/plans
 - group: company
@@ -239,62 +335,54 @@ common:
   title: ''
   type: Contact
   url: https://www.abuseipdb.com/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.abuseipdb.com/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.abuseipdb.com/privacy-policy
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/AbuseIPDB
 - group: build
-  title: ''
+  title: AbuseIPDB Laravel Package
   type: SDKs
   url: https://github.com/AbuseIPDB/laravel
 - group: build
-  title: ''
+  title: laravel-abuseipdb (community)
   type: SDKs
   url: https://github.com/nickurt/laravel-abuseipdb
 - group: build
-  title: ''
+  title: abuseipdb-rb (Ruby gem)
   type: SDKs
   url: https://github.com/falegk/abuseipdb-rb
 - group: build
-  title: ''
+  title: python-abuseipdb
   type: SDKs
   url: https://github.com/meatyite/python-abuseipdb
 - group: build
-  title: ''
+  title: abuseipdb-wrapper (Python)
   type: SDKs
   url: https://github.com/streanger/abuseipdb-wrapper
 - group: build
-  title: ''
+  title: abuseipdb-cli
   type: CLI
   url: https://github.com/kristuff/abuseipdb-cli
 created: '2026-05-28'
 description: AbuseIPDB is a community-driven project to help system administrators, webmasters, and security analysts check the reputation of IP addresses and report malicious activity. The free APIv2 surface lets developers query a single IP, check a CIDR block, retrieve paginated reports, download a curated blacklist, submit single or bulk abuse reports, and clear their own past reports for an address. AbuseIPDB underpins fail2ban, UFW, Cloudflare WAF, Wazuh, Splunk SOAR, and dozens of other firewall and SIEM integrations across the security community.
 examples:
 - key_count: 2
-  name: Abuseipdb Blacklist Example
+  name: AbuseIPDB Blacklist Example
   slug: abuseipdb-blacklist-example
 - key_count: 2
-  name: Abuseipdb Bulk Report Example
+  name: AbuseIPDB Bulk Report Example
   slug: abuseipdb-bulk-report-example
 - key_count: 2
-  name: Abuseipdb Check Block Example
+  name: AbuseIPDB Check Block Example
   slug: abuseipdb-check-block-example
 - key_count: 2
-  name: Abuseipdb Check Example
+  name: AbuseIPDB Check Example
   slug: abuseipdb-check-example
 - key_count: 2
-  name: Abuseipdb Report Example
+  name: AbuseIPDB Report Example
   slug: abuseipdb-report-example
 - key_count: 2
-  name: Abuseipdb Reports Example
+  name: AbuseIPDB Reports Example
   slug: abuseipdb-reports-example
 features:
 - description: Query any IPv4 or IPv6 address for its abuse confidence score, total reports, distinct reporters, and country/ISP metadata.
@@ -316,7 +404,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Abuseipdb Finops
+  name: AbuseIPDB Finops
   primary_unit: subscription
   service_category: ''
   slug: abuseipdb-finops
@@ -356,13 +444,13 @@ json_schemas:
   property_count: 7
   slug: abuseipdb-report
 json_structures:
-- name: Abuseipdb Blacklist Entry Structure
+- name: AbuseIPDB Blacklist Entry Structure
   property_count: 4
   slug: abuseipdb-blacklist-entry-structure
-- name: Abuseipdb Check Response Structure
+- name: AbuseIPDB Check Response Structure
   property_count: 15
   slug: abuseipdb-check-response-structure
-- name: Abuseipdb Report Structure
+- name: AbuseIPDB Report Structure
   property_count: 7
   slug: abuseipdb-report-structure
 jsonld:
@@ -375,24 +463,24 @@ modified: '2026-05-30'
 name: AbuseIPDB
 nav: Providers
 network: true
-overview: 'AbuseIPDB publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blacklist API, Management API, Reports API, and 1 more. Tagged areas include Anti Malware, Blacklist, Cybersecurity, IP Reputation, and Network Security.
+overview: 'AbuseIPDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Blacklist API, Management API, Reports API, and 1 more. Tagged areas include Anti Malware, Blacklist, Cybersecurity, IP Reputation, and Network Security.
 
 
   The AbuseIPDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AbuseIPDB''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, FAQ, support, and 30 more developer resources.'
+  AbuseIPDB''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, FAQ, support, and 39 more developer resources.'
 plans:
-- name: Abuseipdb Plans Pricing
+- name: AbuseIPDB Plans Pricing
   plan_count: 6
   slug: abuseipdb-plans-pricing
-- name: Abuseipdb Price Estimates
+- name: AbuseIPDB Price Estimates
   plan_count: 0
   slug: abuseipdb-price-estimates
-random_paper: 7
+random_paper: 23
 rate_limits:
-- limit_count: 25
-  name: Abuseipdb Rate Limits
+- limit_count: 7
+  name: AbuseIPDB Rate Limits
   slug: abuseipdb-rate-limits
 rules:
 - authorship: generated
@@ -420,38 +508,58 @@ rules:
   slug: abuseipdb-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.37
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 81.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    artifact_dirs: 40
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 56.6
-    contract_governance: 27.3
-    contract_quality: 66.0
-    developer_ergonomics: 51.2
+    access_clarity: 51.1
+    contract_governance: 31.8
+    contract_quality: 71.9
+    developer_ergonomics: 54.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 49.6
+    operational_transparency: 33.3
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -459,13 +567,17 @@ score:
 screenshot: https://apis.io/screenshots/abuseipdb/abuseipdb-2026-06-20T163451.png
 security:
 - kind: authentication
-  name: Abuseipdb Authentication
+  name: AbuseIPDB Authentication
   slug: abuseipdb-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Abuseipdb Domain Security
+  name: AbuseIPDB Domain Security
   slug: abuseipdb-domain-security
   summary_line: TLSv1.3 · DNSSEC
+skill_count: 1
+skills:
+- name: abuseipdb-report-and-list
+  slug: abuseipdb-report-and-list
 slug: abuseipdb
 solutions:
 - description: 1,000 checks/day, 100 block checks, 5 blacklist downloads. Aimed at hobby admins and home labs.

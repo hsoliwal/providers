@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,12 +62,42 @@ apis:
   description: The Q API from Stooq — 1 operation(s) for q.
   name: Stooq Q API
   slug: stooq-q-api
-artifact_total: 13
+artifact_total: 14
 collections:
 - collection_type: open
   name: Stooq Historical Data Q API
   slug: open-stooq-q-api
 common:
+- group: design
+  href: https://artifacts.apis.io/stooq/rules/stooq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stooq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stooq/rules/stooq-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stooq-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stooq/vocabulary/stooq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/stooq-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/stooq/errors/stooq-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/stooq-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/stooq/conformance/stooq-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/stooq-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/stooq/hosts/stooq-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stooq-hosts.yml
 - group: company
   title: ''
   type: Website
@@ -99,6 +139,14 @@ common:
   title: ''
   type: FinOps
   url: finops/stooq-finops.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation is public but JavaScript‑rendered, preventing machine‑readable contract discovery.
+  evidence:
+  - status: URLError
+    url: https://www.stooq.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Stooq is a Poland-based financial data platform offering free access to historical and current market data for global equities, indices, currencies, cryptocurrencies, commodities, bonds, and economic indicators. Data is delivered as CSV via a simple REST-style URL interface at https://stooq.com/q/d/l/ using query parameters for ticker symbol, date range, and interval. As of early 2026 an API key (obtained via CAPTCHA on the site) is required. A known daily request quota applies; exceeding it returns an "Exceeded the daily hits limit" message. Bulk point-in-time snapshots of the full database (12,000+ securities) are also available as ZIP-compressed CSVs from https://stooq.com/db/h/.
 examples:
@@ -135,15 +183,15 @@ network: true
 overview: 'Stooq publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Q API. Tagged areas include Fintech, Market Data, Stocks, Indices, and Currency.
 
 
-  The Stooq catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Stooq catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  Stooq''s developer surface includes developer portal, documentation, and 7 more developer resources.'
+  Stooq''s developer surface includes developer portal, documentation, and 13 more developer resources.'
 plans:
 - name: Stooq Plans Pricing
   plan_count: 1
   slug: stooq-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Stooq Rate Limits
@@ -160,24 +208,47 @@ rules:
     info: 2
     warn: 3
   slug: stooq-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 87
+  extends:
+  - spectral:oas
+  name: Stooq API Rules
+  rule_count: 46
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 1
+    warn: 1
+  slug: stooq-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.6
+      score: 12.8
+      weight: 0.15
+    base: 30.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.86
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 57.8
+    artifact_dirs: 24
+    catalog_earned: 55.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 5.3
-    contract_governance: 23.5
-    contract_quality: 57.2
-    developer_ergonomics: 19.0
+    access_clarity: 4.3
+    contract_governance: 22.0
+    contract_quality: 62.3
+    developer_ergonomics: 18.6
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -186,19 +257,21 @@ score:
   previous_composite: 28.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

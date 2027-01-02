@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -50,31 +60,37 @@ api_count: 1
 apis:
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Lab inventory items and their physical instances.
   name: Quartzy Inventory Items API
   slug: quartzy-inventory-items-api
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Labs within an organization; the scope for inventory and ordering.
   name: Quartzy Labs API
   slug: quartzy-labs-api
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Procurement requests moving through Quartzy's ordering workflow.
   name: Quartzy Order Requests API
   slug: quartzy-order-requests-api
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Item type categories used to classify inventory and requests.
   name: Quartzy Types API
   slug: quartzy-types-api
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The authenticated user and service health.
   name: Quartzy User API
   slug: quartzy-user-api
 - baseURL: https://api.quartzy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Event subscriptions for inventory and order-request changes.
   name: Quartzy Webhooks API
   slug: quartzy-webhooks-api
@@ -104,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/quartzy/capabilities/quartzy-capability-edges.yml
-  title: ''
+  title: Quartzy Business Capability Map
   type: CapabilityMap
   url: capabilities/quartzy-capability-edges.yml
 - group: agent
@@ -183,7 +199,7 @@ modified: '2026-07-04'
 name: Quartzy
 nav: Providers
 network: true
-overview: 'Quartzy publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inventory Items API, Labs API, Order Requests API, and 3 more. Tagged areas include Lab Management, Inventory, Life Sciences, Procurement, and Ordering.
+overview: 'Quartzy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Inventory Items API, Labs API, Order Requests API, and 3 more. Tagged areas include Lab Management, Inventory, Life Sciences, Procurement, and Ordering.
 
 
   The Quartzy catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -194,7 +210,7 @@ plans:
 - name: Quartzy Plans Pricing
   plan_count: 3
   slug: quartzy-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Quartzy Rate Limits
@@ -219,7 +235,24 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.2
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 12.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.58
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -227,15 +260,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.6
-    developer_ergonomics: 34.5
+    contract_quality: 54.6
+    developer_ergonomics: 33.7
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 33.2
+    operational_transparency: 21.4
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +281,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

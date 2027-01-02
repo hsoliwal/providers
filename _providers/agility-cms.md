@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST and GraphQL APIs for fetching, syncing, and managing content from Agility CMS, with CDN delivery across global and regional endpoints.
@@ -98,6 +108,15 @@ common:
   title: ''
   type: Blog
   url: https://agilitycms.com/blog
+- group: other
+  href: https://artifacts.apis.io/agility-cms/compliance/agility-cms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agility-cms-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/agility/mcp-server
 created: 2026-06-14
 description: Headless CMS with a GraphQL content API, page management, multi-site support, and integration SDKs for Next.js, Gatsby, Nuxt, and other frameworks.
 graphqls:
@@ -106,42 +125,54 @@ graphqls:
   slug: agility-cms-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/agility-cms.png
 layout: provider
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Agility CMS
 nav: Providers
 network: true
 overview: 'Agility CMS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, Headless CMS, Content Management, REST, and Multi-Site.
 
 
-  Agility CMS''s developer surface includes documentation, pricing, engineering blog, and 9 more developer resources.'
-random_paper: 19
+  Agility CMS''s developer surface includes documentation, pricing, engineering blog, and 11 more developer resources.'
+random_paper: 3
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 26.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.56
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 39.4
-    developer_ergonomics: 11.9
+    contract_quality: 45.1
+    developer_ergonomics: 17.9
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 24.6
+    operational_transparency: 14.3
+  previous_composite: 27.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -150,15 +181,15 @@ score:
 screenshot: https://apis.io/screenshots/agility-cms/agility-cms-2026-06-20T170242.png
 security:
 - kind: domain-security
-  name: Agility Cms Domain Security
+  name: Agility CMS Domain Security
   slug: agility-cms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agility Cms Vulnerability Disclosure
+  name: Agility CMS Vulnerability Disclosure
   slug: agility-cms-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Agility Cms Trust Center
+  name: Agility CMS Trust Center
   slug: agility-cms-trust-center
   summary_line: SOC 2, GDPR
 slug: agility-cms

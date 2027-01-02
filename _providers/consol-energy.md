@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.2
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Machine-readable filing data for the post-merger company is published by the U.S. Securities and Exchange Commission, not by the company itself. CIK 0001710366 is the CONSOL Energy Inc. registrant, re
@@ -156,12 +166,17 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/consol-energy-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/consol-energy/privacy/consol-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/consol-energy-privacy-policy.yml
 created: '2026-03-23'
 description: 'CONSOL Energy was a Pittsburgh-based bituminous coal producer serving electric utilities, steelmakers and industrial customers. In January 2025 it merged with Arch Resources to form Core Natural Resources, Inc. (NYSE: CNR), and consolenergy.com now 301-redirects to corenaturalresources.com. The company publishes no developer portal, no API documentation, no SDKs and no GitHub organization — but it runs its corporate site on WordPress and serves the WordPress REST API anonymously at https://corenaturalresources.com/wp-json/, a real machine-readable read surface with custom post types for mines (11, with an East/West taxonomy), leadership (16) and news releases (40), plus pages and a 173-item media library holding the supplier terms, Supplier Code of Conduct and sustainability PDFs. Each endpoint was called anonymously on 2026-09-05; writes and admin routes are authenticated (401). Financial data stays third-party, via the SEC EDGAR APIs. See arch-coal for the other merger half.'
 finops:
 - has_sources: true
   method: generated
-  name: Consol Energy Finops
+  name: CONSOL Energy Finops
   primary_unit: ''
   service_category: Energy / Coal Mining
   slug: consol-energy-finops
@@ -172,15 +187,15 @@ modified: '2026-09-05'
 name: CONSOL Energy
 nav: Providers
 network: true
-overview: 'CONSOL Energy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Bituminous Coal, Coal Mining, Core Natural Resources, Energy, and Investor Relations.
+overview: 'CONSOL Energy publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Bituminous Coal, Coal Mining, Core Natural Resources, Energy, and Investor Relations.
 
 
   The CONSOL Energy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CONSOL Energy''s developer surface includes authentication and 23 more developer resources.'
+  CONSOL Energy''s developer surface includes authentication and 24 more developer resources.'
 plans:
-- name: Consol Energy Plans Pricing
+- name: CONSOL Energy Plans Pricing
   plan_count: 0
   slug: consol-energy-plans-pricing
 press:
@@ -199,10 +214,10 @@ press:
 - date: ''
   title: 'Earnings call: CONSOL Energy reported a net income of $58 ...'
   url: https://www.investing.com/news/stock-market-news/earnings-call-consol-energy-reported-a-net-income-of-58-million-93CH-3562829
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 0
-  name: Consol Energy Rate Limits
+  name: CONSOL Energy Rate Limits
   slug: consol-energy-rate-limits
 rules:
 - authorship: generated
@@ -219,21 +234,32 @@ rules:
   slug: consol-energy-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 20.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.19
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 1.7
-    developer_ergonomics: 30.4
-    discoverability: 63.4
+    contract_quality: 2.0
+    developer_ergonomics: 29.7
+    discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -242,7 +268,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.0
+  previous_composite: 21.3
   provenance:
     conformance: first-party
     contracts:
@@ -257,9 +283,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -268,11 +294,11 @@ score:
 screenshot: https://apis.io/screenshots/consol-energy/consol-energy-2026-06-20T174910.png
 security:
 - kind: authentication
-  name: Consol Energy Authentication
+  name: CONSOL Energy Authentication
   slug: consol-energy-authentication
   summary_line: none/cookie-nonce/http-basic · 3 schemes
 - kind: domain-security
-  name: Consol Energy Domain Security
+  name: CONSOL Energy Domain Security
   slug: consol-energy-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2

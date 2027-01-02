@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -71,7 +81,7 @@ apis:
   description: Schedule future satellite captures
   name: Arlula Tasking API
   slug: arlula-tasking-api
-artifact_total: 89
+artifact_total: 91
 collections:
 - collection_type: postman
   name: Arlula Archive API
@@ -101,6 +111,72 @@ collections:
   name: API Collection
   slug: open-arlula
 common:
+- group: design
+  href: https://artifacts.apis.io/arlula/rules/arlula-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arlula-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/rules/arlula-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arlula-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/rules/arlula-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arlula-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/json-ld/arlula-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arlula-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arlula/vocabulary/arlula-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/arlula-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/data-model/arlula-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/arlula-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/errors/arlula-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/arlula-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/arlula/conformance/arlula-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/arlula-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/arlula/hosts/arlula-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arlula-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/arlula/vendors/arlula-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arlula-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.arlula.com/terms-of-service
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.arlula.com/signup/thanks
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.arlula.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.arlula.com/news
 - group: commercial
   href: https://artifacts.apis.io/arlula/plans/arlula-plans-pricing.yml
   title: ''
@@ -173,6 +249,18 @@ common:
   title: ''
   type: Blog
   url: https://arlula.com/news
+coverage:
+  checked: '2026-12-07'
+  detail: Arlula's website returns 200 for the homepage but 404 for /docs, /developers and common OpenAPI endpoints, indicating no public developer program.
+  evidence:
+  - status: 200
+    url: https://www.arlula.com
+  - status: 404
+    url: https://www.arlula.com/docs
+  - status: 404
+    url: https://api.arlula.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2025-02-06'
 description: Arlula is a satellite imagery marketplace and API platform providing programmatic access to archive and tasking satellite imagery from multiple providers. The Arlula API enables developers to search the global satellite archive, discover tasking opportunities, place imagery orders, and download delivered datasets including GeoTIFF imagery, preview images, and metadata files.
 examples:
@@ -376,6 +464,10 @@ jsonld:
   name: Arlula Api Context
   property_count: 26
   slug: arlula-api-context
+- class_count: 20
+  name: Arlula Context
+  property_count: 41
+  slug: arlula-context
 layout: provider
 modified: '2026-05-19'
 name: Arlula
@@ -384,15 +476,15 @@ network: true
 overview: 'Arlula is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Archive API, Connection API, Orders API, and 1 more. Tagged areas include Earth Observation, Geospatial, Imagery, Remote Sensing, and Satellite.
 
 
-  The Arlula catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Arlula catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Arlula''s developer surface includes authentication, documentation, getting-started guide, developer portal, engineering blog, and 11 more developer resources.'
+  Arlula''s developer surface includes signup flow, authentication, documentation, getting-started guide, developer portal, engineering blog, and 24 more developer resources.'
 plans:
 - name: Arlula Plans Pricing
   plan_count: 3
   slug: arlula-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Arlula Rate Limits
@@ -410,6 +502,18 @@ rules:
     warn: 3
   slug: arlula-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Arlula API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: arlula-rules
+- authorship: generated
   effective_rule_count: 79
   extends:
   - spectral:oas
@@ -423,38 +527,57 @@ rules:
   slug: arlula-spectral-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.79
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 31
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 29.0
-    developer_ergonomics: 46.4
-    discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 29.4
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 33.0
+    developer_ergonomics: 45.3
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

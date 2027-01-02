@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the EFFECT Photonics website at effectphotonics.com: the route index of the site''s content management system, catalogued as one site surface rather than as s'
@@ -48,6 +58,7 @@ apis:
   slug: effectphotonics-com-website-wordpress-rest
 - baseURL: https://effectphotonics.com/wp-json/
   baseurl_source: declared
+  conformant_ops: 0
   description: Model Context Protocol servers exposed by the WordPress MCP adapter. Both servers require authentication (observed HTTP 401 anonymously); the OAuth server answers with a correct RFC 9728 Bearer challe
   name: EFFECT Photonics MCP API
   slug: effect-photonics-mcp-api
@@ -82,6 +93,10 @@ common:
   title: ''
   type: Products
   url: https://effectphotonics.com/products/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://effectphotonics.com/solutions/
 - group: company
   title: ''
   type: Newsroom
@@ -212,6 +227,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/effect-photonics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/effect-photonics/terms/effect-photonics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/effect-photonics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/effect-photonics/privacy/effect-photonics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/effect-photonics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/effect-photonics/compliance/effect-photonics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/effect-photonics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/effect-photonics/eligibility/effect-photonics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/effect-photonics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/effect-photonics/data-license/effect-photonics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/effect-photonics-data-license.yml
 created: '2026-08-12'
 description: EFFECT Photonics is an optical-semiconductor company headquartered at High Tech Campus 37 in Eindhoven, the Netherlands, with sites in the United Kingdom, the United States and Taiwan. Spun out of Eindhoven University of Technology, it designs and manufactures coherent optical transceiver subsystems and monolithically integrated Indium Phosphide (InP) photonic integrated circuits, including its pico and nano Integrable Tunable Laser Assemblies for 100G, 400G and 800G coherent links across telecom access and metro networks, data-center interconnect and AI scale-across infrastructure. It operates no developer API programme and publishes no product, network-management or transceiver-control API, no developer portal, no SDK and no pricing. It is catalogued here because its corporate website runs a live WordPress REST API with 290 discoverable routes — including a publicly readable optical-product catalogue with hardware taxonomies (product line, form factor, output power, tuning
   range, operating temperature, target application, management interface) and a first-party `effect/v1` namespace — and because that same install exposes two Model Context Protocol servers guarded by an OAuth 2.1 authorization server the host advertises through RFC 8414 and RFC 9728 metadata.
@@ -231,15 +271,15 @@ overview: 'EFFECT Photonics is listed with 2 APIs on the [APIs.io](https://apis.
   The EFFECT Photonics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EFFECT Photonics'' developer surface includes engineering blog, support, FAQ, authentication, and 30 more developer resources.'
+  EFFECT Photonics'' developer surface includes engineering blog, support, FAQ, authentication, and 36 more developer resources.'
 plans:
-- name: Effect Photonics Plans Pricing
+- name: EFFECT Photonics Plans Pricing
   plan_count: 0
   slug: effect-photonics-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Effect Photonics Rate Limits
+  name: EFFECT Photonics Rate Limits
   slug: effect-photonics-rate-limits
 rules:
 - authorship: generated
@@ -255,26 +295,43 @@ rules:
     warn: 7
   slug: effect-photonics-rules
 scopes:
-- name: Effect Photonics Scopes
+- name: EFFECT Photonics Scopes
   scope_count: 1
   slug: effect-photonics-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 20.4
+      score: 32.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.72
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -0.2
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 17.0
-    developer_ergonomics: 25.6
+    contract_quality: 20.7
+    developer_ergonomics: 29.7
     discoverability: 61.7
     operational_transparency: 0.0
   jurisdiction:
@@ -285,7 +342,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 26.6
+  previous_composite: 28.9
   provenance:
     conformance: derived
     contracts:
@@ -300,9 +357,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -310,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/effect-photonics/effect-photonics-2026-10-11T104049.png
 security:
 - kind: authentication
-  name: Effect Photonics Authentication
+  name: EFFECT Photonics Authentication
   slug: effect-photonics-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Effect Photonics Domain Security
+  name: EFFECT Photonics Domain Security
   slug: effect-photonics-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

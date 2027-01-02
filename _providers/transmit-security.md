@@ -17,37 +17,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 49
+- acting_count: 48
   human_in_the_loop: 0
   name: Transmit Security Agentic Access
   operation_count: 78
   slug: transmit-security-agentic-access
-  summary_line: 78 operations · 49 acting
+  summary_line: 78 operations · 48 acting
 api_count: 7
 apis:
 - description: 'No-code identity orchestration API and policy engine enabling dynamic identity flow composition, adaptive access control, and integration with third-party services through pre-built journey templates '
@@ -57,41 +67,195 @@ apis:
   baseurl_source: declared
   description: The Applications API from Transmit Security — 14 operation(s) for applications.
   name: Transmit Security Applications API
+  phrasing_intents:
+  - id: setAssignedRoleGroups
+    intent: Replace an organization's role groups on an app
+    question: How do I replace the role groups assigned to an organization on an application?
+  - id: getAssignedRoleGroups
+    intent: List an organization's role groups on an app
+    question: Which role groups have been added to an organization for an application?
+  - id: setAssignedRolesAndGroups
+    intent: Replace an organization's roles and role groups on an app
+    question: How do I replace both roles and role groups assigned to an organization on an app?
+  - id: getAssignedRolesAndGroups
+    intent: List an organization's roles and role groups on an app
+    question: Which roles and role groups have been added to an organization on an app?
+  - id: createAppClient
+    intent: Create a client for an application
+    question: How do I register a new client for an application?
+  - id: getAppClients
+    intent: List an application's clients
+    question: What clients exist for an application?
+  - id: deleteAppClients
+    intent: Delete all clients of an application
+    question: How do I remove every client from an application?
+  - id: getAppClientById
+    intent: Get one client of an application
+    question: How do I look up a single client by its ID on an app?
+  phrasing_ops: 23
   slug: transmit-security-applications-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Auth API from Transmit Security — 10 operation(s) for auth.
   name: Transmit Security Auth API
+  phrasing_intents:
+  - id: sendMagicLinkEmail
+    intent: Send an email magic link
+    question: How do I send a magic link to a user?
+  - id: authenticateMagicLink
+    intent: Authenticate a user with an email magic link
+    question: How do I turn the code from an email magic link into tokens?
+  - id: sendOTP
+    intent: Send an SMS or email one-time passcode
+    question: How do I send a one-time passcode to a user by SMS or email?
+  - id: authenticateOTP
+    intent: Authenticate a user with an SMS or email passcode
+    question: How do I validate a one-time passcode a user typed in?
+  - id: SendEmail
+    intent: Send a magic link by email with options
+    question: Can I send a magic link to a user and create them automatically if they don't exist?
+  - id: sendEmailOtp
+    intent: Send an email one-time passcode
+    question: How do I send a one-time passcode to a user's email address?
+  - id: validateEmailOtp
+    intent: Validate an email one-time passcode
+    question: How do I validate the one-time passcode a user received by email?
+  - id: sendSmsOtp
+    intent: Send an SMS one-time passcode
+    question: How do I send a one-time passcode to a user's phone number by SMS?
+  phrasing_ops: 10
   slug: transmit-security-auth-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Manage API from Transmit Security — 1 operation(s) for manage.
   name: Transmit Security Manage API
+  phrasing_intents:
+  - id: deleteTenantUser
+    intent: Delete a user and their data
+    question: How do I remove a user and all their tenant and app data?
+  phrasing_ops: 1
   slug: transmit-security-manage-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Organizations API from Transmit Security — 6 operation(s) for organizations.
   name: Transmit Security Organizations API
+  phrasing_intents:
+  - id: createOrganization
+    intent: Create a business customer organization
+    question: How do I onboard a new business customer as an organization?
+  - id: getAllOrganizations
+    intent: List business customer organizations
+    question: Which business customers or partners are set up as organizations?
+  - id: getOrganization
+    intent: Get an organization by ID
+    question: How do I look up one organization's details by ID?
+  - id: updateOrganization
+    intent: Update an organization's configuration
+    question: How do I change an organization's domain or enable status?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete a business customer organization?
+  - id: getOrganizationByName
+    intent: Get an organization by name
+    question: How do I find an organization by its name?
+  - id: addAppsToOrganization
+    intent: Add apps to an organization
+    question: How do I give an organization access to more apps?
+  - id: removeAppsFromOrganization
+    intent: Remove apps from an organization
+    question: How do I revoke an organization's access to certain apps?
+  phrasing_ops: 10
   slug: transmit-security-organizations-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Recommendation API from Transmit Security — 3 operation(s) for recommendation.
   name: Transmit Security Recommendation API
+  phrasing_intents:
+  - id: getRiskRecommendation
+    intent: Get a risk recommendation for an action
+    question: What risk recommendation did the SDK give for a reported action?
+  - id: createRule
+    intent: Create a recommendation rule
+    question: How do I create a rule that blocks high-risk actions?
+  - id: getRules
+    intent: List all recommendation rules
+    question: Which recommendation rules are configured?
+  - id: getRuleById
+    intent: Get a recommendation rule
+    question: What matcher and priority does a specific rule have?
+  - id: updateRule
+    intent: Update a recommendation rule
+    question: How do I change the matcher on an existing rule?
+  - id: deleteRule
+    intent: Delete a recommendation rule
+    question: How do I permanently remove a recommendation rule?
+  phrasing_ops: 6
   slug: transmit-security-recommendation-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Token API from Transmit Security — 1 operation(s) for token.
   name: Transmit Security Token API
+  phrasing_intents:
+  - id: tokenExchange
+    intent: Exchange a magic-link code for tokens
+    question: How does a user finish logging in after clicking a magic link?
+  phrasing_ops: 1
   slug: transmit-security-token-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Users API from Transmit Security — 18 operation(s) for users.
   name: Transmit Security Users API
+  phrasing_intents:
+  - id: getUsersCount
+    intent: Count the users in my app
+    question: How many users have I saved in Transmit?
+  - id: createUser
+    intent: Add a user to my application
+    question: How do I add a new user to my app with an email and phone number?
+  - id: getUsers
+    intent: Search my application's users
+    question: How do I find a user by email or phone number in Transmit?
+  - id: getUserByIdentifier
+    intent: Find a user by an identifier
+    question: How do I look up a user by their username or external user ID?
+  - id: getUserById
+    intent: Get a user by user ID
+    question: How do I fetch a user's profile when I already have their user ID?
+  - id: updateUser
+    intent: Update a user's attributes
+    question: How do I change a user's phone number or address?
+  - id: getUserGroups
+    intent: List the groups a user belongs to
+    question: Which groups is a particular user a member of?
+  - id: getUserByEmail
+    intent: Find a user by primary email
+    question: How do I find a user using their primary email address?
+  phrasing_ops: 21
   slug: transmit-security-users-api
 - baseURL: https://api.transmitsecurity.io
   baseurl_source: declared
   description: The Verification API from Transmit Security — 6 operation(s) for verification.
   name: Transmit Security Verification API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a document verification session
+    question: How do I start a new identity verification session from my backend?
+  - id: getResult
+    intent: Get the result of a verification session
+    question: What did the user submit in a verification session and was it accepted?
+  - id: deleteSession
+    intent: Delete a verification session
+    question: How do I delete a verification session and its collected data?
+  - id: getImages
+    intent: List images submitted in a session
+    question: Which images did the user submit in a verification session?
+  - id: getImage
+    intent: Download a submitted image
+    question: How do I download the actual image a user submitted?
+  - id: getConsent
+    intent: Check user consent for a session
+    question: Did the user consent to data processing for a verification session?
+  phrasing_ops: 6
   slug: transmit-security-verification-api
 artifact_total: 52
 collections:
@@ -156,7 +320,7 @@ common:
   url: integrations/transmit-security-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/transmit-security/capabilities/transmit-security-capability-edges.yml
-  title: ''
+  title: Transmit Security Business Capability Map
   type: CapabilityMap
   url: capabilities/transmit-security-capability-edges.yml
 - group: design
@@ -337,6 +501,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/transmit-security-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/transmit-security/privacy/transmit-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/transmit-security-privacy-policy.yml
 created: '2026-06-12'
 description: Transmit Security provides the Mosaic platform, a comprehensive CIAM (Customer Identity and Access Management) solution offering REST APIs for passkey and WebAuthn authentication, fraud detection and risk-based access control, identity orchestration, identity verification, and user journey management. The platform delivers unified identity management across customer, business, and workforce contexts through an API-first architecture with OAuth2 and JWT authentication. Mosaic serves leading banks, insurers, and retailers worldwide with region-specific deployments across the US, EU, Canada, and Australia, backed by a 99.99% uptime SLA.
 examples:
@@ -396,13 +565,13 @@ modified: '2026-06-12'
 name: Transmit Security
 nav: Providers
 network: true
-overview: 'Transmit Security publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Auth API, Manage API, and 6 more. Tagged areas include CIAM, Identity, Authentication, Passkeys, and WebAuthn.
+overview: 'Transmit Security publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Applications API, Auth API, Manage API, and 6 more. Tagged areas include CIAM, Identity, Authentication, Passkeys, and WebAuthn.
 
 
   The Transmit Security catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Transmit Security''s developer surface includes changelog, support, getting-started guide, authentication, documentation, engineering blog, pricing, and 35 more developer resources.'
+  Transmit Security''s developer surface includes changelog, support, getting-started guide, authentication, documentation, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Transmit Security Plans Pricing
   plan_count: 4
@@ -446,23 +615,40 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: strong
-  composite: 55.2
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.09
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.1
   facets:
-    access_clarity: 55.3
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 54.4
-    developer_ergonomics: 47.0
-    discoverability: 80.4
-    operational_transparency: 52.6
-  previous_composite: 59.3
+    contract_quality: 61.0
+    developer_ergonomics: 54.1
+    discoverability: 92.9
+    operational_transparency: 50.0
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,9 +664,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

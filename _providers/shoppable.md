@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,31 +63,67 @@ apis:
   baseurl_source: declared
   description: The Catalog API from Shoppable — 1 operation(s) for catalog.
   name: Shoppable Catalog API
+  phrasing_intents:
+  - id: catalog
+    intent: Search the product catalog
+    question: How do I find all shoes on sale from a specific retailer?
+  phrasing_ops: 1
   slug: shoppable-catalog-api
 - baseURL: https://cloud.shoppable.com
   baseurl_source: declared
   description: The Checkout API from Shoppable — 1 operation(s) for checkout.
   name: Shoppable Checkout API
+  phrasing_intents:
+  - id: checkout
+    intent: Complete a checkout
+    question: How do I finish a customer's checkout with a Stripe payment token?
+  phrasing_ops: 1
   slug: shoppable-checkout-api
 - baseURL: https://cloud.shoppable.com
   baseurl_source: declared
   description: The Merchants API from Shoppable — 2 operation(s) for merchants.
   name: Shoppable Merchants API
+  phrasing_intents:
+  - id: merchants
+    intent: List active merchants
+    question: Which merchants are active in my Shoppable account?
+  - id: merchantsById
+    intent: Get a single merchant
+    question: How do I look up one merchant by ID?
+  phrasing_ops: 2
   slug: shoppable-merchants-api
 - baseURL: https://cloud.shoppable.com
   baseurl_source: declared
   description: The OrderData API from Shoppable — 1 operation(s) for orderdata.
   name: Shoppable OrderData API
+  phrasing_intents:
+  - id: ordersByDateRange
+    intent: Get order details for a date range
+    question: How do I pull order details submitted between two dates?
+  phrasing_ops: 1
   slug: shoppable-orderdata-api
 - baseURL: https://cloud.shoppable.com
   baseurl_source: declared
   description: The Orders API from Shoppable — 2 operation(s) for orders.
   name: Shoppable Orders API
+  phrasing_intents:
+  - id: orders
+    intent: Get an order by number
+    question: How do I look up a single order by its order number?
+  - id: ordersbyCampaign
+    intent: List orders for a campaign
+    question: Which orders were placed under a particular campaign?
+  phrasing_ops: 2
   slug: shoppable-orders-api
 - baseURL: https://cloud.shoppable.com
   baseurl_source: declared
   description: The Products API from Shoppable — 1 operation(s) for products.
   name: Shoppable Products API
+  phrasing_intents:
+  - id: products
+    intent: Get stock, price and variation info for UPCs
+    question: Is a product in stock and what does it cost?
+  phrasing_ops: 1
   slug: shoppable-products-api
 artifact_total: 22
 collections:
@@ -212,6 +258,31 @@ common:
   title: ''
   type: Website
   url: https://shoppable.com
+- group: commercial
+  href: https://artifacts.apis.io/shoppable/terms/shoppable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shoppable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shoppable/eligibility/shoppable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shoppable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shoppable/ai-preferences/shoppable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shoppable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shoppable/data-license/shoppable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shoppable-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/shoppable/privacy/shoppable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shoppable-privacy-policy.yml
 created: '2026-07-17'
 description: Shoppable is embeddable commerce infrastructure that lets shoppers buy any product from any retailer in a single universal cart without leaving the content they are in. Founded in 2011 by Heather Udo, the company powers off-site commerce across editorial content, social media, ads, connected TV, email, and emerging AI/agentic channels through a single integration. Its Shoppable Commerce API Suite (OpenAPI 3.0) exposes product lookup, catalog search, merchant data, order data, and a universal v6 checkout backed by Stripe tokenization, plus a hosted Model Context Protocol (MCP) server for agentic commerce. Shoppable holds four U.S. patents for universal checkout and is backed by 500 Global, MI Ventures, and Bodley Group.
 finops:
@@ -232,13 +303,13 @@ modified: '2026-10-06'
 name: Shoppable
 nav: Providers
 network: true
-overview: 'Shoppable publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Checkout API, Merchants API, and 3 more. Tagged areas include Company, Commerce, E-Commerce, Checkout, and Catalog.
+overview: 'Shoppable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Checkout API, Merchants API, and 3 more. Tagged areas include Company, Commerce, E-Commerce, Checkout, and Catalog.
 
 
   The Shoppable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Shoppable''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
+  Shoppable''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Shoppable Plans Pricing
   plan_count: 4
@@ -246,7 +317,7 @@ plans:
 - name: Shoppable Price Estimates
   plan_count: 0
   slug: shoppable-price-estimates
-random_paper: 22
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -262,23 +333,40 @@ rules:
   slug: shoppable-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.74
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 48.8
-    developer_ergonomics: 62.5
+    contract_quality: 53.1
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 52.4
+    operational_transparency: 28.6
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,9 +382,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -310,7 +398,7 @@ security:
 - kind: domain-security
   name: Shoppable Domain Security
   slug: shoppable-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Look up order status

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Buyandship provides parcel forwarding services; the developer portal documents pricing and shipping APIs but no machine‑readable contract was found.
@@ -101,6 +111,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.buyandship.today/en/terms/
+- group: commercial
+  href: https://artifacts.apis.io/buyandship/terms/buyandship-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buyandship-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buyandship/privacy/buyandship-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buyandship-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buyandship/eligibility/buyandship-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buyandship-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buyandship/ai-preferences/buyandship-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buyandship-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buyandship/data-license/buyandship-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buyandship-data-license.yml
 coverage:
   checked: '2026-10-06'
   detail: Developer portal pages list pricing APIs but no OpenAPI or other machine‑readable contract is available.
@@ -117,35 +152,46 @@ modified: '2026-10-06'
 name: Buyandship
 nav: Providers
 network: true
-overview: 'Buyandship is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ParcelForwarding, GlobalShopping, Hong Kong, and E-Commerce.
+overview: 'Buyandship is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Parcel Forwarding, Global Shopping, Hong Kong, and E-Commerce.
 
 
-  Buyandship''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 8 more developer resources.'
-random_paper: 23
+  Buyandship''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 13 more developer resources.'
+random_paper: 39
 score:
   band: emerging
-  composite: 12.3
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 15.1
+      score: 14.1
+      weight: 0.15
+    base: 21.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.54
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 57.1
-    operational_transparency: 10.5
+    developer_ergonomics: 27.9
+    discoverability: 67.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 18.9
+  previous_composite: 21.5
   provenance:
     mcp: derived
   regulatory:
@@ -153,10 +199,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,8 +215,8 @@ security:
 slug: buyandship
 tags:
 - Company
-- ParcelForwarding
-- GlobalShopping
+- Parcel Forwarding
+- Global Shopping
 - Hong Kong
 - E-Commerce
 website: https://www.buyandship.today

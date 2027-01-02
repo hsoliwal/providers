@@ -1,43 +1,57 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -92,7 +106,11 @@ apis:
   description: The Tasks API from Chatwork — 3 operation(s) for tasks.
   name: Chatwork Tasks API
   slug: chatwork-tasks-api
-artifact_total: 25
+artifact_total: 45
+asyncapis:
+- description: ''
+  name: Chatwork Webhooks
+  slug: chatwork-webhooks
 collections:
 - collection_type: open
   name: Chatwork API v2 Contacts API
@@ -125,6 +143,96 @@ collections:
   name: Chatwork API v2
   slug: open-chatwork
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://go.chatwork.com/en/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/chatwork/plans/chatwork-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/chatwork-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/chatwork/rules/chatwork-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chatwork-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chatwork/json-ld/chatwork-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chatwork-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chatwork/vocabulary/chatwork-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chatwork-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chatwork/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/chatwork/asyncapi/chatwork-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/chatwork-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/chatwork/data-model/chatwork-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chatwork-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/chatwork/changelog/chatwork-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/chatwork-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/chatwork/conformance/chatwork-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chatwork-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/chatwork/llms/chatwork-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chatwork-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/chatwork/well-known/chatwork-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chatwork-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chatwork/hosts/chatwork-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chatwork-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chatwork/integrations/chatwork-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chatwork-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chatwork/vendors/chatwork-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chatwork-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://go.chatwork.com/en/terms.html
+- group: auth
+  title: ''
+  type: Security
+  url: https://go.chatwork.com/en/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://go.chatwork.com/en/privacy.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.chatwork.com/docs/getting-started
 - group: agent
   href: https://artifacts.apis.io/chatwork/agentic-access/chatwork-agentic-access.yml
   title: ''
@@ -147,10 +255,6 @@ common:
   url: authentication/chatwork-authentication.yml
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/chatwork
-- group: company
-  title: ''
   type: Website
   url: https://go.chatwork.com
 - group: docs
@@ -161,18 +265,6 @@ common:
   title: ''
   type: APIReference
   url: https://developer.chatwork.com/reference
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://go.chatwork.com/en/price/
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.chatwork.com/login/
-- group: start
-  title: ''
-  type: Login
-  url: https://www.chatwork.com/login/
 - group: auth
   title: ''
   type: Authentication
@@ -194,16 +286,66 @@ common:
   type: StatusPage
   url: https://status.chatwork.com
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/chatwork/chatwork-mcp-server
 - group: agent
   title: ''
   type: LlmsText
   url: https://developer.chatwork.com/llms.txt
+coverage:
+  checked: '2026-12-08'
+  detail: All OpenAPI spec endpoints on api.chatwork.com return 403 Missing Authentication Token, indicating the API is gated behind authentication.
+  evidence:
+  - status: 403
+    url: https://api.chatwork.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-11'
 description: Chatwork is a Japanese business messaging and collaboration platform similar to Slack, providing group chat rooms, task management, file sharing, and video calls for teams and organizations. The Chatwork REST API v2 enables programmatic access to user info, contacts, chat rooms, messages, tasks, and files, authenticated via an API token sent in the X-ChatWorkToken HTTP header.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chatwork.png
+json_schemas:
+- name: Contact
+  property_count: 5
+  slug: chatwork-contact
+- name: File
+  property_count: 7
+  slug: chatwork-file
+- name: IncomingRequest
+  property_count: 4
+  slug: chatwork-incoming-request
+- name: InviteLink
+  property_count: 4
+  slug: chatwork-invite-link
+- name: Me
+  property_count: 9
+  slug: chatwork-me
+- name: Member
+  property_count: 5
+  slug: chatwork-member
+- name: Message
+  property_count: 5
+  slug: chatwork-message
+- name: MyStatus
+  property_count: 6
+  slug: chatwork-my-status
+- name: RoomCreate
+  property_count: 9
+  slug: chatwork-room-create
+- name: Room
+  property_count: 13
+  slug: chatwork-room
+- name: RoomUpdate
+  property_count: 3
+  slug: chatwork-room-update
+- name: Task
+  property_count: 8
+  slug: chatwork-task
+jsonld:
+- class_count: 12
+  name: Chatwork Context
+  property_count: 51
+  slug: chatwork-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -213,14 +355,18 @@ modified: '2026-05-19'
 name: Chatwork
 nav: Providers
 network: true
-overview: 'Chatwork publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Files API, Incoming Requests API, and 6 more. Tagged areas include Messaging, Chat, Collaboration, Productivity, and Task.
+overview: 'Chatwork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contacts API, Files API, Incoming Requests API, and 6 more. Tagged areas include Messaging, Chat, Collaboration, Productivity, and Task.
 
 
-  The Chatwork catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Chatwork catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Chatwork''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 3
+  Chatwork''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, API reference, support, and 26 more developer resources.'
+plans:
+- name: Chatwork Plans Pricing
+  plan_count: 3
+  slug: chatwork-plans-pricing
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -235,44 +381,64 @@ rules:
     warn: 2
   slug: chatwork-rules
 score:
-  band: thin
-  composite: 30.0
+  band: developing
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.19
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 28
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -0.1
   facets:
-    access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 33.3
-    discoverability: 71.7
-    operational_transparency: 21.1
+    access_clarity: 42.6
+    contract_governance: 35.6
+    contract_quality: 71.3
+    developer_ergonomics: 45.9
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - japan
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 28.4
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -291,6 +457,18 @@ security:
   name: Chatwork Vulnerability Disclosure
   slug: chatwork-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 5
+skills:
+- name: chatwork-create-room
+  slug: chatwork-create-room
+- name: chatwork-manage-room-link
+  slug: chatwork-manage-room-link
+- name: chatwork-post-and-list-messages
+  slug: chatwork-post-and-list-messages
+- name: chatwork-task-workflow
+  slug: chatwork-task-workflow
+- name: chatwork-upload-and-list-files
+  slug: chatwork-upload-and-list-files
 slug: chatwork
 tags:
 - Messaging

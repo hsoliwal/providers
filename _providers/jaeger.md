@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,7 +121,7 @@ common:
   url: finops/jaeger-finops.yml
 - group: other
   href: https://artifacts.apis.io/jaeger/capabilities/jaeger-capability-edges.yml
-  title: ''
+  title: Jaeger Business Capability Map
   type: CapabilityMap
   url: capabilities/jaeger-capability-edges.yml
 - group: operate
@@ -135,7 +145,7 @@ common:
   type: ContributionGuide
   url: https://github.com/jaegertracing/jaeger/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/jaegertracing/jaeger/blob/main/LICENSE
 - group: agent
@@ -194,6 +204,16 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/jaeger-trace.yml
+- group: commercial
+  href: https://artifacts.apis.io/jaeger/terms/jaeger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jaeger-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/jaeger/data-license/jaeger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jaeger-data-license.yml
 created: '2025-01-01'
 description: Jaeger is an open source, end-to-end distributed tracing system for monitoring and troubleshooting microservices-based architectures. Jaeger provides visibility into distributed system behavior through trace collection, storage, and visualization.
 finops:
@@ -210,13 +230,13 @@ modified: '2026-05-19'
 name: Jaeger
 nav: Providers
 network: true
-overview: 'Jaeger publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dependencies API, Metrics API, Services API, and 4 more. Tagged areas include Distributed Tracing, Microservices, Monitoring, and Observability.
+overview: 'Jaeger publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Dependencies API, Metrics API, Services API, and 4 more. Tagged areas include Distributed Tracing, Microservices, Monitoring, and Observability.
 
 
   The Jaeger catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Jaeger''s developer surface includes documentation, getting-started guide, engineering blog, support, changelog, and 18 more developer resources.'
+  Jaeger''s developer surface includes documentation, getting-started guide, engineering blog, support, changelog, and 20 more developer resources.'
 plans:
 - name: Jaeger Plans Pricing
   plan_count: 3
@@ -240,26 +260,42 @@ rules:
   slug: jaeger-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: base
+      contribution: 6.85
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 31.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 36.3
     catalog_earned_first_party: 0.0
     catalog_gap: 78.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 41.5
-    developer_ergonomics: 35.7
+    contract_quality: 45.2
+    developer_ergonomics: 34.9
     discoverability: 48.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 35.5
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +308,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

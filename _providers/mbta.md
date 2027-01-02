@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Mbta Agentic Access
+  name: MBTA Agentic Access
   operation_count: 22
   slug: mbta-agentic-access
   summary_line: 22 operations
@@ -53,16 +63,19 @@ api_count: 1
 apis:
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Service disruption communications
   name: MBTA Alerts API
   slug: mbta-alerts-api
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Stop amenities such as elevators and bike racks
   name: MBTA Facilities API
   slug: mbta-facilities-api
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Transit lines grouped by mode
   name: MBTA Lines API
   slug: mbta-lines-api
@@ -73,11 +86,13 @@ apis:
   slug: mbta-predictions-api
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Possible travel patterns within a route
   name: MBTA RoutePatterns API
   slug: mbta-routepatterns-api
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Route information per line
   name: MBTA Routes API
   slug: mbta-routes-api
@@ -108,6 +123,7 @@ apis:
   slug: mbta-trips-api
 - baseURL: https://api-v3.mbta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Vehicle movement and position data
   name: MBTA Vehicles API
   slug: mbta-vehicles-api
@@ -216,7 +232,7 @@ description: The Massachusetts Bay Transportation Authority (MBTA) V3 API provid
 finops:
 - has_sources: false
   method: generated
-  name: Mbta Finops
+  name: MBTA Finops
   primary_unit: request
   service_category: API
   slug: mbta-finops
@@ -227,7 +243,7 @@ modified: '2026-05-19'
 name: MBTA
 nav: Providers
 network: true
-overview: 'MBTA publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Facilities API, Lines API, and 9 more. Tagged areas include Boston, Massachusetts, Public Transportation, Real-Time, and Transit.
+overview: 'MBTA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Alerts API, Facilities API, Lines API, and 9 more. Tagged areas include Boston, Massachusetts, Public Transportation, Real-Time, and Transit.
 
 
   The MBTA catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -235,13 +251,13 @@ overview: 'MBTA publishes 12 API contracts indexed on the [APIs.io](https://apis
 
   MBTA''s developer surface includes authentication, developer portal, signup flow, engineering blog, and 9 more developer resources.'
 plans:
-- name: Mbta Plans Pricing
+- name: MBTA Plans Pricing
   plan_count: 3
   slug: mbta-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Mbta Rate Limits
+  name: MBTA Rate Limits
   slug: mbta-rate-limits
 rules:
 - authorship: generated
@@ -258,7 +274,18 @@ rules:
   slug: mbta-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    base: 37.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.03
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -266,15 +293,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 45.1
-    developer_ergonomics: 52.4
+    contract_quality: 49.1
+    developer_ergonomics: 51.2
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.8
+    operational_transparency: 11.9
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     contracts:
@@ -287,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -298,11 +325,11 @@ score:
 screenshot: https://apis.io/screenshots/mbta/mbta-2026-06-20T185053.png
 security:
 - kind: authentication
-  name: Mbta Authentication
+  name: MBTA Authentication
   slug: mbta-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Mbta Domain Security
+  name: MBTA Domain Security
   slug: mbta-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: mbta

@@ -20,34 +20,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 3
-  name: The Things Network Agentic Access
+  name: The Things Network / The Things Stack Agentic Access
   operation_count: 329
   slug: the-things-network-agentic-access
   summary_line: 329 operations · 172 acting · 3 human-in-the-loop
@@ -1278,7 +1288,7 @@ apis:
     question: What rights do my credentials give me on this user account?
   phrasing_ops: 7
   slug: the-things-network-user-access-api
-artifact_total: 217
+artifact_total: 277
 asyncapis:
 - description: ''
   name: The Things Network Webhooks
@@ -1662,7 +1672,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/the-things-network/capabilities/the-things-network-capability-edges.yml
-  title: ''
+  title: The Things Network / The Things Stack Business Capability Map
   type: CapabilityMap
   url: capabilities/the-things-network-capability-edges.yml
 - group: company
@@ -1694,91 +1704,91 @@ common:
   type: Authentication
   url: authentication/the-things-network-authentication.yml
 - group: start
-  title: ''
+  title: The Things Network
   type: Portal
   url: https://www.thethingsnetwork.org
 - group: start
-  title: ''
+  title: The Things Industries
   type: Portal
   url: https://www.thethingsindustries.com
 - group: docs
-  title: ''
+  title: The Things Stack Documentation
   type: Documentation
   url: https://www.thethingsindustries.com/docs/
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://www.thethingsindustries.com/docs/api/
 - group: build
-  title: ''
+  title: ttn-lw-cli Command Line Interface
   type: CLI
   url: https://www.thethingsindustries.com/docs/ttn-lw-cli/
 - group: build
-  title: ''
+  title: lorawan-stack (Apache-2.0)
   type: SourceCode
   url: https://github.com/TheThingsNetwork/lorawan-stack
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://github.com/TheThingsNetwork/lorawan-stack/releases
 - group: build
-  title: ''
+  title: TheThingsNetwork GitHub Organization
   type: SourceCode
   url: https://github.com/TheThingsNetwork
 - group: build
-  title: ''
+  title: TheThingsIndustries GitHub Organization
   type: SourceCode
   url: https://github.com/TheThingsIndustries
 - group: build
-  title: ''
+  title: LoRaWAN Device Repository
   type: SourceCode
   url: https://github.com/TheThingsNetwork/lorawan-devices
 - group: build
-  title: ''
+  title: LoRaWAN Frequency Plans
   type: SourceCode
   url: https://github.com/TheThingsNetwork/lorawan-frequency-plans
 - group: build
-  title: ''
+  title: LoRaWAN Webhook Templates
   type: SourceCode
   url: https://github.com/TheThingsNetwork/lorawan-webhook-templates
 - group: build
-  title: ''
+  title: lorawan-stack-migrate
   type: Tools
   url: https://github.com/TheThingsNetwork/lorawan-stack-migrate
 - group: operate
-  title: ''
+  title: Community Forum
   type: Community
   url: https://www.thethingsnetwork.org/forum/
 - group: operate
-  title: ''
+  title: Communities (Local Chapters)
   type: Community
   url: https://www.thethingsnetwork.org/community
 - group: start
-  title: ''
+  title: The Things Network Community Console
   type: Portal
   url: https://console.cloud.thethings.network
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://www.thethingsindustries.com/docs/concepts/features/events/
 - group: operate
-  title: ''
+  title: Rate Limiting
   type: RateLimits
   url: https://www.thethingsindustries.com/docs/enterprise/management/rate-limiting/
 - group: docs
-  title: ''
+  title: Installation (Docker, Kubernetes/Helm, Source)
   type: Documentation
   url: https://www.thethingsindustries.com/docs/enterprise/
 - group: operate
-  title: ''
+  title: The Things Industries Status
   type: StatusPage
   url: https://status.thethings.industries/
 - group: commercial
-  title: ''
+  title: Apache 2.0 License
   type: License
   url: https://github.com/TheThingsNetwork/lorawan-stack/blob/v3.36/LICENSE
 - group: commercial
-  title: ''
+  title: The Things Stack Plans
   type: Plans
   url: https://www.thethingsindustries.com/stack/plans/
 - group: commercial
@@ -1817,15 +1827,15 @@ common:
   type: Spectral
   url: rules/the-things-network-rules.yml
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/the-things-industries/
 - group: company
-  title: ''
+  title: X / Twitter
   type: Twitter
   url: https://twitter.com/thethingsntwrk
 - group: other
-  title: ''
+  title: LoRa Alliance
   type: Standards
   url: https://www.lora-alliance.org/
 - group: company
@@ -1839,7 +1849,7 @@ common:
   url: packages/the-things-network-packages.yml
 - group: build
   href: https://artifacts.apis.io/the-things-network/packages/the-things-network-packages.yml
-  title: ''
+  title: Client libraries and distributions
   type: SDKs
   url: packages/the-things-network-packages.yml
 - group: agent
@@ -1864,17 +1874,17 @@ common:
   url: lifecycle/the-things-network-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/the-things-network/lifecycle/the-things-network-lifecycle.yml
-  title: ''
+  title: Deprecation and support policy (X-Warning header; two most recent minor versions)
   type: Deprecation
   url: lifecycle/the-things-network-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/the-things-network/scopes/the-things-network-scopes.yml
-  title: ''
+  title: Rights vocabulary (70 values)
   type: OAuthScopes
   url: scopes/the-things-network-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/the-things-network/security/the-things-network-vulnerability-disclosure.yml
-  title: ''
+  title: Responsible disclosure
   type: Security
   url: security/the-things-network-vulnerability-disclosure.yml
 - group: start
@@ -1894,7 +1904,7 @@ common:
   url: changelog/the-things-network-changelog.yml
 - group: build
   href: https://artifacts.apis.io/the-things-network/cli/the-things-network-cli.yml
-  title: ''
+  title: ttn-lw-cli command surface
   type: CLI
   url: cli/the-things-network-cli.yml
 - group: design
@@ -1904,7 +1914,7 @@ common:
   url: data-model/the-things-network-data-model.yml
 - group: design
   href: https://artifacts.apis.io/the-things-network/asyncapi/the-things-network-webhooks.yml
-  title: ''
+  title: Webhook, MQTT, Pub/Sub and event surface
   type: Webhooks
   url: asyncapi/the-things-network-webhooks.yml
 - group: agent
@@ -1914,202 +1924,202 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-identity-server-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Identity Server
   type: Overlay
   url: overlays/the-things-network-identity-server-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-application-server-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Application Server
   type: Overlay
   url: overlays/the-things-network-application-server-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-end-device-registry-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — End Device Registry
   type: Overlay
   url: overlays/the-things-network-end-device-registry-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-events-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Events
   type: Overlay
   url: overlays/the-things-network-events-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-gateway-server-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Gateway Server
   type: Overlay
   url: overlays/the-things-network-gateway-server-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-integrations-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Integrations
   type: Overlay
   url: overlays/the-things-network-integrations-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-join-server-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Join Server
   type: Overlay
   url: overlays/the-things-network-join-server-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-network-server-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Network Server
   type: Overlay
   url: overlays/the-things-network-network-server-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/overlays/the-things-network-packet-broker-agent-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay — Packet Broker Agent
   type: Overlay
   url: overlays/the-things-network-packet-broker-agent-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-applicationserver.proto
-  title: ''
+  title: ttn.lorawan.v3 applicationserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-applicationserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-configuration_services.proto
-  title: ''
+  title: ttn.lorawan.v3 configuration_services.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-configuration_services.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-deviceclaimingserver.proto
-  title: ''
+  title: ttn.lorawan.v3 deviceclaimingserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-deviceclaimingserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-devicerepository.proto
-  title: ''
+  title: ttn.lorawan.v3 devicerepository.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-devicerepository.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-error.proto
-  title: ''
+  title: ttn.lorawan.v3 error.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-error.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-events.proto
-  title: ''
+  title: ttn.lorawan.v3 events.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-events.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-gatewayserver.proto
-  title: ''
+  title: ttn.lorawan.v3 gatewayserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-gatewayserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-identityserver.proto
-  title: ''
+  title: ttn.lorawan.v3 identityserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-identityserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-joinserver.proto
-  title: ''
+  title: ttn.lorawan.v3 joinserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-joinserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-networkserver.proto
-  title: ''
+  title: ttn.lorawan.v3 networkserver.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-networkserver.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-notification_service.proto
-  title: ''
+  title: ttn.lorawan.v3 notification_service.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-notification_service.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-oauth_services.proto
-  title: ''
+  title: ttn.lorawan.v3 oauth_services.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-oauth_services.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-packetbrokeragent.proto
-  title: ''
+  title: ttn.lorawan.v3 packetbrokeragent.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-packetbrokeragent.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-qrcodegenerator.proto
-  title: ''
+  title: ttn.lorawan.v3 qrcodegenerator.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-qrcodegenerator.proto
 - group: other
   href: https://artifacts.apis.io/the-things-network/grpc/the-things-network-rights.proto
-  title: ''
+  title: ttn.lorawan.v3 rights.proto (v3.36.2)
   type: Protobuf
   url: grpc/the-things-network-rights.proto
 - group: start
-  title: ''
+  title: The Things Stack Developer Documentation
   type: DeveloperPortal
   url: https://www.thethingsindustries.com/docs/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://www.thethingsindustries.com/docs/api/reference/
 - group: docs
-  title: ''
+  title: HTTP (REST) Routes and Messages
   type: APIReference
   url: https://www.thethingsindustries.com/docs/api/reference/http/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://www.thethingsindustries.com/docs/getting-started/
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.thethingsindustries.com/support/
 - group: build
-  title: ''
+  title: TheThingsNetwork GitHub Organization
   type: GitHubOrganization
   url: https://github.com/TheThingsNetwork
 - group: build
-  title: ''
+  title: TheThingsIndustries GitHub Organization
   type: GitHubOrganization
   url: https://github.com/TheThingsIndustries
 - group: commercial
-  title: ''
+  title: The Things Stack Plans and Pricing
   type: Pricing
   url: https://www.thethingsindustries.com/stack/plans/
 - group: start
-  title: ''
+  title: Create a The Things Network account
   type: SignUp
   url: https://eu1.cloud.thethings.network/oauth/register
 - group: start
-  title: ''
+  title: The Things Network Community Console
   type: Login
   url: https://console.cloud.thethings.network
 - group: commercial
-  title: ''
+  title: End User License Agreement
   type: TermsOfService
   url: https://www.thethingsindustries.com/document/eula/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.thethingsindustries.com/document/privacypolicy/
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://www.thethingsindustries.com/docs/api/concepts/auth/
 - group: docs
-  title: ''
+  title: Pagination
   type: Documentation
   url: https://www.thethingsindustries.com/docs/api/concepts/pagination/
 - group: docs
-  title: ''
+  title: Errors
   type: Documentation
   url: https://www.thethingsindustries.com/docs/api/concepts/errors/
 - group: docs
-  title: ''
+  title: Deleting, Restoring and Purging Entities
   type: Documentation
   url: https://www.thethingsindustries.com/docs/concepts/advanced/purge/
 - group: docs
-  title: ''
+  title: Cluster Addresses
   type: Documentation
   url: https://www.thethingsindustries.com/docs/concepts/ttn/addresses/
 - group: docs
-  title: ''
+  title: Webhooks
   type: Documentation
   url: https://www.thethingsindustries.com/docs/integrations/webhooks/
 - group: docs
-  title: ''
+  title: MQTT
   type: Documentation
   url: https://www.thethingsindustries.com/docs/integrations/other-integrations/mqtt/
 - group: operate
-  title: ''
+  title: What's New
   type: ChangeLog
   url: https://www.thethingsindustries.com/docs/whats-new/
 created: '2026-05-25'
@@ -2130,13 +2140,193 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: The Things Network Finops
+  name: The Things Network / The Things Stack Finops
   primary_unit: subscription
   service_category: ''
   slug: the-things-network-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/the-things-network.png
 json_schemas:
+- name: AppAsDecodeDownlinkBody
+  property_count: 5
+  slug: the-things-network-app-as-decode-downlink-body
+- name: AppAsDecodeUplinkBody
+  property_count: 5
+  slug: the-things-network-app-as-decode-uplink-body
+- name: AppAsEncodeDownlinkBody
+  property_count: 5
+  slug: the-things-network-app-as-encode-downlink-body
+- name: AppAsSimulateUplinkBody
+  property_count: 15
+  slug: the-things-network-app-as-simulate-uplink-body
+- name: ApplicationPackageRegistrySetAssociationBody
+  property_count: 2
+  slug: the-things-network-application-package-registry-set-association-body
+- name: ApplicationPackageRegistrySetDefaultAssociationBody
+  property_count: 2
+  slug: the-things-network-application-package-registry-set-default-association-body
+- name: AsSetLinkBody
+  property_count: 3
+  slug: the-things-network-as-set-link-body
+- name: EndDeviceClaimingServerAuthorizeApplicationBody
+  property_count: 2
+  slug: the-things-network-end-device-claiming-server-authorize-application-body
+- name: GatewayClaimingServerAuthorizeGatewayBody
+  property_count: 2
+  slug: the-things-network-gateway-claiming-server-authorize-gateway-body
+- name: googlerpcStatus
+  property_count: 3
+  slug: the-things-network-googlerpc-status
+- name: lorawanv3ContactInfoValidation
+  property_count: 7
+  slug: the-things-network-lorawanv3-contact-info-validation
+- name: lorawanv3GatewayIdentifiers
+  property_count: 2
+  slug: the-things-network-lorawanv3-gateway-identifiers
+- name: v3AppAsDownlinkQueuePushBody
+  property_count: 2
+  slug: the-things-network-v3-app-as-downlink-queue-push-body
+- name: v3AppAsDownlinkQueueReplaceBody
+  property_count: 2
+  slug: the-things-network-v3-app-as-downlink-queue-replace-body
+- name: v3ApplicationActivationSettingRegistrySetBody
+  property_count: 3
+  slug: the-things-network-v3-application-activation-setting-registry-set-body
+- name: v3ApplicationActivationSettings
+  property_count: 4
+  slug: the-things-network-v3-application-activation-settings
+- name: v3ApplicationLink
+  property_count: 2
+  slug: the-things-network-v3-application-link
+- name: v3ApplicationLinkStats
+  property_count: 6
+  slug: the-things-network-v3-application-link-stats
+- name: v3ApplicationPackageAssociation
+  property_count: 5
+  slug: the-things-network-v3-application-package-association
+- name: v3ApplicationPackageAssociations
+  property_count: 1
+  slug: the-things-network-v3-application-package-associations
+- name: v3ApplicationPackageDefaultAssociation
+  property_count: 5
+  slug: the-things-network-v3-application-package-default-association
+- name: v3ApplicationPackageDefaultAssociations
+  property_count: 1
+  slug: the-things-network-v3-application-package-default-associations
+- name: v3ApplicationRegistryCreateBody
+  property_count: 2
+  slug: the-things-network-v3-application-registry-create-body
+- name: v3ApplicationRegistryUpdateBody
+  property_count: 2
+  slug: the-things-network-v3-application-registry-update-body
+- name: v3Application
+  property_count: 14
+  slug: the-things-network-v3-application
+- name: v3Applications
+  property_count: 1
+  slug: the-things-network-v3-applications
+- name: v3BatchUnclaimEndDevicesResponse
+  property_count: 2
+  slug: the-things-network-v3-batch-unclaim-end-devices-response
+- name: v3ClaimEndDeviceRequest
+  property_count: 4
+  slug: the-things-network-v3-claim-end-device-request
+- name: v3ClaimGatewayRequest
+  property_count: 8
+  slug: the-things-network-v3-claim-gateway-request
+- name: v3ClientAccessSetCollaboratorBody
+  property_count: 2
+  slug: the-things-network-v3-client-access-set-collaborator-body
+- name: v3ClientRegistryCreateBody
+  property_count: 2
+  slug: the-things-network-v3-client-registry-create-body
+- name: v3ClientRegistryUpdateBody
+  property_count: 2
+  slug: the-things-network-v3-client-registry-update-body
+- name: v3Client
+  property_count: 19
+  slug: the-things-network-v3-client
+- name: v3Clients
+  property_count: 1
+  slug: the-things-network-v3-clients
+- name: v3Collaborators
+  property_count: 1
+  slug: the-things-network-v3-collaborators
+- name: v3EmailValidation
+  property_count: 6
+  slug: the-things-network-v3-email-validation
+- name: v3EndDeviceIdentifiers
+  property_count: 5
+  slug: the-things-network-v3-end-device-identifiers
+- name: v3EntityIdentifiers
+  property_count: 6
+  slug: the-things-network-v3-entity-identifiers
+- name: v3Event
+  property_count: 12
+  slug: the-things-network-v3-event
+- name: v3FindRelatedEventsResponse
+  property_count: 1
+  slug: the-things-network-v3-find-related-events-response
+- name: v3GetAsConfigurationResponse
+  property_count: 1
+  slug: the-things-network-v3-get-as-configuration-response
+- name: v3GetClaimStatusResponse
+  property_count: 4
+  slug: the-things-network-v3-get-claim-status-response
+- name: v3GetCollaboratorResponse
+  property_count: 2
+  slug: the-things-network-v3-get-collaborator-response
+- name: v3GetGatewayConfigurationResponse
+  property_count: 1
+  slug: the-things-network-v3-get-gateway-configuration-response
+- name: v3GetInfoByGatewayEUIRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-gateway-euirequest
+- name: v3GetInfoByGatewayEUIResponse
+  property_count: 3
+  slug: the-things-network-v3-get-info-by-gateway-euiresponse
+- name: v3GetInfoByJoinEUIRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euirequest
+- name: v3GetInfoByJoinEUIResponse
+  property_count: 2
+  slug: the-things-network-v3-get-info-by-join-euiresponse
+- name: v3GetInfoByJoinEUIsRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euis-request
+- name: v3GetInfoByJoinEUIsResponse
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euis-response
+- name: v3GetPhyVersionsResponse
+  property_count: 1
+  slug: the-things-network-v3-get-phy-versions-response
+- name: v3IssueDevEUIResponse
+  property_count: 1
+  slug: the-things-network-v3-issue-dev-euiresponse
+- name: v3ListBandsResponse
+  property_count: 1
+  slug: the-things-network-v3-list-bands-response
+- name: v3ListFrequencyPlansResponse
+  property_count: 1
+  slug: the-things-network-v3-list-frequency-plans-response
+- name: v3ParseGatewayQRCodeRequest
+  property_count: 2
+  slug: the-things-network-v3-parse-gateway-qrcode-request
+- name: v3ParseGatewayQRCodeResponse
+  property_count: 3
+  slug: the-things-network-v3-parse-gateway-qrcode-response
+- name: v3Rights
+  property_count: 1
+  slug: the-things-network-v3-rights
+- name: v3StreamEventsRequest
+  property_count: 4
+  slug: the-things-network-v3-stream-events-request
+- name: v3UserIdentifiers
+  property_count: 2
+  slug: the-things-network-v3-user-identifiers
+- name: v3ValidateEmailRequest
+  property_count: 2
+  slug: the-things-network-v3-validate-email-request
 - name: v3APIKey
   property_count: 7
   slug: the-things-stack-api-key
@@ -2174,7 +2364,7 @@ json_schemas:
   property_count: 23
   slug: the-things-stack-user
 json_structures:
-- name: The Things Network Structure
+- name: The Things Network / The Things Stack Structure
   property_count: 0
   slug: the-things-network-structure
 jsonld:
@@ -2187,7 +2377,7 @@ modified: '2026-08-27'
 name: The Things Network / The Things Stack
 nav: Providers
 network: true
-overview: 'The Things Network / The Things Stack publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including AppAs API, ApplicationAccess API, ApplicationActivationSettingRegistry API, and 55 more. Tagged areas include LoRaWAN, IoT, Open Source, Network Server, and LPWAN.
+overview: 'The Things Network / The Things Stack publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including AppAs API, ApplicationAccess API, ApplicationActivationSettingRegistry API, and 55 more. Tagged areas include LoRaWAN, IoT, Open Source, Network Server, and LPWAN.
 
 
   The The Things Network / The Things Stack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -2195,16 +2385,16 @@ overview: 'The Things Network / The Things Stack publishes 58 API contracts inde
 
   The Things Network / The Things Stack''s developer surface includes authentication, developer portal, documentation, CLI, changelog, tooling, engineering blog, and 93 more developer resources.'
 plans:
-- name: The Things Network Plans Pricing
+- name: The Things Network / The Things Stack Plans Pricing
   plan_count: 6
   slug: the-things-network-plans-pricing
-- name: The Things Network Price Estimates
+- name: The Things Network / The Things Stack Price Estimates
   plan_count: 0
   slug: the-things-network-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 7
-  name: The Things Network Rate Limits
+  name: The Things Network / The Things Stack Rate Limits
   slug: the-things-network-rate-limits
 rules:
 - authorship: generated
@@ -2231,29 +2421,46 @@ rules:
     warn: 2
   slug: the-things-network-rules
 scopes:
-- name: The Things Network Scopes
+- name: The Things Network / The Things Stack Scopes
   scope_count: 70
   slug: the-things-network-scopes
   summary_line: 70 scopes
 score:
   band: exemplar
-  composite: 78.1
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.1
+      facet: regulatory
+      mean: 15.1
+      score: 42.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.19
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 84.0
+    artifact_dirs: 42
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -2.4
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 45.5
-    contract_quality: 67.7
-    developer_ergonomics: 81.5
-    discoverability: 78.6
-    operational_transparency: 68.4
-  previous_composite: 77.2
+    contract_quality: 68.0
+    developer_ergonomics: 82.0
+    discoverability: 69.6
+    operational_transparency: 64.3
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2269,25 +2476,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/the-things-network/the-things-network-2026-06-20T195339.png
 security:
 - kind: authentication
-  name: The Things Network Authentication
+  name: The Things Network / The Things Stack Authentication
   slug: the-things-network-authentication
   summary_line: apiKey/oauth2/http · 5 schemes
 - kind: domain-security
-  name: The Things Network Domain Security
+  name: The Things Network / The Things Stack Domain Security
   slug: the-things-network-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: The Things Network Vulnerability Disclosure
+  name: The Things Network / The Things Stack Vulnerability Disclosure
   slug: the-things-network-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

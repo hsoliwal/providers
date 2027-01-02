@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Encarapi Com Agentic Access
+  name: encarapi-com Agentic Access
   operation_count: 29
   slug: encarapi-com-agentic-access
   summary_line: 29 operations · 4 acting
@@ -216,6 +226,14 @@ common:
   url: https://github.com/ThatMojo
 created: '2026-10-30'
 description: EnCarAPI provides a REST API delivering Korean used-car market data from Encar, KB Chachacha, and K Car. Over 300,000 deduplicated vehicle listings, inspection reports, accident history, dealer information, and price history are available in real-time JSON responses. Plans start at €149/month with unlimited access to listings, photos, specifications, and market statistics, plus optional add‑ons for Chinese market data.
+finops:
+- has_sources: true
+  method: derived
+  name: encarapi-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: encarapi-com-finops
+  template: false
 image: https://encarapi.com/en/opengraph-image?71c9c589b900c073
 json_schemas:
 - name: CatalogResponse
@@ -247,7 +265,7 @@ modified: '2026-10-30'
 name: encarapi-com
 nav: Providers
 network: true
-overview: 'encarapi-com publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archive API, Catalog API, Discovery API, and 6 more. Tagged areas include Automotive, Data, Korean, and Cars.
+overview: 'encarapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Archive API, Catalog API, Discovery API, and 6 more. Tagged areas include Automotive, Data, Korean, and Cars.
 
 
   The encarapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -255,10 +273,10 @@ overview: 'encarapi-com publishes 9 API contracts indexed on the [APIs.io](https
 
   encarapi-com''s developer surface includes authentication, documentation, API reference, pricing, support, and 20 more developer resources.'
 plans:
-- name: Encarapi Com Plans Pricing
+- name: encarapi-com Plans Pricing
   plan_count: 3
   slug: encarapi-com-plans-pricing
-random_paper: 23
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -272,30 +290,48 @@ rules:
     info: 1
     warn: 0
   slug: encarapi-com-rules
-scopes:
-- name: Encarapi Com Scopes
-  scope_count: 0
-  slug: encarapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.8
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 69.0
+    artifact_dirs: 34
+    catalog_earned: 72.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 36.2
     contract_governance: 19.7
-    contract_quality: 64.8
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 2.6
-  previous_composite: 47.2
+    contract_quality: 72.5
+    developer_ergonomics: 50.5
+    discoverability: 66.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,22 +347,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/encarapi-com/encarapi-com-2026-11-03T131518.png
 security:
 - kind: authentication
-  name: Encarapi Com Authentication
+  name: encarapi-com Authentication
   slug: encarapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Encarapi Com Domain Security
+  name: encarapi-com Domain Security
   slug: encarapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: encarapi-com

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -155,78 +165,82 @@ common:
   url: https://www.linkedin.com/company/open-policy-agent
 - group: docs
   href: https://artifacts.apis.io/open-policy-agent/json-schema/opa-policy-schema.json
-  title: ''
+  title: OPA Policy Schema
   type: JSONSchema
   url: json-schema/opa-policy-schema.json
 - group: design
   href: https://artifacts.apis.io/open-policy-agent/json-ld/opa-context.jsonld
-  title: ''
+  title: OPA JSON-LD Context
   type: JSONLD
   url: json-ld/opa-context.jsonld
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.openpolicyagent.org/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://www.openpolicyagent.org/docs/latest/
 - group: docs
-  title: ''
+  title: REST API Documentation
   type: Documentation
   url: https://www.openpolicyagent.org/docs/latest/rest-api/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://www.openpolicyagent.org/docs/latest/#running-opa
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://www.openpolicyagent.org/docs/latest/rest-api/#authentication
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://www.openpolicyagent.org/docs/latest/rest-api/#errors
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/open-policy-agent
 - group: build
-  title: ''
+  title: OPA GitHub Repository
   type: GitHubRepository
   url: https://github.com/open-policy-agent/opa
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.openpolicyagent.org/
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://www.openpolicyagent.org/community/
 - group: operate
-  title: ''
+  title: Slack
   type: Slack
   url: https://slack.openpolicyagent.org/
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://github.com/open-policy-agent/opa/blob/main/CHANGELOG.md
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://github.com/open-policy-agent/opa/security/policy
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/open-policy-agent
 - group: build
-  title: ''
+  title: Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/open-policy-agent/overview
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/api-search/open-policy-agent
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.openpolicyagent.org/ecosystem
 created: '2024-11-18'
 description: Open Policy Agent (OPA) is an open-source project that provides a flexible and powerful policy engine for cloud-native environments. OPA enables users to define and enforce policies across their infrastructure, applications, and services through a declarative language called Rego. OPA integrates seamlessly with popular tools and frameworks like Kubernetes, Istio, and Envoy, making it easy to implement fine-grained access control, security, and compliance policies.
 finops:
@@ -252,18 +266,18 @@ modified: '2026-09-16'
 name: Open Policy Agent
 nav: Providers
 network: true
-overview: 'Open Policy Agent publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compile API, Config API, Data API, and 5 more. Tagged areas include Policies and Standards.
+overview: 'Open Policy Agent publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Compile API, Config API, Data API, and 5 more. Tagged areas include Policies and Standards.
 
 
   The Open Policy Agent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Open Policy Agent''s developer surface includes documentation, getting-started guide, authentication, engineering blog, changelog, Stack Overflow tag, and 19 more developer resources.'
+  Open Policy Agent''s developer surface includes documentation, getting-started guide, authentication, engineering blog, changelog, Stack Overflow tag, and 20 more developer resources.'
 plans:
 - name: Open Policy Agent Plans Pricing
   plan_count: 1
   slug: open-policy-agent-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Open Policy Agent Rate Limits
@@ -282,7 +296,24 @@ rules:
   slug: open-policy-agent-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.09
+      facet: regulatory
+      mean: 15.1
+      score: 22.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.53
   coverage:
     artifact_dirs: 23
     catalog_earned: 50.7
@@ -292,13 +323,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 48.6
-    developer_ergonomics: 45.2
-    discoverability: 53.6
-    operational_transparency: 36.8
-  previous_composite: 36.2
+    contract_quality: 54.6
+    developer_ergonomics: 44.2
+    discoverability: 60.7
+    operational_transparency: 33.3
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -311,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

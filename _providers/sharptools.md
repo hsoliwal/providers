@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'SharpTools API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -49,6 +59,11 @@ apis:
   slug: sharptools-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/sharptools/capabilities/sharptools-capability-edges.yml
+  title: SharpTools Business Capability Map
+  type: CapabilityMap
+  url: capabilities/sharptools-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/sharptools/plans/sharptools-plans-pricing.yml
   title: ''
@@ -127,6 +142,26 @@ common:
   title: ''
   type: Website
   url: https://sharptools.io/
+- group: commercial
+  href: https://artifacts.apis.io/sharptools/terms/sharptools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sharptools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sharptools/eligibility/sharptools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sharptools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sharptools/ai-preferences/sharptools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sharptools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharptools/data-license/sharptools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sharptools-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -167,9 +202,9 @@ overview: 'SharpTools is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The SharpTools catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SharpTools'' developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 11 more developer resources.'
+  SharpTools'' developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
 plans:
-- name: Sharptools Plans Pricing
+- name: SharpTools Plans Pricing
   plan_count: 3
   slug: sharptools-plans-pricing
 random_paper: 23
@@ -188,23 +223,34 @@ rules:
   slug: sharptools-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 32.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.64
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.2
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 26.2
+    contract_quality: 22.4
+    developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 32.1
+  previous_composite: 32.4
   provenance:
     conformance: derived
     contracts:
@@ -218,21 +264,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/sharptools/sharptools-2026-11-03T143110.png
 security:
 - kind: authentication
-  name: Sharptools Authentication
+  name: SharpTools Authentication
   slug: sharptools-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Sharptools Domain Security
+  name: SharpTools Domain Security
   slug: sharptools-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sharptools

@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,77 +21,96 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chembl Agentic Access
-  operation_count: 30
+  name: ChEMBL Agentic Access
+  operation_count: 13
   slug: chembl-agentic-access
-  summary_line: 30 operations
+  summary_line: 13 operations
 api_count: 1
 apis:
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Activities Resource
   name: ChEMBL Activities API
   slug: chembl-activities-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Assays Resource
   name: ChEMBL Assays API
   slug: chembl-assays-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Drug Resource
   name: ChEMBL Drugs API
   slug: chembl-drugs-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: EFO Resource
   name: ChEMBL EFO disease terms API
   slug: chembl-efo-disease-terms-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: HPO Resource
   name: ChEMBL HPO API
   slug: chembl-hpo-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: Intact Resource
   name: ChEMBL Intact API
   slug: chembl-intact-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Molecules Resource
   name: ChEMBL Molecules API
   slug: chembl-molecules-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Protein Resource
   name: ChEMBL Proteins API
   slug: chembl-proteins-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Pubchem Bioassay Sids Resource
   name: ChEMBL PubChem Bioassay Sids API
   slug: chembl-pubchem-bioassay-sids-api
@@ -99,20 +121,23 @@ apis:
   slug: chembl-pubchem-biossays-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 1
   description: Pubchem Compound Resource
   name: ChEMBL PubChem Compounds API
   slug: chembl-pubchem-compounds-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Pubchem Substance Resource
   name: ChEMBL PubChem Substances API
   slug: chembl-pubchem-substances-api
 - baseURL: https://www.ebi.ac.uk/chembl/api/data/
   baseurl_source: declared
+  conformant_ops: 0
   description: Chembl Targets Resource
   name: ChEMBL Targets API
   slug: chembl-targets-api
-artifact_total: 41
+artifact_total: 55
 collections:
 - collection_type: open
   name: ChEMBL Data REST Activity API
@@ -163,6 +188,65 @@ collections:
   name: ChEMBL Data REST Activity Target API
   slug: open-chembl-target-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ebi.ac.uk/chembl/
+- group: design
+  href: https://artifacts.apis.io/chembl/rules/chembl-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chembl-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/rules/chembl-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chembl-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/json-ld/chembl-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chembl-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chembl/vocabulary/chembl-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chembl-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/data-model/chembl-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chembl-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/errors/chembl-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chembl-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chembl/conformance/chembl-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chembl-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/chembl/well-known/chembl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chembl-security.txt
+- group: agent
+  href: https://artifacts.apis.io/chembl/well-known/chembl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chembl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/hosts/chembl-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chembl-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/vendors/chembl-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chembl-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/chembl/plans/plans.yml
   title: ''
@@ -180,7 +264,7 @@ common:
   url: finops/finops.yml
 - group: other
   href: https://artifacts.apis.io/chembl/capabilities/chembl-capability-edges.yml
-  title: ''
+  title: ChEMBL Business Capability Map
   type: CapabilityMap
   url: capabilities/chembl-capability-edges.yml
 - group: agent
@@ -225,6 +309,21 @@ common:
   title: ''
   type: Status
   url: https://www.ebi.ac.uk/chembl/api/data/status/
+- group: commercial
+  href: https://artifacts.apis.io/chembl/terms/chembl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chembl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chembl/eligibility/chembl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chembl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chembl/data-license/chembl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chembl-data-license.yml
 created: '2026-06-13'
 description: ChEMBL is a manually curated database of bioactive molecules with drug-like properties, maintained by the EMBL-EBI. It provides a REST API for accessing bioactive molecules, drug targets, bioactivity data, approved drugs, clinical trial compounds, and cheminformatics utilities to support drug discovery research.
 examples:
@@ -250,24 +349,65 @@ json_schemas:
 - name: ChEMBL Activity
   property_count: 28
   slug: activity
+- name: Activities
+  property_count: 2
+  slug: chembl-activities
+- name: Assays
+  property_count: 2
+  slug: chembl-assays
+- name: Bioassays
+  property_count: 2
+  slug: chembl-bioassays
+- name: Drugs
+  property_count: 2
+  slug: chembl-drugs
+- name: EFOEntities
+  property_count: 2
+  slug: chembl-efoentities
+- name: HpoEntities
+  property_count: 2
+  slug: chembl-hpo-entities
+- name: IntactInteractions
+  property_count: 2
+  slug: chembl-intact-interactions
+- name: Molecules
+  property_count: 2
+  slug: chembl-molecules
+- name: Proteins
+  property_count: 2
+  slug: chembl-proteins
+- name: PubchemCompounds
+  property_count: 2
+  slug: chembl-pubchem-compounds
+- name: PubchemSubstances
+  property_count: 2
+  slug: chembl-pubchem-substances
+- name: Targets
+  property_count: 2
+  slug: chembl-targets
 - name: ChEMBL Molecule
   property_count: 20
   slug: molecule
 - name: ChEMBL Target
   property_count: 8
   slug: target
+jsonld:
+- class_count: 59
+  name: Chembl Context
+  property_count: 178
+  slug: chembl-context
 layout: provider
 modified: '2026-06-13'
 name: ChEMBL
 nav: Providers
 network: true
-overview: 'ChEMBL publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Assays API, Drugs API, and 10 more. Tagged areas include Drug Discovery, Bioactivity, Molecules, Cheminformatics, and Life Sciences.
+overview: 'ChEMBL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Activities API, Assays API, Drugs API, and 10 more. Tagged areas include Drug Discovery, Bioactivity, Molecules, Cheminformatics, and Life Sciences.
 
 
-  The ChEMBL catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ChEMBL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ChEMBL''s developer surface includes authentication, status page, and 8 more developer resources.'
+  ChEMBL''s developer surface includes authentication, status page, and 23 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
@@ -289,40 +429,65 @@ rules:
     info: 1
     warn: 4
   slug: chembl-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: ChEMBL API Rules
+  rule_count: 54
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 3
+  slug: chembl-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 12.1
+      score: 17.5
+      weight: 0.15
+    base: 35.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.23
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 42.3
+    artifact_dirs: 28
+    catalog_earned: 61.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.8
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
-    access_clarity: 15.8
-    contract_governance: 9.8
-    contract_quality: 42.9
-    developer_ergonomics: 21.4
-    discoverability: 73.2
-    operational_transparency: 0.0
-  previous_composite: 26.2
+    access_clarity: 21.3
+    contract_governance: 22.0
+    contract_quality: 61.7
+    developer_ergonomics: 20.9
+    discoverability: 76.8
+    operational_transparency: 9.5
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.3
-      total: 30
+      marker_coverage: 100.0
+      total: 13
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -331,7 +496,7 @@ score:
 screenshot: https://apis.io/screenshots/chembl/chembl-2026-06-20T174255.png
 security:
 - kind: domain-security
-  name: Chembl Domain Security
+  name: ChEMBL Domain Security
   slug: chembl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chembl

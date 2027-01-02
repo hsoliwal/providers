@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for managing projects, tasks, sections, and related resources in BasicOps.
@@ -50,6 +60,11 @@ apis:
   slug: basicops-com-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/basicops-com/capabilities/basicops-com-capability-edges.yml
+  title: BasicOps Business Capability Map
+  type: CapabilityMap
+  url: capabilities/basicops-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/basicops-com/plans/basicops-com-plans-pricing.yml
   title: ''
@@ -141,6 +156,25 @@ common:
   title: ''
   type: Website
   url: https://basicops.com/
+- group: commercial
+  href: https://artifacts.apis.io/basicops-com/terms/basicops-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basicops-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basicops-com/eligibility/basicops-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basicops-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/basicops-com/data-license/basicops-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/basicops-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/basicops/basicops-claude-agent-connect
 coverage:
   checked: '2026-11-02'
   detail: Documentation is provided as HTML pages without any machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL specifications.
@@ -187,9 +221,9 @@ overview: 'BasicOps is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The BasicOps catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BasicOps'' developer surface includes signup flow, pricing, engineering blog, API reference, documentation, and 15 more developer resources.'
+  BasicOps'' developer surface includes signup flow, pricing, engineering blog, API reference, documentation, and 20 more developer resources.'
 plans:
-- name: Basicops Com Plans Pricing
+- name: BasicOps Plans Pricing
   plan_count: 4
   slug: basicops-com-plans-pricing
 random_paper: 16
@@ -208,21 +242,40 @@ rules:
   slug: basicops-com-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 32.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.01
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 9.5
-    discoverability: 58.0
-    operational_transparency: 2.6
+    contract_quality: 30.1
+    developer_ergonomics: 15.6
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -236,16 +289,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Basicops Com Domain Security
+  name: BasicOps Domain Security
   slug: basicops-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: basicops-com

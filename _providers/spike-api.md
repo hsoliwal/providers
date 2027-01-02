@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Spike Api Agentic Access
+  name: Spike Agentic Access
   operation_count: 39
   slug: spike-api-agentic-access
   summary_line: 39 operations · 16 acting
@@ -203,7 +213,7 @@ description: Spike (Spike Technologies) provides a unified health and wearables 
 finops:
 - has_sources: true
   method: generated
-  name: Spike Api Finops
+  name: Spike Finops
   primary_unit: ''
   service_category: Health Data and Wearables API
   slug: spike-api-finops
@@ -214,7 +224,7 @@ modified: '2026-07-03'
 name: Spike
 nav: Providers
 network: true
-overview: 'Spike publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Lab Reports API, Nutrition AI API, and 9 more. Tagged areas include Health Data, Wearables, Fitness, Digital Health, and Data Aggregation.
+overview: 'Spike publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Lab Reports API, Nutrition AI API, and 9 more. Tagged areas include Health Data, Wearables, Fitness, Digital Health, and Data Aggregation.
 
 
   The Spike catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -222,13 +232,13 @@ overview: 'Spike publishes 12 API contracts indexed on the [APIs.io](https://api
 
   Spike''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Spike Api Plans Pricing
+- name: Spike Plans Pricing
   plan_count: 4
   slug: spike-api-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Spike Api Rate Limits
+  name: Spike Rate Limits
   slug: spike-api-rate-limits
 rules:
 - authorship: generated
@@ -245,7 +255,24 @@ rules:
   slug: spike-api-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.96
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -253,15 +280,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.2
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.3
+    contract_quality: 57.9
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +301,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -284,11 +311,11 @@ score:
 screenshot: https://apis.io/screenshots/spike-api/spike-api-2026-09-02T160432.png
 security:
 - kind: authentication
-  name: Spike Api Authentication
+  name: Spike Authentication
   slug: spike-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Spike Api Domain Security
+  name: Spike Domain Security
   slug: spike-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: spike-api

@@ -15,30 +15,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.signal-ai.com
@@ -73,6 +83,7 @@ apis:
   slug: signal-ai-events-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from Signal AI — 1 operation(s) for openapi.json.
   name: Signal AI Openapi.json API
   slug: signal-ai-openapi-json-api
@@ -134,7 +145,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/signal-ai/capabilities/signal-ai-capability-edges.yml
-  title: ''
+  title: Signal AI Business Capability Map
   type: CapabilityMap
   url: capabilities/signal-ai-capability-edges.yml
 - group: company
@@ -289,7 +300,7 @@ description: Signal AI (Signal Media Ltd) is an AI-powered reputation and risk i
 finops:
 - has_sources: true
   method: derived
-  name: Signal Ai Finops
+  name: Signal AI Finops
   primary_unit: ''
   service_category: ''
   slug: signal-ai-finops
@@ -304,7 +315,7 @@ modified: '2026-09-16'
 name: Signal AI
 nav: Providers
 network: true
-overview: 'Signal AI publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affinity API, Categories API, Content Metrics API, and 8 more. Tagged areas include Company, Media Intelligence, Reputation Management, Risk Intelligence, and News.
+overview: 'Signal AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Affinity API, Categories API, Content Metrics API, and 8 more. Tagged areas include Company, Media Intelligence, Reputation Management, Risk Intelligence, and News.
 
 
   The Signal AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -312,13 +323,13 @@ overview: 'Signal AI publishes 11 API contracts indexed on the [APIs.io](https:/
 
   Signal AI''s developer surface includes authentication, documentation, engineering blog, support, changelog, API reference, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Signal Ai Plans Pricing
+- name: Signal AI Plans Pricing
   plan_count: 0
   slug: signal-ai-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 8
-  name: Signal Ai Rate Limits
+  name: Signal AI Rate Limits
   slug: signal-ai-rate-limits
 rules:
 - authorship: generated
@@ -334,29 +345,46 @@ rules:
     warn: 5
   slug: signal-ai-rules
 scopes:
-- name: Signal Ai Scopes
+- name: Signal AI Scopes
   scope_count: 7
   slug: signal-ai-scopes
   summary_line: 7 scopes · clientCredentials
 score:
   band: developing
-  composite: 52.0
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.78
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.7
+  delta: 0.8
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 48.2
-    developer_ergonomics: 58.9
+    contract_quality: 59.5
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 42.3
+    operational_transparency: 69.0
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     contracts:
@@ -371,21 +399,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/signal-ai/signal-ai-2026-08-17T081853.png
 security:
 - kind: authentication
-  name: Signal Ai Authentication
+  name: Signal AI Authentication
   slug: signal-ai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Signal Ai Domain Security
+  name: Signal AI Domain Security
   slug: signal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

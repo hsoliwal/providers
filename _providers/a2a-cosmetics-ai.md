@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: A2A Cosmetics Ai Agentic Access
+  name: A2A Cosmetics Agentic Access
   operation_count: 6
   slug: a2a-cosmetics-ai-agentic-access
   summary_line: 6 operations · 1 acting
@@ -177,6 +187,30 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://a2a-cosmetics.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/a2a-cosmetics-ai/terms/a2a-cosmetics-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a2a-cosmetics-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a2a-cosmetics-ai/privacy/a2a-cosmetics-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a2a-cosmetics-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a2a-cosmetics-ai/eligibility/a2a-cosmetics-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a2a-cosmetics-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a2a-cosmetics-ai/ai-preferences/a2a-cosmetics-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a2a-cosmetics-ai-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://a2a-cosmetics.ai/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: A2A Cosmetics is the agentic commerce hub for cosmetics, offering AI-driven services across skin care, fragrance, sun care and dermocosmetics in 18 markets. The platform provides an Agent-to-Agent (A2A) surface powered by the Model Context Protocol (MCP), enabling brands, manufacturers, retailers and distributors to connect via secure, automated APIs.
 image: https://a2a-cosmetics.ai/icon-512.png
@@ -195,8 +229,8 @@ overview: 'A2A Cosmetics is listed with 1 API on the [APIs.io](https://apis.io/)
   The A2A Cosmetics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2A Cosmetics'' developer surface includes authentication, documentation, support, getting-started guide, and 22 more developer resources.'
-random_paper: 18
+  A2A Cosmetics'' developer surface includes authentication, documentation, support, getting-started guide, and 27 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -211,29 +245,46 @@ rules:
     warn: 1
   slug: a2a-cosmetics-ai-rules
 scopes:
-- name: A2A Cosmetics Ai Scopes
+- name: A2A Cosmetics Scopes
   scope_count: 2
   slug: a2a-cosmetics-ai-scopes
   summary_line: 2 scopes
 score:
-  band: emerging
-  composite: 24.1
+  band: thin
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 15.1
+      score: 37.4
+      weight: 0.15
+    base: 31.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.28
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 32.1
+    developer_ergonomics: 52.8
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -244,25 +295,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/a2a-cosmetics-ai/a2a-cosmetics-ai-2026-12-08T090741.png
 security:
 - kind: authentication
-  name: A2A Cosmetics Ai Authentication
+  name: A2A Cosmetics Authentication
   slug: a2a-cosmetics-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: A2A Cosmetics Ai Domain Security
+  name: A2A Cosmetics Domain Security
   slug: a2a-cosmetics-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: A2A Cosmetics Ai Vulnerability Disclosure
+  name: A2A Cosmetics Vulnerability Disclosure
   slug: a2a-cosmetics-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: a2a-cosmetics-ai

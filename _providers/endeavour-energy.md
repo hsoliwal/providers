@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,13 +62,64 @@ api_count: 2
 apis:
 - baseURL: https://data.endeavourenergy.com.au/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 0
   description: API to enumerate datasets
   name: Endeavour Energy Catalog API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List datasets in the data catalog
+    question: Which datasets are available in the data catalog?
+  - id: listExportFormats
+    intent: List export formats for the catalog
+    question: What export formats can I download catalog data in?
+  - id: exportDatasets
+    intent: Export the catalog to a format
+    question: How do I export the entire catalog as CSV or JSON?
+  - id: exportCatalogCSV
+    intent: Export the catalog as CSV
+    question: Can I export the catalog as a CSV file?
+  - id: exportCatalogDCAT
+    intent: Export the catalog as DCAT RDF/XML
+    question: How do I export the catalog as DCAT RDF/XML?
+  - id: getDatasetsFacets
+    intent: List facet values for catalog datasets
+    question: What values can I refine or exclude when browsing catalog datasets?
+  - id: getDataset
+    intent: Get information about one catalog dataset
+    question: What endpoints and metadata does a specific dataset have?
+  phrasing_ops: 7
   slug: endeavour-energy-catalog-api
 - baseURL: https://data.endeavourenergy.com.au/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 2
   description: API to work on records
   name: Endeavour Energy Dataset API
+  phrasing_intents:
+  - id: getRecords
+    intent: Query records in a dataset
+    question: How do I pull rows from an Opendatasoft dataset that match a filter?
+  - id: listDatasetExportFormats
+    intent: List export formats for a dataset
+    question: Which file formats can I export a dataset to?
+  - id: exportRecords
+    intent: Export a dataset in any format
+    question: How do I export a whole dataset to a file?
+  - id: exportRecordsCSV
+    intent: Export a dataset as CSV
+    question: How do I download a dataset as a CSV file?
+  - id: exportRecordsParquet
+    intent: Export a dataset as Parquet
+    question: How do I export a dataset to Parquet format?
+  - id: exportRecordsGPX
+    intent: Export a dataset as GPX
+    question: How do I export a dataset of points as GPX for GPS devices?
+  - id: getRecordsFacets
+    intent: List facet values for a dataset
+    question: Which values can I filter a dataset's records by?
+  - id: getDatasetAttachments
+    intent: List a dataset's attachments
+    question: What attachments are available for a dataset?
+  phrasing_ops: 9
   slug: endeavour-energy-dataset-api
 artifact_total: 24
 collections:
@@ -106,7 +167,7 @@ common:
   url: vendors/endeavour-energy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/endeavour-energy/capabilities/endeavour-energy-capability-edges.yml
-  title: ''
+  title: Endeavour Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/endeavour-energy-capability-edges.yml
 - group: agent
@@ -284,6 +345,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/endeavour-energy/privacy/endeavour-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/endeavour-energy-privacy-policy.yml
 created: '2026-07-27'
 description: 'Endeavour Energy is the regulated electricity distribution network service provider (DNSP) for Greater Western Sydney, the Blue Mountains, the Illawarra, the Southern Highlands, the South Coast and Central West of New South Wales, Australia, delivering power to around 2.8 million people over the poles-and-wires network it owns and operates. It sits between transmission and retail in the value chain - it moves electricity and hosts the meters, but it does not sell energy to consumers, so it holds no retail billing relationship. Its API posture is a sharp split. On the market and network side it is genuinely open: a live Opendatasoft portal at data.endeavourenergy.com.au serves eight network datasets (poles, conductors, distribution districts, other network assets, distribution substation available capacity, and live planned/unplanned/single-premise outages) through a documented, anonymous, no-key REST Explore API with a downloadable OpenAPI 3.0.3 contract, most of it under the
   Open Database Licence. On the consumer side it is closed and, more importantly, unobligated: Australia''s Consumer Data Right was extended to energy, but the designation put the data-holder obligation on electricity retailers as primary holders and AEMO as the secondary holder and gateway, not on distributors. Endeavour Energy appears nowhere in the 84 brands of the CDR energy data holder register, publishes no CDR base URI, and makes no reference to the Consumer Data Right anywhere on its corporate site. It does operate a CSIP-AUS (Common Smart Inverter Profile - Australia) utility server for NSW flexible exports and the emergency backstop mechanism, but that machine interface is device-facing and entirely undocumented publicly. The open data portal itself is not linked from the corporate website.'
@@ -326,12 +392,12 @@ overview: 'Endeavour Energy publishes 2 API contracts indexed on the [APIs.io](h
   The Endeavour Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Endeavour Energy''s developer surface includes authentication, developer portal, documentation, YouTube channel, API reference, getting-started guide, support, and 40 more developer resources.'
+  Endeavour Energy''s developer surface includes authentication, developer portal, documentation, YouTube channel, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Endeavour Energy Plans Pricing
   plan_count: 0
   slug: endeavour-energy-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Endeavour Energy Rate Limits
@@ -356,22 +422,33 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 56.3
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.78
+      facet: regulatory
+      mean: 13.2
+      score: 31.7
+      weight: 0.15
+    base: 54.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.89
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 40
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -1.6
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 66.1
+    contract_quality: 78.5
+    developer_ergonomics: 64.5
     discoverability: 83.9
-    operational_transparency: 50.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -379,7 +456,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 54.9
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,9 +472,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

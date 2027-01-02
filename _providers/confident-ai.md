@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: DeepEval is an open-source Python framework for evaluating LLM applications as unit tests. It ships with research-backed metrics including GEval, AnswerRelevancyMetric, FaithfulnessMetric, TaskComplet
@@ -79,7 +89,7 @@ common:
   type: ContributionGuide
   url: https://github.com/confident-ai/deepeval/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/confident-ai/deepeval/blob/main/LICENSE
 - group: auth
@@ -139,6 +149,27 @@ common:
   title: ''
   type: Compliance
   url: https://www.confident-ai.com/security
+- group: other
+  href: https://artifacts.apis.io/confident-ai/compliance/confident-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/confident-ai-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/confident-ai/eval-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/confident-ai/confident-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.confident-ai.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://confident-ai.com/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Confident AI is the company behind DeepEval, the widely adopted open-source LLM evaluation framework, and the Confident AI cloud platform that layers observability, dataset management, regression testing, and red teaming on top of the local framework. DeepEval treats LLM evaluation as unit testing with research-backed metrics such as GEval, AnswerRelevancy, and Faithfulness, while DeepTeam provides an open-source red teaming framework. The hosted platform is SOC 2 Type II, HIPAA, and GDPR compliant with self-hosting available for regulated customers.
 features:
@@ -165,7 +196,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Confident Ai Finops
+  name: Confident AI Finops
   primary_unit: ''
   service_category: API
   slug: confident-ai-finops
@@ -206,38 +237,54 @@ network: true
 overview: 'Confident AI is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include LLM Evaluation, Open Source, Observability, Red Teaming, and Guardrails.
 
 
-  Confident AI''s developer surface includes documentation, engineering blog, pricing, and 18 more developer resources.'
+  Confident AI''s developer surface includes documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Confident Ai Plans Pricing
+- name: Confident AI Plans Pricing
   plan_count: 1
   slug: confident-ai-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Confident Ai Rate Limits
+  name: Confident AI Rate Limits
   slug: confident-ai-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.77
+      facet: regulatory
+      mean: 15.1
+      score: 3.3
+      weight: 0.15
+    - against: base
+      contribution: 4.19
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 23.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.52
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 65.0
-    operational_transparency: 23.7
+    developer_ergonomics: 36.5
+    discoverability: 71.7
+    operational_transparency: 23.8
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 21.9
+    score: 65.0
+  previous_composite: 25.0
   provenance:
     mcp: first-party
   regulatory:
@@ -245,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -256,7 +303,7 @@ score:
 screenshot: https://apis.io/screenshots/confident-ai/confident-ai-2026-06-20T174857.png
 security:
 - kind: domain-security
-  name: Confident Ai Domain Security
+  name: Confident AI Domain Security
   slug: confident-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: confident-ai

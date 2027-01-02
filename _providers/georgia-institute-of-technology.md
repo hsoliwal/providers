@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Georgia Institute Of Technology Agentic Access
-  operation_count: 14
+  name: Georgia Institute of Technology Agentic Access
+  operation_count: 19
   slug: georgia-institute-of-technology-agentic-access
-  summary_line: 14 operations · 6 acting
+  summary_line: 19 operations · 6 acting
 api_count: 3
 apis:
 - description: 'Public OAI-PMH 2.0 metadata harvesting interface for the Georgia Tech Digital Repository, the institutional repository for theses, dissertations, publications, and other scholarly output. Re-verified '
@@ -102,6 +112,7 @@ apis:
   slug: georgia-institute-of-technology-add-user-by-username-api
 - baseURL: https://repository.gatech.edu/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: The ContactForms API from Georgia Institute of Technology — 1 operation(s) for contactforms.
   name: Georgia Institute of Technology Contact Forms API
   slug: georgia-institute-of-technology-contactforms-api
@@ -137,6 +148,7 @@ apis:
   slug: georgia-institute-of-technology-gettrainingreport-api
 - baseURL: https://repository.gatech.edu/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: The GetUserNameAndEmailByBuzzCardNumber API from Georgia Institute of Technology — 1 operation(s) for getusernameandemailbybuzzcardnumber.
   name: Georgia Institute of Technology Get User Name And Email By Buzz Card Number API
   slug: georgia-institute-of-technology-getusernameandemailbybuzzcardnumber-api
@@ -147,6 +159,7 @@ apis:
   slug: georgia-institute-of-technology-toolcheckloggedin-api
 - baseURL: https://repository.gatech.edu/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: The TrainingInfo API from Georgia Institute of Technology — 1 operation(s) for traininginfo.
   name: Georgia Institute of Technology Training Info API
   slug: georgia-institute-of-technology-traininginfo-api
@@ -162,6 +175,7 @@ apis:
   slug: georgia-institute-of-technology-user-info-api
 - baseURL: https://repository.gatech.edu/server/oai/request
   baseurl_source: declared
+  conformant_ops: 1
   description: The WhoLoggedIn API from Georgia Institute of Technology — 1 operation(s) for whologgedin.
   name: Georgia Institute of Technology Who Logged In API
   slug: georgia-institute-of-technology-whologgedin-api
@@ -177,7 +191,7 @@ common:
   url: https://news.research.gatech.edu/rss.xml
 - group: other
   href: https://artifacts.apis.io/georgia-institute-of-technology/capabilities/georgia-institute-of-technology-capability-edges.yml
-  title: ''
+  title: Georgia Institute of Technology Business Capability Map
   type: CapabilityMap
   url: capabilities/georgia-institute-of-technology-capability-edges.yml
 - group: company
@@ -296,20 +310,35 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/georgia-institute-of-technology/terms/georgia-institute-of-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/georgia-institute-of-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/georgia-institute-of-technology/privacy/georgia-institute-of-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/georgia-institute-of-technology-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/georgia-institute-of-technology/ai-preferences/georgia-institute-of-technology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/georgia-institute-of-technology-ai-preferences.yml
 created: '2026-06-03'
 description: 'Georgia Institute of Technology (Georgia Tech) is a public technological research university in Atlanta, Georgia, United States. Its programmable footprint is real but small, decentralized, and operated by individual units rather than by any central API program: there is no developer portal, no self-service key issuance, and no published OpenAPI anywhere on a gatech.edu host that Georgia Tech itself indexes. What does exist, and what was verified live on 2026-09-01, is four institution-operated machine surfaces — an OAI-PMH 2.0 provider and a DSpace 7.6 REST API on repository.gatech.edu (the Georgia Tech Digital Repository), a Shibboleth SAML 2.0 identity provider registered in InCommon and scoped gatech.edu, and a CourseLeaf course-data endpoint on catalog.gatech.edu — plus two contracts Georgia Tech units publish as documents: the SUMS (Shared User Management System) Swagger on sums.gatech.edu and the RNOC GT Places API Swagger on rnoc.gatech.edu. Georgia Tech is a DataCite
   direct member (symbol GT, prefix 10.35090) and is registered in ROR as 01zkghx44. Two things the profile has to say plainly: GT Places is documented as "open to all" but its declared host now answers with a Microsoft Entra ID sign-in redirect, and the enterprise integration API BuzzAPI (api.gatech.edu) lost its public documentation when webmasters.gatech.edu was rebuilt in 2026, so it is a credentialed surface with nothing public left to read.'
 examples:
 - key_count: 2
-  name: Georgia Institute Of Technology Getusernameandemailbybuzzcardnumber Example
+  name: Georgia Institute of Technology Getusernameandemailbybuzzcardnumber Example
   slug: georgia-institute-of-technology-GetUserNameAndEmailByBuzzCardNumber-example
 - key_count: 2
-  name: Georgia Institute Of Technology Whologgedin Example
+  name: Georgia Institute of Technology Whologgedin Example
   slug: georgia-institute-of-technology-WhoLoggedIn-example
 finops:
 - has_sources: true
   method: generated
-  name: Georgia Institute Of Technology Finops
+  name: Georgia Institute of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: georgia-institute-of-technology-finops
@@ -326,10 +355,10 @@ json_schemas:
   property_count: 5
   slug: georgia-institute-of-technology-whologgedin
 json_structures:
-- name: Georgia Institute Of Technology Tool Structure
+- name: Georgia Institute of Technology Tool Structure
   property_count: 18
   slug: georgia-institute-of-technology-tool-structure
-- name: Georgia Institute Of Technology Whologgedin Structure
+- name: Georgia Institute of Technology Whologgedin Structure
   property_count: 5
   slug: georgia-institute-of-technology-whologgedin-structure
 jsonld:
@@ -342,21 +371,21 @@ modified: '2026-10-06'
 name: Georgia Institute of Technology
 nav: Providers
 network: true
-overview: 'Georgia Institute of Technology publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Buildings ID API, Categories API, and 23 more. Tagged areas include University, Higher Education, Education, United States, and Institute of Technology.
+overview: 'Georgia Institute of Technology publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Buildings API, Buildings ID API, Categories API, and 23 more. Tagged areas include University, Higher Education, Education, United States, and Institute of Technology.
 
 
   The Georgia Institute of Technology catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Georgia Institute of Technology''s developer surface includes GitHub presence, authentication, status page, support, engineering blog, and 24 more developer resources.'
+  Georgia Institute of Technology''s developer surface includes GitHub presence, authentication, status page, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Georgia Institute Of Technology Plans Pricing
+- name: Georgia Institute of Technology Plans Pricing
   plan_count: 2
   slug: georgia-institute-of-technology-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Georgia Institute Of Technology Rate Limits
+  name: Georgia Institute of Technology Rate Limits
   slug: georgia-institute-of-technology-rate-limits
 rules:
 - authorship: generated
@@ -382,23 +411,40 @@ rules:
     warn: 4
   slug: georgia-institute-of-technology-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 18.4
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 28.0
-    contract_quality: 51.7
-    developer_ergonomics: 38.1
+    contract_quality: 58.0
+    developer_ergonomics: 37.2
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -406,7 +452,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.7
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -420,9 +466,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -430,13 +476,13 @@ score:
 screenshot: https://apis.io/screenshots/georgia-institute-of-technology/georgia-institute-of-technology-2026-06-20T181758.png
 security:
 - kind: authentication
-  name: Georgia Institute Of Technology Authentication
+  name: Georgia Institute of Technology Authentication
   slug: georgia-institute-of-technology-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Georgia Institute Of Technology Domain Security
+  name: Georgia Institute of Technology Domain Security
   slug: georgia-institute-of-technology-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: georgia-institute-of-technology
 tags:
 - University

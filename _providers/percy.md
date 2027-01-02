@@ -11,36 +11,47 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -70,7 +81,7 @@ apis:
   description: Branchline sync and merge of approved snapshots across branch lines.
   name: Percy Visual Git API
   slug: percy-visual-git-api
-artifact_total: 15
+artifact_total: 16
 collections:
 - collection_type: open
   name: Percy REST Builds API
@@ -88,9 +99,14 @@ collections:
   name: Percy REST API
   slug: open-percy
 common:
+- group: auth
+  href: https://artifacts.apis.io/percy/security/percy-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/percy-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/percy/capabilities/percy-capability-edges.yml
-  title: ''
+  title: Percy Business Capability Map
   type: CapabilityMap
   url: capabilities/percy-capability-edges.yml
 - group: agent
@@ -138,6 +154,10 @@ common:
   title: ''
   type: Blog
   url: https://percy.io/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/percy/percy-visual-testing-agent
 created: '2026-07-11'
 description: Percy is an all-in-one visual testing and review platform, now part of BrowserStack. Test frameworks and CI upload DOM snapshots via the Percy CLI/SDK; Percy renders them across browsers and widths, diffs each against an approved baseline, and surfaces pixel-level visual changes for review and approval. On top of that workflow Percy exposes a documented REST API under https://percy.io/api/v1 for reading and managing Projects, Builds, and Snapshots, plus Visual Git (branchline) sync and merge operations. The snapshot capture/upload path itself is driven by the open-source Percy CLI and SDKs rather than a public REST upload endpoint.
 finops:
@@ -154,18 +174,18 @@ modified: '2026-07-11'
 name: Percy
 nav: Providers
 network: true
-overview: 'Percy publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Projects API, Snapshots API, and 1 more. Tagged areas include Visual Testing, Visual Regression, Screenshots, QA, and Testing.
+overview: 'Percy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Builds API, Projects API, Snapshots API, and 1 more. Tagged areas include Visual Testing, Visual Regression, Screenshots, QA, and Testing.
 
 
   The Percy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Percy''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Percy''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Percy Plans Pricing
   plan_count: 3
   slug: percy-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Percy Rate Limits
@@ -185,23 +205,40 @@ rules:
   slug: percy-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.5
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.1
-    developer_ergonomics: 32.1
+    contract_quality: 58.1
+    developer_ergonomics: 37.7
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 28.3
+    operational_transparency: 11.9
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -227,6 +264,10 @@ security:
   name: Percy Authentication
   slug: percy-authentication
   summary_line: apiKey/http · 2 schemes
+- kind: domain-security
+  name: Percy Domain Security
+  slug: percy-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: percy
 tags:
 - Visual Testing

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'Enigma''s primary programmatic surface: a Relay-style GraphQL API over the business knowledge graph. Query Brand, LegalEntity, OperatingLocation, Address, Person, and Industry entities via connection-b'
@@ -223,6 +233,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/enigma-analytics/terms/enigma-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enigma-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/privacy/enigma-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enigma-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/compliance/enigma-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/enigma-analytics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/eligibility/enigma-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enigma-analytics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/enigma-analytics/ai-preferences/enigma-analytics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/enigma-analytics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/enigma-analytics/data-license/enigma-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enigma-analytics-data-license.yml
 created: '2026-07-17'
 description: Enigma Analytics (Enigma Technologies) operates a knowledge graph of every U.S. business — 100M+ business registrations and 2B+ relationships spanning brands, legal entities, operating locations, addresses, and the people behind them, enriched with 750M+ anonymized cards and 30B+ annual card transactions. Enigma exposes this business identity infrastructure through three developer surfaces — a Relay-style GraphQL API, a KYB REST API, and a sanctions Screen API — plus a hosted Console and an OAuth 2.1 remote MCP server, powering Know Your Business (KYB) onboarding, sanctions and watchlist screening, negative-news and government-archive checks, TIN and SSN verification, card-transaction analytics, and payment underwriting and go-to-market signals for banks, fintechs, and payments platforms. Pricing is published and self-serve, metered in credits at one cent each.
 finops:
@@ -246,7 +286,7 @@ network: true
 overview: 'Enigma Analytics is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Data, KYB, Identity Verification, and Compliance.
 
 
-  Enigma Analytics'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 30 more developer resources.'
+  Enigma Analytics'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
 plans:
 - name: Enigma Analytics Plans Pricing
   plan_count: 4
@@ -254,7 +294,7 @@ plans:
 - name: Enigma Analytics Price Estimates
   plan_count: 0
   slug: enigma-analytics-price-estimates
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 12
   name: Enigma Analytics Rate Limits
@@ -265,24 +305,35 @@ scopes:
   slug: enigma-analytics-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    base: 50.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.62
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.8
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 53.5
+    operational_transparency: 57.1
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -292,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

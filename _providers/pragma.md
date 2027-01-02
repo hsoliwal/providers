@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public external REST API for FirstLook, Pragma's playtest and community platform. Uses scoped API tokens to query players, look up or find-or-create a player, record analytics events (sessions, counte
@@ -155,6 +165,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/pragma-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/pragma/terms/pragma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pragma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pragma/privacy/pragma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pragma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pragma/eligibility/pragma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pragma-eligibility.yml
 created: '2026-07-17'
 description: Pragma is a backend infrastructure company for game developers, used by more than half of top PC and console studios (including studios such as Bungie, EA, and Remedy) to launch and operate live games. The Pragma Platform provides a game backend engine (game loops, player data, live operations, telemetry, and admin dashboards), plus social and commerce services (cross-platform authentication with Steam, Discord, Twitch, PlayStation, Xbox and more, virtual currency, entitlements, and order management). Pragma Connect packages these as a suite of backend tools for Unreal and Unity. Pragma also operates FirstLook, a playtest and community-management platform that runs onboarding, key management, surveys, rewards, creator programs, and player analytics — and exposes a public external REST API (scoped API tokens), Unity/Unreal SDKs, and a hosted MCP server for AI assistants. Added to the API Evangelist network from VC-portfolio signal (Greylock, Insight Partners) and enriched from
   Pragma's public developer surface.
@@ -171,8 +196,8 @@ network: true
 overview: 'Pragma is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Gaming, Game Backend, and Live Operations.
 
 
-  Pragma''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 17 more developer resources.'
-random_paper: 8
+  Pragma''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
+random_paper: 32
 scopes:
 - name: Pragma Scopes
   scope_count: 5
@@ -180,23 +205,34 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 34.1
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.61
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 34.1
+    operational_transparency: 11.9
+  previous_composite: 33.5
   provenance:
     conformance: derived
     mcp: first-party
@@ -205,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

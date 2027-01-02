@@ -18,76 +18,160 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 1
-  name: Flexyield Io Agentic Access
+  human_in_the_loop: 0
+  name: flexyield-io Agentic Access
   operation_count: 18
   slug: flexyield-io-agentic-access
-  summary_line: 18 operations · 6 acting · 1 human-in-the-loop
+  summary_line: 18 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Agents API from flexyield-io — 1 operation(s) for agents.
   name: flexyield-io Agents API
+  phrasing_intents:
+  - id: postAgentsAdopt
+    intent: Adopt a door key by its claim code
+    question: How does a signed-in owner claim a door key with its claim code?
+  phrasing_ops: 1
   slug: flexyield-io-agents-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Data API from flexyield-io — 2 operation(s) for data.
   name: flexyield-io Data API
+  phrasing_intents:
+  - id: getDataByChainBalancesByAddress
+    intent: Get native and token balances
+    question: How much native and token balance does an address have on a chain?
+  - id: getDataByChainHistoryByAddress
+    intent: Get transfer history
+    question: Where has an address moved funds on a chain?
+  phrasing_ops: 2
   slug: flexyield-io-data-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Keys API from flexyield-io — 3 operation(s) for keys.
   name: flexyield-io Keys API
+  phrasing_intents:
+  - id: postKeys
+    intent: Get a public capability key
+    question: How do I get a public capability key without an account?
+  - id: postKeysBindStart
+    intent: Start binding a key to a wallet
+    question: How do I start claiming a capability key with my wallet?
+  - id: postKeysBind
+    intent: Bind a key to a wallet
+    question: How do I claim a capability key I started binding?
+  phrasing_ops: 3
   slug: flexyield-io-keys-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Rpc API from flexyield-io — 1 operation(s) for rpc.
   name: flexyield-io Rpc API
+  phrasing_intents:
+  - id: postRpcByChain
+    intent: Send a JSON-RPC request to a chain
+    question: How do I call a JSON-RPC method on Ethereum or Solana?
+  phrasing_ops: 1
   slug: flexyield-io-rpc-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Statements API from flexyield-io — 2 operation(s) for statements.
   name: flexyield-io Statements API
+  phrasing_intents:
+  - id: getApiStatements
+    intent: List billing periods for my key
+    question: Which billing periods have I been charged for?
+  - id: getApiStatementsByPeriod
+    intent: Get a billing period's usage
+    question: How much did my agent key use in a given period?
+  phrasing_ops: 2
   slug: flexyield-io-statements-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
   description: The Toolbox API from flexyield-io — 7 operation(s) for toolbox.
   name: flexyield-io Toolbox API
+  phrasing_intents:
+  - id: getToolboxGasByChain
+    intent: Get EIP-1559 gas recommendations
+    question: What slow, standard and fast gas fees does EIP-1559 recommend on a chain?
+  - id: getToolboxTxByChainByHash
+    intent: Check a transaction's status
+    question: Has my transaction been mined yet?
+  - id: getToolboxEnsResolveByName
+    intent: Resolve an ENS name to an address
+    question: What address does an ENS name point to?
+  - id: getToolboxEnsReverseByAddress
+    intent: Look up the ENS name for an address
+    question: Which ENS name owns this address?
+  - id: getToolboxPrices
+    intent: Get token prices
+    question: What is the price of a token in USD?
+  - id: getToolboxAbiByChainByAddress
+    intent: Get a contract's verified ABI
+    question: What ABI does a verified contract on a chain have?
+  - id: postToolboxDecodeByChainByAddress
+    intent: Decode calldata against a contract's ABI
+    question: Can I decode transaction calldata against a contract's ABI?
+  phrasing_ops: 7
   slug: flexyield-io-toolbox-api
 - baseURL: https://flexyield.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The X402 API from flexyield-io — 2 operation(s) for x402.
   name: flexyield-io X402 API
+  phrasing_intents:
+  - id: getX402
+    intent: Pay per request on Base with USDC
+    question: How do I pay for a single request on Base using USDC?
+  - id: getX402ReceiptsByTxHash
+    intent: Get a per-settlement receipt
+    question: Where is the receipt for a Base settlement transaction?
+  phrasing_ops: 2
   slug: flexyield-io-x402-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/flexyield-io/capabilities/flexyield-io-capability-edges.yml
+  title: flexyield-io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/flexyield-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/flexyield-io/agentic-access/flexyield-io-agentic-access.yml
   title: ''
@@ -244,8 +328,40 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/1909-Works/flexyield-io
+- group: commercial
+  href: https://artifacts.apis.io/flexyield-io/terms/flexyield-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flexyield-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flexyield-io/privacy/flexyield-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flexyield-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flexyield-io/eligibility/flexyield-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flexyield-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flexyield-io/ai-preferences/flexyield-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flexyield-io-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://flexyield.io/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: FlexYield provides a unified API gateway that aggregates JSON-RPC traffic across multiple blockchain providers, offering automatic failover, a single billing meter, and support for several major chains including Ethereum, Base, Arbitrum, Optimism, Polygon, and Solana. Users can start for free without a wallet or crypto, access a toolbox of utilities, and view real-time uptime and performance metrics. The platform aims to simplify blockchain integration by consolidating endpoints, reducing complexity, and delivering transparent pricing.
+finops:
+- has_sources: true
+  method: derived
+  name: flexyield-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: flexyield-io-finops
+  template: false
 image: https://flexyield.io/og.png
 json_schemas:
 - name: JsonRpcRequest
@@ -268,18 +384,18 @@ modified: '2026-10-30'
 name: flexyield-io
 nav: Providers
 network: true
-overview: 'flexyield-io publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Data API, Keys API, and 4 more. Tagged areas include Blockchain, API Gateway, Unified Billing, Multi-Chain, and Free Tier.
+overview: 'flexyield-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agents API, Data API, Keys API, and 4 more. Tagged areas include Blockchain, API Gateway, Unified Billing, Multi-Chain, and Free Tier.
 
 
   The flexyield-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  flexyield-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 27 more developer resources.'
+  flexyield-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 33 more developer resources.'
 plans:
-- name: Flexyield Io Plans Pricing
+- name: flexyield-io Plans Pricing
   plan_count: 6
   slug: flexyield-io-plans-pricing
-random_paper: 3
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -294,24 +410,47 @@ rules:
     warn: 2
   slug: flexyield-io-rules
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.51
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 68.8
+    artifact_dirs: 35
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 56.0
-    developer_ergonomics: 33.3
-    discoverability: 65.0
-    operational_transparency: 26.3
-  previous_composite: 57.5
+    contract_quality: 62.9
+    developer_ergonomics: 59.8
+    discoverability: 85.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,26 +469,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/flexyield-io/flexyield-io-2026-11-03T132142.png
 security:
 - kind: authentication
-  name: Flexyield Io Authentication
+  name: flexyield-io Authentication
   slug: flexyield-io-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Flexyield Io Domain Security
+  name: flexyield-io Domain Security
   slug: flexyield-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Flexyield Io Vulnerability Disclosure
+  name: flexyield-io Vulnerability Disclosure
   slug: flexyield-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: flexyield-io

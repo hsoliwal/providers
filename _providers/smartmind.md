@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Smartmind Agentic Access
+  name: SmartMind Agentic Access
   operation_count: 34
   slug: smartmind-agentic-access
   summary_line: 34 operations · 18 acting
@@ -233,6 +243,26 @@ common:
   title: ''
   type: Website
   url: https://www.smartmind-ai.io/
+- group: commercial
+  href: https://artifacts.apis.io/smartmind/terms/smartmind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smartmind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smartmind/privacy/smartmind-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smartmind-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/smartmind/ai-preferences/smartmind-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smartmind-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smartmind/data-license/smartmind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smartmind-data-license.yml
 created: '2026-07-17'
 description: SmartMind AI Inc. is a South Korean AI company (Techstars 2020, Seoul) building ontology-based enterprise AI. Its current products are Qurify — a natural-language data analysis platform that answers questions without SQL by combining structured databases and unstructured documents through a TAG+RAG hybrid architecture and a 2-tier ontology — and AI-Minwon, a government/public-administration application built on Qurify. SmartMind's earlier product, ThanoSQL, is an analytical relational database with a built-in LLM/DL/ML query layer, exposed through a REST API (OpenAPI 3.0.2, 34 operations across query, table, schema, view, template, file-manager, health, and metric resources) and an official Python SDK (pypi:thanosql). This profile captures the still-published ThanoSQL developer surface; the hosted ThanoSQL documentation has been decommissioned.
 image: https://avatars.githubusercontent.com/u/103923556?v=4
@@ -241,13 +271,13 @@ modified: '2026-10-06'
 name: SmartMind
 nav: Providers
 network: true
-overview: 'SmartMind publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including File API, Health API, Metric API, and 5 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Database, and Analytics.
+overview: 'SmartMind publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including File API, Health API, Metric API, and 5 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Database, and Analytics.
 
 
   The SmartMind catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SmartMind''s developer surface includes engineering blog, authentication, documentation, API reference, support, and 21 more developer resources.'
+  SmartMind''s developer surface includes engineering blog, authentication, documentation, API reference, support, and 25 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -263,29 +293,46 @@ rules:
     warn: 4
   slug: smartmind-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 12.1
+      score: 15.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 39.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 45.4
-    developer_ergonomics: 48.2
+    contract_quality: 49.5
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - south-korea
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 38.7
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,9 +348,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +358,11 @@ score:
 screenshot: https://apis.io/screenshots/smartmind/smartmind-2026-09-02T155926.png
 security:
 - kind: authentication
-  name: Smartmind Authentication
+  name: SmartMind Authentication
   slug: smartmind-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Smartmind Domain Security
+  name: SmartMind Domain Security
   slug: smartmind-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

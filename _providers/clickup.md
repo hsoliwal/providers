@@ -22,37 +22,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 146
+- acting_count: 147
   human_in_the_loop: 2
   name: Clickup Agentic Access
-  operation_count: 248
+  operation_count: 251
   slug: clickup-agentic-access
-  summary_line: 248 operations · 146 acting · 2 human-in-the-loop
+  summary_line: 251 operations · 147 acting · 2 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://api.clickup.com
@@ -856,7 +866,7 @@ common:
   url: finops/clickup-finops.yml
 - group: other
   href: https://artifacts.apis.io/clickup/capabilities/clickup-capability-edges.yml
-  title: ''
+  title: Clickup Business Capability Map
   type: CapabilityMap
   url: capabilities/clickup-capability-edges.yml
 - group: other
@@ -974,7 +984,7 @@ common:
   type: StatusPage
   url: https://status.clickup.com/
 - group: operate
-  title: ''
+  title: Product changelog (no API-specific changelog is published)
   type: ChangeLog
   url: https://clickup.canny.io/changelog
 - group: operate
@@ -987,7 +997,7 @@ common:
   type: Security
   url: https://clickup.com/security
 - group: auth
-  title: ''
+  title: 'Trust center: SOC 2, ISO 27001/27017/27018, PCI DSS, GDPR'
   type: Compliance
   url: https://security.clickup.com/
 - group: design
@@ -1002,7 +1012,7 @@ common:
   url: well-known/clickup-well-known.yml
 - group: other
   href: https://artifacts.apis.io/clickup/well-known/clickup-api-catalog.json
-  title: ''
+  title: RFC 9727 linkset served at developer.clickup.com
   type: APICatalog
   url: well-known/clickup-api-catalog.json
 - group: auth
@@ -1012,7 +1022,7 @@ common:
   url: well-known/clickup-security.txt
 - group: build
   href: https://artifacts.apis.io/clickup/packages/clickup-packages.yml
-  title: ''
+  title: No first-party SDK exists; community packages only
   type: Packages
   url: packages/clickup-packages.yml
 - group: agent
@@ -1037,7 +1047,7 @@ common:
   url: errors/clickup-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/clickup/errors/clickup-error-codes.yml
-  title: ''
+  title: Documented OAUTH_* error-code registry
   type: ErrorCatalog
   url: errors/clickup-error-codes.yml
 - group: design
@@ -1061,12 +1071,12 @@ common:
   type: DataModel
   url: data-model/clickup-data-model.yml
 - group: start
-  title: ''
+  title: Interactive Try It console; no sandbox or test mode is published
   type: Console
   url: https://developer.clickup.com/docs/trytheapi
 - group: start
   href: https://artifacts.apis.io/clickup/sandbox/clickup-sandbox.yml
-  title: ''
+  title: 'Sandbox posture: none published'
   type: Console
   url: sandbox/clickup-sandbox.yml
 - group: operate
@@ -1092,6 +1102,35 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/clickup-api/clickup-public-api/collection/rekuqnj/clickup-api-v2-reference
+- group: commercial
+  href: https://artifacts.apis.io/clickup/terms/clickup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickup/privacy/clickup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickup/eligibility/clickup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickup-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clickup/ai-preferences/clickup-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clickup-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickup/data-license/clickup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickup-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/clickup/clickup-plugin
 created: '2026-05-03'
 description: 'ClickUp is a work management platform — tasks, Lists, Folders, Spaces, Docs, Chat, Goals, time tracking, dashboards and automations in one Workspace. It ships a public REST API in two concurrent versions: v2 (138 operations, the broad surface) and v3 (35 operations, Chat, Docs, attachments, audit logs and ACLs), both published as first-party OpenAPI documents and advertised through an RFC 9727 api-catalog at developer.clickup.com. Authentication is a single Authorization header carrying either a personal token or an OAuth 2.0 access token authorized per Workspace; there are no OAuth scopes. Webhooks are HMAC-SHA256 signed. ClickUp also runs a remote MCP server at mcp.clickup.com with its own OAuth authorization server, PKCE and dynamic client registration, exposing 48 documented tools. Rate limits are per token and set by the Workspace plan. There is no sandbox, no idempotency mechanism and no published deprecation policy.'
 features:
@@ -1262,13 +1301,13 @@ modified: '2026-09-17'
 name: Clickup
 nav: Providers
 network: true
-overview: 'Clickup publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Comments API, Custom Fields API, and 31 more. Tagged areas include Project Management, Work Management, Productivity, Collaboration, and Task.
+overview: 'Clickup publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Authorization API, Comments API, Custom Fields API, and 31 more. Tagged areas include Project Management, Work Management, Productivity, Collaboration, and Task.
 
 
   The Clickup catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 46 more developer resources.'
+  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 52 more developer resources.'
 plans:
 - name: Clickup Plans Pricing
   plan_count: 6
@@ -1276,7 +1315,7 @@ plans:
 - name: Clickup Price Estimates
   plan_count: 0
   slug: clickup-price-estimates
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Clickup Rate Limits
@@ -1312,28 +1351,45 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 73.7
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.48
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 79.5
     catalog_earned_first_party: 24.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.1
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 63.7
-    developer_ergonomics: 68.5
+    contract_quality: 63.9
+    developer_ergonomics: 66.9
     discoverability: 80.0
-    operational_transparency: 85.5
+    operational_transparency: 79.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.5
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1349,9 +1405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

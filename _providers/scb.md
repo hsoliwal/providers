@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,10 +121,21 @@ overview: 'SCB Statistics Sweden is profiled on the [APIs.io](https://apis.io/) 
 
 
   SCB Statistics Sweden''s developer surface includes signup flow, documentation, API reference, and 8 more developer resources.'
-random_paper: 0
+random_paper: 32
 score:
-  band: minimal
-  composite: 8.9
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.51
+      facet: regulatory
+      mean: 13.3
+      score: 16.7
+      weight: 0.15
+    base: 12.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.02
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -122,14 +143,14 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.7
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 48.2
-    operational_transparency: 10.5
+    developer_ergonomics: 16.3
+    discoverability: 58.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -138,7 +159,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 11.9
+  previous_composite: 12.3
   provenance:
     mcp: unknown
   regulatory:
@@ -146,9 +167,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -157,11 +178,11 @@ score:
 screenshot: https://apis.io/screenshots/scb/scb-2026-11-03T142804.png
 security:
 - kind: domain-security
-  name: Scb Domain Security
+  name: SCB Statistics Sweden Domain Security
   slug: scb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Scb Vulnerability Disclosure
+  name: SCB Statistics Sweden Vulnerability Disclosure
   slug: scb-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: scb

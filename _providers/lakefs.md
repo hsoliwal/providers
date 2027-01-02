@@ -16,39 +16,50 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 71
+- acting_count: 81
   human_in_the_loop: 2
-  name: Lakefs Agentic Access
-  operation_count: 134
+  name: lakeFS Agentic Access
+  operation_count: 150
   slug: lakefs-agentic-access
-  summary_line: 134 operations · 71 acting · 2 human-in-the-loop
+  summary_line: 150 operations · 81 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: /api/v1
@@ -210,7 +221,7 @@ common:
   url: finops/lakefs-finops.yml
 - group: other
   href: https://artifacts.apis.io/lakefs/capabilities/lakefs-capability-edges.yml
-  title: ''
+  title: lakeFS Business Capability Map
   type: CapabilityMap
   url: capabilities/lakefs-capability-edges.yml
 - group: agent
@@ -257,7 +268,7 @@ description: Manage your data as code using Git-like operations and achieve repr
 finops:
 - has_sources: false
   method: generated
-  name: Lakefs Finops
+  name: lakeFS Finops
   primary_unit: request
   service_category: API
   slug: lakefs-finops
@@ -268,7 +279,7 @@ modified: '2026-05-19'
 name: lakeFS
 nav: Providers
 network: true
-overview: 'lakeFS publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Auth API, Branches API, and 14 more. Tagged areas include Data Version Control, Data Lake, Git-like, and Open Source.
+overview: 'lakeFS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Actions API, Auth API, Branches API, and 14 more. Tagged areas include Data Version Control, Data Lake, Git-like, and Open Source.
 
 
   The lakeFS catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -276,13 +287,13 @@ overview: 'lakeFS publishes 17 API contracts indexed on the [APIs.io](https://ap
 
   lakeFS''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Lakefs Plans Pricing
+- name: lakeFS Plans Pricing
   plan_count: 3
   slug: lakefs-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 5
-  name: Lakefs Rate Limits
+  name: lakeFS Rate Limits
   slug: lakefs-rate-limits
 rules:
 - authorship: generated
@@ -299,7 +310,24 @@ rules:
   slug: lakefs-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.07
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.5
@@ -307,15 +335,15 @@ score:
     catalog_gap: 82.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 43.7
-    developer_ergonomics: 23.8
+    contract_quality: 47.8
+    developer_ergonomics: 23.3
     discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 23.7
+    operational_transparency: 11.9
+  previous_composite: 23.6
   provenance:
     agentic_access: derived
     contracts:
@@ -328,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +366,11 @@ score:
 screenshot: https://apis.io/screenshots/lakefs/lakefs-2026-06-20T184245.png
 security:
 - kind: authentication
-  name: Lakefs Authentication
+  name: lakeFS Authentication
   slug: lakefs-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Lakefs Domain Security
+  name: lakeFS Domain Security
   slug: lakefs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lakefs

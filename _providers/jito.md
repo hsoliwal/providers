@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Jito Agentic Access
+  name: Jito Labs Agentic Access
   operation_count: 3
   slug: jito-agentic-access
   summary_line: 3 operations · 2 acting
@@ -75,6 +85,7 @@ apis:
   slug: jito-bundles-api
 - baseURL: https://mainnet.block-engine.jito.wtf/api/v1/bundles
   baseurl_source: declared
+  conformant_ops: 1
   description: Bundle tip pricing data.
   name: Jito Labs Tips API
   slug: jito-tips-api
@@ -105,6 +116,59 @@ collections:
   name: Jito Block Engine JSON-RPC Bundles Transactions API
   slug: open-jito-transactions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/rules/jito-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jito-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jito/data-model/jito-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jito-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/jito/errors/jito-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/jito-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/jito/conformance/jito-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jito-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/jito/llms/jito-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/jito-llms.txt
+- group: other
+  href: https://artifacts.apis.io/jito/hosts/jito-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jito-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/jito/vendors/jito-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jito-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.jito.wtf/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.jito.wtf/privacy-policy/
 - group: company
   title: ''
   type: Blog
@@ -124,127 +188,127 @@ common:
   type: DomainSecurity
   url: security/jito-domain-security.yml
 - group: start
-  title: ''
+  title: Jito Labs
   type: Portal
   url: https://www.jito.network
 - group: start
-  title: ''
+  title: Stake With JitoSOL
   type: Portal
   url: https://www.jito.network/stakers/
 - group: docs
-  title: ''
+  title: Jito Documentation
   type: Documentation
   url: https://docs.jito.wtf
 - group: docs
-  title: ''
+  title: Low Latency Transaction Sending
   type: Documentation
   url: https://docs.jito.wtf/lowlatencytxnsend
 - group: other
-  title: ''
+  title: Jito Docs Source
   type: Repository
   url: https://github.com/jito-labs/jito-docs
 - group: docs
-  title: ''
+  title: Jito Labs GitBook (MEV)
   type: Documentation
   url: https://jito-labs.gitbook.io/mev/
 - group: docs
-  title: ''
+  title: Jito Foundation GitBook (MEV)
   type: Documentation
   url: https://jito-foundation.gitbook.io/mev/
 - group: start
-  title: ''
+  title: Jito Explorer
   type: Console
   url: https://explorer.jito.wtf/
 - group: build
-  title: ''
+  title: Jito Labs GitHub Organization
   type: GitHubOrganization
   url: https://github.com/jito-labs
 - group: build
-  title: ''
+  title: Jito Foundation GitHub Organization
   type: GitHubOrganization
   url: https://github.com/jito-foundation
 - group: other
-  title: ''
+  title: Jito MEV Protocol Buffers
   type: Repository
   url: https://github.com/jito-labs/mev-protos
 - group: build
-  title: ''
+  title: Jito TypeScript SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-ts
 - group: build
-  title: ''
+  title: Jito Rust SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-rs
 - group: build
-  title: ''
+  title: Jito Python SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-python
 - group: build
-  title: ''
+  title: Jito JSON-RPC TypeScript SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-js-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Python SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-py-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Rust SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-rust-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Go SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-go-rpc
 - group: build
-  title: ''
+  title: Searcher Examples
   type: CodeExamples
   url: https://github.com/jito-labs/searcher-examples
 - group: build
-  title: ''
+  title: Jito MEV Bot Reference
   type: CodeExamples
   url: https://github.com/jito-labs/mev-bot
 - group: build
-  title: ''
+  title: ShredStream Proxy Client
   type: Tools
   url: https://github.com/jito-labs/shredstream-proxy
 - group: build
-  title: ''
+  title: Local Block Engine For Testing
   type: Tools
   url: https://github.com/jito-labs/block_engine_simple
 - group: other
-  title: ''
+  title: Jito-Solana Validator Client
   type: Repository
   url: https://github.com/jito-foundation/jito-solana
 - group: other
-  title: ''
+  title: Jito Relayer
   type: Repository
   url: https://github.com/jito-foundation/jito-relayer
 - group: other
-  title: ''
+  title: Jito Restaking Programs
   type: Repository
   url: https://github.com/jito-foundation/restaking
 - group: other
-  title: ''
+  title: Jito StakeNet
   type: Repository
   url: https://github.com/jito-foundation/stakenet
 - group: other
-  title: ''
+  title: Jito On-Chain Programs
   type: Repository
   url: https://github.com/jito-foundation/jito-programs
 - group: docs
-  title: ''
+  title: Jito Omnidocs
   type: Documentation
   url: https://github.com/jito-foundation/jito-omnidocs
 - group: company
-  title: ''
+  title: Jito On X
   type: Twitter
   url: https://twitter.com/jito_sol
 - group: company
-  title: ''
+  title: Jito Labs On X
   type: Twitter
   url: https://twitter.com/jito_labs
 - group: operate
-  title: ''
+  title: Jito Discord
   type: Forums
   url: https://discord.gg/jito
 - group: design
@@ -281,21 +345,25 @@ common:
   title: ''
   type: About
   url: https://gov.jito.network
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/jito-foundation/geyser-grpc-plugin
 created: '2026-05-24T00:00:00.000Z'
 description: Jito Labs is the Solana MEV infrastructure company behind Jito-Solana, the MEV-enabled validator client that runs on the majority of Solana mainnet stake, and the Jito Block Engine, an off-chain auction service that accepts bundles and transactions from searchers and forwards them to the next leader. Together with the Jito Foundation it stewards JitoSOL — Solana's largest MEV-aware liquid staking token — the StakeNet validator scoring system, the Jito Restaking and Vault programs that power Node Consensus Networks, the merkle-based token distributor used for airdrops, and the JTO governance token. Developer surfaces include a JSON-RPC API for bundle and transaction submission, a public REST tip floor and WebSocket tip stream for pricing, the ShredStream gRPC service for sub-slot Solana shreds, and the open mev-protos repository that defines the canonical Auth, Block Engine, Bundle, Packet, Relayer, Searcher, Shared, and ShredStream gRPC interfaces — with official SDKs in TypeScript,
   Python, Rust, and Go.
 examples:
 - key_count: 4
-  name: Jito Getbundlestatuses Example
+  name: Jito Labs Getbundlestatuses Example
   slug: jito-getBundleStatuses-example
 - key_count: 4
-  name: Jito Gettipaccounts Example
+  name: Jito Labs Gettipaccounts Example
   slug: jito-getTipAccounts-example
 - key_count: 4
-  name: Jito Sendbundle Example
+  name: Jito Labs Sendbundle Example
   slug: jito-sendBundle-example
 - key_count: 3
-  name: Jito Sendbundle Response Example
+  name: Jito Labs Sendbundle Response Example
   slug: jito-sendBundle-response-example
 features:
 - Jito-Solana — MEV-enabled fork of the Solana validator client run by the majority of mainnet stake
@@ -322,7 +390,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Jito Finops
+  name: Jito Labs Finops
   primary_unit: ''
   service_category: ''
   slug: jito-finops
@@ -364,10 +432,10 @@ json_schemas:
   property_count: 7
   slug: jito-tip-floor
 json_structures:
-- name: Jito Bundle Status Structure
+- name: Jito Labs Bundle Status Structure
   property_count: 5
   slug: jito-bundle-status-structure
-- name: Jito Bundle Structure
+- name: Jito Labs Bundle Structure
   property_count: 4
   slug: jito-bundle-structure
 jsonld:
@@ -380,21 +448,21 @@ modified: '2026-10-06'
 name: Jito Labs
 nav: Providers
 network: true
-overview: 'Jito Labs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Jito Streaming Surfaces, Bundles API, Tips API, and 7 more. Tagged areas include Solana, MEV, Block Engine, Bundles, and Liquid Staking.
+overview: 'Jito Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Jito Streaming Surfaces, Bundles API, Tips API, and 7 more. Tagged areas include Solana, MEV, Block Engine, Bundles, and Liquid Staking.
 
 
   The Jito Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Jito Labs'' developer surface includes engineering blog, developer portal, documentation, developer console, code examples, tooling, and 36 more developer resources.'
+  Jito Labs'' developer surface includes engineering blog, developer portal, documentation, developer console, code examples, tooling, and 48 more developer resources.'
 plans:
-- name: Jito Plans Pricing
+- name: Jito Labs Plans Pricing
   plan_count: 3
   slug: jito-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
-- limit_count: 0
-  name: Jito Rate Limits
+- limit_count: 4
+  name: Jito Labs Rate Limits
   slug: jito-rate-limits
 rules:
 - authorship: generated
@@ -433,39 +501,58 @@ rules:
     warn: 3
   slug: jito-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.0
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 61.0
+    artifact_dirs: 31
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 66.0
-    developer_ergonomics: 57.1
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 70.6
+    developer_ergonomics: 62.1
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 37.8
+    operational_transparency: 11.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -473,7 +560,7 @@ score:
 screenshot: https://apis.io/screenshots/jito/jito-2026-06-20T183736.png
 security:
 - kind: domain-security
-  name: Jito Domain Security
+  name: Jito Labs Domain Security
   slug: jito-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: jito
@@ -500,7 +587,7 @@ tags:
 - DAO
 - Validator
 - Searcher
-- ShredStream
+- Shred Stream
 - Cryptocurrency
 - DeFi
 - Real-Time

@@ -19,38 +19,48 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 6
+- acting_count: 27
   human_in_the_loop: 1
-  name: Microsoft Azure Stream Analytics Agentic Access
-  operation_count: 14
+  name: Azure Stream Analytics Agentic Access
+  operation_count: 44
   slug: microsoft-azure-stream-analytics-agentic-access
-  summary_line: 14 operations · 6 acting · 1 human-in-the-loop
-api_count: 8
+  summary_line: 44 operations · 27 acting · 1 human-in-the-loop
+api_count: 16
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -121,6 +131,11 @@ collections:
   name: Azure Stream Analytics REST API
   slug: open-microsoft-azure-stream-analytics
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-stream-analytics/capabilities/microsoft-azure-stream-analytics-capability-edges.yml
+  title: Azure Stream Analytics Business Capability Map
+  type: CapabilityMap
+  url: capabilities/microsoft-azure-stream-analytics-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-stream-analytics/rules/microsoft-azure-stream-analytics-rules.yml
   title: ''
@@ -336,12 +351,17 @@ common:
   title: ''
   type: Blog
   url: https://azure.microsoft.com/en-us/blog/
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-stream-analytics/compliance/microsoft-azure-stream-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-stream-analytics-compliance.yml
 created: '2026-03-13'
 description: Azure Stream Analytics is Microsoft Azure's fully managed real-time analytics service. Its REST API, served through Azure Resource Manager at management.azure.com, manages streaming jobs, inputs (Event Hubs, IoT Hub, Blob storage), outputs, user-defined functions, SQL-like transformation queries, dedicated clusters, private endpoints and subscription quotas, with SDKs for .NET, Java, Python, JavaScript and Go and an Azure CLI extension.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Stream Analytics Finops
+  name: Azure Stream Analytics Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-stream-analytics-finops
@@ -418,59 +438,76 @@ modified: '2026-11-05'
 name: Azure Stream Analytics
 nav: Providers
 network: true
-overview: 'Azure Stream Analytics publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Functions API, Inputs API, and 6 more. Tagged areas include Stream Processing, Real-Time Analytics, IoT, Event Processing, and Microsoft Azure.
+overview: 'Azure Stream Analytics publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Clusters API, Functions API, Inputs API, and 6 more. Tagged areas include Stream Processing, Real-Time Analytics, IoT, Event Processing, and Microsoft Azure.
 
 
   The Azure Stream Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Stream Analytics'' developer surface includes CLI, changelog, authentication, developer portal, pricing, documentation, getting-started guide, and 40 more developer resources.'
+  Azure Stream Analytics'' developer surface includes CLI, changelog, authentication, developer portal, pricing, documentation, getting-started guide, and 42 more developer resources.'
 plans:
-- name: Microsoft Azure Stream Analytics Plans Pricing
+- name: Azure Stream Analytics Plans Pricing
   plan_count: 5
   slug: microsoft-azure-stream-analytics-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 6
-  name: Microsoft Azure Stream Analytics Rate Limits
+  name: Azure Stream Analytics Rate Limits
   slug: microsoft-azure-stream-analytics-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Azure Stream Analytics API Rules
-  rule_count: 54
+  rule_count: 55
   severity_counts:
-    error: 46
+    error: 45
     hint: 0
     info: 3
-    warn: 5
+    warn: 7
   slug: microsoft-azure-stream-analytics-rules
 scopes:
-- name: Microsoft Azure Stream Analytics Scopes
+- name: Azure Stream Analytics Scopes
   scope_count: 1
   slug: microsoft-azure-stream-analytics-scopes
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 71.0
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 64.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.75
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.2
+  delta: 0.1
   facets:
-    access_clarity: 78.9
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 70.8
-    discoverability: 87.5
-    operational_transparency: 76.3
-  previous_composite: 47.8
+    contract_quality: 60.8
+    developer_ergonomics: 73.8
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -486,29 +523,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-stream-analytics/microsoft-azure-stream-analytics-2026-06-20T185440.png
 security:
 - kind: authentication
-  name: Microsoft Azure Stream Analytics Authentication
+  name: Azure Stream Analytics Authentication
   slug: microsoft-azure-stream-analytics-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Stream Analytics Domain Security
+  name: Azure Stream Analytics Domain Security
   slug: microsoft-azure-stream-analytics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Stream Analytics Vulnerability Disclosure
+  name: Azure Stream Analytics Vulnerability Disclosure
   slug: microsoft-azure-stream-analytics-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Stream Analytics Trust Center
+  name: Azure Stream Analytics Trust Center
   slug: microsoft-azure-stream-analytics-trust-center
   summary_line: GDPR
 skill_count: 2

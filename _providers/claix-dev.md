@@ -20,107 +20,176 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 38
+  human_in_the_loop: 0
+  name: Claix Agentic Access
+  operation_count: 42
+  slug: claix-dev-agentic-access
+  summary_line: 42 operations · 38 acting
 api_count: 1
 apis:
-- description: Hosted, remote Model Context Protocol server (Streamable HTTP and legacy SSE) exposing the REST contract as dot-named tools - claix.schemas.*, claix.extract.*, claix.agent.*, claix.convert.json_to_exc
+- description: Hosted, remote Model Context Protocol server at https://www.claix.dev/mcp exposing Claix Guard (claix.guard.check) and Claix Retrieve (claix.retrieve.ask) plus claix.routes.* and claix.agents.* manage
   name: Claix MCP Server
   slug: claix-mcp-server
-- description: Native Agent-to-Agent (A2A 0.3) JSON-RPC agent at /a2a with a public agent card at /.well-known/agent-card.json declaring 20 skills, each bound by the provider to its OpenAPI operation. message/send w
+- description: Native Agent-to-Agent JSON-RPC agent at https://www.claix.dev/a2a exposing Claix Guard SQL checks and Claix Retrieve answers, with a public agent card on the provider domain; same API key as REST.
   name: Claix A2A Agent
   slug: claix-a2a-agent
-- baseURL: https://claix.dev/api
+- baseURL: https://www.claix.dev
   baseurl_source: declared
-  description: Extracción de datos estructurados a partir de documentos de texto (.docx, .txt, .md, .rtf)
-  name: Claix Documento a JSON API
-  slug: claix-dev-documento-a-json-api
-- baseURL: https://claix.dev/api
+  description: Create, edit and pause Retrieve agents (response mode, call limits, scope).
+  name: Claix Agents API
+  phrasing_intents:
+  - id: createAgent
+    intent: Create a Retrieve agent
+    question: How do I build a Retrieve agent that answers questions over my routes?
+  - id: editAgent
+    intent: Update a Retrieve agent
+    question: Can I change the prompt or routes of an existing Retrieve agent?
+  - id: pauseAgent
+    intent: Pause or reactivate a Retrieve agent
+    question: How do I pause a Retrieve agent so it stops answering questions?
+  phrasing_ops: 3
+  slug: claix-dev-agents-api
+- baseURL: https://www.claix.dev
   baseurl_source: declared
-  description: Creación y borrado de espacios de conocimiento, y preguntas cruzadas sobre todos los documentos vigentes agrupados en uno de ellos. El formato de entrada y salida de las preguntas es el mismo que en l
-  name: Claix Espacios de Conocimiento API
-  slug: claix-dev-espacios-de-conocimiento-api
-- baseURL: https://claix.dev/api
+  description: 'Claix Guard, the SQL firewall for AI agents: check a proposed SQL write with POST https://www.claix.dev/check-sql and receive allowed, needs_approval and verdict (allow | deny | needs_approval) with r'
+  name: Claix Guards API
+  phrasing_intents:
+  - id: checkSql
+    intent: Check a SQL write against guard permissions
+    question: Is a proposed SQL write allowed by my active guards?
+  phrasing_ops: 1
+  slug: claix-dev-guards-api
+- baseURL: https://www.claix.dev
   baseurl_source: declared
-  description: Conversión de archivos Excel/CSV a JSON estructurado
-  name: Claix Excel a JSON API
-  slug: claix-dev-excel-a-json-api
-- baseURL: https://claix.dev/api
+  description: 'Ask a Claix Retrieve agent. URL: POST /retrieve/{agent_name}.'
+  name: Claix Retrieve API
+  phrasing_intents:
+  - id: retrieveAgent
+    intent: Ask a Retrieve agent by slug
+    question: How do I ask a Retrieve agent its questions?
+  phrasing_ops: 1
+  slug: claix-dev-retrieve-api
+- baseURL: https://www.claix.dev
   baseurl_source: declared
-  description: Extracción de datos estructurados a partir de imágenes (.jpeg, .jpg, .png, .webp, .heic, .heif)
-  name: Claix Imagen a JSON API
-  slug: claix-dev-imagen-a-json-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: Conversión de datos JSON a archivos Excel binarios
-  name: Claix JSON a Excel API
-  slug: claix-dev-json-a-excel-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: 'Extracción estructurada más razonamiento semántico en una sola llamada. Requiere schema con is_agent_mode activado y agent_definition configurada. URLs públicas: POST /agent/excel-json, /agent/pdf-jso'
-  name: Claix Modo Agente API
-  slug: claix-dev-modo-agente-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: Extracción de datos estructurados a partir de archivos PDF
-  name: Claix PDF a JSON API
-  slug: claix-dev-pdf-a-json-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: Consulta de los schemas creados en la cuenta
-  name: Claix Schemas API
-  slug: claix-dev-schemas-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: Extracción de datos estructurados a partir de texto plano, HTML o XML ya procesado (campo content, sin archivo)
-  name: Claix Texto a JSON API
-  slug: claix-dev-texto-a-json-api
-- baseURL: https://claix.dev/api
-  baseurl_source: declared
-  description: 'Consulta de contenido bruto, preguntas o borrado de un documento persistido (markdown_content) identificado por document_id. URLs públicas: GET https://claix.dev/get-document/{document_id}; POST https'
-  name: Claix Ventana de Contexto API
-  slug: claix-dev-ventana-de-contexto-api
-- baseURL: https://www.claix.dev/mcp
-  baseurl_source: declared
-  description: Extracción de datos estructurados a partir de audio hablado (.mp3, .wav, .m4a, .ogg)
-  name: Claix Audio a JSON API
-  slug: claix-dev-audio-a-json-api
-- baseURL: https://www.claix.dev/mcp
-  baseurl_source: declared
-  description: Conversión de archivos a Markdown, sin schema. Mismos formatos que los endpoints de extracción a JSON. space_id es opcional. PDF digital, Excel, documentos de texto y txt/HTML/XML se convierten en loc
-  name: Claix Markdown API
-  slug: claix-dev-markdown-api
-artifact_total: 27
+  description: CRUD for Retrieve routes (tables/columns + rules, or fixed SELECT).
+  name: Claix Routes API
+  phrasing_intents:
+  - id: createRoute
+    intent: Create a Retrieve route
+    question: How do I add a new Retrieve route that generates SQL from natural-language rules?
+  - id: editRoute
+    intent: Update a Retrieve route
+    question: How do I change the SQL rules or description of an existing Retrieve route?
+  - id: deleteRoute
+    intent: Delete a Retrieve route
+    question: How do I remove a Retrieve route I no longer need?
+  phrasing_ops: 3
+  slug: claix-dev-routes-api
+artifact_total: 66
 asyncapis:
 - description: ''
   name: Claix Dev Webhooks
   slug: claix-dev-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/claix-dev/data-model/claix-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/claix-dev-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/claix-dev/conventions/claix-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/claix-dev-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/claix-dev/authentication/claix-dev-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/claix-dev-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/claix-dev/errors/claix-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/claix-dev-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/claix-dev/agentic-access/claix-dev-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/claix-dev-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/claix-dev/finops/claix-dev-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/claix-dev-finops.yml
+- group: design
+  href: https://artifacts.apis.io/claix-dev/rules/claix-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/claix-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/claix-dev/json-ld/claix-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/claix-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/claix-dev/vocabulary/claix-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/claix-dev-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/hosts/claix-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/claix-dev-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/claix-dev/integrations/claix-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/claix-dev-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/vendors/claix-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/claix-dev-vendors.yml
 - group: other
   href: https://artifacts.apis.io/claix-dev/capabilities/claix-dev-capability-edges.yml
-  title: ''
+  title: Claix Business Capability Map
   type: CapabilityMap
   url: capabilities/claix-dev-capability-edges.yml
 - group: commercial
@@ -150,11 +219,11 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://www.claix.dev/documentation/excel-to-json
+  url: https://www.claix.dev/documentation/check-sql
 - group: docs
   title: ''
   type: APIReference
-  url: https://www.claix.dev/documentation/excel-to-json
+  url: https://www.claix.dev/openapi.yaml
 - group: start
   title: ''
   type: GettingStarted
@@ -240,73 +309,262 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://www.claix.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/claix-dev/terms/claix-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claix-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/privacy/claix-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claix-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claix-dev/eligibility/claix-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/claix-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/claix-dev/ai-preferences/claix-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/claix-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/claix-dev/data-license/claix-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/claix-dev-data-license.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.claix.dev/pricing
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/claix-dev
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/claix-dev/claix-core
 created: '2026-09-19'
-description: 'Claix is a Madrid-based B2B document intelligence API that converts PDFs, Excel/CSV, Word and text documents and images into strictly typed JSON against customer-defined schemas, keeps extracted documents as queryable context for AI agents (single-document and knowledge-space Q&A with deterministic nulls), and exposes one 20-operation contract three ways: REST (OpenAPI 3.0.3), a hosted MCP server at /mcp, and a native A2A agent at /a2a with a published, conformant agent card. Pay-as-you-go in euros after 100 free calls, with a free BYOK mode; official Python SDK and n8n node.'
+description: Claix is an open-source SQL firewall and rollback layer for AI agents that sits between a SQL database (PostgreSQL, MySQL, MariaDB, SQL Server, SQLite) and the agents that use it. Claix Guard checks every proposed write before it runs and returns a deterministic allow, deny or needs_approval verdict (REST POST https://www.claix.dev/check-sql, MCP tool claix.guard.check, or A2A) without ever executing the statement; Guard Rollback captures a read-only pre-image and emits a transactional .sql restore script when a write is allowed; Claix Retrieve returns typed answers from allowlisted tables and columns (POST /retrieve/{agent_name}). Every decision is traced. Claix Core is the open-source, self-hosted edition (Apache-2.0, github.com/claix-dev/claix-core); Claix Cloud is the hosted service with Free, Basic, Teams, Scale and Enterprise plans priced in euros. Based in Madrid.
 finops:
 - has_sources: true
   method: derived
-  name: Claix Dev Finops
+  name: Claix Finops
   primary_unit: ''
   service_category: ''
   slug: claix-dev-finops
   template: true
 image: https://www.claix.dev/claix-logo.png
+json_schemas:
+- name: AddSpaceRequest
+  property_count: 2
+  slug: claix-dev-add-space-request
+- name: AddSpaceSuccessResponse
+  property_count: 7
+  slug: claix-dev-add-space-success-response
+- name: AgentRequest
+  property_count: 9
+  slug: claix-dev-agent-request
+- name: AgentSuccessResponse
+  property_count: 2
+  slug: claix-dev-agent-success-response
+- name: AudioJsonRequest
+  property_count: 3
+  slug: claix-dev-audio-json-request
+- name: AudioJsonSuccessResponse
+  property_count: 5
+  slug: claix-dev-audio-json-success-response
+- name: CheckSqlRequest
+  property_count: 3
+  slug: claix-dev-check-sql-request
+- name: CheckSqlSuccessResponse
+  property_count: 13
+  slug: claix-dev-check-sql-success-response
+- name: CreateSchemaRequest
+  property_count: 9
+  slug: claix-dev-create-schema-request
+- name: CreateSchemaResponse
+  property_count: 2
+  slug: claix-dev-create-schema-response
+- name: CreateSpaceSuccessResponse
+  property_count: 2
+  slug: claix-dev-create-space-success-response
+- name: DeleteSchemaRequest
+  property_count: 1
+  slug: claix-dev-delete-schema-request
+- name: DeleteSchemaResponse
+  property_count: 3
+  slug: claix-dev-delete-schema-response
+- name: DocJsonRequest
+  property_count: 3
+  slug: claix-dev-doc-json-request
+- name: DocJsonSuccessResponse
+  property_count: 5
+  slug: claix-dev-doc-json-success-response
+- name: ExcelJsonRequest
+  property_count: 3
+  slug: claix-dev-excel-json-request
+- name: ExcelJsonSuccessResponse
+  property_count: 6
+  slug: claix-dev-excel-json-success-response
+- name: GetDocumentSuccessResponse
+  property_count: 6
+  slug: claix-dev-get-document-success-response
+- name: ImgJsonRequest
+  property_count: 3
+  slug: claix-dev-img-json-request
+- name: ImgJsonSuccessResponse
+  property_count: 5
+  slug: claix-dev-img-json-success-response
+- name: JsonExcelArrayRequest
+  property_count: 0
+  slug: claix-dev-json-excel-array-request
+- name: JsonExcelEnvelopeRequest
+  property_count: 3
+  slug: claix-dev-json-excel-envelope-request
+- name: JsonExcelMultipartRequest
+  property_count: 2
+  slug: claix-dev-json-excel-multipart-request
+- name: JsonExcelSingleObjectRequest
+  property_count: 0
+  slug: claix-dev-json-excel-single-object-request
+- name: MarkdownContentRequest
+  property_count: 2
+  slug: claix-dev-markdown-content-request
+- name: MarkdownFileRequest
+  property_count: 2
+  slug: claix-dev-markdown-file-request
+- name: MarkdownSuccessResponse
+  property_count: 5
+  slug: claix-dev-markdown-success-response
+- name: MultiDocumentRequest
+  property_count: 5
+  slug: claix-dev-multi-document-request
+- name: MultiDocumentSuccessResponse
+  property_count: 4
+  slug: claix-dev-multi-document-success-response
+- name: PdfJsonRequest
+  property_count: 3
+  slug: claix-dev-pdf-json-request
+- name: PdfJsonSuccessResponse
+  property_count: 5
+  slug: claix-dev-pdf-json-success-response
+- name: RemoveDocumentFromSpaceSuccessResponse
+  property_count: 7
+  slug: claix-dev-remove-document-from-space-success-response
+- name: ReplaceDocumentSuccessResponse
+  property_count: 8
+  slug: claix-dev-replace-document-success-response
+- name: RetrieveRequest
+  property_count: 1
+  slug: claix-dev-retrieve-request
+- name: RetrieveSuccessResponse
+  property_count: 3
+  slug: claix-dev-retrieve-success-response
+- name: RouteRequest
+  property_count: 8
+  slug: claix-dev-route-request
+- name: RouteSuccessResponse
+  property_count: 3
+  slug: claix-dev-route-success-response
+- name: SchemasListResponse
+  property_count: 3
+  slug: claix-dev-schemas-list-response
+- name: SpaceContextRequest
+  property_count: 1
+  slug: claix-dev-space-context-request
+- name: SpaceContextSuccessResponse
+  property_count: 3
+  slug: claix-dev-space-context-success-response
+- name: TxtJsonRequest
+  property_count: 3
+  slug: claix-dev-txt-json-request
+- name: WindowContextRequest
+  property_count: 1
+  slug: claix-dev-window-context-request
+- name: WindowContextSuccessResponse
+  property_count: 3
+  slug: claix-dev-window-context-success-response
+jsonld:
+- class_count: 57
+  name: Claix Dev Context
+  property_count: 90
+  slug: claix-dev-context
 layout: provider
 mcp_servers:
-- description: 'Claix ships a hosted, remote MCP server on its own domain. The documented URL is https://claix.dev/mcp; the apex answers 308 to https://www.claix.dev/mcp, which is the URL an MCP client actually ends '
+- description: Claix ships a hosted, remote MCP server at https://www.claix.dev/mcp exposing Claix Guard (claix.guard.check, the SQL firewall verdict) and Claix Retrieve (claix.retrieve.ask) plus route and agent man
   name: Claix MCP Server
   slug: claix
-modified: '2026-09-19'
+modified: '2026-12-16'
 name: Claix
 nav: Providers
 network: true
-overview: 'Claix publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documento a JSON API, Espacios de Conocimiento API, Excel a JSON API, and 11 more. Tagged areas include Document Processing, Data Extraction, Document Intelligence, PDF, and Excel.
+overview: 'Claix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Guards API, Retrieve API, and 3 more. Tagged areas include SQL, Database Security, AI Agents, Guardrails, and Rollback.
 
 
-  The Claix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Claix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Claix''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, and 22 more developer resources.'
+  Claix''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, pricing, and 40 more developer resources.'
 plans:
-- name: Claix Dev Plans Pricing
-  plan_count: 2
+- name: Claix Plans Pricing
+  plan_count: 5
   slug: claix-dev-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Claix Dev Rate Limits
+  name: Claix Rate Limits
   slug: claix-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Claix API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 58
+    error: 63
     hint: 0
-    info: 1
-    warn: 6
+    info: 2
+    warn: 1
   slug: claix-dev-rules
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.97
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 57.5
-    catalog_earned_first_party: 16.0
-    catalog_gap: 57.5
+    artifact_dirs: 45
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 2.4
   facets:
-    access_clarity: 38.2
-    contract_governance: 31.8
-    contract_quality: 59.2
-    developer_ergonomics: 41.1
-    discoverability: 75.0
-    operational_transparency: 28.9
+    access_clarity: 76.6
+    contract_governance: 35.6
+    contract_quality: 74.8
+    developer_ergonomics: 59.9
+    discoverability: 81.7
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,62 +573,70 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.0
+  previous_composite: 61.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 24
+      marker_coverage: 0.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/claix-dev/claix-dev-2026-10-11T103026.png
 security:
 - kind: authentication
-  name: Claix Dev Authentication
+  name: Claix Authentication
   slug: claix-dev-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Claix Dev Domain Security
+  name: Claix Domain Security
   slug: claix-dev-domain-security
   summary_line: TLSv1.3 · HSTS
-skill_count: 5
+skill_count: 7
 skills:
 - name: Extract with Agent mode reasoning
   slug: claix-dev-agent-mode-extraction
-- name: Persist a document and ask it questions
+- name: persist-a-document-and-ask-it-questions
   slug: claix-dev-ask-a-persisted-document
-- name: Create a schema and extract a document
+- name: create-a-schema-and-extract-a-document
   slug: claix-dev-create-schema-and-extract
-- name: Export JSON records to an Excel file
+- name: export-json-records-to-an-excel-file
   slug: claix-dev-export-json-to-excel
-- name: Group documents in a knowledge space and query them together
+- name: claix-dev-guard-check-sql
+  slug: claix-dev-guard-check-sql
+- name: group-documents-in-a-knowledge-space-and-query-them-together
   slug: claix-dev-knowledge-space-qa
+- name: claix-dev-retrieve-ask-agent
+  slug: claix-dev-retrieve-ask-agent
 slug: claix-dev
 tags:
-- Document Processing
-- Data Extraction
-- Document Intelligence
-- PDF
-- Excel
-- OCR
-- Structured Data
+- SQL
+- Database Security
 - AI Agents
+- Guardrails
+- Rollback
+- Data Retrieval
 - MCP
 - A2A
+- Open Source
 - Spain
 - Company
 website: https://www.claix.dev/

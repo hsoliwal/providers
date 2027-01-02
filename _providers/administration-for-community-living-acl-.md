@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The AGing, Independence, and Disability (AGID) Program Data Portal provides publicly accessible data from programs funded under the Older Americans Act and related disability programs. Datasets includ
@@ -162,6 +172,11 @@ common:
   title: ''
   type: Contact
   url: https://acl.gov/about-acl/contact-us
+- group: other
+  href: https://artifacts.apis.io/administration-for-community-living-acl-/privacy/administration-for-community-living-acl--privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/administration-for-community-living-acl--privacy-policy.yml
 created: '2024-11-20'
 description: The Administration for Community Living (ACL) is part of the United States Department of Health and Human Services. ACL works to maximize the independence, well-being, and health of older adults, people with disabilities across the lifespan, and their families and caregivers. The agency administers the Older Americans Act programs, supports disability services through centers for independent living, and maintains the AGing, Independence, and Disability (AGID) Program Data Portal providing publicly accessible datasets on aging and disability programs. ACL also operates the National Institute on Disability, Independent Living and Rehabilitation Research (NIDILRR).
 features:
@@ -182,7 +197,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Administration For Community Living Acl  Finops
+  name: Administration for Community Living (ACL) Finops
   primary_unit: request
   service_category: API
   slug: administration-for-community-living-acl--finops
@@ -196,40 +211,51 @@ network: true
 overview: 'Administration for Community Living (ACL) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Aging, Federal Government, Healthcare, Disability, and Independent Living.
 
 
-  Administration for Community Living (ACL)''s developer surface includes authentication, changelog, support, engineering blog, developer portal, and 19 more developer resources.'
+  Administration for Community Living (ACL)''s developer surface includes authentication, changelog, support, engineering blog, developer portal, and 20 more developer resources.'
 plans:
-- name: Administration For Community Living Acl  Plans Pricing
+- name: Administration for Community Living (ACL) Plans Pricing
   plan_count: 0
   slug: administration-for-community-living-acl--plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Administration For Community Living Acl  Rate Limits
+  name: Administration for Community Living (ACL) Rate Limits
   slug: administration-for-community-living-acl--rate-limits
 score:
   band: emerging
   composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 13.3
+      score: 33.1
+      weight: 0.15
+    base: 21.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.4
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,9 +264,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -249,15 +275,15 @@ score:
 screenshot: https://apis.io/screenshots/administration-for-community-living-acl-/administration-for-community-living-acl--2026-06-20T164721.png
 security:
 - kind: authentication
-  name: Administration For Community Living Acl  Authentication
+  name: Administration for Community Living (ACL) Authentication
   slug: administration-for-community-living-acl--authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Administration For Community Living Acl  Domain Security
+  name: Administration for Community Living (ACL) Domain Security
   slug: administration-for-community-living-acl--domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Administration For Community Living Acl  Vulnerability Disclosure
+  name: Administration for Community Living (ACL) Vulnerability Disclosure
   slug: administration-for-community-living-acl--vulnerability-disclosure
   summary_line: no policy recorded
 slug: administration-for-community-living-acl-

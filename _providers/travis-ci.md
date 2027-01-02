@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Travis Ci Agentic Access
+  name: Travis CI Agentic Access
   operation_count: 24
   slug: travis-ci-agentic-access
   summary_line: 24 operations · 12 acting
@@ -113,7 +123,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/travis-ci/capabilities/travis-ci-capability-edges.yml
-  title: ''
+  title: Travis CI Business Capability Map
   type: CapabilityMap
   url: capabilities/travis-ci-capability-edges.yml
 - group: agent
@@ -179,7 +189,7 @@ description: 'Travis CI is a hosted continuous integration service supporting Gi
 finops:
 - has_sources: true
   method: generated
-  name: Travis Ci Finops
+  name: Travis CI Finops
   primary_unit: build-credit
   service_category: DevOps / CI/CD
   slug: travis-ci-finops
@@ -190,7 +200,7 @@ modified: '2026-05-08'
 name: Travis CI
 nav: Providers
 network: true
-overview: 'Travis CI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Jobs API, Logs API, and 5 more. Tagged areas include DevOps, CI/CD, Builds, Open Source, and Hosted.
+overview: 'Travis CI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Builds API, Jobs API, Logs API, and 5 more. Tagged areas include DevOps, CI/CD, Builds, Open Source, and Hosted.
 
 
   The Travis CI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -198,13 +208,13 @@ overview: 'Travis CI publishes 8 API contracts indexed on the [APIs.io](https://
 
   Travis CI''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 9 more developer resources.'
 plans:
-- name: Travis Ci Plans Pricing
+- name: Travis CI Plans Pricing
   plan_count: 6
   slug: travis-ci-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 4
-  name: Travis Ci Rate Limits
+  name: Travis CI Rate Limits
   slug: travis-ci-rate-limits
 rules:
 - authorship: generated
@@ -221,7 +231,24 @@ rules:
   slug: travis-ci-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 15.1
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.43
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.5
@@ -229,15 +256,15 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 45.3
-    developer_ergonomics: 23.8
+    contract_quality: 51.3
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 32.1
+    operational_transparency: 26.2
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -260,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/travis-ci/travis-ci-2026-06-20T195637.png
 security:
 - kind: authentication
-  name: Travis Ci Authentication
+  name: Travis CI Authentication
   slug: travis-ci-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Travis Ci Domain Security
+  name: Travis CI Domain Security
   slug: travis-ci-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: travis-ci

@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Polyapi Agentic Access
+  name: PolyAPI Agentic Access
   operation_count: 49
   slug: polyapi-agentic-access
   summary_line: 49 operations · 29 acting
@@ -169,7 +179,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/polyapi/capabilities/polyapi-capability-edges.yml
-  title: ''
+  title: PolyAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/polyapi-capability-edges.yml
 - group: commercial
@@ -215,93 +225,97 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/poly-api
 - group: company
-  title: ''
+  title: PolyAPI - Modern Enterprise Middleware
   type: Website
   url: https://polyapi.io/
 - group: commercial
-  title: ''
+  title: PolyAPI - Modern Enterprise Middleware
   type: Pricing
   url: https://polyapi.io/#pricing
 - group: operate
-  title: ''
+  title: The Poly Platform - PolyAPI
   type: RoadMap
   url: https://polyapi.io/platform/#roadmap
 - group: operate
-  title: ''
+  title: System Status - PolyAPI
   type: StatusPage
   url: https://polyapi.io/platform/system-status/
 - group: other
-  title: ''
+  title: Case Studies - PolyAPI
   type: CaseStudies
   url: https://polyapi.io/solutions/case-studies/
 - group: operate
-  title: ''
+  title: Release Notes - PolyAPI
   type: ChangeLog
   url: https://polyapi.io/learn-more/release-notes/
 - group: docs
-  title: ''
+  title: PolyAPI documentation
   type: Documentation
   url: https://docs.polyapi.io/
 - group: build
-  title: ''
+  title: Generated SDKs - PolyAPI documentation
   type: SDKs
   url: https://docs.polyapi.io/generated_sdks/index.html
 - group: auth
-  title: ''
+  title: Authentication - PolyAPI documentation
   type: Authentication
   url: https://docs.polyapi.io/authentication/index.html
 - group: design
-  title: ''
+  title: Webhooks - PolyAPI documentation
   type: Webhooks
   url: https://docs.polyapi.io/webhooks/index.html
 - group: docs
-  title: ''
+  title: Schemas - PolyAPI documentation
   type: Schema
   url: https://docs.polyapi.io/schemas/index.html
 - group: other
-  title: ''
+  title: Snippets - PolyAPI documentation
   type: Snippets
   url: https://docs.polyapi.io/snippets/index.html
 - group: other
-  title: ''
+  title: Environments - PolyAPI documentation
   type: Environments
   url: https://docs.polyapi.io/environments/index.html
 - group: design
-  title: ''
+  title: Versions - PolyAPI documentation
   type: Versioning
   url: https://docs.polyapi.io/versions.html
 - group: start
-  title: ''
+  title: Quickstart - PolyAPI documentation
   type: GettingStarted
   url: https://docs.polyapi.io/quickstart.html
 - group: learn
-  title: ''
+  title: Videos - PolyAPI
   type: Videos
   url: https://polyapi.io/learn-more/videos/
 - group: other
-  title: ''
+  title: White Papers - PolyAPI
   type: WhitePapers
   url: https://polyapi.io/learn-more/white-papers/
 - group: company
-  title: ''
+  title: Blog - PolyAPI
   type: Blog
   url: https://polyapi.io/learn-more/blog/
 - group: company
-  title: ''
+  title: Investors & Partners - PolyAPI
   type: Partners
   url: https://polyapi.io/about-us/investors-partners/#partners
 - group: start
-  title: ''
+  title: Login To Poly - PolyAPI
   type: Login
   url: https://na1.polyapi.io/canopy/polyui/login
 - group: start
-  title: ''
+  title: Sign Up For Poly - PolyAPI
   type: Signup
   url: https://na1.polyapi.io/canopy/polyui/signup
 - group: agent
   title: ''
   type: LlmsText
   url: https://na1.polyapi.io/llms.txt
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/polyapi/poly-skills
 created: '2025-06-05T00:00:00.000Z'
 description: Poly, built using cutting-edge AI and Kubernetes-native technology, accelerates development and simplifies the operation of integrations, orchestrations, and microservices with TypeScript, Python, Java, and C.
 features:
@@ -376,7 +390,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Polyapi Finops
+  name: PolyAPI Finops
   primary_unit: request
   service_category: API
   slug: polyapi-finops
@@ -423,21 +437,21 @@ modified: '2026-05-19'
 name: PolyAPI
 nav: Providers
 network: true
-overview: 'PolyAPI publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Functions API, Assistants API, Client Functions API, and 7 more. Tagged areas include Integration, Microservices, Middleware, Orchestration, and Pro-Code-API-Composition.
+overview: 'PolyAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including API Functions API, Assistants API, Client Functions API, and 7 more. Tagged areas include Integration, Microservices, Middleware, Orchestration, and Pro-Code-API-Composition.
 
 
   The PolyAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PolyAPI''s developer surface includes authentication, pricing, changelog, documentation, getting-started guide, engineering blog, signup flow, and 25 more developer resources.'
+  PolyAPI''s developer surface includes authentication, pricing, changelog, documentation, getting-started guide, engineering blog, signup flow, and 26 more developer resources.'
 plans:
-- name: Polyapi Plans Pricing
+- name: PolyAPI Plans Pricing
   plan_count: 3
   slug: polyapi-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Polyapi Rate Limits
+  name: PolyAPI Rate Limits
   slug: polyapi-rate-limits
 rules:
 - authorship: generated
@@ -453,9 +467,26 @@ rules:
   slug: polyapi-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.03
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
@@ -463,13 +494,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 65.9
-    developer_ergonomics: 44.0
+    contract_quality: 67.7
+    developer_ergonomics: 49.3
     discoverability: 64.3
-    operational_transparency: 55.3
-  previous_composite: 45.9
+    operational_transparency: 52.4
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -482,9 +513,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -492,11 +523,11 @@ score:
 screenshot: https://apis.io/screenshots/polyapi/polyapi-2026-06-20T191900.png
 security:
 - kind: authentication
-  name: Polyapi Authentication
+  name: PolyAPI Authentication
   slug: polyapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Polyapi Domain Security
+  name: PolyAPI Domain Security
   slug: polyapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: polyapi

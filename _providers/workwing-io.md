@@ -16,37 +16,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 66
-  human_in_the_loop: 2
-  name: Workwing Io Agentic Access
+  human_in_the_loop: 0
+  name: workwing-io Agentic Access
   operation_count: 125
   slug: workwing-io-agentic-access
-  summary_line: 125 operations · 66 acting · 2 human-in-the-loop
+  summary_line: 125 operations · 66 acting
 api_count: 1
 apis:
 - baseURL: https://api.workwing.io
@@ -76,6 +86,7 @@ apis:
   slug: workwing-io-customers-api
 - baseURL: https://api.workwing.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health check
   name: workwing-io Health API
   slug: workwing-io-health-api
@@ -154,12 +165,17 @@ apis:
   description: Bulk operations and multi-step workflows
   name: workwing-io Workflows API
   slug: workwing-io-workflows-api
-artifact_total: 28
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Workwing Io Webhooks
   slug: workwing-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/workwing-io/capabilities/workwing-io-capability-edges.yml
+  title: workwing-io Business Capability Map
+  type: CapabilityMap
+  url: capabilities/workwing-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/workwing-io/agentic-access/workwing-io-agentic-access.yml
   title: ''
@@ -236,6 +252,7 @@ common:
   type: Vendors
   url: vendors/workwing-io-vendors.yml
 - group: start
+  href: https://auth.workwing.io/auth/signup
   title: ''
   type: SignUp
   url: https://auth.workwing.io/auth/signup?utm_source=marketing&utm_medium=website&utm_content=home-hero
@@ -280,6 +297,26 @@ common:
   title: ''
   type: Support
   url: https://www.workwing.io/support
+- group: commercial
+  href: https://artifacts.apis.io/workwing-io/terms/workwing-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workwing-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workwing-io/privacy/workwing-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workwing-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workwing-io/eligibility/workwing-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workwing-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/workwing-io/data-license/workwing-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workwing-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -293,24 +330,32 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: WorkWing provides field service management software with an open API, enabling companies to schedule jobs, track work, and integrate with CRM systems. The platform offers mobile apps for technicians, a unified dispatch board, and customizable reporting without per-user fees. It supports free trials and paid plans starting at £79 per month, targeting teams that need coordinated field operations and seamless data flow.
+finops:
+- has_sources: true
+  method: derived
+  name: workwing-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: workwing-io-finops
+  template: false
 image: https://www.workwing.io/og-image.png
 layout: provider
 modified: '2026-10-31'
 name: workwing-io
 nav: Providers
 network: true
-overview: 'workwing-io publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignments API, Brands API, Context API, and 18 more. Tagged areas include Field Service Management, Software-as-a-Service, Mobile, and OpenAPI.
+overview: 'workwing-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Assignments API, Brands API, Context API, and 18 more. Tagged areas include Field Service Management, Software-as-a-Service, Mobile, and OpenAPI.
 
 
   The workwing-io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  workwing-io''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, pricing, support, and 19 more developer resources.'
+  workwing-io''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, pricing, support, and 24 more developer resources.'
 plans:
-- name: Workwing Io Plans Pricing
+- name: workwing-io Plans Pricing
   plan_count: 4
   slug: workwing-io-plans-pricing
-random_paper: 21
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -325,24 +370,47 @@ rules:
     warn: 2
   slug: workwing-io-rules
 score:
-  band: developing
-  composite: 41.0
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.46
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 49.8
+    artifact_dirs: 29
+    catalog_earned: 52.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 52.0
-    developer_ergonomics: 35.1
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 51.2
+    contract_quality: 55.4
+    developer_ergonomics: 55.2
+    discoverability: 75.0
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,21 +426,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Workwing Io Authentication
+  name: workwing-io Authentication
   slug: workwing-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Workwing Io Domain Security
+  name: workwing-io Domain Security
   slug: workwing-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

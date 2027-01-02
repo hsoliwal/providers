@@ -16,37 +16,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: St George Bank Agentic Access
+  name: St.George Bank Agentic Access
   operation_count: 19
   slug: st-george-bank-agentic-access
   summary_line: 19 operations
@@ -122,7 +132,7 @@ common:
   url: plans/st-george-bank-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/st-george-bank/capabilities/st-george-bank-capability-edges.yml
-  title: ''
+  title: St.George Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/st-george-bank-capability-edges.yml
 - group: agent
@@ -231,12 +241,27 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/st-george-bank/privacy/st-george-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/st-george-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/st-george-bank/compliance/st-george-bank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/st-george-bank-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/st-george-bank/eligibility/st-george-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/st-george-bank-eligibility.yml
 created: '2026-07-20'
 description: St.George Bank is one of Australia's largest retail and business banks and a division of Westpac Banking Corporation (ASX:WBC), one of the country's "Big Four" banks. Originally a New South Wales building society that grew into an independent ADI, St.George merged into the Westpac Group in 2008 and today operates as a Westpac brand alongside BankSA, Bank of Melbourne and RAMS. As an authorised deposit-taking institution it is a designated Data Holder under Australia's Consumer Data Right (CDR / Open Banking), and therefore exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the DSB Consumer Data Standards, alongside the consented, ADR-gated CDR data-sharing APIs. St.George does not operate a broad public developer portal beyond its CDR Open Banking surface.
 finops:
 - has_sources: true
   method: derived
-  name: St George Bank Finops
+  name: St.George Bank Finops
   primary_unit: terminal
   service_category: ''
   slug: st-george-bank-finops
@@ -247,21 +272,21 @@ modified: '2026-07-21'
 name: St.George Bank
 nav: Providers
 network: true
-overview: 'St.George Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'St.George Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The St.George Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  St.George Bank''s developer surface includes pricing, developer portal, documentation, support, authentication, and 21 more developer resources.'
+  St.George Bank''s developer surface includes pricing, developer portal, documentation, support, authentication, and 24 more developer resources.'
 plans:
-- name: St George Bank Plans Pricing
+- name: St.George Bank Plans Pricing
   plan_count: 5
   slug: st-george-bank-plans-pricing
-- name: St George Bank Price Estimates
+- name: St.George Bank Price Estimates
   plan_count: 0
   slug: st-george-bank-price-estimates
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -276,28 +301,39 @@ rules:
     warn: 5
   slug: st-george-bank-rules
 scopes:
-- name: St George Bank Scopes
+- name: St.George Bank Scopes
   scope_count: 9
   slug: st-george-bank-scopes
   summary_line: 9 scopes
 score:
   band: developing
-  composite: 52.5
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.11
+      facet: regulatory
+      mean: 20.4
+      score: 47.8
+      weight: 0.15
+    base: 49.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.41
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: -0.6
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 44.6
+    contract_quality: 49.5
+    developer_ergonomics: 43.6
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +341,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 53.6
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -320,30 +356,31 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: AU
-      standard: cdr-consumer-data-standards
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 52.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/st-george-bank/st-george-bank-2026-07-21T114749.png
 security:
 - kind: authentication
-  name: St George Bank Authentication
+  name: St.George Bank Authentication
   slug: st-george-bank-authentication
   summary_line: none/oauth2/openIdConnect/mutualTLS · 3 schemes
 - kind: domain-security
-  name: St George Bank Domain Security
+  name: St.George Bank Domain Security
   slug: st-george-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: St George Bank Vulnerability Disclosure
+  name: St.George Bank Vulnerability Disclosure
   slug: st-george-bank-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -104,25 +114,80 @@ apis:
   slug: kakaomobility-business
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: OpenID Connect discovery, JWKS, and user info.
   name: Kakao OIDC API
+  phrasing_intents:
+  - id: oidcUserInfo
+    intent: Get the authenticated user's OpenID Connect profile
+    question: How do I get the signed-in user's profile from an ID token?
+  - id: oidcDiscovery
+    intent: Get the OpenID Connect discovery document
+    question: Where do I find the issuer, authorization and token endpoints for Kakao Login?
+  - id: oidcJwks
+    intent: Get the public signing keys for ID tokens
+    question: Which public keys verify the ID tokens issued by Kakao?
+  phrasing_ops: 3
   slug: kakao-oidc-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Manage Kakao Sync service-terms consent.
   name: Kakao Service Terms API
+  phrasing_intents:
+  - id: getServiceTerms
+    intent: Check a user's service-terms consent
+    question: Has the logged-in user consented to the Kakao Sync service terms?
+  phrasing_ops: 1
   slug: kakao-service-terms-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Logged-in user information, scopes, and account linking.
   name: Kakao User API
+  phrasing_intents:
+  - id: getUserMe
+    intent: Get the signed-in user's profile
+    question: How do I get the profile of the user who just logged in with Kakao?
+  - id: getUserMePost
+    intent: Get the signed-in user's profile with a property filter
+    question: Can I request only certain fields of the user's profile?
+  - id: listAppUsers
+    intent: Get profile info for several users
+    question: How do I fetch the profiles of several users at once?
+  - id: userLogout
+    intent: Log out the current user
+    question: How do I sign the current user out of my app?
+  - id: userUnlink
+    intent: Unlink the user from the app
+    question: How do I unlink a user's Kakao account from my app?
+  - id: getUserScopes
+    intent: List the user's granted consents
+    question: Which scopes has the user consented to?
+  - id: revokeUserScopes
+    intent: Revoke the user's consents
+    question: How do I take back a user's consent for a scope?
+  phrasing_ops: 7
   slug: kakao-user-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Kakao Login OAuth 2.0 authorization, token, and logout flows.
   name: Kakao O Auth API
+  phrasing_intents:
+  - id: oauthAuthorize
+    intent: Request an OAuth authorization code
+    question: How do I start the Kakao Login flow and get an authorization code?
+  - id: oauthToken
+    intent: Exchange a code or refresh a token
+    question: How do I turn an authorization code into access and refresh tokens?
+  - id: oauthLogout
+    intent: Log the user out of Kakao
+    question: How do I log a user out of Kakao and the app?
+  phrasing_ops: 3
   slug: kakao-oauth-api
-artifact_total: 33
+artifact_total: 36
+asyncapis:
+- description: ''
+  name: Kakao Webhooks
+  slug: kakao-webhooks
 collections:
 - collection_type: open
   name: Kakao Login REST OAuth API
@@ -140,6 +205,50 @@ collections:
   name: Kakao Login REST API
   slug: open-kakao
 common:
+- group: design
+  href: https://artifacts.apis.io/kakao/asyncapi/kakao-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kakao-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/rules/kakao-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kakao-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/vocabulary/kakao-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kakao-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kakao/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kakao/conformance/kakao-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kakao-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/kakao/overlays/kakao-oauth-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/kakao-oauth-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/kakao/hosts/kakao-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kakao-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kakao/integrations/kakao-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kakao-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.kakao.com/docs/ko/rest-api/getting-started
 - group: commercial
   href: https://artifacts.apis.io/kakao/plans/kakao-plans-pricing.yml
   title: ''
@@ -157,7 +266,7 @@ common:
   url: finops/kakao-finops.yml
 - group: other
   href: https://artifacts.apis.io/kakao/capabilities/kakao-capability-edges.yml
-  title: ''
+  title: Kakao Business Capability Map
   type: CapabilityMap
   url: capabilities/kakao-capability-edges.yml
 - group: agent
@@ -178,7 +287,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.kakaocorp.com/
+  url: https://www.kakaocorp.com/page/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -221,14 +330,6 @@ common:
   url: https://tech.kakao.com/
 - group: company
   title: ''
-  type: InvestorRelations
-  url: https://www.kakaocorp.com/page/ir/
-- group: company
-  title: ''
-  type: Newsroom
-  url: https://www.kakaocorp.com/page/detail
-- group: company
-  title: ''
   type: Careers
   url: https://careers.kakao.com/
 - group: company
@@ -239,6 +340,18 @@ common:
   title: ''
   type: Blog
   url: https://tech.kakao.com/feed/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kakao/prevue
+coverage:
+  checked: '2026-12-09'
+  detail: Developers site returns HTML with JavaScript rendering and no spec endpoints responded with valid OpenAPI.
+  evidence:
+  - status: 200
+    url: https://developers.kakao.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Kakao Corp. is the South Korean technology group behind KakaoTalk — the dominant mobile messenger in Korea — along with KakaoPay (payments), Kakao Bank (digital bank), KakaoMobility (taxi, navigation, parking), KakaoMap, Kakao Games, Kakao Entertainment (Melon, Kakao Webtoon, Daum), and KakaoCloud. Kakao runs its public developer platform at developers.kakao.com, exposing REST APIs for Kakao Login (OAuth 2.0), Kakao Sync, KakaoTalk Share / Message / Friend Picker / Channel, KakaoStory, KakaoNavi, KakaoMap, Local search, Daum Search, KakaoPay (PG / online easy-pay), and KoGPT generative AI. KakaoMobility and Kakao Enterprise / KakaoCloud each operate additional partner- facing developer surfaces.
 finops:
@@ -255,18 +368,18 @@ modified: '2026-05-23'
 name: Kakao
 nav: Providers
 network: true
-overview: 'Kakao publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including OIDC API, Service Terms API, User API, and 18 more. Tagged areas include Messaging, Maps, Navigation, Payments, and Search.
+overview: 'Kakao publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including OIDC API, Service Terms API, User API, and 18 more. Tagged areas include Messaging, Maps, Navigation, Payments, and Search.
 
 
-  The Kakao catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kakao catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kakao''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 19 more developer resources.'
+  Kakao''s developer surface includes getting-started guide, authentication, documentation, GitHub presence, engineering blog, and 26 more developer resources.'
 plans:
 - name: Kakao Plans Pricing
   plan_count: 1
   slug: kakao-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Kakao Rate Limits
@@ -286,22 +399,39 @@ rules:
   slug: kakao-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.47
+      facet: regulatory
+      mean: 19.5
+      score: 9.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.54
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 45.5
+    artifact_dirs: 28
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 33.3
-    discoverability: 67.0
-    operational_transparency: 10.5
+    access_clarity: 4.3
+    contract_governance: 22.0
+    contract_quality: 57.0
+    developer_ergonomics: 45.9
+    discoverability: 66.1
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -309,22 +439,25 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 27.2
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -339,6 +472,12 @@ security:
   name: Kakao Domain Security
   slug: kakao-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: kakao-oauth-flow
+  slug: kakao-oauth-flow
+- name: kakao-user-logout
+  slug: kakao-user-logout
 slug: kakao
 tags:
 - Messaging
@@ -349,8 +488,8 @@ tags:
 - South Korea
 - Identity
 - OAuth
-- KakaoTalk
+- Kakao Talk
 - LLM
 - Authentication
-website: https://www.kakaocorp.com/
+website: https://www.kakaocorp.com/page/
 ---

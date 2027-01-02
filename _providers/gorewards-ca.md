@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'GoRewards API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -133,6 +143,10 @@ common:
   title: ''
   type: Documentation
   url: https://gorewards.ca/data
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://gorewards.ca/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-04'
   detail: Documentation provides a field dictionary but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec.
@@ -164,9 +178,9 @@ overview: 'GoRewards is listed with 1 API on the [APIs.io](https://apis.io/) net
   The GoRewards catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GoRewards'' developer surface includes signup flow, pricing, engineering blog, documentation, and 15 more developer resources.'
+  GoRewards'' developer surface includes signup flow, pricing, engineering blog, documentation, and 16 more developer resources.'
 plans:
-- name: Gorewards Ca Plans Pricing
+- name: GoRewards Plans Pricing
   plan_count: 3
   slug: gorewards-ca-plans-pricing
 random_paper: 15
@@ -185,21 +199,47 @@ rules:
   slug: gorewards-ca-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 32.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 63.2
     catalog_earned_first_party: 12.0
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 19.5
-    developer_ergonomics: 11.9
+    contract_quality: 21.8
+    developer_ergonomics: 17.9
     discoverability: 64.3
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     contracts:
@@ -213,16 +253,18 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gorewards-ca/gorewards-ca-2026-12-08T212942.png
 security:
 - kind: domain-security
-  name: Gorewards Ca Domain Security
+  name: GoRewards Domain Security
   slug: gorewards-ca-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: gorewards-ca

@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
-  name: Sonarsource Agentic Access
+  name: SonarSource Agentic Access
   operation_count: 156
   slug: sonarsource-agentic-access
   summary_line: 156 operations · 87 acting · 2 human-in-the-loop
@@ -51,6 +61,7 @@ api_count: 33
 apis:
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Handle authentication.
   name: SonarSource Authentication API
   slug: sonarsource-authentication-api
@@ -61,6 +72,7 @@ apis:
   slug: sonarsource-ce-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Get information about a component (file, directory, project, ...) and its ancestors or descendants. Update a project or module key.
   name: SonarSource Components API
   slug: sonarsource-components-api
@@ -86,21 +98,25 @@ apis:
   slug: sonarsource-hotspots-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Read and update issues.
   name: SonarSource Issues API
   slug: sonarsource-issues-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Get the list of programming languages supported in this instance.
   name: SonarSource Languages API
   slug: sonarsource-languages-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Get components or children with specified measures.
   name: SonarSource Measures API
   slug: sonarsource-measures-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Get information on automatic metrics, and manage custom metrics. See also api/custom_measures.
   name: SonarSource Metrics API
   slug: sonarsource-metrics-api
@@ -116,6 +132,7 @@ apis:
   slug: sonarsource-permissions-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage project analyses.
   name: SonarSource Project Analyses API
   slug: sonarsource-project-analyses-api
@@ -136,11 +153,13 @@ apis:
   slug: sonarsource-project-links-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage pull request (only available when the Branch plugin is installed)
   name: SonarSource Project Pull Requests API
   slug: sonarsource-project-pull-requests-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage project tags
   name: SonarSource Project Tags API
   slug: sonarsource-project-tags-api
@@ -151,6 +170,7 @@ apis:
   slug: sonarsource-projects-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: This web service is deprecated, please use api/settings instead.
   name: SonarSource Properties API
   slug: sonarsource-properties-api
@@ -201,6 +221,7 @@ apis:
   slug: sonarsource-webhooks-api
 - baseURL: https://sonarcloud.io/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage quality gates, including conditions and project association.
   name: SonarSource Quality Gates API
   slug: sonarsource-quality-gates-api
@@ -370,6 +391,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sonarsource-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sonarsource.com/integrations/
 - group: agent
   title: ''
   type: MCPServer
@@ -394,7 +419,7 @@ common:
   url: https://www.sonarsource.com/
 - group: other
   href: https://artifacts.apis.io/sonarsource/capabilities/sonarsource-capability-edges.yml
-  title: ''
+  title: SonarSource Business Capability Map
   type: CapabilityMap
   url: capabilities/sonarsource-capability-edges.yml
 - group: auth
@@ -534,12 +559,63 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonarsource/terms/sonarsource-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sonarsource-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sonarsource/privacy/sonarsource-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonarsource-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/sonarsource/deprecation/sonarsource-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/sonarsource-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sonarsource/compliance/sonarsource-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sonarsource-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sonarsource/eligibility/sonarsource-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sonarsource-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sonarsource/ai-preferences/sonarsource-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sonarsource-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonarsource/data-license/sonarsource-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sonarsource-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sonarsource/sonar-scanner-jenkins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sonarsource/sonarqube-agent-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sonarsource/sonarqube-gh-agent-apps-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sonarsource/sonarlint-intellij
 created: '2026-07-17'
 description: SonarSource (Sonar) builds the industry-standard tooling for code quality and code security, trusted by large engineering organizations to keep code Clean. Its product line spans SonarQube Cloud (formerly SonarCloud, the hosted SaaS analysis service), SonarQube Server (self-managed), SonarQube for IDE (formerly SonarLint), and the SonarQube Community Build. SonarQube Cloud exposes a REST Web API for programmatically managing projects, issues, quality gates, quality profiles, rules, measures, hotspots, permissions, webhooks, and user tokens, plus a family of first-party scanners (npm, PyPI, Maven, Gradle, .NET, and Docker) for wiring analysis into CI/CD pipelines.
 finops:
 - has_sources: true
   method: derived
-  name: Sonarsource Finops
+  name: SonarSource Finops
   primary_unit: organization
   service_category: ''
   slug: sonarsource-finops
@@ -560,18 +636,18 @@ overview: 'SonarSource is listed with 33 APIs on the [APIs.io](https://apis.io/)
   The SonarSource catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SonarSource''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
+  SonarSource''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 53 more developer resources.'
 plans:
-- name: Sonarsource Plans Pricing
+- name: SonarSource Plans Pricing
   plan_count: 5
   slug: sonarsource-plans-pricing
-- name: Sonarsource Price Estimates
+- name: SonarSource Price Estimates
   plan_count: 0
   slug: sonarsource-price-estimates
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Sonarsource Rate Limits
+  name: SonarSource Rate Limits
   slug: sonarsource-rate-limits
 rules:
 - authorship: generated
@@ -588,23 +664,40 @@ rules:
   slug: sonarsource-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 15.1
+      score: 32.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 54.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.31
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.4
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 14.5
-    developer_ergonomics: 74.4
+    contract_quality: 17.3
+    developer_ergonomics: 75.0
     discoverability: 80.4
-    operational_transparency: 57.9
-  previous_composite: 50.5
+    operational_transparency: 59.5
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -620,9 +713,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -630,11 +723,11 @@ score:
 screenshot: https://apis.io/screenshots/sonarsource/sonarsource-2026-08-17T082000.png
 security:
 - kind: authentication
-  name: Sonarsource Authentication
+  name: SonarSource Authentication
   slug: sonarsource-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Sonarsource Domain Security
+  name: SonarSource Domain Security
   slug: sonarsource-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -658,6 +751,6 @@ tags:
 - SonarQube
 - CI/CD
 - Security
-- SonarCloud
+- Sonar Cloud
 website: https://www.sonarsource.com/
 ---

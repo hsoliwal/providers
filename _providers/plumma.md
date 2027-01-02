@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,6 +67,11 @@ apis:
   baseurl_source: declared
   description: The flagship aggregation endpoint.
   name: Plumma CONNECT API
+  phrasing_intents:
+  - id: connectApi
+    intent: Run phone intelligence commands
+    question: How do I check a phone number for carrier, location and age?
+  phrasing_ops: 1
   slug: plumma-connect-api
 artifact_total: 16
 common:
@@ -203,21 +218,26 @@ common:
   type: Contact
   url: https://www.plumma.it/company.html
 - group: other
-  title: ''
+  title: GSMA Open Gateway
   type: Standards
   url: https://www.gsma.com/solutions-and-impact/gsma-open-gateway/
 - group: other
-  title: ''
+  title: CAMARA
   type: Standards
   url: https://camaraproject.org/
 - group: other
-  title: ''
+  title: Problem Details for HTTP APIs
   type: Standards
   url: https://www.rfc-editor.org/rfc/rfc9457
 - group: other
-  title: ''
+  title: OpenAPI
   type: Standards
   url: https://spec.openapis.org/oas/v3.1.0
+- group: other
+  href: https://artifacts.apis.io/plumma/privacy/plumma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plumma-privacy-policy.yml
 created: '2026-09-07'
 description: 'Plumma SRL is an Italian software house (VAT IT04209450362, REA MO-451932) with its registered office at Via Corsini 21, Fellicarolo, Fanano (Modena) and an operational office at Via Provinciale 175/B, Crespellano, Valsamoggia (Bologna). Its own product, Plumma Connect, is an aggregation gateway in front of mobile network operators: it sells enterprises a single integration point for the operator-held identity, SIM and network-state signals that the GSMA Open Gateway programme exposes, instead of requiring the buyer to onboard operator-by-operator and country-by-country. Plumma states it is a GSMA Open Gateway channel partner and names GSMA, TIM, AWS and WaveMaker among its partners. Its architectural position is the notable part, and it is deliberate. Rather than mirroring the CAMARA one-endpoint-per-capability shape, Plumma Connect publishes a SINGLE OpenAPI 3.1 operation — POST /api on https://connect.plumma.it/services — that takes a phone number in E.164 form plus a list
   of named commands (sim_swap, kyc_match, age_verification, current_carrier, porting_logs, roaming_intel, churn_tracker, digital_footprint and others), so the CAMARA surface is an implementation detail behind an abstraction layer rather than the developer contract. The company is not, however, standard-averse underneath: its KYC request schema carries the CAMARA KnowYourCustomer Match attribute vocabulary verbatim (in snake_case), and every 4xx/5xx returns an RFC 7807 problem document with a correlation_id. The divergence is at the endpoint shape, not the data model. The product is positioned for fraud prevention and identity verification, with company-stated coverage of 17 live countries across Europe, the Americas, APAC and Africa and 75+ network connections. Documentation, the OpenAPI and a draft-07 request schema are public and ungated, and the JavaScript documentation portal is backed by an unauthenticated JSON content API at connect.ploomma.com that serves 72 documents including the
@@ -250,7 +270,7 @@ overview: 'Plumma publishes 1 API contract indexed on the [APIs.io](https://apis
   The Plumma catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Plumma''s developer surface includes sandbox, signup flow, authentication, documentation, API reference, support, engineering blog, and 28 more developer resources.'
+  Plumma''s developer surface includes sandbox, signup flow, authentication, documentation, API reference, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Plumma Plans Pricing
   plan_count: 2
@@ -258,7 +278,7 @@ plans:
 - name: Plumma Price Estimates
   plan_count: 0
   slug: plumma-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Plumma Rate Limits
@@ -278,22 +298,39 @@ rules:
   slug: plumma-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.76
+      facet: regulatory
+      mean: 20.4
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 71.2
     catalog_earned_first_party: 20.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.2
   facets:
-    access_clarity: 64.5
+    access_clarity: 56.4
     contract_governance: 35.6
-    contract_quality: 68.3
-    developer_ergonomics: 54.2
-    discoverability: 66.1
-    operational_transparency: 47.4
+    contract_quality: 76.6
+    developer_ergonomics: 52.9
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +339,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 56.6
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,9 +355,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

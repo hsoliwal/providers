@@ -10,53 +10,64 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aviationweather Agentic Access
+  name: Aviation Weather Center Agentic Access
   operation_count: 20
   slug: aviationweather-agentic-access
   summary_line: 20 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://aviationweather.gov/api/data
+- baseURL: https://aviationweather.gov
   baseurl_source: declared
   description: Decoded navigational information
   name: Aviation Weather Center Navigational Data API
   slug: aviationweather-navigational-data-api
-- baseURL: https://aviationweather.gov/api/data
+- baseURL: https://aviationweather.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: Decoded weather information
   name: Aviation Weather Center Weather Data API
   slug: aviationweather-weather-data-api
-artifact_total: 51
+artifact_total: 60
 collections:
 - collection_type: open
   name: AviationWeather.gov Navigational Data API
@@ -68,6 +79,56 @@ collections:
   name: AviationWeather.gov API
   slug: open-aviationweather
 common:
+- group: agent
+  href: https://artifacts.apis.io/aviationweather/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aviationweather/rules/aviationweather-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aviationweather-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aviationweather/rules/aviationweather-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aviationweather-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aviationweather/data-model/aviationweather-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aviationweather-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aviationweather/errors/aviationweather-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aviationweather-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aviationweather/conformance/aviationweather-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aviationweather-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aviationweather/hosts/aviationweather-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aviationweather-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aviationweather/vendors/aviationweather-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aviationweather-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aviationweather/packages/aviationweather-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aviationweather-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aviationweather/packages/aviationweather-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aviationweather-packages.yml
 - group: operate
   href: https://artifacts.apis.io/aviationweather/rate-limits/aviationweather-rate-limits.yml
   title: ''
@@ -103,10 +164,6 @@ common:
   title: ''
   type: Documentation
   url: https://aviationweather.gov/data/api/
-- group: build
-  title: ''
-  type: Examples
-  url: https://aviationweather.gov/data/example/
 - group: operate
   title: ''
   type: Help
@@ -151,71 +208,87 @@ common:
   title: U.S. Government Work (public domain)
   type: License
   url: https://www.weather.gov/disclaimer
+- group: commercial
+  href: https://artifacts.apis.io/aviationweather/terms/aviationweather-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aviationweather-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/aviationweather/ai-preferences/aviationweather-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aviationweather-ai-preferences.yml
 created: '2026-05-28'
 description: The NOAA/NWS Aviation Weather Center (AWC) public data API provides machine-to-machine access to operational aviation weather products including METARs, TAFs, pilot reports (PIREPs/AIREPs), SIGMETs (domestic and international), G-AIRMETs and AIRMETs, Center Weather Advisories (CWAs), TFM convective forecasts (TCFs), area forecasts, area forecast discussions, meteorological information statements (MIS), and reference data for stations, airports, NAVAIDs, fixes, features, and obstacles. Responses are available in raw text, JSON, GeoJSON, XML, and (for METAR/TAF) IWXXM formats.
 examples:
 - key_count: 4
-  name: Aviationweather Airmet Example
+  name: Aviation Weather Center Airmet Example
   slug: aviationweather-airmet-example
 - key_count: 4
-  name: Aviationweather Airport Example
+  name: Aviation Weather Center Airport Example
   slug: aviationweather-airport-example
 - key_count: 4
-  name: Aviationweather Airsigmet Example
+  name: Aviation Weather Center Airsigmet Example
   slug: aviationweather-airsigmet-example
 - key_count: 4
-  name: Aviationweather Areafcst Example
+  name: Aviation Weather Center Areafcst Example
   slug: aviationweather-areafcst-example
 - key_count: 4
-  name: Aviationweather Cwa Example
+  name: Aviation Weather Center Cwa Example
   slug: aviationweather-cwa-example
 - key_count: 4
-  name: Aviationweather Dataserver Example
+  name: Aviation Weather Center Dataserver Example
   slug: aviationweather-dataserver-example
 - key_count: 4
-  name: Aviationweather Fcstdisc Example
+  name: Aviation Weather Center Fcstdisc Example
   slug: aviationweather-fcstdisc-example
 - key_count: 4
-  name: Aviationweather Feature Example
+  name: Aviation Weather Center Feature Example
   slug: aviationweather-feature-example
 - key_count: 4
-  name: Aviationweather Fix Example
+  name: Aviation Weather Center Fix Example
   slug: aviationweather-fix-example
 - key_count: 4
-  name: Aviationweather Gairmet Example
+  name: Aviation Weather Center Gairmet Example
   slug: aviationweather-gairmet-example
 - key_count: 4
-  name: Aviationweather Isigmet Example
+  name: Aviation Weather Center Isigmet Example
   slug: aviationweather-isigmet-example
 - key_count: 4
-  name: Aviationweather Metar Example
+  name: Aviation Weather Center Metar Example
   slug: aviationweather-metar-example
 - key_count: 4
-  name: Aviationweather Mis Example
+  name: Aviation Weather Center Mis Example
   slug: aviationweather-mis-example
 - key_count: 4
-  name: Aviationweather Navaid Example
+  name: Aviation Weather Center Navaid Example
   slug: aviationweather-navaid-example
 - key_count: 4
-  name: Aviationweather Obstacle Example
+  name: Aviation Weather Center Obstacle Example
   slug: aviationweather-obstacle-example
 - key_count: 4
-  name: Aviationweather Pirep Example
+  name: Aviation Weather Center Pirep Example
   slug: aviationweather-pirep-example
 - key_count: 4
-  name: Aviationweather Stationinfo Example
+  name: Aviation Weather Center Stationinfo Example
   slug: aviationweather-stationinfo-example
 - key_count: 4
-  name: Aviationweather Taf Example
+  name: Aviation Weather Center Taf Example
   slug: aviationweather-taf-example
 - key_count: 4
-  name: Aviationweather Tcf Example
+  name: Aviation Weather Center Tcf Example
   slug: aviationweather-tcf-example
 - key_count: 4
-  name: Aviationweather Windtemp Example
+  name: Aviation Weather Center Windtemp Example
   slug: aviationweather-windtemp-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aviationweather.png
 json_schemas:
+- name: AirSigmetGeoJSON
+  property_count: 2
+  slug: aviationweather-air-sigmet-geo-json
+- name: AirSigmetJSON
+  property_count: 0
+  slug: aviationweather-air-sigmet-json
 - name: AviationWeather AIRMET
   property_count: 8
   slug: aviationweather-airmet
@@ -237,9 +310,30 @@ json_schemas:
 - name: AviationWeather METAR Observation
   property_count: 32
   slug: aviationweather-metar
+- name: METARXML
+  property_count: 7
+  slug: aviationweather-metarxml
 - name: AviationWeather Pilot Report (PIREP/AIREP)
   property_count: 20
   slug: aviationweather-pirep
+- name: PIREPGeoJSON
+  property_count: 2
+  slug: aviationweather-pirepgeo-json
+- name: PIREPJSON
+  property_count: 0
+  slug: aviationweather-pirepjson
+- name: PIREPXML
+  property_count: 7
+  slug: aviationweather-pirepxml
+- name: StationInfoGeoJSON
+  property_count: 2
+  slug: aviationweather-station-info-geo-json
+- name: StationInfoJSON
+  property_count: 0
+  slug: aviationweather-station-info-json
+- name: StationInfoXML
+  property_count: 7
+  slug: aviationweather-station-info-xml
 - name: AviationWeather Station Info
   property_count: 11
   slug: aviationweather-station
@@ -247,34 +341,34 @@ json_schemas:
   property_count: 15
   slug: aviationweather-taf
 json_structures:
-- name: Aviationweather Airmet Structure
+- name: Aviation Weather Center Airmet Structure
   property_count: 8
   slug: aviationweather-airmet-structure
-- name: Aviationweather Airport Structure
+- name: Aviation Weather Center Airport Structure
   property_count: 15
   slug: aviationweather-airport-structure
-- name: Aviationweather Airsigmet Structure
+- name: Aviation Weather Center Airsigmet Structure
   property_count: 14
   slug: aviationweather-airsigmet-structure
-- name: Aviationweather Cwa Structure
+- name: Aviation Weather Center Cwa Structure
   property_count: 8
   slug: aviationweather-cwa-structure
-- name: Aviationweather Gairmet Structure
+- name: Aviation Weather Center Gairmet Structure
   property_count: 11
   slug: aviationweather-gairmet-structure
-- name: Aviationweather Isigmet Structure
+- name: Aviation Weather Center Isigmet Structure
   property_count: 16
   slug: aviationweather-isigmet-structure
-- name: Aviationweather Metar Structure
+- name: Aviation Weather Center Metar Structure
   property_count: 32
   slug: aviationweather-metar-structure
-- name: Aviationweather Pirep Structure
+- name: Aviation Weather Center Pirep Structure
   property_count: 20
   slug: aviationweather-pirep-structure
-- name: Aviationweather Station Structure
+- name: Aviation Weather Center Station Structure
   property_count: 11
   slug: aviationweather-station-structure
-- name: Aviationweather Taf Structure
+- name: Aviation Weather Center Taf Structure
   property_count: 15
   slug: aviationweather-taf-structure
 jsonld:
@@ -293,11 +387,11 @@ overview: 'Aviation Weather Center publishes 2 API contracts indexed on the [API
   The Aviation Weather Center catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Aviation Weather Center''s developer surface includes documentation, code examples, and 17 more developer resources.'
-random_paper: 3
+  Aviation Weather Center''s developer surface includes documentation and 29 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Aviationweather Rate Limits
+  name: Aviation Weather Center Rate Limits
   slug: aviationweather-rate-limits
 rules:
 - authorship: generated
@@ -325,38 +419,52 @@ rules:
   slug: aviationweather-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 13.3
+      score: 13.1
+      weight: 0.15
+    base: 38.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.52
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 29
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 27.3
-    contract_quality: 70.7
-    developer_ergonomics: 9.5
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 34.9
+    access_clarity: 23.4
+    contract_governance: 31.8
+    contract_quality: 72.0
+    developer_ergonomics: 22.6
+    discoverability: 66.1
+    operational_transparency: 7.1
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -365,9 +473,9 @@ score:
 screenshot: https://apis.io/screenshots/aviationweather/aviationweather-2026-06-20T172725.png
 security:
 - kind: domain-security
-  name: Aviationweather Domain Security
+  name: Aviation Weather Center Domain Security
   slug: aviationweather-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: aviationweather
 tags:
 - Aviation

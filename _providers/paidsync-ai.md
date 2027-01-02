@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Paidsync Ai Agentic Access
+  name: paidsync-ai Agentic Access
   operation_count: 5
   slug: paidsync-ai-agentic-access
   summary_line: 5 operations · 1 acting
@@ -77,8 +87,18 @@ apis:
   description: The Subscribe API from paidsync-ai — 1 operation(s) for subscribe.
   name: paidsync-ai Subscribe API
   slug: paidsync-ai-subscribe-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/paidsync-ai/capabilities/paidsync-ai-capability-edges.yml
+  title: paidsync-ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/paidsync-ai-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/paidsync-ai/mcp/paidsync-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/paidsync-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/paidsync-ai/agentic-access/paidsync-ai-agentic-access.yml
   title: ''
@@ -207,6 +227,39 @@ common:
   title: ''
   type: Website
   url: https://paidsync.ai/
+- group: commercial
+  href: https://artifacts.apis.io/paidsync-ai/terms/paidsync-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paidsync-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paidsync-ai/privacy/paidsync-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paidsync-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paidsync-ai/compliance/paidsync-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paidsync-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/paidsync-ai/eligibility/paidsync-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paidsync-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paidsync-ai/ai-preferences/paidsync-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paidsync-ai-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://paidsync.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://paidsync.ai/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -224,24 +277,32 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: PaidSync.ai provides an AI‑driven automation platform that manages and optimizes advertising campaigns across major ad networks such as Google, Meta, LinkedIn, and TikTok. By integrating large language models like Claude, ChatGPT, Gemini, and Copilot, the service offers autonomous ad operations, real‑time performance insights, and a unified MCP (Multi‑Channel Platform) server to streamline campaign creation, monitoring, and scaling for agencies and enterprises. The platform emphasizes AI‑enhanced decision making, cross‑platform connectivity, and enterprise‑grade security, aiming to boost ROAS and reduce manual workload for marketers.
+finops:
+- has_sources: true
+  method: derived
+  name: paidsync-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: paidsync-ai-finops
+  template: false
 image: https://paidsync.ai/og-image.png
 layout: provider
 modified: '2026-10-30'
 name: paidsync-ai
 nav: Providers
 network: true
-overview: 'paidsync-ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, MCP API, PaidSync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Advertising, Automation, and Marketing.
+overview: 'paidsync-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Billing API, MCP API, PaidSync API, and 2 more. Tagged areas include Company, Artificial Intelligence, Advertising, Automation, and Marketing.
 
 
   The paidsync-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  paidsync-ai''s developer surface includes pricing, documentation, changelog, engineering blog, API reference, authentication, and 22 more developer resources.'
+  paidsync-ai''s developer surface includes pricing, documentation, changelog, engineering blog, API reference, authentication, and 31 more developer resources.'
 plans:
-- name: Paidsync Ai Plans Pricing
+- name: paidsync-ai Plans Pricing
   plan_count: 4
   slug: paidsync-ai-plans-pricing
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -256,35 +317,52 @@ rules:
     warn: 1
   slug: paidsync-ai-rules
 scopes:
-- name: Paidsync Ai Scopes
+- name: paidsync-ai Scopes
   scope_count: 4
   slug: paidsync-ai-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 42.1
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.1
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.5
+    artifact_dirs: 31
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.2
   facets:
-    access_clarity: 57.9
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 50.0
-    developer_ergonomics: 21.4
-    discoverability: 74.1
-    operational_transparency: 13.2
+    contract_quality: 56.4
+    developer_ergonomics: 36.5
+    discoverability: 86.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.9
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,31 +371,31 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/paidsync-ai/paidsync-ai-2026-11-03T140855.png
 security:
 - kind: authentication
-  name: Paidsync Ai Authentication
+  name: paidsync-ai Authentication
   slug: paidsync-ai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Paidsync Ai Domain Security
+  name: paidsync-ai Domain Security
   slug: paidsync-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Paidsync Ai Vulnerability Disclosure
+  name: paidsync-ai Vulnerability Disclosure
   slug: paidsync-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: paidsync-ai

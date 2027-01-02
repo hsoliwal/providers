@@ -19,34 +19,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Openpayments Io Agentic Access
+  name: Open Payments Agentic Access
   operation_count: 57
   slug: openpayments-io-agentic-access
   summary_line: 57 operations · 25 acting
@@ -107,8 +117,13 @@ apis:
   description: The Verification of Payee (VoP) API allows you to instantly verify that a creditor's name matches the provided account details (IBAN) and display the result to your PSU, e.g. when they create a new su
   name: Open Payments Verification of Payee (VoP) API
   slug: openpayments-io-verification-of-payee-vop-api
-artifact_total: 28
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/openpayments-io/capabilities/openpayments-io-capability-edges.yml
+  title: Open Payments Business Capability Map
+  type: CapabilityMap
+  url: capabilities/openpayments-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/openpayments-io/plans/openpayments-io-plans-pricing.yml
   title: ''
@@ -239,7 +254,7 @@ description: Open Payments provides a unified API platform that connects busines
 finops:
 - has_sources: true
   method: derived
-  name: Openpayments Io Finops
+  name: Open Payments Finops
   primary_unit: ''
   service_category: ''
   slug: openpayments-io-finops
@@ -258,12 +273,24 @@ json_schemas:
 - name: CreatePayoutResponse
   property_count: 10
   slug: openpayments-io-create-payout-response
+- name: GetCreditorNameResponse
+  property_count: 2
+  slug: openpayments-io-get-creditor-name-response
+- name: GetGiroNumbersResponse
+  property_count: 2
+  slug: openpayments-io-get-giro-numbers-response
 - name: GetPayoutResponse
   property_count: 14
   slug: openpayments-io-get-payout-response
 - name: SEPA Direct Debit Payment
   property_count: 26
   slug: openpayments-io-payment-initiation-sepa-direct-debit-json
+- name: selectPsuAuthenticationMethod
+  property_count: 1
+  slug: openpayments-io-select-psu-authentication-method
+- name: StartNewKycInstanceResponse
+  property_count: 1
+  slug: openpayments-io-start-new-kyc-instance-response
 jsonld:
 - class_count: 120
   name: Openpayments Io Context
@@ -274,15 +301,15 @@ modified: '2026-10-15'
 name: Open Payments
 nav: Providers
 network: true
-overview: 'Open Payments publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information Service (AIS) API, ASPSP Information Service API, Bankgiro Lookup API, and 8 more. Tagged areas include Company, Payments, Banking, and Fintech.
+overview: 'Open Payments publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account Information Service (AIS) API, ASPSP Information Service API, Bankgiro Lookup API, and 8 more. Tagged areas include Company, Payments, Banking, and Fintech.
 
 
   The Open Payments catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Open Payments'' developer surface includes changelog, sandbox, authentication, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
+  Open Payments'' developer surface includes changelog, sandbox, authentication, getting-started guide, documentation, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Openpayments Io Plans Pricing
+- name: Open Payments Plans Pricing
   plan_count: 1
   slug: openpayments-io-plans-pricing
 random_paper: 16
@@ -300,29 +327,46 @@ rules:
     warn: 3
   slug: openpayments-io-rules
 scopes:
-- name: Openpayments Io Scopes
+- name: Open Payments Scopes
   scope_count: 13
   slug: openpayments-io-scopes
   summary_line: 13 scopes · clientCredentials
 score:
   band: developing
-  composite: 42.4
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.35
+      facet: regulatory
+      mean: 20.4
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.99
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: -0.8
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 66.1
-    developer_ergonomics: 37.5
+    contract_quality: 74.1
+    developer_ergonomics: 39.0
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 48.1
+    operational_transparency: 14.3
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,21 +382,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/openpayments-io/openpayments-io-2026-11-03T140649.png
 security:
 - kind: authentication
-  name: Openpayments Io Authentication
+  name: Open Payments Authentication
   slug: openpayments-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Openpayments Io Domain Security
+  name: Open Payments Domain Security
   slug: openpayments-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

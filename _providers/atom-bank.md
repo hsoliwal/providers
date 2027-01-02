@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +95,26 @@ common:
   title: ''
   type: Technology
   url: https://www.atombank.co.uk/about-us/technology/
+- group: commercial
+  href: https://artifacts.apis.io/atom-bank/terms/atom-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atom-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atom-bank/privacy/atom-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atom-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atom-bank/eligibility/atom-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atom-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/atom-bank/data-license/atom-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atom-bank-data-license.yml
 created: '2026-07-17'
 description: Atom Bank plc is a UK app-only digital bank headquartered in Newcastle upon Tyne, and the first mobile-only bank in the United Kingdom (no branches, no web banking). Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority (FS Register 661960), Atom offers fixed savings accounts, residential and commercial mortgages, and secured business lending, all delivered through its iOS and Android apps. Atom does not publish a public developer API or developer portal; it is a consumer of UK Open Banking, letting customers share a one-off snapshot of their bank data (via aggregators such as Plaid, Tink and TrueLayer) to speed lending decisions. Backed by Anthemis and others, Atom runs a Go/Python/Java/Kafka technology stack and operates a four-day working week.
 image: https://logo.clearbit.com/atombank.co.uk
@@ -96,26 +126,37 @@ network: true
 overview: 'Atom Bank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Digital Bank, and Challenger Bank.
 
 
-  Atom Bank''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 2
+  Atom Bank''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 10
 score:
   band: minimal
-  composite: 8.5
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.89
+      facet: regulatory
+      mean: 20.4
+      score: 7.8
+      weight: 0.15
+    base: 12.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.15
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 2.6
+    developer_ergonomics: 2.3
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -124,15 +165,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 8.5
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

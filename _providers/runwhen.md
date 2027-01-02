@@ -17,34 +17,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 178
   human_in_the_loop: 10
-  name: Runwhen Agentic Access
+  name: RunWhen Agentic Access
   operation_count: 419
   slug: runwhen-agentic-access
   summary_line: 419 operations · 178 acting · 10 human-in-the-loop
@@ -590,12 +600,25 @@ common:
   title: ''
   type: Website
   url: https://runwhen.com
+- group: other
+  href: https://artifacts.apis.io/runwhen/privacy/runwhen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runwhen-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/runwhen-contrib/runwhen-platform-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/runwhen-contrib/runwhen-plugins
 created: '2026-07-17'
 description: RunWhen is an AI platform for building safe-for-production agents that triage alerts, remediate infrastructure, analyze cost, and answer questions about production systems. Engineering teams compose reusable "Skills" (CodeBundles) into agents that run standalone or from Claude, Cursor, and VS Code via the RunWhen Platform MCP server. The RunWhen Platform API (PAPI) is a versioned REST API (OpenAPI 3.1, 417 operations) over workspaces, SLXs/SLIs/SLOs, runbooks, run sessions, issues, personas, and workflows, authenticated with JWT bearer tokens and an OAuth/OIDC authorization server. RunWhen was surfaced as a Seedcamp portfolio company and enriched into the API Evangelist network.
 finops:
 - has_sources: true
   method: derived
-  name: Runwhen Finops
+  name: RunWhen Finops
   primary_unit: license
   service_category: ''
   slug: runwhen-finops
@@ -610,21 +633,21 @@ modified: '2026-07-21'
 name: RunWhen
 nav: Providers
 network: true
-overview: 'RunWhen publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Query Proxy API, Auth API, Auth Providers API, and 48 more. Tagged areas include Company, AIOps, SRE, DevOps, and Observability.
+overview: 'RunWhen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Alert Query Proxy API, Auth API, Auth Providers API, and 48 more. Tagged areas include Company, AIOps, SRE, DevOps, and Observability.
 
 
   The RunWhen catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunWhen''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  RunWhen''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Runwhen Plans Pricing
+- name: RunWhen Plans Pricing
   plan_count: 5
   slug: runwhen-plans-pricing
-- name: Runwhen Price Estimates
+- name: RunWhen Price Estimates
   plan_count: 0
   slug: runwhen-price-estimates
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -639,29 +662,46 @@ rules:
     warn: 21
   slug: runwhen-rules
 scopes:
-- name: Runwhen Scopes
+- name: RunWhen Scopes
   scope_count: 3
   slug: runwhen-scopes
   summary_line: 3 scopes
 score:
-  band: strong
-  composite: 55.7
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 47.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 45.9
-    developer_ergonomics: 54.2
+    contract_quality: 51.9
+    developer_ergonomics: 41.3
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 55.7
+    operational_transparency: 19.0
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -677,9 +717,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -687,11 +727,11 @@ score:
 screenshot: https://apis.io/screenshots/runwhen/runwhen-2026-08-17T081659.png
 security:
 - kind: authentication
-  name: Runwhen Authentication
+  name: RunWhen Authentication
   slug: runwhen-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Runwhen Domain Security
+  name: RunWhen Domain Security
   slug: runwhen-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

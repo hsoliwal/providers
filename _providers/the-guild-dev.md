@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: The @envelop/core package exposes the envelop() function and a set of built-in plugins (useSchema, useEngine, useLogger, useMaskedErrors, useExtendContext) that wrap the GraphQL execution pipeline — p
@@ -70,8 +80,13 @@ apis:
 - description: Schema Stitching is a GraphQL technique for combining multiple GraphQL schemas into a single unified API gateway. The @graphql-tools/stitch package creates a combined proxy layer that delegates reques
   name: Schema Stitching
   slug: schema-stitching
-artifact_total: 43
+artifact_total: 44
 common:
+- group: auth
+  href: https://artifacts.apis.io/the-guild-dev/security/the-guild-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/the-guild-dev-domain-security.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -81,7 +96,7 @@ common:
   type: Releases
   url: https://github.com/dotansimha/graphql-code-generator/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/dotansimha/graphql-code-generator/blob/master/LICENSE
 - group: auth
@@ -450,6 +465,11 @@ common:
   title: ''
   type: LlmsText
   url: https://graphql-hive.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/the-guild-dev/data-license/the-guild-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-guild-dev-data-license.yml
 created: '2026-08-03'
 description: The Guild is an open-source software group building much of the GraphQL ecosystem's tooling, published together at the-guild.dev. Its portfolio spans GraphQL Hive (schema registry, usage observability and breaking-change detection), GraphQL Mesh (composing many APIs into one graph), GraphQL Yoga (server), Envelop (plugin runtime), GraphQL Tools and Schema Stitching (schema composition), GraphQL Code Generator (typed clients and servers), GraphQL Inspector (schema diffing and CI checks) and GraphQL Scalars. Every product listed here shares the-guild.dev as its home, which is why they are profiled as one provider with many APIs rather than as separate companies.
 examples:
@@ -523,7 +543,7 @@ overview: 'The Guild is listed with 10 APIs on the [APIs.io](https://apis.io/) n
   The The Guild catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  The Guild''s developer surface includes documentation, engineering blog, pricing, getting-started guide, GitHub presence, code examples, and 80 more developer resources.'
+  The Guild''s developer surface includes documentation, engineering blog, pricing, getting-started guide, GitHub presence, code examples, and 82 more developer resources.'
 plans:
 - name: Graphql Codegen Plans Pricing
   plan_count: 3
@@ -537,7 +557,7 @@ plans:
 - name: Schema Stitching Plans Pricing
   plan_count: 3
   slug: schema-stitching-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Graphql Codegen Rate Limits
@@ -587,34 +607,51 @@ rules:
   slug: schema-stitching-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: base
+      contribution: -1.48
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 39.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 65.2
     catalog_earned_first_party: 0.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 52.4
-    developer_ergonomics: 31.0
+    contract_quality: 62.4
+    developer_ergonomics: 30.2
     discoverability: 69.6
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 35.3
+  previous_composite: 36.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -661,6 +698,10 @@ security:
 - kind: domain-security
   name: Schema Stitching Domain Security
   slug: schema-stitching-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: domain-security
+  name: The Guild Domain Security
+  slug: the-guild-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: the-guild-dev
 tags:

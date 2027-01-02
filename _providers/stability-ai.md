@@ -12,37 +12,48 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 3
-  name: Stability Ai Agentic Access
+  name: Stability AI Agentic Access
   operation_count: 20
   slug: stability-ai-agentic-access
   summary_line: 20 operations · 18 acting · 3 human-in-the-loop
@@ -138,7 +149,7 @@ apis:
   description: Generate images that adopt the visual style of a reference image while following a text prompt for content direction.
   name: Stability AI Style API
   slug: stability-ai-style-api
-artifact_total: 115
+artifact_total: 143
 collections:
 - collection_type: postman
   name: Stability AI Stable Fast 3D 3D Generation API
@@ -267,6 +278,115 @@ collections:
   name: Stability AI Stable Fast 3D 3D Generation Style API
   slug: open-stability-ai-style-api
 common:
+- group: build
+  href: https://artifacts.apis.io/stability-ai/mcp/stability-ai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/stability-ai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/stability-ai/mcp/stability-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/stability-ai-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/conventions/stability-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/stability-ai-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/rules/stability-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stability-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/rules/stability-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stability-ai-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/stability-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/data-model/stability-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/stability-ai-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/stability-ai/changelog/stability-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/stability-ai-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/errors/stability-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/stability-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/conformance/stability-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/stability-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/stability-ai/llms/stability-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/stability-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/stability-ai/well-known/stability-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/stability-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/hosts/stability-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stability-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/stability-ai/integrations/stability-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/stability-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/vendors/stability-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/stability-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/stability-ai/packages/stability-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/stability-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/stability-ai/packages/stability-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/stability-ai-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.stability.ai/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.stability.ai
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://stability.ai/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.stability.ai/release-notes
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.stability.ai/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.stability.ai/getting-started
 - group: operate
   href: https://artifacts.apis.io/stability-ai/rate-limits/stability-ai-rate-limits.yml
   title: ''
@@ -284,7 +404,7 @@ common:
   url: plans/stability-ai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/stability-ai/capabilities/stability-ai-capability-edges.yml
-  title: ''
+  title: Stability AI Business Capability Map
   type: CapabilityMap
   url: capabilities/stability-ai-capability-edges.yml
 - group: build
@@ -317,7 +437,11 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://platform.stability.ai/docs/getting-started
+  url: https://docs.stability.ai/
+- group: operate
+  title: ''
+  type: Support
+  url: https://kb.stability.ai/knowledge-base/kb-tickets/new
 - group: start
   title: ''
   type: Portal
@@ -367,11 +491,64 @@ common:
   title: ''
   type: SpectralRules
   url: rules/stability-ai-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://stability.ai/partners
+- group: commercial
+  href: https://artifacts.apis.io/stability-ai/terms/stability-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stability-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/privacy/stability-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stability-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stability-ai/eligibility/stability-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stability-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stability-ai/ai-preferences/stability-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stability-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stability-ai/data-license/stability-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stability-ai-data-license.yml
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://trust.stability.ai/
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://stability.ai/news-updates/stability-ais-annual-integrity-transparency-report
+- group: other
+  title: ''
+  type: TransparencyReport
+  url: https://stability.ai/news-updates/stability-ais-annual-integrity-transparency-report
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://stability.ai/safety
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://stability.ai/privacy-policy
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://stability.ai/privacy-policy
 created: '2026-03-20'
 description: Stability AI is an AI company that develops open-source generative AI models for image, audio, video, and language, including the Stable Diffusion family of image generation models. The Stability AI developer platform provides REST APIs for text-to-image generation, image editing, image upscaling, image structure control, video generation, and 3D asset creation. All APIs are accessible at api.stability.ai using bearer token authentication.
 examples:
 - key_count: 3
-  name: Stability Ai Generate Image Core Example
+  name: Stability AI Generate Image Core Example
   slug: stability-ai-generate-image-core-example
 features:
 - 'API Membership $20/mo: 6,000 credits ($60 worth) included'
@@ -393,7 +570,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Stability Ai Finops
+  name: Stability AI Finops
   primary_unit: credits
   service_category: ''
   slug: stability-ai-finops
@@ -402,19 +579,37 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stability-
 json_schemas:
 - name: AsyncGenerationResponse
   property_count: 2
+  slug: stability-ai-async-generation-response
+- name: AsyncGenerationResponse
+  property_count: 2
   slug: stability-ai-asyncgenerationresponse
+- name: ConservativeUpscaleRequest
+  property_count: 5
+  slug: stability-ai-conservative-upscale-request
 - name: ConservativeUpscaleRequest
   property_count: 5
   slug: stability-ai-conservativeupscalerequest
 - name: ControlImageResponse
   property_count: 3
+  slug: stability-ai-control-image-response
+- name: ControlImageResponse
+  property_count: 3
   slug: stability-ai-controlimageresponse
+- name: CreativeUpscaleRequest
+  property_count: 5
+  slug: stability-ai-creative-upscale-request
 - name: CreativeUpscaleRequest
   property_count: 5
   slug: stability-ai-creativeupscalerequest
 - name: EditImageResponse
   property_count: 3
+  slug: stability-ai-edit-image-response
+- name: EditImageResponse
+  property_count: 3
   slug: stability-ai-editimageresponse
+- name: EraseRequest
+  property_count: 4
+  slug: stability-ai-erase-request
 - name: EraseRequest
   property_count: 4
   slug: stability-ai-eraserequest
@@ -423,7 +618,25 @@ json_schemas:
   slug: stability-ai-errorresponse
 - name: FastUpscaleRequest
   property_count: 2
+  slug: stability-ai-fast-upscale-request
+- name: FastUpscaleRequest
+  property_count: 2
   slug: stability-ai-fastupscalerequest
+- name: GenerateCoreRequest
+  property_count: 6
+  slug: stability-ai-generate-core-request
+- name: GenerateImageResponse
+  property_count: 3
+  slug: stability-ai-generate-image-response
+- name: GenerateSD3Request
+  property_count: 9
+  slug: stability-ai-generate-sd3-request
+- name: GenerateUltraRequest
+  property_count: 5
+  slug: stability-ai-generate-ultra-request
+- name: Generate3DResponse
+  property_count: 2
+  slug: stability-ai-generate3-dresponse
 - name: Generate3DResponse
   property_count: 2
   slug: stability-ai-generate3dresponse
@@ -444,19 +657,40 @@ json_schemas:
   slug: stability-ai-image-generation
 - name: ImageToVideoRequest
   property_count: 4
+  slug: stability-ai-image-to-video-request
+- name: ImageToVideoRequest
+  property_count: 4
   slug: stability-ai-imagetovideorequest
+- name: InpaintRequest
+  property_count: 6
+  slug: stability-ai-inpaint-request
 - name: InpaintRequest
   property_count: 6
   slug: stability-ai-inpaintrequest
 - name: OutpaintRequest
   property_count: 8
+  slug: stability-ai-outpaint-request
+- name: OutpaintRequest
+  property_count: 8
   slug: stability-ai-outpaintrequest
+- name: RemoveBackgroundRequest
+  property_count: 2
+  slug: stability-ai-remove-background-request
 - name: RemoveBackgroundRequest
   property_count: 2
   slug: stability-ai-removebackgroundrequest
 - name: ReplaceBackgroundAndRelightRequest
   property_count: 6
+  slug: stability-ai-replace-background-and-relight-request
+- name: ReplaceBackgroundAndRelightRequest
+  property_count: 6
   slug: stability-ai-replacebackgroundandrelightrequest
+- name: SearchAndRecolorRequest
+  property_count: 6
+  slug: stability-ai-search-and-recolor-request
+- name: SearchAndReplaceRequest
+  property_count: 6
+  slug: stability-ai-search-and-replace-request
 - name: SearchAndRecolorRequest
   property_count: 6
   slug: stability-ai-searchandrecolorrequest
@@ -465,27 +699,45 @@ json_schemas:
   slug: stability-ai-searchandreplacerequest
 - name: SketchControlRequest
   property_count: 6
+  slug: stability-ai-sketch-control-request
+- name: SketchControlRequest
+  property_count: 6
   slug: stability-ai-sketchcontrolrequest
+- name: StableFast3DRequest
+  property_count: 4
+  slug: stability-ai-stable-fast3-drequest
 - name: StableFast3DRequest
   property_count: 4
   slug: stability-ai-stablefast3drequest
 - name: StructureControlRequest
   property_count: 6
+  slug: stability-ai-structure-control-request
+- name: StructureControlRequest
+  property_count: 6
   slug: stability-ai-structurecontrolrequest
+- name: StyleControlRequest
+  property_count: 6
+  slug: stability-ai-style-control-request
 - name: StyleControlRequest
   property_count: 6
   slug: stability-ai-stylecontrolrequest
 - name: UpscaleImageResponse
   property_count: 3
+  slug: stability-ai-upscale-image-response
+- name: UpscaleImageResponse
+  property_count: 3
   slug: stability-ai-upscaleimageresponse
+- name: VideoGenerationResponse
+  property_count: 3
+  slug: stability-ai-video-generation-response
 - name: VideoGenerationResponse
   property_count: 3
   slug: stability-ai-videogenerationresponse
 json_structures:
-- name: Stability Ai Image Generation Structure
+- name: Stability AI Image Generation Structure
   property_count: 2
   slug: stability-ai-image-generation-structure
-- name: Stability Ai Structure
+- name: Stability AI Structure
   property_count: 0
   slug: stability-ai-structure
 jsonld:
@@ -494,25 +746,29 @@ jsonld:
   property_count: 8
   slug: stability-ai-context
 layout: provider
+mcp_servers:
+- description: Official hosted MCP server for the Stability AI API Platform documentation (serverInfo name "Stability AI API Platform"). It searches and reads the docs; it does not call the image/video/3D generation
+  name: Stability AI API Platform docs MCP server
+  slug: stability-ai-api-platform-docs-mcp-server
 modified: '2026-05-19'
 name: Stability AI
 nav: Providers
 network: true
-overview: 'Stability AI publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Generation API, Conservative Upscale API, Creative Upscale API, and 15 more. Tagged areas include 3D Generation, Artificial Intelligence, Generative AI, Image Generation, and Image Editing.
+overview: 'Stability AI publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including 3D Generation API, Conservative Upscale API, Creative Upscale API, and 15 more. Tagged areas include 3D Generation, Artificial Intelligence, Generative AI, Image Generation, and Image Editing.
 
 
   The Stability AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Stability AI''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, and 17 more developer resources.'
+  Stability AI''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, support, developer portal, and 51 more developer resources.'
 plans:
-- name: Stability Ai Plans Pricing
+- name: Stability AI Plans Pricing
   plan_count: 13
   slug: stability-ai-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 3
-  name: Stability Ai Rate Limits
+  name: Stability AI Rate Limits
   slug: stability-ai-rate-limits
 rules:
 - authorship: generated
@@ -539,39 +795,59 @@ rules:
     warn: 7
   slug: stability-ai-rules
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 17.9
+      score: 43.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.67
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.0
+    artifact_dirs: 45
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 3.2
   facets:
-    access_clarity: 71.1
-    contract_governance: 27.3
-    contract_quality: 54.8
-    developer_ergonomics: 34.5
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 44.5
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 68.4
+    developer_ergonomics: 65.7
+    discoverability: 76.7
+    operational_transparency: 40.5
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 18
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -579,13 +855,19 @@ score:
 screenshot: https://apis.io/screenshots/stability-ai/stability-ai-2026-06-20T194438.png
 security:
 - kind: authentication
-  name: Stability Ai Authentication
+  name: Stability AI Authentication
   slug: stability-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stability Ai Domain Security
+  name: Stability AI Domain Security
   slug: stability-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: stability-ai-creative-upscale
+  slug: stability-ai-creative-upscale
+- name: stability-ai-image-to-video
+  slug: stability-ai-image-to-video
 slug: stability-ai
 tags:
 - 3D Generation

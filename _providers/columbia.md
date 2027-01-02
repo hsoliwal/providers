@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Columbia Agentic Access
+  name: Columbia University Agentic Access
   operation_count: 0
   slug: columbia-agentic-access
   summary_line: 0 operations
@@ -78,10 +88,11 @@ apis:
   slug: redivis
 - baseURL: https://hours.library.columbia.edu/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Library locations and their posted opening hours.
   name: Columbia University Locations API
   slug: columbia-locations-api
-artifact_total: 27
+artifact_total: 26
 common:
 - group: company
   title: ''
@@ -225,30 +236,30 @@ description: 'Columbia University is a private Ivy League research university in
   service is gated behind a UNI login, and the IRI/LDEO Climate Data Library now redirects its data paths to a login form. Columbia publishes no OpenAPI, no developer portal reachable without affiliation, no changelog, no llms.txt and no API terms, and it reserves the hostname api.library.columbia.edu while serving nothing but a placeholder there. Most consequentially for machine access, Columbia defends its estate with two different anti-bot products: a Cloudflare managed challenge across the central web estate, and an Anubis proof-of-work challenge in front of the Libraries'' entire discovery layer — the CLIO catalogue, Academic Commons and GeoData — which returns HTTP 200 with a bot-check body and made the institution''s OAI-PMH endpoint unverifiable. Learning management runs on Instructure''s Canvas and the research data platform on Redivis; both are tenant relationships, recorded as such and scored against their vendors.'
 examples:
 - key_count: 4
-  name: Columbia Crossref Member Example
+  name: Columbia University Crossref Member Example
   slug: columbia-crossref-member-example
 - key_count: 1
-  name: Columbia Datacite Client Example
+  name: Columbia University Datacite Client Example
   slug: columbia-datacite-client-example
 - key_count: 2
-  name: Columbia Library Hours Error 400 Example
+  name: Columbia University Library Hours Error 400 Example
   slug: columbia-library-hours-error-400-example
 - key_count: 2
-  name: Columbia Library Hours Error 404 Example
+  name: Columbia University Library Hours Error 404 Example
   slug: columbia-library-hours-error-404-example
 - key_count: 1
-  name: Columbia Library Hours Location Day Example
+  name: Columbia University Library Hours Location Day Example
   slug: columbia-library-hours-location-day-example
 - key_count: 1
-  name: Columbia Library Hours Location Range Example
+  name: Columbia University Library Hours Location Range Example
   slug: columbia-library-hours-location-range-example
 - key_count: 1
-  name: Columbia Library Hours Open Now Example
+  name: Columbia University Library Hours Open Now Example
   slug: columbia-library-hours-open-now-example
 finops:
 - has_sources: true
   method: generated
-  name: Columbia Finops
+  name: Columbia University Finops
   primary_unit: ''
   service_category: Education
   slug: columbia-finops
@@ -276,13 +287,13 @@ overview: 'Columbia University publishes 1 API contract indexed on the [APIs.io]
 
   Columbia University''s developer surface includes engineering blog, authentication, code examples, and 27 more developer resources.'
 plans:
-- name: Columbia Plans Pricing
+- name: Columbia University Plans Pricing
   plan_count: 2
   slug: columbia-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Columbia Rate Limits
+  name: Columbia University Rate Limits
   slug: columbia-rate-limits
 rules:
 - authorship: derived
@@ -296,14 +307,20 @@ rules:
     info: 0
     warn: 0
   slug: columbia-rules
-scopes:
-- name: Columbia Scopes
-  scope_count: 0
-  slug: columbia-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.3
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 18.4
+      score: 11.3
+      weight: 0.15
+    base: 35.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.29
   coverage:
     artifact_dirs: 23
     catalog_earned: 46.8
@@ -311,14 +328,14 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.1
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 3.8
-    contract_quality: 66.1
-    developer_ergonomics: 33.3
+    contract_quality: 73.8
+    developer_ergonomics: 32.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +343,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.9
+  previous_composite: 34.2
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -340,9 +357,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -351,11 +368,11 @@ score:
 screenshot: https://apis.io/screenshots/columbia/columbia-2026-06-20T174808.png
 security:
 - kind: authentication
-  name: Columbia Authentication
+  name: Columbia University Authentication
   slug: columbia-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Columbia Domain Security
+  name: Columbia University Domain Security
   slug: columbia-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: columbia

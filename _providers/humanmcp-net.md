@@ -14,39 +14,49 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: flavored
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-06'
+  score: 6.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: HumanMCP provides a personal server and federated network enabling creators to prove authorship of their works using cryptographic signatures.
   name: humanMCP API
   slug: humanmcp-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/humanmcp-net/llms/humanmcp-net-llms.txt
@@ -118,15 +128,21 @@ overview: 'humanmcp-net is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   humanmcp-net''s developer surface includes API reference and 8 more developer resources.'
-random_paper: 5
-scopes:
-- name: Humanmcp Net Scopes
-  scope_count: 0
-  slug: humanmcp-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 29
 score:
   band: minimal
-  composite: 7.8
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 8.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.59
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -134,21 +150,21 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.0
     discoverability: 66.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.7
+  previous_composite: 6.4
   provenance:
     conformance: unknown
     mcp: first-party
@@ -157,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -168,11 +184,11 @@ score:
 screenshot: https://apis.io/screenshots/humanmcp-net/humanmcp-net-2026-11-03T133534.png
 security:
 - kind: authentication
-  name: Humanmcp Net Authentication
+  name: humanmcp-net Authentication
   slug: humanmcp-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Humanmcp Net Domain Security
+  name: humanmcp-net Domain Security
   slug: humanmcp-net-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: humanmcp-net

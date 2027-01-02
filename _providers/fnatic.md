@@ -13,33 +13,42 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -250,6 +259,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/fnatic_stock/
+- group: commercial
+  href: https://artifacts.apis.io/fnatic/terms/fnatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fnatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fnatic/privacy/fnatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fnatic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fnatic/eligibility/fnatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fnatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fnatic/ai-preferences/fnatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fnatic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fnatic/data-license/fnatic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fnatic-data-license.yml
 created: '2026-08-04'
 description: 'Fnatic is a London-headquartered global esports performance brand founded in 2004, fielding 20+ professional players across five game titles, operating four offices and facilities in London, Berlin, Belgrade and Tokyo with 100+ staff, and claiming $16m+ in prize money, 33m+ social followers and $55m raised from institutional investors. Beyond competition it runs two commercial businesses: Fnatic Gear, an award-winning esports hardware line (mice, keyboards, headsets and pads) launched in 2016, and an apparel and merchandise store. Fnatic operates no developer program and publishes no OpenAPI, no developer portal and no API documentation — fnatic.com is a Next.js front end over a Sanity CMS with a first-party member-account system ("Fnatic ID") that exposes no discovery document. Its one machine-readable surface is the Shopify-hosted store at shop.fnatic.com, which serves an anonymously introspectable Storefront GraphQL API, a Universal Commerce Protocol merchant profile with
   a UCP MCP commerce endpoint, OpenID Connect and RFC 8414/9728 discovery for customer accounts, and a provider-authored /agents.md (mirrored at /llms.txt) that tells AI agents which surface to use and requires explicit buyer approval before any agent completes a payment.'
@@ -266,8 +300,8 @@ network: true
 overview: 'Fnatic is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Esports, Gaming, Entertainment, and Sports.
 
 
-  Fnatic''s developer surface includes documentation, authentication, support, engineering blog, signup flow, YouTube channel, and 38 more developer resources.'
-random_paper: 5
+  Fnatic''s developer surface includes documentation, authentication, support, engineering blog, signup flow, YouTube channel, and 43 more developer resources.'
+random_paper: 29
 scopes:
 - name: Fnatic Scopes
   scope_count: 4
@@ -275,22 +309,33 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.4
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 27.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.84
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 10.4
-    developer_ergonomics: 30.4
+    contract_quality: 11.9
+    developer_ergonomics: 29.7
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -299,7 +344,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 28.4
+  previous_composite: 29.7
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -310,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -327,7 +372,7 @@ security:
 - kind: domain-security
   name: Fnatic Domain Security
   slug: fnatic-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Answer a Fnatic Shop policy or content question

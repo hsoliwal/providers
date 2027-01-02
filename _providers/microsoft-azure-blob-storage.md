@@ -14,104 +14,74 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: verified
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 29
+- acting_count: 82
   human_in_the_loop: 0
-  name: Microsoft Azure Blob Storage Agentic Access
-  operation_count: 45
+  name: Azure Blob Storage Agentic Access
+  operation_count: 118
   slug: microsoft-azure-blob-storage-agentic-access
-  summary_line: 45 operations · 29 acting
-api_count: 3
+  summary_line: 118 operations · 82 acting
+api_count: 2
 apis:
 - description: The Azure Data Lake Storage Gen2 REST APIs allow interaction with Azure Blob Storage through a file system interface. They enable creation and management of file systems, directories, and files on sto
   name: Azure Data Lake Storage Gen2 REST API
   slug: azure-data-lake-storage-gen2-rest-api
 - baseURL: https://{accountName}.blob.core.windows.net
   baseurl_source: declared
-  description: Operations specific to append blobs including append block
-  name: Azure Blob Storage Append Blobs API
-  slug: microsoft-azure-blob-storage-append-blobs-api
-- description: The Azure Blob Storage REST API API from Azure Blob Storage — 1 operation(s) for azure blob storage rest api.
-  name: Azure Blob Storage Azure Blob Storage REST API
-  slug: microsoft-azure-blob-storage-azure-blob-storage-rest-api-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: Operations on blobs including get, put, delete, and metadata
-  name: Azure Blob Storage Blobs API
-  slug: microsoft-azure-blob-storage-blobs-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: Operations specific to block blobs including put block and put block list
-  name: Azure Blob Storage Block Blobs API
-  slug: microsoft-azure-blob-storage-block-blobs-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: Operations on blob containers
-  name: Azure Blob Storage Containers API
-  slug: microsoft-azure-blob-storage-containers-api
-- baseURL: https://{accountName}.blob.core.windows.net
-  baseurl_source: declared
-  description: Operations specific to page blobs including put page and get page ranges
-  name: Azure Blob Storage Page Blobs API
-  slug: microsoft-azure-blob-storage-page-blobs-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The appendblob API from Azure Blob Storage — 3 operation(s) for appendblob.
-  name: Azure Blob Storage Appendblob API
-  slug: microsoft-azure-blob-storage-appendblob-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The blob API from Azure Blob Storage — 23 operation(s) for blob.
-  name: Azure Blob Storage Blob API
-  slug: microsoft-azure-blob-storage-blob-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The blockblob API from Azure Blob Storage — 3 operation(s) for blockblob.
-  name: Azure Blob Storage Blockblob API
-  slug: microsoft-azure-blob-storage-blockblob-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The container API from Azure Blob Storage — 13 operation(s) for container.
-  name: Azure Blob Storage Container API
-  slug: microsoft-azure-blob-storage-container-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The pageblob API from Azure Blob Storage — 8 operation(s) for pageblob.
-  name: Azure Blob Storage Pageblob API
-  slug: microsoft-azure-blob-storage-pageblob-api
-- baseURL: https://{accountName}.dfs.core.windows.net
-  baseurl_source: declared
-  description: The service API from Azure Blob Storage — 7 operation(s) for service.
-  name: Azure Blob Storage Service API
-  slug: microsoft-azure-blob-storage-service-api
-artifact_total: 65
+  description: The Azure Storage Blob Service API from Azure Blob Storage — 1 operation(s) for azure storage blob service.
+  name: Azure Blob Storage Azure Storage Blob Service API
+  phrasing_intents:
+  - id: Blob_Download
+    intent: Download a blob
+    question: How do I download a blob from my storage container?
+  - id: Blob_StartCopyFromUrl
+    intent: Copy a blob from a URL
+    question: How do I copy a blob from a public URL into my container?
+  - id: Blob_Delete
+    intent: Delete a blob
+    question: How do I delete a blob from my storage account?
+  - id: Blob_GetProperties
+    intent: Get a blob's properties
+    question: What metadata and properties does a blob have?
+  phrasing_ops: 4
+  slug: microsoft-azure-blob-storage-azure-storage-blob-service-api
+artifact_total: 55
 asyncapis:
 - description: ''
   name: Microsoft Azure Blob Storage Events
@@ -187,6 +157,11 @@ collections:
   name: Azure Blob Storage REST Append Blobs ?restype=service&comp=userdelegationkey API
   slug: open-microsoft-azure-blob-storage-restype-service-comp-userdelegationkey-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-blob-storage/scopes/microsoft-azure-blob-storage-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/microsoft-azure-blob-storage-scopes.yml
 - group: operate
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/rate-limits/microsoft-azure-blob-storage-rate-limits.yml
   title: ''
@@ -308,7 +283,7 @@ common:
   url: finops/microsoft-azure-blob-storage-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/capabilities/microsoft-azure-blob-storage-capability-edges.yml
-  title: ''
+  title: Azure Blob Storage Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-blob-storage-capability-edges.yml
 - group: operate
@@ -332,7 +307,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/LICENSE
 - group: build
@@ -434,12 +409,17 @@ common:
   title: ''
   type: Pricing
   url: https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-blob-storage/deprecation/microsoft-azure-blob-storage-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-blob-storage-deprecation-policy.yml
 created: '2024'
 description: Microsoft Azure Blob Storage is a service for storing large amounts of unstructured object data, such as text or binary data, that can be accessed from anywhere in the world via HTTP or HTTPS. Its date-versioned REST API (x-ms-version, latest 2027-03-07) manages containers and block, append and page blobs at https://{accountName}.blob.core.windows.net, with official SDKs for .NET, Java, JavaScript, Python, Go and Rust, the Azure CLI, and storage tools in the Azure MCP Server.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Blob Storage Finops
+  name: Azure Blob Storage Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-blob-storage-finops
@@ -509,21 +489,21 @@ modified: '2026-11-05'
 name: Azure Blob Storage
 nav: Providers
 network: true
-overview: 'Azure Blob Storage publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Append Blobs API, Azure Blob Storage REST API, Blobs API, and 10 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
+overview: 'Azure Blob Storage publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Azure Storage Blob Service API, and 1 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
 
 
   The Azure Blob Storage catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Azure Blob Storage''s developer surface includes CLI, authentication, developer portal, support, engineering blog, getting-started guide, changelog, and 48 more developer resources.'
+  Azure Blob Storage''s developer surface includes CLI, authentication, developer portal, support, engineering blog, getting-started guide, changelog, and 50 more developer resources.'
 plans:
-- name: Microsoft Azure Blob Storage Plans Pricing
+- name: Azure Blob Storage Plans Pricing
   plan_count: 0
   slug: microsoft-azure-blob-storage-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Microsoft Azure Blob Storage Rate Limits
+  name: Azure Blob Storage Rate Limits
   slug: microsoft-azure-blob-storage-rate-limits
 rules:
 - authorship: generated
@@ -538,47 +518,74 @@ rules:
     warn: 3
   slug: microsoft-azure-blob-storage-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: Azure Blob Storage API Rules
-  rule_count: 59
+  rule_count: 43
   severity_counts:
-    error: 43
+    error: 41
     hint: 0
-    info: 8
-    warn: 8
+    info: 1
+    warn: 1
   slug: microsoft-azure-blob-storage-rules
+scopes:
+- name: Azure Blob Storage Scopes
+  scope_count: 1
+  slug: microsoft-azure-blob-storage-scopes
+  summary_line: 1 scope · implicit
 score:
-  band: exemplar
-  composite: 68.5
+  band: strong
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.09
+      facet: regulatory
+      mean: 15.1
+      score: 35.7
+      weight: 0.15
+    - against: base
+      contribution: 4.15
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.02
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 77.8
+    artifact_dirs: 47
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.0
+  delta: -1.4
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 70.7
-    developer_ergonomics: 81.5
-    discoverability: 76.7
-    operational_transparency: 84.2
+    contract_quality: 54.4
+    developer_ergonomics: 85.0
+    discoverability: 71.7
+    operational_transparency: 83.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 55.5
+  previous_composite: 66.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -586,21 +593,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-azure-blob-storage/microsoft-azure-blob-storage-2026-06-20T185402.png
 security:
 - kind: authentication
-  name: Microsoft Azure Blob Storage Authentication
+  name: Azure Blob Storage Authentication
   slug: microsoft-azure-blob-storage-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Microsoft Azure Blob Storage Domain Security
+  name: Azure Blob Storage Domain Security
   slug: microsoft-azure-blob-storage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

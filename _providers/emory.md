@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 186
+- acting_count: 185
   human_in_the_loop: 4
-  name: Emory Agentic Access
+  name: Emory University Agentic Access
   operation_count: 344
   slug: emory-agentic-access
-  summary_line: 344 operations · 186 acting · 4 human-in-the-loop
+  summary_line: 344 operations · 185 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - description: Emory's instance of the Instructure Canvas learning management system exposes the standard Canvas LMS REST API. Access requires an Emory Canvas account and developer keys / API access tokens; the refe
@@ -368,21 +378,21 @@ description: 'Emory University is a private research university in Atlanta, Geor
   was Emory-operated and is the source of the 22 OpenAPI contracts held here, but the host now serves a stock nginx page and refuses TLS; those contracts are kept as a retired, correctly attributed Emory surface. Everything else that looks like an Emory API is a tenancy: Canvas on Instructure, library discovery on Ex Libris Primo, and the Course Atlas catalog on CourseLeaf.'
 examples:
 - key_count: 2
-  name: Emory Get Item Example
+  name: Emory University Get Item Example
   slug: emory-get-item-example
 - key_count: 2
-  name: Emory List Annotations Example
+  name: Emory University List Annotations Example
   slug: emory-list-annotations-example
 - key_count: 2
-  name: Emory List Collections Example
+  name: Emory University List Collections Example
   slug: emory-list-collections-example
 - key_count: 2
-  name: Emory List Folders Example
+  name: Emory University List Folders Example
   slug: emory-list-folders-example
 finops:
 - has_sources: true
   method: generated
-  name: Emory Finops
+  name: Emory University Finops
   primary_unit: ''
   service_category: Education
   slug: emory-finops
@@ -402,16 +412,16 @@ json_schemas:
   property_count: 13
   slug: emory-item
 json_structures:
-- name: Emory Annotation Structure
+- name: Emory University Annotation Structure
   property_count: 14
   slug: emory-annotation-structure
-- name: Emory Collection Structure
+- name: Emory University Collection Structure
   property_count: 10
   slug: emory-collection-structure
-- name: Emory Folder Structure
+- name: Emory University Folder Structure
   property_count: 15
   slug: emory-folder-structure
-- name: Emory Item Structure
+- name: Emory University Item Structure
   property_count: 13
   slug: emory-item-structure
 jsonld:
@@ -432,13 +442,13 @@ overview: 'Emory University publishes 1 API contract indexed on the [APIs.io](ht
 
   Emory University''s developer surface includes authentication, GitHub presence, engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Emory Plans Pricing
+- name: Emory University Plans Pricing
   plan_count: 2
   slug: emory-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 1
-  name: Emory Rate Limits
+  name: Emory University Rate Limits
   slug: emory-rate-limits
 rules:
 - authorship: generated
@@ -465,7 +475,24 @@ rules:
   slug: emory-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 18.4
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 32.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.6
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.7
@@ -473,14 +500,14 @@ score:
     catalog_gap: 62.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 53.8
-    developer_ergonomics: 38.1
+    contract_quality: 58.4
+    developer_ergonomics: 37.2
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -488,7 +515,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.8
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -502,9 +529,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -512,11 +539,11 @@ score:
 screenshot: https://apis.io/screenshots/emory/emory-2026-07-25T213244.png
 security:
 - kind: authentication
-  name: Emory Authentication
+  name: Emory University Authentication
   slug: emory-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Emory Domain Security
+  name: Emory University Domain Security
   slug: emory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: emory

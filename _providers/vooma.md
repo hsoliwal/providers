@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -133,7 +143,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/vooma/capabilities/vooma-capability-edges.yml
-  title: ''
+  title: Vooma Business Capability Map
   type: CapabilityMap
   url: capabilities/vooma-capability-edges.yml
 - group: auth
@@ -257,6 +267,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/vooma-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/vooma/terms/vooma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vooma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vooma/privacy/vooma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vooma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vooma/eligibility/vooma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vooma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vooma/ai-preferences/vooma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vooma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vooma/data-license/vooma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vooma-data-license.yml
 created: '2026-07-17'
 description: Vooma builds AI agents for the freight industry, automating the back office of freight brokers and carriers. Its agents quote loads from email, build orders in the TMS, schedule facility appointments, cover loads with carriers, and track shipments end to end. The Vooma Public API (api.vooma.ai/v0) lets enterprise customers integrate their own TMS, exposing quotes, shipments, movements, carriers, customers, locations, contacts, and tracking status, with webhook events for orders, carriers, customers, locations, appointments, and tracking updates.
 image: https://cdn.prod.website-files.com/68ed090d0998c3c224a59e7c/69125b78bbe508e2ec38f42d_vooma-webclip.png
@@ -265,14 +300,14 @@ modified: '2026-07-21'
 name: Vooma
 nav: Providers
 network: true
-overview: 'Vooma publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carriers API, Contacts API, Customers API, and 7 more. Tagged areas include Company, Artificial Intelligence, Freight, Logistics, and Transportation.
+overview: 'Vooma publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Carriers API, Contacts API, Customers API, and 7 more. Tagged areas include Company, Artificial Intelligence, Freight, Logistics, and Transportation.
 
 
   The Vooma catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vooma''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
-random_paper: 18
+  Vooma''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -288,28 +323,45 @@ rules:
   slug: vooma-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 49.4
-    developer_ergonomics: 58.9
+    contract_quality: 57.3
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 48.1
+    operational_transparency: 23.8
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
@@ -320,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

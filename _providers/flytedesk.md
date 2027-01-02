@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The first-party GraphQL API behind the flytedesk application — the campus advertising marketplace covering suppliers (campus media organizations), campuses, buyers, audiences, ad shops, campaigns, ads
@@ -112,6 +122,39 @@ common:
   title: ''
   type: Login
   url: https://platform.flytedesk.com/auth/users/sign_in
+- group: commercial
+  href: https://artifacts.apis.io/flytedesk/terms/flytedesk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flytedesk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flytedesk/privacy/flytedesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flytedesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flytedesk/eligibility/flytedesk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flytedesk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flytedesk/ai-preferences/flytedesk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flytedesk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flytedesk/data-license/flytedesk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flytedesk-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flytedesk/flytedesk-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/flytedesk/claude-plugins
 created: '2026-07-17'
 description: flytedesk is the campus advertising platform that connects national brands with college media across the United States. Founded in 2015 in Boulder, Colorado, it operates the largest network of campus media in the US, letting advertisers create, book, manage, and measure national campaigns across print, digital, email newsletters, social, influencer, radio, and out-of-home channels reaching millions of college students. For college publishers and campus media organizations, its self-serve platform provides tools to build, manage, and monetize their media ecosystem, along with an Audience Builder for targeting. flytedesk is backed by Techstars. The company publishes no developer portal, no API reference and no SDK, but it does operate a first-party GraphQL API at api.app.flytedesk.com with introspection enabled, so its full 374-type schema is publicly readable and is captured here.
 image: https://cdn.prod.website-files.com/69a96def413819b7db64de8c/69c65e8608f9f4200cad70f3_Homepage_1.png
@@ -123,35 +166,46 @@ network: true
 overview: 'FlyteDesk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Media, Campus Media, and College Advertising.
 
 
-  FlyteDesk''s developer surface includes engineering blog, support, and 13 more developer resources.'
+  FlyteDesk''s developer surface includes engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Flytedesk Plans Pricing
+- name: FlyteDesk Plans Pricing
   plan_count: 0
   slug: flytedesk-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Flytedesk Rate Limits
+  name: FlyteDesk Rate Limits
   slug: flytedesk-rate-limits
 score:
   band: thin
-  composite: 28.6
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 18.4
+      score: 19.8
+      weight: 0.15
+    base: 32.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 4.5
-    contract_quality: 35.1
-    developer_ergonomics: 26.2
+    contract_quality: 40.2
+    developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 28.6
+    operational_transparency: 4.8
+  previous_composite: 32.2
   provenance:
     conformance: derived
     mcp: derived
@@ -161,9 +215,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/flytedesk/flytedesk-2026-07-25T214857.png
 security:
 - kind: authentication
-  name: Flytedesk Authentication
+  name: FlyteDesk Authentication
   slug: flytedesk-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Flytedesk Domain Security
+  name: FlyteDesk Domain Security
   slug: flytedesk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

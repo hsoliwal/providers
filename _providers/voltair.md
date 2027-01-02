@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.voltairlabs.com
@@ -177,7 +187,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/voltair/capabilities/voltair-capability-edges.yml
-  title: ''
+  title: Voltair Business Capability Map
   type: CapabilityMap
   url: capabilities/voltair-capability-edges.yml
 - group: other
@@ -267,17 +277,17 @@ common:
   url: llms/voltair-llms.txt
 - group: agent
   href: https://artifacts.apis.io/voltair/skills/voltair-plan-inspection-mission.md
-  title: ''
+  title: Plan and schedule a Voltair inspection mission
   type: AgentSkill
   url: skills/voltair-plan-inspection-mission.md
 - group: agent
   href: https://artifacts.apis.io/voltair/skills/voltair-retrieve-inspection-results.md
-  title: ''
+  title: Retrieve Voltair inspection results, defects, and media
   type: AgentSkill
   url: skills/voltair-retrieve-inspection-results.md
 - group: agent
   href: https://artifacts.apis.io/voltair/skills/voltair-manage-webhooks-and-keys.md
-  title: ''
+  title: Operate Voltair webhooks and API keys safely
   type: AgentSkill
   url: skills/voltair-manage-webhooks-and-keys.md
 created: '2026-07-17'
@@ -288,14 +298,14 @@ modified: '2026-07-21'
 name: Voltair
 nav: Providers
 network: true
-overview: 'Voltair publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Clusters API, ClusterVisits API, and 13 more. Tagged areas include Drones, Earth Observation, Infrastructure Inspection, Utilities, and Energy.
+overview: 'Voltair publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Assets API, Clusters API, ClusterVisits API, and 13 more. Tagged areas include Drones, Earth Observation, Infrastructure Inspection, Utilities, and Energy.
 
 
   The Voltair catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Voltair''s developer surface includes documentation, API reference, authentication, and 19 more developer resources.'
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Voltair Rate Limits
@@ -315,23 +325,40 @@ rules:
   slug: voltair-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 13.2
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -2.7
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.8
-    developer_ergonomics: 30.4
+    contract_quality: 60.7
+    developer_ergonomics: 29.7
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    operational_transparency: 11.9
+  previous_composite: 32.9
   provenance:
     conformance: derived
     contracts:
@@ -346,13 +373,13 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/voltair/voltair-2026-10-11T133118.png
 security:
 - kind: authentication

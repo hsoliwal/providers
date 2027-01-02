@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,6 +89,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/raven-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/raven/terms/raven-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raven-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raven/privacy/raven-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raven-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raven/eligibility/raven-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raven-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/raven/data-license/raven-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raven-data-license.yml
 created: '2026-07-17'
 description: Raven is a runtime security platform that protects applications from the inside, detecting and preventing malicious code execution as it happens rather than relying only on perimeter defenses. Its capabilities span Runtime Prevention (blocking exploit execution regardless of CVE availability), Runtime ADR (application-level attack detection and response with forensics), Runtime AI-Agents (discovering and monitoring AI agents in an environment), Runtime SCA (prioritizing vulnerable dependencies by actual execution), and Runtime Gatekeeper (keeping risky applications out of production). The platform is self-hosted on Kubernetes, deployed via Helm/OCI charts and a sensor operator across AWS, Azure, and GCP, and is positioned as an application-level alternative to WAF, EDR, RASP, SCA, and ASPM tools. Raven is a portfolio company of Norwest Venture Partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/raven.png
@@ -90,35 +120,47 @@ network: true
 overview: 'Raven is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Application Security, Runtime Security, and Cybersecurity.
 
 
-  Raven''s developer surface includes documentation, engineering blog, pricing, and 6 more developer resources.'
-random_paper: 12
+  Raven''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 14.0
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 15.1
+      score: 13.0
+      weight: 0.15
+    base: 15.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.21
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.0
+  previous_composite: 14.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

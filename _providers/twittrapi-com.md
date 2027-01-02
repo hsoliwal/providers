@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Twittrapi Com Agentic Access
+  name: twittrapi-com Agentic Access
   operation_count: 112
   slug: twittrapi-com-agentic-access
   summary_line: 112 operations · 59 acting
@@ -53,54 +63,211 @@ apis:
   baseurl_source: declared
   description: POST endpoints that act on your own X account with your session cookie and your own proxy. Never retried by the gateway.
   name: twittrapi-com Account actions API
+  phrasing_intents:
+  - id: clientCreate
+    intent: Post a tweet from my account
+    question: How do I post a tweet from my own X account?
+  - id: clientReply
+    intent: Reply to a tweet from my account
+    question: How do I reply to a tweet from my own X account?
+  - id: clientLike
+    intent: Like a tweet from my account
+    question: How do I like a tweet from my own X account?
+  - id: clientUnlike
+    intent: Unlike a tweet from my account
+    question: How do I remove a like from a tweet on my own account?
+  - id: clientRetweet
+    intent: Retweet a tweet from my account
+    question: How do I retweet a tweet from my own X account?
+  - id: clientUnretweet
+    intent: Undo a retweet from my account
+    question: How do I undo a retweet on my own account?
+  - id: clientDeletetweet
+    intent: Delete one of my own tweets
+    question: How do I delete a tweet I posted from my own account?
+  - id: clientPin
+    intent: Pin one of my own tweets
+    question: How do I pin a tweet to the top of my profile?
+  phrasing_ops: 64
   slug: twittrapi-com-account-actions-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Your TwittrAPI key and balance.
   name: twittrapi-com Account API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check my prepaid key balance
+    question: How many requests are left on my prepaid key?
+  phrasing_ops: 1
   slug: twittrapi-com-account-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Communities endpoints (read-only GET).
   name: twittrapi-com Communities API
+  phrasing_intents:
+  - id: communitiesSearchSearchterm
+    intent: Search X Communities by keyword
+    question: Which X Communities exist about a given keyword?
+  - id: communitiesCommunityid
+    intent: Get a community's details
+    question: What are the rules and member count of a community?
+  - id: communitiesCommunityidAbout
+    intent: Get a community's About page
+    question: What does a community's About page say about its rules and creation date?
+  - id: communitiesCommunityidTweets
+    intent: List tweets posted in a community
+    question: What tweets have been posted in a community?
+  - id: communitiesCommunityidMembers
+    intent: List a community's members
+    question: Who are the members of a community?
+  - id: communitiesCommunityidMembersSearch
+    intent: Find a member by username in a community
+    question: Can I find a member of a community by their username?
+  - id: communitiesCommunityidModerators
+    intent: List a community's moderators and admins
+    question: Who are the moderators and admins of a community?
+  phrasing_ops: 7
   slug: twittrapi-com-communities-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Jobs endpoints (read-only GET).
   name: twittrapi-com Jobs API
+  phrasing_intents:
+  - id: jobsSearchSearchterm
+    intent: Search jobs by keyword
+    question: How do I find jobs posted on X by keyword?
+  - id: jobsJobid
+    intent: Get a job listing
+    question: What does a single job listing include?
+  - id: jobsFindLocationTerm
+    intent: Find job location IDs
+    question: What location IDs can I use to filter job searches?
+  phrasing_ops: 3
   slug: twittrapi-com-jobs-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Lists endpoints (read-only GET).
   name: twittrapi-com Lists API
+  phrasing_intents:
+  - id: listsDetails
+    intent: Get a list's details
+    question: Who owns a list and how many members and subscribers does it have?
+  - id: listsTweets
+    intent: Get the tweets from a list
+    question: What are the latest tweets from the members of a list?
+  - id: listsMembers
+    intent: List the members of a list
+    question: Which accounts are members of a list?
+  - id: listsFollowers
+    intent: List the followers of a list
+    question: Which accounts follow a list?
+  phrasing_ops: 4
   slug: twittrapi-com-lists-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Misc endpoints (read-only GET).
   name: twittrapi-com Misc API
+  phrasing_intents:
+  - id: miscEmojis
+    intent: List X's hashflags
+    question: Which hashtags show a custom emoji on X?
+  - id: spacesSpaceid
+    intent: Get a Space's details
+    question: Who hosts a Space and who is in it?
+  phrasing_ops: 2
   slug: twittrapi-com-misc-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Search endpoints (read-only GET).
   name: twittrapi-com Search API
+  phrasing_intents:
+  - id: search
+    intent: Search tweets or people
+    question: How do I search tweets with the same syntax as the X search box?
+  phrasing_ops: 1
   slug: twittrapi-com-search-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Trends endpoints (read-only GET).
   name: twittrapi-com Trends API
+  phrasing_intents:
+  - id: trendsLocationid
+    intent: Get trending topics for a place
+    question: What is trending on X right now in a given country?
+  - id: miscLocations
+    intent: List places with trends
+    question: Which places have trending topics on X?
+  phrasing_ops: 2
   slug: twittrapi-com-trends-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Tweets endpoints (read-only GET).
   name: twittrapi-com Tweets API
+  phrasing_intents:
+  - id: tweetTweetid
+    intent: Get a tweet with its replies
+    question: How do I read a tweet along with the replies it got?
+  - id: simpletweetTweetid
+    intent: Get a single tweet without replies
+    question: Can I fetch just one tweet without the replies?
+  - id: tweetTweetsByIds
+    intent: Fetch several tweets by ID
+    question: Can I fetch up to 100 tweets in one call?
+  - id: tweetTweetidArticle
+    intent: Get a tweet with its attached article
+    question: How do I read the full article behind a tweet?
+  - id: tweetTweetidReplies
+    intent: List only the replies to a tweet
+    question: Can I see just the replies to a tweet, not the tweet itself?
+  - id: tweetTweetidThread
+    intent: Get the author's thread around a tweet
+    question: Can I see the author's own thread around a tweet?
+  - id: tweetTweetidFavorites
+    intent: List who liked my own tweet
+    question: Who liked one of my own tweets?
+  - id: tweetTweetidRetweets
+    intent: List who retweeted a tweet
+    question: Can I see who retweeted a given tweet?
+  phrasing_ops: 9
   slug: twittrapi-com-tweets-api
 - baseURL: https://api.twittrapi.com
   baseurl_source: declared
   description: Users endpoints (read-only GET).
   name: twittrapi-com Users API
+  phrasing_intents:
+  - id: userByUsernameUsername
+    intent: Look up a user profile by handle
+    question: How do I get the profile of a Twitter account from its username?
+  - id: userUserid
+    intent: Look up a user profile by numeric ID
+    question: How do I fetch a Twitter profile when I already have the user's numeric ID?
+  - id: userUsersByIds
+    intent: Look up several users by ID
+    question: How do I fetch profiles for up to 500 users in one call?
+  - id: userUsernamesToIds
+    intent: Convert handles to numeric user IDs
+    question: How do I turn a list of Twitter handles into their numeric user IDs?
+  - id: usernameToIdUsername
+    intent: Get one user ID from a handle
+    question: What is the numeric user ID behind a Twitter handle?
+  - id: userAboutUsername
+    intent: Get the About this account panel data
+    question: How do I see the location, join date and username changes for a Twitter account?
+  - id: userAboutBatch
+    intent: Get About this account data for many handles
+    question: How do I get the About this account data for up to 20 Twitter accounts in one request?
+  - id: userUseridTweets
+    intent: Get a user's tweets (not replies)
+    question: How do I pull a Twitter user's own tweets, newest first?
+  phrasing_ops: 19
   slug: twittrapi-com-users-api
-artifact_total: 35
+artifact_total: 37
 common:
+- group: other
+  href: https://artifacts.apis.io/twittrapi-com/capabilities/twittrapi-com-capability-edges.yml
+  title: twittrapi-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/twittrapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/twittrapi-com/agentic-access/twittrapi-com-agentic-access.yml
   title: ''
@@ -254,16 +421,59 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.twittrapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/twittrapi-com/terms/twittrapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twittrapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twittrapi-com/privacy/twittrapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twittrapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twittrapi-com/eligibility/twittrapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twittrapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twittrapi-com/ai-preferences/twittrapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twittrapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twittrapi-com/data-license/twittrapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twittrapi-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/twittrapi/twittrapi-skills
 created: '2026-10-31'
 description: TwittrAPI provides a REST and real‑time streaming API for Twitter/X data, delivering new tweets from watched accounts via webhook in seconds. Pricing starts at $0.0033 per 1,000 tweets, with prepaid plans and no need for an X developer account. The service supports AI agents, MCP servers, LangChain, LlamaIndex, crypto monitoring, social listening, and offers SDKs, no‑code integrations, and enterprise volume pricing.
+finops:
+- has_sources: true
+  method: derived
+  name: twittrapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: twittrapi-com-finops
+  template: true
 image: https://www.twittrapi.com/opengraph-image
 json_schemas:
 - name: CommunityPage
   property_count: 4
   slug: twittrapi-com-community-page
+- name: DataPassthrough
+  property_count: 1
+  slug: twittrapi-com-data-passthrough
 - name: JobLocationPage
   property_count: 4
   slug: twittrapi-com-job-location-page
+- name: RawPassthrough
+  property_count: 0
+  slug: twittrapi-com-raw-passthrough
 - name: TrendLocationPage
   property_count: 4
   slug: twittrapi-com-trend-location-page
@@ -286,21 +496,21 @@ modified: '2026-10-31'
 name: twittrapi-com
 nav: Providers
 network: true
-overview: 'twittrapi-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account actions API, Account API, Communities API, and 7 more. Tagged areas include Company, Twitter, X, Data API, and MCP.
+overview: 'twittrapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account actions API, Account API, Communities API, and 7 more. Tagged areas include Company, Twitter, X, Data API, and MCP.
 
 
   The twittrapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twittrapi-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  twittrapi-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
 plans:
-- name: Twittrapi Com Plans Pricing
+- name: twittrapi-com Plans Pricing
   plan_count: 1
   slug: twittrapi-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Twittrapi Com Rate Limits
+  name: twittrapi-com Rate Limits
   slug: twittrapi-com-rate-limits
 rules:
 - authorship: generated
@@ -315,30 +525,48 @@ rules:
     info: 1
     warn: 1
   slug: twittrapi-com-rules
-scopes:
-- name: Twittrapi Com Scopes
-  scope_count: 0
-  slug: twittrapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.51
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 45
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: -0.1
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 48.1
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 59.0
+    contract_quality: 74.5
+    developer_ergonomics: 64.4
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,26 +582,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/twittrapi-com/twittrapi-com-2026-11-03T145322.png
 security:
 - kind: authentication
-  name: Twittrapi Com Authentication
+  name: twittrapi-com Authentication
   slug: twittrapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Twittrapi Com Domain Security
+  name: twittrapi-com Domain Security
   slug: twittrapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Twittrapi Com Vulnerability Disclosure
+  name: twittrapi-com Vulnerability Disclosure
   slug: twittrapi-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 10

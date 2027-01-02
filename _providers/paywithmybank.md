@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Paywithmybank Agentic Access
+  name: PayWithMyBank (Trustly) Agentic Access
   operation_count: 31
   slug: paywithmybank-agentic-access
   summary_line: 31 operations · 14 acting
@@ -150,7 +160,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/paywithmybank/capabilities/paywithmybank-capability-edges.yml
-  title: ''
+  title: PayWithMyBank (Trustly) Business Capability Map
   type: CapabilityMap
   url: capabilities/paywithmybank-capability-edges.yml
 - group: company
@@ -318,14 +328,14 @@ modified: '2026-07-20'
 name: PayWithMyBank (Trustly)
 nav: Providers
 network: true
-overview: 'PayWithMyBank (Trustly) publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including accounts API, countries API, Customers API, and 9 more. Tagged areas include Company, Payments, Pay by Bank, Open Banking, and ACH.
+overview: 'PayWithMyBank (Trustly) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including accounts API, countries API, Customers API, and 9 more. Tagged areas include Company, Payments, Pay by Bank, Open Banking, and ACH.
 
 
   The PayWithMyBank (Trustly) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   PayWithMyBank (Trustly)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -341,23 +351,40 @@ rules:
   slug: paywithmybank-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 20.4
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 45.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 55.9
-    developer_ergonomics: 73.2
+    contract_quality: 57.3
+    developer_ergonomics: 71.5
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 51.8
+    operational_transparency: 11.9
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +400,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -383,11 +410,11 @@ score:
 screenshot: https://apis.io/screenshots/paywithmybank/paywithmybank-2026-08-07T191723.png
 security:
 - kind: authentication
-  name: Paywithmybank Authentication
+  name: PayWithMyBank (Trustly) Authentication
   slug: paywithmybank-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Paywithmybank Domain Security
+  name: PayWithMyBank (Trustly) Domain Security
   slug: paywithmybank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

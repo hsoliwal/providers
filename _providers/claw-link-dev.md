@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,34 +19,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Claw Link Dev Agentic Access
+  name: ClawLink Agentic Access
   operation_count: 10
   slug: claw-link-dev-agentic-access
   summary_line: 10 operations · 5 acting
@@ -54,6 +64,7 @@ api_count: 1
 apis:
 - baseURL: https://claw-link.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: List, search, and describe the tools available to the authenticated user
   name: ClawLink Discovery API
   slug: claw-link-dev-discovery-api
@@ -72,8 +83,13 @@ apis:
   description: Obtain a cllk_live_ API key. Every flow requires a signed-in human to approve in a browser. Do not probe these endpoints during passive scans; they create sessions and mint credentials.
   name: ClawLink Registration API
   slug: claw-link-dev-registration-api
-artifact_total: 16
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/claw-link-dev/capabilities/claw-link-dev-capability-edges.yml
+  title: ClawLink Business Capability Map
+  type: CapabilityMap
+  url: capabilities/claw-link-dev-capability-edges.yml
 - group: start
   title: ''
   type: Login
@@ -207,8 +223,40 @@ common:
   title: ''
   type: Pricing
   url: https://claw-link.dev/pricing
+- group: commercial
+  href: https://artifacts.apis.io/claw-link-dev/terms/claw-link-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claw-link-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claw-link-dev/privacy/claw-link-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claw-link-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claw-link-dev/compliance/claw-link-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/claw-link-dev-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/claw-link-dev/ai-preferences/claw-link-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/claw-link-dev-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://claw-link.dev/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: ClawLink provides a simple way to connect applications to AI agents. Install once and integrate Gmail, Notion, GitHub and over 1,500 apps into OpenClaw or Hermes agents, enabling seamless automation and productivity across platforms. The service focuses on AI-driven workflows, offering a developer-friendly API and extensive documentation to accelerate integration projects.
+finops:
+- has_sources: true
+  method: derived
+  name: ClawLink Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: claw-link-dev-finops
+  template: false
 image: https://claw-link.dev/og/clawlink-card.png?v=3
 json_schemas:
 - name: ExecutionResult
@@ -230,18 +278,18 @@ modified: '2026-11-03'
 name: ClawLink
 nav: Providers
 network: true
-overview: 'ClawLink publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Execution API, MCP API, and 1 more. Tagged areas include Artificial Intelligence, Integration, Automation, Productivity, and Developer Tools.
+overview: 'ClawLink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Discovery API, Execution API, MCP API, and 1 more. Tagged areas include Artificial Intelligence, Integration, Automation, Productivity, and Developer Tools.
 
 
   The ClawLink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ClawLink''s developer surface includes getting-started guide, authentication, support, engineering blog, documentation, pricing, and 23 more developer resources.'
+  ClawLink''s developer surface includes getting-started guide, authentication, support, engineering blog, documentation, pricing, and 29 more developer resources.'
 plans:
-- name: Claw Link Dev Plans Pricing
+- name: ClawLink Plans Pricing
   plan_count: 3
   slug: claw-link-dev-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -256,27 +304,46 @@ rules:
     warn: 4
   slug: claw-link-dev-rules
 scopes:
-- name: Claw Link Dev Scopes
+- name: ClawLink Scopes
   scope_count: 3
   slug: claw-link-dev-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 47.2
+  band: strong
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.96
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 71.8
+    artifact_dirs: 34
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 7.9
+    contract_quality: 69.3
+    developer_ergonomics: 45.8
+    discoverability: 83.9
+    operational_transparency: 14.3
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,28 +358,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Claw Link Dev Authentication
+  name: ClawLink Authentication
   slug: claw-link-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Claw Link Dev Domain Security
+  name: ClawLink Domain Security
   slug: claw-link-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Claw Link Dev Vulnerability Disclosure
+  name: ClawLink Vulnerability Disclosure
   slug: claw-link-dev-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Claw Link Dev Trust Center
+  name: ClawLink Trust Center
   slug: claw-link-dev-trust-center
   summary_line: SOC 2, GDPR
 slug: claw-link-dev

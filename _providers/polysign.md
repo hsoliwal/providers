@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The ABC Accounts API from PolySign — 3 operation(s) for abc accounts.
@@ -150,7 +160,12 @@ collections:
   slug: open-polysign-utility-api
 common:
 - group: other
-  title: ''
+  href: https://artifacts.apis.io/polysign/capabilities/polysign-capability-edges.yml
+  title: PolySign Business Capability Map
+  type: CapabilityMap
+  url: capabilities/polysign-capability-edges.yml
+- group: other
+  title: Ripple
   type: ParentCompany
   url: https://apis.io/providers/ripple/
 - group: agent
@@ -267,14 +282,14 @@ modified: '2026-08-02'
 name: PolySign
 nav: Providers
 network: true
-overview: 'PolySign publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABC Accounts API, ABC Memorials API, ABC Signing API, and 14 more. Tagged areas include Digital Assets, Blockchain, institutional-custody, Settlement, and Escrow.
+overview: 'PolySign publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including ABC Accounts API, ABC Memorials API, ABC Signing API, and 14 more. Tagged areas include Digital Assets, Blockchain, Institutional Custody, Settlement, and Escrow.
 
 
   The PolySign catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PolySign''s developer surface includes documentation, API reference, support, authentication, sandbox, and 19 more developer resources.'
-random_paper: 21
+  PolySign''s developer surface includes documentation, API reference, support, authentication, sandbox, and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -289,29 +304,46 @@ rules:
     warn: 4
   slug: polysign-rules
 scopes:
-- name: Polysign Scopes
+- name: PolySign Scopes
   scope_count: 1
   slug: polysign-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 27.1
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 39.6
-    developer_ergonomics: 42.3
+    contract_quality: 48.4
+    developer_ergonomics: 41.3
     discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 27.1
+    operational_transparency: 4.8
+  previous_composite: 28.6
   provenance:
     conformance: derived
     contracts:
@@ -326,9 +358,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -336,11 +368,11 @@ score:
 screenshot: https://apis.io/screenshots/polysign/polysign-2026-09-02T151711.png
 security:
 - kind: authentication
-  name: Polysign Authentication
+  name: PolySign Authentication
   slug: polysign-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Polysign Domain Security
+  name: PolySign Domain Security
   slug: polysign-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4
@@ -357,7 +389,7 @@ slug: polysign
 tags:
 - Digital Assets
 - Blockchain
-- institutional-custody
+- Institutional Custody
 - Settlement
 - Escrow
 - Capital Markets

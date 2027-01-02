@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -192,10 +202,30 @@ collections:
   slug: open-bakkt-transfers-api
 common:
 - group: other
+  href: https://artifacts.apis.io/bakkt/capabilities/bakkt-capability-edges.yml
+  title: Bakkt Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bakkt-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/bakkt/overlays/bakkt-crypto-overlay.yaml
   title: ''
   type: Overlay
   url: overlays/bakkt-crypto-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/bakkt/terms/bakkt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bakkt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bakkt/privacy/bakkt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bakkt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bakkt/eligibility/bakkt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bakkt-eligibility.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -334,14 +364,14 @@ modified: '2026-07-18'
 name: Bakkt
 nav: Providers
 network: true
-overview: 'Bakkt publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authorization API, Block Trade & Allocate API, and 14 more. Tagged areas include Company, Web3, Cryptocurrency, Digital Assets, and Trading.
+overview: 'Bakkt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Authorization API, Block Trade & Allocate API, and 14 more. Tagged areas include Company, Web3, Cryptocurrency, Digital Assets, and Trading.
 
 
   The Bakkt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bakkt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 22 more developer resources.'
-random_paper: 21
+  Bakkt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 26 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -357,23 +387,40 @@ rules:
   slug: bakkt-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.1
+      facet: regulatory
+      mean: 19.5
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.81
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.5
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 55.3
-    developer_ergonomics: 29.2
+    contract_quality: 56.1
+    developer_ergonomics: 28.5
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 40.9
+    operational_transparency: 35.7
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,9 +436,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

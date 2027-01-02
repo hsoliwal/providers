@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: REST API for managing general ledger operations including journals, chartfields, budgets, and financial reporting.
@@ -110,12 +120,27 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.oracle.com/legal/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/peoplesoft-financials/terms/peoplesoft-financials-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/peoplesoft-financials-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesoft-financials/eligibility/peoplesoft-financials-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/peoplesoft-financials-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/peoplesoft-financials/data-license/peoplesoft-financials-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/peoplesoft-financials-data-license.yml
 created: '2024-01-01'
 description: API collection for Oracle PeopleSoft Financials suite covering General Ledger, Accounts Payable, Accounts Receivable, Asset Management, and other financial modules.
 finops:
 - has_sources: false
   method: generated
-  name: Peoplesoft Financials Finops
+  name: PeopleSoft Financials Finops
   primary_unit: request
   service_category: API
   slug: peoplesoft-financials-finops
@@ -129,43 +154,55 @@ network: true
 overview: 'PeopleSoft Financials is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise, ERP, Finance, Oracle, and PeopleSoft.
 
 
-  PeopleSoft Financials'' developer surface includes authentication, developer portal, support, and 7 more developer resources.'
+  PeopleSoft Financials'' developer surface includes authentication, developer portal, support, and 10 more developer resources.'
 plans:
-- name: Peoplesoft Financials Plans Pricing
+- name: PeopleSoft Financials Plans Pricing
   plan_count: 3
   slug: peoplesoft-financials-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Peoplesoft Financials Rate Limits
+  name: PeopleSoft Financials Rate Limits
   slug: peoplesoft-financials-rate-limits
 score:
   band: emerging
-  composite: 16.6
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 15.1
+      score: 16.3
+      weight: 0.15
+    base: 16.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.53
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 16.6
+    operational_transparency: 7.1
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -174,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/peoplesoft-financials/peoplesoft-financials-2026-06-20T191554.png
 security:
 - kind: domain-security
-  name: Peoplesoft Financials Domain Security
+  name: PeopleSoft Financials Domain Security
   slug: peoplesoft-financials-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: peoplesoft-financials

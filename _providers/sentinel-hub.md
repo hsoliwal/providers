@@ -4,44 +4,54 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 2
@@ -86,11 +96,13 @@ apis:
   slug: sentinel-hub-byoc-tile-api
 - baseURL: https://services.sentinel-hub.com
   baseurl_source: declared
+  conformant_ops: 0
   description: This is an OpenAPI definition of the SpatioTemporal Asset Catalog API - Collections specification. This is a subset of the STAC API - Features specification.
   name: Sentinel Hub Catalog Collections API
   slug: sentinel-hub-catalog-collections-api
 - baseURL: https://services.sentinel-hub.com
   baseurl_source: declared
+  conformant_ops: 0
   description: This is an OpenAPI definition of the SpatioTemporal Asset Catalog API - Core specification. Any service that implements this endpoint to allow discovery of spatiotemporal assets can be considered a ST
   name: Sentinel Hub Catalog Core API
   slug: sentinel-hub-catalog-core-api
@@ -1198,7 +1210,7 @@ modified: '2026-06-13'
 name: Sentinel Hub
 nav: Providers
 network: true
-overview: 'Sentinel Hub publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async Process API, Batch Statistical API, Batch V2 Process API, and 23 more. Tagged areas include Satellite Imagery, Geospatial, Remote Sensing, Earth Observation, and NDVI.
+overview: 'Sentinel Hub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Async Process API, Batch Statistical API, Batch V2 Process API, and 23 more. Tagged areas include Satellite Imagery, Geospatial, Remote Sensing, Earth Observation, and NDVI.
 
 
   The Sentinel Hub catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -1209,7 +1221,7 @@ plans:
 - name: Sentinel Hub Plans Pricing
   plan_count: 2
   slug: sentinel-hub-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 4
   name: Sentinel Hub Rate Limits
@@ -1233,7 +1245,24 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 35.6
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.61
   coverage:
     artifact_dirs: 20
     catalog_earned: 53.3
@@ -1241,15 +1270,15 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 65.1
-    developer_ergonomics: 33.3
+    contract_quality: 74.0
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 34.2
+    operational_transparency: 11.9
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1262,9 +1291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

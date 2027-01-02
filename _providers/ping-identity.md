@@ -16,93 +16,284 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: derived
+    dynamic_client_registration: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 29
+- acting_count: 28
   human_in_the_loop: 0
   name: Ping Identity Agentic Access
   operation_count: 54
   slug: ping-identity-agentic-access
-  summary_line: 54 operations · 29 acting
+  summary_line: 54 operations · 28 acting
 api_count: 1
 apis:
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing PingOne configuration management actions.
   name: Ping Identity Configuration Management API
+  phrasing_intents:
+  - id: createSnapshot
+    intent: Create a configuration snapshot
+    question: How do I take a snapshot of my PingOne environment's configuration?
+  - id: getSnapshotById
+    intent: Get a configuration snapshot
+    question: What does a particular snapshot contain?
+  - id: getVersionsBySnapshotId
+    intent: List versions of a snapshot
+    question: Which versions exist for a snapshot?
+  - id: getVersionByIdUsingSnapshotId
+    intent: Get a version of a snapshot
+    question: Can I read one version of a snapshot by its ID?
+  phrasing_ops: 4
   slug: ping-identity-configuration-management-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci application flows policies
   name: Ping Identity DaVinci Admin Application Flow Policies API
+  phrasing_intents:
+  - id: getFlowPoliciesByDavinciApplicationId
+    intent: List flow policies for a DaVinci application
+    question: Which DaVinci flow policies are configured for my application?
+  - id: createFlowPolicyByDavinciApplicationId
+    intent: Create a flow policy on a DaVinci application
+    question: How do I add a new flow policy to a DaVinci application?
+  - id: getFlowPolicyByIdUsingDavinciApplicationId
+    intent: Get a DaVinci flow policy
+    question: What trigger and status does a specific DaVinci flow policy have?
+  - id: replaceFlowPolicyByIdUsingDavinciApplicationId
+    intent: Replace a DaVinci flow policy
+    question: How do I overwrite a DaVinci flow policy's trigger and status?
+  - id: deleteFlowPolicyByIdUsingDavinciApplicationId
+    intent: Delete a DaVinci flow policy
+    question: How do I remove a flow policy from a DaVinci application?
+  - id: getEventsByDavinciApplicationIdAndFlowPolicyId
+    intent: List events for a DaVinci flow policy
+    question: What events have been recorded for a DaVinci flow policy?
+  phrasing_ops: 6
   slug: ping-identity-davinci-admin-application-flow-policies-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci applications
   name: Ping Identity DaVinci Admin Applications API
+  phrasing_intents:
+  - id: getDavinciApplications
+    intent: List DaVinci applications in an environment
+    question: Which DaVinci applications exist in my PingOne environment?
+  - id: createDavinciApplication
+    intent: Create a DaVinci application
+    question: How do I register a new DaVinci application?
+  - id: getDavinciApplicationById
+    intent: Get a DaVinci application
+    question: What are the details of one DaVinci application?
+  - id: replaceDavinciApplicationById
+    intent: Replace a DaVinci application
+    question: How do I overwrite a DaVinci application's name or OAuth settings?
+  - id: deleteDavinciApplicationById
+    intent: Delete a DaVinci application
+    question: How do I remove a DaVinci application?
+  - id: rotateKeyByDavinciApplicationId
+    intent: Rotate a DaVinci application's API key
+    question: How do I rotate the API key of a DaVinci application?
+  - id: rotateSecretByDavinciApplicationId
+    intent: Rotate a DaVinci application's secret
+    question: How do I rotate the secret of a DaVinci application?
+  phrasing_ops: 7
   slug: ping-identity-davinci-admin-applications-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci connectors and connector instances
   name: Ping Identity DaVinci Admin Connector Instances API
+  phrasing_intents:
+  - id: getConnectorInstances
+    intent: List connector instances in an environment
+    question: Which connector instances are configured in my PingOne environment?
+  - id: createConnectorInstance
+    intent: Create a connector instance
+    question: How do I add a new connector instance to an environment?
+  - id: getConnectorInstanceById
+    intent: Get a connector instance
+    question: What connector type and properties does a specific connector instance have?
+  - id: createConnectorInstanceById
+    intent: Create a connector instance by ID
+    question: Can I create a connector instance using a specific instance ID?
+  - id: replaceConnectorInstanceById
+    intent: Replace a connector instance
+    question: How do I overwrite a connector instance's configuration?
+  - id: deleteConnectorInstanceById
+    intent: Delete a connector instance
+    question: How do I remove a connector instance from an environment?
+  phrasing_ops: 6
   slug: ping-identity-davinci-admin-connector-instances-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci connectors and connector instances
   name: Ping Identity DaVinci Admin Connectors API
+  phrasing_intents:
+  - id: getConnectors
+    intent: List connectors in an environment
+    question: Which connectors are configured in my PingOne environment?
+  - id: getConnectorById
+    intent: Get a connector by ID
+    question: How do I look up one connector by its ID?
+  - id: getDetailsByConnectorId
+    intent: Get a connector's details
+    question: Can I fetch the full details of a connector?
+  phrasing_ops: 3
   slug: ping-identity-davinci-admin-connectors-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci flow versions
   name: Ping Identity DaVinci Admin Flow Versions API
+  phrasing_intents:
+  - id: getVersionsByFlowId
+    intent: List versions of a flow
+    question: What versions exist for a flow in my environment?
+  - id: getVersionByIdUsingFlowId
+    intent: Get one version of a flow
+    question: How do I fetch a single version of a flow?
+  - id: deleteVersionByIdUsingFlowId
+    intent: Delete a flow version
+    question: How do I delete an old version of a flow?
+  - id: replaceAliasByFlowIdAndVersionId
+    intent: Set the alias of a flow version
+    question: How do I point the alias of a flow version at a different version?
+  - id: getDetailsByFlowIdAndVersionId
+    intent: Get full details of a flow version
+    question: What is the full configuration detail of a particular DaVinci flow version?
+  phrasing_ops: 5
   slug: ping-identity-davinci-admin-flow-versions-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci flows
   name: Ping Identity DaVinci Admin Flows API
+  phrasing_intents:
+  - id: getFlows
+    intent: List flows in an environment
+    question: Which flows are configured in my PingOne environment?
+  - id: createFlow
+    intent: Create a flow
+    question: How do I create a new flow in PingOne?
+  - id: getFlowById
+    intent: Get a flow by ID
+    question: What are the settings of one flow?
+  - id: replaceFlowById
+    intent: Replace a flow's definition
+    question: How do I overwrite a flow's graph data?
+  - id: deleteFlowById
+    intent: Delete a flow
+    question: How do I delete a flow?
+  - id: cloneFlowByIdAsCloneJson
+    intent: Clone a flow
+    question: How do I clone a flow?
+  - id: deployFlowByIdAsDeployJson
+    intent: Deploy a flow
+    question: How do I deploy a flow?
+  - id: validateFlowByIdAsValidateJson
+    intent: Validate a flow
+    question: How do I validate a flow's graph data?
+  phrasing_ops: 9
   slug: ping-identity-davinci-admin-flows-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing DaVinci variables
   name: Ping Identity DaVinci Admin Variables API
+  phrasing_intents:
+  - id: getVariables
+    intent: List variables in an environment
+    question: Which variables are defined in my PingOne environment?
+  - id: createVariable
+    intent: Create a variable
+    question: How do I define a new variable in an environment?
+  - id: getVariableById
+    intent: Get a variable
+    question: What type and value does a particular variable have?
+  - id: replaceVariableById
+    intent: Replace a variable
+    question: How do I change a variable's value or type?
+  - id: deleteVariableById
+    intent: Delete a variable
+    question: How do I remove a variable from an environment?
+  phrasing_ops: 5
   slug: ping-identity-davinci-admin-variables-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing PingOne environments
   name: Ping Identity Environments API
+  phrasing_intents:
+  - id: getEnvironments
+    intent: List environments
+    question: Which PingOne environments exist in my account?
+  - id: createEnvironment
+    intent: Create an environment
+    question: How do I create a new PingOne environment?
+  - id: getEnvironmentById
+    intent: Get an environment
+    question: What are the details of one PingOne environment?
+  - id: replaceEnvironmentById
+    intent: Replace an environment's details
+    question: How do I change the name or region of an existing environment?
+  - id: deleteEnvironmentById
+    intent: Delete an environment
+    question: How do I delete a PingOne environment?
+  - id: getBillOfMaterialsByEnvironmentId
+    intent: Get an environment's bill of materials
+    question: What products make up a given environment?
+  - id: replaceBillOfMaterialsByEnvironmentId
+    intent: Replace an environment's bill of materials
+    question: How do I change the products in an environment?
+  phrasing_ops: 7
   slug: ping-identity-environments-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for managing flow policies in a PingOne environment.
   name: Ping Identity Flow Policies API
+  phrasing_intents:
+  - id: getFlowPolicyById
+    intent: Get a flow policy
+    question: What does a particular flow policy contain?
+  phrasing_ops: 1
   slug: ping-identity-flow-policies-api
 - baseURL: https://api.pingone.com/v1
   baseurl_source: declared
   description: Operations for retrieving PingOne directory total identity reports
   name: Ping Identity Total Identities API
+  phrasing_intents:
+  - id: getTotalIdentities
+    intent: Count identities in an environment
+    question: How many identities are in my PingOne environment?
+  phrasing_ops: 1
   slug: ping-identity-total-identities-api
 artifact_total: 86
 collections:
@@ -269,7 +460,7 @@ common:
   type: IssueTracker
   url: https://github.com/pingidentity/pingone-openapi-specifications/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/pingidentity/pingone-openapi-specifications/blob/main/LICENSE
 - group: agent
@@ -340,13 +531,35 @@ common:
   url: https://www.pingidentity.com/en/legal/privacy.html
 - group: other
   href: https://artifacts.apis.io/ping-identity/capabilities/ping-identity-capability-edges.yml
-  title: ''
+  title: Ping Identity Business Capability Map
   type: CapabilityMap
   url: capabilities/ping-identity-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
   url: https://www.pingidentity.com/en/platform/capabilities/pricing.html
+- group: other
+  href: https://artifacts.apis.io/ping-identity/privacy/ping-identity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ping-identity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ping-identity/compliance/ping-identity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ping-identity-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pingidentity/agent-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pingidentity/ping-sdk-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pingidentity/aic-mcp-server
 created: '2025-02-08'
 description: Identity for enterprises - flawless user experience with fortified enterprise protection. Ping Identity's PingOne platform provides cloud-based identity and access management with REST APIs covering authentication, authorization, user and population management, applications, MFA, risk, verification, and more.
 finops:
@@ -504,13 +717,13 @@ modified: '2026-05-19'
 name: Ping Identity
 nav: Providers
 network: true
-overview: 'Ping Identity publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration Management API, DaVinci Admin Application Flow Policies API, DaVinci Admin Applications API, and 8 more. Tagged areas include Identity, Authentication, Authorization, SSO, and MFA.
+overview: 'Ping Identity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Configuration Management API, DaVinci Admin Application Flow Policies API, DaVinci Admin Applications API, and 8 more. Tagged areas include Identity, Authentication, Authorization, SSO, and MFA.
 
 
   The Ping Identity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ping Identity''s developer surface includes pricing, support, changelog, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
+  Ping Identity''s developer surface includes pricing, support, changelog, getting-started guide, authentication, documentation, engineering blog, and 40 more developer resources.'
 plans:
 - name: Ping Identity Plans Pricing
   plan_count: 5
@@ -518,7 +731,7 @@ plans:
 - name: Ping Identity Price Estimates
   plan_count: 0
   slug: ping-identity-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Ping Identity Rate Limits
@@ -542,27 +755,49 @@ scopes:
   slug: ping-identity-scopes
   summary_line: 26 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: base
+      contribution: -5.97
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 33.9
-    discoverability: 74.1
-    operational_transparency: 47.4
+    contract_quality: 71.9
+    developer_ergonomics: 41.3
+    discoverability: 85.7
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 55.2
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -578,9 +813,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

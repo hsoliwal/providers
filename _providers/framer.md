@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 5.5
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Build small in-editor apps that interact with the Framer Editor and CMS. Plugins can read and modify the canvas, manage CMS collections and items, register UI panels, and call out to external services
@@ -103,10 +113,18 @@ common:
   title: ''
   type: FinOps
   url: finops/framer-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.framer.com/marketplace/
 - group: other
   title: ''
   type: ProductPage
   url: https://www.framer.com/cms
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/framer/plugins
 created: '2026-05-08'
 description: 'Framer is a design tool and CMS for shipping production websites without code. The Framer developer surface is centred on in-editor extensibility: the Plugin API for building tools that interact with the Framer Editor and CMS, Code Components for custom React components, Code Overrides for HOC-style mutations, and Fetch for letting designers wire site content to external APIs without code. Framer does not publish a general-purpose REST API for site management at the time of reconciliation.'
 finops:
@@ -126,19 +144,30 @@ network: true
 overview: 'Framer is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Productivity, Design, No-Code, Web Design, and Software-as-a-Service.
 
 
-  Framer''s developer surface includes engineering blog, pricing, GitHub presence, and 9 more developer resources.'
+  Framer''s developer surface includes engineering blog, pricing, GitHub presence, and 11 more developer resources.'
 plans:
 - name: Framer Plans Pricing
   plan_count: 6
   slug: framer-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 4
   name: Framer Rate Limits
   slug: framer-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 15.1
+      score: 15.6
+      weight: 0.15
+    base: 20.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.54
   coverage:
     artifact_dirs: 10
     catalog_earned: 46.0
@@ -146,23 +175,24 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 23.7
-  previous_composite: 19.1
+    developer_ergonomics: 34.2
+    discoverability: 78.6
+    operational_transparency: 21.4
+  previous_composite: 20.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

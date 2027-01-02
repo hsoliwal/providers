@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.1
-  scored_at: '2026-11-06'
+  score: 66.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -56,8 +66,8 @@ apis:
   description: Account Status Inquiry (ASI) or account verification is a type of authorisation that is done to check the validity of the card. From the perspective of the merchant, the only difference between a stan
   name: Woolworths Group Account Status Inquiry API
   slug: woolworths-group-accountstatusinquiry-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://pt-api.wpay.com.au/v1/partner/giftcards
+  baseurl_source: contract
   description: The Activating Physical Gift Cards API from Woolworths Group — 1 operation(s) for activating physical gift cards.
   name: Woolworths Group Activating Physical Gift Cards API
   slug: woolworths-group-activating-physical-gift-cards-api
@@ -76,8 +86,8 @@ apis:
   description: Gifting Catalogue APIs
   name: Woolworths Group Gifting Catalogue API
   slug: woolworths-group-gifting-catalogue-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://pt-api.wpay.com.au/v1/partner/giftcards
+  baseurl_source: contract
   description: The Health check API from Woolworths Group — 1 operation(s) for health check.
   name: Woolworths Group Health check API
   slug: woolworths-group-health-check-api
@@ -86,8 +96,8 @@ apis:
   description: The Instruments API from Woolworths Group — 4 operation(s) for instruments.
   name: Woolworths Group Instruments API
   slug: woolworths-group-instruments-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://spay.payments.wpay.com.au/v1
+  baseurl_source: contract
   description: Create and manage API keys.
   name: Woolworths Group Key Management API
   slug: woolworths-group-key-management-api
@@ -96,8 +106,8 @@ apis:
   description: The Order API from Woolworths Group — 4 operation(s) for order.
   name: Woolworths Group Order API
   slug: woolworths-group-order-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://pt-api.wpay.com.au/v1/partner/giftcards
+  baseurl_source: contract
   description: The Ordering Digital Gift Cards API from Woolworths Group — 3 operation(s) for ordering digital gift cards.
   name: Woolworths Group Ordering Digital Gift Cards API
   slug: woolworths-group-ordering-digital-gift-cards-api
@@ -116,13 +126,13 @@ apis:
   description: The Refunds API from Woolworths Group — 2 operation(s) for refunds.
   name: Woolworths Group Refunds API
   slug: woolworths-group-refunds-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://pt-api.wpay.com.au/v1/partner/giftcards
+  baseurl_source: contract
   description: The Support API from Woolworths Group — 1 operation(s) for support.
   name: Woolworths Group Support API
   slug: woolworths-group-support-api
-- baseURL: https://pt-api.wpay.com.au/gifting
-  baseurl_source: declared
+- baseURL: https://spay.payments.wpay.com.au/v1
+  baseurl_source: contract
   description: The transaction search utility allows consumers to view previously submitted transactions.
   name: Woolworths Group Transaction API
   slug: woolworths-group-transaction-api
@@ -136,12 +146,17 @@ apis:
   description: The Wallet Services API from Woolworths Group — 1 operation(s) for wallet services.
   name: Woolworths Group Wallet Services API
   slug: woolworths-group-wallet-services-api
-artifact_total: 61
+artifact_total: 66
 asyncapis:
 - description: ''
   name: Woolworths Group Webhooks
   slug: woolworths-group-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/woolworths-group/capabilities/woolworths-group-capability-edges.yml
+  title: Woolworths Group Business Capability Map
+  type: CapabilityMap
+  url: capabilities/woolworths-group-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/woolworths-group/agentic-access/woolworths-group-agentic-access.yml
   title: ''
@@ -277,11 +292,11 @@ common:
   type: Website
   url: https://www.woolworthsgroup.com.au/
 - group: company
-  title: ''
+  title: Newsroom
   type: Blog
   url: https://www.woolworthsgroup.com.au/au/en/our-newsroom.html
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.woolworthsgroup.com.au/au/en/contact-us.html
 - group: company
@@ -304,6 +319,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.woolworthsgroup.com.au/au/en/privacy/policy-documents/privacy-policy.html
+- group: commercial
+  href: https://artifacts.apis.io/woolworths-group/terms/woolworths-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/woolworths-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/woolworths-group/privacy/woolworths-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/woolworths-group-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/woolworths-group/ai-preferences/woolworths-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/woolworths-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/woolworths-group/data-license/woolworths-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/woolworths-group-data-license.yml
 created: '2026-10-22'
 description: Woolworths Group Limited is an Australian retail group (ASX-listed) whose corporate site describes it as made up of some of the most recognisable and trusted brands in retailing, serving millions of customers every day with great choice, low prices and excellent quality. Its businesses span supermarkets in Australia and New Zealand (Woolworths), BIG W and related retail brands. The corporate site woolworthsgroup.com.au publishes investor, newsroom, sustainability, careers and policy content; its payments business Wpay publishes a developer hub (developerhub.wpay.com.au) documenting gifting, Cards Connect and PayTo APIs.
 image: https://www.woolworthsgroup.com.au/content/dam/wwg/wwg-assets/logo.svg
@@ -332,6 +367,12 @@ json_schemas:
 - name: CnpAuthorizationRequest
   property_count: 18
   slug: woolworths-group-cnp-authorization-request
+- name: CnpCaptureRequest
+  property_count: 2
+  slug: woolworths-group-cnp-capture-request
+- name: CnpCaptureResponse
+  property_count: 5
+  slug: woolworths-group-cnp-capture-response
 - name: CnpRefundsResponse
   property_count: 5
   slug: woolworths-group-cnp-refunds-response
@@ -365,6 +406,9 @@ json_schemas:
 - name: RefundDetailsViewModel
   property_count: 12
   slug: woolworths-group-merchant-api-application-queries-view-models-refund-details-view-model
+- name: Merchant.API.Application.Queries.ViewModels.Wallet.WalletViewModel
+  property_count: 3
+  slug: woolworths-group-merchant-api-application-queries-view-models-wallet-wallet-view-model
 - name: OrderDataDto
   property_count: 8
   slug: woolworths-group-order-data-dto
@@ -377,6 +421,12 @@ json_schemas:
 - name: OrderProcessingResponse
   property_count: 6
   slug: woolworths-group-order-processing-response
+- name: OrderReversalRequest
+  property_count: 1
+  slug: woolworths-group-order-reversal-request
+- name: OrderReversalResponse
+  property_count: 4
+  slug: woolworths-group-order-reversal-response
 - name: OrderStatusResponse
   property_count: 4
   slug: woolworths-group-order-status-response
@@ -412,18 +462,18 @@ modified: '2026-10-22'
 name: Woolworths Group
 nav: Providers
 network: true
-overview: 'Woolworths Group publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Status Inquiry API, Activating Physical Gift Cards API, Authorization API, and 15 more. Tagged areas include Company, Retail, Supermarkets, Grocery, and Australia.
+overview: 'Woolworths Group publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account Status Inquiry API, Activating Physical Gift Cards API, Authorization API, and 15 more. Tagged areas include Company, Retail, Supermarkets, Grocery, and Australia.
 
 
   The Woolworths Group catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Woolworths Group''s developer surface includes changelog, sandbox, authentication, engineering blog, support, and 29 more developer resources.'
+  Woolworths Group''s developer surface includes changelog, sandbox, authentication, engineering blog, support, and 34 more developer resources.'
 plans:
 - name: Woolworths Group Plans Pricing
   plan_count: 0
   slug: woolworths-group-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Woolworths Group Rate Limits
@@ -443,22 +493,39 @@ rules:
   slug: woolworths-group-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.27
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.4
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 69.7
-    developer_ergonomics: 29.2
+    contract_quality: 70.4
+    developer_ergonomics: 36.6
     discoverability: 71.7
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -473,7 +540,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.4
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -489,9 +556,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

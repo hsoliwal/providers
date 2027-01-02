@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Business identity verification, risk assessment, and fraud detection APIs
@@ -190,6 +200,44 @@ common:
   title: ''
   type: Pricing
   url: https://baselayer.com/pricing
+- group: other
+  href: https://artifacts.apis.io/baselayer/privacy/baselayer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/baselayer-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/baselayer/terms/baselayer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/baselayer-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/baselayer/deprecation/baselayer-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/baselayer-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/baselayer/eligibility/baselayer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/baselayer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/baselayer/ai-preferences/baselayer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/baselayer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/baselayer/data-license/baselayer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/baselayer-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.baselayer.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.baselayer.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -223,7 +271,7 @@ overview: 'Baselayer is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Baselayer catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Baselayer''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+  Baselayer''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Baselayer Plans Pricing
   plan_count: 3
@@ -231,26 +279,37 @@ plans:
 - name: Baselayer Price Estimates
   plan_count: 0
   slug: baselayer-price-estimates
-random_paper: 16
+random_paper: 32
 score:
   band: developing
-  composite: 42.4
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.39
+      facet: regulatory
+      mean: 15.1
+      score: 24.4
+      weight: 0.15
+    base: 52.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.42
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.1
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 43.3
-    discoverability: 65.2
-    operational_transparency: 30.3
-  previous_composite: 53.9
+    developer_ergonomics: 59.8
+    discoverability: 66.1
+    operational_transparency: 57.1
+  previous_composite: 53.3
   provenance:
     conformance: derived
     mcp: unknown
@@ -260,10 +319,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

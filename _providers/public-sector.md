@@ -1,43 +1,64 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
-api_count: 21
+  score: 24.0
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Public Sector Agentic Access
+  operation_count: 11
+  slug: public-sector-agentic-access
+  summary_line: 11 operations
+api_count: 1
 apis:
 - description: Free API management gateway operated by the U.S. General Services Administration's Technology Transformation Services. Fronts the API keys, rate limiting, and analytics for over 450 APIs across roughl
   name: api.data.gov
@@ -102,8 +123,107 @@ apis:
 - description: Kin Lane's 2026-05-05 roundup at apievangelist.com indexes 211 U.S. federal agencies and their public-facing APIs, RSS feeds, open-data surfaces, and referenced internal systems. Each agency has its o
   name: API Evangelist Federal Agencies Roundup
   slug: api-evangelist-federal-agencies-roundup
-artifact_total: 33
+- baseURL: https://api.data.gov
+  baseurl_source: declared
+  description: Discover new and updated documents based on GovInfo lastModified date/time
+  name: Public Sector Collections API
+  slug: public-sector-collections-api
+- baseURL: https://api.data.gov
+  baseurl_source: declared
+  description: Return content and metadata for individual packages
+  name: Public Sector Packages API
+  slug: public-sector-packages-api
+- baseURL: https://api.data.gov
+  baseurl_source: declared
+  description: Discover documents on GovInfo based on official publication date
+  name: Public Sector Published API
+  slug: public-sector-published-api
+- baseURL: https://api.data.gov
+  baseurl_source: declared
+  description: Discover relationships between documents available on GovInfo
+  name: Public Sector Related API
+  slug: public-sector-related-api
+- baseURL: https://api.data.gov
+  baseurl_source: declared
+  description: Discover documents on GovInfo using search queries and field operators available in the GovInfo UI
+  name: Public Sector Search API
+  slug: public-sector-search-api
+artifact_total: 46
 common:
+- group: operate
+  href: https://artifacts.apis.io/public-sector/changelog/public-sector-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/public-sector-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/public-sector/agentic-access/public-sector-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/public-sector-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/rules/public-sector-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/public-sector-rules.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/rules/public-sector-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/public-sector-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/json-ld/public-sector-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/public-sector-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/public-sector/vocabulary/public-sector-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/public-sector-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/public-sector/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/data-model/public-sector-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/public-sector-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/conventions/public-sector-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/public-sector-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/public-sector/authentication/public-sector-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/public-sector-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/errors/public-sector-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/public-sector-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/public-sector/conformance/public-sector-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/public-sector-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/public-sector/hosts/public-sector-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/public-sector-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/public-sector/vendors/public-sector-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/public-sector-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dev.socrata.com/blog/2014/10/08/webinar-wrap-getting-started-civic-application-development.html
 - group: operate
   title: ''
   type: IssueTracker
@@ -143,12 +263,27 @@ json_schemas:
 - name: PublicSectorAgency
   property_count: 16
   slug: public-sector-agency
+- name: CollectionContainer
+  property_count: 5
+  slug: public-sector-collection-container
+- name: CollectionSummary
+  property_count: 1
+  slug: public-sector-collection-summary
 - name: PublicSectorDataset
   property_count: 20
   slug: public-sector-dataset
+- name: GranuleContainer
+  property_count: 7
+  slug: public-sector-granule-container
 - name: PublicSectorRegulation
   property_count: 20
   slug: public-sector-regulation
+- name: SearchRequest
+  property_count: 6
+  slug: public-sector-search-request
+- name: SearchResponse
+  property_count: 3
+  slug: public-sector-search-response
 json_structures:
 - name: Public Sector Agency Structure
   property_count: 0
@@ -169,10 +304,13 @@ modified: '2026-05-23'
 name: Public Sector
 nav: Providers
 network: true
-overview: 'Public Sector is listed with 21 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Public Sector, Government, Federal, States, and Local.
+overview: 'Public Sector publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Collections API, Packages API, Published API, and 23 more. Tagged areas include Public Sector, Government, Federal, States, and Local.
 
 
-  The Public Sector catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
+  The Public Sector catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+
+
+  Public Sector''s developer surface includes changelog, authentication, getting-started guide, and 17 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -186,40 +324,77 @@ rules:
     info: 2
     warn: 3
   slug: public-sector-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Public Sector API Rules
+  rule_count: 61
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 3
+    warn: 4
+  slug: public-sector-rules
 score:
-  band: emerging
-  composite: 22.2
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 13.3
+      score: 21.3
+      weight: 0.15
+    base: 39.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.51
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 49.3
+    artifact_dirs: 28
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.7
   facets:
-    access_clarity: 13.2
-    contract_governance: 9.8
-    contract_quality: 14.7
-    developer_ergonomics: 31.0
-    discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 22.2
+    access_clarity: 10.6
+    contract_governance: 31.8
+    contract_quality: 57.3
+    developer_ergonomics: 48.1
+    discoverability: 57.1
+    operational_transparency: 28.6
+  previous_composite: 36.8
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 5
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/public-sector/public-sector-2026-06-20T192241.png
 security:
+- kind: authentication
+  name: Public Sector Authentication
+  slug: public-sector-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Public Sector Domain Security
   slug: public-sector-domain-security

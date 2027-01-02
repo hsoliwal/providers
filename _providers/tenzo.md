@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Public REST API for accessing restaurant analytics data — locations, areas, sales, and forecast data — secured with OAuth 2.0 Bearer tokens. Partners integrate via the Authorization Code flow to pull '
@@ -141,6 +151,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.gotenzo.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/tenzo/privacy/tenzo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenzo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenzo/compliance/tenzo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tenzo-compliance.yml
 created: '2026-07-17'
 description: Tenzo is a restaurant analytics and business-intelligence platform that unifies data from point-of-sale, labor scheduling, inventory, reviews, and reservation systems into a single reporting layer. It aggregates across 90+ integrated platforms and layers AI, demand forecasting, and automated reporting on top so multi-site restaurant operators can manage staffing, food and labor cost, and revenue. Tenzo exposes a public REST API (api.gotenzo.com/public/v1), an OAuth 2.0 Authorization Code (PKCE) partner integration for per-customer access, and a hosted Model Context Protocol (MCP) server for connecting AI assistants directly to restaurant data.
 image: https://support.gotenzo.com/wp-content/uploads/2026/05/TenzoLogo_RGB_orange.svg
@@ -156,8 +176,8 @@ network: true
 overview: 'Tenzo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Analytics, Business Intelligence, and Reporting.
 
 
-  Tenzo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, support, and 14 more developer resources.'
-random_paper: 8
+  Tenzo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, support, and 16 more developer resources.'
+random_paper: 0
 scopes:
 - name: Tenzo Scopes
   scope_count: 4
@@ -165,23 +185,34 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.6
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 27.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.23
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 29.6
+    operational_transparency: 33.3
+  previous_composite: 29.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -194,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

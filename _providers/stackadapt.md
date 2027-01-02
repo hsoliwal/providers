@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Read-only REST API for fetching reporting data across dimensions and metrics to analyze campaign performance. Write operations are deprecated; use the GraphQL API for write operations.
@@ -247,12 +257,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackadapt/terms/stackadapt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stackadapt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stackadapt/privacy/stackadapt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackadapt-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/stackadapt/deprecation/stackadapt-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/stackadapt-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stackadapt/compliance/stackadapt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stackadapt-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stackadapt/eligibility/stackadapt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stackadapt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackadapt/data-license/stackadapt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stackadapt-data-license.yml
 created: '2026-06-13'
 description: StackAdapt is an AI-powered programmatic advertising platform with REST and GraphQL APIs for managing campaigns, ad groups, creatives, targeting segments, pixel tracking, and performance reporting across native, display, video, connected TV, audio, and digital out-of-home channels.
 finops:
 - has_sources: true
   method: derived
-  name: Stackadapt Finops
+  name: StackAdapt Finops
   primary_unit: ''
   service_category: ''
   slug: stackadapt-finops
@@ -277,40 +317,51 @@ overview: 'StackAdapt is listed with 5 APIs on the [APIs.io](https://apis.io/) n
   The StackAdapt catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  StackAdapt''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, signup flow, support, and 33 more developer resources.'
+  StackAdapt''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, signup flow, support, and 39 more developer resources.'
 plans:
-- name: Stackadapt Plans Pricing
+- name: StackAdapt Plans Pricing
   plan_count: 5
   slug: stackadapt-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Stackadapt Rate Limits
+  name: StackAdapt Rate Limits
   slug: stackadapt-rate-limits
 scopes:
-- name: Stackadapt Scopes
+- name: StackAdapt Scopes
   scope_count: 2
   slug: stackadapt-scopes
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 64.3
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    base: 59.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 80.0
-    operational_transparency: 28.9
-  previous_composite: 64.3
+    operational_transparency: 33.3
+  previous_composite: 64.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -320,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -331,19 +382,19 @@ score:
 screenshot: https://apis.io/screenshots/stackadapt/stackadapt-2026-06-20T194444.png
 security:
 - kind: authentication
-  name: Stackadapt Authentication
+  name: StackAdapt Authentication
   slug: stackadapt-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Stackadapt Domain Security
+  name: StackAdapt Domain Security
   slug: stackadapt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Stackadapt Vulnerability Disclosure
+  name: StackAdapt Vulnerability Disclosure
   slug: stackadapt-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Stackadapt Trust Center
+  name: StackAdapt Trust Center
   slug: stackadapt-trust-center
   summary_line: SOC 1 Type II, SOC 2 Type II, PCI DSS, ISO/IEC 27001:2022, NIST Cybersecurity Framework (CSF)
 skill_count: 4

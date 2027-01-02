@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,31 +71,70 @@ apis:
   baseurl_source: declared
   description: The Bulk Leads API from Facebook Lead Ads — 1 operation(s) for bulk leads.
   name: Facebook Lead Ads Bulk Leads API
+  phrasing_intents:
+  - id: bulkDownloadLeads
+    intent: Download leads for a lead form
+    question: How do I export leads captured on a lead gen form?
+  phrasing_ops: 1
   slug: facebook-lead-ads-bulk-leads-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Leadgen Forms API from Facebook Lead Ads — 1 operation(s) for leadgen forms.
   name: Facebook Lead Ads Leadgen Forms API
+  phrasing_intents:
+  - id: listLeadGenForms
+    intent: List lead gen forms on a Page
+    question: Which lead generation forms exist on my Facebook Page?
+  - id: createLeadGenForm
+    intent: Create a lead gen form on a Page
+    question: How do I create a new lead generation form on a Page?
+  phrasing_ops: 2
   slug: facebook-lead-ads-leadgen-forms-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Leads API from Facebook Lead Ads — 2 operation(s) for leads.
   name: Facebook Lead Ads Leads API
+  phrasing_intents:
+  - id: listLeadsForForm
+    intent: List leads captured by a lead form
+    question: Which leads did my lead form capture?
+  - id: listLeadsForAd
+    intent: List leads from a lead gen ad
+    question: What leads came in from a lead gen ad?
+  phrasing_ops: 2
   slug: facebook-lead-ads-leads-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Meta Marketing API Lead Ads API from Facebook Lead Ads — 2 operation(s) for meta marketing api lead ads.
   name: Facebook Lead Ads Meta Marketing API Lead Ads API
+  phrasing_intents:
+  - id: getLeadGenForm
+    intent: Get a lead gen form
+    question: How do I see the details of a lead generation form?
+  - id: getLead
+    intent: Get a single lead
+    question: How do I retrieve one lead from a lead gen form?
+  phrasing_ops: 2
   slug: facebook-lead-ads-meta-marketing-api-lead-ads-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Subscribed Apps API from Facebook Lead Ads — 1 operation(s) for subscribed apps.
   name: Facebook Lead Ads Subscribed Apps API
+  phrasing_intents:
+  - id: pageSubscribedApps
+    intent: Subscribe an app to a Page for leadgen webhooks
+    question: How do I get my app notified when leads come in from a Page's lead gen forms?
+  phrasing_ops: 1
   slug: facebook-lead-ads-subscribed-apps-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Subscriptions API from Facebook Lead Ads — 1 operation(s) for subscriptions.
   name: Facebook Lead Ads Subscriptions API
+  phrasing_intents:
+  - id: subscribeAppWebhook
+    intent: Subscribe an app to leadgen webhook events
+    question: How do I get my app notified when leads are captured?
+  phrasing_ops: 1
   slug: facebook-lead-ads-subscriptions-api
 artifact_total: 28
 asyncapis:
@@ -117,7 +166,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/facebook-lead-ads/capabilities/facebook-lead-ads-capability-edges.yml
-  title: ''
+  title: Facebook Lead Ads Business Capability Map
   type: CapabilityMap
   url: capabilities/facebook-lead-ads-capability-edges.yml
 - group: agent
@@ -303,6 +352,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.facebook.com/privacy/policy/
+- group: commercial
+  href: https://artifacts.apis.io/facebook-lead-ads/terms/facebook-lead-ads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/facebook-lead-ads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/facebook-lead-ads/privacy/facebook-lead-ads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/facebook-lead-ads-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/facebook-lead-ads/deprecation/facebook-lead-ads-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/facebook-lead-ads-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/facebook-lead-ads/eligibility/facebook-lead-ads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/facebook-lead-ads-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/facebook-lead-ads/data-license/facebook-lead-ads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/facebook-lead-ads-data-license.yml
 created: '2026-05-11'
 description: Facebook Lead Ads (part of the Meta Marketing API) lets advertisers create instant lead-generation forms on Facebook and Instagram and programmatically retrieve the leads captured through those forms. Through the Meta Graph API developers can list lead generation forms on a Page, read submitted leads, download bulk lead exports, and subscribe to webhooks for real-time lead delivery. Authentication uses Page access tokens issued via Facebook Login / Meta Business Login with the leads_retrieval, pages_show_list, and pages_manage_ads permissions.
 finops:
@@ -323,18 +397,18 @@ modified: '2026-08-14'
 name: Facebook Lead Ads
 nav: Providers
 network: true
-overview: 'Facebook Lead Ads publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Leads API, Leadgen Forms API, Leads API, and 4 more. Tagged areas include Advertising, Lead Generation, Lead Ads, Marketing API, and Facebook.
+overview: 'Facebook Lead Ads publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bulk Leads API, Leadgen Forms API, Leads API, and 4 more. Tagged areas include Advertising, Lead Generation, Lead Ads, Marketing API, and Facebook.
 
 
   The Facebook Lead Ads catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Facebook Lead Ads'' developer surface includes authentication, documentation, signup flow, support, changelog, sandbox, CLI, and 34 more developer resources.'
+  Facebook Lead Ads'' developer surface includes authentication, documentation, signup flow, support, changelog, sandbox, CLI, and 39 more developer resources.'
 plans:
 - name: Facebook Lead Ads Plans Pricing
   plan_count: 0
   slug: facebook-lead-ads-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 10
   name: Facebook Lead Ads Rate Limits
@@ -359,23 +433,40 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.1
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.26
+      facet: regulatory
+      mean: 15.1
+      score: 43.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.03
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.5
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 52.8
-    developer_ergonomics: 76.8
+    contract_quality: 54.6
+    developer_ergonomics: 80.8
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 55.4
+    operational_transparency: 76.2
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -17,34 +17,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ignav Com Agentic Access
+  name: ignav-com Agentic Access
   operation_count: 7
   slug: ignav-com-agentic-access
   summary_line: 7 operations
@@ -54,19 +64,52 @@ apis:
   baseurl_source: declared
   description: The Airports API from ignav-com — 1 operation(s) for airports.
   name: ignav-com Airports API
+  phrasing_intents:
+  - id: search_airports_api_airports_get
+    intent: Search airports by name
+    question: Which airports serve a given city or airport code?
+  phrasing_ops: 1
   slug: ignav-com-airports-api
 - baseURL: https://ignav.com
   baseurl_source: declared
   description: The Fares API from ignav-com — 5 operation(s) for fares.
   name: ignav-com Fares API
+  phrasing_intents:
+  - id: search_fares_api_fares_search_post
+    intent: Search multi-leg flights
+    question: Can I search one-way and return legs together?
+  - id: search_one_way_api_fares_one_way_post
+    intent: Search one-way flights
+    question: What is the cheapest one-way flight from London to Paris?
+  - id: search_round_trip_api_fares_round_trip_post
+    intent: Search round-trip flights
+    question: Can I find the cheapest round-trip between two cities?
+  - id: get_booking_links_api_fares_booking_links_post
+    intent: Get booking links for an itinerary
+    question: Can I get a direct booking link for a specific flight?
+  - id: search_cheapest_dates_api_fares_cheapest_dates_post
+    intent: Find the cheapest dates for a stay
+    question: Which dates offer the lowest fare for a stay of a given length?
+  phrasing_ops: 5
   slug: ignav-com-fares-api
 - baseURL: https://ignav.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from ignav-com — 1 operation(s) for health.
   name: ignav-com Health API
+  phrasing_intents:
+  - id: health_api_health_get
+    intent: Check API availability and release
+    question: Is the Ignav API up and running?
+  phrasing_ops: 1
   slug: ignav-com-health-api
-artifact_total: 20
+artifact_total: 22
 common:
+- group: other
+  href: https://artifacts.apis.io/ignav-com/capabilities/ignav-com-capability-edges.yml
+  title: ignav-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/ignav-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ignav-com/agentic-access/ignav-com-agentic-access.yml
   title: ''
@@ -192,10 +235,41 @@ common:
   title: ''
   type: GettingStarted
   url: https://ignav.com/docs/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/ignav-com/terms/ignav-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ignav-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ignav-com/privacy/ignav-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ignav-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ignav-com/eligibility/ignav-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ignav-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ignav-com/data-license/ignav-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ignav-com-data-license.yml
 created: '2026-10-30'
 description: Ignav provides a self‑serve API delivering real‑time flight price data and direct booking links. Developers can search one‑way, round‑trip, multi‑city, and open‑jaw fares, retrieve cheapest‑date options, and obtain affiliate booking URLs. The service offers a free tier with 1,000 requests and usage‑based pricing thereafter, with no monthly minimums or hard rate limits. Documentation includes quickstart guides, API reference, and example code.
+finops:
+- has_sources: true
+  method: derived
+  name: ignav-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ignav-com-finops
+  template: true
 image: https://ignav.com/og-image.png
 json_schemas:
+- name: AirportModel
+  property_count: 4
+  slug: ignav-com-airport-model
 - name: BookingLinksRequest
   property_count: 14
   slug: ignav-com-booking-links-request
@@ -208,6 +282,9 @@ json_schemas:
 - name: FareSearchResponseModel
   property_count: 6
   slug: ignav-com-fare-search-response-model
+- name: HealthResponseModel
+  property_count: 2
+  slug: ignav-com-health-response-model
 - name: OneWayRequest
   property_count: 17
   slug: ignav-com-one-way-request
@@ -228,21 +305,21 @@ modified: '2026-10-30'
 name: ignav-com
 nav: Providers
 network: true
-overview: 'ignav-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Airports API, Fares API, and Health API. Tagged areas include Company, Flights, Travel, Pricing, and Data.
+overview: 'ignav-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Airports API, Fares API, and Health API. Tagged areas include Company, Flights, Travel, Pricing, and Data.
 
 
   The ignav-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ignav-com''s developer surface includes authentication, sandbox, signup flow, API reference, documentation, pricing, support, and 20 more developer resources.'
+  ignav-com''s developer surface includes authentication, sandbox, signup flow, API reference, documentation, pricing, support, and 25 more developer resources.'
 plans:
-- name: Ignav Com Plans Pricing
+- name: ignav-com Plans Pricing
   plan_count: 1
   slug: ignav-com-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Ignav Com Rate Limits
+  name: ignav-com Rate Limits
   slug: ignav-com-rate-limits
 rules:
 - authorship: generated
@@ -257,30 +334,48 @@ rules:
     info: 3
     warn: 1
   slug: ignav-com-rules
-scopes:
-- name: Ignav Com Scopes
-  scope_count: 0
-  slug: ignav-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.6
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.97
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 41.0
-    discoverability: 65.0
+    contract_quality: 68.6
+    developer_ergonomics: 57.4
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 52.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,22 +391,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ignav-com/ignav-com-2026-11-03T133640.png
 security:
 - kind: authentication
-  name: Ignav Com Authentication
+  name: ignav-com Authentication
   slug: ignav-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ignav Com Domain Security
+  name: ignav-com Domain Security
   slug: ignav-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

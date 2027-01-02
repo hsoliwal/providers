@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -208,7 +218,7 @@ common:
   url: https://oracle.com
 - group: other
   href: https://artifacts.apis.io/oracle-enterprise-manager/capabilities/oracle-enterprise-manager-capability-edges.yml
-  title: ''
+  title: Oracle Enterprise Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-enterprise-manager-capability-edges.yml
 - group: agent
@@ -282,52 +292,52 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-enterprise-manager/overview
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-bulk-configure-target-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Bulk Configure Target Properties
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-bulk-configure-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-define-global-property-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Define Global Target Property
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-define-global-property-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-end-active-blackout-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager End Active Blackout
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-end-active-blackout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-inspect-target-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Inspect Target
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-inspect-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-investigate-suppress-incident-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Investigate and Suppress Incident
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-investigate-suppress-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-read-metric-snapshot-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Read Metric Snapshot
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-read-metric-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-schedule-blackout-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Schedule Blackout
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-schedule-blackout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-target-metric-trend-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Target Metric Trend
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-target-metric-trend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-trace-incident-event-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Trace Incident Event
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-trace-incident-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-enterprise-manager/arazzo/oracle-enterprise-manager-triage-clear-incident-workflow.yml
-  title: ''
+  title: Oracle Enterprise Manager Triage and Clear Incident
   type: Arazzo
   url: arazzo/oracle-enterprise-manager-triage-clear-incident-workflow.yml
 - group: build
@@ -382,10 +392,34 @@ common:
   title: ''
   type: Security
   url: https://docs.oracle.com/en/enterprise-manager/cloud-control/enterprise-manager-cloud-control/13.5/emsec/index.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.oracle.com/enterprise-manager/technologies/grafana/
 - group: other
   title: ''
   type: Resources
   url: https://www.oracle.com/enterprise-manager/technologies/
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/terms/oracle-enterprise-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-enterprise-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-enterprise-manager/eligibility/oracle-enterprise-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-enterprise-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-enterprise-manager/ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/data-license/oracle-enterprise-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-enterprise-manager-data-license.yml
 created: '2024-01-01'
 description: Oracle Enterprise Manager (OEM) provides a comprehensive management platform for managing Oracle IT infrastructure and applications. The APIs enable programmatic access to monitoring, administration, and automation capabilities.
 examples:
@@ -965,13 +999,13 @@ modified: '2026-09-16'
 name: Oracle Enterprise Manager
 nav: Providers
 network: true
-overview: 'Oracle Enterprise Manager publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
+overview: 'Oracle Enterprise Manager publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
 
 
   The Oracle Enterprise Manager catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 36 more developer resources.'
+  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 41 more developer resources.'
 plans:
 - name: Oracle Enterprise Manager Plans Pricing
   plan_count: 6
@@ -1007,23 +1041,40 @@ rules:
   slug: oracle-enterprise-manager-spectral-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.93
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 63.9
     catalog_earned_first_party: 0.0
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 66.8
-    developer_ergonomics: 65.5
+    contract_quality: 74.9
+    developer_ergonomics: 66.3
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 50.6
+    operational_transparency: 35.7
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1038,9 +1089,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

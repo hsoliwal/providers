@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,16 +63,40 @@ apis:
   baseurl_source: declared
   description: The Reports API from Unito — 1 operation(s) for reports.
   name: Unito Reports API
+  phrasing_intents:
+  - id: getEmbedsByEmbedIdReportsByReportType
+    intent: Get a usage report for an embed
+    question: How much usage has each flow in my embed had?
+  phrasing_ops: 1
   slug: unito-reports-api
 - baseURL: https://api.unito.io
   baseurl_source: declared
   description: The Server API from Unito — 2 operation(s) for server.
   name: Unito Server API
+  phrasing_intents:
+  - id: getHealthReady
+    intent: Check whether the service is ready to serve
+    question: Is the service ready to accept requests right now?
+  - id: getHealthAlive
+    intent: Check whether the service is responsive
+    question: Is the service up and responding?
+  phrasing_ops: 2
   slug: unito-server-api
 - baseURL: https://api.unito.io
   baseurl_source: declared
   description: The Workspaces API from Unito — 2 operation(s) for workspaces.
   name: Unito Workspaces API
+  phrasing_intents:
+  - id: getEmbedsByEmbedIdWorkspaces
+    intent: List workspaces for an embed
+    question: Which workspaces are connected to my embed?
+  - id: getEmbedsByEmbedIdWorkspacesByExternalWorkspaceId
+    intent: Get a workspace for an embed
+    question: How do I look up one workspace connected to my embed?
+  - id: putEmbedsByEmbedIdWorkspacesByExternalWorkspaceId
+    intent: Create or replace a workspace for an embed
+    question: How do I create a workspace for an embed before any user accesses it?
+  phrasing_ops: 3
   slug: unito-workspaces-api
 artifact_total: 16
 asyncapis:
@@ -253,6 +287,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/unito/terms/unito-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unito-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unito/privacy/unito-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unito-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unito/compliance/unito-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unito-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unito/eligibility/unito-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unito-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unito/data-license/unito-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unito-data-license.yml
 created: '2026-07-17'
 description: Unito is a two-way sync and integration platform that keeps work items in sync across 60+ SaaS tools such as Asana, Jira, Trello, GitHub, Azure DevOps, ServiceNow, Salesforce, and Smartsheet, with no-code field mappings and rules. For developers Unito offers a Connector Developer Platform (TypeScript SDK + CLI for building two-way sync connectors), an embeddable Sync Embed iframe, and the Unito Embed API - a REST API for embedding partners to manage workspaces and pull flow and workspace usage reports. Unito is SOC 2 Type 2 certified and based in Montreal, Canada.
 finops:
@@ -269,18 +328,18 @@ modified: '2026-10-06'
 name: Unito
 nav: Providers
 network: true
-overview: 'Unito publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Reports API, Server API, and Workspaces API. Tagged areas include Integration, Two-Way Sync, Workflow Automation, Project Management, and Collaboration.
+overview: 'Unito publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Reports API, Server API, and Workspaces API. Tagged areas include Integration, Two-Way Sync, Workflow Automation, Project Management, and Collaboration.
 
 
   The Unito catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unito''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  Unito''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Unito Plans Pricing
   plan_count: 2
   slug: unito-plans-pricing
-random_paper: 7
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -296,22 +355,39 @@ rules:
   slug: unito-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.83
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 75.0
+    access_clarity: 77.7
     contract_governance: 31.8
-    contract_quality: 51.9
-    developer_ergonomics: 58.9
-    discoverability: 66.1
-    operational_transparency: 26.3
+    contract_quality: 53.6
+    developer_ergonomics: 59.9
+    discoverability: 73.2
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -319,7 +395,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.4
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

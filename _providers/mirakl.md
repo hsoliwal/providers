@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 0
@@ -50,8 +60,8 @@ agentic_access:
   summary_line: 239 operations · 111 acting
 api_count: 14
 apis:
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Carriers API from Mirakl — 1 operation(s) for carriers.
   name: Mirakl Carriers API
   phrasing_intents:
@@ -60,8 +70,8 @@ apis:
     question: How do I share my channel's allowed carrier list with Mirakl Connect?
   phrasing_ops: 1
   slug: mirakl-carriers-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Catalog Configuration API from Mirakl — 1 operation(s) for catalog configuration.
   name: Mirakl Catalog Configuration API
   phrasing_intents:
@@ -204,8 +214,8 @@ apis:
     question: How do I bulk create, update or delete offers by uploading a file?
   phrasing_ops: 19
   slug: mirakl-offers-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Orders API from Mirakl — 34 operation(s) for orders.
   name: Mirakl Orders API
   phrasing_intents:
@@ -276,8 +286,8 @@ apis:
     question: What offer conditions like new or refurbished can sellers choose from?
   phrasing_ops: 20
   slug: mirakl-platform-settings-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Product Feedback API from Mirakl — 1 operation(s) for product feedback.
   name: Mirakl Product Feedback API
   phrasing_intents:
@@ -333,8 +343,8 @@ apis:
     question: How do I change the dates or reward of an existing promotion?
   phrasing_ops: 3
   slug: mirakl-promotions-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Returns API from Mirakl — 8 operation(s) for returns.
   name: Mirakl Returns API
   phrasing_intents:
@@ -395,8 +405,8 @@ apis:
     question: How do I remove a service from my shop?
   phrasing_ops: 8
   slug: mirakl-services-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://account.mirakl.net/api/channel-platform
+  baseurl_source: contract
   description: The Store API from Mirakl — 1 operation(s) for store.
   name: Mirakl Store API
   phrasing_intents:
@@ -436,8 +446,8 @@ apis:
     question: Can I remove a business document from my shop?
   phrasing_ops: 7
   slug: mirakl-stores-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api/channel-platform
+  baseurl_source: contract
   description: The Taxonomy API from Mirakl — 2 operation(s) for taxonomy.
   name: Mirakl Taxonomy API
   phrasing_intents:
@@ -459,8 +469,8 @@ apis:
     question: What user roles are available for a shop?
   phrasing_ops: 1
   slug: mirakl-users-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api
+  baseurl_source: contract
   description: The Catalog API from Mirakl — 1 operation(s) for catalog.
   name: Mirakl Catalog API
   phrasing_intents:
@@ -475,8 +485,8 @@ apis:
     question: How do I add or update products in my Mirakl Connect catalog?
   phrasing_ops: 3
   slug: mirakl-catalog-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://account.mirakl.net/api/channel-platform
+  baseurl_source: contract
   description: The Channel API from Mirakl — 1 operation(s) for channel.
   name: Mirakl Channel API
   phrasing_intents:
@@ -485,8 +495,8 @@ apis:
     question: How do I register sales channels for seller accounts?
   phrasing_ops: 1
   slug: mirakl-channel-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Checkout API from Mirakl — 1 operation(s) for checkout.
   name: Mirakl Checkout API
   phrasing_intents:
@@ -495,8 +505,8 @@ apis:
     question: How do I show the Mirakl shipping method as a custom carrier rate at checkout?
   phrasing_ops: 1
   slug: mirakl-checkout-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Connection API from Mirakl — 2 operation(s) for connection.
   name: Mirakl Connection API
   phrasing_intents:
@@ -508,8 +518,8 @@ apis:
     question: How do I wipe a test connection environment to start over?
   phrasing_ops: 2
   slug: mirakl-connection-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api
+  baseurl_source: contract
   description: The Conversations API from Mirakl — 5 operation(s) for conversations.
   name: Mirakl Conversations API
   phrasing_intents:
@@ -533,8 +543,8 @@ apis:
     question: What messages have been exchanged in a conversation?
   phrasing_ops: 6
   slug: mirakl-conversations-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Mapping API from Mirakl — 2 operation(s) for mapping.
   name: Mirakl Mapping API
   phrasing_intents:
@@ -546,13 +556,13 @@ apis:
     question: What debits, refunds and cancellations has Mirakl recorded for a Shopify order?
   phrasing_ops: 2
   slug: mirakl-mapping-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://your-service.mirakl.net
+  baseurl_source: contract
   description: The Mirakl Connect Channel Platform Webhooks API from Mirakl — 0 operation(s) for mirakl connect channel platform webhooks.
   name: Mirakl Connect Channel Platform Webhooks API
   slug: mirakl-mirakl-connect-channel-platform-webhooks-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Product Bindings API from Mirakl — 2 operation(s) for product bindings.
   name: Mirakl Product Bindings API
   phrasing_intents:
@@ -570,8 +580,8 @@ apis:
     question: Can I change an existing product binding instead of recreating it?
   phrasing_ops: 4
   slug: mirakl-product-bindings-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Public API from Mirakl — 2 operation(s) for public.
   name: Mirakl Public API
   phrasing_intents:
@@ -583,8 +593,8 @@ apis:
     question: Which shipping methods and fees does each seller offer for my cart?
   phrasing_ops: 2
   slug: mirakl-public-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Settings API from Mirakl — 1 operation(s) for settings.
   name: Mirakl Settings API
   phrasing_intents:
@@ -596,8 +606,8 @@ apis:
     question: How do I change a single connector setting without resetting the others?
   phrasing_ops: 2
   slug: mirakl-settings-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Setup API from Mirakl — 3 operation(s) for setup.
   name: Mirakl Setup API
   phrasing_intents:
@@ -612,8 +622,8 @@ apis:
     question: How do I update the data created during the app installation?
   phrasing_ops: 3
   slug: mirakl-setup-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://miraklconnect.com/api
+  baseurl_source: contract
   description: The Shipments API from Mirakl — 2 operation(s) for shipments.
   name: Mirakl Shipments API
   phrasing_intents:
@@ -625,8 +635,8 @@ apis:
     question: How do I ship Connect order items from a specific warehouse?
   phrasing_ops: 2
   slug: mirakl-shipments-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Storefront API from Mirakl — 13 operation(s) for storefront.
   name: Mirakl Storefront API
   phrasing_intents:
@@ -656,8 +666,8 @@ apis:
     question: What non-accounting documents are attached to my marketplace orders?
   phrasing_ops: 13
   slug: mirakl-storefront-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Synchronization API from Mirakl — 11 operation(s) for synchronization.
   name: Mirakl Synchronization API
   phrasing_intents:
@@ -687,8 +697,8 @@ apis:
     question: How do I bring Mirakl returns into Shopify?
   phrasing_ops: 11
   slug: mirakl-synchronization-api
-- baseURL: https://your-instance.mirakl.net
-  baseurl_source: declared
+- baseURL: https://operator-shpy.mirakl.net
+  baseurl_source: contract
   description: The Synchronization Errors API from Mirakl — 14 operation(s) for synchronization errors.
   name: Mirakl Synchronization Errors API
   phrasing_intents:
@@ -782,9 +792,14 @@ collections:
   name: Mirakl Connect Channel Platform APIs Carriers Users API
   slug: open-mirakl-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/mirakl/mcp/mirakl-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mirakl-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/mirakl/capabilities/mirakl-capability-edges.yml
-  title: ''
+  title: Mirakl Business Capability Map
   type: CapabilityMap
   url: capabilities/mirakl-capability-edges.yml
 - group: other
@@ -996,6 +1011,40 @@ common:
   title: ''
   type: SignUp
   url: https://www.mirakl.com/products/connect/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/mirakl/terms/mirakl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mirakl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mirakl/privacy/mirakl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mirakl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mirakl/compliance/mirakl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mirakl-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mirakl/eligibility/mirakl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mirakl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mirakl/ai-preferences/mirakl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mirakl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mirakl/data-license/mirakl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mirakl-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mirakl/salesforce-b2c-helper
 created: '2026-07-17'
 description: Mirakl is the global leader in platform business innovation, providing an operating system for commerce that lets retailers, brands, and B2B distributors launch and scale online marketplaces and dropship programs without holding inventory. The platform spans the Mirakl Marketplace Platform (MMP), Mirakl Platform for Services (MPS), the Mirakl Catalog Platform, Mirakl Connect for multichannel selling, Mirakl Ads retail media, and Mirakl Payout. Mirakl exposes extensive REST APIs (OpenAPI 3.1) for sellers/shops and operators covering orders, offers, products, catalog, invoicing, messaging, returns, and shipments, plus a Connect Channel Platform with push webhooks for offer, price/stock, product, order-action, and store events.
 finops:
@@ -1016,13 +1065,13 @@ modified: '2026-09-16'
 name: Mirakl
 nav: Providers
 network: true
-overview: 'Mirakl publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carriers API, Catalog Configuration API, Incidents API, and 31 more. Tagged areas include Company, Commerce, E-Commerce, Marketplace, and Dropship.
+overview: 'Mirakl publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Carriers API, Catalog Configuration API, Incidents API, and 31 more. Tagged areas include Company, Commerce, E-Commerce, Marketplace, and Dropship.
 
 
   The Mirakl catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mirakl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 39 more developer resources.'
+  Mirakl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 47 more developer resources.'
 plans:
 - name: Mirakl Plans Pricing
   plan_count: 7
@@ -1030,7 +1079,7 @@ plans:
 - name: Mirakl Price Estimates
   plan_count: 0
   slug: mirakl-price-estimates
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 478
   name: Mirakl Rate Limits
@@ -1055,28 +1104,51 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 75.9
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 65.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.48
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 56.4
-    developer_ergonomics: 73.2
-    discoverability: 78.6
-    operational_transparency: 50.0
+    contract_quality: 61.2
+    developer_ergonomics: 59.9
+    discoverability: 80.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1092,9 +1164,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1108,7 +1180,7 @@ security:
 - kind: domain-security
   name: Mirakl Domain Security
   slug: mirakl-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Mirakl Trust Center
   slug: mirakl-trust-center

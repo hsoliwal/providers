@@ -21,30 +21,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bored Api Agentic Access
+  name: Bored API Agentic Access
   operation_count: 3
   slug: bored-api-agentic-access
   summary_line: 3 operations
@@ -52,6 +62,7 @@ api_count: 1
 apis:
 - baseURL: https://bored-api.appbrewery.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Operations for discovering and retrieving activities
   name: Bored API Activities API
   slug: bored-api-activities-api
@@ -127,7 +138,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Bored Api Finops
+  name: Bored API Finops
   primary_unit: ''
   service_category: ''
   slug: bored-api-finops
@@ -155,13 +166,13 @@ overview: 'Bored API publishes 1 API contract indexed on the [APIs.io](https://a
 
   Bored API''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Bored Api Plans Pricing
+- name: Bored API Plans Pricing
   plan_count: 1
   slug: bored-api-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Bored Api Rate Limits
+  name: Bored API Rate Limits
   slug: bored-api-rate-limits
 rules:
 - authorship: generated
@@ -177,7 +188,18 @@ rules:
   slug: bored-api-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 29.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.1
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.3
@@ -185,15 +207,15 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 53.8
-    developer_ergonomics: 11.9
+    contract_quality: 58.6
+    developer_ergonomics: 11.6
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 28.7
+    operational_transparency: 23.8
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -206,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -217,7 +239,7 @@ score:
 screenshot: https://apis.io/screenshots/bored-api/bored-api-2026-06-20T173608.png
 security:
 - kind: domain-security
-  name: Bored Api Domain Security
+  name: Bored API Domain Security
   slug: bored-api-domain-security
   summary_line: TLSv1.3
 slug: bored-api

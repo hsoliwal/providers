@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Maintainerr providing endpoints to manage media library automation.
@@ -47,6 +57,11 @@ apis:
   slug: maintainerr-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/maintainerr/capabilities/maintainerr-capability-edges.yml
+  title: Maintainerr Business Capability Map
+  type: CapabilityMap
+  url: capabilities/maintainerr-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -157,8 +172,8 @@ overview: 'Maintainerr is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Maintainerr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Maintainerr''s developer surface includes getting-started guide, changelog, documentation, API reference, support, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 2
+  Maintainerr''s developer surface includes getting-started guide, changelog, documentation, API reference, support, engineering blog, pricing, and 12 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -174,23 +189,34 @@ rules:
   slug: maintainerr-rules
 score:
   band: emerging
-  composite: 18.2
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 23.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 47.4
     catalog_earned_first_party: 0.0
     catalog_gap: 67.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 19.7
-    contract_quality: 17.6
-    developer_ergonomics: 17.9
+    contract_quality: 18.4
+    developer_ergonomics: 29.1
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 25.1
+    operational_transparency: 33.3
+  previous_composite: 22.2
   provenance:
     conformance: derived
     contracts:
@@ -204,13 +230,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/maintainerr/maintainerr-2026-11-03T135253.png
 security:
 - kind: domain-security

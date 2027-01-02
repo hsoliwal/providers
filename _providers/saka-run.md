@@ -15,47 +15,77 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 50.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
-  name: Saka Run Agentic Access
+  name: saka-run Agentic Access
   operation_count: 5
   slug: saka-run-agentic-access
-  summary_line: 5 operations · 3 acting
+  summary_line: 5 operations · 2 acting
 api_count: 1
 apis:
 - description: Saka Run provides a prospecting API for local business data, documented at the developer portal.
   name: Saka Run API
   slug: saka-run-api
-artifact_total: 10
+- baseURL: https://saka.run
+  baseurl_source: declared
+  description: The Account API from saka-run, for account.
+  name: saka-run Account API
+  slug: saka-run-account-api
+- baseURL: https://saka.run
+  baseurl_source: declared
+  description: The Data API from saka-run, for data.
+  name: saka-run Data API
+  slug: saka-run-data-api
+- baseURL: https://saka.run
+  baseurl_source: declared
+  description: The Sandbox API from saka-run, for sandbox.
+  name: saka-run Sandbox API
+  slug: saka-run-sandbox-api
+artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/saka-run/capabilities/saka-run-capability-edges.yml
+  title: saka-run Business Capability Map
+  type: CapabilityMap
+  url: capabilities/saka-run-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/saka-run/agentic-access/saka-run-agentic-access.yml
   title: ''
@@ -179,6 +209,31 @@ common:
   title: ''
   type: SignUp
   url: https://sire-run-inc.getrewardful.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/saka-run/terms/saka-run-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/saka-run-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/saka-run/privacy/saka-run-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/saka-run-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/saka-run/eligibility/saka-run-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/saka-run-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/saka-run/ai-preferences/saka-run-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/saka-run-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/saka-run/data-license/saka-run-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/saka-run-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Provider documentation is HTML only and no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
@@ -200,14 +255,14 @@ modified: '2026-10-30'
 name: saka-run
 nav: Providers
 network: true
-overview: 'saka-run publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Prospecting, Marketing, and Software-as-a-Service.
+overview: 'saka-run publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Data API, Sandbox API, and 1 more. Tagged areas include Company, Data, Prospecting, Marketing, and Software-as-a-Service.
 
 
   The saka-run catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  saka-run''s developer surface includes CLI, authentication, sandbox, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 10
+  saka-run''s developer surface includes CLI, authentication, sandbox, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -221,30 +276,42 @@ rules:
     info: 4
     warn: 2
   slug: saka-run-rules
-scopes:
-- name: Saka Run Scopes
-  scope_count: 0
-  slug: saka-run-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.1
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 20.7
-    developer_ergonomics: 51.7
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 30.1
+    contract_quality: 66.1
+    developer_ergonomics: 78.4
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,22 +327,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/saka-run/saka-run-2026-11-03T142646.png
 security:
 - kind: authentication
-  name: Saka Run Authentication
+  name: saka-run Authentication
   slug: saka-run-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Saka Run Domain Security
+  name: saka-run Domain Security
   slug: saka-run-domain-security
   summary_line: TLSv1.3
 skill_count: 3

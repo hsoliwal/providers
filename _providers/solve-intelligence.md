@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Solve Intelligence's first-party remote Model Context Protocol server. A streamable-HTTP MCP endpoint, authorized with OAuth against the company's own authorization server, that exposes patent and non
@@ -125,6 +135,36 @@ common:
   title: ''
   type: Plans
   url: plans/solve-intelligence-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/solve-intelligence/terms/solve-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solve-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solve-intelligence/privacy/solve-intelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solve-intelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solve-intelligence/compliance/solve-intelligence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/solve-intelligence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/solve-intelligence/eligibility/solve-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solve-intelligence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/solve-intelligence/ai-preferences/solve-intelligence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/solve-intelligence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/solve-intelligence/data-license/solve-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solve-intelligence-data-license.yml
 created: '2026-08-28'
 description: 'Solve Intelligence builds AI-native software for patent attorneys and intellectual property teams. Its Patent Copilot is an in-browser document editor, comparable to a word processor, with an AI assistant purpose-built for the patent lifecycle: application drafting, claim drafting, office action response and prosecution, invention harvesting and disclosure enhancement, claim and invalidity charting, prior-art and freedom-to-operate searching, infringement and validity analysis, standard-essential patent mapping, patent translation and proofreading. The company was founded by patent attorneys, AI researchers and software engineers, is used by hundreds of law firms and in-house IP teams across six continents, and has raised roughly $55M from Y Combinator, Microsoft, Thomson Reuters, 20VC, Operator Collective and Visionaries. Its public machine-readable surface is a first-party remote Model Context Protocol server, "Solve MCP", which brings global patent literature, non-patent
   literature, jurisdictional legal texts and case law, and SEP standard documentation into an agent session for subscribers.'
@@ -141,12 +181,12 @@ network: true
 overview: 'Solve Intelligence is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Tech, Intellectual Property, and Patents.
 
 
-  Solve Intelligence''s developer surface includes documentation, engineering blog, support, and 14 more developer resources.'
+  Solve Intelligence''s developer surface includes documentation, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Solve Intelligence Plans Pricing
   plan_count: 0
   slug: solve-intelligence-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Solve Intelligence Rate Limits
@@ -158,9 +198,20 @@ scopes:
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 28.6
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.23
+      facet: regulatory
+      mean: 15.1
+      score: 36.6
+      weight: 0.15
+    base: 28.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.64
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 28.6
+    operational_transparency: 9.5
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -183,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

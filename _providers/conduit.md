@@ -17,290 +17,600 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 52
+- acting_count: 50
   human_in_the_loop: 0
   name: Conduit Agentic Access
-  operation_count: 52
+  operation_count: 50
   slug: conduit-agentic-access
-  summary_line: 52 operations · 52 acting
-api_count: 1
+  summary_line: 50 operations · 50 acting
+api_count: 3
 apis:
-- baseURL: https://mpp.conduit.xyz
-  baseurl_source: declared
-  description: The Aevo Mainnet Prod 0 API from Conduit — 1 operation(s) for aevo mainnet prod 0.
-  name: Conduit Aevo Mainnet Prod 0 API
-  slug: conduit-aevo-mainnet-prod-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Aevo Testnet K1zx5a2ajj API from Conduit — 1 operation(s) for aevo testnet k1zx5a2ajj.
   name: Conduit Aevo Testnet K1zx5a2ajj API
+  phrasing_intents:
+  - id: postAevoTestnetK1zx5a2ajj
+    intent: Create an Aevo testnet node
+    question: How do I create a testnet Aevo node on K1zx5a2ajj?
+  phrasing_ops: 1
   slug: conduit-aevo-testnet-k1zx5a2ajj-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Bob Mainnet 0 API from Conduit — 1 operation(s) for bob mainnet 0.
   name: Conduit Bob Mainnet 0 API
+  phrasing_intents:
+  - id: postBobMainnet0
+    intent: Create a Bob mainnet 0 node
+    question: How do I create a Bob mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-bob-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Bob Sepolia Dm6uw0yhh3 API from Conduit — 1 operation(s) for bob sepolia dm6uw0yhh3.
   name: Conduit Bob Sepolia Dm6uw0yhh3 API
+  phrasing_intents:
+  - id: postBobSepoliaDm6uw0yhh3
+    intent: Create a bob sepolia dm6uw0yhh3
+    question: How do I create a bob sepolia dm6uw0yhh3 node?
+  phrasing_ops: 1
   slug: conduit-bob-sepolia-dm6uw0yhh3-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Celes 8f2cp9klol API from Conduit — 1 operation(s) for celes 8f2cp9klol.
   name: Conduit Celes 8f2cp9klol API
+  phrasing_intents:
+  - id: postCeles8f2cp9klol
+    intent: Create a celes 8f2cp9klol
+    question: How do I create a celes 8f2cp9klol record?
+  phrasing_ops: 1
   slug: conduit-celes-8f2cp9klol-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Chainbounty Wds7p7mqo6 API from Conduit — 1 operation(s) for chainbounty wds7p7mqo6.
   name: Conduit Chainbounty Wds7p7mqo6 API
+  phrasing_intents:
+  - id: postChainbountyWds7p7mqo6
+    intent: Create a chainbounty wds7p7mqo6
+    question: How do I create a chainbounty wds7p7mqo6?
+  phrasing_ops: 1
   slug: conduit-chainbounty-wds7p7mqo6-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Codex Mainnet 4s9qf7vr0k API from Conduit — 1 operation(s) for codex mainnet 4s9qf7vr0k.
   name: Conduit Codex Mainnet 4s9qf7vr0k API
+  phrasing_intents:
+  - id: postCodexMainnet4s9qf7vr0k
+    intent: Create a codex mainnet 4s9qf7vr0k
+    question: How do I create a codex mainnet 4s9qf7vr0k?
+  phrasing_ops: 1
   slug: conduit-codex-mainnet-4s9qf7vr0k-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Codex Testnet Vmc5bxalmp API from Conduit — 1 operation(s) for codex testnet vmc5bxalmp.
   name: Conduit Codex Testnet Vmc5bxalmp API
+  phrasing_intents:
+  - id: postCodexTestnetVmc5bxalmp
+    intent: Create a codex testnet vmc5bxalmp
+    question: How do I create a codex testnet vmc5bxalmp?
+  phrasing_ops: 1
   slug: conduit-codex-testnet-vmc5bxalmp-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Conduit Demo Cdk G3 API from Conduit — 1 operation(s) for conduit demo cdk g3.
   name: Conduit Demo Cdk G3 API
+  phrasing_intents:
+  - id: postConduitDemoCdkG3
+    intent: Create a Conduit demo CDK G3
+    question: How do I create a Conduit demo CDK G3?
+  phrasing_ops: 1
   slug: conduit-conduit-demo-cdk-g3-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Dia Lasernet Mainnet N208gs8dc3 API from Conduit — 1 operation(s) for dia lasernet mainnet n208gs8dc3.
   name: Conduit Dia Lasernet Mainnet N208gs8dc3 API
+  phrasing_intents:
+  - id: postDiaLasernetMainnetN208gs8dc3
+    intent: Create a dia lasernet mainnet n208gs8dc3
+    question: How do I create a dia lasernet mainnet n208gs8dc3?
+  phrasing_ops: 1
   slug: conduit-dia-lasernet-mainnet-n208gs8dc3-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Doma Dev Ix58nm4rnd API from Conduit — 1 operation(s) for doma dev ix58nm4rnd.
   name: Conduit Doma Dev Ix58nm4rnd API
+  phrasing_intents:
+  - id: postDomaDevIx58nm4rnd
+    intent: Create a doma dev ix58nm4rnd
+    question: How do I create a doma dev ix58nm4rnd?
+  phrasing_ops: 1
   slug: conduit-doma-dev-ix58nm4rnd-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Doma Mainnet Qvzsfv8nv0 API from Conduit — 1 operation(s) for doma mainnet qvzsfv8nv0.
   name: Conduit Doma Mainnet Qvzsfv8nv0 API
+  phrasing_intents:
+  - id: postDomaMainnetQvzsfv8nv0
+    intent: Create a Doma Mainnet connection
+    question: How do I connect to the Doma Mainnet network?
+  phrasing_ops: 1
   slug: conduit-doma-mainnet-qvzsfv8nv0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Dust Mainnet 0 API from Conduit — 1 operation(s) for dust mainnet 0.
   name: Conduit Dust Mainnet 0 API
+  phrasing_intents:
+  - id: postDustMainnet0
+    intent: Create a dust mainnet 0
+    question: How do I create a dust mainnet 0?
+  phrasing_ops: 1
   slug: conduit-dust-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Flynet Testnet 3s9g5ptucn API from Conduit — 1 operation(s) for flynet testnet 3s9g5ptucn.
   name: Conduit Flynet Testnet 3s9g5ptucn API
+  phrasing_intents:
+  - id: postFlynetTestnet3s9g5ptucn
+    intent: Create a testnet Flynet node
+    question: How do I create a testnet Flynet node?
+  phrasing_ops: 1
   slug: conduit-flynet-testnet-3s9g5ptucn-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Flynet U82lq6zgmf API from Conduit — 1 operation(s) for flynet u82lq6zgmf.
   name: Conduit Flynet U82lq6zgmf API
+  phrasing_intents:
+  - id: postFlynetU82lq6zgmf
+    intent: Create a flynet-u82lq6zgmf connection
+    question: How do I create a flynet-u82lq6zgmf connection?
+  phrasing_ops: 1
   slug: conduit-flynet-u82lq6zgmf-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Forknet API from Conduit — 1 operation(s) for forknet.
   name: Conduit Forknet API
+  phrasing_intents:
+  - id: postForknet
+    intent: Create a forknet
+    question: How do I create a forknet for my node?
+  phrasing_ops: 1
   slug: conduit-forknet-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Gravity Mainnet 0 API from Conduit — 1 operation(s) for gravity mainnet 0.
   name: Conduit Gravity Mainnet 0 API
+  phrasing_intents:
+  - id: postGravityMainnet0
+    intent: Create a Gravity mainnet 0 node
+    question: How do I create a Gravity mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-gravity-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Hpp Mainnet Xeajiyxsci API from Conduit — 1 operation(s) for hpp mainnet xeajiyxsci.
   name: Conduit Hpp Mainnet Xeajiyxsci API
+  phrasing_intents:
+  - id: postHppMainnetXeajiyxsci
+    intent: Create a mainnet HPP node
+    question: How do I create a mainnet HPP node on Conduit?
+  phrasing_ops: 1
   slug: conduit-hpp-mainnet-xeajiyxsci-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Hpp Sepolia Turdrv0107 API from Conduit — 1 operation(s) for hpp sepolia turdrv0107.
   name: Conduit Hpp Sepolia Turdrv0107 API
+  phrasing_intents:
+  - id: postHppSepoliaTurdrv0107
+    intent: Create a TurdV0107 HPP node
+    question: How do I create a TurdV0107 HPP node on Sepolia?
+  phrasing_ops: 1
   slug: conduit-hpp-sepolia-turdrv0107-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Katana API from Conduit — 1 operation(s) for katana.
   name: Conduit Katana API
+  phrasing_intents:
+  - id: postKatana
+    intent: Create a katana
+    question: How do I create a new katana?
+  phrasing_ops: 1
   slug: conduit-katana-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Katana Bokuto API from Conduit — 1 operation(s) for katana bokuto.
   name: Conduit Katana Bokuto API
+  phrasing_intents:
+  - id: postKatanaBokuto
+    intent: Create a katana bokuto
+    question: How do I create a wooden training sword for a katana?
+  phrasing_ops: 1
   slug: conduit-katana-bokuto-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Lyra Mainnet 0 API from Conduit — 1 operation(s) for lyra mainnet 0.
   name: Conduit Lyra Mainnet 0 API
+  phrasing_intents:
+  - id: postLyraMainnet0
+    intent: Create a Lyra mainnet 0 node
+    question: How do I create a node on Lyra mainnet 0?
+  phrasing_ops: 1
   slug: conduit-lyra-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Metal L2 Testnet 3bbzi9kufn API from Conduit — 1 operation(s) for metal l2 testnet 3bbzi9kufn.
   name: Conduit Metal L2 Testnet 3bbzi9kufn API
+  phrasing_intents:
+  - id: postMetalL2Testnet3bbzi9kufn
+    intent: Create a metal L2 testnet 3bbzi9kufn
+    question: How do I create a metal L2 testnet 3bbzi9kufn?
+  phrasing_ops: 1
   slug: conduit-metal-l2-testnet-3bbzi9kufn-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Metal Mainnet 0 API from Conduit — 1 operation(s) for metal mainnet 0.
   name: Conduit Metal Mainnet 0 API
+  phrasing_intents:
+  - id: postMetalMainnet0
+    intent: Create a metal mainnet 0 node
+    question: How do I create a metal mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-metal-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Mode Mainnet 0 API from Conduit — 1 operation(s) for mode mainnet 0.
   name: Conduit Mode Mainnet 0 API
+  phrasing_intents:
+  - id: postModeMainnet0
+    intent: Create mode mainnet 0
+    question: How do I create a mode mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-mode-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Mode Sepolia Vtnhnpim72 API from Conduit — 1 operation(s) for mode sepolia vtnhnpim72.
   name: Conduit Mode Sepolia Vtnhnpim72 API
+  phrasing_intents:
+  - id: postModeSepoliaVtnhnpim72
+    intent: Create a mode sepolia vtnhnpim72
+    question: How do I create a mode sepolia vtnhnpim72?
+  phrasing_ops: 1
   slug: conduit-mode-sepolia-vtnhnpim72-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Orderly L2 4460 Sepolia 8tc3sd7dvy API from Conduit — 1 operation(s) for orderly l2 4460 sepolia 8tc3sd7dvy.
   name: Conduit Orderly L2 4460 Sepolia 8tc3sd7dvy API
+  phrasing_intents:
+  - id: postOrderlyL24460Sepolia8tc3sd7dvy
+    intent: Create an Orderly L2 4460 Sepolia node
+    question: How do I create an Orderly L2 4460 Sepolia node?
+  phrasing_ops: 1
   slug: conduit-orderly-l2-4460-sepolia-8tc3sd7dvy-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Orderly Mainnet 0 API from Conduit — 1 operation(s) for orderly mainnet 0.
   name: Conduit Orderly Mainnet 0 API
+  phrasing_intents:
+  - id: postOrderlyMainnet0
+    intent: Create an Orderly Mainnet 0 node
+    question: How do I create an Orderly Mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-orderly-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Pepu V2 Mainnet 0 API from Conduit — 1 operation(s) for pepu v2 mainnet 0.
   name: Conduit Pepu V2 Mainnet 0 API
+  phrasing_intents:
+  - id: postPepuV2Mainnet0
+    intent: Create a Pepu v2 mainnet 0
+    question: How do I create a Pepu v2 mainnet 0 object?
+  phrasing_ops: 1
   slug: conduit-pepu-v2-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Phala Mainnet 0 API from Conduit — 1 operation(s) for phala mainnet 0.
   name: Conduit Phala Mainnet 0 API
+  phrasing_intents:
+  - id: postPhalaMainnet0
+    intent: Create a Phala mainnet 0 node
+    question: How do I create a Phala mainnet 0 node?
+  phrasing_ops: 1
   slug: conduit-phala-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Plume Mainnet 1 API from Conduit — 1 operation(s) for plume mainnet 1.
   name: Conduit Plume Mainnet 1 API
+  phrasing_intents:
+  - id: postPlumeMainnet1
+    intent: Create a Plume mainnet 1 node
+    question: How do I create a node on the Plume mainnet?
+  phrasing_ops: 1
   slug: conduit-plume-mainnet-1-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Plume Testnet 1 API from Conduit — 1 operation(s) for plume testnet 1.
   name: Conduit Plume Testnet 1 API
+  phrasing_intents:
+  - id: postPlumeTestnet1
+    intent: Create a Plume testnet 1 node
+    question: How do I create a node on the Plume testnet?
+  phrasing_ops: 1
   slug: conduit-plume-testnet-1-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Prod Testnet 0eakp60405 API from Conduit — 1 operation(s) for prod testnet 0eakp60405.
   name: Conduit Prod Testnet 0eakp60405 API
+  phrasing_intents:
+  - id: postProdTestnet0eakp60405
+    intent: Create a prod testnet node
+    question: How do I create a production testnet node on Conduit?
+  phrasing_ops: 1
   slug: conduit-prod-testnet-0eakp60405-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Ronin Mainnet Bfz9fadqzl API from Conduit — 1 operation(s) for ronin mainnet bfz9fadqzl.
   name: Conduit Ronin Mainnet Bfz9fadqzl API
+  phrasing_intents:
+  - id: postRoninMainnetBfz9fadqzl
+    intent: Create a Ronin mainnet endpoint
+    question: How do I create a Ronin mainnet node endpoint?
+  phrasing_ops: 1
   slug: conduit-ronin-mainnet-bfz9fadqzl-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Saigon Testnet Cc58e966ql API from Conduit — 1 operation(s) for saigon testnet cc58e966ql.
   name: Conduit Saigon Testnet Cc58e966ql API
+  phrasing_intents:
+  - id: postSaigonTestnetCc58e966ql
+    intent: Create a Saigon testnet cc58e966ql
+    question: How do I create a Saigon testnet cc58e966ql node?
+  phrasing_ops: 1
   slug: conduit-saigon-testnet-cc58e966ql-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Sepolia Superseed 826s35710w API from Conduit — 1 operation(s) for sepolia superseed 826s35710w.
   name: Conduit Sepolia Superseed 826s35710w API
+  phrasing_intents:
+  - id: postSepoliaSuperseed826s35710w
+    intent: Create a Sepolia superseed
+    question: How do I generate a superseed for Sepolia?
+  phrasing_ops: 1
   slug: conduit-sepolia-superseed-826s35710w-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Superseed Mainnet 0 API from Conduit — 1 operation(s) for superseed mainnet 0.
   name: Conduit Superseed Mainnet 0 API
+  phrasing_intents:
+  - id: postSuperseedMainnet0
+    intent: Create a superseed mainnet 0
+    question: How do I create a superseed mainnet 0?
+  phrasing_ops: 1
   slug: conduit-superseed-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Tempo API from Conduit — 1 operation(s) for tempo.
   name: Conduit Tempo API
+  phrasing_intents:
+  - id: postTempo
+    intent: Create a tempo
+    question: How do I create a tempo for a node?
+  phrasing_ops: 1
   slug: conduit-tempo-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Tempo Moderato API from Conduit — 1 operation(s) for tempo moderato.
   name: Conduit Tempo Moderato API
+  phrasing_intents:
+  - id: postTempoModerato
+    intent: Create a tempo moderato
+    question: How do I create a tempo moderato for a node?
+  phrasing_ops: 1
   slug: conduit-tempo-moderato-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Varity Testnet Rroe52pwjp API from Conduit — 1 operation(s) for varity testnet rroe52pwjp.
   name: Conduit Varity Testnet Rroe52pwjp API
+  phrasing_intents:
+  - id: postVarityTestnetRroe52pwjp
+    intent: Create a varity testnet rroe52pwjp
+    question: How do I create a varity testnet rroe52pwjp?
+  phrasing_ops: 1
   slug: conduit-varity-testnet-rroe52pwjp-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Zama Gateway Mainnet API from Conduit — 1 operation(s) for zama gateway mainnet.
   name: Conduit Zama Gateway Mainnet API
+  phrasing_intents:
+  - id: postZamaGatewayMainnet
+    intent: Create a Zama gateway on mainnet
+    question: How do I set up a Zama gateway on the mainnet?
+  phrasing_ops: 1
   slug: conduit-zama-gateway-mainnet-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Zama Testnet 0 API from Conduit — 1 operation(s) for zama testnet 0.
   name: Conduit Zama Testnet 0 API
+  phrasing_intents:
+  - id: postZamaTestnet0
+    intent: Create a Zama testnet 0 node
+    question: How do I create a Zama testnet 0 node?
+  phrasing_ops: 1
   slug: conduit-zama-testnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Zora Mainnet 0 API from Conduit — 1 operation(s) for zora mainnet 0.
   name: Conduit Zora Mainnet 0 API
+  phrasing_intents:
+  - id: postZoraMainnet0
+    intent: Create a Zora mainnet 0 node
+    question: How do I create a Zora mainnet 0 node for my project?
+  phrasing_ops: 1
   slug: conduit-zora-mainnet-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Zora Sepolia 0thyhxtf5e API from Conduit — 1 operation(s) for zora sepolia 0thyhxtf5e.
   name: Conduit Zora Sepolia 0thyhxtf5e API
+  phrasing_intents:
+  - id: postZoraSepolia0thyhxtf5e
+    intent: Create a zora sepolia 0thyhxtf5e
+    question: How do I create a zora sepolia 0thyhxtf5e?
+  phrasing_ops: 1
   slug: conduit-zora-sepolia-0thyhxtf5e-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Edu Chain Mainnet API from Conduit — 1 operation(s) for edu chain mainnet.
   name: Conduit Edu Chain Mainnet API
+  phrasing_intents:
+  - id: postEduChainMainnet
+    intent: Create an education chain mainnet
+    question: How do I create a mainnet for the education chain?
+  phrasing_ops: 1
   slug: conduit-edu-chain-mainnet-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Edu Chain Testnet API from Conduit — 1 operation(s) for edu chain testnet.
   name: Conduit Edu Chain Testnet API
+  phrasing_intents:
+  - id: postEduChainTestnet
+    intent: Create an education chain testnet
+    question: How do I set up a testnet for educational blockchain chains?
+  phrasing_ops: 1
   slug: conduit-edu-chain-testnet-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Elysium Testnet API from Conduit — 1 operation(s) for elysium testnet.
   name: Conduit Elysium Testnet API
+  phrasing_intents:
+  - id: postElysiumTestnet
+    intent: Create an Elysium testnet
+    question: How do I create an Elysium testnet on Conduit?
+  phrasing_ops: 1
   slug: conduit-elysium-testnet-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Reya Cronos API from Conduit — 1 operation(s) for reya cronos.
   name: Conduit Reya Cronos API
+  phrasing_intents:
+  - id: postReyaCronos
+    intent: Create a Reya Cronos node
+    question: How do I create a Reya Cronos node?
+  phrasing_ops: 1
   slug: conduit-reya-cronos-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Reya Network API from Conduit — 1 operation(s) for reya network.
   name: Conduit Reya Network API
+  phrasing_intents:
+  - id: postReyaNetwork
+    intent: Create a Reya network
+    question: How do I create a Reya network for my nodes?
+  phrasing_ops: 1
   slug: conduit-reya-network-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Zircuit Mainnet API from Conduit — 1 operation(s) for zircuit mainnet.
   name: Conduit Zircuit Mainnet API
+  phrasing_intents:
+  - id: postZircuitMainnet
+    intent: Create a Zircuit mainnet node
+    question: How do I set up a Zircuit mainnet node?
+  phrasing_ops: 1
   slug: conduit-zircuit-mainnet-api
-artifact_total: 114
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Base Mainnet API from Conduit, for base mainnet.
+  name: Conduit Base Mainnet API
+  slug: conduit-base-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Base Sepolia API from Conduit, for base sepolia.
+  name: Conduit Base Sepolia API
+  slug: conduit-base-sepolia-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Dia Testnet Ywxw5ybu5j API from Conduit, for dia testnet ywxw5ybu5j.
+  name: Conduit Dia Testnet Ywxw5ybu5j API
+  slug: conduit-dia-testnet-ywxw5ybu5j-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Elysium Mainnet API from Conduit, for elysium mainnet.
+  name: Conduit Elysium Mainnet API
+  slug: conduit-elysium-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Ethereum Mainnet API from Conduit, for ethereum mainnet.
+  name: Conduit Ethereum Mainnet API
+  slug: conduit-ethereum-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Ethereum Sepolia API from Conduit, for ethereum sepolia.
+  name: Conduit Ethereum Sepolia API
+  slug: conduit-ethereum-sepolia-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Gensyn Mainnet API from Conduit, for gensyn mainnet.
+  name: Conduit Gensyn Mainnet API
+  slug: conduit-gensyn-mainnet-api
+- baseURL: https://rpc.plume.org/YOUR_API_KEY
+  baseurl_source: declared
+  description: The JSON RPC Reference API from Conduit, for json rpc reference.
+  name: Conduit JSON RPC Reference API
+  slug: conduit-json-rpc-reference-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Robinhood Mainnet API from Conduit, for robinhood mainnet.
+  name: Conduit Robinhood Mainnet API
+  slug: conduit-robinhood-mainnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Robinhood Testnet API from Conduit, for robinhood testnet.
+  name: Conduit Robinhood Testnet API
+  slug: conduit-robinhood-testnet-api
+- baseURL: https://mpp.conduit.xyz
+  baseurl_source: declared
+  description: The Aevo Mainnet Prod 0 API from Conduit — 1 operation(s) for aevo mainnet prod 0.
+  name: Conduit Aevo Mainnet Prod 0 API
+  phrasing_intents:
+  - id: postAevoMainnetProd0
+    intent: Create an Aevo mainnet prod 0 node
+    question: How do I create a node on Aevo mainnet prod 0?
+  phrasing_ops: 1
+  slug: conduit-aevo-mainnet-prod-0-api
+artifact_total: 127
 collections:
 - collection_type: open
   name: Conduit Nodes Aevo Mainnet Prod 0 API
@@ -460,13 +770,63 @@ collections:
   slug: open-conduit-zora-sepolia-0thyhxtf5e-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/conduit/finops/conduit-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/conduit-finops.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/rules/conduit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/conduit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/json-ld/conduit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/conduit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/conduit/vocabulary/conduit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/conduit-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/data-model/conduit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/conduit-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/conduit/lifecycle/conduit-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/conduit-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/conduit/errors/conduit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/conduit-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/hosts/conduit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/conduit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/conduit/integrations/conduit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/conduit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/vendors/conduit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/conduit-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/conduit/plans/conduit-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/conduit-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/conduit/capabilities/conduit-capability-edges.yml
-  title: ''
+  title: Conduit Business Capability Map
   type: CapabilityMap
   url: capabilities/conduit-capability-edges.yml
 - group: company
@@ -568,16 +928,6 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/conduit-changelog.yml
-- group: build
-  href: https://artifacts.apis.io/conduit/packages/conduit-packages.yml
-  title: ''
-  type: Packages
-  url: packages/conduit-packages.yml
-- group: build
-  href: https://artifacts.apis.io/conduit/packages/conduit-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/conduit-packages.yml
 - group: start
   href: https://artifacts.apis.io/conduit/sandbox/conduit-sandbox.yml
   title: ''
@@ -641,6 +991,35 @@ common:
   title: ''
   type: Website
   url: https://conduit.xyz
+- group: commercial
+  href: https://artifacts.apis.io/conduit/terms/conduit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conduit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/privacy/conduit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conduit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/compliance/conduit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/conduit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/conduit/eligibility/conduit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/conduit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/conduit/data-license/conduit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conduit-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/conduitxyz/skills
 created: '2026-07-17'
 description: Conduit is a blockchain infrastructure provider that lets teams design, deploy, and operate production-grade rollups (OP Stack, Arbitrum Orbit, Agglayer CDK) without running the chain themselves — "you build the product, we run the chain." It offers self-serve rollup deployment, the G3 sequencer, managed high-performance RPC nodes across 60+ networks, a bundled block explorer, account-abstraction bundlers, gas sponsorship, and bridged USDC. Developers reach the JSON-RPC endpoints with an API key appended to the RPC URL, or through the agentic Machine Payments Protocol (MPP) gateway at mpp.conduit.xyz that authenticates with USDC payment channels on Tempo. Conduit powers chains for Aevo, Zora, Mode, and others, and is backed by Paradigm.
 finops:
@@ -652,6 +1031,18 @@ finops:
   slug: conduit-finops
   template: false
 image: https://cdn.prod.website-files.com/66697b36164b98f5f5be828b/68556c0d0fcffff1c39b51c8_conduit-og_image-home.png
+json_schemas:
+- name: alchemy_getTransactionReceipts_Param_block
+  property_count: 1
+  slug: conduit-alchemy-get-transaction-receipts-param-block
+- name: ReceiptInfo
+  property_count: 27
+  slug: conduit-receipt-info
+jsonld:
+- class_count: 36
+  name: Conduit Context
+  property_count: 138
+  slug: conduit-context
 layout: provider
 mcp_servers:
 - description: 'Official hosted MCP server for the Conduit documentation. Connect any MCP client (Claude Code, Cursor, etc.) to search the docs. Verified live: an initialize handshake returns serverInfo fern-docs-mcp'
@@ -661,13 +1052,13 @@ modified: '2026-10-06'
 name: Conduit
 nav: Providers
 network: true
-overview: 'Conduit publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aevo Mainnet Prod 0 API, Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, and 47 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
+overview: 'Conduit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, Bob Sepolia Dm6uw0yhh3 API, and 57 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
 
 
-  The Conduit catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Conduit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Conduit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 33 more developer resources.'
+  Conduit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Conduit Plans Pricing
   plan_count: 11
@@ -675,51 +1066,68 @@ plans:
 - name: Conduit Price Estimates
   plan_count: 0
   slug: conduit-price-estimates
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Conduit Rate Limits
   slug: conduit-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 61
+  effective_rule_count: 71
   extends:
   - spectral:oas
   name: Conduit API Rules
-  rule_count: 20
+  rule_count: 30
   severity_counts:
-    error: 18
+    error: 23
     hint: 0
     info: 1
-    warn: 1
+    warn: 6
   slug: conduit-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 69.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.9
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 68.5
+    artifact_dirs: 46
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
-    access_clarity: 86.8
-    contract_governance: 31.8
-    contract_quality: 35.5
-    developer_ergonomics: 69.0
-    discoverability: 71.7
-    operational_transparency: 76.3
-  previous_composite: 62.8
+    access_clarity: 87.2
+    contract_governance: 35.6
+    contract_quality: 58.9
+    developer_ergonomics: 60.5
+    discoverability: 80.0
+    operational_transparency: 83.3
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 1.7
       derived: 0
-      marker_coverage: 49.0
-      total: 102
+      marker_coverage: 100.0
+      total: 60
     mcp: first-party
     skills: first-party
   regulatory:
@@ -727,9 +1135,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -751,7 +1159,7 @@ security:
 - kind: trust-center
   name: Conduit Trust Center
   slug: conduit-trust-center
-  summary_line: SOC 2 Type 1
+  summary_line: SOC 2, PCI DSS
 skill_count: 1
 skills:
 - name: conduit-rpc-gateway

@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,6 +123,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.deltek.com/products/propricer/
+- group: other
+  href: https://artifacts.apis.io/deltek/compliance/deltek-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deltek-compliance.yml
 coverage:
   checked: '2026-10-27'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications were found on Deltek's documented sites.
@@ -132,27 +147,38 @@ network: true
 overview: 'Deltek is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software, Enterprise, Project Management, and Government.
 
 
-  Deltek''s developer surface includes changelog, getting-started guide, documentation, engineering blog, support, pricing, and 11 more developer resources.'
-random_paper: 9
+  Deltek''s developer surface includes changelog, getting-started guide, documentation, engineering blog, support, pricing, and 12 more developer resources.'
+random_paper: 33
 score:
   band: emerging
-  composite: 15.1
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 13.3
+      score: 19.1
+      weight: 0.15
+    base: 19.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.68
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.4
   facets:
-    access_clarity: 19.7
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 50.0
-    operational_transparency: 21.1
-  previous_composite: 21.1
+    developer_ergonomics: 27.9
+    discoverability: 51.8
+    operational_transparency: 23.8
+  previous_composite: 20.3
   provenance:
     mcp: derived
   regulatory:
@@ -160,10 +186,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

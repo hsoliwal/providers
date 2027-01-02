@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - description: 'Open Archives Initiative Protocol for Metadata Harvesting 2.0 service for OPEN FAU, the university''s open-access publication repository. Verified live on 2026-08-30: Identify returns repositoryName "O'
@@ -73,7 +83,7 @@ common:
   type: BlogRSS
   url: https://www.fau.de/feed/
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ClusterCockpit/cc-backend/blob/main/LICENSE
 - group: company
@@ -198,7 +208,7 @@ description: 'Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU) is a pub
 finops:
 - has_sources: true
   method: generated
-  name: Friedrich Alexander Universitat Erlangen Nurnberg Finops
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg Finops
   primary_unit: ''
   service_category: Education
   slug: friedrich-alexander-universitat-erlangen-nurnberg-finops
@@ -222,17 +232,28 @@ overview: 'Friedrich-Alexander-Universität Erlangen-Nürnberg is listed with 9 
 
   Friedrich-Alexander-Universität Erlangen-Nürnberg''s developer surface includes documentation, GitHub presence, authentication, developer portal, support, and 24 more developer resources.'
 plans:
-- name: Friedrich Alexander Universitat Erlangen Nurnberg Plans Pricing
+- name: Friedrich-Alexander-Universität Erlangen-Nürnberg Plans Pricing
   plan_count: 2
   slug: friedrich-alexander-universitat-erlangen-nurnberg-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 1
-  name: Friedrich Alexander Universitat Erlangen Nurnberg Rate Limits
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg Rate Limits
   slug: friedrich-alexander-universitat-erlangen-nurnberg-rate-limits
 score:
-  band: thin
-  composite: 27.8
+  band: emerging
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 20.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.66
   coverage:
     artifact_dirs: 11
     catalog_earned: 47.0
@@ -240,14 +261,14 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 14.3
-    developer_ergonomics: 35.7
+    contract_quality: 16.8
+    developer_ergonomics: 30.2
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -256,7 +277,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 27.8
+  previous_composite: 21.5
   provenance:
     conformance: first-party
   regulatory:
@@ -264,9 +285,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -275,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/friedrich-alexander-universitat-erlangen-nurnberg/friedrich-alexander-universitat-erlangen-nurnberg-2026-06-20T181545.png
 security:
 - kind: domain-security
-  name: Friedrich Alexander Universitat Erlangen Nurnberg Domain Security
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg Domain Security
   slug: friedrich-alexander-universitat-erlangen-nurnberg-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Friedrich Alexander Universitat Erlangen Nurnberg Vulnerability Disclosure
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg Vulnerability Disclosure
   slug: friedrich-alexander-universitat-erlangen-nurnberg-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: friedrich-alexander-universitat-erlangen-nurnberg

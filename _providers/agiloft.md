@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The Agiloft REST interface, served from every Agiloft knowledgebase under /ewws/. It exposes twenty documented operations — EWCreate, EWRead, EWUpdate, EWDelete, EWUpsert, EWSelect, EWSearch, EWLogin,
@@ -205,6 +215,36 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/agiloft-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/agiloft/terms/agiloft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agiloft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agiloft/privacy/agiloft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agiloft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agiloft/compliance/agiloft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agiloft-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agiloft/eligibility/agiloft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agiloft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agiloft/ai-preferences/agiloft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agiloft-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agiloft/data-license/agiloft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agiloft-data-license.yml
 created: '2026-09-12'
 description: 'Agiloft is a Redwood City, California software company that sells an enterprise Contract Lifecycle Management (CLM) platform built on a no-code business process engine, used by legal, procurement, finance and IT teams to request, author, negotiate, approve, execute, store and report on agreements. Every deployment is a customer-specific knowledgebase (KB) whose tables and fields are configured per tenant, so the API surface is generated from that live configuration rather than published as one fixed catalog contract. Agiloft exposes three machine interfaces on each KB: an OpenAPI/Swagger interface generated from the tenant''s own tables (browsable and downloadable inside the KB at Setup > System > View REST documentation), a stable operation-style REST interface under /ewws/ covering create, read, update, delete, upsert, select, search, attachment, lock, table introspection and action-button execution, and a legacy SOAP interface whose WSDL is likewise generated per knowledgebase.
   Authorization is OAuth 2.0 (authorization code, authorization code with PKCE, and client credentials) or JWT bearer tokens, with a REST operation scope list and group permissions layered on top. Agiloft also ships an outbound webhook service with URL verification and retry, and SCIM 2.0 user provisioning at /scim/v2.'
@@ -228,7 +268,7 @@ overview: 'Agiloft is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Agiloft catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Agiloft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Agiloft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Agiloft Plans Pricing
   plan_count: 0
@@ -245,22 +285,33 @@ scopes:
   summary_line: 1 scope · authorizationCode/authorizationCodePKCE/clientCredentials
 score:
   band: developing
-  composite: 51.8
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.63
+      facet: regulatory
+      mean: 15.1
+      score: 32.6
+      weight: 0.15
+    base: 49.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.72
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   previous_composite: 51.8
   provenance:
     conformance: first-party
@@ -271,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

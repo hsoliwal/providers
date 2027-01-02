@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Localstack Agentic Access
+  name: LocalStack Agentic Access
   operation_count: 27
   slug: localstack-agentic-access
   summary_line: 27 operations · 8 acting
@@ -55,11 +65,63 @@ apis:
   baseurl_source: declared
   description: The Aws API from LocalStack — 11 operation(s) for aws.
   name: LocalStack Aws API
+  phrasing_intents:
+  - id: receive_message
+    intent: Receive messages from an SQS queue
+    question: How do I pull messages from an SQS queue?
+  - id: list_all_sqs_messages
+    intent: List all messages in an SQS queue
+    question: How do I see every message in an SQS queue without touching them?
+  - id: get_cloudwatch_metrics
+    intent: Get raw CloudWatch metrics
+    question: How do I fetch raw CloudWatch metrics for my resources?
+  - id: delete_ddb_expired_items
+    intent: Delete expired items from DynamoDB TTL tables
+    question: How do I clean up expired items from a DynamoDB table with TTL?
+  - id: trigger_event_bridge_rule
+    intent: Trigger a scheduled EventBridge rule
+    question: How do I fire a scheduled EventBridge rule on demand?
+  - id: get_lambda_init
+    intent: Get the Lambda runtime init binary
+    question: Where do I download the Lambda runtime init binary?
+  - id: get_lambda_runtimes
+    intent: List available Lambda runtimes
+    question: Which Lambda runtimes are available?
+  - id: discard_ses_messages
+    intent: Discard sent SES messages
+    question: How do I clear out sent SES messages?
+  phrasing_ops: 15
   slug: localstack-aws-api
 - baseURL: http://localhost.localstack.cloud:4566
   baseurl_source: declared
   description: The localstack API from LocalStack — 8 operation(s) for localstack.
   name: LocalStack API
+  phrasing_intents:
+  - id: get_config
+    intent: Get the LocalStack configuration
+    question: What LocalStack configuration options are available?
+  - id: update_config_option
+    intent: Update a LocalStack configuration option
+    question: How do I change a LocalStack configuration setting?
+  - id: get_diagnostics
+    intent: Get a LocalStack diagnostics report
+    question: What diagnostics does LocalStack report?
+  - id: get_features_and_services
+    intent: List LocalStack features and AWS services
+    question: Which AWS services does LocalStack support?
+  - id: health
+    intent: Check the LocalStack session health
+    question: Is the LocalStack session up?
+  - id: manage_session
+    intent: Restart or terminate the LocalStack session
+    question: How do I restart the LocalStack session?
+  - id: store_data
+    intent: Store data in LocalStack's in-memory state
+    question: Can I store arbitrary data in LocalStack's in-memory state?
+  - id: get_session_info
+    intent: Get information about the current LocalStack session
+    question: What session info does LocalStack report?
+  phrasing_ops: 12
   slug: localstack-localstack-api
 artifact_total: 18
 collections:
@@ -81,7 +143,7 @@ common:
   url: https://blog.localstack.cloud/rss.xml
 - group: other
   href: https://artifacts.apis.io/localstack/capabilities/localstack-capability-edges.yml
-  title: ''
+  title: LocalStack Business Capability Map
   type: CapabilityMap
   url: capabilities/localstack-capability-edges.yml
 - group: other
@@ -226,12 +288,53 @@ common:
   title: ''
   type: DomainSecurity
   url: security/localstack-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/localstack/terms/localstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/localstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/localstack/privacy/localstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/localstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/localstack/eligibility/localstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/localstack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/localstack/ai-preferences/localstack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/localstack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/localstack/data-license/localstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/localstack-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/localstack/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/localstack/localstack-cursor-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.localstack.cloud/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://localstack.cloud/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: LocalStack is a cloud service emulator that runs in a single container on your laptop or in your CI environment, providing a local test and mocking framework for developing cloud applications against AWS, Snowflake, and Azure without provisioning real infrastructure. It ships a CLI, a Docker image, IaC integrations (Terraform, CDK, SAM, CloudFormation, Pulumi), an official MCP server and Agent Skills, and a local REST API for diagnostics, health checks, service introspection, and retrospective access to emulated AWS resources (SES, SNS, SQS, Lambda, DynamoDB, EventBridge, CloudWatch). Backed by GGV Capital.
 finops:
 - has_sources: true
   method: derived
-  name: Localstack Finops
+  name: LocalStack Finops
   primary_unit: license
   service_category: ''
   slug: localstack-finops
@@ -246,21 +349,21 @@ modified: '2026-10-06'
 name: LocalStack
 nav: Providers
 network: true
-overview: 'LocalStack publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aws API, and 1 more. Tagged areas include Company, Developer Tools, Cloud, Amazon Web Services, and Emulator.
+overview: 'LocalStack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Aws API, and 1 more. Tagged areas include Company, Developer Tools, Cloud, Amazon Web Services, and Emulator.
 
 
   The LocalStack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LocalStack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
+  LocalStack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: Localstack Plans Pricing
+- name: LocalStack Plans Pricing
   plan_count: 8
   slug: localstack-plans-pricing
-- name: Localstack Price Estimates
+- name: LocalStack Price Estimates
   plan_count: 0
   slug: localstack-price-estimates
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -276,23 +379,40 @@ rules:
   slug: localstack-rules
 score:
   band: developing
-  composite: 53.2
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.05
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 38.3
-    developer_ergonomics: 78.6
+    contract_quality: 43.7
+    developer_ergonomics: 79.1
     discoverability: 63.3
-    operational_transparency: 34.2
-  previous_composite: 53.2
+    operational_transparency: 33.3
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,9 +428,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -318,11 +438,11 @@ score:
 screenshot: https://apis.io/screenshots/localstack/localstack-2026-07-25T225424.png
 security:
 - kind: authentication
-  name: Localstack Authentication
+  name: LocalStack Authentication
   slug: localstack-authentication
   summary_line: none/auth-token · 2 schemes
 - kind: domain-security
-  name: Localstack Domain Security
+  name: LocalStack Domain Security
   slug: localstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

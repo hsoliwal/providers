@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.cloudsmith.io
@@ -54,6 +64,7 @@ apis:
   slug: cloudsmithio-package-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The User API from Cloudsmithio — 2 operation(s) for user.
   name: Cloudsmithio User API
   slug: cloudsmithio-user-api
@@ -181,6 +192,11 @@ common:
   title: ''
   type: Website
   url: https://cloudsmith.com
+- group: other
+  href: https://artifacts.apis.io/cloudsmithio/compliance/cloudsmithio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudsmithio-compliance.yml
 coverage:
   checked: '2026-10-09'
   detail: API documentation pages return JavaScript-rendered shells with no machine‑readable spec.
@@ -226,7 +242,7 @@ overview: 'Cloudsmithio is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The Cloudsmithio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cloudsmithio''s developer surface includes authentication, support, changelog, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
+  Cloudsmithio''s developer surface includes authentication, support, changelog, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
 plans:
 - name: Cloudsmithio Plans Pricing
   plan_count: 5
@@ -234,7 +250,7 @@ plans:
 - name: Cloudsmithio Price Estimates
   plan_count: 0
   slug: cloudsmithio-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Cloudsmithio Rate Limits
@@ -254,23 +270,34 @@ rules:
   slug: cloudsmithio-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.46
+      facet: regulatory
+      mean: 15.1
+      score: 24.8
+      weight: 0.15
+    base: 46.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.5
   facets:
-    access_clarity: 43.4
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 29.3
-    developer_ergonomics: 31.0
-    discoverability: 79.5
-    operational_transparency: 59.2
-  previous_composite: 47.8
+    contract_quality: 30.5
+    developer_ergonomics: 39.5
+    discoverability: 91.1
+    operational_transparency: 83.3
+  previous_composite: 47.6
   provenance:
     conformance: derived
     contracts:
@@ -284,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

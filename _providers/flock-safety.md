@@ -1,45 +1,56 @@
 ---
 access_model:
-  confidence: medium
-  label: Enterprise
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
   - authentication
   - scopes
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -99,7 +110,7 @@ apis:
   description: The OAuth2 API from Flock Safety — 1 operation(s) for oauth2.
   name: Flock Safety O Auth2 API
   slug: flock-safety-oauth2-api
-artifact_total: 35
+artifact_total: 60
 asyncapis:
 - description: Real-time webhook that delivers Flock Safety LPR (license plate recognition) hotlist alert events. An alert fires when a plate captured by a Flock LPR camera (owned by, or shared within the First Resp
   name: Flock Safety LPR Hotlist Alerts Webhook
@@ -136,6 +147,60 @@ collections:
   name: Flock Safety API Platform (v3) Alerts Vehicle Images API
   slug: open-flock-safety-vehicle-images-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/flock-safety/rate-limits/flock-safety-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/flock-safety-rate-limits.yml
+- group: start
+  href: https://artifacts.apis.io/flock-safety/sandbox/flock-safety-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/flock-safety-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/flock-safety/finops/flock-safety-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/flock-safety-finops.yml
+- group: design
+  href: https://artifacts.apis.io/flock-safety/rules/flock-safety-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flock-safety-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flock-safety/json-ld/flock-safety-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flock-safety-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flock-safety/vocabulary/flock-safety-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/flock-safety-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://flocksafety.com/legal/vulnerability-disclosure-policy
+- group: other
+  href: https://artifacts.apis.io/flock-safety/hosts/flock-safety-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flock-safety-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flock-safety/integrations/flock-safety-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/flock-safety-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/flock-safety/vendors/flock-safety-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flock-safety-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/flock-safety/security/flock-safety-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/flock-safety-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/flock-safety/plans/flock-safety-plans-pricing.yml
   title: ''
@@ -143,7 +208,7 @@ common:
   url: plans/flock-safety-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/flock-safety/capabilities/flock-safety-capability-edges.yml
-  title: ''
+  title: Flock Safety Business Capability Map
   type: CapabilityMap
   url: capabilities/flock-safety-capability-edges.yml
 - group: other
@@ -208,11 +273,6 @@ common:
   title: ''
   type: Compliance
   url: https://security.flocksafety.com/
-- group: operate
-  href: https://artifacts.apis.io/flock-safety/rate-limits/flock-safety-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/flock-safety-rate-limits.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -262,11 +322,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/flock-safety-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/flock-safety/packages/flock-safety-packages.yml
-  title: ''
-  type: Packages
-  url: packages/flock-safety-packages.yml
 - group: agent
   href: https://artifacts.apis.io/flock-safety/mcp/flock-safety-mcp.yml
   title: ''
@@ -294,7 +349,7 @@ common:
   url: asyncapi/flock-safety-lpr-alerts-asyncapi.yml
 - group: operate
   href: https://artifacts.apis.io/flock-safety/changelog/flock-safety-changelog.yml
-  title: ''
+  title: Flock Safety Changelog (structured)
   type: ChangeLog
   url: changelog/flock-safety-changelog.yml
 - group: agent
@@ -307,6 +362,39 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/flock-safety-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/flock-safety/terms/flock-safety-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flock-safety-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flock-safety/privacy/flock-safety-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flock-safety-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flock-safety/eligibility/flock-safety-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flock-safety-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flock-safety/ai-preferences/flock-safety-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flock-safety-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flock-safety/data-license/flock-safety-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flock-safety-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Docs site returns 302 redirects for OpenAPI files and no machine‑readable spec is available.
+  evidence:
+  - status: 302
+    url: https://docs.flocksafety.com/openopenapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Flock Safety is a public safety technology company whose platform connects communities, businesses, and law enforcement through crime detection, investigation, and response tools built around license plate recognition (LPR) cameras, audio detection, video, and the FlockOS situational-awareness platform. Its v3 API Platform (api.flocksafety.com) lets approved customer organizations and third-party developers build "Flock Apps" that bring data in (register hardware as devices, ingest vehicle images for detection, push CAD events, alerts, and geolocation telemetry, manage custom hotlists) and connect Flock data out (retrieve devices, look up license plate reads, and subscribe to real-time LPR hotlist alert webhooks). The APIs use OAuth 2.0 with machine-level (client_credentials) and recommended user-level (authorization_code) flows, role-based access control, audit logging, and data-stewardship requirements.
 finops:
@@ -318,36 +406,111 @@ finops:
   slug: flock-safety-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flock-safety.png
+json_schemas:
+- name: CreateDeviceRequest
+  property_count: 3
+  slug: flock-safety-create-device-request
+- name: CreateEntriesResponse
+  property_count: 1
+  slug: flock-safety-create-entries-response
+- name: CreateHotlistEntriesRequest
+  property_count: 1
+  slug: flock-safety-create-hotlist-entries-request
+- name: CreateHotlistRequest
+  property_count: 2
+  slug: flock-safety-create-hotlist-request
+- name: CreateSubscriptionRequest
+  property_count: 7
+  slug: flock-safety-create-subscription-request
+- name: Device
+  property_count: 9
+  slug: flock-safety-device
+- name: Event
+  property_count: 18
+  slug: flock-safety-event
+- name: EventsBody
+  property_count: 1
+  slug: flock-safety-events-body
+- name: EventsResponse
+  property_count: 1
+  slug: flock-safety-events-response
+- name: ExternalIdsBody
+  property_count: 1
+  slug: flock-safety-external-ids-body
+- name: GenericAlert
+  property_count: 11
+  slug: flock-safety-generic-alert
+- name: GetHotlistEntriesResponse
+  property_count: 3
+  slug: flock-safety-get-hotlist-entries-response
+- name: Heartbeat
+  property_count: 16
+  slug: flock-safety-heartbeat
+- name: Hotlist
+  property_count: 3
+  slug: flock-safety-hotlist
+- name: ImageUpload
+  property_count: 5
+  slug: flock-safety-image-upload
+- name: LookupRequest
+  property_count: 11
+  slug: flock-safety-lookup-request
+- name: LookupResult
+  property_count: 4
+  slug: flock-safety-lookup-result
+- name: NarrativeBody
+  property_count: 1
+  slug: flock-safety-narrative-body
+- name: SubjectType
+  property_count: 4
+  slug: flock-safety-subject-type
+- name: Subscription
+  property_count: 10
+  slug: flock-safety-subscription
+- name: UpdateDeviceRequest
+  property_count: 3
+  slug: flock-safety-update-device-request
+- name: UpdateHotlistRequest
+  property_count: 2
+  slug: flock-safety-update-hotlist-request
+- name: UpdateSubscriptionRequest
+  property_count: 8
+  slug: flock-safety-update-subscription-request
+jsonld:
+- class_count: 46
+  name: Flock Safety Context
+  property_count: 116
+  slug: flock-safety-context
 layout: provider
 modified: '2026-07-19'
 name: Flock Safety
 nav: Providers
 network: true
-overview: 'Flock Safety publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, CAD Events API, Custom Hotlists API, and 7 more. Tagged areas include Company, American Dynamism, Public Safety, Law Enforcement, and License Plate Recognition.
+overview: 'Flock Safety publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alerts API, CAD Events API, Custom Hotlists API, and 7 more. Tagged areas include Company, American Dynamism, Public Safety, Law Enforcement, and License Plate Recognition.
 
 
-  The Flock Safety catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Flock Safety catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flock Safety''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 30 more developer resources.'
+  Flock Safety''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 44 more developer resources.'
 plans:
 - name: Flock Safety Plans Pricing
   plan_count: 0
   slug: flock-safety-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
-- limit_count: 0
+- limit_count: 20
   name: Flock Safety Rate Limits
   slug: flock-safety-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Flock Safety API Rules
-  rule_count: 60
+  rule_count: 64
   severity_counts:
-    error: 48
+    error: 52
     hint: 0
     info: 3
     warn: 9
@@ -358,24 +521,41 @@ scopes:
   slug: flock-safety-scopes
   summary_line: 5 scopes · clientCredentials
 score:
-  band: strong
-  composite: 56.3
+  band: exemplar
+  composite: 68.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.15
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 49
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 5.4
   facets:
-    access_clarity: 47.4
-    contract_governance: 18.2
-    contract_quality: 57.8
-    developer_ergonomics: 55.4
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 71.9
+    developer_ergonomics: 61.0
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 53.1
+    operational_transparency: 85.7
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,10 +571,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -408,21 +588,25 @@ security:
   name: Flock Safety Domain Security
   slug: flock-safety-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Flock Safety Vulnerability Disclosure
+  slug: flock-safety-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Flock Safety Trust Center
   slug: flock-safety-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018
 skill_count: 5
 skills:
-- name: Get a Flock Safety API access token
+- name: get-a-flock-safety-api-access-token
   slug: flock-safety-authenticate
-- name: Create a custom hotlist and add plate entries
+- name: create-a-custom-hotlist-and-add-plate-entries
   slug: flock-safety-manage-custom-hotlist
-- name: Look up license plate reads
+- name: look-up-license-plate-reads
   slug: flock-safety-plate-lookup
-- name: Upsert a CAD event and append a narrative
+- name: upsert-a-cad-event-and-append-a-narrative
   slug: flock-safety-push-cad-event
-- name: Subscribe to real-time LPR hotlist alert webhooks
+- name: subscribe-to-real-time-lpr-hotlist-alert-webhooks
   slug: flock-safety-subscribe-lpr-alerts
 slug: flock-safety
 tags:

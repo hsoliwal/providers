@@ -11,33 +11,42 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://mcp.agentlefs.com
@@ -168,6 +177,21 @@ common:
   title: ''
   type: Blog
   url: https://agentlefs.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/agentlefs-com/terms/agentlefs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentlefs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentlefs-com/privacy/agentlefs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentlefs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentlefs-com/eligibility/agentlefs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentlefs-com-eligibility.yml
 coverage:
   checked: '2026-11-01'
   detail: Docs pages are rendered via JavaScript and no machine‑readable OpenAPI spec is publicly accessible.
@@ -214,8 +238,8 @@ overview: 'agentleFS is listed with 1 API on the [APIs.io](https://apis.io/) net
   The agentleFS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agentleFS''s developer surface includes support, signup flow, API reference, documentation, engineering blog, and 21 more developer resources.'
-random_paper: 21
+  agentleFS''s developer surface includes support, signup flow, API reference, documentation, engineering blog, and 24 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -230,24 +254,41 @@ rules:
     warn: 1
   slug: agentlefs-com-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    base: 33.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: -0.3
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.1
+    contract_quality: 28.9
+    developer_ergonomics: 30.2
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
   provenance:
     conformance: derived
     contracts:
@@ -261,21 +302,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentlefs-com/agentlefs-com-2026-12-08T091728.png
 security:
 - kind: domain-security
-  name: Agentlefs Com Domain Security
+  name: agentleFS Domain Security
   slug: agentlefs-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Agentlefs Com Vulnerability Disclosure
+  name: agentleFS Vulnerability Disclosure
   slug: agentlefs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agentlefs-com

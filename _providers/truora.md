@@ -13,66 +13,134 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 4
+  human_in_the_loop: 1
   name: Truora Agentic Access
-  operation_count: 12
+  operation_count: 16
   slug: truora-agentic-access
-  summary_line: 12 operations · 6 acting · 4 human-in-the-loop
+  summary_line: 16 operations · 6 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: API-key and web integration token management.
   name: Truora Account API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Issue an API key
+    question: How do I get a JWT to authenticate server-to-server calls?
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys are registered on my account?
+  - id: deleteApiKey
+    intent: Revoke an API key
+    question: How do I revoke an API key so it stops authenticating requests?
+  phrasing_ops: 3
   slug: truora-account-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Background checks on persons, vehicles, and companies across LatAm.
   name: Truora Checks API
+  phrasing_intents:
+  - id: createCheck
+    intent: Start a background check
+    question: How do I run a background check on a person, vehicle or company?
+  - id: listChecks
+    intent: List background checks
+    question: Which background checks have I created?
+  - id: getCheck
+    intent: Get a background check's status and results
+    question: Has my background check finished and what were the results?
+  - id: deleteCheck
+    intent: Delete a background check
+    question: Can I remove a background check record from my account?
+  - id: getCheckPdf
+    intent: Download a background check summary PDF
+    question: Can I get a PDF summarizing the background-check results?
+  - id: getCheckVariables
+    intent: List findings of a background check
+    question: What findings were discovered in a background check?
+  - id: getCheckAttachments
+    intent: Get supporting documents for a background check
+    question: Can I download the certificates and supporting documents found in a background check?
+  phrasing_ops: 7
   slug: truora-checks-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Recurring re-checks of previously verified subjects.
   name: Truora Continuous Monitoring API
+  phrasing_intents:
+  - id: createContinuousCheck
+    intent: Set up recurring background monitoring
+    question: How do I start recurring background monitoring for a subject?
+  - id: listContinuousChecks
+    intent: List active continuous checks
+    question: Which subjects am I currently monitoring for continuous checks?
+  phrasing_ops: 2
   slug: truora-continuous-monitoring-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Web and WhatsApp identity verification processes.
   name: Truora Digital Identity API
+  phrasing_intents:
+  - id: getProcess
+    intent: Check a digital identity verification process
+    question: Has the digital identity verification process I started finished?
+  - id: getProcessResult
+    intent: Get the result of an identity verification process
+    question: What was the final decision and supporting evidence for an identity verification process?
+  phrasing_ops: 2
   slug: truora-digital-identity-api
 - baseURL: https://api.checks.truora.com
   baseurl_source: declared
   description: Document, facial, email, and phone validation (KYC).
   name: Truora Validators API
+  phrasing_intents:
+  - id: createValidation
+    intent: Start a KYC validation
+    question: How do I verify a user's identity with a document and face scan?
+  - id: getValidation
+    intent: Get a validation's status and results
+    question: Has a user's document and face scan passed validation?
+  phrasing_ops: 2
   slug: truora-validators-api
 artifact_total: 29
 asyncapis:
@@ -297,6 +365,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/truora-api-docs/workspace/truora-api-docs
+- group: commercial
+  href: https://artifacts.apis.io/truora/terms/truora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truora/privacy/truora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truora-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truora/compliance/truora-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/truora-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/truora/eligibility/truora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truora/ai-preferences/truora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truora-ai-preferences.yml
 created: '2026-07-17'
 description: Truora is a Latin American identity verification and fraud-prevention platform. Its REST APIs run background checks on people, vehicles, and companies across LatAm, validate documents/faces/email/phone for KYC, and orchestrate web and WhatsApp conversational onboarding flows. All requests authenticate with a Truora-API-Key header.
 finops:
@@ -313,18 +406,18 @@ modified: '2026-10-06'
 name: Truora
 nav: Providers
 network: true
-overview: 'Truora publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Checks API, Continuous Monitoring API, and 2 more. Tagged areas include Identity Verification, KYC, Background Checks, Fraud Prevention, and Latin America.
+overview: 'Truora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Checks API, Continuous Monitoring API, and 2 more. Tagged areas include Identity Verification, KYC, Background Checks, Fraud Prevention, and Latin America.
 
 
   The Truora catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Truora''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 34 more developer resources.'
+  Truora''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Truora Plans Pricing
   plan_count: 1
   slug: truora-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 2
   name: Truora Rate Limits
@@ -349,28 +442,45 @@ scopes:
   summary_line: 14 scopes · authorizationCode/ciba/refreshToken
 score:
   band: strong
-  composite: 60.0
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.78
+      facet: regulatory
+      mean: 15.1
+      score: 47.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 51.5
     catalog_earned_first_party: 8.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 68.4
+    access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 57.1
-    developer_ergonomics: 68.5
+    developer_ergonomics: 66.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 60.0
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -390,9 +500,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -406,7 +516,7 @@ security:
 - kind: domain-security
   name: Truora Domain Security
   slug: truora-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Truora Vulnerability Disclosure
   slug: truora-vulnerability-disclosure

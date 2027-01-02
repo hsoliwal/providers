@@ -14,30 +14,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - baseURL: http://api.moxionpower.com/developer/v1
@@ -93,7 +103,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/moxion-power-co/capabilities/moxion-power-co-capability-edges.yml
-  title: ''
+  title: Moxion Power Co Business Capability Map
   type: CapabilityMap
   url: capabilities/moxion-power-co-capability-edges.yml
 - group: start
@@ -227,7 +237,7 @@ overview: 'Moxion Power Co is listed with 6 APIs on the [APIs.io](https://apis.i
 
 
   Moxion Power Co''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, GitHub presence, engineering blog, and 20 more developer resources.'
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -245,7 +255,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 49.5
     catalog_earned_first_party: 5.0
     catalog_gap: 65.5
@@ -275,9 +285,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

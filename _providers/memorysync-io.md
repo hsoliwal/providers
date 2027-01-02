@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Production-grade memory retention API service with vector search and summarization
@@ -50,6 +60,11 @@ apis:
   slug: memorysync-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/memorysync-io/mcp/memorysync-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/memorysync-io-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/memorysync-io/rate-limits/memorysync-io-rate-limits.yml
   title: ''
@@ -178,6 +193,31 @@ common:
   title: ''
   type: StatusPage
   url: https://status.memorysync.io
+- group: commercial
+  href: https://artifacts.apis.io/memorysync-io/terms/memorysync-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/memorysync-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/memorysync-io/privacy/memorysync-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/memorysync-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/memorysync-io/eligibility/memorysync-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/memorysync-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/memorysync-io/ai-preferences/memorysync-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/memorysync-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/memorysync-io/data-license/memorysync-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/memorysync-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -202,53 +242,64 @@ network: true
 overview: 'memorysync-io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Memory, Infrastructure, Platform, and Developer Tools.
 
 
-  memorysync-io''s developer surface includes CLI, changelog, authentication, signup flow, getting-started guide, documentation, pricing, and 21 more developer resources.'
+  memorysync-io''s developer surface includes CLI, changelog, authentication, signup flow, getting-started guide, documentation, pricing, and 27 more developer resources.'
 plans:
-- name: Memorysync Io Plans Pricing
+- name: memorysync-io Plans Pricing
   plan_count: 5
   slug: memorysync-io-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Memorysync Io Rate Limits
+  name: memorysync-io Rate Limits
   slug: memorysync-io-rate-limits
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    base: 40.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 73.2
-    operational_transparency: 42.1
+    developer_ergonomics: 48.8
+    discoverability: 85.0
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 42.6
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -256,15 +307,15 @@ score:
 screenshot: https://apis.io/screenshots/memorysync-io/memorysync-io-2026-11-03T135453.png
 security:
 - kind: authentication
-  name: Memorysync Io Authentication
+  name: memorysync-io Authentication
   slug: memorysync-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Memorysync Io Domain Security
+  name: memorysync-io Domain Security
   slug: memorysync-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Memorysync Io Vulnerability Disclosure
+  name: memorysync-io Vulnerability Disclosure
   slug: memorysync-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: memorysync-io

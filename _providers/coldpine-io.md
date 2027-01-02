@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Coldpine API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -117,6 +127,31 @@ common:
   title: ''
   type: SignUp
   url: https://coldpine.io/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/coldpine-io/terms/coldpine-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coldpine-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coldpine-io/privacy/coldpine-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coldpine-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coldpine-io/eligibility/coldpine-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coldpine-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coldpine-io/ai-preferences/coldpine-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coldpine-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coldpine-io/data-license/coldpine-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coldpine-io-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found despite probing known spec URLs and the developer portal.
@@ -148,8 +183,8 @@ overview: 'Coldpine is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Coldpine catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coldpine''s developer surface includes pricing, signup flow, and 14 more developer resources.'
-random_paper: 3
+  Coldpine''s developer surface includes pricing, signup flow, and 19 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -165,21 +200,34 @@ rules:
   slug: coldpine-io-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 17.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.09
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.5
   facets:
-    access_clarity: 44.7
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 9.5
-    discoverability: 58.9
+    contract_quality: 19.7
+    developer_ergonomics: 0.0
+    discoverability: 66.1
     operational_transparency: 0.0
+  previous_composite: 15.6
   provenance:
     conformance: derived
     contracts:
@@ -193,16 +241,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Coldpine Io Domain Security
+  name: Coldpine Domain Security
   slug: coldpine-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: coldpine-io

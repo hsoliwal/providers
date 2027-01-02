@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,53 +74,124 @@ apis:
   baseurl_source: declared
   description: Scheduled and historical match fixtures.
   name: Sportmonks Fixtures API
+  phrasing_intents:
+  - id: listFixtures
+    intent: List football fixtures across leagues
+    question: Can I get fixtures from every league in one call?
+  - id: getFixture
+    intent: Get one football fixture by ID
+    question: How do I look up a single match by its ID?
+  - id: listFixturesByDate
+    intent: List fixtures scheduled on a date
+    question: Which matches are scheduled for a given calendar date?
+  phrasing_ops: 3
   slug: sportmonks-fixtures-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Competition metadata across countries and seasons.
   name: Sportmonks Leagues API
+  phrasing_intents:
+  - id: listLeagues
+    intent: List football leagues
+    question: Which football leagues can I get fixtures and standings for?
+  - id: getLeague
+    intent: Get a football league
+    question: How do I look up a single football league by ID?
+  phrasing_ops: 2
   slug: sportmonks-leagues-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Real-time score and match-state feeds.
   name: Sportmonks Livescores API
+  phrasing_intents:
+  - id: listLivescores
+    intent: List live and recently played fixtures
+    question: Which football matches are currently in progress or have just finished?
+  - id: listInplayLivescores
+    intent: List only in-progress fixtures
+    question: What football matches are currently in progress right now?
+  phrasing_ops: 2
   slug: sportmonks-livescores-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Pre-match and in-play betting odds.
   name: Sportmonks Odds API
+  phrasing_intents:
+  - id: getPreMatchOddsByFixture
+    intent: Get pre-match bookmaker odds for a fixture
+    question: What pre-match odds are available for a football fixture?
+  - id: getInplayOddsByFixture
+    intent: Get live in-play odds for a fixture
+    question: What live odds are being offered during a football match?
+  phrasing_ops: 2
   slug: sportmonks-odds-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Player profiles, attributes, and career data.
   name: Sportmonks Players API
+  phrasing_intents:
+  - id: listPlayers
+    intent: List football players across leagues
+    question: Which football players are in the leagues Sportmonks covers?
+  - id: getPlayer
+    intent: Get a football player profile
+    question: How do I look up one football player's profile by ID?
+  phrasing_ops: 2
   slug: sportmonks-players-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Probabilities and predicted outcomes for upcoming fixtures.
   name: Sportmonks Predictions API
+  phrasing_intents:
+  - id: getPredictionByFixture
+    intent: Get outcome probabilities for a fixture
+    question: What are the win, draw and loss probabilities for a fixture?
+  phrasing_ops: 1
   slug: sportmonks-predictions-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Round and stage schedules per season.
   name: Sportmonks Schedules API
+  phrasing_intents:
+  - id: getScheduleBySeason
+    intent: Get a season's fixture schedule
+    question: What fixtures are scheduled for a league season?
+  phrasing_ops: 1
   slug: sportmonks-schedules-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Season records and per-season fixture lists.
   name: Sportmonks Seasons API
+  phrasing_intents:
+  - id: listSeasons
+    intent: List football seasons
+    question: Which football seasons are available?
+  phrasing_ops: 1
   slug: sportmonks-seasons-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: League tables and group standings.
   name: Sportmonks Standings API
+  phrasing_intents:
+  - id: getStandingsBySeason
+    intent: Get a league table for a season
+    question: What is the league table for a given season?
+  phrasing_ops: 1
   slug: sportmonks-standings-api
 - baseURL: https://api.sportmonks.com/v3/football
   baseurl_source: declared
   description: Team profiles, squads, and metadata.
   name: Sportmonks Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List football teams across leagues
+    question: Which football teams are covered across the leagues Sportmonks tracks?
+  - id: getTeam
+    intent: Get a football team by ID
+    question: How do I look up one football team by its identifier?
+  phrasing_ops: 2
   slug: sportmonks-teams-api
-artifact_total: 71
+artifact_total: 79
 collections:
 - collection_type: postman
   name: Sportmonks Football Fixtures API
@@ -176,6 +257,72 @@ collections:
   name: Sportmonks Football Fixtures Teams API
   slug: open-sportmonks-teams-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://my.sportmonks.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.sportmonks.com/v3/welcome/getting-started
+- group: design
+  href: https://artifacts.apis.io/sportmonks/rules/sportmonks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportmonks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportmonks/rules/sportmonks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportmonks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportmonks/data-model/sportmonks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sportmonks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sportmonks/conformance/sportmonks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sportmonks-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/overlays/sportmonks-fixtures-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sportmonks-fixtures-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/sportmonks/llms/sportmonks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sportmonks-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sportmonks/hosts/sportmonks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sportmonks-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/vendors/sportmonks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sportmonks-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sportmonks/packages/sportmonks-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sportmonks-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sportmonks/packages/sportmonks-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sportmonks-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.sportmonks.com/glossary/webhooks/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.sportmonks.com/glossary/changelog/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -209,10 +356,6 @@ common:
   url: https://docs.sportmonks.com/
 - group: start
   title: ''
-  type: GettingStarted
-  url: https://docs.sportmonks.com/football/welcome/introduction
-- group: start
-  title: ''
   type: Signup
   url: https://my.sportmonks.com/register
 - group: commercial
@@ -243,10 +386,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sportmonks/
-- group: company
-  title: ''
-  type: XTwitter
-  url: https://twitter.com/Sportmonks
 - group: build
   title: ''
   type: GitHubOrganization
@@ -315,6 +454,26 @@ common:
   title: ''
   type: FinOps
   url: finops/sportmonks-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/sportmonks/terms/sportmonks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sportmonks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/privacy/sportmonks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sportmonks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sportmonks/eligibility/sportmonks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sportmonks-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sportmonks/data-license/sportmonks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sportmonks-data-license.yml
 created: '2026-05-25'
 description: Sportmonks is a Dutch sports data provider (Deventer, Netherlands) delivering developer-friendly REST APIs for football/soccer, cricket, and motorsport (Formula 1). The platform serves 30,000+ active users and 20,000+ developers building livescore portals, fantasy games, betting platforms, sports media products, and analytics tools. Sportmonks emphasizes fast real-time updates (<15 seconds), 99.9% uptime, transparent per-league pricing, and a forever-free tier covering selected leagues. APIs use JSON over REST with API token authentication via either an Authorization header or an `api_token` query parameter, and support fine-grained response shaping through filters, includes, and field selection.
 examples:
@@ -354,18 +513,42 @@ integrations:
 - description: 20+ community-maintained client libraries on GitHub across Python, PHP/Laravel, TypeScript, Go, Java, R, and Ruby.
   name: Community SDKs
 json_schemas:
+- name: FixtureCollection
+  property_count: 4
+  slug: sportmonks-fixture-collection
+- name: FixtureEnvelope
+  property_count: 3
+  slug: sportmonks-fixture-envelope
 - name: Sportmonks Fixture
   property_count: 20
   slug: sportmonks-fixture
+- name: LeagueCollection
+  property_count: 2
+  slug: sportmonks-league-collection
+- name: LeagueEnvelope
+  property_count: 1
+  slug: sportmonks-league-envelope
 - name: Sportmonks League
   property_count: 12
   slug: sportmonks-league
 - name: Sportmonks Livescore
   property_count: 8
   slug: sportmonks-livescore
+- name: PlayerCollection
+  property_count: 2
+  slug: sportmonks-player-collection
+- name: PlayerEnvelope
+  property_count: 1
+  slug: sportmonks-player-envelope
 - name: Sportmonks Player
   property_count: 18
   slug: sportmonks-player
+- name: TeamCollection
+  property_count: 2
+  slug: sportmonks-team-collection
+- name: TeamEnvelope
+  property_count: 1
+  slug: sportmonks-team-envelope
 - name: Sportmonks Team
   property_count: 12
   slug: sportmonks-team
@@ -383,13 +566,13 @@ modified: '2026-05-25'
 name: Sportmonks
 nav: Providers
 network: true
-overview: 'Sportmonks publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cricket API, Fixtures API, Leagues API, and 10 more. Tagged areas include Cricket, Data, Football, Formula 1, and Live Scores.
+overview: 'Sportmonks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Cricket API, Fixtures API, Leagues API, and 10 more. Tagged areas include Cricket, Data, Football, Formula 1, and Live Scores.
 
 
   The Sportmonks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sportmonks'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 24 more developer resources.'
+  Sportmonks'' developer surface includes getting-started guide, changelog, authentication, developer portal, documentation, signup flow, pricing, and 40 more developer resources.'
 plans:
 - name: Sportmonks Plans Pricing
   plan_count: 13
@@ -397,7 +580,7 @@ plans:
 - name: Sportmonks Price Estimates
   plan_count: 0
   slug: sportmonks-price-estimates
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Sportmonks Rate Limits
@@ -428,43 +611,56 @@ rules:
   slug: sportmonks-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 59.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.2
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 67.0
+    artifact_dirs: 42
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 55.1
-    developer_ergonomics: 50.0
-    discoverability: 57.1
-    operational_transparency: 42.1
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 60.4
+    developer_ergonomics: 55.8
+    discoverability: 64.3
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - netherlands
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.5
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

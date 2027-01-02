@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 264
   human_in_the_loop: 6
@@ -321,7 +331,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/verifiable/capabilities/verifiable-capability-edges.yml
-  title: ''
+  title: Verifiable Business Capability Map
   type: CapabilityMap
   url: capabilities/verifiable-capability-edges.yml
 - group: company
@@ -462,6 +472,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/verifiable-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/verifiable/terms/verifiable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verifiable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verifiable/privacy/verifiable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verifiable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verifiable/compliance/verifiable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/verifiable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/verifiable/eligibility/verifiable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/verifiable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/verifiable/ai-preferences/verifiable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/verifiable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/verifiable/data-license/verifiable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verifiable-data-license.yml
 created: '2026-07-17'
 description: Verifiable is an API-first provider network management and credentialing platform for healthcare. Its RESTful API lets health plans, credentialing vendors, and digital health companies programmatically manage provider and facility records, run real-time primary-source verifications of licenses and credentials, continuously monitor providers for sanctions and exclusions, scan reference datasets, manage payers, payer plans, groups, and provider enrollments, drive credentialing requests, and receive events via webhooks. The platform is built API-first (Verifiable builds its own product on the same API) and is used as underlying credentialing infrastructure across healthcare. Backed by Craft Ventures.
 image: https://cdn.prod.website-files.com/5f274600ac3de0cf25b08be9/699f3ecc7486361f3611e7f8_Homepage.jpg
@@ -470,14 +510,14 @@ modified: '2026-07-21'
 name: Verifiable
 nav: Providers
 network: true
-overview: 'Verifiable publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Audit API, Authentication API, and 30 more. Tagged areas include Company, Health, Healthcare, Credentialing, and Provider Data.
+overview: 'Verifiable publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Alerts API, Audit API, Authentication API, and 30 more. Tagged areas include Company, Health, Healthcare, Credentialing, and Provider Data.
 
 
   The Verifiable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Verifiable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 24 more developer resources.'
-random_paper: 17
+  Verifiable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 30 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -493,23 +533,40 @@ rules:
   slug: verifiable-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.04
+      facet: regulatory
+      mean: 12.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.11
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.7
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 63.8
-    developer_ergonomics: 66.1
+    contract_quality: 64.9
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 57.9
-  previous_composite: 57.2
+    operational_transparency: 52.4
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -525,9 +582,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

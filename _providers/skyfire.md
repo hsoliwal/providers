@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -63,6 +73,7 @@ apis:
   slug: skyfire-auth-api
 - baseURL: https://api.skyfire.xyz
   baseurl_source: declared
+  conformant_ops: 3
   description: The Directory API from Skyfire — 5 operation(s) for directory.
   name: Skyfire Directory API
   slug: skyfire-directory-api
@@ -80,7 +91,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/skyfire/capabilities/skyfire-capability-edges.yml
-  title: ''
+  title: Skyfire Business Capability Map
   type: CapabilityMap
   url: capabilities/skyfire-capability-edges.yml
 - group: agent
@@ -249,6 +260,30 @@ common:
   title: ''
   type: AgentSkill
   url: skills/skyfire-skyfire.md
+- group: commercial
+  href: https://artifacts.apis.io/skyfire/terms/skyfire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skyfire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skyfire/privacy/skyfire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skyfire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skyfire/eligibility/skyfire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skyfire-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skyfire/data-license/skyfire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skyfire-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/skyfire-xyz/skills
 created: '2026-07-17'
 description: Skyfire is the open identity and payments layer for AI agents. It lets AI agents securely create accounts, verify a real-world identity (Know Your Agent, KYA), and autonomously pay for digital services using token-based authentication and stablecoin settlement. Developers use Skyfire to monetize APIs, tools, MCP servers, and content directly to agents. The platform issues three signed, interoperable KYAPay token types — kya (identity), pay (payment), and kya-pay (combined) — that buyer agents present to seller services over a simple REST API and a hosted MCP server. Sellers validate and charge tokens, discover services, and manage seller-service lifecycles, while enterprises manage users and agents through admin APIs. Skyfire is backed by DCVC, Lightspeed Venture Partners, and Trinity Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skyfire.png
@@ -276,14 +311,14 @@ modified: '2026-10-06'
 name: Skyfire
 nav: Providers
 network: true
-overview: 'Skyfire publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Auth API, Directory API, and 3 more. Tagged areas include Company, AI Agents, Agentic Payments, Identity, and Payments.
+overview: 'Skyfire publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Auth API, Directory API, and 3 more. Tagged areas include Company, AI Agents, Agentic Payments, Identity, and Payments.
 
 
   The Skyfire catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Skyfire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, authentication, and 30 more developer resources.'
-random_paper: 21
+  Skyfire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, authentication, and 35 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -299,23 +334,40 @@ rules:
   slug: skyfire-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.66
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
+    artifact_dirs: 36
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 68.2
-    developer_ergonomics: 61.9
+    contract_quality: 73.8
+    developer_ergonomics: 60.5
     discoverability: 80.0
-    operational_transparency: 2.6
-  previous_composite: 44.1
+    operational_transparency: 4.8
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,9 +383,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

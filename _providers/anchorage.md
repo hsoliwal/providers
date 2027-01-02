@@ -16,88 +16,241 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 79
+- acting_count: 78
   human_in_the_loop: 0
-  name: Anchorage Agentic Access
+  name: Anchorage Digital Agentic Access
   operation_count: 185
   slug: anchorage-agentic-access
-  summary_line: 185 operations · 79 acting
+  summary_line: 185 operations · 78 acting
 api_count: 2
 apis:
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: 'These endpoints allow the user to create and retrieve deposit addresses for specific assets. # Verifying Deposit Addresses The addresses REST API endpoints return signatures of the address strings and'
   name: Anchorage Digital Addresses API
+  phrasing_intents:
+  - id: getAddresses
+    intent: List addresses in a vault
+    question: Which deposit addresses exist for an asset type in a vault?
+  - id: provisionWalletAddress
+    intent: Provision a deposit address for a wallet
+    question: How do I get a deposit address for a wallet?
+  - id: listAddresses
+    intent: List addresses across the organization
+    question: What addresses exist across all wallets in my organization?
+  - id: createAddressesBatch
+    intent: Create many addresses in a batch
+    question: Can I generate a batch of addresses for a wallet at once?
+  - id: getAddressesBatchStatus
+    intent: Check a batch address creation
+    question: Did my batch of addresses finish creating?
+  - id: validateDestinationAddress
+    intent: Validate a transfer destination address
+    question: Is a given address valid as a transfer destination on a network?
+  phrasing_ops: 6
   slug: anchorage-addresses-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Anti-Money Laundering compliance endpoints
   name: Anchorage Digital AML API
+  phrasing_intents:
+  - id: submitAMLInfo
+    intent: Submit AML information for a transaction
+    question: How do I submit structured AML information for a withdrawal?
+  phrasing_ops: 1
   slug: anchorage-aml-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: These endpoints allow querying information about the current API key in use.
   name: Anchorage Digital API Key API
+  phrasing_intents:
+  - id: getAPIKeyInfo
+    intent: Get information about my API key
+    question: Which user and permissions does my current API key belong to?
+  phrasing_ops: 1
   slug: anchorage-api-key-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Descriptions of supported asset types
   name: Anchorage Digital Asset Types API
+  phrasing_intents:
+  - id: getAssetTypes
+    intent: List supported asset types
+    question: Which cryptocurrencies and tokens does Anchorage support?
+  phrasing_ops: 1
   slug: anchorage-asset-types-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Operations for querying supported asset types, networks, and wallet key compatibility
   name: Anchorage Digital Asset Types & Networks API
+  phrasing_intents:
+  - id: listAssetTypes
+    intent: List supported asset types
+    question: Which cryptocurrencies and tokens can I send or receive?
+  - id: listNetworks
+    intent: List supported blockchain networks
+    question: What blockchain networks does Anchorage support?
+  phrasing_ops: 2
   slug: anchorage-asset-types-networks-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: The Atlas Settlement Network API from Anchorage Digital — 9 operation(s) for atlas settlement network.
   name: Anchorage Digital Atlas Settlement Network API
+  phrasing_intents:
+  - id: proposeSNSettlement
+    intent: Propose an Atlas settlement
+    question: How do I propose a multi-asset settlement with a counterparty?
+  - id: getSNSettlements
+    intent: List Atlas settlement proposals
+    question: Which settlement proposals have I made or received on Atlas?
+  - id: rejectSNSettlement
+    intent: Reject an Atlas settlement proposal
+    question: Can I turn down a settlement proposal I received?
+  - id: authorizeSNSettlement
+    intent: Authorize an Atlas settlement
+    question: How do I authorize a settlement after my participant proposed it?
+  - id: acceptSNSettlement
+    intent: Accept an Atlas settlement proposal
+    question: How do I accept a settlement proposal and choose my wallets?
+  - id: getSNSettlement
+    intent: Get an Atlas settlement by ID
+    question: What are the details of a specific settlement?
+  - id: proposeSNTrustedCounterparty
+    intent: Propose a trusted counterparty
+    question: How do I propose adding a new counterparty to my trusted list?
+  - id: getSNTrustedCounterparties
+    intent: List trusted Atlas counterparties
+    question: Which counterparties are trusted by my participant?
+  phrasing_ops: 11
   slug: anchorage-atlas-settlement-network-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Operations for querying wallet balances and staking positions
   name: Anchorage Digital Balances API
+  phrasing_intents:
+  - id: getWalletBalances
+    intent: Get a wallet's balances
+    question: What are the current balances in my wallet?
+  - id: getStakingPositionBalances
+    intent: Get a staking position's balances
+    question: What are the current balances of a staking position?
+  - id: getWalletStakingPositions
+    intent: List a wallet's staking positions
+    question: Which staking positions does my wallet have?
+  phrasing_ops: 3
   slug: anchorage-balances-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: The Collateral Management API from Anchorage Digital — 8 operation(s) for collateral management.
   name: Anchorage Digital Collateral Management API
+  phrasing_intents:
+  - id: getCMPackages
+    intent: List collateral packages
+    question: Which collateral packages exist in my collateral management service?
+  - id: createCMPackage
+    intent: Create a collateral package
+    question: How do I create a new collateral package backed by specific assets?
+  - id: updateCMPackage
+    intent: Update a collateral package
+    question: Can I change the margin call or critical levels on an existing collateral package?
+  - id: getCMExposures
+    intent: List collateral exposures
+    question: What exposures are recorded in collateral management?
+  - id: createCMExposure
+    intent: Create a collateral exposure
+    question: How do I record a new exposure against a collateral package?
+  - id: updateCMOperation
+    intent: Update a collateral operation
+    question: Can I change the notes on an operation that was already booked?
+  - id: createCMOperation
+    intent: Record a collateral operation
+    question: How do I record an initial funding or pay-down operation?
+  - id: getCMOperations
+    intent: List collateral and exposure operations
+    question: What operations have been booked against my collateral packages and exposures?
+  phrasing_ops: 11
   slug: anchorage-collateral-management-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Deposit Attribution is the process of gathering information about the originator of a given deposit. Once a deposit is initiated this process is automatically started being represented by a Deposit At
   name: Anchorage Digital Deposit Attribution API
+  phrasing_intents:
+  - id: getDepositAttributions
+    intent: List deposit attributions
+    question: Which deposits are still pending attribution?
+  - id: performDepositAttribution
+    intent: Attribute a deposit to its originator
+    question: How do I attribute a deposit to the person who sent it?
+  - id: performSpamAttribution
+    intent: Mark a deposit as spam
+    question: How do I flag a deposit as spam so its funds are frozen?
+  phrasing_ops: 3
   slug: anchorage-deposit-attribution-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
   description: Operations for managing fiat bank payments and accounts
   name: Anchorage Digital Fiat Banking Operations API
+  phrasing_intents:
+  - id: createWire
+    intent: Send a wire transfer
+    question: How do I wire funds from my Anchorage vault to a bank account?
+  - id: listWires
+    intent: List wire transfers
+    question: Which wire transfers have I sent recently?
+  - id: getWire
+    intent: Get a wire transfer
+    question: What is the status of a wire I sent?
+  - id: createACH
+    intent: Send an ACH transfer
+    question: How do I send funds by ACH?
+  - id: listACHTransfers
+    intent: List ACH transfers
+    question: Which ACH payments have I sent?
+  - id: getACH
+    intent: Get an ACH transfer
+    question: What is the status of an ACH payment I sent?
+  - id: createBook
+    intent: Move funds between internal accounts
+    question: How do I move funds from one internal account to another?
+  - id: listBookTransfers
+    intent: List book transfers
+    question: Which book transfers have I made between internal accounts?
+  phrasing_ops: 17
   slug: anchorage-fiat-banking-operations-api
 - baseURL: https://api.anchorage.com/v2
   baseurl_source: declared
@@ -289,7 +442,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/anchorage/capabilities/anchorage-capability-edges.yml
-  title: ''
+  title: Anchorage Digital Business Capability Map
   type: CapabilityMap
   url: capabilities/anchorage-capability-edges.yml
 - group: other
@@ -414,12 +567,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/anchorage/arazzo/anchorage-receive-deposit.yml
-  title: ''
+  title: Receive a crypto deposit
   type: Arazzo
   url: arazzo/anchorage-receive-deposit.yml
 - group: design
   href: https://artifacts.apis.io/anchorage/arazzo/anchorage-trade-rfq.yml
-  title: ''
+  title: Trade via RFQ
   type: Arazzo
   url: arazzo/anchorage-trade-rfq.yml
 - group: agent
@@ -449,6 +602,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/anchorageoss
+- group: commercial
+  href: https://artifacts.apis.io/anchorage/terms/anchorage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anchorage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anchorage/privacy/anchorage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anchorage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anchorage/eligibility/anchorage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anchorage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anchorage/ai-preferences/anchorage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anchorage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anchorage/data-license/anchorage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anchorage-data-license.yml
 created: '2026-07-17'
 description: 'Anchorage Digital is the first federally chartered crypto bank in the U.S., providing institutional-grade digital asset infrastructure through its integrated Prime platform: qualified custody of crypto and USD, institutional trading with deep liquidity, staking across dozens of proof-of-stake networks, the Atlas on-chain settlement network, stablecoin issuance and conversion, and integrated cash-and-crypto banking. Its REST API v2.0 (and newer v3 surface) exposes 100+ operations across custody, wallets, addresses, transfers, transactions, trading, Atlas settlement, collateral management, onboarding, subaccounts, tax, stablecoins, and webhook notifications, secured with API keys plus Ed25519 request signing and quorum approval. Trusted by institutions including BlackRock, Goldman Sachs, and Grayscale.'
 image: https://cdn.prod.website-files.com/649e7e19aca422fdfb636e26/64de142d90faade0441ac39c_favicon-256x256.png
@@ -461,17 +639,17 @@ modified: '2026-07-17'
 name: Anchorage Digital
 nav: Providers
 network: true
-overview: 'Anchorage Digital publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, AML API, API Key API, and 25 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Custody, and Trading.
+overview: 'Anchorage Digital publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Addresses API, AML API, API Key API, and 25 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Custody, and Trading.
 
 
   The Anchorage Digital catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Anchorage Digital''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 28 more developer resources.'
-random_paper: 0
+  Anchorage Digital''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 33 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Anchorage Rate Limits
+  name: Anchorage Digital Rate Limits
   slug: anchorage-rate-limits
 rules:
 - authorship: generated
@@ -488,23 +666,40 @@ rules:
   slug: anchorage-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 20.4
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -2.6
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 63.5
-    developer_ergonomics: 23.2
+    contract_quality: 65.8
+    developer_ergonomics: 22.7
     discoverability: 71.7
-    operational_transparency: 81.6
-  previous_composite: 48.8
+    operational_transparency: 76.2
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -520,25 +715,25 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/anchorage/anchorage-2026-07-25T200219.png
 security:
 - kind: authentication
-  name: Anchorage Authentication
+  name: Anchorage Digital Authentication
   slug: anchorage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Anchorage Domain Security
+  name: Anchorage Digital Domain Security
   slug: anchorage-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Anchorage Vulnerability Disclosure
+  name: Anchorage Digital Vulnerability Disclosure
   slug: anchorage-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

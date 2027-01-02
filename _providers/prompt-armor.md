@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Enterprise (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Prompt Armor Agentic Access
+  name: PromptArmor Agentic Access
   operation_count: 3
   slug: prompt-armor-agentic-access
   summary_line: 3 operations · 3 acting
@@ -79,7 +89,7 @@ common:
   url: https://www.promptarmor.com/pricing
 - group: other
   href: https://artifacts.apis.io/prompt-armor/capabilities/prompt-armor-capability-edges.yml
-  title: ''
+  title: PromptArmor Business Capability Map
   type: CapabilityMap
   url: capabilities/prompt-armor-capability-edges.yml
 - group: agent
@@ -129,12 +139,20 @@ common:
   title: ''
   type: FinOps
   url: finops/prompt-armor-finops.yml
+coverage:
+  checked: '2026-12-19'
+  detail: API spec endpoints are protected by Cloudflare bot verification and a password gate, preventing unauthenticated access.
+  evidence:
+  - status: rendered
+    url: https://api.promptarmor.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-20'
 description: PromptArmor (YC W24) is an LLM application security platform that detects and blocks enterprise-grade threats - indirect prompt injection, data exfiltration, phishing, and system manipulation - in production AI applications. A real-time detection API analyzes LLM inputs and outputs against a continuously updated set of threat detectors before a completion is acted on, returning a fast verdict (for example containsInjection) so applications can block or allow content.
 finops:
 - has_sources: true
   method: generated
-  name: Prompt Armor Finops
+  name: PromptArmor Finops
   primary_unit: ''
   service_category: Security
   slug: prompt-armor-finops
@@ -145,7 +163,7 @@ modified: '2026-06-20'
 name: PromptArmor
 nav: Providers
 network: true
-overview: 'PromptArmor publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Analyze API and Content Check API. Tagged areas include Artificial Intelligence, LLM, Security, Prompt Injection, and Threat Detection.
+overview: 'PromptArmor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Analyze API and Content Check API. Tagged areas include Artificial Intelligence, LLM, Security, Prompt Injection, and Threat Detection.
 
 
   The PromptArmor catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -153,13 +171,13 @@ overview: 'PromptArmor publishes 2 API contracts indexed on the [APIs.io](https:
 
   PromptArmor''s developer surface includes pricing, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Prompt Armor Plans Pricing
+- name: PromptArmor Plans Pricing
   plan_count: 2
   slug: prompt-armor-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Prompt Armor Rate Limits
+  name: PromptArmor Rate Limits
   slug: prompt-armor-rate-limits
 rules:
 - authorship: generated
@@ -176,7 +194,24 @@ rules:
   slug: prompt-armor-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.44
   coverage:
     artifact_dirs: 14
     catalog_earned: 51.5
@@ -184,15 +219,15 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 50.2
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 32.9
+    contract_quality: 54.7
+    developer_ergonomics: 20.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -205,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -215,15 +250,15 @@ score:
 screenshot: https://apis.io/screenshots/prompt-armor/prompt-armor-2026-06-20T192253.png
 security:
 - kind: authentication
-  name: Prompt Armor Authentication
+  name: PromptArmor Authentication
   slug: prompt-armor-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Prompt Armor Domain Security
+  name: PromptArmor Domain Security
   slug: prompt-armor-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Prompt Armor Vulnerability Disclosure
+  name: PromptArmor Vulnerability Disclosure
   slug: prompt-armor-vulnerability-disclosure
   summary_line: no policy recorded
 slug: prompt-armor

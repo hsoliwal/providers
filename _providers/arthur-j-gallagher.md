@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Arthur J Gallagher Agentic Access
+  name: Arthur J. Gallagher Agentic Access
   operation_count: 4
   slug: arthur-j-gallagher-agentic-access
   summary_line: 4 operations
@@ -109,7 +119,7 @@ common:
   url: https://developer.gallagherbassett.com/blog/
 - group: other
   href: https://artifacts.apis.io/arthur-j-gallagher/capabilities/arthur-j-gallagher-capability-edges.yml
-  title: ''
+  title: Arthur J. Gallagher Business Capability Map
   type: CapabilityMap
   url: capabilities/arthur-j-gallagher-capability-edges.yml
 - group: agent
@@ -152,7 +162,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Arthur J Gallagher Finops
+  name: Arthur J. Gallagher Finops
   primary_unit: request
   service_category: API
   slug: arthur-j-gallagher-finops
@@ -168,7 +178,7 @@ modified: '2026-10-06'
 name: Arthur J. Gallagher
 nav: Providers
 network: true
-overview: 'Arthur J. Gallagher publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Groups API, Alarms API, Cardholders API, and 2 more. Tagged areas include Insurance, Brokerage, Risk Management, Claims Management, and Security.
+overview: 'Arthur J. Gallagher publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Groups API, Alarms API, Cardholders API, and 2 more. Tagged areas include Insurance, Brokerage, Risk Management, Claims Management, and Security.
 
 
   The Arthur J. Gallagher catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -176,7 +186,7 @@ overview: 'Arthur J. Gallagher publishes 5 API contracts indexed on the [APIs.io
 
   Arthur J. Gallagher''s developer surface includes engineering blog, developer portal, documentation, and 8 more developer resources.'
 plans:
-- name: Arthur J Gallagher Plans Pricing
+- name: Arthur J. Gallagher Plans Pricing
   plan_count: 3
   slug: arthur-j-gallagher-plans-pricing
 press:
@@ -195,10 +205,10 @@ press:
 - date: ''
   title: Gallagher launches Blueprint AI risk scoring framework
   url: https://www.stocktitan.net/news/AJG/gallagher-launches-gallagher-blueprint-pairing-ai-and-expert-insight-rikhjs4fhwpo.html
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 5
-  name: Arthur J Gallagher Rate Limits
+  name: Arthur J. Gallagher Rate Limits
   slug: arthur-j-gallagher-rate-limits
 rules:
 - authorship: generated
@@ -215,28 +225,39 @@ rules:
   slug: arthur-j-gallagher-rules
 score:
   band: emerging
-  composite: 23.4
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.19
+      facet: regulatory
+      mean: 16.6
+      score: 2.0
+      weight: 0.15
+    base: 26.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.2
-    developer_ergonomics: 21.4
+    contract_quality: 48.0
+    developer_ergonomics: 20.9
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 23.4
+  previous_composite: 23.9
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +270,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -260,7 +281,7 @@ score:
 screenshot: https://apis.io/screenshots/arthur-j-gallagher/arthur-j-gallagher-2026-06-20T172441.png
 security:
 - kind: domain-security
-  name: Arthur J Gallagher Domain Security
+  name: Arthur J. Gallagher Domain Security
   slug: arthur-j-gallagher-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arthur-j-gallagher

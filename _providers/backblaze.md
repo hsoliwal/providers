@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -55,31 +65,118 @@ apis:
   baseurl_source: spec
   description: Create and manage application keys for access control
   name: Backblaze Application Keys API
+  phrasing_intents:
+  - id: createKey
+    intent: Create an application key
+    question: How do I create an application key limited to one bucket?
+  - id: deleteKey
+    intent: Delete an application key
+    question: How do I revoke an application key I no longer need?
+  - id: listKeys
+    intent: List application keys
+    question: Which application keys exist on my account?
+  phrasing_ops: 3
   slug: backblaze-application-keys-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Account authorization and token management
   name: Backblaze Authorization API
+  phrasing_intents:
+  - id: authorizeAccount
+    intent: Authorize an account for the B2 API
+    question: How do I get an authorization token to call the B2 API?
+  - id: getDownloadAuthorization
+    intent: Generate a download token for a private bucket
+    question: How do I let someone download files from a private bucket without giving them my key?
+  phrasing_ops: 2
   slug: backblaze-authorization-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Bucket creation, management, and configuration
   name: Backblaze Buckets API
+  phrasing_intents:
+  - id: createBucket
+    intent: Create a B2 bucket
+    question: How do I create a new bucket for my account?
+  - id: deleteBucket
+    intent: Delete a bucket
+    question: How do I delete a bucket?
+  - id: listBuckets
+    intent: List buckets
+    question: Which buckets do I have?
+  - id: updateBucket
+    intent: Update a bucket's settings
+    question: How do I change a bucket's privacy setting?
+  phrasing_ops: 4
   slug: backblaze-buckets-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: File upload, download, listing, deletion, and metadata
   name: Backblaze Files API
+  phrasing_intents:
+  - id: getUploadUrl
+    intent: Get an upload URL for a bucket
+    question: How do I get a URL to upload a single file to a bucket?
+  - id: uploadFile
+    intent: Upload a file to B2
+    question: How do I upload a file to B2 and get its file ID?
+  - id: downloadFileById
+    intent: Download a file by its ID
+    question: How do I download a file when I only have its file ID?
+  - id: downloadFileByName
+    intent: Download a file by name from a bucket
+    question: How do I download a file from a bucket by its name?
+  - id: getFileInfo
+    intent: Get information about a stored file
+    question: What are the details of a file stored in B2?
+  - id: deleteFileVersion
+    intent: Delete one version of a file
+    question: How do I delete an old version of a file?
+  - id: listFileNames
+    intent: List file names in a bucket
+    question: Which files are in a bucket, without their full versions?
+  - id: listFileVersions
+    intent: List all versions of files in a bucket
+    question: How do I see every version of every file in a bucket?
+  phrasing_ops: 10
   slug: backblaze-files-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Multi-part upload for large files
   name: Backblaze Large Files API
+  phrasing_intents:
+  - id: startLargeFile
+    intent: Start a large file upload
+    question: How do I upload a file over 100MB in B2?
+  - id: getUploadPartUrl
+    intent: Get an upload URL for a large file part
+    question: Where do I upload the parts of a large file?
+  - id: finishLargeFile
+    intent: Finish a large file upload
+    question: How do I turn uploaded parts into a file?
+  - id: cancelLargeFile
+    intent: Cancel a large file upload
+    question: Can I cancel a large file upload and delete its parts?
+  - id: listParts
+    intent: List parts of a large file
+    question: Which parts of a large file have been uploaded?
+  - id: listUnfinishedLargeFiles
+    intent: List unfinished large file uploads
+    question: What large file uploads are still in progress?
+  phrasing_ops: 6
   slug: backblaze-large-files-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Bucket event notification configuration
   name: Backblaze Notifications API
+  phrasing_intents:
+  - id: getBucketNotificationRules
+    intent: Get a bucket's notification rules
+    question: What notification rules are set on my B2 bucket?
+  - id: setBucketNotificationRules
+    intent: Set a bucket's notification rules
+    question: How do I set which events trigger notifications on a bucket?
+  phrasing_ops: 2
   slug: backblaze-notifications-api
 arazzos:
 - description: Authorize the account, then create a new private bucket using the returned account context.
@@ -121,7 +218,7 @@ arazzos:
 - description: Authorize, request a bucket upload URL, then upload a single file to that bucket.
   name: Backblaze Upload a File
   slug: backblaze-upload-file-workflow
-artifact_total: 181
+artifact_total: 219
 collections:
 - collection_type: postman
   name: Backblaze B2 Native API
@@ -145,6 +242,89 @@ collections:
   name: Backblaze B2 Native Application Keys Notifications API
   slug: open-backblaze-notifications-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.backblaze.com/company/policy/terms-of-service
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/rules/backblaze-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backblaze-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backblaze/json-ld/backblaze-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/backblaze-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/backblaze/json-ld/backblaze-b2-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/backblaze-b2-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/backblaze/vocabulary/backblaze-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/backblaze-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/backblaze/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.backblaze.com/cloud-storage/compliance
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.backblaze.com/docs/cloud-storage-native-api-versions
+- group: other
+  href: https://artifacts.apis.io/backblaze/hosts/backblaze-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/backblaze-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/backblaze/integrations/backblaze-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/backblaze-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/backblaze/vendors/backblaze-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/backblaze-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.backblaze.com/cloud-backup/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.backblaze.com/company/news
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.backblaze.com/apidocs
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.backblaze.com/sign-up/cloud-storage
+- group: other
+  href: https://artifacts.apis.io/backblaze/capabilities/backblaze-capability-edges.yml
+  title: Backblaze Business Capability Map
+  type: CapabilityMap
+  url: capabilities/backblaze-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/backblaze/plans/backblaze-plans-pricing.yml
   title: ''
@@ -248,67 +428,67 @@ common:
   url: https://www.postman.com/kinlaneapi/backblaze/overview
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-authorize-and-provision-bucket-workflow.yml
-  title: ''
+  title: Backblaze Authorize and Provision Bucket
   type: Arazzo
   url: arazzo/backblaze-authorize-and-provision-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-browse-bucket-files-workflow.yml
-  title: ''
+  title: Backblaze Browse Bucket Files
   type: Arazzo
   url: arazzo/backblaze-browse-bucket-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-cleanup-unfinished-large-files-workflow.yml
-  title: ''
+  title: Backblaze Clean Up Unfinished Large Files
   type: Arazzo
   url: arazzo/backblaze-cleanup-unfinished-large-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-configure-bucket-notifications-workflow.yml
-  title: ''
+  title: Backblaze Configure Bucket Event Notifications
   type: Arazzo
   url: arazzo/backblaze-configure-bucket-notifications-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-copy-file-into-bucket-workflow.yml
-  title: ''
+  title: Backblaze Copy a File Into Another Bucket
   type: Arazzo
   url: arazzo/backblaze-copy-file-into-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-create-application-key-workflow.yml
-  title: ''
+  title: Backblaze Create Scoped Application Key
   type: Arazzo
   url: arazzo/backblaze-create-application-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-large-file-upload-workflow.yml
-  title: ''
+  title: Backblaze Large File Multi-Part Upload
   type: Arazzo
   url: arazzo/backblaze-large-file-upload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-provision-bucket-and-upload-workflow.yml
-  title: ''
+  title: Backblaze Provision Bucket and Upload First File
   type: Arazzo
   url: arazzo/backblaze-provision-bucket-and-upload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-purge-file-versions-workflow.yml
-  title: ''
+  title: Backblaze Purge a File's Versions
   type: Arazzo
   url: arazzo/backblaze-purge-file-versions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-rotate-application-key-workflow.yml
-  title: ''
+  title: Backblaze Rotate Application Key
   type: Arazzo
   url: arazzo/backblaze-rotate-application-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-share-private-files-workflow.yml
-  title: ''
+  title: Backblaze Share Private Files
   type: Arazzo
   url: arazzo/backblaze-share-private-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-teardown-bucket-workflow.yml
-  title: ''
+  title: Backblaze Tear Down a Bucket
   type: Arazzo
   url: arazzo/backblaze-teardown-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-upload-file-workflow.yml
-  title: ''
+  title: Backblaze Upload a File
   type: Arazzo
   url: arazzo/backblaze-upload-file-workflow.yml
 - group: company
@@ -353,10 +533,6 @@ common:
   url: https://help.backblaze.com
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://www.backblaze.com/company/terms-of-service
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://www.backblaze.com/company/privacy.html
 - group: build
@@ -397,14 +573,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/backblaze-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.backblaze.com/cloud-backup/personal/landing/podcast/marketplace
+- group: agent
+  title: MCP Server Source
   type: MCPServer
   url: https://github.com/backblaze-labs/b2-mcp
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://www.backblaze.com/blog/introducing-the-backblaze-b2-mcp-server/
+- group: other
+  href: https://artifacts.apis.io/backblaze/privacy/backblaze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backblaze-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backblaze/compliance/backblaze-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/backblaze-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/backblaze-labs/claude-skill-b2-cloud-storage
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/backblaze-labs/genblaze
 created: '2025-03-01'
 description: Backblaze is a cloud storage and data backup provider offering B2 Cloud Storage - a low-cost, S3-compatible object storage service. Backblaze provides both a native B2 API and an S3-compatible API, enabling developers to build applications that store unlimited data at a fraction of major cloud provider costs. Features include file versioning, lifecycle rules, event notifications, object lock, cross-region replication, and a Cloudflare bandwidth alliance for zero-egress CDN delivery.
 examples:
@@ -566,6 +764,21 @@ finops:
   slug: backblaze-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/backblaze.png
+integrations:
+- description: Zero egress bandwidth alliance for CDN delivery of B2 content.
+  name: Cloudflare
+- description: Popular Mac and Windows backup application with native B2 support.
+  name: Arq Backup
+- description: Synology NAS Hyper Backup integration for cloud backup.
+  name: Synology
+- description: Enterprise backup and replication solution with B2 support.
+  name: Veeam
+- description: Managed backup service with native B2 storage support.
+  name: MSP360
+- description: Infrastructure as code support via the official Terraform provider.
+  name: Terraform
+- description: Command-line sync tool with native B2 Native and S3-compatible API support.
+  name: rclone
 json_schemas:
 - name: AllowedCapabilities
   property_count: 4
@@ -693,6 +906,90 @@ json_schemas:
 - name: UpdateBucketRequest
   property_count: 7
   slug: b2-native-api-update-bucket-request
+- name: ApplicationKey
+  property_count: 8
+  slug: backblaze-application-key
+- name: AuthorizeAccountResponse
+  property_count: 4
+  slug: backblaze-authorize-account-response
+- name: BucketNotificationRulesResponse
+  property_count: 2
+  slug: backblaze-bucket-notification-rules-response
+- name: Bucket
+  property_count: 8
+  slug: backblaze-bucket
+- name: CopyFileRequest
+  property_count: 5
+  slug: backblaze-copy-file-request
+- name: CreateBucketRequest
+  property_count: 6
+  slug: backblaze-create-bucket-request
+- name: CreateKeyRequest
+  property_count: 6
+  slug: backblaze-create-key-request
+- name: DeleteBucketRequest
+  property_count: 2
+  slug: backblaze-delete-bucket-request
+- name: DeleteFileVersionRequest
+  property_count: 3
+  slug: backblaze-delete-file-version-request
+- name: DeleteKeyRequest
+  property_count: 1
+  slug: backblaze-delete-key-request
+- name: FileInfo
+  property_count: 10
+  slug: backblaze-file-info
+- name: FinishLargeFileRequest
+  property_count: 2
+  slug: backblaze-finish-large-file-request
+- name: GetBucketNotificationRulesRequest
+  property_count: 1
+  slug: backblaze-get-bucket-notification-rules-request
+- name: GetDownloadAuthorizationRequest
+  property_count: 3
+  slug: backblaze-get-download-authorization-request
+- name: GetDownloadAuthorizationResponse
+  property_count: 3
+  slug: backblaze-get-download-authorization-response
+- name: GetUploadPartUrlResponse
+  property_count: 3
+  slug: backblaze-get-upload-part-url-response
+- name: GetUploadUrlResponse
+  property_count: 3
+  slug: backblaze-get-upload-url-response
+- name: ListBucketsRequest
+  property_count: 4
+  slug: backblaze-list-buckets-request
+- name: ListBucketsResponse
+  property_count: 1
+  slug: backblaze-list-buckets-response
+- name: ListFileNamesRequest
+  property_count: 5
+  slug: backblaze-list-file-names-request
+- name: ListFileVersionsRequest
+  property_count: 6
+  slug: backblaze-list-file-versions-request
+- name: ListKeysRequest
+  property_count: 3
+  slug: backblaze-list-keys-request
+- name: ListKeysResponse
+  property_count: 2
+  slug: backblaze-list-keys-response
+- name: ListPartsRequest
+  property_count: 3
+  slug: backblaze-list-parts-request
+- name: ListPartsResponse
+  property_count: 2
+  slug: backblaze-list-parts-response
+- name: SetBucketNotificationRulesRequest
+  property_count: 2
+  slug: backblaze-set-bucket-notification-rules-request
+- name: StartLargeFileRequest
+  property_count: 5
+  slug: backblaze-start-large-file-request
+- name: UpdateBucketRequest
+  property_count: 7
+  slug: backblaze-update-bucket-request
 json_structures:
 - name: B2 Native Api Allowed Capabilities Structure
   property_count: 4
@@ -825,6 +1122,10 @@ jsonld:
   name: Backblaze B2 Context
   property_count: 68
   slug: backblaze-b2-context
+- class_count: 43
+  name: Backblaze Context
+  property_count: 63
+  slug: backblaze-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -834,18 +1135,18 @@ modified: '2026-09-13'
 name: Backblaze
 nav: Providers
 network: true
-overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Application Keys API, Authorization API, Buckets API, and 4 more. Tagged areas include Cloud Storage, Object Storage, Storage, and Backup.
+overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Application Keys API, Authorization API, Buckets API, and 4 more. Tagged areas include Cloud Storage, Object Storage, Storage, Backup, and Artificial Intelligence.
 
 
-  The Backblaze catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Backblaze catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Backblaze''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, pricing, and 50 more developer resources.'
+  Backblaze''s developer surface includes API reference, signup flow, authentication, changelog, CLI, developer portal, documentation, and 72 more developer resources.'
 plans:
 - name: Backblaze Plans Pricing
   plan_count: 2
   slug: backblaze-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Backblaze Rate Limits
@@ -863,6 +1164,18 @@ rules:
     warn: 3
   slug: backblaze-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Backblaze API Rules
+  rule_count: 73
+  severity_counts:
+    error: 69
+    hint: 0
+    info: 1
+    warn: 3
+  slug: backblaze-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -875,24 +1188,41 @@ rules:
     warn: 16
   slug: backblaze-spectral-rules
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.81
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 64.0
+    artifact_dirs: 47
+    catalog_earned: 78.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 51.0
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 23.0
-    developer_ergonomics: 82.1
-    discoverability: 53.6
-    operational_transparency: 34.2
-  previous_composite: 50.9
+    contract_quality: 33.1
+    developer_ergonomics: 88.8
+    discoverability: 71.4
+    operational_transparency: 50.0
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -902,6 +1232,7 @@ score:
       marker_coverage: 100.0
       total: 7
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -912,8 +1243,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -932,12 +1263,20 @@ security:
   name: Backblaze Trust Center
   slug: backblaze-trust-center
   summary_line: SOC 2 Type 2, ISO 27001, HIPAA, GDPR, UK GDPR, CCPA/CPRA, PCI-DSS, GovRAMP, TX-RAMP, HECVAT, TPN (Trusted Partner Network) Blue Shield, VPAT (Section 508), Internet2 Cloud Scorecard
+skill_count: 1
+skills:
+- name: backblaze-authorize-and-get-download-authorization
+  slug: backblaze-authorize-and-get-download-authorization
 slug: backblaze
 tags:
 - Cloud Storage
 - Object Storage
 - Storage
 - Backup
+- Artificial Intelligence
+- S3 Compatible
+- Media
+- Enterprise
 use_cases:
 - description: Store application data, user-uploaded content, and media files in the cloud.
   name: Application Data Storage

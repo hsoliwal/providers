@@ -22,30 +22,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 13.5
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Firebolt is Comcast's application platform for building apps that run on TVs, set-top boxes, and other connected home devices. The Firebolt SDK exposes a family of JavaScript APIs (Lifecycle, Metrics,
@@ -57,7 +67,7 @@ apis:
 - description: The Comcast Open Ingest endpoint accepts metadata and content asset packages from NBCUniversal media partners. Clients POST an XML payload describing assets to the Merlin ingest proxy, authenticated w
   name: Comcast Open Ingest API
   slug: open-ingest-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: auth
   href: https://artifacts.apis.io/comcast/security/comcast-domain-security.yml
@@ -241,6 +251,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/comcast-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/comcast/terms/comcast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/comcast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/comcast/eligibility/comcast-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/comcast-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/comcast/data-license/comcast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/comcast-data-license.yml
 created: '2026-03-21'
 description: Comcast Corporation is a global media and technology company with two primary businesses, Comcast Cable (Xfinity) and NBCUniversal, providing video, internet, voice, wireless, and entertainment services to residential and business customers. Comcast publishes a public developer program centered on the Firebolt application platform for connected TV experiences, along with authentication and content ingest endpoints used by NBCUniversal media partners. The Firebolt SDK family is used by app developers to write apps once and deploy across Xfinity X1, Xfinity Flex, Sky Q, and other Comcast set-top boxes and connected devices.
 finops:
@@ -260,7 +285,7 @@ network: true
 overview: 'Comcast is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cable, Connected Devices, Entertainment, Internet, and Media.
 
 
-  Comcast''s developer surface includes GitHub presence, privacy policy, documentation, API reference, getting-started guide, support, signup flow, and 33 more developer resources.'
+  Comcast''s developer surface includes GitHub presence, privacy policy, documentation, API reference, getting-started guide, support, signup flow, and 36 more developer resources.'
 plans:
 - name: Comcast Plans Pricing
   plan_count: 0
@@ -281,35 +306,41 @@ press:
 - date: ''
   title: 'Comcast''s AI Strategy: Analysis of Dominance in ...'
   url: https://www.klover.ai/comcast-ai-strategy-analysis-of-dominance-in-telecommunications-and-media/
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Comcast Rate Limits
   slug: comcast-rate-limits
-scopes:
-- name: Comcast Scopes
-  scope_count: 0
-  slug: comcast-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.7
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 20.4
+      score: 35.4
+      weight: 0.15
+    base: 31.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.33
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 61.3
+    developer_ergonomics: 69.2
     discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 31.7
+    operational_transparency: 35.7
+  previous_composite: 34.0
   provenance:
     conformance: derived
     mcp: derived
@@ -319,9 +350,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

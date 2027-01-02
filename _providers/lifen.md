@@ -18,66 +18,123 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The CommunicationRequest API from Lifen — 3 operation(s) for communicationrequest.
   name: Lifen CommunicationRequest API
+  phrasing_intents:
+  - id: communicationrequestsend-to-ehr-1
+    intent: Send a document to the EHR
+    question: How do I push a discharge summary into the patient's EHR?
+  - id: send-document-to-the-hcp
+    intent: Send a document to a healthcare professional
+    question: How can I send a document to a healthcare professional through Lifen?
+  - id: send-to-mss-check-sending-status
+    intent: Check the sending status of a document
+    question: Was the document I sent to a healthcare professional delivered?
+  phrasing_ops: 3
   slug: lifen-communicationrequest-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Coverage API from Lifen — 1 operation(s) for coverage.
   name: Lifen Coverage API
+  phrasing_intents:
+  - id: access-coverage-patient-information
+    intent: Look up a patient's coverage
+    question: What does a patient's insurance coverage include?
+  phrasing_ops: 1
   slug: lifen-coverage-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Encounter API from Lifen — 2 operation(s) for encounter.
   name: Lifen Encounter API
+  phrasing_intents:
+  - id: encounter_search
+    intent: Search patient encounters
+    question: How do I find a patient's encounters on a given date?
+  - id: access-encounter-by-id
+    intent: Get one encounter
+    question: Can I fetch a single encounter by its id?
+  phrasing_ops: 2
   slug: lifen-encounter-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Organization API from Lifen — 1 operation(s) for organization.
   name: Lifen Organization API
+  phrasing_intents:
+  - id: search-healthcare-structure
+    intent: Search healthcare structures
+    question: How do I find a healthcare structure by name or FINESS?
+  phrasing_ops: 1
   slug: lifen-organization-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Patient API from Lifen — 2 operation(s) for patient.
   name: Lifen Patient API
+  phrasing_intents:
+  - id: patient
+    intent: Search patients by name, birthdate or phone
+    question: How do I find a patient by their first name?
+  - id: access-patient-by-id
+    intent: Get a patient record by id
+    question: How do I fetch one patient's record when I have their id?
+  phrasing_ops: 2
   slug: lifen-patient-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Practitioner API from Lifen — 1 operation(s) for practitioner.
   name: Lifen Practitioner API
+  phrasing_intents:
+  - id: search-healthcare-professional
+    intent: Find a healthcare professional
+    question: How do I find a French doctor by name or RPPS number?
+  phrasing_ops: 1
   slug: lifen-practitioner-api
 - baseURL: https://api.lifen.fr/fhir/v3
   baseurl_source: declared
   description: The Token API from Lifen — 1 operation(s) for token.
   name: Lifen Token API
+  phrasing_intents:
+  - id: authenticate-application
+    intent: Get an access token for the API
+    question: How do I get an access token for Lifen's API from my server?
+  phrasing_ops: 1
   slug: lifen-token-api
 artifact_total: 30
 asyncapis:
@@ -130,7 +187,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lifen/capabilities/lifen-capability-edges.yml
-  title: ''
+  title: Lifen Business Capability Map
   type: CapabilityMap
   url: capabilities/lifen-capability-edges.yml
 - group: build
@@ -290,6 +347,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/lifen-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/lifen/terms/lifen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lifen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lifen/privacy/lifen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lifen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lifen/compliance/lifen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lifen-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lifen/eligibility/lifen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lifen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lifen/data-license/lifen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lifen-data-license.yml
 created: '2026-07-17'
 description: 'Lifen (Honestica SAS, Paris) is a French digital-health company whose Lifen Platform exposes FHIR R4 APIs that let e-health applications exchange health data with French hospital information systems and with healthcare professionals over the national MSSanté secure-messaging network. The platform is organised as API Services: Hospital API Services (an Identity & Encounter service giving secure access to patient administrative, coverage, encounter and appointment data inside a given hospital, and a Send-documents-to-EHR service that pushes medical documents into hospital Electronic Health Records), and National API Services (the MSS service for sending medical documents to healthcare professionals via MSSanté). Access is machine-to-machine over OAuth 2.0 client credentials, scoped by functional scopes and bound to a healthcare organisation through a database_reference. Lifen also ships an SSO/OIDC API and a signed webhook surface for patient and encounter events. The company
   is ISO 27001 certified and an HDS (Hebergeur de Donnees de Sante) certified health-data host.'
@@ -299,14 +381,14 @@ modified: '2026-07-19'
 name: Lifen
 nav: Providers
 network: true
-overview: 'Lifen publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CommunicationRequest API, Coverage API, Encounter API, and 4 more. Tagged areas include Company, Healthcare, FHIR, Interoperability, and Health Data.
+overview: 'Lifen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CommunicationRequest API, Coverage API, Encounter API, and 4 more. Tagged areas include Company, Healthcare, FHIR, Interoperability, and Health Data.
 
 
   The Lifen catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lifen''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 29 more developer resources.'
-random_paper: 22
+  Lifen''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Lifen Rate Limits
@@ -331,22 +413,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.0
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.54
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: -1.3
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 55.3
-    developer_ergonomics: 62.5
+    contract_quality: 57.2
+    developer_ergonomics: 61.0
     discoverability: 73.2
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +454,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 54.4
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     contracts:
@@ -374,9 +473,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 40.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

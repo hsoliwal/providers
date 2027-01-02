@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -56,21 +66,62 @@ apis:
   baseurl_source: declared
   description: The Media Transformation API from Leia — 9 operation(s) for media transformation.
   name: Leia Media Transformation API
+  phrasing_intents:
+  - id: TransactionController_estimateMonoDepth
+    intent: Generate a disparity map from a 2D image
+    question: How do I turn a single 2D photo into a depth map?
+  - id: TransactionController_generateAnimation
+    intent: Animate a 2D image with a disparity map
+    question: Can I turn a 2D image and its disparity map into a 3D animation?
+  - id: TransactionController_transactionCallback
+    intent: Handle a transaction callback
+    question: What does the transaction callback endpoint receive when a processing job finishes?
+  - id: TransactionController_generateStereoSbs
+    intent: Create side-by-side stereo images
+    question: How do I turn a 2D image and disparity map into a side-by-side stereo image?
+  - id: TransactionController_generateStereoTopBottom
+    intent: Create top-and-bottom stereo images
+    question: Can I generate a top-and-bottom stereo image from a 2D photo and its disparity map?
+  - id: TransactionController_decodeLif
+    intent: Decode a LIF file into a 2D image
+    question: How do I turn a LIF file back into a 2D image?
+  - id: TransactionController_encodeLif
+    intent: Encode a 2D image into a LIF file
+    question: Can I encode a single 2D image into a LIF file?
+  - id: TransactionController_generateVideoConversion
+    intent: Convert a 2D video to 3D
+    question: How do I convert a 2D video into a 3D stereo video?
+  phrasing_ops: 9
   slug: leia-media-transformation-api
 - baseURL: https://api.immersity.ai
   baseurl_source: declared
   description: The Product Pricing API from Leia — 1 operation(s) for product pricing.
   name: Leia Product Pricing API
+  phrasing_intents:
+  - id: ProductPricingController_getPrices
+    intent: Get prices for all products
+    question: What are the current prices for every product?
+  phrasing_ops: 1
   slug: leia-product-pricing-api
-- baseURL: https://api.immersity.ai
-  baseurl_source: declared
+- baseURL: https://auth.immersity.ai/auth/realms/immersity
+  baseurl_source: contract
   description: The Protocol API from Leia — 1 operation(s) for protocol.
   name: Leia Protocol API
+  phrasing_intents:
+  - id: get-access-token-1
+    intent: Get an access token for the protocol
+    question: How do I get an access token to call the protocol endpoints?
+  phrasing_ops: 1
   slug: leia-protocol-api
 - baseURL: https://api.immersity.ai
   baseurl_source: declared
   description: The Storage API from Leia — 1 operation(s) for storage.
   name: Leia Storage API
+  phrasing_intents:
+  - id: StorageController_getStoragePresignedUrl
+    intent: Get a presigned upload URL
+    question: How do I upload a file to Leia Storage with a presigned URL?
+  phrasing_ops: 1
   slug: leia-storage-api
 artifact_total: 17
 asyncapis:
@@ -87,7 +138,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/leia/capabilities/leia-capability-edges.yml
-  title: ''
+  title: Leia Business Capability Map
   type: CapabilityMap
   url: capabilities/leia-capability-edges.yml
 - group: other
@@ -242,6 +293,31 @@ common:
   title: ''
   type: Examples
   url: examples/leia-immersity-cloud-api-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/leia/terms/leia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leia/privacy/leia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leia/eligibility/leia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leia/ai-preferences/leia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leia/data-license/leia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leia-data-license.yml
 created: '2026-08-01'
 description: Leia Inc. is the Silicon Valley company behind Immersity, a platform for immersive 3D experiences on everyday devices. Spun out of HP Labs in 2014 by physicist David Fattal, Leia pairs a Switchable-Display hardware stack (nano-optics, liquid-crystal switchable layer, per-pixel panel calibration, shipped in Lume Pad, Acer SpatialLabs, Samsung Odyssey 3D, ASUS, Nubia and zSpace devices) with Spatial AI software that converts flat 2D photos and video into stereo, top-bottom, LIF and Apple Vision spatial output in real time. Developers reach that Spatial AI through the Immersity Cloud API — a credit-metered REST API at api.immersity.ai with OAuth 2.0 client-credentials auth via a Keycloak realm, covering disparity-map estimation, animation generation, stereo SBS and top-bottom rendering, LIF encode/decode, 2D-to-3D video conversion and presigned Leia Storage uploads. Formerly known as LeiaPix; the company acquired Dimenco and the Philips 3D patent portfolio in 2023 and holds 2,000+
   patents.
@@ -259,18 +335,18 @@ modified: '2026-08-01'
 name: Leia
 nav: Providers
 network: true
-overview: 'Leia publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media Transformation API, Product Pricing API, Protocol API, and 1 more. Tagged areas include 3D, Spatial Computing, Computer Vision, depth-estimation, and Image Processing.
+overview: 'Leia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Media Transformation API, Product Pricing API, Protocol API, and 1 more. Tagged areas include 3D, Spatial Computing, Computer Vision, Depth Estimation, and Image Processing.
 
 
   The Leia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Leia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Leia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Leia Plans
   plan_count: 6
   slug: leia-plans
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -291,23 +367,46 @@ scopes:
   summary_line: 20 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.0
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 17.9
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 63.0
-    developer_ergonomics: 61.3
+    contract_quality: 64.1
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 54.2
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.7
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -323,9 +422,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -353,7 +452,7 @@ tags:
 - 3D
 - Spatial Computing
 - Computer Vision
-- depth-estimation
+- Depth Estimation
 - Image Processing
 - Video Processing
 - Generative AI

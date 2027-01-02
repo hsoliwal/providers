@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -54,18 +64,84 @@ apis:
   baseurl_source: spec
   description: Manage connections
   name: Deck Connection API
+  phrasing_intents:
+  - id: postConnectionPublicTokenExchange
+    intent: Exchange a public token for an access token
+    question: How do I turn a Link public token into an access token?
+  - id: postConnectionContext
+    intent: Get connection status details
+    question: What is the current status of a connection?
+  - id: postConnectionAccounts
+    intent: List account numbers on a connection
+    question: Which account numbers are linked to a connection?
+  - id: postConnectionAccountsSelect
+    intent: Select which accounts to include
+    question: How do I choose which accounts a connection pulls?
+  - id: postConnectionAccessTokenInvalidate
+    intent: Rotate a connection's access token
+    question: How do I rotate a connection's access token?
+  - id: postConnectionAutoRefreshUpdate
+    intent: Turn auto-refresh on or off
+    question: Can I stop auto-refreshing a connection's data?
+  - id: postConnectionRefresh
+    intent: Refresh a connection's data
+    question: How do I force a connection to pull fresh data?
+  - id: postConnectionWebhookUpdate
+    intent: Set a webhook URL for a connection
+    question: Where does a connection's webhook events get sent?
+  phrasing_ops: 9
   slug: deck-connection-api
 - baseURL: https://sandbox.deck.co/api/v1
   baseurl_source: spec
   description: Endpoints related to jobs.
   name: Deck Jobs API
+  phrasing_intents:
+  - id: postJobsSubmit
+    intent: Submit a job to run
+    question: How do I send a job request with its input parameters?
+  - id: postJobsMfaAnswer
+    intent: Answer an MFA challenge
+    question: How do I send the MFA code back after a challenge?
+  - id: postJobsDocumentsList
+    intent: List documents for a connection
+    question: Which documents are available for my connection?
+  - id: postJobsDocumentsFile
+    intent: Download a document file
+    question: How do I get the raw file for a document?
+  phrasing_ops: 4
   slug: deck-jobs-api
 - baseURL: https://sandbox.deck.co/api/v1
   baseurl_source: spec
   description: These endpoints are used by the Link widget. They can also be used for creating your own UX experience and connecting data from utility data sources.
   name: Deck Link API
+  phrasing_intents:
+  - id: postLinkTokenCreate
+    intent: Create a Link session token
+    question: How do I give a customer a way to securely connect their bank accounts through Link?
+  - id: postLinkInfo
+    intent: Get the client name and logo for Link
+    question: What client name and logo appear on the Link widget?
+  - id: postLinkSources
+    intent: Search data sources available in Link
+    question: Which data sources can a user connect to in Link?
+  - id: postLinkConnect
+    intent: Connect to a utility data source with credentials
+    question: How do I send login credentials to a utility data source through Link?
+  - id: postLinkConnectionStatus
+    intent: Check the status of a connection attempt
+    question: Has the connection to the utility data source been established?
+  - id: postLinkAuthenticationMfaGet
+    intent: Get the MFA security question
+    question: What security question does the utility data source ask for multi-factor authentication?
+  - id: postLinkAuthenticationMfaAnswer
+    intent: Answer the MFA security question
+    question: How do I submit the multi-factor authentication code in Link?
+  - id: postLinkAccountSelect
+    intent: Select accounts to connect
+    question: How do I choose which accounts a user connects to?
+  phrasing_ops: 10
   slug: deck-link-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Deck Webhooks
@@ -216,8 +292,37 @@ common:
   title: ''
   type: Pricing
   url: https://deck.co/pricing
+- group: other
+  href: https://artifacts.apis.io/deck/compliance/deck-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deck-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/buildwithdeck/deck-plugins
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://deck.co/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.deck.co/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.deck.co/.well-known/skills/index.json
 created: '2026-10-20'
 description: Deck provides a platform that enables agents to access and automate interactions with websites that lack public APIs. By securely handling user credentials, including 2FA and captchas, Deck’s agents can fetch bills, submit claims, make payments, and perform other workflows across a wide range of services such as utilities, insurance, and subscription platforms. The solution offers audit trails, compliance with SOC 2 Type II and PCI DSS, and customizable automation for enterprises seeking to integrate legacy web portals into their digital processes.
+finops:
+- has_sources: true
+  method: derived
+  name: Deck Finops
+  primary_unit: seat
+  service_category: ''
+  slug: deck-finops
+  template: false
 image: https://deck.co/og/og-home.png
 jsonld:
 - class_count: 54
@@ -229,18 +334,18 @@ modified: '2026-10-20'
 name: Deck
 nav: Providers
 network: true
-overview: 'Deck publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Connection API, Jobs API, and Link API. Tagged areas include Company, Automation, API Integration, Enterprise, and Security.
+overview: 'Deck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Connection API, Jobs API, and Link API. Tagged areas include Company, Automation, API Integration, Enterprise, and Security.
 
 
   The Deck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deck''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+  Deck''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Deck Plans Pricing
   plan_count: 4
   slug: deck-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Deck Rate Limits
@@ -259,30 +364,47 @@ rules:
     warn: 0
   slug: deck-rules
 score:
-  band: developing
-  composite: 47.2
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 15.1
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 63.0
+    artifact_dirs: 33
+    catalog_earned: 66.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.0
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.3
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 19.7
     contract_quality: 65.8
-    developer_ergonomics: 34.5
-    discoverability: 55.4
-    operational_transparency: 42.1
+    developer_ergonomics: 62.1
+    discoverability: 66.1
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,10 +418,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Gov Uk Pay Agentic Access
+  name: GOV.UK Pay Agentic Access
   operation_count: 16
   slug: gov-uk-pay-agentic-access
   summary_line: 16 operations · 7 acting
@@ -94,6 +104,11 @@ collections:
   name: GOV.UK Pay Agreements Refunding card payments API
   slug: open-gov-uk-pay-refunding-card-payments-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gov-uk-pay/capabilities/gov-uk-pay-capability-edges.yml
+  title: GOV.UK Pay Business Capability Map
+  type: CapabilityMap
+  url: capabilities/gov-uk-pay-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/gov-uk-pay/plans/plans.yml
   title: ''
@@ -126,7 +141,7 @@ common:
   type: ContributionGuide
   url: https://github.com/alphagov/pay-publicapi/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/alphagov/pay-publicapi/blob/master/LICENSE
 - group: agent
@@ -149,6 +164,26 @@ common:
   title: ''
   type: Authentication
   url: authentication/gov-uk-pay-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/gov-uk-pay/terms/gov-uk-pay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gov-uk-pay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gov-uk-pay/privacy/gov-uk-pay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gov-uk-pay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gov-uk-pay/compliance/gov-uk-pay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gov-uk-pay-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/gov-uk-pay/data-license/gov-uk-pay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gov-uk-pay-data-license.yml
 created: '2026-06-13'
 description: UK government digital payment service providing a REST API for accepting card payments, managing payment links, and processing refunds for government digital services. Built and operated by the Government Digital Service (GDS), GOV.UK Pay enables over 1,500 public sector organisations to take payments securely without managing their own PCI DSS compliance.
 finops:
@@ -313,15 +348,15 @@ modified: '2026-06-13'
 name: GOV.UK Pay
 nav: Providers
 network: true
-overview: 'GOV.UK Pay publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Authorise card payments API, Card payments API, and 2 more. Tagged areas include Payments, Government, United Kingdom, Public Sector, and REST.
+overview: 'GOV.UK Pay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agreements API, Authorise card payments API, Card payments API, and 2 more. Tagged areas include Payments, Government, United Kingdom, Public Sector, and REST.
 
 
   The GOV.UK Pay catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  GOV.UK Pay''s developer surface includes authentication and 11 more developer resources.'
+  GOV.UK Pay''s developer surface includes authentication and 16 more developer resources.'
 plans:
-- name: Gov Uk Pay Price Estimates
+- name: GOV.UK Pay Price Estimates
   plan_count: 0
   slug: gov-uk-pay-price-estimates
 - name: Plans
@@ -346,22 +381,44 @@ rules:
   slug: gov-uk-pay-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 19.5
+      score: 19.0
+      weight: 0.15
+    - against: base
+      contribution: 2.1
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.3
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 54.3
+    artifact_dirs: 24
+    catalog_earned: 65.1
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 59.1
     contract_governance: 9.8
-    contract_quality: 54.9
-    developer_ergonomics: 21.4
+    contract_quality: 56.0
+    developer_ergonomics: 20.9
     discoverability: 66.1
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -373,7 +430,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 40.4
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     contracts:
@@ -386,9 +443,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -396,15 +453,15 @@ score:
 screenshot: https://apis.io/screenshots/gov-uk-pay/gov-uk-pay-2026-06-20T182258.png
 security:
 - kind: authentication
-  name: Gov Uk Pay Authentication
+  name: GOV.UK Pay Authentication
   slug: gov-uk-pay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gov Uk Pay Domain Security
+  name: GOV.UK Pay Domain Security
   slug: gov-uk-pay-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Gov Uk Pay Trust Center
+  name: GOV.UK Pay Trust Center
   slug: gov-uk-pay-trust-center
   summary_line: PCI DSS
 slug: gov-uk-pay

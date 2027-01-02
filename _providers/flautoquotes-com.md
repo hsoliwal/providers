@@ -13,37 +13,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1
+- acting_count: 2
   human_in_the_loop: 0
-  name: Flautoquotes Com Agentic Access
-  operation_count: 2
+  name: flautoquotes-com Agentic Access
+  operation_count: 3
   slug: flautoquotes-com-agentic-access
-  summary_line: 2 operations · 1 acting
+  summary_line: 3 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://flautoquotes.com
@@ -56,8 +66,18 @@ apis:
   description: The Quotes API from flautoquotes-com — 1 operation(s) for quotes.
   name: flautoquotes-com Quotes API
   slug: flautoquotes-com-quotes-api
-artifact_total: 8
+- baseURL: https://flautoquotes.com
+  baseurl_source: declared
+  description: The Contact API from flautoquotes-com, for contact.
+  name: flautoquotes-com Contact API
+  slug: flautoquotes-com-contact-api
+artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/flautoquotes-com/capabilities/flautoquotes-com-capability-edges.yml
+  title: flautoquotes-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/flautoquotes-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/flautoquotes-com/agentic-access/flautoquotes-com-agentic-access.yml
   title: ''
@@ -134,6 +154,25 @@ common:
   title: ''
   type: APIReference
   url: https://flautoquotes.com/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/flautoquotes-com/terms/flautoquotes-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flautoquotes-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flautoquotes-com/privacy/flautoquotes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flautoquotes-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flautoquotes-com/eligibility/flautoquotes-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flautoquotes-com-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://flautoquotes.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Florida Insurance provides auto insurance quotes in Florida by connecting users with licensed agents. The platform gathers vehicle and driver information, then presents multiple competing quotes, allowing users to compare coverage options and prices. It emphasizes privacy, does not sell data without consent, and offers a straightforward quoting process via phone or text.
 layout: provider
@@ -145,13 +184,13 @@ modified: '2026-10-30'
 name: flautoquotes-com
 nav: Providers
 network: true
-overview: 'flautoquotes-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Eligibility API and Quotes API. Tagged areas include Insurance, Auto, Quotes, Florida, and Marketplace.
+overview: 'flautoquotes-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Eligibility API, Quotes API, and Contact API. Tagged areas include Insurance, Auto, Quotes, Florida, and Marketplace.
 
 
   The flautoquotes-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  flautoquotes-com''s developer surface includes API reference and 15 more developer resources.'
+  flautoquotes-com''s developer surface includes API reference and 20 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -167,24 +206,41 @@ rules:
     warn: 1
   slug: flautoquotes-com-rules
 score:
-  band: emerging
-  composite: 20.9
+  band: thin
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 16.6
+      score: 12.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.73
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 41.0
-    developer_ergonomics: 3.6
-    discoverability: 61.7
+    contract_quality: 45.8
+    developer_ergonomics: 13.3
+    discoverability: 81.7
     operational_transparency: 0.0
-  previous_composite: 24.3
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -200,18 +256,17 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/flautoquotes-com/flautoquotes-com-2026-11-03T132125.png
 security:
 - kind: domain-security
-  name: Flautoquotes Com Domain Security
+  name: flautoquotes-com Domain Security
   slug: flautoquotes-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

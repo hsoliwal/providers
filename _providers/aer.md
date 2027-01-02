@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://cdr.energymadeeasy.gov.au/agl/cds-au/v1
@@ -295,17 +305,17 @@ modified: '2026-09-16'
 name: Australian Energy Regulator
 nav: Providers
 network: true
-overview: 'Australian Energy Regulator publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
+overview: 'Australian Energy Regulator publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Data Holder Customers API, Data Holder Operations API, Distributed Energy Resources API, and 6 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Gas.
 
 
   The Australian Energy Regulator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Australian Energy Regulator''s developer surface includes documentation, API reference, engineering blog, getting-started guide, support, authentication, changelog, and 35 more developer resources.'
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 3
-  name: Aer Rate Limits
+  name: Australian Energy Regulator Rate Limits
   slug: aer-rate-limits
 rules:
 - authorship: generated
@@ -322,22 +332,33 @@ rules:
   slug: aer-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 13.2
+      score: 26.9
+      weight: 0.15
+    base: 40.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.54
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 35.1
+    contract_quality: 48.7
+    developer_ergonomics: 34.3
     discoverability: 66.1
-    operational_transparency: 68.4
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -360,25 +381,26 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/aer/aer-2026-08-17T121411.png
 security:
 - kind: authentication
-  name: Aer Authentication
+  name: Australian Energy Regulator Authentication
   slug: aer-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aer Domain Security
+  name: Australian Energy Regulator Domain Security
   slug: aer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aer Vulnerability Disclosure
+  name: Australian Energy Regulator Vulnerability Disclosure
   slug: aer-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

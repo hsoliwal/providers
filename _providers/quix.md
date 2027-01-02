@@ -15,33 +15,43 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -175,6 +185,10 @@ common:
   title: ''
   type: Blog
   url: https://quix.io/blog
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/quixio/webinar-AI
 created: '2026-06-21'
 description: Quix is a Python-native stream-processing platform for real-time data and ML. It pairs Quix Streams - an open source (Apache 2.0) Python library for building containerized stream-processing applications on Apache Kafka - with Quix Cloud, a fully managed platform offering managed Kafka, Kubernetes deployments, and a set of HTTP and SignalR/WebSocket APIs for writing data in, reading data out in real time, and managing workspaces, topics, and deployments.
 finops:
@@ -191,18 +205,18 @@ modified: '2026-06-21'
 name: Quix
 nav: Providers
 network: true
-overview: 'Quix publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Streaming Reader API (Real-time), Definitions API, Deployments API, and 6 more. Tagged areas include Stream Processing, Real-Time, Kafka, Python, and Streaming Data.
+overview: 'Quix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Streaming Reader API (Real-time), Definitions API, Deployments API, and 6 more. Tagged areas include Stream Processing, Real-Time, Kafka, Python, and Streaming Data.
 
 
   The Quix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Quix''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Quix''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: Quix Plans Pricing
   plan_count: 4
   slug: quix-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Quix Rate Limits
@@ -222,7 +236,24 @@ rules:
   slug: quix-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.79
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -230,15 +261,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 58.2
-    developer_ergonomics: 23.8
+    contract_quality: 58.5
+    developer_ergonomics: 29.5
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.3
+    operational_transparency: 11.9
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

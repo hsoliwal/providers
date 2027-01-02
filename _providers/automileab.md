@@ -21,33 +21,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 218
-  human_in_the_loop: 25
+- acting_count: 217
+  human_in_the_loop: 4
   name: Automileab Agentic Access
   operation_count: 455
   slug: automileab-agentic-access
-  summary_line: 455 operations · 218 acting · 25 human-in-the-loop
+  summary_line: 455 operations · 217 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.automile.com
@@ -444,7 +454,7 @@ artifact_total: 83
 common:
 - group: other
   href: https://artifacts.apis.io/automileab/capabilities/automileab-capability-edges.yml
-  title: ''
+  title: Automileab Business Capability Map
   type: CapabilityMap
   url: capabilities/automileab-capability-edges.yml
 - group: agent
@@ -520,6 +530,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://automile.com/en/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/automileab/terms/automileab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automileab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automileab/privacy/automileab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/automileab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/automileab/eligibility/automileab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automileab-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/automileab/data-license/automileab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/automileab-data-license.yml
 created: '2026-09-26'
 description: Automileab (Automile AB) provides automatic mileage logging and fleet tracking solutions. Their platform combines GPS hardware with a mobile app to deliver real‑time vehicle tracking, mileage reports, driver behavior analytics, and integration with expense systems. Serving over 15,000 companies and 100,000+ users, Automile simplifies fleet management for businesses of all sizes, offering plug‑and‑play devices, web and mobile dashboards, and robust API access for custom integrations.
 image: https://www.datocms-assets.com/157698/1745410434-automile-meta.png?auto=format&fit=max&w=1200
@@ -528,14 +558,14 @@ modified: '2026-09-26'
 name: Automileab
 nav: Providers
 network: true
-overview: 'Automileab publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client API, Client API Authorizations API, Client Contracts API, and 75 more. Tagged areas include Fleet Management, GPS Tracking, Mileage Logging, and Software-as-a-Service.
+overview: 'Automileab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Client API, Client API Authorizations API, Client Contracts API, and 75 more. Tagged areas include Fleet Management, GPS Tracking, Mileage Logging, and Software-as-a-Service.
 
 
   The Automileab catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Automileab''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 12 more developer resources.'
-random_paper: 3
+  Automileab''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 16 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -555,24 +585,41 @@ scopes:
   slug: automileab-scopes
   summary_line: 2 scopes · implicit
 score:
-  band: thin
-  composite: 32.7
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 33.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.19
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.3
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 43.6
-    developer_ergonomics: 26.2
+    contract_quality: 47.5
+    developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 37.3
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -587,9 +634,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

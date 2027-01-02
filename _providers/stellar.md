@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 2
@@ -71,6 +81,7 @@ apis:
   slug: stellar-api-keys-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Assets are representations of value issued on the Stellar network. An asset consists of a type, code, and issuer.
   name: Stellar Assets API
   slug: stellar-assets-api
@@ -91,6 +102,7 @@ apis:
   slug: stellar-bridge-integration-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 0
   description: A Claimable Balance represents the transfer of ownership of some amount of an asset. Claimable balances provide a mechanism for setting up a payment which can be claimed in the future. This allows you
   name: Stellar Claimable Balances API
   slug: stellar-claimable-balances-api
@@ -106,6 +118,7 @@ apis:
   slug: stellar-disbursements-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Effects represent specific changes that occur in the ledger as a result of successful operations, but are not necessarily directly reflected in the ledger or history, as transactions and operations ar
   name: Stellar Effects API
   slug: stellar-effects-api
@@ -121,26 +134,31 @@ apis:
   slug: stellar-exports-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Fee stats are used to predict what fee to set for a transaction before submitting it to the network.
   name: Stellar Fee Stats API
   slug: stellar-fee-stats-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Each ledger stores the state of the network at a point in time and contains all the changes - transactions, operations, effects, etc. - to that state.
   name: Stellar Ledgers API
   slug: stellar-ledgers-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Liquidity Pools provide a simple, non-interactive way to trade large amounts of capital and enable high volumes of trading.
   name: Stellar Liquidity Pools API
   slug: stellar-liquidity-pools-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Offers are statements about how much of an asset an account wants to buy or sell.
   name: Stellar Offers API
   slug: stellar-offers-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Operations are objects that represent a desired change to the ledger: payments, offers to exchange currency, changes made to account options, etc. Operations are submitted to the Stellar network group'
   name: Stellar Operations API
   slug: stellar-operations-api
@@ -161,6 +179,7 @@ apis:
   slug: stellar-paths-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints related to payments. An SDP payment is an individual payment from an organization to a receiver. Each payment is part of a disbursement and occurs on the Stellar network. Granular payment st
   name: Stellar Payments API
   slug: stellar-payments-api
@@ -196,6 +215,7 @@ apis:
   slug: stellar-trade-aggregations-api
 - baseURL: https://horizon.stellar.org
   baseurl_source: declared
+  conformant_ops: 0
   description: When an offer is fully or partially fulfilled, a trade happens. Trades can also be caused by successful path payments, because path payments involve fulfilling offers. A trade occurs between two parti
   name: Stellar Trades API
   slug: stellar-trades-api
@@ -334,7 +354,7 @@ common:
   url: https://www.stellar.org/
 - group: other
   href: https://artifacts.apis.io/stellar/capabilities/stellar-capability-edges.yml
-  title: ''
+  title: Stellar Business Capability Map
   type: CapabilityMap
   url: capabilities/stellar-capability-edges.yml
 - group: operate
@@ -350,7 +370,7 @@ common:
   type: ContributionGuide
   url: https://github.com/stellar/go/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stellar/go/blob/master/LICENSE
 - group: agent
@@ -422,6 +442,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/stellar-vocabulary.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stellar/stellar-dev-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/stellar/stellar-core
 created: '2026-06-14'
 description: Stellar is an open-source, decentralized blockchain network designed for fast, low-cost cross-border payments and asset issuance. The Stellar Development Foundation (SDF) maintains the core protocol and the Horizon REST API, which provides HTTP access to ledger data including accounts, transactions, operations, effects, offers, trades, claimable balances, and liquidity pools. Horizon is the primary data gateway for the Stellar network, re-serving ledger data in a developer-friendly format. The network supports native XLM transfers, custom asset issuance, a built-in decentralized exchange (DEX), Soroban smart contracts, and anchor integrations for fiat on/off-ramps. Authentication is not required for read queries; transaction submission requires signing with a Stellar keypair.
 examples:
@@ -967,18 +995,18 @@ modified: '2026-06-14'
 name: Stellar
 nav: Providers
 network: true
-overview: 'Stellar publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Admin API, API Keys API, and 30 more. Tagged areas include Blockchain, Cryptocurrency, Decentralized Exchange, Ledger, and Payments.
+overview: 'Stellar publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Accounts API, Admin API, API Keys API, and 30 more. Tagged areas include Blockchain, Cryptocurrency, Decentralized Exchange, Ledger, and Payments.
 
 
   The Stellar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Stellar''s developer surface includes authentication, documentation, engineering blog, and 22 more developer resources.'
+  Stellar''s developer surface includes authentication, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: Stellar Plans Pricing
   plan_count: 3
   slug: stellar-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Stellar Rate Limits
@@ -997,26 +1025,48 @@ rules:
   slug: stellar-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: base
+      contribution: 1.57
+      facet: open_source
+      score: 55.4
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 39.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.35
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 55.8
-    developer_ergonomics: 42.9
+    contract_quality: 63.0
+    developer_ergonomics: 48.1
     discoverability: 71.4
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
-    score: 40.0
-  previous_composite: 41.4
+    score: 55.4
+  previous_composite: 42.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1029,9 +1079,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

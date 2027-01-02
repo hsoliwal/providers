@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -86,6 +96,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Motiva-AI
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloudmarketplace.oracle.com/marketplace/en_US/listing/28113790
 - group: auth
   title: ''
   type: Compliance
@@ -130,6 +144,36 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/motiva-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/motiva/terms/motiva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motiva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motiva/privacy/motiva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motiva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motiva/compliance/motiva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/motiva-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/motiva/eligibility/motiva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motiva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motiva/ai-preferences/motiva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motiva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/motiva/data-license/motiva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motiva-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Motiva ships only as an installed Oracle Eloqua connector plus a customer web app — its one API-shaped host, api.motiva.ai, returns HTTP 403 {"message":"Forbidden"} on every anonymous path including all of /.well-known/, and the complete public Help Center index at help.plugin.motiva.ai/llms.txt (HTTP 200) documents connector setup with no API reference, no endpoint, no key issuance and no spec anywhere.
@@ -155,35 +199,46 @@ network: true
 overview: 'Motiva is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Email Marketing, Marketing Automation, and Artificial Intelligence.
 
 
-  Motiva''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, and 14 more developer resources.'
+  Motiva''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
 - name: Motiva Plans Pricing
   plan_count: 1
   slug: motiva-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Motiva Rate Limits
   slug: motiva-rate-limits
 score:
   band: emerging
-  composite: 22.7
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.72
+      facet: regulatory
+      mean: 17.9
+      score: 6.4
+      weight: 0.15
+    base: 24.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.2
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 22.7
+    operational_transparency: 14.3
+  previous_composite: 22.9
   provenance:
     conformance: first-party
   regulatory:
@@ -197,9 +252,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +265,7 @@ security:
 - kind: domain-security
   name: Motiva Domain Security
   slug: motiva-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Motiva Trust Center
   slug: motiva-trust-center

@@ -16,32 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -55,81 +66,290 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Pipedream — 4 operation(s) for accounts.
   name: Pipedream Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List connected accounts in a project
+    question: Which external accounts are connected to my Pipedream project?
+  - id: createAccount
+    intent: Connect an external account to a project
+    question: How do I connect a new Google account to my Pipedream project?
+  - id: retrieveAccount
+    intent: Get a connected account
+    question: What are the details of one connected account?
+  - id: deleteAccount
+    intent: Disconnect an account
+    question: How do I disconnect an account from my project?
+  - id: deleteAccountByApp
+    intent: Disconnect all accounts for an app
+    question: Can I disconnect every account a user connected for one app?
+  - id: deleteUserExternalUser
+    intent: Remove an external user and their accounts
+    question: How do I remove a user and all their connected accounts?
+  phrasing_ops: 6
   slug: pipedream-accounts-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Actions API from Pipedream — 5 operation(s) for actions.
   name: Pipedream Actions API
+  phrasing_intents:
+  - id: listActions
+    intent: List Connect actions in a project
+    question: Which actions are available to build workflows with in my Pipedream project?
+  - id: retrieveAction
+    intent: Get an action's configuration
+    question: What configuration does a specific action in my project expect?
+  - id: configureActionProp
+    intent: Fetch remote options for an action prop
+    question: How do I get the dynamic options for an action's property before configuring it?
+  - id: reloadActionProps
+    intent: Reload an action's prop definitions
+    question: How do I refresh an action's prop definitions after changing its configuration?
+  - id: runAction
+    intent: Run an action with configuration
+    question: How do I execute an action in a workflow with my own settings?
+  phrasing_ops: 5
   slug: pipedream-actions-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The App Categories API from Pipedream — 2 operation(s) for app categories.
   name: Pipedream App Categories API
+  phrasing_intents:
+  - id: listAppCategories
+    intent: List categories for integrated apps
+    question: What categories are available for the apps I can connect to?
+  - id: retrieveAppCategory
+    intent: Get one app category
+    question: What are the details of a specific app category?
+  phrasing_ops: 2
   slug: pipedream-app-categories-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Apps API from Pipedream — 6 operation(s) for apps.
   name: Pipedream Apps API
+  phrasing_intents:
+  - id: listAppCategoriesBase
+    intent: List integrated app categories
+    question: What categories are available for integrated apps?
+  - id: retrieveAppCategoryBase
+    intent: Get an app category
+    question: What are the details of a specific app category?
+  - id: listAppsBase
+    intent: List integrated apps
+    question: Which integrated apps are available to add to workflows?
+  - id: listApps
+    intent: List Connect apps
+    question: What apps can I connect to in Connect?
+  - id: retrieveAppBase
+    intent: Get an integrated app
+    question: What does a specific integrated app offer?
+  - id: retrieveApp
+    intent: Get a Connect app
+    question: What components does a Connect app have?
+  phrasing_ops: 6
   slug: pipedream-apps-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Components API from Pipedream — 4 operation(s) for components.
   name: Pipedream Components API
+  phrasing_intents:
+  - id: listComponents
+    intent: List available Connect components
+    question: Which apps and components are available in my Pipedream project?
+  - id: retrieveComponent
+    intent: Get a Connect component's configuration
+    question: What configuration does a specific component key need?
+  - id: configureComponentProp
+    intent: Fetch remote options for a component prop
+    question: How do I get the dynamic options for a component's input field?
+  - id: reloadComponentProps
+    intent: Reload a component's prop definitions
+    question: How do I refresh a component's prop definitions after changing its settings?
+  phrasing_ops: 4
   slug: pipedream-components-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Deployed Triggers API from Pipedream — 7 operation(s) for deployed triggers.
   name: Pipedream Deployed Triggers API
+  phrasing_intents:
+  - id: listDeployedTriggers
+    intent: List deployed triggers for an external user
+    question: Which deployed triggers have I deployed for a given external user?
+  - id: retrieveDeployedTrigger
+    intent: Get a deployed trigger
+    question: How do I see the configuration of one deployed trigger?
+  - id: updateDeployedTrigger
+    intent: Activate, rename or reconfigure a deployed trigger
+    question: Can I turn a deployed trigger on or off?
+  - id: deleteDeployedTrigger
+    intent: Delete a deployed trigger
+    question: How do I stop receiving events from a deployed trigger by deleting it?
+  - id: listDeployedTriggerEvents
+    intent: List recent events from a deployed trigger
+    question: What events has a deployed trigger emitted recently?
+  - id: listDeployedTriggerWorkflows
+    intent: List workflows connected to a deployed trigger
+    question: Which workflows receive events from a deployed trigger?
+  - id: updateDeployedTriggerWorkflows
+    intent: Connect or disconnect workflows from a deployed trigger
+    question: How do I connect workflows to a deployed trigger so they receive events?
+  - id: listDeployedTriggerWebhooks
+    intent: List webhook URLs for a deployed trigger
+    question: What webhook URLs are configured to receive events from a deployed trigger?
+  phrasing_ops: 11
   slug: pipedream-deployed-triggers-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The File Stash API from Pipedream — 1 operation(s) for file stash.
   name: Pipedream File Stash API
+  phrasing_intents:
+  - id: downloadFileStashFile
+    intent: Download a file from File Stash
+    question: How do I download a file I stored in File Stash?
+  phrasing_ops: 1
   slug: pipedream-file-stash-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The MCP API from Pipedream — 1 operation(s) for mcp.
   name: Pipedream MCP API
+  phrasing_intents:
+  - id: invokeMcp
+    intent: Call an MCP tool or method
+    question: How do I call a tool through the MCP server?
+  phrasing_ops: 1
   slug: pipedream-mcp-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Projects API from Pipedream — 4 operation(s) for projects.
   name: Pipedream Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List Connect projects
+    question: Which Connect projects are available to my workspace?
+  - id: createProject
+    intent: Create a Connect project
+    question: How do I create a new Connect project for my workspace?
+  - id: retrieveProject
+    intent: Get a Connect project
+    question: What are the details of one Connect project?
+  - id: deleteProject
+    intent: Delete a Connect project
+    question: How do I delete a Connect project I no longer need?
+  - id: updateProject
+    intent: Update a Connect project
+    question: Can I rename a Connect project or change its app name?
+  - id: updateProjectLogo
+    intent: Upload a logo for a Connect project
+    question: How do I upload a logo for my Connect project?
+  - id: retrieveProjectInfo
+    intent: Get a Connect project's config and environment
+    question: What configuration and environment details does a Connect project have?
+  phrasing_ops: 7
   slug: pipedream-projects-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Proxy API from Pipedream — 1 operation(s) for proxy.
   name: Pipedream Proxy API
+  phrasing_intents:
+  - id: retrieveProxy
+    intent: Proxy a GET request to an external API
+    question: How do I fetch a record from an external API through my Pipedream Connect account?
+  - id: postProxy
+    intent: Proxy a POST request to an external API
+    question: How do I create a record on an external API through my Connect account?
+  - id: putProxy
+    intent: Proxy a PUT request to an external API
+    question: Can I update a record on an external API through my Connect account?
+  - id: deleteProxy
+    intent: Delete an entry via a proxy
+    question: Can I delete an entry on an external site through a proxy?
+  - id: patchProxy
+    intent: Update an entry via a proxy
+    question: Can I patch an entry on an external site through a proxy?
+  phrasing_ops: 5
   slug: pipedream-proxy-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Tokens API from Pipedream — 2 operation(s) for tokens.
   name: Pipedream Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Create a Connect token for client-side auth
+    question: How do I issue a Connect token for a user on my web app?
+  - id: validateToken
+    intent: Validate a Connect token
+    question: Is a Connect token still valid?
+  phrasing_ops: 2
   slug: pipedream-tokens-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Triggers API from Pipedream — 5 operation(s) for triggers.
   name: Pipedream Triggers API
+  phrasing_intents:
+  - id: listTriggers
+    intent: List triggers in a project
+    question: Which triggers are available in my Pipedream project?
+  - id: retrieveTrigger
+    intent: Get a trigger's configuration
+    question: How do I see the configuration of one trigger in my project?
+  - id: configureTriggerProp
+    intent: Get options for a trigger prop
+    question: What values can I set for a trigger's property?
+  - id: reloadTriggerProps
+    intent: Reload a trigger's prop definitions
+    question: How do I refresh the prop definitions of a trigger?
+  - id: deployTrigger
+    intent: Deploy a trigger to emit events
+    question: How do I start a trigger listening for events?
+  phrasing_ops: 5
   slug: pipedream-triggers-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Usage API from Pipedream — 1 operation(s) for usage.
   name: Pipedream Usage API
+  phrasing_intents:
+  - id: listUsages
+    intent: List Connect usage for a time window
+    question: How many Connect calls did my account make between two timestamps?
+  phrasing_ops: 1
   slug: pipedream-usage-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Users API from Pipedream — 1 operation(s) for users.
   name: Pipedream Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List external users in a project
+    question: Who are the external users connected to my Pipedream project?
+  phrasing_ops: 1
   slug: pipedream-users-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The Webhooks API from Pipedream — 2 operation(s) for webhooks.
   name: Pipedream Webhooks API
+  phrasing_intents:
+  - id: retrieveProjectEnvironmentWebhook
+    intent: Get a project environment's webhook URL
+    question: What URL is my project environment's webhook set to?
+  - id: updateProjectEnvironmentWebhook
+    intent: Set a project environment's webhook URL
+    question: How do I point a project environment's webhook at my own server?
+  - id: deleteProjectEnvironmentWebhook
+    intent: Remove a project environment's webhook
+    question: How do I stop a project environment from sending webhooks?
+  - id: regenerateProjectEnvironmentWebhookSigningKey
+    intent: Regenerate a project webhook signing key
+    question: How do I rotate the signing key on a project webhook?
+  phrasing_ops: 4
   slug: pipedream-webhooks-api
 - baseURL: https://api.pipedream.com/v1
   baseurl_source: declared
   description: The OAuth API from Pipedream — 1 operation(s) for oauth.
   name: Pipedream O Auth API
+  phrasing_intents:
+  - id: createOauthToken
+    intent: Exchange credentials for an OAuth access token
+    question: How do I get an access token for the Pipedream API?
+  phrasing_ops: 1
   slug: pipedream-oauth-api
 arazzos:
 - description: List a user's accounts for an app, inspect one, and remove all accounts for that app.
@@ -186,7 +406,7 @@ arazzos:
 - description: List a user's accounts and deployed triggers, then delete the user and all their resources.
   name: Pipedream Offboard an External User
   slug: pipedream-user-offboarding-workflow
-artifact_total: 250
+artifact_total: 254
 collections:
 - collection_type: postman
   name: Pipedream MCP Server Accounts API
@@ -291,9 +511,97 @@ collections:
   name: Pipedream API
   slug: open-pipedream
 common:
+- group: design
+  href: https://artifacts.apis.io/pipedream/rules/pipedream-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedream-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/rules/pipedream-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedream-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/json-ld/pipedream-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pipedream-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/pipedream/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/data-model/pipedream-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pipedream-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/pipedream/changelog/pipedream-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/pipedream-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/errors/pipedream-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pipedream-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/conformance/pipedream-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pipedream-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/overlays/pipedream-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pipedream-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pipedream/llms/pipedream-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pipedream-llms.txt
+- group: other
+  href: https://artifacts.apis.io/pipedream/a2a/pipedream-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/pipedream-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/pipedream/well-known/pipedream-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pipedream-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/hosts/pipedream-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pipedream-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pipedream/integrations/pipedream-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pipedream-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/vendors/pipedream-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pipedream-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pipedream/packages/pipedream-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pipedream-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://pipedream.com/apps/trust
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pipedream.com/docs/connect/api-reference/introduction
 - group: other
   href: https://artifacts.apis.io/pipedream/capabilities/pipedream-capability-edges.yml
-  title: ''
+  title: Pipedream Business Capability Map
   type: CapabilityMap
   url: capabilities/pipedream-capability-edges.yml
 - group: other
@@ -331,240 +639,245 @@ common:
   url: scopes/pipedream-scopes.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-account-audit-cleanup-workflow.yml
-  title: ''
+  title: Pipedream Audit and Clean Up Accounts by App
   type: Arazzo
   url: arazzo/pipedream-account-audit-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-app-discovery-workflow.yml
-  title: ''
+  title: Pipedream App Discovery
   type: Arazzo
   url: arazzo/pipedream-app-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-configure-component-prop-workflow.yml
-  title: ''
+  title: Pipedream Configure a Component Prop
   type: Arazzo
   url: arazzo/pipedream-configure-component-prop-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-connect-account-onboarding-workflow.yml
-  title: ''
+  title: Pipedream Connect Account Onboarding
   type: Arazzo
   url: arazzo/pipedream-connect-account-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-deploy-trigger-workflow.yml
-  title: ''
+  title: Pipedream Deploy a Trigger
   type: Arazzo
   url: arazzo/pipedream-deploy-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-pause-deployed-trigger-workflow.yml
-  title: ''
+  title: Pipedream Pause a Deployed Trigger
   type: Arazzo
   url: arazzo/pipedream-pause-deployed-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-project-environment-webhook-workflow.yml
-  title: ''
+  title: Pipedream Configure Project Environment Webhook
   type: Arazzo
   url: arazzo/pipedream-project-environment-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-provision-project-workflow.yml
-  title: ''
+  title: Pipedream Provision a Connect Project
   type: Arazzo
   url: arazzo/pipedream-provision-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-reload-component-props-workflow.yml
-  title: ''
+  title: Pipedream Reload Dynamic Component Props
   type: Arazzo
   url: arazzo/pipedream-reload-component-props-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-rotate-trigger-webhook-key-workflow.yml
-  title: ''
+  title: Pipedream Rotate a Trigger Webhook Signing Key
   type: Arazzo
   url: arazzo/pipedream-rotate-trigger-webhook-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-run-action-for-app-workflow.yml
-  title: ''
+  title: Pipedream Discover and Run an Action
   type: Arazzo
   url: arazzo/pipedream-run-action-for-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-set-trigger-webhooks-workflow.yml
-  title: ''
+  title: Pipedream Route Trigger Events to Webhooks
   type: Arazzo
   url: arazzo/pipedream-set-trigger-webhooks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-set-trigger-workflows-workflow.yml
-  title: ''
+  title: Pipedream Route Trigger Events to Workflows
   type: Arazzo
   url: arazzo/pipedream-set-trigger-workflows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-token-validation-workflow.yml
-  title: ''
+  title: Pipedream Connect Token Mint and Validate
   type: Arazzo
   url: arazzo/pipedream-token-validation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-trigger-events-poll-workflow.yml
-  title: ''
+  title: Pipedream Inspect Deployed Trigger Events
   type: Arazzo
   url: arazzo/pipedream-trigger-events-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-update-project-settings-workflow.yml
-  title: ''
+  title: Pipedream Update Connect Project Settings
   type: Arazzo
   url: arazzo/pipedream-update-project-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-usage-and-users-report-workflow.yml
-  title: ''
+  title: Pipedream Connect Usage and Users Report
   type: Arazzo
   url: arazzo/pipedream-usage-and-users-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-user-offboarding-workflow.yml
-  title: ''
+  title: Pipedream Offboard an External User
   type: Arazzo
   url: arazzo/pipedream-user-offboarding-workflow.yml
 - group: start
-  title: ''
+  title: Pipedream Platform
   type: Portal
   url: https://pipedream.com/
 - group: docs
-  title: ''
+  title: Pipedream Documentation
   type: Documentation
   url: https://pipedream.com/docs
 - group: start
-  title: ''
+  title: Workflow Development Quickstart
   type: GettingStarted
   url: https://pipedream.com/docs/quickstart/
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://pipedream.com/docs/rest-api/auth
 - group: docs
-  title: ''
+  title: Pipedream OpenAPI Spec (upstream)
   type: OpenAPI
   url: https://pipedream.com/docs/pipedream_openapi_swagger.json
 - group: company
-  title: ''
+  title: Pipedream Blog
   type: Blog
   url: https://pipedream.com/blog/
 - group: operate
-  title: ''
+  title: Product Changelog
   type: ChangeLog
   url: https://pipedream.com/docs/changelog
 - group: operate
-  title: ''
+  title: Pipedream Status
   type: StatusPage
   url: https://status.pipedream.com/
 - group: operate
-  title: ''
+  title: Pipedream Status Atom Feed
   type: StatusFeed
   url: https://status.pipedream.com/history.atom
 - group: operate
-  title: ''
+  title: Pipedream Support
   type: Support
   url: https://pipedream.com/support
 - group: operate
-  title: ''
+  title: Pipedream Community Forum
   type: Forums
   url: https://pipedream.com/community/
 - group: commercial
-  title: ''
+  title: Pipedream Pricing
   type: Pricing
   url: https://pipedream.com/pricing/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://pipedream.com/auth/signup
 - group: start
-  title: ''
+  title: Log In
   type: Login
   url: https://pipedream.com/auth/login
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://pipedream.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Statement
   type: PrivacyPolicy
   url: https://pipedream.com/privacy
 - group: auth
-  title: ''
+  title: Privacy and Security
   type: Security
   url: https://pipedream.com/docs/privacy-and-security
 - group: company
-  title: ''
+  title: Pipedream on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/pipedreamhq
 - group: build
-  title: ''
+  title: Pipedream GitHub Org
   type: GitHubOrg
   url: https://github.com/PipedreamHQ
 - group: other
-  title: ''
+  title: Pipedream Components Monorepo (11,400+ stars)
   type: SourceRepo
   url: https://github.com/PipedreamHQ/pipedream
 - group: build
-  title: ''
+  title: '@pipedream/sdk (TypeScript)'
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-typescript
 - group: build
-  title: ''
+  title: pipedream (Python)
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-python
 - group: build
-  title: ''
+  title: pipedream-java
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-java
 - group: build
-  title: ''
+  title: pipedream-go (community)
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-go
 - group: build
-  title: ''
+  title: Pipedream CLI (Homebrew)
   type: CLI
   url: https://github.com/PipedreamHQ/homebrew-pd-cli
 - group: build
-  title: ''
+  title: Connect Examples
   type: SamplesRepo
   url: https://github.com/PipedreamHQ/pipedream-connect-examples
 - group: build
-  title: ''
+  title: MCP Chat (184+ stars)
   type: SamplesRepo
   url: https://github.com/PipedreamHQ/mcp-chat
 - group: commercial
   href: https://artifacts.apis.io/pipedream/plans/pipedream-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/pipedream-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/pipedream/rate-limits/pipedream-rate-limits.yml
-  title: ''
+  title: API Commons Rate Limits
   type: RateLimits
   url: rate-limits/pipedream-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/pipedream/finops/pipedream-finops.yml
-  title: ''
+  title: FOCUS-aligned FinOps profile
   type: FinOps
   url: finops/pipedream-finops.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/json-ld/pipedream-context.jsonld
-  title: ''
+  title: Pipedream JSON-LD context
   type: JSONLDContext
   url: json-ld/pipedream-context.jsonld
 - group: design
   href: https://artifacts.apis.io/pipedream/vocabulary/pipedream-vocabulary.yml
-  title: ''
+  title: Pipedream Vocabulary
   type: Vocabulary
   url: vocabulary/pipedream-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/rules/pipedream-rules.yml
-  title: ''
+  title: Pipedream Spectral ruleset
   type: SpectralRules
   url: rules/pipedream-rules.yml
 - group: other
-  title: ''
+  title: Pipedream to be acquired by Workday (2025-11-19)
   type: AcquisitionAnnouncement
   url: https://pipedream.com/blog/pipedream-to-be-acquired-by-workday/
 - group: agent
   title: ''
   type: LlmsText
   url: https://pipedream.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/pipedream/privacy/pipedream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pipedream-privacy-policy.yml
 created: '2026-03-03'
 description: 'Pipedream is a developer-centric integration platform providing three product lines: Workflows (code-level event-driven automation in Node.js/Python/Go/Bash), Connect (an embedded integration toolkit for adding customer-facing integrations and AI agents to applications, with managed OAuth for 3,000+ APIs), and a hosted MCP server exposing 10,000+ tools over JSON-RPC for AI agents. Pipedream announced an acquisition agreement with Workday on 2025-11-19.'
 examples:
@@ -1065,13 +1378,13 @@ modified: '2026-05-22'
 name: Pipedream
 nav: Providers
 network: true
-overview: 'Pipedream publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, App Categories API, and 13 more. Tagged areas include Pipedream, Pro-Code-API-Composition, Workflows, Connect, and MCP.
+overview: 'Pipedream publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Actions API, App Categories API, and 13 more. Tagged areas include Pipedream, Pro-Code-API-Composition, Workflows, Connect, and MCP.
 
 
   The Pipedream catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pipedream''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 54 more developer resources.'
+  Pipedream''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 73 more developer resources.'
 plans:
 - name: Pipedream Plans Pricing
   plan_count: 5
@@ -1079,7 +1392,7 @@ plans:
 - name: Pipedream Price Estimates
   plan_count: 0
   slug: pipedream-price-estimates
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: Pipedream Rate Limits
@@ -1115,39 +1428,59 @@ scopes:
   summary_line: 16 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 67.3
+  composite: 71.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.93
+      facet: regulatory
+      mean: 12.1
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.53
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.5
+  delta: -0.7
   facets:
-    access_clarity: 77.6
-    contract_governance: 27.3
-    contract_quality: 67.2
-    developer_ergonomics: 75.0
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 84.3
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 58.8
+    operational_transparency: 50.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 6.3
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 31.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1160,7 +1493,17 @@ security:
 - kind: domain-security
   name: Pipedream Domain Security
   slug: pipedream-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: pipedream-create-retrieve-delete-account
+  slug: pipedream-create-retrieve-delete-account
+- name: pipedream-deploy-trigger
+  slug: pipedream-deploy-trigger
+- name: pipedream-manage-project-environment-webhook
+  slug: pipedream-manage-project-environment-webhook
+- name: pipedream-run-action
+  slug: pipedream-run-action
 slug: pipedream
 tags:
 - Pipedream
@@ -1173,5 +1516,7 @@ tags:
 - AI Agents
 - Workflow Automation
 - Integration
+- Health
+- Public APIs
 website: https://www.pipedream.com/
 ---

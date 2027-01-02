@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,7 +63,7 @@ common:
   type: ContributionGuide
   url: https://github.com/generalaction/emdash/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/generalaction/emdash/blob/main/LICENSE
 - group: company
@@ -124,7 +134,7 @@ common:
   url: packages/emdash-packages.yml
 - group: operate
   href: https://artifacts.apis.io/emdash/changelog/emdash-changelog.yml
-  title: ''
+  title: Emdash changelog (structured)
   type: ChangeLog
   url: changelog/emdash-changelog.yml
 - group: agent
@@ -137,6 +147,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/emdash-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/emdash/terms/emdash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emdash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emdash/privacy/emdash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emdash-privacy-policy.yml
 created: '2026-07-17'
 description: Emdash (YC W26) is a free, open-source agentic development environment (ADE) built by General Action, Inc. in San Francisco. It lets engineering teams run multiple AI coding agents such as Claude Code and Codex in parallel, each isolated in its own git worktree so their work never collides, then compare, review diffs, and open pull requests from one desktop app. Emdash supports 25+ coding agent providers without vendor lock-in, schedules recurring agent work (bug sweeps, release prep, reviews), previews apps in a built-in browser, runs agents on remote machines over SSH, and manages a shared library of reusable prompts, skills, and MCP servers. It is a local-first desktop application (macOS, Windows, Linux) distributed as signed binaries and a Homebrew cask rather than a hosted web API; there is no public REST API surface. Not related to the em dash punctuation mark.
 image: https://emdash.ai/opengraph-image.png
@@ -148,38 +168,55 @@ network: true
 overview: 'Emdash is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Coding Agents, Agentic Development Environment, and Open Source.
 
 
-  Emdash''s developer surface includes documentation, getting-started guide, engineering blog, changelog, support, signup flow, and 17 more developer resources.'
-random_paper: 2
+  Emdash''s developer surface includes documentation, getting-started guide, engineering blog, changelog, support, signup flow, and 19 more developer resources.'
+random_paper: 26
 score:
   band: emerging
-  composite: 25.6
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    - against: base
+      contribution: 2.67
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 23.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.16
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 55.4
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 25.6
+  previous_composite: 24.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -190,7 +227,7 @@ security:
 - kind: domain-security
   name: Emdash Domain Security
   slug: emdash-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: emdash
 tags:
 - Company

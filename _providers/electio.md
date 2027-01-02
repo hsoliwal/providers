@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +71,11 @@ common:
   title: ''
   type: Support
   url: https://www.electiotechnologies.com/contact
+- group: other
+  href: https://artifacts.apis.io/electio/privacy/electio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/electio-privacy-policy.yml
 created: '2026-07-17'
 description: 'Electio (Electio Technologies) is a San Francisco-based, General Catalyst-backed software company building modern control-system software for energy production and transportation infrastructure. The company modernizes the legacy industrial control layers behind power generation, oil and gas, and transportation networks with next-generation software for monitoring, automation, and operational reliability. Electio is an early-stage, largely stealth company: it publishes a company website, a careers page, a contact page, and a privacy policy, but has not released a public developer platform, API, SDK, or documentation as of this profile. This entry was surfaced as a General Catalyst portfolio company and enriched as an identity-only lead.'
 image: https://static1.squarespace.com/static/6633e967115d3c7d7be7a2fb/t/6656362d506195583d7c9ee1/1716925997776/AoE_Electio_v2.png?format=1500w
@@ -72,24 +87,35 @@ network: true
 overview: 'Electio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Infrastructure, Control Systems, and Industrial Software.
 
 
-  Electio''s developer surface includes engineering blog, support, and 3 more developer resources.'
+  Electio''s developer surface includes engineering blog, support, and 4 more developer resources.'
 random_paper: 21
 score:
   band: minimal
-  composite: 4.1
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.84
+      facet: regulatory
+      mean: 13.2
+      score: 0.9
+      weight: 0.15
+    base: 6.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.3
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -99,15 +125,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 4.1
+  previous_composite: 4.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +145,7 @@ security:
 - kind: domain-security
   name: Electio Domain Security
   slug: electio-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: electio
 tags:
 - Company

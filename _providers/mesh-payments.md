@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: RESTful API for the Mesh spend management platform. Documented capabilities include connectivity verification, virtual card lifecycle management (issuance, suspension, cancellation), merchant and cate
@@ -125,6 +135,10 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/mesh-payments-changelog.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://meshpayments.com/partners-and-integrations/
 - group: agent
   href: https://artifacts.apis.io/mesh-payments/well-known/mesh-payments-well-known.yml
   title: ''
@@ -193,6 +207,26 @@ common:
   title: ''
   type: Packages
   url: packages/mesh-payments-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/mesh-payments/terms/mesh-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mesh-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-payments/privacy/mesh-payments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mesh-payments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-payments/compliance/mesh-payments-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mesh-payments-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-payments/eligibility/mesh-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mesh-payments-eligibility.yml
 created: '2026-08-04'
 description: Mesh Payments is a global travel and expense (T&E) and spend management platform for finance teams, combining corporate virtual and physical card issuing, expense management, accounts payable, procurement (ProcurePay), travel booking and accounting automation in a single system. Mesh exposes a RESTful API on api.meshpayments.com for virtual card lifecycle management, merchant and category controls, metadata tagging, authorization and settlement retrieval and real-time balance queries, authenticated with either HMAC-SHA256 request signing or OAuth 2.0 client credentials. It also publishes an OAuth-protected Model Context Protocol (MCP) server at api.meshpayments.com/mcp and a configurable webhooks surface, plus ERP, HRIS and TMC integrations.
 finops:
@@ -219,12 +253,12 @@ overview: 'Mesh Payments is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Mesh Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mesh Payments'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, authentication, and 24 more developer resources.'
+  Mesh Payments'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, authentication, and 29 more developer resources.'
 plans:
 - name: Mesh Payments Plans Pricing
   plan_count: 0
   slug: mesh-payments-plans-pricing
-random_paper: 11
+random_paper: 35
 scopes:
 - name: Mesh Payments Scopes
   scope_count: 1
@@ -232,23 +266,34 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 47.3
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.24
+      facet: regulatory
+      mean: 19.5
+      score: 47.8
+      weight: 0.15
+    base: 43.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 47.3
+    operational_transparency: 35.7
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -263,9 +308,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -280,7 +325,7 @@ security:
 - kind: domain-security
   name: Mesh Payments Domain Security
   slug: mesh-payments-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Mesh Payments Vulnerability Disclosure
   slug: mesh-payments-vulnerability-disclosure

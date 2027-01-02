@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -111,6 +121,11 @@ common:
   title: ''
   type: Website
   url: https://www.ingredion.com
+- group: other
+  href: https://artifacts.apis.io/ingredion/privacy/ingredion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ingredion-privacy-policy.yml
 coverage:
   checked: '2026-09-13'
   detail: Ingredion sells food ingredients, not software — its 2,898-URL corporate sitemap contains no developer, API or integration page at all, and the only customer-facing system, the MyIngredion portal, is a login-only Salesforce Experience Cloud site whose one anonymously readable document is a stock OpenID Connect discovery file.
@@ -138,7 +153,7 @@ network: true
 overview: 'Ingredion is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Food and Beverage, Ingredients, Food Manufacturing, and Agriculture.
 
 
-  Ingredion''s developer surface includes authentication, engineering blog, support, and 12 more developer resources.'
+  Ingredion''s developer surface includes authentication, engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Ingredion Plans Pricing
   plan_count: 0
@@ -159,7 +174,7 @@ press:
 - date: ''
   title: Amyris And Ingredion Partner To Manufacture And Market ...
   url: https://www.prnewswire.com/news-releases/amyris-and-ingredion-partner-to-manufacture-and-market-sugar-reduction-and-fermentation-based-food-ingredients-301282441.html
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Ingredion Rate Limits
@@ -171,22 +186,33 @@ scopes:
   summary_line: 36 scopes · authorization_code
 score:
   band: emerging
-  composite: 19.0
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 16.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.43
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +220,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.0
+  previous_composite: 18.3
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

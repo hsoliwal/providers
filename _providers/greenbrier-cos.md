@@ -15,34 +15,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://tankcar.gbrx.com
@@ -57,6 +66,7 @@ apis:
   slug: greenbrier-cos-gauge-tables-api
 - baseURL: https://tankcar.gbrx.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The railcar reporting marks for which Greenbrier holds gauge tables.
   name: Greenbrier Companies Reporting Marks API
   slug: greenbrier-cos-reporting-marks-api
@@ -91,7 +101,7 @@ common:
   type: Overlay
   url: overlays/greenbrier-cos-site-content-api-overlay.yaml
 - group: company
-  title: ''
+  title: Greenbrier Website
   type: Website
   url: https://www.gbrx.com
 - group: company
@@ -103,11 +113,11 @@ common:
   type: Blog
   url: https://www.gbrx.com/feed/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.gbrx.com/contact-us/
 - group: commercial
-  title: ''
+  title: Legal & Terms of Use
   type: TermsOfService
   url: https://www.gbrx.com/legal/
 - group: commercial
@@ -115,7 +125,7 @@ common:
   type: PrivacyPolicy
   url: https://www.gbrx.com/privacy-policy/
 - group: auth
-  title: ''
+  title: Certifications
   type: Compliance
   url: https://www.gbrx.com/certifications/
 - group: design
@@ -163,6 +173,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/greenbrier-cos-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/greenbrier-cos/privacy/greenbrier-cos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greenbrier-cos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greenbrier-cos/compliance/greenbrier-cos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/greenbrier-cos-compliance.yml
 created: '2026-03-24'
 description: 'The Greenbrier Companies is a leading international supplier of equipment and services to global freight transportation markets, designing, building and marketing freight railcars in North America, Europe and South America from its headquarters in Lake Oswego, Oregon. Greenbrier also operates railcar leasing and fleet management, wheel services, maintenance and repair, marine barge manufacturing in Portland, and participates in the RailPulse railcar-telematics joint venture. Greenbrier publishes no developer program, no API portal and no SDKs, and sells no API product. It does, however, operate several real, anonymously callable HTTP surfaces on its own hosts: a bespoke JSON API serving certified tank-car gauge tables at tankcar.gbrx.com, and the WordPress and WooCommerce Store REST APIs behind www.gbrx.com, which expose the railcar product catalog, the aftermarket parts catalog, the press room and site search. Those are catalogued here for discovery; they are not a product
   Greenbrier markets.'
@@ -176,15 +196,15 @@ modified: '2026-09-12'
 name: Greenbrier Companies
 nav: Providers
 network: true
-overview: 'Greenbrier Companies publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, Gauge Tables API, Reporting Marks API, and 1 more. Tagged areas include Rail, Railcars, Freight, Transportation, and Manufacturing.
+overview: 'Greenbrier Companies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Export API, Gauge Tables API, Reporting Marks API, and 1 more. Tagged areas include Rail, Railcars, Freight, Transportation, and Manufacturing.
 
 
   The Greenbrier Companies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Greenbrier Companies'' developer surface includes engineering blog, support, and 19 more developer resources.'
+  Greenbrier Companies'' developer surface includes engineering blog, support, and 21 more developer resources.'
 plans:
-- name: Greenbrier Cos Plans Pricing
+- name: Greenbrier Companies Plans Pricing
   plan_count: 0
   slug: greenbrier-cos-plans-pricing
 press:
@@ -203,10 +223,10 @@ press:
 - date: ''
   title: Greenbrier Cos. (GBX,N) reports earnings for Qtr to Aug 31
   url: https://www.nytimes.com/1994/11/11/business/greenbrier-cos-gbxn-reports-earnings-for-qtr-to-aug-31.html
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 0
-  name: Greenbrier Cos Rate Limits
+  name: Greenbrier Companies Rate Limits
   slug: greenbrier-cos-rate-limits
 rules:
 - authorship: generated
@@ -223,27 +243,38 @@ rules:
   slug: greenbrier-cos-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 15.1
+      score: 25.6
+      weight: 0.15
+    base: 26.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.99
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 12.4
-    developer_ergonomics: 25.6
+    contract_quality: 15.4
+    developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 27.4
+  previous_composite: 27.7
   provenance:
     conformance: first-party
     contracts:
-      callable: 72.7
+      callable: 100.0
       derived: 11
       marker_coverage: 100.0
       total: 11
@@ -254,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -265,13 +296,13 @@ score:
 screenshot: https://apis.io/screenshots/greenbrier-cos/greenbrier-cos-2026-06-20T182356.png
 security:
 - kind: authentication
-  name: Greenbrier Cos Authentication
+  name: Greenbrier Companies Authentication
   slug: greenbrier-cos-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Greenbrier Cos Domain Security
+  name: Greenbrier Companies Domain Security
   slug: greenbrier-cos-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: greenbrier-aftermarket-parts-lookup

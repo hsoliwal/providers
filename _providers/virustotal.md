@@ -18,45 +18,52 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 11
-  name: Virustotal Agentic Access
+  name: VirusTotal Agentic Access
   operation_count: 206
   slug: virustotal-agentic-access
   summary_line: 206 operations · 56 acting · 11 human-in-the-loop
-api_count: 7
+api_count: 1
 apis:
 - description: Enterprise add-on (formerly Mandiant Advantage ASM). Discovers and monitors an organisation's external attack surface, scoring exposures and prioritising remediation.
   name: Google Threat Intelligence - Attack Surface Management (ASM)
   slug: google-threat-intelligence-attack-surface-management-asm
-- description: Enterprise add-on (formerly Mandiant Advantage DTM). Monitors the open, deep, and dark web for credential leaks, brand abuse, and adversary chatter referencing the customer.
-  name: Google Threat Intelligence - Digital Threat Monitoring (DTM)
-  slug: google-threat-intelligence-digital-threat-monitoring-dtm
 - baseURL: https://www.virustotal.com/api/v3
   baseurl_source: declared
   description: Access Control - Group Management
@@ -222,7 +229,42 @@ apis:
   description: YARA Hunting - Rules
   name: VirusTotal YARA Hunting - Rules API
   slug: virustotal-yara-hunting-rules-api
-artifact_total: 141
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The Alert Analysis API from VirusTotal, for alert analysis.
+  name: VirusTotal Alert Analysis API
+  slug: virustotal-alert-analysis-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The Alert Audit API from VirusTotal, for alert audit.
+  name: VirusTotal Alert Audit API
+  slug: virustotal-alert-audit-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The DTM Alerts API from VirusTotal, for dtm alerts.
+  name: VirusTotal DTM Alerts API
+  slug: virustotal-dtm-alerts-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The DTM Docs API from VirusTotal, for dtm docs.
+  name: VirusTotal DTM Docs API
+  slug: virustotal-dtm-docs-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The Email Settings API from VirusTotal, for email settings.
+  name: VirusTotal Email Settings API
+  slug: virustotal-email-settings-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The Monitors API from VirusTotal, for monitors.
+  name: VirusTotal Monitors API
+  slug: virustotal-monitors-api
+- baseURL: https://www.virustotal.com/api/v3/dtm
+  baseurl_source: declared
+  description: The Verified Domains API from VirusTotal, for verified domains.
+  name: VirusTotal Verified Domains API
+  slug: virustotal-verified-domains-api
+artifact_total: 160
 collections:
 - collection_type: open
   name: VirusTotal API v3 - Access Control Access Control - Group Management API
@@ -345,9 +387,87 @@ collections:
   name: VirusTotal API v3 - YARA Hunting (Livehunt, Retrohunt, IoC Stream)
   slug: open-virustotal-yara-hunting
 common:
+- group: agent
+  href: https://artifacts.apis.io/virustotal/mcp/virustotal-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/virustotal-mcp.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.virustotal.com/reference
+- group: design
+  href: https://artifacts.apis.io/virustotal/rules/virustotal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/virustotal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/virustotal/rules/virustotal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/virustotal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/virustotal/json-ld/virustotal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/virustotal-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/virustotal/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/virustotal/data-model/virustotal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/virustotal-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/virustotal/errors/virustotal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/virustotal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/virustotal/conformance/virustotal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/virustotal-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/virustotal/llms/virustotal-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/virustotal-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/virustotal/well-known/virustotal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/virustotal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/virustotal/hosts/virustotal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/virustotal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/virustotal/integrations/virustotal-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/virustotal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/virustotal/vendors/virustotal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/virustotal-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/virustotal/packages/virustotal-packages.yml
+  title: ''
+  type: Packages
+  url: packages/virustotal-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://virustotal.readme.io/reference/getting-started
 - group: other
   href: https://artifacts.apis.io/virustotal/capabilities/virustotal-capability-edges.yml
-  title: ''
+  title: VirusTotal Business Capability Map
   type: CapabilityMap
   url: capabilities/virustotal-capability-edges.yml
 - group: agent
@@ -373,10 +493,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.virustotal.com/reference/overview
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://gtidocs.virustotal.com/reference/overview
 - group: build
   title: ''
   type: GitHubOrganization
@@ -469,6 +585,30 @@ common:
   title: qt-virustotal-uploader (Qt desktop uploader)
   type: Tools
   url: https://github.com/VirusTotal/qt-virustotal-uploader
+- group: build
+  title: GTI Integration — Microsoft Defender
+  type: Integrations
+  url: https://github.com/VirusTotal/gti-Microsoft-Defender
+- group: build
+  title: GTI Integration — AWS GuardDuty
+  type: Integrations
+  url: https://github.com/VirusTotal/gti-aws-GuardDuty
+- group: build
+  title: GTI Integration — Google Secops SIEM
+  type: Integrations
+  url: https://github.com/VirusTotal/gti-google-secops-siem
+- group: build
+  title: GTI Integration — MISP connector
+  type: Integrations
+  url: https://github.com/VirusTotal/gti-misp-connector
+- group: build
+  title: GTI SOAR Playbooks
+  type: Integrations
+  url: https://github.com/VirusTotal/gti-soar-playbooks
+- group: build
+  title: GTI Integrations — User Guides
+  type: Integrations
+  url: https://github.com/VirusTotal/GTI-Integrations-UserGuides
 - group: learn
   title: GTI Developer Kit (example integration code)
   type: Tutorials
@@ -503,76 +643,83 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/virustotal-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/virustotal/virustotal-mcp
 created: '2026-05-28'
 description: 'VirusTotal — the Google-owned (since 2012) threat intelligence platform that aggregates anti-malware engines and URL scanners to analyse files, URLs, IP addresses, and domains. The v3 API surfaces seven major areas: Access Control, IoC Feeds, IoC Investigation, Private Scanning, Threat Graphs, Threat Landscape & Vulnerability Intelligence, and YARA Hunting (Livehunt, Retrohunt, IoC Stream). Now also branded "Google Threat Intelligence" (GTI) for Enterprise customers, integrating Mandiant intelligence, Digital Threat Monitoring (DTM), and Attack Surface Management (ASM).'
 examples:
 - key_count: 5
-  name: Virustotal Analysis Object Example
+  name: VirusTotal Analysis Object Example
   slug: virustotal-analysis-object-example
 - key_count: 5
-  name: Virustotal Attack Tactic Object Example
+  name: VirusTotal Attack Tactic Object Example
   slug: virustotal-attack-tactic-object-example
 - key_count: 5
-  name: Virustotal Attack Technique Object Example
+  name: VirusTotal Attack Technique Object Example
   slug: virustotal-attack-technique-object-example
 - key_count: 5
-  name: Virustotal Collection Object Example
+  name: VirusTotal Collection Object Example
   slug: virustotal-collection-object-example
 - key_count: 5
-  name: Virustotal Comment Object Example
+  name: VirusTotal Comment Object Example
   slug: virustotal-comment-object-example
 - key_count: 5
-  name: Virustotal Domain Object Example
+  name: VirusTotal Domain Object Example
   slug: virustotal-domain-object-example
 - key_count: 5
-  name: Virustotal File Behaviour Object Example
+  name: VirusTotal File Behaviour Object Example
   slug: virustotal-file-behaviour-object-example
 - key_count: 5
-  name: Virustotal File Object Example
+  name: VirusTotal File Object Example
   slug: virustotal-file-object-example
 - key_count: 5
-  name: Virustotal Graph Object Example
+  name: VirusTotal Graph Object Example
   slug: virustotal-graph-object-example
 - key_count: 5
-  name: Virustotal Group Object Example
+  name: VirusTotal Group Object Example
   slug: virustotal-group-object-example
 - key_count: 5
-  name: Virustotal Ioc Stream Notification Object Example
+  name: VirusTotal Ioc Stream Notification Object Example
   slug: virustotal-ioc-stream-notification-object-example
 - key_count: 5
-  name: Virustotal Ip Address Object Example
+  name: VirusTotal Ip Address Object Example
   slug: virustotal-ip-address-object-example
 - key_count: 5
-  name: Virustotal Livehunt Ruleset Object Example
+  name: VirusTotal Livehunt Ruleset Object Example
   slug: virustotal-livehunt-ruleset-object-example
 - key_count: 5
-  name: Virustotal Popular Threat Category Object Example
+  name: VirusTotal Popular Threat Category Object Example
   slug: virustotal-popular-threat-category-object-example
 - key_count: 5
-  name: Virustotal Retrohunt Job Object Example
+  name: VirusTotal Retrohunt Job Object Example
   slug: virustotal-retrohunt-job-object-example
 - key_count: 5
-  name: Virustotal Url Object Example
+  name: VirusTotal Url Object Example
   slug: virustotal-url-object-example
 - key_count: 5
-  name: Virustotal User Object Example
+  name: VirusTotal User Object Example
   slug: virustotal-user-object-example
 - key_count: 5
-  name: Virustotal Vote Object Example
+  name: VirusTotal Vote Object Example
   slug: virustotal-vote-object-example
 - key_count: 5
-  name: Virustotal Yara Rule Object Example
+  name: VirusTotal Yara Rule Object Example
   slug: virustotal-yara-rule-object-example
 finops:
 - has_sources: true
   method: generated
-  name: Virustotal Finops
+  name: VirusTotal Finops
   primary_unit: ''
   service_category: Threat Intelligence
   slug: virustotal-finops
   template: false
 image: https://www.virustotal.com/gui/images/vt-logo.svg
 json_schemas:
+- name: Alert
+  property_count: 35
+  slug: virustotal-alert
 - name: AnalysisObject
   property_count: 5
   slug: virustotal-analysis-object
@@ -588,9 +735,21 @@ json_schemas:
 - name: CommentObject
   property_count: 5
   slug: virustotal-comment-object
+- name: DataEnvelope
+  property_count: 3
+  slug: virustotal-data-envelope
+- name: Raw Source Document
+  property_count: 5
+  slug: virustotal-doc
+- name: Document Search Response
+  property_count: 3
+  slug: virustotal-doc-search-response
 - name: DomainObject
   property_count: 5
   slug: virustotal-domain-object
+- name: Email Setting
+  property_count: 7
+  slug: virustotal-email-setting
 - name: FileBehaviourObject
   property_count: 5
   slug: virustotal-file-behaviour-object
@@ -612,6 +771,9 @@ json_schemas:
 - name: LivehuntRulesetObject
   property_count: 5
   slug: virustotal-livehunt-ruleset-object
+- name: Monitor
+  property_count: 16
+  slug: virustotal-monitor
 - name: PopularThreatCategoryObject
   property_count: 5
   slug: virustotal-popular-threat-category-object
@@ -624,6 +786,9 @@ json_schemas:
 - name: UserObject
   property_count: 5
   slug: virustotal-user-object
+- name: Verifeid Domain
+  property_count: 14
+  slug: virustotal-verified-domain
 - name: VoteObject
   property_count: 5
   slug: virustotal-vote-object
@@ -631,61 +796,61 @@ json_schemas:
   property_count: 5
   slug: virustotal-yara-rule-object
 json_structures:
-- name: Virustotal Analysis Object Structure
+- name: VirusTotal Analysis Object Structure
   property_count: 5
   slug: virustotal-analysis-object-structure
-- name: Virustotal Attack Tactic Object Structure
+- name: VirusTotal Attack Tactic Object Structure
   property_count: 5
   slug: virustotal-attack-tactic-object-structure
-- name: Virustotal Attack Technique Object Structure
+- name: VirusTotal Attack Technique Object Structure
   property_count: 5
   slug: virustotal-attack-technique-object-structure
-- name: Virustotal Collection Object Structure
+- name: VirusTotal Collection Object Structure
   property_count: 5
   slug: virustotal-collection-object-structure
-- name: Virustotal Comment Object Structure
+- name: VirusTotal Comment Object Structure
   property_count: 5
   slug: virustotal-comment-object-structure
-- name: Virustotal Domain Object Structure
+- name: VirusTotal Domain Object Structure
   property_count: 5
   slug: virustotal-domain-object-structure
-- name: Virustotal File Behaviour Object Structure
+- name: VirusTotal File Behaviour Object Structure
   property_count: 5
   slug: virustotal-file-behaviour-object-structure
-- name: Virustotal File Object Structure
+- name: VirusTotal File Object Structure
   property_count: 5
   slug: virustotal-file-object-structure
-- name: Virustotal Graph Object Structure
+- name: VirusTotal Graph Object Structure
   property_count: 5
   slug: virustotal-graph-object-structure
-- name: Virustotal Group Object Structure
+- name: VirusTotal Group Object Structure
   property_count: 5
   slug: virustotal-group-object-structure
-- name: Virustotal Ioc Stream Notification Object Structure
+- name: VirusTotal Ioc Stream Notification Object Structure
   property_count: 5
   slug: virustotal-ioc-stream-notification-object-structure
-- name: Virustotal Ip Address Object Structure
+- name: VirusTotal Ip Address Object Structure
   property_count: 5
   slug: virustotal-ip-address-object-structure
-- name: Virustotal Livehunt Ruleset Object Structure
+- name: VirusTotal Livehunt Ruleset Object Structure
   property_count: 5
   slug: virustotal-livehunt-ruleset-object-structure
-- name: Virustotal Popular Threat Category Object Structure
+- name: VirusTotal Popular Threat Category Object Structure
   property_count: 5
   slug: virustotal-popular-threat-category-object-structure
-- name: Virustotal Retrohunt Job Object Structure
+- name: VirusTotal Retrohunt Job Object Structure
   property_count: 5
   slug: virustotal-retrohunt-job-object-structure
-- name: Virustotal Url Object Structure
+- name: VirusTotal Url Object Structure
   property_count: 5
   slug: virustotal-url-object-structure
-- name: Virustotal User Object Structure
+- name: VirusTotal User Object Structure
   property_count: 5
   slug: virustotal-user-object-structure
-- name: Virustotal Vote Object Structure
+- name: VirusTotal Vote Object Structure
   property_count: 5
   slug: virustotal-vote-object-structure
-- name: Virustotal Yara Rule Object Structure
+- name: VirusTotal Yara Rule Object Structure
   property_count: 5
   slug: virustotal-yara-rule-object-structure
 jsonld:
@@ -694,25 +859,29 @@ jsonld:
   property_count: 156
   slug: virustotal-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at gtidocs.virustotal.com.
+  name: VirusTotal MCP Server
+  slug: virustotal-mcp-yml
 modified: '2026-05-29'
 name: VirusTotal
 nav: Providers
 network: true
-overview: 'VirusTotal publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control - Group Management API, Access Control - Quota Management API, Access Control - Service Account Management API, and 32 more. Tagged areas include Anti Malware, Threat Intelligence, Security, File Analysis, and URL Analysis.
+overview: 'VirusTotal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Access Control - Group Management API, Access Control - Quota Management API, Access Control - Service Account Management API, and 38 more. Tagged areas include Anti Malware, Threat Intelligence, Security, File Analysis, and URL Analysis.
 
 
   The VirusTotal catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  VirusTotal''s developer surface includes authentication, documentation, API reference, engineering blog, CLI, tooling, and 31 more developer resources.'
+  VirusTotal''s developer surface includes API reference, getting-started guide, authentication, documentation, engineering blog, CLI, tooling, and 52 more developer resources.'
 plans:
-- name: Virustotal Plans Pricing
+- name: VirusTotal Plans Pricing
   plan_count: 3
   slug: virustotal-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 10
-  name: Virustotal Rate Limits
+  name: VirusTotal Rate Limits
   slug: virustotal-rate-limits
 rules:
 - authorship: generated
@@ -740,52 +909,84 @@ rules:
   slug: virustotal-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 15.1
+      score: 14.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 66.0
+    artifact_dirs: 36
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.9
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 61.9
-    developer_ergonomics: 54.8
-    discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 40.1
+    access_clarity: 6.4
+    contract_governance: 45.5
+    contract_quality: 77.0
+    developer_ergonomics: 69.2
+    discoverability: 85.0
+    operational_transparency: 11.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 33
+      total: 47
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/virustotal/virustotal-2026-06-20T201042.png
 security:
 - kind: authentication
-  name: Virustotal Authentication
+  name: VirusTotal Authentication
   slug: virustotal-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Virustotal Domain Security
+  name: VirusTotal Domain Security
   slug: virustotal-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: virustotal-create-and-view-graph
+  slug: virustotal-create-and-view-graph
+- name: virustotal-ioc-investigation-domains-resolutions
+  slug: virustotal-ioc-investigation-domains-resolutions
+- name: virustotal-ioc-investigation-files
+  slug: virustotal-ioc-investigation-files
+- name: virustotal-ioc-investigation-ip-addresses
+  slug: virustotal-ioc-investigation-ip-addresses
+- name: virustotal-ioc-investigation-urls
+  slug: virustotal-ioc-investigation-urls
 slug: virustotal
 tags:
 - Anti Malware

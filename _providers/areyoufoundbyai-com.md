@@ -16,33 +16,42 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://areyoufoundbyai.com
@@ -50,7 +59,7 @@ apis:
   description: 'Tech Horizon Labs API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Tech Horizon Labs API
   slug: areyoufoundbyai-com-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: commercial
   href: https://artifacts.apis.io/areyoufoundbyai-com/plans/areyoufoundbyai-com-plans-pricing.yml
@@ -195,6 +204,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/techhorizonlabs
+- group: commercial
+  href: https://artifacts.apis.io/areyoufoundbyai-com/terms/areyoufoundbyai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/areyoufoundbyai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/areyoufoundbyai-com/privacy/areyoufoundbyai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/areyoufoundbyai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/areyoufoundbyai-com/eligibility/areyoufoundbyai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/areyoufoundbyai-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/areyoufoundbyai-com/data-license/areyoufoundbyai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/areyoufoundbyai-com-data-license.yml
 created: '2026-11-01'
 description: Tanwen is an AI growth agent. She researches your market and your competitors, makes the plan, does the work across Google, AI answers and the directories that matter, and reports back by email. Powered by Tech Horizon Labs, Tanwen helps Australian businesses improve AI visibility, increase organic traffic, and grow their market presence.
 image: https://areyoufoundbyai.com/og.jpg?v=20261014
@@ -225,15 +254,15 @@ overview: 'Tech Horizon Labs is listed with 1 API on the [APIs.io](https://apis.
   The Tech Horizon Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tech Horizon Labs'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  Tech Horizon Labs'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 plans:
-- name: Areyoufoundbyai Com Plans Pricing
+- name: Tech Horizon Labs Plans Pricing
   plan_count: 3
   slug: areyoufoundbyai-com-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: Areyoufoundbyai Com Rate Limits
+  name: Tech Horizon Labs Rate Limits
   slug: areyoufoundbyai-com-rate-limits
 rules:
 - authorship: generated
@@ -248,34 +277,46 @@ rules:
     info: 1
     warn: 1
   slug: areyoufoundbyai-com-rules
-scopes:
-- name: Areyoufoundbyai Com Scopes
-  scope_count: 0
-  slug: areyoufoundbyai-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.02
+      facet: regulatory
+      mean: 15.1
+      score: 35.2
+      weight: 0.15
+    base: 45.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.41
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.4
   facets:
-    access_clarity: 59.2
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 20.4
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 15.8
+    contract_quality: 22.4
+    developer_ergonomics: 48.1
+    discoverability: 85.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 48.0
   provenance:
     conformance: derived
@@ -291,29 +332,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/areyoufoundbyai-com/areyoufoundbyai-com-2026-12-08T192814.png
 security:
 - kind: authentication
-  name: Areyoufoundbyai Com Authentication
+  name: Tech Horizon Labs Authentication
   slug: areyoufoundbyai-com-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Areyoufoundbyai Com Domain Security
+  name: Tech Horizon Labs Domain Security
   slug: areyoufoundbyai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Areyoufoundbyai Com Vulnerability Disclosure
+  name: Tech Horizon Labs Vulnerability Disclosure
   slug: areyoufoundbyai-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Areyoufoundbyai Com Trust Center
+  name: Tech Horizon Labs Trust Center
   slug: areyoufoundbyai-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 skill_count: 2

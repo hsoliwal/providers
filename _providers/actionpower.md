@@ -20,68 +20,98 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 28
+- acting_count: 5
   human_in_the_loop: 0
   name: Actionpower Agentic Access
-  operation_count: 40
+  operation_count: 8
   slug: actionpower-agentic-access
-  summary_line: 40 operations · 28 acting
-api_count: 4
+  summary_line: 8 operations · 5 acting
+api_count: 1
 apis:
 - description: Bidirectional gRPC streaming speech recognition served from apis.daglo.ai. The provider publishes the proto3 service definition (package dagloapis.speech.v1, rpc StreamingRecognize) in its developer g
   name: daglo Realtime Streaming STT (gRPC)
   slug: daglo-realtime-streaming-stt-grpc
 - baseURL: https://apis.daglo.ai
   baseurl_source: declared
-  description: The Image API from Actionpower — 7 operation(s) for image.
-  name: Actionpower Image API
-  slug: actionpower-image-api
-- baseURL: https://apis.daglo.ai
-  baseurl_source: declared
   description: The NLP API from Actionpower — 7 operation(s) for nlp.
   name: Actionpower NLP API
+  phrasing_intents:
+  - id: post-nlp-v1-async-minutes
+    intent: Convert text into meeting minutes
+    question: How do I turn a transcript into meeting minutes?
+  - id: get-nlp-v1-async-minutes-rid
+    intent: Check a meeting minutes request
+    question: Has my meeting minutes request finished?
+  - id: post-nlp-v1-sync-paragraphs
+    intent: Split text into paragraphs
+    question: How do I group similar sentences into paragraphs?
+  phrasing_ops: 3
   slug: actionpower-nlp-api
 - baseURL: https://apis.daglo.ai
   baseurl_source: declared
   description: The STT API from Actionpower — 5 operation(s) for stt.
   name: Actionpower STT API
+  phrasing_intents:
+  - id: post-stt-v1-sync-transcripts
+    intent: Transcribe a short audio file
+    question: How do I get a quick transcription of a short audio clip?
+  - id: post-stt-v1-async-transcripts
+    intent: Transcribe long audio asynchronously
+    question: How do I transcribe an audio file longer than 30 seconds?
+  - id: get-stt-v1-async-transctips-rid
+    intent: Check a long audio transcription
+    question: Has my long audio transcription finished?
+  - id: get-stt-v1-async-transctips-rid-format
+    intent: Download a long audio transcription as a file
+    question: Can I download my long audio transcription as an SRT file?
+  phrasing_ops: 4
   slug: actionpower-stt-api
 - baseURL: https://apis.daglo.ai
   baseurl_source: declared
   description: The TTS API from Actionpower — 1 operation(s) for tts.
   name: Actionpower TTS API
+  phrasing_intents:
+  - id: post-tts-v1-sync-audios
+    intent: Convert text to short speech synchronously
+    question: How do I turn a short text into speech right away?
+  phrasing_ops: 1
   slug: actionpower-tts-api
-- baseURL: https://apis.daglo.ai
-  baseurl_source: declared
-  description: The Video API from Actionpower — 10 operation(s) for video.
-  name: Actionpower Video API
-  slug: actionpower-video-api
-artifact_total: 18
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Actionpower Daglo Webhooks
@@ -89,7 +119,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/actionpower/capabilities/actionpower-capability-edges.yml
-  title: ''
+  title: Actionpower Business Capability Map
   type: CapabilityMap
   url: capabilities/actionpower-capability-edges.yml
 - group: agent
@@ -261,6 +291,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/actionpower-daglo-cloud-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/actionpower/terms/actionpower-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actionpower-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actionpower/privacy/actionpower-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actionpower-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actionpower/compliance/actionpower-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/actionpower-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/actionpower/eligibility/actionpower-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actionpower-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/actionpower/ai-preferences/actionpower-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/actionpower-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/actionpower/data-license/actionpower-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actionpower-data-license.yml
 created: '2026-09-06'
 description: 'ActionPower Corp. (주식회사 액션파워) is a Seoul-based deep-tech AI company founded in 2016 that builds its own end-to-end speech recognition, speaker diarization, speech synthesis and small-language-model stack, and sells it two ways: as daglo, a voice-intelligence workspace that records, transcribes, summarizes and translates meetings, calls and lectures for more than two million users; and as the daglo Cloud API, a developer platform at apis.daglo.ai offering synchronous and asynchronous speech-to-text, bidirectional-streaming realtime STT over gRPC, chat completion, dialogue summarization, meeting minutes, paragraph splitting and text-to-speech. The company is ISO 27001 certified, ships an on-premise closed-network deployment for public sector, finance, healthcare and broadcast customers, and reports customers including LG Electronics, KT Skylife, NH Nonghyup Bank and the Daegu Metropolitan Government.'
 finops:
@@ -277,18 +337,18 @@ modified: '2026-09-06'
 name: Actionpower
 nav: Providers
 network: true
-overview: 'Actionpower publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Image API, NLP API, STT API, and 3 more. Tagged areas include Speech Recognition, Speech-to-Text, Text-to-Speech, Natural Language Processing, and Artificial Intelligence.
+overview: 'Actionpower publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including NLP API, STT API, TTS API, and 1 more. Tagged areas include Speech Recognition, Speech-to-Text, Text-to-Speech, Natural Language Processing, and Artificial Intelligence.
 
 
   The Actionpower catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Actionpower''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Actionpower''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Actionpower Plans Pricing
   plan_count: 9
   slug: actionpower-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Actionpower Rate Limits
@@ -308,22 +368,39 @@ rules:
   slug: actionpower-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 17.9
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.37
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 67.5
+    artifact_dirs: 42
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 54.9
-    developer_ergonomics: 63.7
-    discoverability: 78.6
-    operational_transparency: 47.4
+    contract_quality: 62.0
+    developer_ergonomics: 62.2
+    discoverability: 73.2
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,15 +408,21 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 59.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 7.7
-      derived: 1
-      marker_coverage: 15.4
-      total: 13
+      callable: 0.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -347,9 +430,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -170,7 +180,7 @@ common:
   url: finops/aikido-security-finops.yml
 - group: other
   href: https://artifacts.apis.io/aikido-security/capabilities/aikido-security-capability-edges.yml
-  title: ''
+  title: Aikido Security Business Capability Map
   type: CapabilityMap
   url: capabilities/aikido-security-capability-edges.yml
 - group: agent
@@ -234,6 +244,10 @@ common:
   title: ''
   type: Blog
   url: https://www.aikido.dev/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.aikido.dev/integrations
 - group: other
   title: ''
   type: Customers
@@ -254,6 +268,23 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/aikido-security/
+- group: other
+  href: https://artifacts.apis.io/aikido-security/compliance/aikido-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aikido-security-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aikidosec/aikido-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aikidosec/aikido-claude-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/aikidosec/aikido-cursor-plugin
 created: '2026-05-23'
 description: Aikido Security is a developer-first all-in-one application security platform that consolidates SAST, SCA, secret detection, container scanning, IaC scanning, CSPM, DAST, API security, malware detection, cloud posture, and AI pentesting into a single product designed for engineering teams. Aikido exposes a public REST API at apidocs.aikido.dev covering issues, code repositories, cloud resources, containers, domains and APIs, compliance (SOC2, ISO 27001, NIS2, CIS), custom SAST rules, AI pentesting, task tracking, webhooks, user and team management, Zen app-protection configuration, and activity logging.
 finops:
@@ -270,18 +301,18 @@ modified: '2026-05-23'
 name: Aikido Security
 nav: Providers
 network: true
-overview: 'Aikido Security publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clouds API, Code Repositories API, Compliance API, and 9 more. Tagged areas include AI Pentesting, API Security, Application Security, Cloud Security, and Compliance.
+overview: 'Aikido Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Clouds API, Code Repositories API, Compliance API, and 9 more. Tagged areas include AI Pentesting, API Security, Application Security, Cloud Security, and Compliance.
 
 
   The Aikido Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aikido Security''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 18 more developer resources.'
+  Aikido Security''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: Aikido Security Plans Pricing
   plan_count: 1
   slug: aikido-security-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Aikido Security Rate Limits
@@ -301,9 +332,26 @@ rules:
   slug: aikido-security-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.24
+      facet: regulatory
+      mean: 15.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -311,13 +359,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.5
   facets:
-    access_clarity: 26.3
+    access_clarity: 30.9
     contract_governance: 13.6
-    contract_quality: 46.3
-    developer_ergonomics: 23.8
+    contract_quality: 52.5
+    developer_ergonomics: 29.5
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 32.6
+    operational_transparency: 31.0
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -330,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -363,7 +411,6 @@ tags:
 - Cloud Security
 - Compliance
 - DAST
-- Developer-First
 - IaC Scanning
 - SAST
 - Software Composition Analysis

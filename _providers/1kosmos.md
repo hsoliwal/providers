@@ -16,37 +16,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 22
-  human_in_the_loop: 0
+- acting_count: 102
+  human_in_the_loop: 1
   name: 1Kosmos Agentic Access
-  operation_count: 29
+  operation_count: 162
   slug: 1kosmos-agentic-access
-  summary_line: 29 operations · 22 acting
+  summary_line: 162 operations · 102 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://blockid-trial.1kosmos.net
@@ -76,6 +86,7 @@ apis:
   slug: 1kosmos-alpha-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Android API API from 1Kosmos — 1 operation(s) for android api.
   name: 1Kosmos Android API
   slug: 1kosmos-android-api-api
@@ -156,6 +167,7 @@ apis:
   slug: 1kosmos-encryptios-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Environment API from 1Kosmos — 1 operation(s) for environment.
   name: 1Kosmos Environment API
   slug: 1kosmos-environment-api
@@ -186,6 +198,7 @@ apis:
   slug: 1kosmos-incoming-webhook-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The index-controller API from 1Kosmos — 2 operation(s) for index-controller.
   name: 1Kosmos Index Controller API
   slug: 1kosmos-index-controller-api
@@ -251,6 +264,7 @@ apis:
   slug: 1kosmos-otpr-3-controller-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The passkey-branding-controller API from 1Kosmos — 6 operation(s) for passkey-branding-controller.
   name: 1Kosmos Passkey Branding Controller API
   slug: 1kosmos-passkey-branding-controller-api
@@ -301,6 +315,7 @@ apis:
   slug: 1kosmos-scep-creds-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Service Directory API from 1Kosmos — 1 operation(s) for service directory.
   name: 1Kosmos Service Directory API
   slug: 1kosmos-service-directory-api
@@ -356,11 +371,13 @@ apis:
   slug: 1kosmos-verification-of-document-auto-agent-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Verified DID API API from 1Kosmos — 1 operation(s) for verified did api.
   name: 1Kosmos Verified DID API
   slug: 1kosmos-verified-did-api-api
 - baseURL: https://blockid-trial.1kosmos.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Verified DID Config API API from 1Kosmos — 1 operation(s) for verified did config api.
   name: 1Kosmos Verified DID Config API
   slug: 1kosmos-verified-did-config-api-api
@@ -443,7 +460,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/1kosmos/capabilities/1kosmos-capability-edges.yml
-  title: ''
+  title: 1Kosmos Business Capability Map
   type: CapabilityMap
   url: capabilities/1kosmos-capability-edges.yml
 - group: agent
@@ -512,11 +529,6 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/1kosmos-sandbox.yml
-- group: docs
-  href: https://artifacts.apis.io/1kosmos/openapi/_original/1kosmos-blockid-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/1kosmos-blockid-openapi.yml
 - group: build
   href: https://artifacts.apis.io/1kosmos/packages/1kosmos-packages.yml
   title: ''
@@ -597,6 +609,16 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/1kosmos-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/1kosmos/privacy/1kosmos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1kosmos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1kosmos/compliance/1kosmos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/1kosmos-compliance.yml
 created: '2026-08-05'
 description: 1Kosmos is a digital identity company whose BlockID platform combines identity proofing, document and biometric verification, and passwordless / FIDO2 authentication into a single tenant-scoped platform used across workforce, customer and citizen identity. The platform is delivered as a REST API surface (identity verification sessions, identity assurance level lookup, one-time passcodes, user management, access codes, W3C Verifiable Credentials and Verifiable Presentations, IAL2 identity-proofing workflows and reporting/metrics) plus first-party helper SDKs for NodeJS, Java, PHP, .NET, .NET Core and Go, and native Android/iOS mobile SDKs. 1Kosmos is Kantara-approved as a full-service credential service provider conformant with NIST SP 800-63-3 at IAL2/AAL2, is FIDO2 certified, holds SOC 2 Type II and ISO 27001, and holds a FedRAMP High authorization.
 image: https://framerusercontent.com/images/CaZExN3h34OiuPCO41bzrgwhVc.png
@@ -605,14 +627,14 @@ modified: '2026-09-16'
 name: 1Kosmos
 nav: Providers
 network: true
-overview: '1Kosmos publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including OTP API, ACR APIs API, Acr Controller API, and 68 more. Tagged areas include Identity, Authentication, Identity Verification, Passwordless, and Biometrics.
+overview: '1Kosmos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including OTP API, ACR APIs API, Acr Controller API, and 68 more. Tagged areas include Identity, Authentication, Identity Verification, Passwordless, and Biometrics.
 
 
   The 1Kosmos catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  1Kosmos'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, sandbox, and 27 more developer resources.'
-random_paper: 21
+  1Kosmos'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, sandbox, and 28 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -633,31 +655,48 @@ scopes:
   summary_line: 3 scopes · authorizationCode/refreshToken
 score:
   band: developing
-  composite: 51.9
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 17.9
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.98
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 55.6
-    developer_ergonomics: 72.0
+    contract_quality: 58.3
+    developer_ergonomics: 76.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 50.9
+    operational_transparency: 38.1
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 86.6
-      total: 82
+      marker_coverage: 100.0
+      total: 71
     mcp: derived
     skills: derived
   regulatory:
@@ -665,9 +704,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

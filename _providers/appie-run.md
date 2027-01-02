@@ -1,18 +1,15 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -21,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Project API key access to the Appie HTTP API, MCP tools, and Event Store events.
@@ -131,6 +138,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://appie.run/privacy
+- group: commercial
+  href: https://artifacts.apis.io/appie-run/terms/appie-run-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appie-run-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appie-run/privacy/appie-run-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appie-run-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appie-run/eligibility/appie-run-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appie-run-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/appie-run/ai-preferences/appie-run-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/appie-run-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/appie-run/data-license/appie-run-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appie-run-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -152,31 +184,48 @@ network: true
 overview: 'Appie is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Marketing, Automation, Software-as-a-Service, and Platform.
 
 
-  Appie''s developer surface includes CLI, support, API reference, documentation, pricing, and 13 more developer resources.'
+  Appie''s developer surface includes CLI, support, API reference, documentation, pricing, and 18 more developer resources.'
 plans:
-- name: Appie Run Plans Pricing
+- name: Appie Plans Pricing
   plan_count: 3
   slug: appie-run-plans-pricing
-random_paper: 1
+random_paper: 33
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 28.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.26
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 48.3
     catalog_earned_first_party: 12.0
     catalog_gap: 66.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.4
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 62.5
+    developer_ergonomics: 37.2
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 28.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.9
   provenance:
     conformance: derived
     mcp: unknown
@@ -185,17 +234,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/appie-run/appie-run-2026-12-08T192519.png
 security:
 - kind: domain-security
-  name: Appie Run Domain Security
+  name: Appie Domain Security
   slug: appie-run-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: appie-run

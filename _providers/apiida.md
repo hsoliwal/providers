@@ -12,41 +12,50 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://apiida.com/'', ''status'': 301, ''note'': ''declared website redirects to https://boomi.com/platform/api-management/ — a different registrable domain (apiida.com -> boomi.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Apiida Agentic Access
+  name: APIIDA Agentic Access
   operation_count: 16
   slug: apiida-agentic-access
   summary_line: 16 operations · 9 acting
@@ -57,11 +66,6 @@ apis:
   description: Alarm configuration and management
   name: APIIDA Alarms API
   slug: apiida-alarms-api
-- baseURL: https://api.apiida.com
-  baseurl_source: declared
-  description: Gateway deployment operations
-  name: APIIDA Deployments API
-  slug: apiida-deployments-api
 - baseURL: https://api.apiida.com
   baseurl_source: declared
   description: Gateway registration and management operations
@@ -82,7 +86,12 @@ apis:
   description: The Apis API from APIIDA — 1 operation(s) for apis.
   name: APIIDA APIS API
   slug: apiida-apis-api
-artifact_total: 44
+- baseURL: https://api.apiida.com
+  baseurl_source: declared
+  description: Gateway deployment operations
+  name: APIIDA Deployments API
+  slug: apiida-deployments-api
+artifact_total: 49
 collections:
 - collection_type: open
   name: APIIDA API Control Plane Alarms API
@@ -109,6 +118,71 @@ collections:
   name: APIIDA API Control Plane Alarms Versions API
   slug: open-apiida-versions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apiida/rules/apiida-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apiida-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/rules/apiida-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apiida-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/rules/apiida-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apiida-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/vocabulary/apiida-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apiida-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apiida/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/data-model/apiida-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apiida-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/errors/apiida-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apiida-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apiida/conformance/apiida-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apiida-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/apiida/well-known/apiida-apiida-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/apiida-apiida-security.txt
+- group: auth
+  href: https://artifacts.apis.io/apiida/well-known/apiida-api-atlassian-net-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/apiida-api-atlassian-net-security.txt
+- group: agent
+  href: https://artifacts.apis.io/apiida/well-known/apiida-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apiida-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apiida/hosts/apiida-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apiida-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/apiida/vendors/apiida-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apiida-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/apiida/plans/apiida-plans-pricing.yml
   title: ''
@@ -126,11 +200,11 @@ common:
   url: finops/apiida-finops.yml
 - group: other
   href: https://artifacts.apis.io/apiida/capabilities/apiida-capability-edges.yml
-  title: ''
+  title: APIIDA Business Capability Map
   type: CapabilityMap
   url: capabilities/apiida-capability-edges.yml
 - group: other
-  title: ''
+  title: Boomi
   type: ParentCompany
   url: https://boomi.com/
 - group: agent
@@ -168,17 +242,25 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/apiida
+coverage:
+  checked: '2026-12-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on any discovered host.
+  evidence:
+  - status: 0
+    url: https://api.apiida.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-08'
 description: APIIDA provides market-leading solutions for multi-vendor, cross-platform federated API management. The APIIDA API Control Plane enables enterprises to discover, govern, and provision APIs from a central location, while the API Gateway Manager automates API operations for Broadcom Layer7 environments with comprehensive deployment, migration, monitoring, and alarming capabilities.
 examples:
 - key_count: 5
-  name: Apiida Api Example
+  name: APIIDA Api Example
   slug: apiida-api-example
 - key_count: 5
-  name: Apiida Deployment Example
+  name: APIIDA Deployment Example
   slug: apiida-deployment-example
 - key_count: 5
-  name: Apiida Gateway Example
+  name: APIIDA Gateway Example
   slug: apiida-gateway-example
 features:
 - description: Centrally discover, govern, and provision APIs across multiple API gateway vendors from a single control plane.
@@ -194,7 +276,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apiida Finops
+  name: APIIDA Finops
   primary_unit: request
   service_category: API
   slug: apiida-finops
@@ -204,6 +286,12 @@ json_schemas:
 - name: APIIDA API
   property_count: 8
   slug: apiida-api
+- name: DeploymentRequest
+  property_count: 3
+  slug: apiida-deployment-request
+- name: Deployment
+  property_count: 7
+  slug: apiida-deployment
 - name: APIIDA Deployment
   property_count: 7
   slug: apiida-deployment
@@ -211,13 +299,13 @@ json_schemas:
   property_count: 10
   slug: apiida-gateway
 json_structures:
-- name: Apiida Api Structure
+- name: APIIDA Api Structure
   property_count: 8
   slug: apiida-api-structure
-- name: Apiida Deployment Structure
+- name: APIIDA Deployment Structure
   property_count: 7
   slug: apiida-deployment-structure
-- name: Apiida Gateway Structure
+- name: APIIDA Gateway Structure
   property_count: 10
   slug: apiida-gateway-structure
 jsonld:
@@ -230,21 +318,21 @@ modified: '2026-05-19'
 name: APIIDA
 nav: Providers
 network: true
-overview: 'APIIDA publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Deployments API, Gateways API, and 3 more. Tagged areas include API Gateway, API Management, Federated API Management, Governance, and Layer-7.
+overview: 'APIIDA publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Alarms API, Gateways API, Monitoring API, and 3 more. Tagged areas include API Gateway, API Management, Federated API Management, Governance, and Layer-7.
 
 
-  The APIIDA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The APIIDA catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  APIIDA''s developer surface includes authentication, documentation, support, and 10 more developer resources.'
+  APIIDA''s developer surface includes authentication, documentation, support, and 23 more developer resources.'
 plans:
-- name: Apiida Plans Pricing
+- name: APIIDA Plans Pricing
   plan_count: 3
   slug: apiida-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Apiida Rate Limits
+  name: APIIDA Rate Limits
   slug: apiida-rate-limits
 rules:
 - authorship: generated
@@ -259,6 +347,18 @@ rules:
     warn: 3
   slug: apiida-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: APIIDA API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: apiida-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -272,38 +372,58 @@ rules:
   slug: apiida-spectral-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 15.1
+      score: 16.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.47
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 64.5
+    artifact_dirs: 30
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.5
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 65.6
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.4
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 73.4
+    developer_ergonomics: 25.0
+    discoverability: 76.8
+    operational_transparency: 21.4
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -311,13 +431,19 @@ score:
 screenshot: https://apis.io/screenshots/apiida/apiida-2026-06-20T172240.png
 security:
 - kind: authentication
-  name: Apiida Authentication
+  name: APIIDA Authentication
   slug: apiida-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Apiida Domain Security
+  name: APIIDA Domain Security
   slug: apiida-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: apiida-alarms-create
+  slug: apiida-alarms-create
+- name: apiida-create-version-and-upload-spec
+  slug: apiida-create-version-and-upload-spec
 slug: apiida
 solutions:
 - description: Central API management and governance for multi-vendor API gateway environments.

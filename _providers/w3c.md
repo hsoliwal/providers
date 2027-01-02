@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -79,26 +89,31 @@ apis:
   slug: digital-credentials
 - baseURL: https://api.w3.org
   baseurl_source: spec
+  conformant_ops: 0
   description: The Affiliations API from W3C — 2 operation(s) for affiliations.
   name: W3C Affiliations API
   slug: w3c-affiliations-api
 - baseURL: https://api.w3.org
   baseurl_source: spec
+  conformant_ops: 0
   description: The Ecosystems API from W3C — 1 operation(s) for ecosystems.
   name: W3C Ecosystems API
   slug: w3c-ecosystems-api
 - baseURL: https://api.w3.org
   baseurl_source: spec
+  conformant_ops: 1
   description: The Groups API from W3C — 2 operation(s) for groups.
   name: W3C Groups API
   slug: w3c-groups-api
 - baseURL: https://api.w3.org
   baseurl_source: spec
+  conformant_ops: 1
   description: The Specifications API from W3C — 3 operation(s) for specifications.
   name: W3C Specifications API
   slug: w3c-specifications-api
 - baseURL: https://api.w3.org
   baseurl_source: spec
+  conformant_ops: 0
   description: The Translations API from W3C — 1 operation(s) for translations.
   name: W3C Translations API
   slug: w3c-translations-api
@@ -240,7 +255,7 @@ modified: '2026-05-03'
 name: W3C
 nav: Providers
 network: true
-overview: 'W3C publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliations API, Ecosystems API, Groups API, and 12 more. Tagged areas include Accessibility, Standards, Web, Web Standards, and W3C.
+overview: 'W3C publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Affiliations API, Ecosystems API, Groups API, and 12 more. Tagged areas include Accessibility, Standards, Web, Web Standards, and W3C.
 
 
   The W3C catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -251,7 +266,7 @@ plans:
 - name: W3C Plans Pricing
   plan_count: 3
   slug: w3c-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: W3C Rate Limits
@@ -282,7 +297,18 @@ rules:
   slug: w3c-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 15.1
+      score: 8.0
+      weight: 0.15
+    base: 29.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.32
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.0
@@ -290,15 +316,15 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.2
-    developer_ergonomics: 19.0
+    contract_quality: 54.7
+    developer_ergonomics: 18.6
     discoverability: 58.9
-    operational_transparency: 13.2
-  previous_composite: 27.7
+    operational_transparency: 11.9
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     contracts:
@@ -311,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

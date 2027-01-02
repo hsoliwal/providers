@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -48,6 +58,11 @@ agentic_access:
   summary_line: 4 operations · 1 acting
 api_count: 1
 apis:
+- baseURL: https://api-lng.kpler.com
+  baseurl_source: declared
+  description: Kpler Direct Access API for the LNG platform, serving LNG and natural gas market and operations data - cargo trades and flows, liquefaction and regasification installations, LNG storage inventories, p
+  name: Kpler LNG API
+  slug: kpler-lng-api
 - description: MarineTraffic data services API (property of Kpler) for real-time and historical vessel tracking - current vessel positions and fleet positions, historical vessel tracks, port calls and berth calls, e
   name: MarineTraffic API
   slug: marinetraffic-api
@@ -72,7 +87,11 @@ apis:
   description: Trades, vessels, and other observed fact data.
   name: Kpler Facts API
   slug: kpler-facts-api
-artifact_total: 16
+artifact_total: 18
+asyncapis:
+- description: ''
+  name: Kpler Webhooks
+  slug: kpler-webhooks
 collections:
 - collection_type: open
   name: Kpler Direct Access Aggregations API
@@ -84,6 +103,90 @@ collections:
   name: Kpler Direct Access Aggregations Facts API
   slug: open-kpler-facts-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kpler/asyncapi/kpler-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kpler-webhooks.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.kpler.com/en/
+- group: design
+  href: https://artifacts.apis.io/kpler/rules/kpler-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kpler-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kpler/vocabulary/kpler-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kpler-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/kpler/changelog/kpler-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/kpler-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/kpler/errors/kpler-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kpler-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kpler/conformance/kpler-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kpler-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kpler/llms/kpler-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kpler-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/kpler/well-known/kpler-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kpler-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/kpler/well-known/kpler-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kpler-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kpler/hosts/kpler-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kpler-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kpler/integrations/kpler-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kpler-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kpler/vendors/kpler-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kpler-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kpler.com/company/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.kpler.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.kpler.com/internal/pricing-calculator
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.kpler.com/en/collections/2042998-getting-started
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Kpler
 - group: agent
   href: https://artifacts.apis.io/kpler/agentic-access/kpler-agentic-access.yml
   title: ''
@@ -124,6 +227,18 @@ common:
   title: ''
   type: Plans
   url: plans/kpler-plans-pricing.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.kpler.com/resources/blog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.kpler.com/
+- group: commercial
+  title: ''
+  type: Privacy
+  url: https://www.kpler.com/company/privacy
 - group: operate
   href: https://artifacts.apis.io/kpler/rate-limits/kpler-rate-limits.yml
   title: ''
@@ -150,69 +265,88 @@ modified: '2026-07-11'
 name: Kpler
 nav: Providers
 network: true
-overview: 'Kpler publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregations API, Authentication API, Facts API, and 3 more. Tagged areas include Vessel Tracking, Maritime, Commodities, Supply Chain, and AIS.
+overview: 'Kpler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including LNG API, Aggregations API, Authentication API, and 4 more. Tagged areas include Vessel Tracking, Maritime, Commodities, Supply Chain, and AIS.
 
 
-  The Kpler catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kpler catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kpler''s developer surface includes authentication, documentation, SDKs, and 8 more developer resources.'
+  Kpler''s developer surface includes support, changelog, pricing, getting-started guide, authentication, documentation, SDKs, and 25 more developer resources.'
 plans:
 - name: Kpler Plans Pricing
   plan_count: 3
   slug: kpler-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Kpler Rate Limits
   slug: kpler-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Kpler API Rules
-  rule_count: 51
+  rule_count: 52
   severity_counts:
-    error: 49
+    error: 47
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 2
   slug: kpler-rules
 score:
-  band: thin
-  composite: 29.8
+  band: developing
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 13.2
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.92
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 47.5
+    artifact_dirs: 27
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 50.2
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 56.1
+    developer_ergonomics: 47.7
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -16,33 +16,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -214,7 +224,7 @@ artifact_total: 42
 common:
 - group: other
   href: https://artifacts.apis.io/investec/capabilities/investec-capability-edges.yml
-  title: ''
+  title: Investec Business Capability Map
   type: CapabilityMap
   url: capabilities/investec-capability-edges.yml
 - group: agent
@@ -316,32 +326,32 @@ common:
   url: llms/investec-llms.txt
 - group: other
   href: https://artifacts.apis.io/investec/overlays/investec-account-info-overlay.yaml
-  title: ''
+  title: Account Info overlay
   type: Overlay
   url: overlays/investec-account-info-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/investec/overlays/investec-payment-initiation-overlay.yaml
-  title: ''
+  title: Payment Initiation overlay
   type: Overlay
   url: overlays/investec-payment-initiation-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/investec/overlays/investec-confirmation-funds-overlay.yaml
-  title: ''
+  title: Confirmation of Funds overlay
   type: Overlay
   url: overlays/investec-confirmation-funds-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/investec/skills/investec-retrieve-accounts-and-transactions.md
-  title: ''
+  title: Retrieve accounts & transactions
   type: AgentSkill
   url: skills/investec-retrieve-accounts-and-transactions.md
 - group: agent
   href: https://artifacts.apis.io/investec/skills/investec-initiate-domestic-payment.md
-  title: ''
+  title: Initiate a domestic payment
   type: AgentSkill
   url: skills/investec-initiate-domestic-payment.md
 - group: agent
   href: https://artifacts.apis.io/investec/skills/investec-confirm-funds.md
-  title: ''
+  title: Confirm funds availability
   type: AgentSkill
   url: skills/investec-confirm-funds.md
 - group: start
@@ -365,14 +375,14 @@ modified: '2026-07-23'
 name: Investec
 nav: Providers
 network: true
-overview: 'Investec publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Balances API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Investec publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, Balances API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Investec catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Investec''s developer surface includes authentication, documentation, API reference, engineering blog, support, sandbox, getting-started guide, and 24 more developer resources.'
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -393,22 +403,39 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 40.9
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 20.4
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.75
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 68.5
+    contract_quality: 56.0
+    developer_ergonomics: 66.9
     discoverability: 78.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -417,7 +444,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.9
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -432,13 +459,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

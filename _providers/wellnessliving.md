@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
-  human_in_the_loop: 1
-  name: Wellnessliving Agentic Access
+  human_in_the_loop: 0
+  name: WellnessLiving Agentic Access
   operation_count: 55
   slug: wellnessliving-agentic-access
-  summary_line: 55 operations · 16 acting · 1 human-in-the-loop
+  summary_line: 55 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://us.wellnessliving.com
@@ -55,6 +65,7 @@ apis:
   slug: wellnessliving-appointments-api
 - baseURL: https://us.wellnessliving.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authentication API from WellnessLiving — 4 operation(s) for authentication.
   name: WellnessLiving Authentication API
   slug: wellnessliving-authentication-api
@@ -177,7 +188,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wellnessliving/capabilities/wellnessliving-capability-edges.yml
-  title: ''
+  title: WellnessLiving Business Capability Map
   type: CapabilityMap
   url: capabilities/wellnessliving-capability-edges.yml
 - group: agent
@@ -236,7 +247,7 @@ description: 'WellnessLiving is all-in-one business-management software for fitn
 finops:
 - has_sources: true
   method: generated
-  name: Wellnessliving Finops
+  name: WellnessLiving Finops
   primary_unit: ''
   service_category: Business Applications and SaaS
   slug: wellnessliving-finops
@@ -247,7 +258,7 @@ modified: '2026-07-03'
 name: WellnessLiving
 nav: Providers
 network: true
-overview: 'WellnessLiving publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Authentication API, Booking API, and 12 more. Tagged areas include Fitness, Wellness, Spa, Business Management, and Scheduling.
+overview: 'WellnessLiving publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Appointments API, Authentication API, Booking API, and 12 more. Tagged areas include Fitness, Wellness, Spa, Business Management, and Scheduling.
 
 
   The WellnessLiving catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -255,13 +266,13 @@ overview: 'WellnessLiving publishes 15 API contracts indexed on the [APIs.io](ht
 
   WellnessLiving''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Wellnessliving Plans Pricing
+- name: WellnessLiving Plans Pricing
   plan_count: 4
   slug: wellnessliving-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Wellnessliving Rate Limits
+  name: WellnessLiving Rate Limits
   slug: wellnessliving-rate-limits
 rules:
 - authorship: generated
@@ -279,22 +290,39 @@ rules:
 score:
   band: thin
   composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 57.6
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.8
+    developer_ergonomics: 31.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -307,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -317,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/wellnessliving/wellnessliving-2026-08-17T082912.png
 security:
 - kind: authentication
-  name: Wellnessliving Authentication
+  name: WellnessLiving Authentication
   slug: wellnessliving-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wellnessliving Domain Security
+  name: WellnessLiving Domain Security
   slug: wellnessliving-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wellnessliving

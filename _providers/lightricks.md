@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -53,16 +63,64 @@ apis:
   baseurl_source: declared
   description: The asyncVideoGeneration API from Lightricks — 8 operation(s) for asyncvideogeneration.
   name: Lightricks Async Video Generation API
+  phrasing_intents:
+  - id: submit-text-to-video
+    intent: Generate a video from a text prompt
+    question: How do I turn a scene description into a video with matching audio?
+  - id: submit-image-to-video
+    intent: Animate a still image into a video
+    question: How do I make a photo move with camera motion and audio?
+  - id: submit-audio-to-video
+    intent: Generate a video from an audio track
+    question: How do I turn a dialogue or music track into a video?
+  - id: submit-retake
+    intent: Re-generate a section of an existing video
+    question: How do I replace just the audio in part of a video without re-rendering the rest?
+  - id: submit-extend
+    intent: Extend a video at the beginning or end
+    question: How do I add a few seconds to the end of a video with a continuation?
+  - id: submit-video-to-video-hdr
+    intent: Convert an SDR video to HDR
+    question: How do I turn a standard dynamic range video into HDR for color grading?
+  - id: submit-video-to-video-reframe
+    intent: Reframe a video to a new resolution
+    question: How do I change a video's aspect ratio by filling in the missing areas with generated content?
+  - id: get-job-status
+    intent: Check the status of an async video generation job
+    question: Has my text-to-video generation finished yet?
+  phrasing_ops: 8
   slug: lightricks-asyncvideogeneration-api
 - baseURL: https://api.ltx.video
   baseurl_source: declared
   description: The upload API from Lightricks — 1 operation(s) for upload.
   name: Lightricks Upload API
+  phrasing_intents:
+  - id: create-upload
+    intent: Get a signed URL for uploading media
+    question: How do I upload a video or image file for video generation?
+  phrasing_ops: 1
   slug: lightricks-upload-api
 - baseURL: https://api.ltx.video
   baseurl_source: declared
   description: The Video Generation API from Lightricks — 5 operation(s) for video generation.
   name: Lightricks Video Generation API
+  phrasing_intents:
+  - id: text-to-video
+    intent: Generate a video from a text prompt
+    question: How do I turn a scene description into a video with matching audio?
+  - id: image-to-video
+    intent: Animate a still image into a video
+    question: Can I make a photo move with camera motion and audio?
+  - id: audio-to-video
+    intent: Generate a video from an audio track
+    question: Can I get visuals that sync to a music track or dialogue?
+  - id: retake
+    intent: Re-generate a section of an existing video
+    question: Can I replace just the audio in part of a video without re-rendering the rest?
+  - id: extend
+    intent: Extend a video at the beginning or end
+    question: Can I add more frames to the end of a video with a continuation?
+  phrasing_ops: 5
   slug: lightricks-video-generation-api
 artifact_total: 19
 collections:
@@ -78,7 +136,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lightricks/capabilities/lightricks-capability-edges.yml
-  title: ''
+  title: Lightricks Business Capability Map
   type: CapabilityMap
   url: capabilities/lightricks-capability-edges.yml
 - group: commercial
@@ -270,6 +328,34 @@ common:
   title: ''
   type: AgentSkill
   url: skills/lightricks-upscale-and-reframe.md
+- group: commercial
+  href: https://artifacts.apis.io/lightricks/terms/lightricks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightricks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightricks/privacy/lightricks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightricks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightricks/eligibility/lightricks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightricks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightricks/ai-preferences/lightricks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightricks-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lightricks/LTX-2
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lightricks/LTX-Desktop
 created: '2026-07-17'
 description: Lightricks is a Jerusalem-based creative-technology company behind the Facetune, Photoleap and Videoleap consumer apps and the LTX generative video platform. Its developer-facing product is the LTX API at api.ltx.video, a video-generation API covering text-to-video, image-to-video, audio-to-video, retake, extend, HDR upscale and reframe, offered in synchronous (v1) and asynchronous job-based (v2) forms and billed per second of output. Lightricks also publishes the LTX-2 and LTX-Video open-weight models, a ComfyUI node set and a LoRA trainer on GitHub under Apache-2.0.
 finops:
@@ -290,18 +376,18 @@ modified: '2026-07-19'
 name: Lightricks
 nav: Providers
 network: true
-overview: 'Lightricks publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Async Video Generation API, Upload API, and Video Generation API. Tagged areas include Company, Consumer, Artificial Intelligence, Generative AI, and Video.
+overview: 'Lightricks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Async Video Generation API, Upload API, and Video Generation API. Tagged areas include Company, Consumer, Artificial Intelligence, Generative AI, and Video.
 
 
   The Lightricks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lightricks'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 35 more developer resources.'
+  Lightricks'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 41 more developer resources.'
 plans:
 - name: Lightricks Plans Pricing
   plan_count: 11
   slug: lightricks-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Lightricks Rate Limits
@@ -321,22 +407,39 @@ rules:
   slug: lightricks-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 17.9
+      score: 29.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.1
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 53.7
-    developer_ergonomics: 66.1
+    contract_quality: 60.7
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 63.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -345,7 +448,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 62.0
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +470,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

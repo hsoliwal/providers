@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.5
-  scored_at: '2026-11-06'
+  score: 68.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -199,11 +209,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/unbounce/capabilities/unbounce-capability-edges.yml
-  title: ''
+  title: Unbounce Business Capability Map
   type: CapabilityMap
   url: capabilities/unbounce-capability-edges.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/unbounce/agent-plugins/blob/main/LICENSE
 - group: agent
@@ -410,6 +420,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://unbounce.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/unbounce/terms/unbounce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unbounce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unbounce/privacy/unbounce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unbounce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unbounce/compliance/unbounce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unbounce-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unbounce/eligibility/unbounce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unbounce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unbounce/data-license/unbounce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unbounce-data-license.yml
 created: '2026-05-11'
 description: Unbounce is a landing page, popup, and sticky bar builder with conversion rate optimization features including drag-and-drop design, A/B testing, AI copywriting (Smart Copy), and AI traffic routing (Smart Traffic) for marketers, agencies, SaaS, and ecommerce. The platform integrates with HubSpot, Salesforce, Google Analytics, and other marketing platforms to capture, qualify, and route leads. The Unbounce REST API provides programmatic access to pages, leads, sub-accounts, and domains using an API key over HTTP Basic or OAuth 2.0 Authorization Code, described by a published RAML 0.8 definition. Unbounce also operates an official hosted Model Context Protocol server at mcp.unbounce.com with 37 tools — the only public write surface for pages, variants, publishing and traffic — plus three Agent Skills shipped in its own agent-plugin marketplace.
 examples:
@@ -540,13 +575,13 @@ modified: '2026-08-13'
 name: Unbounce
 nav: Providers
 network: true
-overview: 'Unbounce publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Domains API, Leads API, and 6 more. Tagged areas include Landing Pages, Conversion Rate Optimization, Marketing, A/B Testing, and Lead Generation.
+overview: 'Unbounce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Domains API, Leads API, and 6 more. Tagged areas include Landing Pages, Conversion Rate Optimization, Marketing, A/B Testing, and Lead Generation.
 
 
   The Unbounce catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unbounce''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, code examples, and 40 more developer resources.'
+  Unbounce''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, code examples, and 45 more developer resources.'
 plans:
 - name: Unbounce Plans Pricing
   plan_count: 6
@@ -579,28 +614,39 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.8
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    base: 67.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.33
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 56.4
-    developer_ergonomics: 71.4
+    contract_quality: 58.2
+    developer_ergonomics: 69.8
     discoverability: 68.3
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.8
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -616,9 +662,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -633,7 +679,7 @@ security:
 - kind: domain-security
   name: Unbounce Domain Security
   slug: unbounce-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Unbounce Vulnerability Disclosure
   slug: unbounce-vulnerability-disclosure

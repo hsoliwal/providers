@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Machine-readable filing data for Coterra Energy is available from the U.S. Securities and Exchange Commission, not from the company. The SEC EDGAR submissions API returns the full filing history for C
@@ -106,6 +116,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/coterra-energy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/coterra-energy/terms/coterra-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coterra-energy-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/coterra-energy/data-license/coterra-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coterra-energy-data-license.yml
 coverage:
   checked: '2026-09-19'
   detail: Coterra Energy was absorbed into Devon Energy on 2026-05-07 and deregistered its shares (Form 15-12G, 2026-05-19); coterra.com is now a five-page holding site for interest owners whose own WordPress page index lists only home, contact-us, legal-notice, owners and safety-handbooks, investors.coterra.com 301s to investors.devonenergy.com, and the developer.coterra.com and api.coterra.com hosts this profile previously recorded do not resolve in DNS at all.
@@ -147,7 +167,7 @@ network: true
 overview: 'Coterra Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Oil and Gas, Exploration and Production, Natural Gas, and Fortune 1000.
 
 
-  Coterra Energy''s developer surface includes product news and 12 more developer resources.'
+  Coterra Energy''s developer surface includes product news and 14 more developer resources.'
 plans:
 - name: Coterra Energy Plans Pricing
   plan_count: 0
@@ -161,7 +181,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,14 +204,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -202,7 +223,7 @@ security:
 - kind: domain-security
   name: Coterra Energy Domain Security
   slug: coterra-energy-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: coterra-energy
 tags:
 - Energy

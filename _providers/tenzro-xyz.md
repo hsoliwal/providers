@@ -18,37 +18,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 73
+- acting_count: 72
   human_in_the_loop: 4
-  name: Tenzro Xyz Agentic Access
+  name: tenzro-xyz Agentic Access
   operation_count: 159
   slug: tenzro-xyz-agentic-access
-  summary_line: 159 operations · 73 acting · 4 human-in-the-loop
+  summary_line: 159 operations · 72 acting · 4 human-in-the-loop
 api_count: 2
 apis:
 - description: Browse the curated catalogue; manage credits, billing, keys, plans and rentals; place and pay orders; run Datasets, Fieldwork, Voices and Forecasts. Chat, embeddings, images, speech and the model list
@@ -74,11 +84,13 @@ apis:
   slug: tenzro-xyz-audio-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Billing API from tenzro-xyz — 14 operation(s) for billing.
   name: tenzro-xyz Billing API
   slug: tenzro-xyz-billing-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalogue API from tenzro-xyz — 10 operation(s) for catalogue.
   name: tenzro-xyz Catalogue API
   slug: tenzro-xyz-catalogue-api
@@ -99,6 +111,7 @@ apis:
   slug: tenzro-xyz-embeddings-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fieldwork API from tenzro-xyz — 23 operation(s) for fieldwork.
   name: tenzro-xyz Fieldwork API
   slug: tenzro-xyz-fieldwork-api
@@ -129,6 +142,7 @@ apis:
   slug: tenzro-xyz-keys-api
 - baseURL: https://api.tenzro.xyz/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Models API from tenzro-xyz — 1 operation(s) for models.
   name: tenzro-xyz Models API
   slug: tenzro-xyz-models-api
@@ -144,6 +158,7 @@ apis:
   slug: tenzro-xyz-plans-rentals-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Time API from tenzro-xyz — 6 operation(s) for time.
   name: tenzro-xyz Time API
   slug: tenzro-xyz-time-api
@@ -154,11 +169,13 @@ apis:
   slug: tenzro-xyz-videos-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Vision API from tenzro-xyz — 13 operation(s) for vision.
   name: tenzro-xyz Vision API
   slug: tenzro-xyz-vision-api
 - baseURL: https://api.tenzro.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Voices API from tenzro-xyz — 23 operation(s) for voices.
   name: tenzro-xyz Voices API
   slug: tenzro-xyz-voices-api
@@ -169,6 +186,11 @@ apis:
   slug: tenzro-xyz-chat-completions-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/tenzro-xyz/capabilities/tenzro-xyz-capability-edges.yml
+  title: tenzro-xyz Business Capability Map
+  type: CapabilityMap
+  url: capabilities/tenzro-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tenzro-xyz/agentic-access/tenzro-xyz-agentic-access.yml
   title: ''
@@ -290,21 +312,21 @@ modified: '2026-10-29'
 name: tenzro-xyz
 nav: Providers
 network: true
-overview: 'tenzro-xyz publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API keys API, Audio API, and 21 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MCP, and Platform.
+overview: 'tenzro-xyz publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, API keys API, Audio API, and 21 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MCP, and Platform.
 
 
   The tenzro-xyz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenzro-xyz''s developer surface includes authentication, documentation, support, pricing, and 18 more developer resources.'
+  tenzro-xyz''s developer surface includes authentication, documentation, support, pricing, and 19 more developer resources.'
 plans:
-- name: Tenzro Xyz Plans Pricing
+- name: tenzro-xyz Plans Pricing
   plan_count: 2
   slug: tenzro-xyz-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Tenzro Xyz Rate Limits
+  name: tenzro-xyz Rate Limits
   slug: tenzro-xyz-rate-limits
 rules:
 - authorship: generated
@@ -320,35 +342,52 @@ rules:
     warn: 3
   slug: tenzro-xyz-rules
 scopes:
-- name: Tenzro Xyz Scopes
-  scope_count: 0
+- name: tenzro-xyz Scopes
+  scope_count: 13
   slug: tenzro-xyz-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 13 scopes
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 15.1
+      score: 20.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 63.8
     catalog_earned_first_party: 16.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 51.3
-    developer_ergonomics: 30.2
+    contract_quality: 57.8
+    developer_ergonomics: 36.5
     discoverability: 68.3
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.2
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -374,13 +413,13 @@ score:
 screenshot: https://apis.io/screenshots/tenzro-xyz/tenzro-xyz-2026-11-03T144443.png
 security:
 - kind: authentication
-  name: Tenzro Xyz Authentication
+  name: tenzro-xyz Authentication
   slug: tenzro-xyz-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Tenzro Xyz Domain Security
+  name: tenzro-xyz Domain Security
   slug: tenzro-xyz-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: list-models

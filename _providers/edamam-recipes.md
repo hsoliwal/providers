@@ -11,37 +11,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Edamam Recipes Agentic Access
+  name: Edamam Agentic Access
   operation_count: 14
   slug: edamam-recipes-agentic-access
   summary_line: 14 operations · 7 acting
@@ -97,7 +107,7 @@ apis:
   description: Daily values
   name: Edamam Values API
   slug: edamam-recipes-values-api
-artifact_total: 77
+artifact_total: 79
 collections:
 - collection_type: open
   name: Food Database API
@@ -142,6 +152,51 @@ collections:
   name: Food Database Food Nutrition Request - AI Vision (Beta) Food Nutrition Request - AI Vision (Beta) values API
   slug: open-edamam-recipes-values-api
 common:
+- group: design
+  href: https://artifacts.apis.io/edamam-recipes/rules/edamam-recipes-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/edamam-recipes-rules.yml
+- group: design
+  href: https://artifacts.apis.io/edamam-recipes/rules/edamam-recipes-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/edamam-recipes-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/edamam-recipes/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/edamam-recipes/data-model/edamam-recipes-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/edamam-recipes-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/edamam-recipes/errors/edamam-recipes-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/edamam-recipes-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/edamam-recipes/conformance/edamam-recipes-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/edamam-recipes-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/edamam-recipes/overlays/edamam-recipes-planner-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/edamam-recipes-planner-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/edamam-recipes/mcp/edamam-recipes-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/edamam-recipes-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/edamam-recipes/hosts/edamam-recipes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/edamam-recipes-hosts.yml
 - group: commercial
   href: https://artifacts.apis.io/edamam-recipes/finops/edamam-recipes-finops.yml
   title: ''
@@ -194,18 +249,6 @@ common:
   title: ''
   type: FAQ
   url: https://developer.edamam.com/api/faq
-- group: operate
-  title: ''
-  type: Support
-  url: https://developer.edamam.com/support
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.edamam.com/page/api-terms-and-conditions
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.edamam.com/page/privacy-policy
 - group: commercial
   href: https://artifacts.apis.io/edamam-recipes/plans/edamam-recipes-plans-pricing.yml
   title: ''
@@ -295,7 +338,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Edamam Recipes Finops
+  name: Edamam Finops
   primary_unit: ''
   service_category: ''
   slug: edamam-recipes-finops
@@ -342,25 +385,29 @@ jsonld:
   property_count: 18
   slug: edamam-recipes-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.edamam.com requiring an API key.
+  name: Edamam MCP Server
+  slug: edamam-recipes-mcp-yml
 modified: '2026-10-06'
 name: Edamam
 nav: Providers
 network: true
-overview: 'Edamam publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Food Nutrition Request - AI Vision (Beta) API, Food Request Step 1 - Parser API, Food Request Step 2 - Nutrients API, and 7 more. Tagged areas include Food and Beverage, Recipes, Nutrition, Diet, and Allergens.
+overview: 'Edamam publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Food Nutrition Request - AI Vision (Beta) API, Food Request Step 1 - Parser API, Food Request Step 2 - Nutrients API, and 7 more. Tagged areas include Food and Beverage, Recipes, Nutrition, Diet, and Allergens.
 
 
   The Edamam catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Edamam''s developer surface includes engineering blog, authentication, documentation, signup flow, FAQ, support, tooling, and 16 more developer resources.'
+  Edamam''s developer surface includes engineering blog, authentication, documentation, signup flow, FAQ, tooling, and 23 more developer resources.'
 plans:
-- name: Edamam Recipes Plans Pricing
+- name: Edamam Plans Pricing
   plan_count: 0
   slug: edamam-recipes-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Edamam Recipes Rate Limits
+  name: Edamam Rate Limits
   slug: edamam-recipes-rate-limits
 rules:
 - authorship: generated
@@ -387,39 +434,59 @@ rules:
     warn: 6
   slug: edamam-recipes-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.93
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 32
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
-    access_clarity: 17.1
-    contract_governance: 27.3
-    contract_quality: 62.3
-    developer_ergonomics: 40.5
-    discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 37.9
+    access_clarity: 19.1
+    contract_governance: 31.8
+    contract_quality: 68.1
+    developer_ergonomics: 41.3
+    discoverability: 73.3
+    operational_transparency: 4.8
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 20.0
       total: 10
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -427,13 +494,17 @@ score:
 screenshot: https://apis.io/screenshots/edamam-recipes/edamam-recipes-2026-06-20T180448.png
 security:
 - kind: authentication
-  name: Edamam Recipes Authentication
+  name: Edamam Authentication
   slug: edamam-recipes-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Edamam Recipes Domain Security
+  name: Edamam Domain Security
   slug: edamam-recipes-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: edamam-recipes-plan-meal-and-shopping
+  slug: edamam-recipes-plan-meal-and-shopping
 slug: edamam-recipes
 solutions:
 - description: $9/mo, 10,000 calls/mo, 10 calls/min, third-party web recipes, 10-day trial.

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -66,6 +76,10 @@ common:
   title: ''
   type: Hub
   url: https://www.remind.com/hub
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.remind.com/integrations
 - group: build
   title: ''
   type: ShareSDK
@@ -134,6 +148,26 @@ common:
   title: ''
   type: PartnerContact
   url: mailto:partners@remind.com
+- group: commercial
+  href: https://artifacts.apis.io/remind/terms/remind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/remind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/remind/eligibility/remind-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/remind-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/remind/ai-preferences/remind-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/remind-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/remind/data-license/remind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/remind-data-license.yml
 created: '2026-05-25'
 description: Remind is a K-12 school-home communication platform that lets teachers, schools, and districts message students and families by text, app, email, and voice without exchanging personal phone numbers. The product line includes Remind Chat, a free two-way messaging service used by individual teachers and classrooms, and Remind Hub, a paid district-wide communications platform with administrative controls, SIS integration, delivery analytics, and translation into 90+ languages. Remind reports use in roughly 80% of US public schools and by a majority of US teachers. In November 2023, Santa Barbara-based ParentSquare acquired Remind, and the combined company now operates under the ParentSquare name with Remind Hub continuing for existing district customers and Remind Chat continuing for classroom-level use; Remind Tutoring was discontinued as part of the combination. Remind's only externally documented developer surface is the Share on Remind SDK (the "Remind Share SDK"), a partner
   program that lets approved third-party content providers embed the Remind composer into their own product, authenticate Remind users via OAuth 2.0, serve shareable content and previews via partner-hosted webhooks, and ship messages back through Remind. The Share SDK is accessed by application through partners@remind.com and the developer console at remind.com/integrations; there is no public self-serve REST API, no published OpenAPI specification, and no general-purpose messaging API for sending Remind messages from third-party systems.
@@ -146,35 +180,47 @@ network: true
 overview: 'Remind is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Messaging, Communications, Education, K-12, and School Communication.
 
 
-  Remind''s developer surface includes engineering blog, pricing, privacy policy, terms of service, GitHub presence, YouTube channel, and 17 more developer resources.'
-random_paper: 15
+  Remind''s developer surface includes engineering blog, pricing, privacy policy, terms of service, GitHub presence, YouTube channel, and 22 more developer resources.'
+random_paper: 39
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 18.4
+      score: 18.1
+      weight: 0.15
+    base: 11.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.85
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
-    operational_transparency: 15.8
-  previous_composite: 10.0
+    operational_transparency: 14.3
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -204,7 +250,7 @@ tags:
 - OAuth
 - Webhook
 - Share SDK
-- ParentSquare
+- Parent Square
 - Authentication
 website: https://www.remind.com
 ---

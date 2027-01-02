@@ -22,37 +22,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: documented
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.7
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 158
-  human_in_the_loop: 5
+- acting_count: 165
+  human_in_the_loop: 4
   name: Salesforce Agentic Access
-  operation_count: 367
+  operation_count: 392
   slug: salesforce-agentic-access
-  summary_line: 367 operations · 158 acting · 5 human-in-the-loop
+  summary_line: 392 operations · 165 acting · 4 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://{instance}.salesforce.com/services/data
@@ -387,12 +397,12 @@ apis:
   description: OAuth 2.0 token operations for obtaining access tokens using client credentials or authorization code flows.
   name: Salesforce Authentication API
   phrasing_intents:
-  - id: getAccessToken
-    intent: Get a Marketing Cloud access token
-    question: How do I get an access token for server-to-server Marketing Cloud calls?
   - id: AuthenticationConfigurationEndpoint
     intent: Read the org's auth configuration
     question: Which login options and auth providers does this org expose?
+  - id: getAccessToken
+    intent: Get a Marketing Cloud access token
+    question: How do I get an access token for server-to-server Marketing Cloud calls?
   phrasing_ops: 2
   slug: salesforce-authentication-api
 - baseURL: https://{instance}.salesforce.com/services/data
@@ -712,6 +722,7 @@ apis:
   slug: salesforce-configuration-api
 - baseURL: https://{instance}.salesforce.com/services/data/v{version}/chatter
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The Salesforce Connect REST API (formerly Chatter API) provides access to Salesforce Chatter feeds, groups, users, topics, and file sharing features. It also exposes Experience Cloud (community) data '
   name: Salesforce Connect API (Chatter)
   phrasing_intents:
@@ -3193,7 +3204,7 @@ common:
   url: https://www.salesforce.com/
 - group: other
   href: https://artifacts.apis.io/salesforce/capabilities/salesforce-capability-edges.yml
-  title: ''
+  title: Salesforce Business Capability Map
   type: CapabilityMap
   url: capabilities/salesforce-capability-edges.yml
 - group: build
@@ -3278,7 +3289,7 @@ common:
   url: llms/salesforce-llms.txt
 - group: other
   href: https://artifacts.apis.io/salesforce/grpc/salesforce-pubsub-api.proto
-  title: ''
+  title: Pub/Sub API (gRPC)
   type: Protobuf
   url: grpc/salesforce-pubsub-api.proto
 - group: design
@@ -3338,27 +3349,27 @@ common:
   url: data-model/salesforce-data-model.yml
 - group: other
   href: https://artifacts.apis.io/salesforce/overlays/salesforce-overlay.yaml
-  title: ''
+  title: Salesforce (aggregate) enhancements
   type: Overlay
   url: overlays/salesforce-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/salesforce/overlays/salesforce-rest-api-overlay.yaml
-  title: ''
+  title: Salesforce REST API enhancements
   type: Overlay
   url: overlays/salesforce-rest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/salesforce/overlays/salesforce-bulk-api-2-overlay.yaml
-  title: ''
+  title: Salesforce Bulk API 2.0 enhancements
   type: Overlay
   url: overlays/salesforce-bulk-api-2-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/salesforce/overlays/salesforce-ui-api-overlay.yaml
-  title: ''
+  title: Salesforce UI API enhancements
   type: Overlay
   url: overlays/salesforce-ui-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/salesforce/overlays/salesforce-marketing-cloud-rest-overlay.yaml
-  title: ''
+  title: Salesforce Marketing Cloud REST enhancements
   type: Overlay
   url: overlays/salesforce-marketing-cloud-rest-overlay.yaml
 - group: build
@@ -3367,117 +3378,117 @@ common:
   url: https://www.postman.com/kinlaneapi/salesforce/overview
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-bulk-delete-records-workflow.yml
-  title: ''
+  title: Bulk Delete Records
   type: Arazzo
   url: arazzo/salesforce-bulk-delete-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-bulk-insert-records-workflow.yml
-  title: ''
+  title: Bulk Insert Records
   type: Arazzo
   url: arazzo/salesforce-bulk-insert-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-bulk-query-workflow.yml
-  title: ''
+  title: Bulk Query
   type: Arazzo
   url: arazzo/salesforce-bulk-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-bulk-upsert-records-workflow.yml
-  title: ''
+  title: Bulk Upsert Records
   type: Arazzo
   url: arazzo/salesforce-bulk-upsert-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-create-account-with-contacts-workflow.yml
-  title: ''
+  title: Create Account with Contact
   type: Arazzo
   url: arazzo/salesforce-create-account-with-contacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-create-case-for-contact-workflow.yml
-  title: ''
+  title: Create Case for Contact
   type: Arazzo
   url: arazzo/salesforce-create-case-for-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-create-lead-and-convert-workflow.yml
-  title: ''
+  title: Create Lead and Follow-up Records
   type: Arazzo
   url: arazzo/salesforce-create-lead-and-convert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-create-opportunity-with-contact-role-workflow.yml
-  title: ''
+  title: Create Opportunity with Contact Role
   type: Arazzo
   url: arazzo/salesforce-create-opportunity-with-contact-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-create-record-workflow.yml
-  title: ''
+  title: Create Record
   type: Arazzo
   url: arazzo/salesforce-create-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-delete-record-workflow.yml
-  title: ''
+  title: Delete Record
   type: Arazzo
   url: arazzo/salesforce-delete-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-describe-sobject-workflow.yml
-  title: ''
+  title: Describe SObject
   type: Arazzo
   url: arazzo/salesforce-describe-sobject-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-get-list-view-records-workflow.yml
-  title: ''
+  title: Get Records for a List View
   type: Arazzo
   url: arazzo/salesforce-get-list-view-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-get-org-limits-workflow.yml
-  title: ''
+  title: Get Org Limits
   type: Arazzo
   url: arazzo/salesforce-get-org-limits-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-get-picklist-values-workflow.yml
-  title: ''
+  title: Get Picklist Values for a Record Type
   type: Arazzo
   url: arazzo/salesforce-get-picklist-values-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-get-record-ui-workflow.yml
-  title: ''
+  title: Get a Record UI Representation
   type: Arazzo
   url: arazzo/salesforce-get-record-ui-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-mc-manage-contacts-workflow.yml
-  title: ''
+  title: Look Up and Remove a Contact
   type: Arazzo
   url: arazzo/salesforce-mc-manage-contacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-mc-manage-data-extension-workflow.yml
-  title: ''
+  title: Upsert and Read Data Extension Rows
   type: Arazzo
   url: arazzo/salesforce-mc-manage-data-extension-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-mc-manage-journey-workflow.yml
-  title: ''
+  title: Enter a Contact into a Journey
   type: Arazzo
   url: arazzo/salesforce-mc-manage-journey-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-mc-send-triggered-email-workflow.yml
-  title: ''
+  title: Send a Triggered Email
   type: Arazzo
   url: arazzo/salesforce-mc-send-triggered-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-soql-query-workflow.yml
-  title: ''
+  title: SOQL Query
   type: Arazzo
   url: arazzo/salesforce-soql-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-sosl-search-workflow.yml
-  title: ''
+  title: SOSL Search
   type: Arazzo
   url: arazzo/salesforce-sosl-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-update-record-workflow.yml
-  title: ''
+  title: Update Record
   type: Arazzo
   url: arazzo/salesforce-update-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce/arazzo/salesforce-upsert-by-external-id-workflow.yml
-  title: ''
+  title: Upsert by External Id
   type: Arazzo
   url: arazzo/salesforce-upsert-by-external-id-workflow.yml
 - group: start
@@ -3670,101 +3681,134 @@ common:
   type: Vocabulary
   url: vocabulary/salesforce-vocabulary.yaml
 - group: other
-  title: ''
+  title: AirKit
   type: Subsidiary
   url: https://apis.io/providers/airkit/
 - group: other
-  title: ''
+  title: Buddy Media
   type: Subsidiary
   url: https://apis.io/providers/buddy-media/
 - group: other
-  title: ''
+  title: Cimulate
   type: Subsidiary
   url: https://apis.io/providers/cimulate/
 - group: other
-  title: ''
+  title: Clockwise
   type: Subsidiary
   url: https://apis.io/providers/clockwise/
 - group: other
-  title: ''
+  title: convergence
   type: Subsidiary
   url: https://apis.io/providers/convergence/
 - group: other
-  title: ''
+  title: Demandware
   type: Subsidiary
   url: https://apis.io/providers/demandware/
 - group: other
-  title: ''
+  title: Exact Target
   type: Subsidiary
   url: https://apis.io/providers/exact-target/
 - group: other
-  title: ''
+  title: Heroku
   type: Subsidiary
   url: https://apis.io/providers/heroku/
 - group: other
-  title: ''
+  title: Informatica
   type: Subsidiary
   url: https://apis.io/providers/informatica/
 - group: other
-  title: ''
+  title: MuleSoft
   type: Subsidiary
   url: https://apis.io/providers/mulesoft/
 - group: other
-  title: ''
+  title: Own (OwnBackup)
   type: Subsidiary
   url: https://apis.io/providers/own-ownbackup/
 - group: other
-  title: ''
+  title: Salesforce Marketing Cloud Account Engagement (Pardot)
   type: Subsidiary
   url: https://apis.io/providers/pardot/
 - group: other
-  title: ''
+  title: Regrello
   type: Subsidiary
   url: https://apis.io/providers/regrello/
 - group: other
-  title: ''
+  title: Salesforce Automation
   type: Subsidiary
   url: https://apis.io/providers/salesforce-automation/
 - group: other
-  title: ''
+  title: Salesforce Commerce Cloud
   type: Subsidiary
   url: https://apis.io/providers/salesforce-commerce-cloud/
 - group: other
-  title: ''
+  title: Salesforce Experience Cloud
   type: Subsidiary
   url: https://apis.io/providers/salesforce-experience-cloud/
 - group: other
-  title: ''
+  title: Salesforce Sales Cloud
   type: Subsidiary
   url: https://apis.io/providers/salesforce-sales-cloud/
 - group: other
-  title: ''
+  title: Slack
   type: Subsidiary
   url: https://apis.io/providers/slack/
 - group: other
-  title: ''
+  title: Spiff
   type: Subsidiary
   url: https://apis.io/providers/spiff/
 - group: other
-  title: ''
+  title: Spindle Technologies
   type: Subsidiary
   url: https://apis.io/providers/spindle-technologies/
 - group: other
-  title: ''
+  title: Steelbrick
   type: Subsidiary
   url: https://apis.io/providers/steelbrick/
 - group: other
-  title: ''
+  title: Tableau
   type: Subsidiary
   url: https://apis.io/providers/tableau/
 - group: other
-  title: ''
+  title: Vlocity
   type: Subsidiary
   url: https://apis.io/providers/vlocity/
 - group: other
-  title: ''
+  title: Zoomin
   type: Subsidiary
   url: https://apis.io/providers/zoomin/
+- group: other
+  href: https://artifacts.apis.io/salesforce/privacy/salesforce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesforce-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/salesforce-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/salesforce-partner-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/AgentforceMobileSDK-iOS
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/AgentforceMobileSDK-ReactNative
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/AgentforceMobileSDK-Android
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/financial-services-agentic-advisor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/salesforce/zana
 created: '2025-06-05'
 description: Salesforce is a cloud-based customer relationship management (CRM) platform that provides a comprehensive suite of enterprise applications for sales, service, marketing, commerce, analytics and AI. Its Lightning Platform exposes REST, SOAP, Bulk 2.0, Streaming, GraphQL, Metadata, Tooling and gRPC Pub/Sub APIs, alongside the Agentforce agent and models APIs, letting developers query, write and subscribe to org data programmatically.
 examples:
@@ -19492,13 +19536,13 @@ modified: '2026-09-16'
 name: Salesforce
 nav: Providers
 network: true
-overview: 'Salesforce publishes 185 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, Streaming API, Platform Events API, and 182 more. Tagged areas include Fortune 500, Artificial Intelligence, Analytics, Cloud, and Commerce.
+overview: 'Salesforce publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 185 APIs, including REST API, Streaming API, Platform Events API, and 182 more. Tagged areas include Fortune 500, Artificial Intelligence, Analytics, Cloud, and Commerce.
 
 
   The Salesforce catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Salesforce''s developer surface includes authentication, sandbox, changelog, CLI, developer portal, documentation, getting-started guide, and 136 more developer resources.'
+  Salesforce''s developer surface includes authentication, sandbox, changelog, CLI, developer portal, documentation, getting-started guide, and 144 more developer resources.'
 plans:
 - name: Salesforce Plans Pricing
   plan_count: 6
@@ -19531,7 +19575,7 @@ press:
 - date: ''
   title: 'Salesforce Investor Relations: Salesforce.com, Inc.'
   url: https://investor.salesforce.com/overview/default.aspx
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 9
   name: Salesforce Rate Limits
@@ -19561,16 +19605,16 @@ rules:
     warn: 3
   slug: salesforce-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 54
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Salesforce API Rules
-  rule_count: 13
+  rule_count: 69
   severity_counts:
-    error: 5
+    error: 41
     hint: 0
-    info: 2
-    warn: 6
+    info: 7
+    warn: 21
   slug: salesforce-rules
 - authorship: generated
   effective_rule_count: 69
@@ -19591,28 +19635,45 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 90.6
+  composite: 88.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 15.1
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 77.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 88.62
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 57
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 72.9
-    developer_ergonomics: 94.6
-    discoverability: 75.0
-    operational_transparency: 86.8
+    contract_quality: 74.5
+    developer_ergonomics: 94.8
+    discoverability: 76.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 90.4
+  previous_composite: 88.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -19620,7 +19681,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 266
+      total: 153
     mcp: first-party
     skills: derived
   regulatory:
@@ -19636,9 +19697,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

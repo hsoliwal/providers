@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://myapp.t.pipehero.app
@@ -56,7 +66,7 @@ apis:
   description: The Webhooks API from pipehero-app — 10 operation(s) for webhooks.
   name: pipehero-app Webhooks API
   slug: pipehero-app-webhooks-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/pipehero-app/rules/pipehero-app-rules.yml
@@ -151,6 +161,21 @@ common:
   title: ''
   type: APIReference
   url: https://pipehero.app/docs/apis
+- group: commercial
+  href: https://artifacts.apis.io/pipehero-app/terms/pipehero-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pipehero-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pipehero-app/privacy/pipehero-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pipehero-app-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/pipehero-app/data-license/pipehero-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pipehero-app-data-license.yml
 created: '2026-10-30'
 description: Pipehero provides webhook tunneling, real-time inspection, replay, signature verification, and an AI-powered MCP server that can read and replay webhooks, expose local services to cloud AI clients, and offer a full API workspace for developers to document, test, and monitor APIs using real traffic, all via a secure HTTPS tunnel and a developer-friendly interface.
 image: https://pipehero.app/og.png
@@ -169,15 +194,15 @@ overview: 'pipehero-app is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The pipehero-app catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  pipehero-app''s developer surface includes CLI, authentication, documentation, getting-started guide, pricing, API reference, and 14 more developer resources.'
+  pipehero-app''s developer surface includes CLI, authentication, documentation, getting-started guide, pricing, API reference, and 17 more developer resources.'
 plans:
-- name: Pipehero App Plans Pricing
+- name: pipehero-app Plans Pricing
   plan_count: 0
   slug: pipehero-app-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: Pipehero App Rate Limits
+  name: pipehero-app Rate Limits
   slug: pipehero-app-rate-limits
 rules:
 - authorship: generated
@@ -192,30 +217,42 @@ rules:
     info: 1
     warn: 0
   slug: pipehero-app-rules
-scopes:
-- name: Pipehero App Scopes
-  scope_count: 0
-  slug: pipehero-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 31.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.72
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 31.9
     contract_governance: 19.7
-    contract_quality: 10.7
-    developer_ergonomics: 40.5
-    discoverability: 70.0
+    contract_quality: 13.1
+    developer_ergonomics: 55.8
+    discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 32.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.7
   provenance:
     conformance: derived
     contracts:
@@ -229,22 +266,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/pipehero-app/pipehero-app-2026-11-03T141240.png
 security:
 - kind: authentication
-  name: Pipehero App Authentication
+  name: pipehero-app Authentication
   slug: pipehero-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pipehero App Domain Security
+  name: pipehero-app Domain Security
   slug: pipehero-app-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: pipehero-app

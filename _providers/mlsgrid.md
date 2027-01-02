@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,36 +63,74 @@ apis:
   baseurl_source: declared
   description: Enumerated lookup values per originating MLS.
   name: mlsgrid Lookup API
+  phrasing_intents:
+  - id: listLookups
+    intent: List lookup values for an MLS system
+    question: What enumerated values does a particular MLS use for a field like property type?
+  phrasing_ops: 1
   slug: mlsgrid-lookup-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Listing media (photos, virtual tours) expanded from Property.
   name: mlsgrid Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List media records
+    question: How do I replicate media records from an MLS?
+  phrasing_ops: 1
   slug: mlsgrid-media-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Real estate agents (RESO Data Dictionary Member resource).
   name: mlsgrid Member API
+  phrasing_intents:
+  - id: listMembers
+    intent: List member (agent) records
+    question: How do I pull agent records from the MLS Grid member feed?
+  phrasing_ops: 1
   slug: mlsgrid-member-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: OData service and EDMX metadata.
   name: mlsgrid Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the API metadata document
+    question: What entity types and properties does the MLS Grid API expose?
+  phrasing_ops: 1
   slug: mlsgrid-metadata-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Brokerage offices (RESO Data Dictionary Office resource).
   name: mlsgrid Office API
+  phrasing_intents:
+  - id: listOffices
+    intent: List brokerage offices
+    question: How do I get the brokerage offices from an originating system?
+  phrasing_ops: 1
   slug: mlsgrid-office-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Open house events (RESO Data Dictionary OpenHouse resource).
   name: mlsgrid OpenHouse API
+  phrasing_intents:
+  - id: listOpenHouses
+    intent: List open house events
+    question: How do I pull open house events from the MLS Grid?
+  phrasing_ops: 1
   slug: mlsgrid-openhouse-api
 - baseURL: https://api.mlsgrid.com/v2/
   baseurl_source: declared
   description: Property listings (RESO Data Dictionary Property resource).
   name: mlsgrid Property API
+  phrasing_intents:
+  - id: listProperties
+    intent: Replicate property listings from an MLS
+    question: How do I pull property listings from an MLS board into my app?
+  - id: getProperty
+    intent: Get a single property record
+    question: How do I look up one property by its listing key?
+  phrasing_ops: 2
   slug: mlsgrid-property-api
 artifact_total: 45
 collections:
@@ -111,6 +159,11 @@ collections:
   name: MLS Grid RESO Web API
   slug: open-mlsgrid-reso-web-api
 common:
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/capabilities/mlsgrid-capability-edges.yml
+  title: Mlsgrid Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mlsgrid-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -236,15 +289,15 @@ common:
   type: Documentation
   url: https://docs.mlsgrid.com/master.md
 - group: docs
-  title: ''
+  title: API Version 2.0
   type: Documentation
   url: https://docs.mlsgrid.com/api-documentation/api-version-2.0.md
 - group: docs
-  title: ''
+  title: Documentation Sitemap
   type: Documentation
   url: https://docs.mlsgrid.com/sitemap.md
 - group: other
-  title: ''
+  title: Resources and Guides
   type: Resources
   url: https://www.mlsgrid.com/resources
 - group: commercial
@@ -256,7 +309,7 @@ common:
   type: TermsOfService
   url: https://app.mlsgrid.com/termsofuse
 - group: operate
-  title: ''
+  title: Contact MLS Grid
   type: Support
   url: https://www.mlsgrid.com/contact-us
 - group: operate
@@ -272,11 +325,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/mlsgrid
 - group: docs
-  title: ''
+  title: RESO Data Dictionary
   type: Documentation
   url: https://www.reso.org/data-dictionary/
 - group: docs
-  title: ''
+  title: RESO Web API Specification
   type: Documentation
   url: https://www.reso.org/reso-web-api/
 - group: commercial
@@ -320,17 +373,42 @@ common:
   type: X-WellKnownProbe
   url: well-known/mlsgrid-well-known.yml
 - group: docs
-  title: ''
+  title: MLS Grid Web API 2.0 Reference
   type: APIReference
   url: https://docs.mlsgrid.com/api-documentation/api-version-2.0.md
 - group: start
-  title: ''
+  title: Register and Activate a Data Consumer Account
   type: GettingStarted
   url: https://docs.mlsgrid.com/data-consumer-guides/how-to-register-and-activate-an-mls-grid-data-consumer-account.md
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://docs.mlsgrid.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mlsgrid/terms/mlsgrid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mlsgrid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/privacy/mlsgrid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mlsgrid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mlsgrid/eligibility/mlsgrid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mlsgrid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mlsgrid/ai-preferences/mlsgrid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mlsgrid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mlsgrid/data-license/mlsgrid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mlsgrid-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: The MLS Grid is a normalized, RESO-compliant data distribution platform that gives brokers, MLSs, and application vendors a single OData v4 Web API and one master data license agreement covering 50+ participating MLSs across the United States. Built on the RESO Data Dictionary, the MLS Grid Web API standardizes Property, Member, Office, OpenHouse, Media, and Lookup resources for IDX, VOW, broker-only, and product-development use cases, replacing the per-MLS RETS feed sprawl that historically burdened real-estate technology vendors.
 examples:
@@ -379,18 +457,18 @@ modified: '2026-09-17'
 name: Mlsgrid
 nav: Providers
 network: true
-overview: 'Mlsgrid publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lookup API, Media API, Member API, and 4 more. Tagged areas include Real Estate, Property Listings, MLS, RESO, and Data Replication.
+overview: 'Mlsgrid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Lookup API, Media API, Member API, and 4 more. Tagged areas include Real Estate, Property Listings, MLS, RESO, and Data Replication.
 
 
   The Mlsgrid catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mlsgrid''s developer surface includes pricing, signup flow, FAQ, engineering blog, changelog, code examples, authentication, and 43 more developer resources.'
+  Mlsgrid''s developer surface includes pricing, signup flow, FAQ, engineering blog, changelog, code examples, authentication, and 49 more developer resources.'
 plans:
 - name: Mlsgrid Plans Pricing
   plan_count: 2
   slug: mlsgrid-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 4
   name: Mlsgrid Rate Limits
@@ -421,9 +499,20 @@ rules:
   slug: mlsgrid-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 63.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.6
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 83.0
     catalog_earned_first_party: 20.0
     catalog_gap: 32.0
@@ -431,13 +520,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 45.5
-    contract_quality: 68.1
-    developer_ergonomics: 58.9
+    contract_quality: 75.8
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 63.0
+    operational_transparency: 47.6
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -453,9 +542,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.0
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Core TypeScript library distributed as the `better-auth` npm package. Configured in the application backend to expose sign-in / sign-up / session endpoints that the developer mounts under their own do
@@ -90,7 +100,7 @@ common:
   type: ContributionGuide
   url: https://github.com/better-auth/better-auth/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/better-auth/better-auth/blob/main/LICENSE
 - group: auth
@@ -130,6 +140,26 @@ common:
   title: ''
   type: Blog
   url: https://better-auth.com/blog/rss.xml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/better-auth/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/better-auth/agent-auth-protocol
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/better-auth/agent-auth
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/better-auth/better-auth-cursor-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/better-auth/better-icons
 created: '2026-05-23'
 description: Better Auth is a framework-agnostic authentication and authorization library for TypeScript. Unlike hosted identity providers, Better Auth runs inside the developer's own application against their own database (Postgres, MySQL, SQLite, MongoDB via adapters). The core library supports credential, social, magic-link, OTP, passkey, and SSO sign-in, with plugins for organizations / teams / RBAC, API keys, two-factor authentication, JWT, generic OAuth, SAML / SSO, and SCIM. It integrates with Next.js, Nuxt, SvelteKit, Astro, Hono, and 20+ other frameworks. An optional managed dashboard with audit logs, breached-password detection, bot-protection, and self-service enterprise SSO is available at dash.better-auth.com.
 finops:
@@ -153,19 +183,35 @@ network: true
 overview: 'Better Auth is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Authentication, Authorization, TypeScript, Library, and Open Source.
 
 
-  Better Auth''s developer surface includes documentation, GitHub presence, engineering blog, and 15 more developer resources.'
+  Better Auth''s developer surface includes documentation, GitHub presence, engineering blog, and 20 more developer resources.'
 plans:
 - name: Better Auth Plans Pricing
   plan_count: 1
   slug: better-auth-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Better Auth Rate Limits
   slug: better-auth-rate-limits
 score:
   band: emerging
-  composite: 21.8
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 18.4
+      score: 10.0
+      weight: 0.15
+    - against: base
+      contribution: 8.35
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 16.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.57
   coverage:
     artifact_dirs: 9
     catalog_earned: 44.0
@@ -173,18 +219,18 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 73.3
-    operational_transparency: 26.3
+    developer_ergonomics: 22.6
+    discoverability: 80.0
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 21.8
+  previous_composite: 23.0
   provenance:
     mcp: first-party
   regulatory:
@@ -192,9 +238,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -205,7 +251,7 @@ security:
 - kind: domain-security
   name: Better Auth Domain Security
   slug: better-auth-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: better-auth
 tags:
 - Authentication

@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,30 +21,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: 4Chan Agentic Access
+  name: 4chan Agentic Access
   operation_count: 6
   slug: 4chan-agentic-access
   summary_line: 6 operations
@@ -54,6 +67,7 @@ apis:
   slug: 4chan-archive-api
 - baseURL: https://a.4cdn.org
   baseurl_source: declared
+  conformant_ops: 1
   description: List of all boards on 4chan and 4channel and their per-board settings.
   name: 4chan Boards API
   slug: 4chan-boards-api
@@ -201,38 +215,48 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/4chan-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/4chan/terms/4chan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4chan-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/4chan/data-license/4chan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4chan-data-license.yml
 created: '2026-05-28'
 description: 4chan is a simple image-based bulletin board where anyone can post comments and share images across topic-specific boards. 4chan exposes a read-only JSON API (launched September 2012) that serves the same board, thread, catalog, and archive data consumed by the public site via static JSON files at a.4cdn.org. The API supports GET/HEAD/OPTIONS only — there is no posting, authentication, or write surface.
 examples:
 - key_count: 29
-  name: 4Chan Api Board Example
+  name: 4chan Api Board Example
   slug: 4chan-api-board-example
 - key_count: 1
-  name: 4Chan Api Boards Response Example
+  name: 4chan Api Boards Response Example
   slug: 4chan-api-boards-response-example
 - key_count: 2
-  name: 4Chan Api Catalog Page Example
+  name: 4chan Api Catalog Page Example
   slug: 4chan-api-catalog-page-example
 - key_count: 3
-  name: 4Chan Api Cooldowns Example
+  name: 4chan Api Cooldowns Example
   slug: 4chan-api-cooldowns-example
 - key_count: 1
-  name: 4Chan Api Index Page Response Example
+  name: 4chan Api Index Page Response Example
   slug: 4chan-api-index-page-response-example
 - key_count: 1
-  name: 4Chan Api Index Page Thread Example
+  name: 4chan Api Index Page Thread Example
   slug: 4chan-api-index-page-thread-example
 - key_count: 43
-  name: 4Chan Api Post Example
+  name: 4chan Api Post Example
   slug: 4chan-api-post-example
 - key_count: 1
-  name: 4Chan Api Thread Response Example
+  name: 4chan Api Thread Response Example
   slug: 4chan-api-thread-response-example
 - key_count: 3
-  name: 4Chan Api Threadlist Entry Example
+  name: 4chan Api Threadlist Entry Example
   slug: 4chan-api-threadlist-entry-example
 - key_count: 2
-  name: 4Chan Api Threadlist Page Example
+  name: 4chan Api Threadlist Page Example
   slug: 4chan-api-threadlist-page-example
 image: https://s.4cdn.org/image/fp/logo-transparent.png
 json_schemas:
@@ -276,43 +300,43 @@ json_schemas:
   property_count: 0
   slug: 4chan-api-threadlist-response
 json_structures:
-- name: 4Chan Api Archive Response Structure
+- name: 4chan Api Archive Response Structure
   property_count: 0
   slug: 4chan-api-archive-response-structure
-- name: 4Chan Api Board Structure
+- name: 4chan Api Board Structure
   property_count: 29
   slug: 4chan-api-board-structure
-- name: 4Chan Api Boards Response Structure
+- name: 4chan Api Boards Response Structure
   property_count: 1
   slug: 4chan-api-boards-response-structure
-- name: 4Chan Api Catalog Page Structure
+- name: 4chan Api Catalog Page Structure
   property_count: 2
   slug: 4chan-api-catalog-page-structure
-- name: 4Chan Api Catalog Response Structure
+- name: 4chan Api Catalog Response Structure
   property_count: 0
   slug: 4chan-api-catalog-response-structure
-- name: 4Chan Api Cooldowns Structure
+- name: 4chan Api Cooldowns Structure
   property_count: 3
   slug: 4chan-api-cooldowns-structure
-- name: 4Chan Api Index Page Response Structure
+- name: 4chan Api Index Page Response Structure
   property_count: 1
   slug: 4chan-api-index-page-response-structure
-- name: 4Chan Api Index Page Thread Structure
+- name: 4chan Api Index Page Thread Structure
   property_count: 1
   slug: 4chan-api-index-page-thread-structure
-- name: 4Chan Api Post Structure
+- name: 4chan Api Post Structure
   property_count: 43
   slug: 4chan-api-post-structure
-- name: 4Chan Api Thread Response Structure
+- name: 4chan Api Thread Response Structure
   property_count: 1
   slug: 4chan-api-thread-response-structure
-- name: 4Chan Api Threadlist Entry Structure
+- name: 4chan Api Threadlist Entry Structure
   property_count: 3
   slug: 4chan-api-threadlist-entry-structure
-- name: 4Chan Api Threadlist Page Structure
+- name: 4chan Api Threadlist Page Structure
   property_count: 2
   slug: 4chan-api-threadlist-page-structure
-- name: 4Chan Api Threadlist Response Structure
+- name: 4chan Api Threadlist Response Structure
   property_count: 0
   slug: 4chan-api-threadlist-response-structure
 jsonld:
@@ -331,15 +355,15 @@ overview: '4chan is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The 4chan catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  4chan''s developer surface includes documentation, tooling, and 21 more developer resources.'
+  4chan''s developer surface includes documentation, tooling, and 23 more developer resources.'
 plans:
-- name: 4Chan Plans Pricing
+- name: 4chan Plans Pricing
   plan_count: 2
   slug: 4chan-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: 4Chan Rate Limits
+  name: 4chan Rate Limits
   slug: 4chan-rate-limits
 rules:
 - authorship: generated
@@ -367,23 +391,34 @@ rules:
   slug: 4chan-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    base: 31.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.5
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 21.3
-    developer_ergonomics: 31.0
+    contract_quality: 24.6
+    developer_ergonomics: 30.2
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 31.3
+    operational_transparency: 21.4
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -396,9 +431,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -407,11 +442,11 @@ score:
 screenshot: https://apis.io/screenshots/4chan/4chan-2026-06-20T162723.png
 security:
 - kind: domain-security
-  name: 4Chan Domain Security
+  name: 4chan Domain Security
   slug: 4chan-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: 4Chan Vulnerability Disclosure
+  name: 4chan Vulnerability Disclosure
   slug: 4chan-vulnerability-disclosure
   summary_line: Hackerone
 slug: 4chan

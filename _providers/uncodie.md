@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Core Makinari platform API covering Visitors (tracking and identification), Finder (contact and company search), Robots (browser-automation instances), Instances, Requirements, and Secure Tokens. API-
@@ -71,7 +81,7 @@ common:
   type: Website
   url: https://www.makinari.com
 - group: company
-  title: ''
+  title: Legacy Uncodie website (redirects to makinari.com)
   type: Website
   url: https://www.uncodie.com
 - group: start
@@ -123,11 +133,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/Uncodier
 - group: build
-  title: ''
+  title: Secondary org hosting the installer CLI
   type: GitHubOrganization
   url: https://github.com/makinary
 - group: build
-  title: ''
+  title: Open-source hub (three first-party repositories)
   type: SourceCode
   url: https://makinari.org
 - group: operate
@@ -140,7 +150,7 @@ common:
   url: https://www.makinari.com/product/changelog
 - group: operate
   href: https://artifacts.apis.io/uncodie/changelog/uncodie-changelog.yml
-  title: ''
+  title: Changelog artifact (recent entries, structured)
   type: ChangeLog
   url: changelog/uncodie-changelog.yml
 - group: agent
@@ -219,9 +229,13 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: operate
-  title: ''
+  title: Public WhatsApp community
   type: Community
   url: https://chat.whatsapp.com/GWwzWDcCYpdA6aPBBvkp5a
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.makinari.com/product/integrations
 - group: other
   title: ''
   type: AcceptableUsePolicy
@@ -235,7 +249,7 @@ description: Uncodie, a 500 Global portfolio company, rebranded as Makinari — 
 finops:
 - has_sources: true
   method: derived
-  name: Uncodie Finops
+  name: Uncodie (now Makinari) Finops
   primary_unit: minute
   service_category: ''
   slug: uncodie-finops
@@ -256,38 +270,49 @@ overview: 'Uncodie (now Makinari) is listed with 5 APIs on the [APIs.io](https:/
   The Uncodie (now Makinari) catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Uncodie (now Makinari)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Uncodie (now Makinari)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Uncodie Plans Pricing
+- name: Uncodie (now Makinari) Plans Pricing
   plan_count: 13
   slug: uncodie-plans-pricing
-- name: Uncodie Price Estimates
+- name: Uncodie (now Makinari) Price Estimates
   plan_count: 0
   slug: uncodie-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Uncodie Rate Limits
+  name: Uncodie (now Makinari) Rate Limits
   slug: uncodie-rate-limits
 score:
-  band: strong
-  composite: 55.9
+  band: developing
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 73.3
-    operational_transparency: 42.1
-  previous_composite: 55.9
+    operational_transparency: 40.5
+  previous_composite: 51.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -297,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -308,11 +333,11 @@ score:
 screenshot: https://apis.io/screenshots/uncodie/uncodie-2026-08-17T082555.png
 security:
 - kind: authentication
-  name: Uncodie Authentication
+  name: Uncodie (now Makinari) Authentication
   slug: uncodie-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Uncodie Domain Security
+  name: Uncodie (now Makinari) Domain Security
   slug: uncodie-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

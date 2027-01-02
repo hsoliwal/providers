@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for Gretel's synthetic data platform. Lets you ingest data, manage projects, train models, run record handlers, and pull artifacts. Used as the backend for the gretel-client Python SDK and CL
@@ -58,7 +68,7 @@ common:
   type: Releases
   url: https://github.com/gretelai/gretel-python-client/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/gretelai/gretel-python-client/blob/main/LICENSE
 - group: auth
@@ -106,7 +116,7 @@ description: Gretel is a synthetic data platform for tabular, text, and time-ser
 finops:
 - has_sources: false
   method: generated
-  name: Gretel Ai Finops
+  name: Gretel Finops
   primary_unit: ''
   service_category: API
   slug: gretel-ai-finops
@@ -122,17 +132,33 @@ overview: 'Gretel is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
   Gretel''s developer surface includes documentation, GitHub presence, and 10 more developer resources.'
 plans:
-- name: Gretel Ai Plans Pricing
+- name: Gretel Plans Pricing
   plan_count: 1
   slug: gretel-ai-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Gretel Ai Rate Limits
+  name: Gretel Rate Limits
   slug: gretel-ai-rate-limits
 score:
   band: emerging
-  composite: 13.2
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    - against: base
+      contribution: 1.21
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.16
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -140,26 +166,27 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 13.2
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -168,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/gretel-ai/gretel-ai-2026-06-20T182404.png
 security:
 - kind: domain-security
-  name: Gretel Ai Domain Security
+  name: Gretel Domain Security
   slug: gretel-ai-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: gretel-ai

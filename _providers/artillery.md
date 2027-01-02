@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Artillery Cloud is the hosted platform behind the open source Artillery CLI: it runs distributed load and Playwright E2E tests at scale across AWS Lambda, AWS Fargate and Azure ACI, stores and retains'
@@ -75,7 +85,7 @@ common:
   type: ContributionGuide
   url: https://github.com/artilleryio/artillery/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/artilleryio/artillery/blob/main/LICENSE.txt
 - group: auth
@@ -226,6 +236,25 @@ common:
   title: FinOps profile
   type: FinOps
   url: finops/artillery-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/artillery/terms/artillery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artillery-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artillery/privacy/artillery-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artillery-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/artillery/deprecation/artillery-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/artillery-deprecation-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/artilleryio/agent-skills
 created: '2026-03-25'
 description: Artillery is an open source load testing and performance testing platform for APIs, microservices, and web applications. Built with Node.js and available as an npm package, Artillery supports HTTP/1, HTTP/2, WebSocket, Socket.IO, gRPC, and custom protocols through plugins. It includes a YAML-based test scenario definition language, a plugin ecosystem for extending functionality, and Artillery Cloud for distributed load testing, CI/CD integration, and centralized reporting. Artillery is used by developers, QA engineers, and SREs to run load tests, performance benchmarks, Playwright-based synthetic monitoring, and end-to-end tests at scale. The project is licensed under MPL-2.0 and maintained by Artilleryio.
 features:
@@ -267,7 +296,7 @@ network: true
 overview: 'Artillery is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Load Testing, Performance Testing, Open Source, Testing, and DevOps.
 
 
-  Artillery''s developer surface includes engineering blog, developer portal, documentation, changelog, pricing, API reference, getting-started guide, and 33 more developer resources.'
+  Artillery''s developer surface includes engineering blog, developer portal, documentation, changelog, pricing, API reference, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Artillery Plans Pricing
   plan_count: 4
@@ -275,16 +304,32 @@ plans:
 - name: Artillery Price Estimates
   plan_count: 0
   slug: artillery-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 12
   name: Artillery Rate Limits
   slug: artillery-rate-limits
 score:
   band: strong
-  composite: 57.5
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: base
+      contribution: 4.78
+      facet: open_source
+      score: 96.6
+      weight: 0.1
+    base: 48.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.61
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -292,16 +337,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 76.2
+    developer_ergonomics: 79.1
     discoverability: 73.2
-    operational_transparency: 68.4
+    operational_transparency: 69.0
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 57.5
+    score: 96.6
+  previous_composite: 56.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -311,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-20'
 api_count: 34
 apis:
 - baseURL: https://prod01.api.gaig.com/shop
@@ -521,7 +531,7 @@ apis:
   description: The Validate Address API from American Financial Group — 1 operation(s) for validate address.
   name: American Financial Group Validate Address API
   slug: american-financial-group-validate-address-api
-artifact_total: 119
+artifact_total: 118
 asyncapis:
 - description: ''
   name: American Financial Group Ingestion Webhooks
@@ -529,7 +539,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/american-financial-group/capabilities/american-financial-group-capability-edges.yml
-  title: ''
+  title: American Financial Group Business Capability Map
   type: CapabilityMap
   url: capabilities/american-financial-group-capability-edges.yml
 - group: other
@@ -632,7 +642,7 @@ common:
   type: Website
   url: https://www.afginc.com
 - group: company
-  title: ''
+  title: Great American Insurance Group
   type: Website
   url: https://www.greatamericaninsurancegroup.com
 - group: start
@@ -753,6 +763,21 @@ common:
   title: ''
   type: Examples
   url: examples/american-financial-group-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-financial-group/terms/american-financial-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-financial-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-financial-group/eligibility/american-financial-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/american-financial-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-financial-group/data-license/american-financial-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-financial-group-data-license.yml
 created: '2024-11-15'
 description: 'American Financial Group (AFG) is a Cincinnati-based holding company engaged primarily in property and casualty insurance, focusing on specialized commercial products for businesses, and in the sale of fixed and indexed annuities through its Great American Insurance Group and Great American Life subsidiaries. AFG serves businesses across more than 40 specialty markets including agriculture, aviation, cyber, environmental, equine, ocean marine, professional liability, and transportation. Its machine-readable API surface is Great American Carrier Services: eighteen REST APIs published at api-documentation.gaig.com — shop, submission, product, risk selection, rating, forms, issuance, policy, document, billing, ingestion, risk assessment, letters, producer, contract, opportunity, notification and claims — each with an OpenAPI 3.0 document, all secured with OAuth 2.0 client credentials, and available to appointed agents, brokers, MGAs and program administrators through a four-phase
   onboarding engagement rather than self-service signup.'
@@ -788,13 +813,13 @@ modified: '2026-09-02'
 name: American Financial Group
 nav: Providers
 network: true
-overview: 'American Financial Group publishes 95 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, BCEGS API, Billing Account API, and 92 more. Tagged areas include Insurance, Property and Casualty, Specialty Insurance, Annuities, and Financial Services.
+overview: 'American Financial Group publishes 34 API contracts, indexed on the [APIs.io](https://apis.io/) network as 95 APIs, including Application API, BCEGS API, Billing Account API, and 92 more. Tagged areas include Insurance, Property and Casualty, Specialty Insurance, Annuities, and Financial Services.
 
 
   The American Financial Group catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  American Financial Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, code examples, and 40 more developer resources.'
+  American Financial Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, code examples, and 43 more developer resources.'
 plans:
 - name: American Financial Group Plans Pricing
   plan_count: 0
@@ -833,29 +858,41 @@ rules:
     info: 1
     warn: 2
   slug: american-financial-group-rules
-scopes:
-- name: American Financial Group Scopes
-  scope_count: 0
-  slug: american-financial-group-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.7
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 16.6
+      score: 42.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.32
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 31.8
     contract_quality: 44.9
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -863,7 +900,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.7
+  previous_composite: 42.2
   provenance:
     conformance: first-party
     contracts:
@@ -878,9 +915,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

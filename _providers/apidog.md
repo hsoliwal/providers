@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,6 +65,17 @@ apis:
   baseurl_source: declared
   description: Import and export API specification data in OpenAPI, Swagger, and Postman Collection formats.
   name: Apidog Import And Export API
+  phrasing_intents:
+  - id: importOpenApiData
+    intent: Import an OpenAPI or Swagger spec
+    question: How do I load an OpenAPI 3 spec into an Apidog project?
+  - id: exportOpenApiData
+    intent: Export an Apidog project as OpenAPI
+    question: Can I export my Apidog project as an OpenAPI 3.1 document?
+  - id: importPostmanCollectionData
+    intent: Import a Postman collection
+    question: How do I bring a Postman v2 collection into an Apidog project?
+  phrasing_ops: 3
   slug: apidog-import-and-export-api
 arazzos:
 - description: Export a project as a backup document, then branch to restore it into a recovery project only when the export succeeds.
@@ -201,47 +222,47 @@ common:
   url: https://www.postman.com/kinlaneapi/apidog/overview
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-backup-and-restore-project-workflow.yml
-  title: ''
+  title: Apidog Backup And Restore Project
   type: Arazzo
   url: arazzo/apidog-backup-and-restore-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-consolidate-sources-into-project-workflow.yml
-  title: ''
+  title: Apidog Consolidate Sources Into One Project
   type: Arazzo
   url: arazzo/apidog-consolidate-sources-into-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-convert-postman-to-openapi-workflow.yml
-  title: ''
+  title: Apidog Convert Postman Collection To OpenAPI
   type: Arazzo
   url: arazzo/apidog-convert-postman-to-openapi-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-downgrade-oas-version-workflow.yml
-  title: ''
+  title: Apidog Downgrade OpenAPI Version
   type: Arazzo
   url: arazzo/apidog-downgrade-oas-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-dual-format-export-archive-workflow.yml
-  title: ''
+  title: Apidog Dual-Format Export Archive
   type: Arazzo
   url: arazzo/apidog-dual-format-export-archive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-import-from-url-and-verify-workflow.yml
-  title: ''
+  title: Apidog Import Spec From URL And Verify
   type: Arazzo
   url: arazzo/apidog-import-from-url-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-migrate-spec-between-projects-workflow.yml
-  title: ''
+  title: Apidog Migrate Spec Between Projects
   type: Arazzo
   url: arazzo/apidog-migrate-spec-between-projects-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-promote-spec-between-branches-workflow.yml
-  title: ''
+  title: Apidog Promote Spec Between Branches
   type: Arazzo
   url: arazzo/apidog-promote-spec-between-branches-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-sync-module-across-projects-workflow.yml
-  title: ''
+  title: Apidog Sync Module Across Projects
   type: Arazzo
   url: arazzo/apidog-sync-module-across-projects-workflow.yml
 - group: company
@@ -328,6 +349,39 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.apidog.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/apidog/terms/apidog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apidog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apidog/compliance/apidog-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apidog-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apidog/eligibility/apidog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apidog-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apidog/ai-preferences/apidog-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apidog-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apidog/data-license/apidog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apidog-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/apidog/apidog-cli-skills
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://apidog.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-11'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -433,7 +487,7 @@ overview: 'Apidog publishes 1 API contract indexed on the [APIs.io](https://apis
   The Apidog catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apidog''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, release notes, support, and 44 more developer resources.'
+  Apidog''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, release notes, support, and 51 more developer resources.'
 plans:
 - name: Apidog Plans Pricing
   plan_count: 5
@@ -441,7 +495,7 @@ plans:
 - name: Apidog Price Estimates
   plan_count: 0
   slug: apidog-price-estimates
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 7
   name: Apidog Rate Limits
@@ -472,23 +526,40 @@ rules:
   slug: apidog-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 15.1
+      score: 23.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.25
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.4
   facets:
-    access_clarity: 61.8
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 68.0
-    developer_ergonomics: 45.8
+    contract_quality: 76.0
+    developer_ergonomics: 47.1
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 59.2
+    operational_transparency: 59.5
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -504,9 +575,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

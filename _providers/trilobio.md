@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Python interfaces for the core T-code components that drive a Trilobot fleet — Commands, Labware, Locations, Scripts — plus the T-code Servicer client for runtime control and the Integrator client for
@@ -54,7 +64,7 @@ common:
   type: Releases
   url: https://github.com/trilobio/tcode-api/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/trilobio/tcode-api/blob/main/LICENSE
 - group: company
@@ -112,6 +122,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/trilobio/terms/trilobio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trilobio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trilobio/privacy/trilobio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trilobio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trilobio/eligibility/trilobio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trilobio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trilobio/data-license/trilobio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trilobio-data-license.yml
 created: '2026-07-17'
 description: Trilobio builds whole-lab automation for genetic engineering, synthetic biology, and life-science research — affordable robotics "built by biologists, for biologists." The platform pairs the Trilobot (a self-calibrating, tool-changing lab robot with 16 deck slots), interchangeable gripper/pipette tools, and Trilobio OS (no-code, GUI-driven protocol design with automatic sample layout, error checking, an automated lab notebook, and LIMS). For developers, Trilobio exposes T-code — the command language of Trilobots — through the open-source Python `tcode-api` package, which drives a Trilobot fleet via a local T-code Servicer and integrates third-party lab devices. Founded in 2021 in San Francisco by Roya Amini-Naieni and Maximilian Schommer; backed by Initialized Capital, Argon Ventures, and Lowercarbon Capital.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trilobio.png
@@ -123,30 +153,46 @@ network: true
 overview: 'Trilobio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Lab Automation, Biotechnology, and Life Sciences.
 
 
-  Trilobio''s developer surface includes documentation, getting-started guide, API reference, engineering blog, signup flow, and 11 more developer resources.'
-random_paper: 4
+  Trilobio''s developer surface includes documentation, getting-started guide, API reference, engineering blog, signup flow, and 15 more developer resources.'
+random_paper: 28
 score:
   band: thin
-  composite: 29.8
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 12.1
+      score: 12.2
+      weight: 0.15
+    - against: base
+      contribution: -0.58
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 30.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.19
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 66.0
+    developer_ergonomics: 64.4
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 29.8
+  previous_composite: 30.0
   provenance:
     skills: unknown
   regulatory:
@@ -154,9 +200,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

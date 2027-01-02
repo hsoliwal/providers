@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Revenue Assurance API providing friction metrics and analytics.
@@ -178,6 +188,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bluetriangle.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/bluetriangletechnologies/terms/bluetriangletechnologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bluetriangletechnologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bluetriangletechnologies/privacy/bluetriangletechnologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bluetriangletechnologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bluetriangletechnologies/eligibility/bluetriangletechnologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bluetriangletechnologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bluetriangletechnologies/ai-preferences/bluetriangletechnologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bluetriangletechnologies-ai-preferences.yml
 coverage:
   checked: '2026-09-29'
   detail: Developer portal at https://portal.bluetriangle.com/ loads content via JavaScript, preventing machine-readable spec discovery.
@@ -217,8 +247,8 @@ overview: 'Bluetriangletechnologies is listed with 5 APIs on the [APIs.io](https
   The Bluetriangletechnologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bluetriangletechnologies'' developer surface includes changelog, authentication, getting-started guide, support, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 18
+  Bluetriangletechnologies'' developer surface includes changelog, authentication, getting-started guide, support, engineering blog, signup flow, and 23 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -233,24 +263,41 @@ rules:
     warn: 1
   slug: bluetriangletechnologies-rules
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 15.1
+      score: 24.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.54
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.3
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 23.7
-    developer_ergonomics: 26.2
-    discoverability: 67.0
-    operational_transparency: 36.8
-  previous_composite: 36.9
+    contract_quality: 27.0
+    developer_ergonomics: 39.5
+    discoverability: 78.6
+    operational_transparency: 42.9
+  previous_composite: 39.2
   provenance:
     conformance: derived
     contracts:
@@ -264,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -280,7 +327,7 @@ security:
 - kind: domain-security
   name: Bluetriangletechnologies Domain Security
   slug: bluetriangletechnologies-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bluetriangletechnologies
 tags:
 - Company

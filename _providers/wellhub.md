@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -86,7 +96,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wellhub/capabilities/wellhub-capability-edges.yml
-  title: ''
+  title: Wellhub Business Capability Map
   type: CapabilityMap
   url: capabilities/wellhub-capability-edges.yml
 - group: other
@@ -208,6 +218,26 @@ common:
   title: ''
   type: Website
   url: https://wellhub.com
+- group: commercial
+  href: https://artifacts.apis.io/wellhub/terms/wellhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wellhub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wellhub/privacy/wellhub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wellhub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wellhub/eligibility/wellhub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wellhub-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wellhub/data-license/wellhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wellhub-data-license.yml
 created: '2026-07-17'
 description: 'Wellhub (formerly Gympass) is a corporate wellbeing platform that gives employees access to a network of fitness, mindfulness, therapy, nutrition, and sleep partners through their employer''s benefits program. For system integrators it publishes a public Integrations API: an OAuth2 client-credentials REST API that lets a client''s HR or payroll system sync employee eligibility to Wellhub in real time, so employees gain access on hire and lose it on termination. The API models eligibility as batch jobs (create a job, add up to 500 items, submit, then poll status and read per-record errors) and is documented on a Stoplight-powered developer hub with a downloadable OpenAPI 3.0 contract and a synthetic-data Sandbox. Wellhub is backed by Atomico, HV Capital, and SoftBank Vision Fund.'
 image: https://wellhub.com/favicon.ico
@@ -216,14 +246,14 @@ modified: '2026-07-21'
 name: Wellhub
 nav: Providers
 network: true
-overview: 'Wellhub publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Employees API, Jobs API, and 1 more. Tagged areas include Company, Health, Wellbeing, Corporate Benefits, and Fitness.
+overview: 'Wellhub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Companies API, Employees API, Jobs API, and 1 more. Tagged areas include Company, Health, Wellbeing, Corporate Benefits, and Fitness.
 
 
   The Wellhub catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wellhub''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, signup flow, engineering blog, and 20 more developer resources.'
-random_paper: 11
+  Wellhub''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, signup flow, engineering blog, and 24 more developer resources.'
+random_paper: 35
 rate_limits:
 - limit_count: 10
   name: Wellhub Rate Limits
@@ -243,23 +273,40 @@ rules:
   slug: wellhub-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 12.1
+      score: 19.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.57
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 47.9
     contract_governance: 18.2
-    contract_quality: 49.9
-    developer_ergonomics: 49.4
+    contract_quality: 54.7
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 45.6
+    operational_transparency: 28.6
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,9 +322,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

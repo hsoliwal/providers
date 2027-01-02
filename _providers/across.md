@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.8
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The unified REST entry point for all crosschain operations on Across — request swap/bridge quotes and approval data, execute embedded crosschain actions on the destination chain, run gasless flows, en
@@ -123,6 +133,10 @@ common:
   title: ''
   type: TrustCenter
   url: security/across-trust-center.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/across-protocol/skills
 created: '2026-07-17'
 description: Across is a crosschain interoperability protocol powering fast, low-cost token transfers and swaps across 20+ EVM chains and Solana. Built on an intents-based design with a permissionless relayer network and UMA optimistic oracle settlement, Across fills crosschain transfers in roughly two seconds with no custodial risk. Developers integrate a single unified Swap API (plus embedded crosschain actions, gasless flows, and deposit tracking) to move native USDC, USDT, ETH, and other assets between Ethereum, Arbitrum, Base, Optimism, Polygon, Solana, and more. The protocol has facilitated over $36 billion in volume for 5M+ users. Across is a Paradigm portfolio company in the crypto-infrastructure sector.
 image: https://across.to/logo.svg
@@ -138,11 +152,22 @@ network: true
 overview: 'Across is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Crypto Infrastructure, Cross-Chain, Bridge, and Interoperability.
 
 
-  Across'' developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 11 more developer resources.'
-random_paper: 3
+  Across'' developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 12 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 19.5
+      score: 22.5
+      weight: 0.15
+    base: 23.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.23
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -150,15 +175,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 23.6
+    operational_transparency: 14.3
+  previous_composite: 23.9
   provenance:
     mcp: first-party
   regulatory:
@@ -166,9 +191,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

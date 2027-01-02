@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -120,6 +130,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.pico.net/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/pico-trading/terms/pico-trading-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pico-trading-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pico-trading/privacy/pico-trading-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pico-trading-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/pico-trading/data-license/pico-trading-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pico-trading-data-license.yml
 created: '2026-07-21'
 description: Pico (pico.net) is a trading-infrastructure and financial market data company - not the creator-CRM company of the same name - providing global exchange connectivity, colocation and managed infrastructure in 55+ data centers, Redline trading software (InRush ticker plant feed handlers and Execution Gateway, acquired 2021), RedlineFeed normalized market data from 230+ venues, and Corvil network and trading analytics (acquired 2019). Market data is delivered to entitled customers via multicast feeds and an embedded InRush software API rather than public HTTP endpoints, and Corvil exposes analytics via a REST API, SDK, and streaming to Kafka, Splunk, and Elastic. Privately held; everything is sales-gated - there is no public developer portal, no self-serve signup, and no public API reference, with product documentation and the Corvil API docs behind the login-gated customer portal at portal.pico.net.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pico-trading.png
@@ -131,32 +156,43 @@ network: true
 overview: 'Pico is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Trading, Real-Time, and Low Latency.
 
 
-  Pico''s developer surface includes authentication, changelog, documentation, developer portal, engineering blog, support, and 11 more developer resources.'
+  Pico''s developer surface includes authentication, changelog, documentation, developer portal, engineering blog, support, and 14 more developer resources.'
 random_paper: 17
 scopes:
-- name: Pico Trading Scopes
+- name: Pico Scopes
   scope_count: 36
   slug: pico-trading-scopes
   summary_line: 36 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 20.6
+      score: 33.9
+      weight: 0.15
+    base: 23.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.17
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 23.7
+    operational_transparency: 19.0
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -164,9 +200,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -175,11 +211,11 @@ score:
 screenshot: https://apis.io/screenshots/pico-trading/pico-trading-2026-07-22T202550.png
 security:
 - kind: authentication
-  name: Pico Trading Authentication
+  name: Pico Authentication
   slug: pico-trading-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Pico Trading Domain Security
+  name: Pico Domain Security
   slug: pico-trading-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pico-trading

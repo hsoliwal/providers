@@ -22,32 +22,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'al.ink/you is a public page that receives people for you: it shows your card, works, and files; visitors ask and state their business with no sign-up, and AI answers, follows up, and filters by your r'
   name: alink Core API
   slug: alink-core-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/al-ink/plans/al-ink-plans-pricing.yml
@@ -138,6 +148,31 @@ common:
   title: ''
   type: SignUp
   url: https://al.ink/login?mode=signup
+- group: commercial
+  href: https://artifacts.apis.io/al-ink/terms/al-ink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/al-ink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/al-ink/privacy/al-ink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/al-ink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/al-ink/eligibility/al-ink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/al-ink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/al-ink/ai-preferences/al-ink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/al-ink-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/al-ink/data-license/al-ink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/al-ink-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: GraphQL endpoint at https://api.al.ink/v1/graphql requires authentication (401 Unauthorized).
@@ -154,43 +189,55 @@ modified: '2026-11-01'
 name: alink
 nav: Providers
 network: true
-overview: 'alink is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Public-Page, and Link-Service.
+overview: 'alink is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Public-Page, No Sign Up, and Link-Service.
 
 
-  alink''s developer surface includes CLI, support, sandbox, documentation, getting-started guide, pricing, signup flow, and 13 more developer resources.'
+  alink''s developer surface includes CLI, support, sandbox, documentation, getting-started guide, pricing, signup flow, and 18 more developer resources.'
 plans:
-- name: Al Ink Plans Pricing
+- name: alink Plans Pricing
   plan_count: 4
   slug: al-ink-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Al Ink Rate Limits
+  name: alink Rate Limits
   slug: al-ink-rate-limits
-scopes:
-- name: Al Ink Scopes
-  scope_count: 0
-  slug: al-ink-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 31.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.89
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 39.0
+    artifact_dirs: 27
+    catalog_earned: 44.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.2
   facets:
-    access_clarity: 57.9
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 35.3
+    developer_ergonomics: 43.0
+    discoverability: 64.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.7
   provenance:
     mcp: derived
   regulatory:
@@ -198,21 +245,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/al-ink/al-ink-2026-12-08T191844.png
 security:
 - kind: authentication
-  name: Al Ink Authentication
+  name: alink Authentication
   slug: al-ink-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Al Ink Domain Security
+  name: alink Domain Security
   slug: al-ink-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: al-ink
@@ -220,6 +268,7 @@ tags:
 - Artificial Intelligence
 - Automation
 - Public-Page
+- No Sign Up
 - Link-Service
 website: https://al.ink/
 ---

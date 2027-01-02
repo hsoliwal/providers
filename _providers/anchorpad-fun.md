@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: MCP JSON-RPC tools endpoint providing programmatic access to AnchorPad functionality.
@@ -58,7 +68,7 @@ apis:
 - description: The Mcp API from AnchorPad — 1 operation(s) for mcp.
   name: AnchorPad MCP API
   slug: anchorpad-fun-mcp-api
-artifact_total: 20
+artifact_total: 19
 common:
 - group: design
   href: https://artifacts.apis.io/anchorpad-fun/rules/anchorpad-fun-rules.yml
@@ -200,7 +210,7 @@ overview: 'AnchorPad is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
 
 
   AnchorPad''s developer surface includes documentation, API reference, support, and 18 more developer resources.'
-random_paper: 22
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -214,30 +224,48 @@ rules:
     info: 1
     warn: 1
   slug: anchorpad-fun-rules
-scopes:
-- name: Anchorpad Fun Scopes
-  scope_count: 0
-  slug: anchorpad-fun-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.4
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.56
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 54.8
+    artifact_dirs: 27
+    catalog_earned: 51.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 21.9
-    discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 24.3
+    contract_quality: 20.7
+    developer_ergonomics: 10.9
+    discoverability: 83.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.7
   provenance:
     conformance: derived
     contracts:
@@ -252,25 +280,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/anchorpad-fun/anchorpad-fun-2026-12-08T192221.png
 security:
 - kind: authentication
-  name: Anchorpad Fun Authentication
+  name: AnchorPad Authentication
   slug: anchorpad-fun-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anchorpad Fun Domain Security
+  name: AnchorPad Domain Security
   slug: anchorpad-fun-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Anchorpad Fun Vulnerability Disclosure
+  name: AnchorPad Vulnerability Disclosure
   slug: anchorpad-fun-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

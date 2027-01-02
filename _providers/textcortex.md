@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -97,7 +107,7 @@ common:
   url: https://textcortex.com/blog
 - group: other
   href: https://artifacts.apis.io/textcortex/capabilities/textcortex-capability-edges.yml
-  title: ''
+  title: Textcortex Business Capability Map
   type: CapabilityMap
   url: capabilities/textcortex-capability-edges.yml
 - group: company
@@ -211,6 +221,25 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/textcortex/textcortex-text-generation-api/overview
+- group: commercial
+  href: https://artifacts.apis.io/textcortex/terms/textcortex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/textcortex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/textcortex/eligibility/textcortex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/textcortex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/textcortex/ai-preferences/textcortex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/textcortex-ai-preferences.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/textcortex/spritz
 created: '2026-07-17'
 description: TextCortex is a Berlin-based AI writing and content-generation platform (ZenoChat assistant, knowledge bases, and a suite of writing tools) that also ships a public, OpenAI-compatible REST API. The API, served from https://api.textcortex.com/v1 with Bearer API-key authentication, exposes model discovery, chat completions, and an OpenAI Responses-compatible generation endpoint, plus an API-credit balance check. Streaming is supported over server-sent events and infrastructure is EU-hosted and GDPR-compliant. TextCortex is backed by Speedinvest and maintains first-party Python and JavaScript client libraries.
 finops:
@@ -227,13 +256,13 @@ modified: '2026-10-06'
 name: Textcortex
 nav: Providers
 network: true
-overview: 'Textcortex publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Chat Completions API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, Text Generation, LLM, and Chat Completions.
+overview: 'Textcortex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Balance API, Chat Completions API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, Text Generation, LLM, and Chat Completions.
 
 
   The Textcortex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Textcortex''s developer surface includes engineering blog, authentication, support, pricing, signup flow, and 22 more developer resources.'
+  Textcortex''s developer surface includes engineering blog, authentication, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Textcortex Plans Pricing
   plan_count: 3
@@ -241,7 +270,7 @@ plans:
 - name: Textcortex Price Estimates
   plan_count: 0
   slug: textcortex-price-estimates
-random_paper: 10
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -257,22 +286,39 @@ rules:
   slug: textcortex-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.28
+      facet: regulatory
+      mean: 17.9
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.85
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 51.1
-    developer_ergonomics: 42.3
+    contract_quality: 61.7
+    developer_ergonomics: 41.3
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,7 +327,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 43.7
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,9 +347,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -317,7 +363,7 @@ security:
 - kind: domain-security
   name: Textcortex Domain Security
   slug: textcortex-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: Generate a chat completion with TextCortex

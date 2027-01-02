@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-11-06'
+  score: 57.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -50,7 +60,7 @@ agentic_access:
   operation_count: 13
   slug: fever-agentic-access
   summary_line: 13 operations · 2 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://data-reporting-api.prod.feverup.com/v1
   baseurl_source: declared
@@ -77,7 +87,7 @@ apis:
   description: 'The goal of the Session Endpoint is to provide all information about the session (or ticket types) of a plan. The delay of the data is less than 10 minutes from reality. ## Request filters `POST /v1/s'
   name: Fever Sessions API
   slug: fever-sessions-api
-artifact_total: 18
+artifact_total: 38
 collections:
 - collection_type: open
   name: Fever - Reporting Authentication API
@@ -95,9 +105,43 @@ collections:
   name: Fever - Reporting Authentication Sessions API
   slug: open-fever-sessions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/fever/rules/fever-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fever-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fever/json-ld/fever-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fever-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fever/vocabulary/fever-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fever-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/fever/mcp/fever-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/fever-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/fever/hosts/fever-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fever-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fever/vendors/fever-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fever-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Feverup
 - group: other
   href: https://artifacts.apis.io/fever/capabilities/fever-capability-edges.yml
-  title: ''
+  title: Fever Business Capability Map
   type: CapabilityMap
   url: capabilities/fever-capability-edges.yml
 - group: other
@@ -127,11 +171,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/fever-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/fever/llms/fever-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/fever-llms.txt
 - group: auth
   href: https://artifacts.apis.io/fever/authentication/fever-authentication.yml
   title: ''
@@ -202,9 +241,89 @@ common:
   title: ''
   type: Website
   url: https://www.feverup.com
+- group: commercial
+  href: https://artifacts.apis.io/fever/terms/fever-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fever-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fever/privacy/fever-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fever-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fever/eligibility/fever-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fever-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fever/data-license/fever-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fever-data-license.yml
 created: '2026-07-17'
 description: 'Fever is a global live-entertainment discovery and ticketing platform that helps millions of people find events, activities and experiences in their city, and gives venues and partners the tools to sell and analyze tickets. For developers Fever exposes two public surfaces: an official Model Context Protocol (MCP) server over its real-time global event catalog (tools search_cities and search_events, OAuth 2.0 with PKCE), and a partner-facing Reporting API delivering in-depth event sales data (orders, tickets, financials, plan and session details) for CRM, BI, data-warehouse and ERP integration. Fever is backed by Accel and General Catalyst.'
 image: https://feverup.com/_astro/og-image-fever.PfP_3GVw.jpg
+json_schemas:
+- name: Body_create_token_auth_token_post
+  property_count: 2
+  slug: fever-body-create-token-auth-token-post
+- name: OrderItemParams
+  property_count: 5
+  slug: fever-order-item-params
+- name: PlansParams
+  property_count: 1
+  slug: fever-plans-params
+- name: SalesByResellerParams
+  property_count: 2
+  slug: fever-sales-by-reseller-params
+- name: SalesByTicketTypeParams
+  property_count: 6
+  slug: fever-sales-by-ticket-type-params
+- name: SalesSummaryParams
+  property_count: 6
+  slug: fever-sales-summary-params
+- name: Search[Order, OrderItemParams]
+  property_count: 3
+  slug: fever-search-order-order-item-params-input
+- name: Search[Order, OrderItemParams]
+  property_count: 3
+  slug: fever-search-order-order-item-params-output
+- name: Search[PlanDimension, PlansParams]
+  property_count: 3
+  slug: fever-search-plan-dimension-plans-params-input
+- name: Search[PlanDimension, PlansParams]
+  property_count: 3
+  slug: fever-search-plan-dimension-plans-params-output
+- name: Search[SalesByReseller, SalesByResellerParams]
+  property_count: 3
+  slug: fever-search-sales-by-reseller-sales-by-reseller-params-input
+- name: Search[SalesByTicketType, SalesByTicketTypeParams]
+  property_count: 3
+  slug: fever-search-sales-by-ticket-type-sales-by-ticket-type-params-input
+- name: Search[SalesByTicketType, SalesByTicketTypeParams]
+  property_count: 3
+  slug: fever-search-sales-by-ticket-type-sales-by-ticket-type-params-output
+- name: Search[SessionDimension, SessionsParams]
+  property_count: 3
+  slug: fever-search-session-dimension-sessions-params-input
+- name: Search[SessionDimension, SessionsParams]
+  property_count: 3
+  slug: fever-search-session-dimension-sessions-params-output
+- name: SearchStatus
+  property_count: 2
+  slug: fever-search-status
+- name: SessionsParams
+  property_count: 4
+  slug: fever-sessions-params
+- name: Token
+  property_count: 2
+  slug: fever-token
+jsonld:
+- class_count: 98
+  name: Fever Context
+  property_count: 235
+  slug: fever-context
 layout: provider
 mcp_servers:
 - description: Official Fever MCP server exposing Fever's global live-entertainment event catalog to MCP-compatible clients (Claude Desktop, Cursor, Windsurf, Claude Code). Data is real-time, updated at the same rat
@@ -214,14 +333,14 @@ modified: '2026-07-19'
 name: Fever
 nav: Providers
 network: true
-overview: 'Fever publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, FeverZone API, Order Items API, and 2 more. Tagged areas include Company, Consumer, Live Entertainment, Event, and Ticketing.
+overview: 'Fever publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, FeverZone API, Order Items API, and 2 more. Tagged areas include Company, Consumer, Live Entertainment, Event, and Ticketing.
 
 
-  The Fever catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Fever catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fever''s developer surface includes documentation, API reference, authentication, support, and 19 more developer resources.'
-random_paper: 8
+  Fever''s developer surface includes documentation, API reference, authentication, support, and 29 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Fever Rate Limits
@@ -236,28 +355,50 @@ rules:
   severity_counts:
     error: 54
     hint: 0
-    info: 1
-    warn: 5
+    info: 2
+    warn: 4
   slug: fever-rules
+scopes:
+- name: Fever Scopes
+  scope_count: 0
+  slug: fever-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.69
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 49.5
+    artifact_dirs: 37
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 18.2
-    contract_quality: 50.3
-    developer_ergonomics: 25.6
+    access_clarity: 29.8
+    contract_governance: 22.0
+    contract_quality: 70.2
+    developer_ergonomics: 25.0
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 34.8
+    operational_transparency: 35.7
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,9 +414,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -292,7 +433,7 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
-- name: Extract Fever order-item sales data
+- name: extract-fever-order-item-sales-data
   slug: fever-extract-order-items
 - name: Search Fever events via MCP
   slug: fever-search-events-mcp

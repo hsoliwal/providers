@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Aiera's hosted remote Model Context Protocol server, exposing the financial research corpus to LLMs and agentic workflows as roughly three dozen specialized tools across equities and financials, index
@@ -52,28 +62,28 @@ apis:
   description: The Calendar API from Aiera — 3 operation(s) for calendar.
   name: Aiera Calendar API
   slug: aiera-calendar-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Event calendar, coverage, and estimates
   name: Aiera Calendar v2 API
   slug: aiera-calendar-v2-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: iCal calendar subscriptions
   name: Aiera Calendars v1 API
   slug: aiera-calendars-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: AieraChat
   name: Aiera Chat v1 API
   slug: aiera-chat-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Company information and lookup
   name: Aiera Companies v1 API
   slug: aiera-companies-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Company-published documents
   name: Aiera Company Docs v1 API
   slug: aiera-company-docs-v1-api
@@ -102,23 +112,23 @@ apis:
   description: The Events API from Aiera — 3 operation(s) for events.
   name: Aiera Events API
   slug: aiera-events-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Event data and transcripts
   name: Aiera Events v2 API
   slug: aiera-events-v2-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Third-party expert insights content
   name: Aiera Expert Access v1 API
   slug: aiera-expert-access-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: SEC regulatory filings
   name: Aiera Filings v1 API
   slug: aiera-filings-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: People and speaker lookup
   name: Aiera People v1 API
   slug: aiera-people-v1-api
@@ -137,18 +147,18 @@ apis:
   description: The Transcrippets API from Aiera — 1 operation(s) for transcrippets.
   name: Aiera Transcrippets API
   slug: aiera-transcrippets-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Shareable transcript snippets
   name: Aiera Transcrippets v1 API
   slug: aiera-transcrippets-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: Organization user management
   name: Aiera User Admin v1 API
   slug: aiera-user-admin-v1-api
-- baseURL: https://premium.aiera.com/api
-  baseurl_source: declared
+- baseURL: https://rest-api.aiera.com/api
+  baseurl_source: contract
   description: User entitlements and permissions
   name: Aiera Users v1 API
   slug: aiera-users-v1-api
@@ -156,7 +166,7 @@ artifact_total: 34
 common:
 - group: other
   href: https://artifacts.apis.io/aiera/capabilities/aiera-capability-edges.yml
-  title: ''
+  title: Aiera Business Capability Map
   type: CapabilityMap
   url: capabilities/aiera-capability-edges.yml
 - group: company
@@ -305,6 +315,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/aiera-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiera/terms/aiera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiera/privacy/aiera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiera/eligibility/aiera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiera/data-license/aiera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiera-data-license.yml
 created: '2026-09-14'
 description: Aiera is a New York-based financial research technology company that provides real-time and historical intelligence on public-company events. Its platform covers earnings calls, investor days, conferences and shareholder meetings with live AI transcription plus human-edited transcripts, and layers on AI-generated summaries, topic and tonal-sentiment analysis, SEC filings, company-published documents, broker research, expert-insight content (including Third Bridge) and financial news. Aiera exposes that corpus to buy-side and sell-side institutions through an entitlement-aware REST API, a hosted remote MCP server for LLM and agentic workflows, embeddable web components (AieraChat, Aieracast, EventList), and an open-source Python MCP package.
 finops:
@@ -325,18 +355,18 @@ modified: '2026-10-06'
 name: Aiera
 nav: Providers
 network: true
-overview: 'Aiera publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Calendar v2 API, Calendars v1 API, and 19 more. Tagged areas include Financial Research, Earnings Calls, Transcripts, SEC Filings, and Market Data.
+overview: 'Aiera publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Calendar API, Calendar v2 API, Calendars v1 API, and 19 more. Tagged areas include Financial Research, Earnings Calls, Transcripts, SEC Filings, and Market Data.
 
 
   The Aiera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aiera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
+  Aiera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Aiera Plans Pricing
   plan_count: 0
   slug: aiera-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Aiera Rate Limits
@@ -361,22 +391,39 @@ scopes:
   summary_line: 3 scopes · authorization_code
 score:
   band: developing
-  composite: 43.2
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 20.6
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.63
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 54.2
-    developer_ergonomics: 60.1
+    contract_quality: 57.8
+    developer_ergonomics: 58.7
     discoverability: 80.0
-    operational_transparency: 10.5
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -384,11 +431,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.5
   provenance:
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 61.9
       derived: 0
       marker_coverage: 52.4
       total: 21
@@ -399,9 +452,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -415,7 +468,7 @@ security:
 - kind: domain-security
   name: Aiera Domain Security
   slug: aiera-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: aiera-earnings-call-research

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 13
 apis:
 - description: 'Access to Current Employment Statistics (CES), Current Population Survey (CPS), Occupational Employment Statistics Survey (OES), Quarterly Census Employment and Wage (CEW), and Consumer Price Indexes '
@@ -81,6 +91,31 @@ apis:
   slug: dol-open-data-catalog
 artifact_total: 18
 common:
+- group: design
+  href: https://artifacts.apis.io/dol/json-ld/dol-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dol-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dol/vocabulary/dol-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dol-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/dol/hosts/dol-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dol-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dol/integrations/dol-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dol-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dol/vendors/dol-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dol-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -154,7 +189,7 @@ description: The U.S. Department of Labor provides REST APIs exposing over 200 d
 finops:
 - has_sources: false
   method: generated
-  name: Dol Finops
+  name: Department of Labor Finops
   primary_unit: ''
   service_category: ''
   slug: dol-finops
@@ -176,43 +211,56 @@ overview: 'Department of Labor is listed with 13 APIs on the [APIs.io](https://a
   The Department of Labor catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Department of Labor''s developer surface includes documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  Department of Labor''s developer surface includes documentation, engineering blog, pricing, changelog, and 17 more developer resources.'
 plans:
-- name: Dol Plans Pricing
+- name: Department of Labor Plans Pricing
   plan_count: 2
   slug: dol-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
-- limit_count: 0
-  name: Dol Rate Limits
+- limit_count: 2
+  name: Department of Labor Rate Limits
   slug: dol-rate-limits
 score:
   band: emerging
-  composite: 20.8
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 13.3
+      score: 13.5
+      weight: 0.15
+    base: 22.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.27
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 53.0
+    artifact_dirs: 15
+    catalog_earned: 59.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 18.4
-    contract_governance: 0.0
-    contract_quality: 14.7
-    developer_ergonomics: 15.5
+    access_clarity: 14.9
+    contract_governance: 13.6
+    contract_quality: 17.5
+    developer_ergonomics: 15.1
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 20.8
+    operational_transparency: 23.8
+  previous_composite: 21.9
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -221,7 +269,7 @@ score:
 screenshot: https://apis.io/screenshots/dol/dol-2026-06-20T180132.png
 security:
 - kind: domain-security
-  name: Dol Domain Security
+  name: Department of Labor Domain Security
   slug: dol-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: dol

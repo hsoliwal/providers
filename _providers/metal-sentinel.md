@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Real-time and historical precious metal prices, crypto, forex and mining stock data.
@@ -128,6 +138,21 @@ common:
   title: ''
   type: Contact
   url: https://metal-sentinel.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/metal-sentinel/terms/metal-sentinel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metal-sentinel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metal-sentinel/privacy/metal-sentinel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metal-sentinel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metal-sentinel/eligibility/metal-sentinel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metal-sentinel-eligibility.yml
 created: '2026-10-24'
 description: Metal Sentinel provides a fast REST API delivering free real-time and historical precious metal prices, including gold, silver, platinum, palladium, rhodium, copper, nickel, aluminum, lead and zinc across 180+ currencies, plus crypto, forex and mining stock quotes. The service offers tiered plans via RapidAPI and includes market news.
 image: https://metal-sentinel.com/imgs/og-image.jpg
@@ -160,13 +185,13 @@ modified: '2026-10-24'
 name: Metal Sentinel
 nav: Providers
 network: true
-overview: 'Metal Sentinel publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Company, Financial Data, Metals, and Real-Time.
+overview: 'Metal Sentinel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Company, Financial Data, Metals, and Real-Time.
 
 
   The Metal Sentinel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Metal Sentinel''s developer surface includes documentation, pricing, engineering blog, and 14 more developer resources.'
+  Metal Sentinel''s developer surface includes documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Metal Sentinel Plans Pricing
   plan_count: 1
@@ -186,22 +211,33 @@ rules:
     warn: 1
   slug: metal-sentinel-rules
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    base: 39.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 59.1
-    developer_ergonomics: 6.0
-    discoverability: 64.3
+    contract_quality: 67.5
+    developer_ergonomics: 11.6
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -209,7 +245,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.9
+  previous_composite: 39.5
   provenance:
     conformance: derived
     mcp: derived
@@ -218,10 +254,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -231,7 +267,7 @@ security:
 - kind: domain-security
   name: Metal Sentinel Domain Security
   slug: metal-sentinel-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: metal-sentinel
 tags:
 - Company

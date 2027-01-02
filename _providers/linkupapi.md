@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for automating LinkedIn, email, and WhatsApp communications as described on the documentation site.
@@ -56,6 +66,11 @@ asyncapis:
   name: Linkupapi Webhooks
   slug: linkupapi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/linkupapi/capabilities/linkupapi-capability-edges.yml
+  title: LinkupAPI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/linkupapi-capability-edges.yml
 - group: start
   title: ''
   type: Login
@@ -168,6 +183,24 @@ common:
   title: ''
   type: Website
   url: https://linkupapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/linkupapi/terms/linkupapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linkupapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linkupapi/privacy/linkupapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linkupapi-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.linkupapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.linkupapi.com/.well-known/skills/index.json
 coverage:
   checked: '2026-10-18'
   detail: The only OpenAPI document found (https://docs.linkupapi.com/openapi.json) describes a LinkedIn API, not LinkupAPI, so no valid contract belongs to this provider.
@@ -218,9 +251,9 @@ overview: 'LinkupAPI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The LinkupAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LinkupAPI''s developer surface includes authentication, pricing, getting-started guide, documentation, API reference, and 19 more developer resources.'
+  LinkupAPI''s developer surface includes authentication, pricing, getting-started guide, documentation, API reference, and 24 more developer resources.'
 plans:
-- name: Linkupapi Plans Pricing
+- name: LinkupAPI Plans Pricing
   plan_count: 3
   slug: linkupapi-plans-pricing
 random_paper: 13
@@ -238,24 +271,35 @@ rules:
     warn: 1
   slug: linkupapi-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    base: 41.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 36.4
-    developer_ergonomics: 26.2
+    contract_quality: 36.8
+    developer_ergonomics: 45.8
     discoverability: 58.3
-    operational_transparency: 7.9
-  previous_composite: 38.6
+    operational_transparency: 7.1
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -269,21 +313,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/linkupapi/linkupapi-2026-11-03T134926.png
 security:
 - kind: authentication
-  name: Linkupapi Authentication
+  name: LinkupAPI Authentication
   slug: linkupapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Linkupapi Domain Security
+  name: LinkupAPI Domain Security
   slug: linkupapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: linkupapi

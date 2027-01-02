@@ -14,34 +14,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 5
-  name: Audifact Io Agentic Access
+  name: Audifact Agentic Access
   operation_count: 133
   slug: audifact-io-agentic-access
   summary_line: 133 operations · 42 acting · 5 human-in-the-loop
@@ -85,6 +95,11 @@ apis:
   slug: audifact-io-web-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/audifact-io/capabilities/audifact-io-capability-edges.yml
+  title: Audifact Business Capability Map
+  type: CapabilityMap
+  url: capabilities/audifact-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/audifact-io/agentic-access/audifact-io-agentic-access.yml
   title: ''
@@ -195,6 +210,35 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://audifact.io/docs
+- group: commercial
+  href: https://artifacts.apis.io/audifact-io/terms/audifact-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audifact-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audifact-io/privacy/audifact-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audifact-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audifact-io/eligibility/audifact-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audifact-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/audifact-io/ai-preferences/audifact-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/audifact-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/audifact-io/data-license/audifact-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/audifact-io-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/audifact/audifact-plugin
 created: '2026-11-02'
 description: Audifact provides an auditable ledger for AI agents, recording decisions, context, and outcomes in a hash‑chained append‑only event log. The platform enables enterprises and product teams to prove AI behavior, support compliance, and troubleshoot models. Features include quick integration via a simple wrap() for LangGraph, CrewAI, and other frameworks, as well as direct API access. Audifact offers a free demo mode, enterprise‑grade security, and tools for compliance reporting.
 image: https://audifact.io/static/images/brand/favicon.svg
@@ -214,6 +258,9 @@ json_schemas:
 - name: Body_signup_submit_signup_post
   property_count: 18
   slug: audifact-io-body-signup-submit-signup-post
+- name: McpToolCallRequest
+  property_count: 2
+  slug: audifact-io-mcp-tool-call-request
 - name: SignupRequest
   property_count: 6
   slug: audifact-io-signup-request
@@ -231,13 +278,13 @@ modified: '2026-11-02'
 name: Audifact
 nav: Providers
 network: true
-overview: 'Audifact publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Agents API, and 9 more. Tagged areas include Artificial Intelligence, Auditing, Ledger, Compliance, and Agents.
+overview: 'Audifact publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account API, Admin API, Agents API, and 9 more. Tagged areas include Artificial Intelligence, Auditing, Ledger, Compliance, and Agents.
 
 
   The Audifact catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Audifact''s developer surface includes authentication, getting-started guide, documentation, API reference, signup flow, and 19 more developer resources.'
+  Audifact''s developer surface includes authentication, getting-started guide, documentation, API reference, signup flow, and 26 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -252,30 +299,48 @@ rules:
     info: 1
     warn: 7
   slug: audifact-io-rules
-scopes:
-- name: Audifact Io Scopes
-  scope_count: 0
-  slug: audifact-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: -0.1
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 53.1
-    developer_ergonomics: 39.9
-    discoverability: 56.7
-    operational_transparency: 10.5
-  previous_composite: 45.5
+    contract_quality: 60.2
+    developer_ergonomics: 57.6
+    discoverability: 60.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,21 +356,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/audifact-io/audifact-io-2026-12-08T193237.png
 security:
 - kind: authentication
-  name: Audifact Io Authentication
+  name: Audifact Authentication
   slug: audifact-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Audifact Io Domain Security
+  name: Audifact Domain Security
   slug: audifact-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

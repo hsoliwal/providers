@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://ofp.adx.opera.com/openapi/inventory/v1
@@ -254,6 +264,26 @@ common:
   title: ''
   type: Website
   url: https://opera.com/
+- group: commercial
+  href: https://artifacts.apis.io/opera/terms/opera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opera/privacy/opera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opera/eligibility/opera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/opera/data-license/opera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opera-data-license.yml
 created: '2026-07-17'
 description: 'Opera is the Norway-based, Nasdaq-listed (OPRA) maker of the Opera, Opera GX, Opera Air, Opera Mini and Opera Neon web browsers, and the operator of the Opera Ads advertising and monetization platform. Opera Ads exposes six documented HTTP APIs: an advertiser Report API for daily campaign performance, a publisher Inventory Management API for apps and placements, a publisher OFP Report API for revenue and delivery, an ADX DSP Report API for exchange performance, a server-to-server Marketing API for conversion postbacks, and a TUS 1.0.0 resumable File Upload API. Around them sit Android and iOS ad SDKs with mediation adapters for AdMob, AppLovin MAX, TopOn, TradPlus and LevelPlay, an OpenRTB/ADX exchange with Prebid.js and Prebid Server adapters, a web JS ad tag, first-party Go OpenRTB and VAST libraries, and the self-serve Opera Ad Manager console. Authentication differs per API — bearer token, token query parameter, X-API-Key or HMAC signature — and every credential is issued
   by contacting Opera Ads.'
@@ -271,18 +301,18 @@ modified: '2026-08-13'
 name: Opera
 nav: Providers
 network: true
-overview: 'Opera publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inventory API, Marketing API, Report API, and 4 more. Tagged areas include Company, Consumer Technology, Advertising, AdTech, and Browser.
+overview: 'Opera publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Inventory API, Marketing API, Report API, and 4 more. Tagged areas include Company, Consumer Technology, Advertising, AdTech, and Browser.
 
 
   The Opera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opera''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
+  Opera''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, engineering blog, and 33 more developer resources.'
 plans:
 - name: Opera Plans Pricing
   plan_count: 0
   slug: opera-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Opera Rate Limits
@@ -302,28 +332,45 @@ rules:
   slug: opera-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 46.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 17.6
-    developer_ergonomics: 73.2
+    contract_quality: 19.1
+    developer_ergonomics: 71.5
     discoverability: 78.6
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - norway
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.9
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     contracts:
@@ -344,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

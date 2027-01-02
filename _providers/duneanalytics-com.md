@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.dune.com
@@ -47,8 +57,13 @@ apis:
   description: 'Dune Analytics API as documented publicly: 34 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
   name: Dune Analytics API
   slug: duneanalytics-com-api
-artifact_total: 14
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/duneanalytics-com/capabilities/duneanalytics-com-capability-edges.yml
+  title: Dune Analytics Business Capability Map
+  type: CapabilityMap
+  url: capabilities/duneanalytics-com-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -206,6 +221,36 @@ common:
   title: ''
   type: Support
   url: https://dune.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/duneanalytics-com/terms/duneanalytics-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/duneanalytics-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/duneanalytics-com/privacy/duneanalytics-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duneanalytics-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/duneanalytics-com/compliance/duneanalytics-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/duneanalytics-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/duneanalytics-com/eligibility/duneanalytics-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/duneanalytics-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/duneanalytics-com/ai-preferences/duneanalytics-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/duneanalytics-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/duneanalytics-com/data-license/duneanalytics-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/duneanalytics-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -219,6 +264,14 @@ coverage:
   state: gated
 created: '2026-10-25'
 description: Dune Analytics provides on‑chain data and analytics for crypto markets, offering a platform where users can explore, query, and visualize blockchain datasets across multiple chains. It serves institutional investors, developers, and analysts with market data feeds, custom dashboards, and API access to raw blockchain events, enabling data‑driven decisions in decentralized finance, stablecoins, real‑world assets, and more.
+finops:
+- has_sources: true
+  method: derived
+  name: Dune Analytics Finops
+  primary_unit: ''
+  service_category: ''
+  slug: duneanalytics-com-finops
+  template: true
 image: https://dune.com/assets/Dune-Opengraph.png
 json_schemas:
 - name: PatchV1QueryQueryidResponse
@@ -259,15 +312,15 @@ overview: 'Dune Analytics is listed with 1 API on the [APIs.io](https://apis.io/
   The Dune Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dune Analytics'' developer surface includes getting-started guide, CLI, changelog, authentication, documentation, API reference, pricing, and 27 more developer resources.'
+  Dune Analytics'' developer surface includes getting-started guide, CLI, changelog, authentication, documentation, API reference, pricing, and 34 more developer resources.'
 plans:
-- name: Duneanalytics Com Plans Pricing
+- name: Dune Analytics Plans Pricing
   plan_count: 1
   slug: duneanalytics-com-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Duneanalytics Com Rate Limits
+  name: Dune Analytics Rate Limits
   slug: duneanalytics-com-rate-limits
 rules:
 - authorship: generated
@@ -284,23 +337,34 @@ rules:
   slug: duneanalytics-com-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 51.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 37
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 40.5
-    discoverability: 75.8
-    operational_transparency: 73.7
-  previous_composite: 57.4
+    contract_quality: 30.1
+    developer_ergonomics: 55.8
+    discoverability: 76.7
+    operational_transparency: 66.7
+  previous_composite: 53.9
   provenance:
     conformance: derived
     contracts:
@@ -314,23 +378,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 27.8
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/duneanalytics-com/duneanalytics-com-2026-11-03T131118.png
 security:
 - kind: authentication
-  name: Duneanalytics Com Authentication
+  name: Dune Analytics Authentication
   slug: duneanalytics-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Duneanalytics Com Domain Security
+  name: Dune Analytics Domain Security
   slug: duneanalytics-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: duneanalytics-com
 tags:
 - Company

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://sandbox.nory.ai/app/v1
@@ -95,7 +105,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/nory/capabilities/nory-capability-edges.yml
-  title: ''
+  title: Nory Business Capability Map
   type: CapabilityMap
   url: capabilities/nory-capability-edges.yml
 - group: company
@@ -114,6 +124,10 @@ common:
   title: ''
   type: Support
   url: https://nory.ai/contact
+- group: build
+  title: ''
+  type: Integrations
+  url: https://nory.ai/integrations
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -192,6 +206,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/nory-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/nory/terms/nory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nory/privacy/nory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nory/eligibility/nory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nory/ai-preferences/nory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nory/data-license/nory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nory-data-license.yml
 created: '2026-07-17'
 description: Nory is an AI-powered restaurant management platform (an "agentic AI restaurant operating system") founded in Ireland in 2019 by Conor Sheridan. It unifies business intelligence, inventory, workforce scheduling and payroll into one control centre, using real-time data and predictive AI (demand-based ordering, live P&L, labour forecasting) to cut food waste and labour cost across single-site and multi-location restaurant groups. Nory connects to POS and hospitality systems such as Toast, Lightspeed, Square, SumUp, Vita Mojo, Clover, Zonal, Revel, Oracle Micros and Shift4, and exposes a partner-facing Middleware API (published as a Swagger 2.0 sandbox definition) covering brands, branches, inventory counts/deliveries/suppliers, AI recommended purchase orders, employee punch/labour data, location settings and scheduling templates. Nory raised a $37M Series B in 2025 and is backed by Accel.
 image: https://nory.ai/favicon.ico
@@ -200,14 +239,14 @@ modified: '2026-07-20'
 name: Nory
 nav: Providers
 network: true
-overview: 'Nory publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Branch API, Brands API, and 7 more. Tagged areas include Company, Restaurant, Hospitality, Inventory, and Workforce.
+overview: 'Nory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authorization API, Branch API, Brands API, and 7 more. Tagged areas include Company, Restaurant, Hospitality, Inventory, and Workforce.
 
 
   The Nory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nory''s developer surface includes engineering blog, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 0
+  Nory''s developer surface includes engineering blog, support, authentication, sandbox, and 23 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -223,23 +262,40 @@ rules:
   slug: nory-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 18.8
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.97
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 35.1
+    contract_quality: 47.4
+    developer_ergonomics: 34.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 31.7
+  previous_composite: 35.8
   provenance:
     conformance: derived
     contracts:
@@ -254,9 +310,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

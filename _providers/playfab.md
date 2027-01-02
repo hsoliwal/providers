@@ -15,40 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 13
-  human_in_the_loop: 0
-  name: Playfab Agentic Access
-  operation_count: 13
+- acting_count: 1010
+  human_in_the_loop: 34
+  name: PlayFab Agentic Access
+  operation_count: 1550
   slug: playfab-agentic-access
-  summary_line: 13 operations · 13 acting
+  summary_line: 1550 operations · 1010 acting · 34 human-in-the-loop
 api_count: 18
 apis:
 - baseURL: https://titleId.playfabapi.com/Client
@@ -139,14 +149,10 @@ apis:
   description: The PlayFab Progression API for entity statistic definitions, leaderboard definitions and entity progression data.
   name: PlayFab Progression API
   slug: playfab-progression-api
-- baseURL: https://titleId.playfabapi.com/Client
-  baseurl_source: declared
-  description: PlayFab account metadata.
+- description: PlayFab account metadata.
   name: PlayFab Account API
   slug: playfab-account-api
-- baseURL: https://titleId.playfabapi.com/Client
-  baseurl_source: declared
-  description: Login, registration, and identity provider sign-in.
+- description: Login, registration, and identity provider sign-in.
   name: PlayFab Authentication API
   slug: playfab-authentication-api
 artifact_total: 35
@@ -161,6 +167,11 @@ collections:
   name: PlayFab Client API
   slug: open-playfab
 common:
+- group: other
+  href: https://artifacts.apis.io/playfab/capabilities/playfab-capability-edges.yml
+  title: PlayFab Business Capability Map
+  type: CapabilityMap
+  url: capabilities/playfab-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/playfab/skills/_index.yml
   title: ''
@@ -276,72 +287,72 @@ common:
   type: Authentication
   url: authentication/playfab-authentication.yml
 - group: company
-  title: ''
+  title: PlayFab Website
   type: Website
   url: https://playfab.com
 - group: start
-  title: ''
+  title: PlayFab Game Manager
   type: Portal
   url: https://developer.playfab.com
 - group: docs
-  title: ''
+  title: PlayFab Documentation
   type: Documentation
   url: https://learn.microsoft.com/en-us/gaming/playfab/
 - group: docs
-  title: ''
+  title: PlayFab REST API Reference
   type: APIReference
   url: https://learn.microsoft.com/en-us/rest/api/playfab/
 - group: build
-  title: ''
+  title: PlayFab SDKs
   type: SDKs
   url: https://learn.microsoft.com/en-us/gaming/playfab/sdks/
 - group: start
-  title: ''
+  title: PlayFab for Developers
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/gaming/playfab/personas/developer
 - group: commercial
-  title: ''
+  title: PlayFab Pricing
   type: Pricing
   url: https://learn.microsoft.com/en-us/gaming/playfab/features/pricing/
 - group: operate
-  title: ''
+  title: PlayFab Release Notes
   type: ReleaseNotes
   url: https://learn.microsoft.com/en-us/gaming/playfab/personas/release-notes
 - group: operate
-  title: ''
+  title: PlayFab Status
   type: Status
   url: https://status.playfab.com
 - group: operate
-  title: ''
+  title: PlayFab Community Forums
   type: Forums
   url: https://community.playfab.com
 - group: build
-  title: ''
+  title: PlayFab on GitHub
   type: GitHubOrganization
   url: https://github.com/PlayFab
 - group: company
-  title: ''
+  title: PlayFab Blog
   type: Blog
   url: https://blog.playfab.com
 - group: commercial
-  title: ''
+  title: Microsoft Services Agreement
   type: TermsOfService
   url: https://www.microsoft.com/en-us/servicesagreement/
 - group: commercial
-  title: ''
+  title: Microsoft Privacy Statement
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
 - group: other
-  title: ''
+  title: Azure PlayFab on X
   type: X
   url: https://x.com/AzurePlayFab
 - group: company
-  title: ''
+  title: Microsoft Azure on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/showcase/microsoft-azure
 - group: other
   href: https://artifacts.apis.io/playfab/review.yml
-  title: ''
+  title: PlayStream Streaming and Webhook Surface Review
   type: Review
   url: review.yml
 created: '2024-01-01'
@@ -349,7 +360,7 @@ description: PlayFab is Microsoft Azure's backend-as-a-service for live games. P
 finops:
 - has_sources: false
   method: generated
-  name: Playfab Finops
+  name: PlayFab Finops
   primary_unit: ''
   service_category: API
   slug: playfab-finops
@@ -372,21 +383,21 @@ modified: '2026-11-05'
 name: PlayFab
 nav: Providers
 network: true
-overview: 'PlayFab publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client API, Server API, Admin API, and 17 more. Tagged areas include Authentication, Microsoft Azure, Backend, Backend-as-a-Service, and CloudScript.
+overview: 'PlayFab publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Client API, Server API, Admin API, and 17 more. Tagged areas include Authentication, Microsoft Azure, Backend, Backend-as-a-Service, and Cloud Script.
 
 
   The PlayFab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PlayFab''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, pricing, release notes, and 33 more developer resources.'
+  PlayFab''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, pricing, release notes, and 34 more developer resources.'
 plans:
-- name: Playfab Plans Pricing
+- name: PlayFab Plans Pricing
   plan_count: 1
   slug: playfab-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Playfab Rate Limits
+  name: PlayFab Rate Limits
   slug: playfab-rate-limits
 rules:
 - authorship: generated
@@ -402,24 +413,41 @@ rules:
     warn: 12
   slug: playfab-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 51.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 0.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: 1.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 54.2
-    discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 41.7
+    contract_quality: 72.9
+    developer_ergonomics: 52.9
+    discoverability: 82.1
+    operational_transparency: 47.6
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,7 +455,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 18
     mcp: derived
     skills: derived
   regulatory:
@@ -435,21 +463,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/playfab/playfab-2026-06-20T191806.png
 security:
 - kind: authentication
-  name: Playfab Authentication
+  name: PlayFab Authentication
   slug: playfab-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Playfab Domain Security
+  name: PlayFab Domain Security
   slug: playfab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -464,7 +492,7 @@ tags:
 - Microsoft Azure
 - Backend
 - Backend-as-a-Service
-- CloudScript
+- Cloud Script
 - Economy
 - Game Backend
 - Game Development

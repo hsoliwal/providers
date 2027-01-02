@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -15,33 +15,43 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -64,21 +74,68 @@ apis:
   baseurl_source: declared
   description: Operations for managing group and open channels.
   name: Sendbird Channels API
+  phrasing_intents:
+  - id: listGroupChannels
+    intent: List group channels
+    question: Which group channels exist in my app?
+  - id: createGroupChannel
+    intent: Create a group channel
+    question: How do I create a new group channel for a set of users?
+  - id: getGroupChannel
+    intent: Get a group channel
+    question: What are the details of a specific group channel?
+  - id: deleteGroupChannel
+    intent: Delete a group channel
+    question: How do I delete a group channel?
+  phrasing_ops: 4
   slug: sendbird-channels-api
 - baseURL: https://api-{application_id}.sendbird.com/v3
   baseurl_source: declared
   description: Operations for sending and managing messages.
   name: Sendbird Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in a group channel
+    question: How do I read the messages in a group channel?
+  - id: sendMessage
+    intent: Send a message to a group channel
+    question: How do I post a text message to a group channel?
+  phrasing_ops: 2
   slug: sendbird-messages-api
 - baseURL: https://api-{application_id}.sendbird.com/v3
   baseurl_source: declared
   description: Operations for content moderation and user management.
   name: Sendbird Moderation API
+  phrasing_intents:
+  - id: banUser
+    intent: Ban a user from a channel
+    question: How do I ban a user from a channel for a set number of seconds?
+  - id: muteUser
+    intent: Mute a user in a channel
+    question: How do I silence a user in a channel so they can't send messages?
+  phrasing_ops: 2
   slug: sendbird-moderation-api
 - baseURL: https://api-{application_id}.sendbird.com/v3
   baseurl_source: declared
   description: Operations for managing Sendbird users.
   name: Sendbird Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List registered users
+    question: Which users are registered in my Sendbird app?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to my chat app?
+  - id: getUser
+    intent: Get a user's profile
+    question: What nickname and avatar does a user have?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's nickname or avatar?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user from my app?
+  phrasing_ops: 5
   slug: sendbird-users-api
 arazzos:
 - description: Confirm a channel, recreate it as distinct with an expanded member set, and notify.
@@ -147,6 +204,11 @@ collections:
   name: Sendbird Platform Channels Users API
   slug: open-sendbird-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/sendbird/capabilities/sendbird-capability-edges.yml
+  title: Sendbird Business Capability Map
+  type: CapabilityMap
+  url: capabilities/sendbird-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/sendbird/plans/sendbird-plans-pricing.yml
   title: ''
@@ -248,77 +310,77 @@ common:
   url: https://www.postman.com/kinlaneapi/sendbird/overview
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-add-members-to-existing-channel-workflow.yml
-  title: ''
+  title: Sendbird Add Members to an Existing Channel
   type: Arazzo
   url: arazzo/sendbird-add-members-to-existing-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-archive-and-delete-channel-workflow.yml
-  title: ''
+  title: Sendbird Archive and Delete a Channel
   type: Arazzo
   url: arazzo/sendbird-archive-and-delete-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-audit-channel-membership-workflow.yml
-  title: ''
+  title: Sendbird Audit a Channel and Its Recent Activity
   type: Arazzo
   url: arazzo/sendbird-audit-channel-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-ban-user-from-channel-workflow.yml
-  title: ''
+  title: Sendbird Ban a User from a Channel
   type: Arazzo
   url: arazzo/sendbird-ban-user-from-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-create-channel-and-broadcast-workflow.yml
-  title: ''
+  title: Sendbird Create a Channel and Broadcast a Message
   type: Arazzo
   url: arazzo/sendbird-create-channel-and-broadcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-deactivate-user-cleanup-workflow.yml
-  title: ''
+  title: Sendbird Deactivate and Clean Up a User
   type: Arazzo
   url: arazzo/sendbird-deactivate-user-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-direct-message-between-users-workflow.yml
-  title: ''
+  title: Sendbird Open a Direct Message Between Two Users
   type: Arazzo
   url: arazzo/sendbird-direct-message-between-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-find-or-create-user-workflow.yml
-  title: ''
+  title: Sendbird Find or Create a User
   type: Arazzo
   url: arazzo/sendbird-find-or-create-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-issue-access-token-and-greet-workflow.yml
-  title: ''
+  title: Sendbird Issue an Access Token and Greet the User
   type: Arazzo
   url: arazzo/sendbird-issue-access-token-and-greet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-moderate-channel-message-author-workflow.yml
-  title: ''
+  title: Sendbird Moderate the Author of the Latest Channel Message
   type: Arazzo
   url: arazzo/sendbird-moderate-channel-message-author-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-mute-then-warn-user-workflow.yml
-  title: ''
+  title: Sendbird Mute a User and Post a Moderation Notice
   type: Arazzo
   url: arazzo/sendbird-mute-then-warn-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-onboard-user-and-start-channel-workflow.yml
-  title: ''
+  title: Sendbird Onboard a User and Start a Group Channel
   type: Arazzo
   url: arazzo/sendbird-onboard-user-and-start-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-rename-user-and-notify-channel-workflow.yml
-  title: ''
+  title: Sendbird Rename a User and Notify a Channel
   type: Arazzo
   url: arazzo/sendbird-rename-user-and-notify-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-reply-to-latest-message-workflow.yml
-  title: ''
+  title: Sendbird Reply to the Latest Message in a Channel
   type: Arazzo
   url: arazzo/sendbird-reply-to-latest-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-update-user-metadata-workflow.yml
-  title: ''
+  title: Sendbird Update User Metadata
   type: Arazzo
   url: arazzo/sendbird-update-user-metadata-workflow.yml
 - group: build
@@ -396,10 +458,51 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sendbird-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sendbird.com/partners
 - group: agent
   title: ''
   type: LlmsText
   url: https://sendbird.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sendbird/terms/sendbird-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendbird-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendbird/privacy/sendbird-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendbird-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendbird/eligibility/sendbird-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendbird-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendbird/ai-preferences/sendbird-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendbird-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendbird/data-license/sendbird-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendbird-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sendbird/cc-plugin-codex
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sendbird/sendbird-client-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/sendbird/codex-marketplace
 created: '2025-01-14'
 description: Sendbird provides APIs and SDKs for in-app chat, voice, video, AI chatbots, and omnichannel business messaging. Used by over 4,000 companies to build real-time communication experiences for customer support, communities, and marketplace platforms.
 examples:
@@ -442,13 +545,13 @@ modified: '2026-09-16'
 name: Sendbird
 nav: Providers
 network: true
-overview: 'Sendbird publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Messages API, Moderation API, and 4 more. Tagged areas include Customer Service, Voice, Video, Omnichannel, and WhatsApp.
+overview: 'Sendbird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Channels API, Messages API, Moderation API, and 4 more. Tagged areas include Customer Service, Voice, Video, Omnichannel, and WhatsApp.
 
 
   The Sendbird catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sendbird''s developer surface includes authentication, developer portal, changelog, support, pricing, engineering blog, and 48 more developer resources.'
+  Sendbird''s developer surface includes authentication, developer portal, changelog, support, pricing, engineering blog, and 58 more developer resources.'
 plans:
 - name: Sendbird Plans Pricing
   plan_count: 8
@@ -486,24 +589,41 @@ rules:
     warn: 6
   slug: sendbird-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 20.4
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 68.4
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.5
-    developer_ergonomics: 27.4
-    discoverability: 80.4
-    operational_transparency: 36.8
-  previous_composite: 51.9
+    contract_quality: 63.3
+    developer_ergonomics: 33.0
+    discoverability: 73.2
+    operational_transparency: 50.0
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -518,9 +638,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

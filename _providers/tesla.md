@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 14
@@ -51,23 +61,106 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Tesla — 1 operation(s) for authentication.
   name: Tesla Authentication API
+  phrasing_intents:
+  - id: CreateOauthToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Tesla API?
+  phrasing_ops: 1
   slug: tesla-authentication-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Media Control API from Tesla — 8 operation(s) for media control.
   name: Tesla Media Control API
+  phrasing_intents:
+  - id: MediaTogglePlayback
+    intent: Pause or play media
+    question: How do I pause or resume the music in my Tesla?
+  - id: MediaNextTrack
+    intent: Skip to the next track
+    question: How do I skip to the next song in the car?
+  - id: MediaPrevTrack
+    intent: Go back to the previous track
+    question: How do I go back to the previous song in the car?
+  - id: MediaNextFavorite
+    intent: Play the next favorite
+    question: How do I play the next saved favorite in the car?
+  - id: MediaPrevFavorite
+    intent: Play the previous favorite
+    question: How do I play the previous saved favorite in the car?
+  - id: MediaVolumeUp
+    intent: Turn up the car's volume
+    question: How do I increase the volume in my Tesla?
+  - id: MediaVolumeDown
+    intent: Turn down the car's volume
+    question: How do I lower the volume in my Tesla?
+  - id: MediaAdjustVolume
+    intent: Set the car's volume level
+    question: How do I set the car's media volume to a specific level?
+  phrasing_ops: 8
   slug: tesla-media-control-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Vehicle Commands API from Tesla — 45 operation(s) for vehicle commands.
   name: Tesla Vehicle Commands API
+  phrasing_intents:
+  - id: WakeUpVehicle
+    intent: Wake up the car from sleep
+    question: How do I wake up a Tesla that's in sleep mode?
+  - id: WakeUpVehicleCommand
+    intent: Wake up the car using the command endpoint
+    question: Is there a command endpoint that wakes up the car?
+  - id: ToggleValetMode
+    intent: Turn valet mode on or off
+    question: How do I enable valet mode so valets can't use Bluetooth or Wifi?
+  - id: ResetValetPin
+    intent: Reset the valet PIN
+    question: How do I clear the valet PIN if I forgot it?
+  - id: OpenChargePort
+    intent: Open the charge port
+    question: How do I open the charge port to plug in?
+  - id: CloseChargePort
+    intent: Close the charge port
+    question: How do I close the charge port door after charging?
+  - id: SendStandardChargeLimit
+    intent: Set charge limit to standard (90%)
+    question: How do I set the charge limit back to standard instead of max range?
+  - id: SetMaxChargeLimit
+    intent: Set charge limit to max range (100%)
+    question: How do I charge the car to 100% for a long trip?
+  phrasing_ops: 45
   slug: tesla-vehicle-commands-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: The Vehicles API from Tesla — 11 operation(s) for vehicles.
   name: Tesla Vehicles API
+  phrasing_intents:
+  - id: GetVehicles
+    intent: List my vehicles
+    question: Which Tesla vehicles do I own, including ones still in transit?
+  - id: GetVehicle
+    intent: Get a vehicle
+    question: What are the details of one specific car I own?
+  - id: GetVehicleMobileEnabled
+    intent: Check mobile access for a car
+    question: Is mobile access enabled for one of my vehicles?
+  - id: GetVehicleChargeState
+    intent: Get a car's battery charge state
+    question: What is the current charge level of one of my vehicles?
+  - id: GetVehicleClimateState
+    intent: Get a car's climate and temperature
+    question: What is the inside temperature of one of my vehicles?
+  - id: GetVehicleDriveState
+    intent: Get a car's driving and position state
+    question: Where is one of my vehicles currently parked?
+  - id: GetVehilceGuiSettings
+    intent: Get a car's GUI settings
+    question: What unit format and range display does one of my vehicles use?
+  - id: GetVehicleState
+    intent: Get a car's physical state
+    question: Which doors are open on one of my vehicles?
+  phrasing_ops: 11
   slug: tesla-vehicles-api
-artifact_total: 20
+artifact_total: 38
 collections:
 - collection_type: open
   name: Tesla Authentication API
@@ -82,6 +175,81 @@ collections:
   name: Tesla Authentication Vehicles API
   slug: open-tesla-vehicles-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/tesla/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/rules/tesla-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tesla-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/rules/tesla-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tesla-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/json-ld/tesla-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tesla-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tesla/vocabulary/tesla-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tesla-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/data-model/tesla-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tesla-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/tesla/security/tesla-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tesla-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/tesla/conformance/tesla-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tesla-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/overlays/tesla-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tesla-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tesla/llms/tesla-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tesla-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tesla/well-known/tesla-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tesla-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/hosts/tesla-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tesla-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tesla/integrations/tesla-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tesla-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tesla/vendors/tesla-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tesla-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tesla/packages/tesla-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tesla-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/tesla/plans/tesla-plans-pricing.yml
   title: ''
@@ -99,7 +267,7 @@ common:
   url: finops/tesla-finops.yml
 - group: other
   href: https://artifacts.apis.io/tesla/capabilities/tesla-capability-edges.yml
-  title: ''
+  title: Tesla Business Capability Map
   type: CapabilityMap
   url: capabilities/tesla-capability-edges.yml
 - group: operate
@@ -111,7 +279,7 @@ common:
   type: Releases
   url: https://github.com/timdorr/tesla-api/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/timdorr/tesla-api/blob/master/LICENSE
 - group: agent
@@ -134,39 +302,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/tesla-motors
 - group: start
-  title: ''
+  title: Tesla Developer Portal
   type: Portal
   url: https://developer.tesla.com/
 - group: other
-  title: ''
+  title: Tesla Fleet API Announcements
   type: Announcements
   url: https://developer.tesla.com/docs/fleet-api/announcements
 - group: operate
-  title: ''
+  title: Tesla Fleet API FAQ
   type: FAQ
   url: https://developer.tesla.com/docs/fleet-api/support/faq
 - group: operate
-  title: ''
+  title: Tesla Developer Support
   type: Contact
   url: https://developer.tesla.com/docs/fleet-api/support/contact
 - group: other
-  title: ''
+  title: Tesla GitHub Organization
   type: Repository
   url: https://github.com/teslamotors
 - group: company
-  title: ''
+  title: Tesla Website
   type: Website
   url: https://www.tesla.com
 - group: build
-  title: ''
+  title: TeslaPy SDK
   type: SDKs
   url: https://github.com/tdorssers/TeslaPy
 - group: build
-  title: ''
+  title: Tesla API Ruby Gem
   type: SDKs
   url: https://github.com/timdorr/tesla-api
 - group: build
-  title: ''
+  title: Tesla Postman Collection
   type: Postman
   url: https://documenter.getpostman.com/view/781424/2s9YRCWB4f
 - group: agent
@@ -174,7 +342,7 @@ common:
   type: LlmsText
   url: https://tesla-api.timdorr.com/llms.txt
 created: '2025-02-25'
-description: Tesla, Inc. is an American electric vehicle and clean energy company founded in 2003. Tesla offers the Fleet API for partners to access Tesla vehicles and energy devices with owner-granted permissions, covering vehicle telemetry, remote commands, charging management, energy site management, and fleet management capabilities.
+description: Tesla, Inc. is an American electric vehicle and clean energy company founded in 2003. Through its publicly documented Developer Portal (https://developer.tesla.com), Tesla provides the Fleet API suite that enables partners to programmatically access vehicle telemetry, remote commands, charging management, energy site data, and fleet management capabilities. The portal offers onboarding guides, API reference documentation, authentication details, rate‑limit information, and SDKs, allowing developers to integrate Tesla’s EV and energy products into applications while respecting owner‑granted permissions.
 examples:
 - key_count: 2
   name: Tesla List Vehicles Example
@@ -187,10 +355,59 @@ finops:
   service_category: API
   slug: tesla-finops
   template: true
+image: https://developer.tesla.com/favicon.ico
 json_schemas:
+- name: Adjust Volume request
+  property_count: 1
+  slug: tesla-adjust-volume-request
+- name: Climate Settings response
+  property_count: 1
+  slug: tesla-climate-settings-response
+- name: CommandResponse
+  property_count: 1
+  slug: tesla-command-response
+- name: Get an Access Token request
+  property_count: 6
+  slug: tesla-create-access-token-request
+- name: Get an Access Token response
+  property_count: 5
+  slug: tesla-create-access-token-response
+- name: Driving and Position response
+  property_count: 1
+  slug: tesla-drive-state-response
+- name: List all Vehicles response
+  property_count: 2
+  slug: tesla-get-vehicles-response
+- name: Mobile Access response
+  property_count: 1
+  slug: tesla-mobile-access-response
+- name: Move Panoramic Roof
+  property_count: 2
+  slug: tesla-move-pano-roof-request
+- name: Navigation Request request
+  property_count: 4
+  slug: tesla-navigation-request-request
+- name: NearbyChargerResponse
+  property_count: 1
+  slug: tesla-nearby-charger-response
+- name: Remote Auto Seat Climate
+  property_count: 2
+  slug: tesla-remote-auto-seat-climate-request
+- name: Scheduled Departure Request
+  property_count: 7
+  slug: tesla-scheduled-departure-request
+- name: Share request (v10 only)
+  property_count: 4
+  slug: tesla-share-request
+- name: Vehicle Data Response
+  property_count: 1
+  slug: tesla-vehicle-data-response
 - name: Tesla Vehicle
   property_count: 10
   slug: tesla-vehicle
+- name: Wake Up Response
+  property_count: 1
+  slug: tesla-wake-up-response
 json_structures:
 - name: Tesla Vehicle State Structure
   property_count: 0
@@ -205,18 +422,18 @@ modified: '2026-05-19'
 name: Tesla
 nav: Providers
 network: true
-overview: 'Tesla publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Media Control API, Vehicle Commands API, and 1 more. Tagged areas include Automobiles, Cars, Vehicles, Electric Vehicles, and Energy.
+overview: 'Tesla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Media Control API, Vehicle Commands API, and 1 more. Tagged areas include Automobiles, Cars, Vehicles, Electric Vehicles, and Energy.
 
 
   The Tesla catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tesla''s developer surface includes developer portal, FAQ, and 19 more developer resources.'
+  Tesla''s developer surface includes developer portal, FAQ, and 34 more developer resources.'
 plans:
 - name: Tesla Plans Pricing
   plan_count: 3
   slug: tesla-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tesla Rate Limits
@@ -246,23 +463,45 @@ rules:
     warn: 5
   slug: tesla-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 13.2
+      score: 19.8
+      weight: 0.15
+    - against: base
+      contribution: -1.66
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.2
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.5
+    artifact_dirs: 30
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 47.5
-    developer_ergonomics: 42.9
-    discoverability: 76.8
-    operational_transparency: 39.5
+    access_clarity: 6.4
+    contract_governance: 31.8
+    contract_quality: 59.6
+    developer_ergonomics: 48.1
+    discoverability: 73.2
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,22 +510,25 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 35.5
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -301,6 +543,12 @@ security:
   name: Tesla Vulnerability Disclosure
   slug: tesla-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 2
+skills:
+- name: tesla-media-control
+  slug: tesla-media-control
+- name: tesla-start-charging
+  slug: tesla-start-charging
 slug: tesla
 tags:
 - Automobiles

@@ -13,42 +13,51 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: true
+    auth_clarity: open
+    cli: na
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The General API from Kyber Network — 2 operation(s) for general.
   name: Kyber Network General API
   slug: kyber-network-general-api
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The Maker API from Kyber Network — 8 operation(s) for maker.
   name: Kyber Network Maker API
   slug: kyber-network-maker-api
@@ -62,8 +71,8 @@ apis:
   description: The swap API from Kyber Network — 3 operation(s) for swap.
   name: Kyber Network Swap API
   slug: kyber-network-swap-api
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The Taker API from Kyber Network — 4 operation(s) for taker.
   name: Kyber Network Taker API
   slug: kyber-network-taker-api
@@ -85,6 +94,11 @@ collections:
   name: KyberSwap Aggregator General Taker API
   slug: open-kyber-network-taker-api
 common:
+- group: other
+  href: https://artifacts.apis.io/kyber-network/capabilities/kyber-network-capability-edges.yml
+  title: Kyber Network Business Capability Map
+  type: CapabilityMap
+  url: capabilities/kyber-network-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kyber-network/overlays/kyber-network-aggregator-overlay.yaml
   title: ''
@@ -230,6 +244,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kyber-network-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kybernetwork/kyberswap-skills
 created: '2026-07-17'
 description: 'Kyber Network is the team behind KyberSwap, a multi-chain DeFi liquidity hub and DEX aggregator that routes trades across indexed decentralized exchanges to source the best available on-chain rate. It publishes three public, unauthenticated EVM APIs: the Aggregator API for instant token swaps with dynamic trade routing, the Limit Order API for gasless price-conditional trades using off-chain relay with on-chain settlement, and the Zap as a Service (ZaaS) API for single-transaction concentrated liquidity provision, exit and migration. KyberSwap also ships embeddable React swap and liquidity widgets, an RFC 9727 API catalog, an llms.txt documentation index, a first-party MCP server and a published Agent Skills plugin, making it one of the more agent-ready providers in the DeFi category. Governance runs through KyberDAO and the KNC token.'
 image: https://kyberswap.com/favicon.ico
@@ -242,14 +260,14 @@ modified: '2026-07-19'
 name: Kyber Network
 nav: Providers
 network: true
-overview: 'Kyber Network publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including General API, Maker API, Service API, and 2 more. Tagged areas include Company, Cryptocurrency, DeFi, Blockchain, and Decentralized Exchange.
+overview: 'Kyber Network publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including General API, Maker API, Service API, and 2 more. Tagged areas include Company, Cryptocurrency, DeFi, Blockchain, and Decentralized Exchange.
 
 
   The Kyber Network catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kyber Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 24 more developer resources.'
-random_paper: 20
+  Kyber Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 26 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Kyber Network Rate Limits
@@ -269,23 +287,46 @@ rules:
   slug: kyber-network-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 20.6
+      score: 14.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.8
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 43.6
-    developer_ergonomics: 71.4
+    contract_quality: 47.3
+    developer_ergonomics: 69.8
     discoverability: 76.7
-    operational_transparency: 57.9
-  previous_composite: 49.8
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.9
   provenance:
     conformance: first-party
     contracts:
@@ -300,9 +341,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

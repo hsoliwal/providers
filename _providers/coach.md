@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -46,83 +56,83 @@ common:
   type: DomainSecurity
   url: security/coach-domain-security.yml
 - group: company
-  title: ''
+  title: Coach Website
   type: Website
   url: https://www.coach.com
 - group: company
-  title: ''
+  title: About Coach
   type: About
   url: https://www.coach.com/about-us
 - group: operate
-  title: ''
+  title: Customer Service
   type: Support
   url: https://www.coach.com/customer-service.html
 - group: other
-  title: ''
+  title: Coachtopia
   type: Initiative
   url: https://www.coach.com/coachtopia
 - group: company
-  title: ''
+  title: Coachtopia Partners
   type: Partners
   url: https://www.coach.com/coachtopia/about/partners
 - group: other
-  title: ''
+  title: Tapestry, Inc. (Parent Company)
   type: Parent
   url: https://www.tapestry.com/
 - group: company
-  title: ''
+  title: About Tapestry
   type: About
   url: https://www.tapestry.com/company/
 - group: other
-  title: ''
+  title: Kate Spade New York (Sister Brand)
   type: SisterBrand
   url: https://www.katespade.com/
 - group: other
-  title: ''
+  title: Stuart Weitzman (Sister Brand)
   type: SisterBrand
   url: https://www.stuartweitzman.com/
 - group: other
-  title: ''
+  title: Tapestry Corporate Responsibility
   type: Sustainability
   url: https://www.tapestry.com/responsibility/
 - group: company
-  title: ''
+  title: Tapestry Investor Relations
   type: InvestorRelations
   url: https://www.tapestry.com/investors/
 - group: company
-  title: ''
+  title: Tapestry Careers
   type: Careers
   url: https://careers.tapestry.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.coach.com/legal/privacy-policy.html
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.coach.com/legal/terms-of-use.html
 - group: company
-  title: ''
+  title: Coach Blog
   type: Blog
   url: https://www.coach.com/blog
 - group: other
-  title: ''
+  title: Coach on X
   type: X
   url: https://twitter.com/Coach
 - group: company
-  title: ''
+  title: Coach on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/coach/
 - group: company
-  title: ''
+  title: Coach on Facebook
   type: Facebook
   url: https://www.facebook.com/coach
 - group: company
-  title: ''
+  title: Coach on Instagram
   type: Instagram
   url: https://www.instagram.com/coach/
 - group: learn
-  title: ''
+  title: Coach on YouTube
   type: YouTube
   url: https://www.youtube.com/user/coach
 created: '2026-03-23'
@@ -153,10 +163,21 @@ press:
 - date: ''
   title: Press Archive
   url: https://www.coachhub.com/press-archive
-random_paper: 6
+random_paper: 30
 score:
   band: minimal
-  composite: 10.3
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 9.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.8
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -164,12 +185,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -177,15 +198,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.3
+  previous_composite: 8.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

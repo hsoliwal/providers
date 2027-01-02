@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Partner-gated REST API for embedding Wisetack pay-over-time financing into vertical SaaS and field service management platforms - create and monitor consumer financing applications with webhook report
@@ -121,6 +131,31 @@ common:
   title: ''
   type: FAQ
   url: https://www.wisetack.com/faqs
+- group: commercial
+  href: https://artifacts.apis.io/wisetack/terms/wisetack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wisetack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wisetack/privacy/wisetack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wisetack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wisetack/compliance/wisetack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wisetack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wisetack/eligibility/wisetack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wisetack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wisetack/data-license/wisetack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wisetack-data-license.yml
 created: '2026-07-17'
 description: Wisetack is an embedded consumer financing (pay-over-time) platform for real-world services. Home service, auto repair, dental, medical, and veterinary businesses offer customers monthly payment options delivered via text or link, with approval in minutes; financing is provided through Wisetack's lending partners. Wisetack embeds into 50+ vertical SaaS and field service management platforms (Housecall Pro, Jobber, JobNimbus, Thryv, Square) through a partner REST API with webhook reporting. Backed by Greylock and Insight Partners; SOC 2 Type 2 certified.
 image: https://cdn.prod.website-files.com/5f194315e6b47c1697925302/67817164d9bfb1aad0c6aa30_wisetack-logo.png
@@ -135,27 +170,38 @@ overview: 'Wisetack is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Wisetack catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Wisetack''s developer surface includes support, engineering blog, getting-started guide, signup flow, FAQ, and 12 more developer resources.'
+  Wisetack''s developer surface includes support, engineering blog, getting-started guide, signup flow, FAQ, and 17 more developer resources.'
 random_paper: 19
 score:
   band: thin
-  composite: 32.7
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.97
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 32.7
+    operational_transparency: 21.4
+  previous_composite: 34.8
   provenance:
     conformance: first-party
   regulatory:
@@ -163,9 +209,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

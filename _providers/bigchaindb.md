@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -17,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://test.ipdb.io:9984
@@ -74,7 +85,7 @@ apis:
   description: Read the node's validator set.
   name: Bigchaindb Validators API
   slug: bigchaindb-validators-api
-artifact_total: 16
+artifact_total: 17
 collections:
 - collection_type: open
   name: BigchainDB HTTP Assets API
@@ -98,6 +109,11 @@ collections:
   name: BigchainDB HTTP Assets Validators API
   slug: open-bigchaindb-validators-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/bigchaindb/security/bigchaindb-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/bigchaindb-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/bigchaindb/mcp/bigchaindb-mcp.yml
   title: ''
@@ -120,7 +136,7 @@ common:
   type: ContributionGuide
   url: https://github.com/bigchaindb/bigchaindb/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/bigchaindb/bigchaindb/blob/master/LICENSE
 - group: build
@@ -174,6 +190,21 @@ common:
   title: ''
   type: Website
   url: https://www.bigchaindb.com/
+- group: commercial
+  href: https://artifacts.apis.io/bigchaindb/terms/bigchaindb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bigchaindb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bigchaindb/privacy/bigchaindb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bigchaindb-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigchaindb/data-license/bigchaindb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bigchaindb-data-license.yml
 created: '2026-07-17'
 description: 'BigchainDB is an open-source blockchain database that combines the developer experience and query power of a database with blockchain properties: decentralized (Byzantine fault-tolerant) control, immutable append-only data storage, and built-in support for registering and transferring assets. Developed by BigchainDB GmbH (Berlin) with the IPDB Foundation overseeing the software and public networks, it exposes a simple versioned HTTP API on each node (default port 9984) for creating and reading transactions, assets, outputs, metadata, blocks and validators. Applications sign transactions with Ed25519 crypto-conditions, so authorization is enforced at the payload level rather than via transport authentication. Official Python, JavaScript and Java drivers are published, and the maintained continuation of the codebase is the Planetmint project.'
 image: https://github.com/bigchaindb.png
@@ -182,14 +213,14 @@ modified: '2026-07-18'
 name: Bigchaindb
 nav: Providers
 network: true
-overview: 'Bigchaindb publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Blocks API, Metadata API, and 4 more. Tagged areas include Company, Cryptocurrency, Blockchain, Database, and Decentralization.
+overview: 'Bigchaindb publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Assets API, Blocks API, Metadata API, and 4 more. Tagged areas include Company, Cryptocurrency, Blockchain, Database, and Decentralization.
 
 
   The Bigchaindb catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bigchaindb''s developer surface includes documentation, getting-started guide, engineering blog, and 15 more developer resources.'
-random_paper: 11
+  Bigchaindb''s developer surface includes documentation, getting-started guide, engineering blog, and 19 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -205,30 +236,52 @@ rules:
   slug: bigchaindb-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 15.1
+      score: 19.0
+      weight: 0.15
+    - against: base
+      contribution: 3.29
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.3
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 11.0
-    developer_ergonomics: 58.3
+    contract_quality: 12.9
+    developer_ergonomics: 57.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 33.8
+  previous_composite: 35.2
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 7
       marker_coverage: 100.0
       total: 7
@@ -238,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -251,6 +304,10 @@ security:
   name: Bigchaindb Authentication
   slug: bigchaindb-authentication
   summary_line: none/payload-signature · 0 schemes
+- kind: domain-security
+  name: Bigchaindb Domain Security
+  slug: bigchaindb-domain-security
+  summary_line: DNSSEC
 slug: bigchaindb
 tags:
 - Company

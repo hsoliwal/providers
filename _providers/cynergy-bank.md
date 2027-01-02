@@ -14,33 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -194,7 +204,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/cynergy-bank/capabilities/cynergy-bank-capability-edges.yml
-  title: ''
+  title: Cynergy Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/cynergy-bank-capability-edges.yml
 - group: other
@@ -318,6 +328,26 @@ common:
   title: ''
   type: Security
   url: https://www.cynergybank.co.uk/support/security-and-fraud/information-security
+- group: commercial
+  href: https://artifacts.apis.io/cynergy-bank/terms/cynergy-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cynergy-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cynergy-bank/privacy/cynergy-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cynergy-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cynergy-bank/eligibility/cynergy-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cynergy-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cynergy-bank/data-license/cynergy-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cynergy-bank-data-license.yml
 created: '2026-07-23'
 description: Cynergy Bank is an FCA- and PRA-authorised UK specialist bank (FCA reference 575105) serving the blended personal and business banking needs of business owners, property entrepreneurs, and family businesses. It was formed in December 2018 when Cynergy Capital acquired Bank of Cyprus UK for approximately £103m and rebranded the business as Cynergy Bank. Although it is not one of the nine CMA-mandated banks (CMA9), as a UK ASPSP it complies with PSD2 and the UK Open Banking Standard, publishing a dedicated third-party interface for the Open Banking Implementation Entity (OBIE) Read/Write APIs — Account & Transaction Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CBPII). Access is restricted to FCA- or EEA-regulated Third Party Providers and is secured with FAPI-grade OAuth2/OIDC, mutual-TLS client authentication, and PSD2 strong customer authentication using OBIE/eIDAS certificates, onboarded through the bank's Open Banking developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
@@ -326,14 +356,14 @@ modified: '2026-07-24'
 name: Cynergy Bank
 nav: Providers
 network: true
-overview: 'Cynergy Bank publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Cynergy Bank publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Cynergy Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cynergy Bank''s developer surface includes authentication, documentation, support, and 24 more developer resources.'
-random_paper: 2
+  Cynergy Bank''s developer surface includes authentication, documentation, support, and 28 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -354,22 +384,39 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 34.5
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 20.4
+      score: 32.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 49.0
-    developer_ergonomics: 28.0
+    contract_quality: 56.0
+    developer_ergonomics: 13.4
     discoverability: 69.6
-    operational_transparency: 10.5
+    operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -378,7 +425,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.5
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,13 +443,17 @@ score:
       standard: eidas
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -416,7 +467,7 @@ security:
 - kind: domain-security
   name: Cynergy Bank Domain Security
   slug: cynergy-bank-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Access Cynergy Bank account & transaction information

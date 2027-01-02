@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -45,7 +55,7 @@ agentic_access:
   operation_count: 14
   slug: einride-agentic-access
   summary_line: 14 operations · 7 acting
-api_count: 2
+api_count: 4
 apis:
 - baseURL: https://api.saga.einride.tech
   baseurl_source: declared
@@ -59,10 +69,10 @@ apis:
   slug: einride-shipmentservice-api
 - baseURL: https://api.saga.einride.tech
   baseurl_source: declared
-  description: The Authentication Service API from Einride — 1 operation(s) for authentication service.
+  description: Authentication service.
   name: Einride Authentication Service API
   slug: einride-authentication-service-api
-artifact_total: 14
+artifact_total: 28
 collections:
 - collection_type: open
   name: 'Einride Extend: Authentication AuthenticationService API'
@@ -74,9 +84,48 @@ collections:
   name: 'Einride Extend: Authentication AuthenticationService ShipmentService API'
   slug: open-einride-shipmentservice-api
 common:
+- group: design
+  href: https://artifacts.apis.io/einride/rules/einride-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/einride-rules.yml
+- group: design
+  href: https://artifacts.apis.io/einride/json-ld/einride-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/einride-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/einride/vocabulary/einride-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/einride-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/einride/hosts/einride-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/einride-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/einride/integrations/einride-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/einride-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/einride/vendors/einride-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/einride-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/einride/packages/einride-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/einride-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.einride.tech/press
 - group: other
   href: https://artifacts.apis.io/einride/capabilities/einride-capability-edges.yml
-  title: ''
+  title: Einride Business Capability Map
   type: CapabilityMap
   url: capabilities/einride-capability-edges.yml
 - group: other
@@ -101,7 +150,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/einride/extend/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/einride/extend/blob/master/LICENSE
 - group: agent
@@ -170,11 +219,6 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  href: https://artifacts.apis.io/einride/llms/einride-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/einride-llms.txt
-- group: agent
   href: https://artifacts.apis.io/einride/well-known/einride-well-known.yml
   title: ''
   type: WellKnown
@@ -238,53 +282,125 @@ common:
   title: ''
   type: Website
   url: https://www.einride.tech/
+- group: other
+  href: https://artifacts.apis.io/einride/privacy/einride-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/einride-privacy-policy.yml
 created: '2026-07-17'
 description: Einride is a Swedish freight technology company delivering an end-to-end platform for electric and autonomous road freight, combining purpose-built autonomous trucks, electric vehicles, smart charging, and the Saga operating software. Its developer-facing product, Einride Extend, exposes open, resource-oriented APIs (designed with Google AIP) over both gRPC and HTTP for booking truck tours and creating, releasing, and tracking shipments. The Extend APIs are alpha (v1beta1) and offered to select developers during an early-access phase, with a saga CLI, Buf Schema Registry proto module, and React UI component library. Einride serves customers including PepsiCo, Heineken, and DP World across Europe, the US, and the Middle East.
 image: https://raw.githubusercontent.com/einride/extend/master/docs/img/header.png
+json_schemas:
+- name: bookv1beta1Unit
+  property_count: 9
+  slug: einride-bookv1beta1-unit
+- name: Shipment service type
+  property_count: 0
+  slug: einride-shipment-service
+- name: TourPreliminaryShipment
+  property_count: 3
+  slug: einride-tour-preliminary-shipment
+- name: TourStop
+  property_count: 7
+  slug: einride-tour-stop
+- name: v1beta1Address
+  property_count: 12
+  slug: einride-v1beta1-address
+- name: v1beta1ExchangeSecretRequest
+  property_count: 2
+  slug: einride-v1beta1-exchange-secret-request
+- name: v1beta1ExchangeSecretResponse
+  property_count: 2
+  slug: einride-v1beta1-exchange-secret-response
+- name: v1beta1ListShipmentsResponse
+  property_count: 3
+  slug: einride-v1beta1-list-shipments-response
+- name: v1beta1ListToursResponse
+  property_count: 3
+  slug: einride-v1beta1-list-tours-response
+- name: v1beta1SearchToursResponse
+  property_count: 3
+  slug: einride-v1beta1-search-tours-response
+- name: v1beta1Shipment
+  property_count: 23
+  slug: einride-v1beta1-shipment
+- name: v1beta1Tour
+  property_count: 15
+  slug: einride-v1beta1-tour
+- name: Holds vehicle information
+  property_count: 3
+  slug: einride-v1beta1-vehicle
+jsonld:
+- class_count: 29
+  name: Einride Context
+  property_count: 71
+  slug: einride-context
 layout: provider
 modified: '2026-07-19'
 name: Einride
 nav: Providers
 network: true
-overview: 'Einride publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: BookingService API, ShipmentService API, and Authentication Service API. Tagged areas include Company, Sustainable Transport, Freight, Logistics, and Autonomous Vehicles.
+overview: 'Einride publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: BookingService API, ShipmentService API, and Authentication Service API. Tagged areas include Company, Sustainable Transport, Freight, Logistics, and Autonomous Vehicles.
 
 
-  The Einride catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Einride catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Einride''s developer surface includes authentication, changelog, CLI, documentation, API reference, engineering blog, signup flow, and 29 more developer resources.'
+  Einride''s developer surface includes authentication, changelog, CLI, documentation, API reference, engineering blog, signup flow, and 37 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 88
   extends:
   - spectral:oas
   name: Einride API Rules
-  rule_count: 46
+  rule_count: 47
   severity_counts:
-    error: 40
+    error: 41
     hint: 0
     info: 2
     warn: 4
   slug: einride-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 15.1
+      score: 28.3
+      weight: 0.15
+    - against: base
+      contribution: 4.07
+      facet: open_source
+      score: 82.8
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.43
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 41.5
+    artifact_dirs: 43
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 23.7
-    contract_governance: 18.2
-    contract_quality: 37.1
-    developer_ergonomics: 37.5
-    discoverability: 73.2
-    operational_transparency: 28.9
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 55.3
+    developer_ergonomics: 45.9
+    discoverability: 80.4
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,8 +411,8 @@ score:
     - nordics
   open_source:
     applies: true
-    score: 75.0
-  previous_composite: 39.8
+    score: 82.8
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +428,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -335,11 +451,11 @@ security:
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Authenticate with Einride Extend
+- name: authenticate-with-einride-extend
   slug: einride-authenticate
-- name: Book and confirm a truck tour
+- name: book-and-confirm-a-truck-tour
   slug: einride-book-truck-tour
-- name: Create, release and track a shipment
+- name: create-release-and-track-a-shipment
   slug: einride-create-and-track-shipment
 slug: einride
 tags:

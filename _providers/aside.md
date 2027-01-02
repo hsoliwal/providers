@@ -1,45 +1,136 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 2
+  score: 35.6
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Aside Agentic Access
+  operation_count: 2
+  slug: aside-agentic-access
+  summary_line: 2 operations
+api_count: 1
+apis:
+- baseURL: https://aside.com
+  baseurl_source: declared
+  description: The Download API from Aside, for download.
+  name: Aside Download API
+  slug: aside-download-api
+artifact_total: 6
 common:
+- group: design
+  href: https://artifacts.apis.io/aside/vocabulary/aside-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aside-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aside/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/aside/agentic-access/aside-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/aside-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/aside/plans/aside-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/aside-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/aside/rules/aside-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aside-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aside/errors/aside-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aside-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aside/conformance/aside-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aside-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aside/hosts/aside-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aside-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aside/integrations/aside-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aside-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aside/vendors/aside-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aside-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aside/packages/aside-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aside-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.aside.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://aside.com/blog/developers
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://aside.com/llms.txt
 - group: auth
   href: https://artifacts.apis.io/aside/security/aside-domain-security.yml
   title: ''
@@ -83,22 +174,22 @@ common:
   url: https://docs.aside.com/changelog/native
 - group: operate
   href: https://artifacts.apis.io/aside/changelog/aside-changelog.yml
-  title: ''
+  title: Aside changelog (structured)
   type: ChangeLog
   url: changelog/aside-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/aside/mcp/aside-mcp.yml
-  title: ''
+  title: Aside MCP server
   type: MCPServer
   url: mcp/aside-mcp.yml
 - group: build
   href: https://artifacts.apis.io/aside/cli/aside-cli.yml
-  title: ''
+  title: Aside CLI
   type: CLI
   url: cli/aside-cli.yml
 - group: build
   href: https://artifacts.apis.io/aside/packages/aside-packages.yml
-  title: ''
+  title: Aside packages
   type: Packages
   url: packages/aside-packages.yml
 - group: agent
@@ -106,6 +197,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aside-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aside/terms/aside-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aside-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aside/privacy/aside-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aside-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aside/eligibility/aside-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aside-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aside/ai-preferences/aside-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aside-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aside/data-license/aside-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aside-data-license.yml
 created: '2026-07-17'
 description: Aside is an AI-powered browser from a Y Combinator (Fall 2025) startup that runs an autonomous browser agent to complete real work across the logged-in websites you already use — email, dashboards, internal tools, documents, and spreadsheets — without relying on per-service API integrations. It pairs browsing history used as local memory with the first password manager designed for AI agents (hardware-backed encryption, audit logging), keeps data local-first and end-to-end encrypted, and gates sensitive actions like payments and messages behind human approval. For developers, Aside ships a command-line interface, a Model Context Protocol (MCP) server, and a browser-automation REPL so other agents and coding tools can drive the browser, plus bring-your-own-key support for OpenAI and Anthropic models.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aside.png
@@ -118,51 +234,90 @@ modified: '2026-07-18'
 name: Aside
 nav: Providers
 network: true
-overview: 'Aside is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Browser, Browser Agent, Automation, and MCP.
+overview: 'Aside publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Download API. Tagged areas include Company, AI Browser, Browser Agent, Automation, and MCP.
 
 
-  Aside''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, changelog, CLI, and 8 more developer resources.'
-random_paper: 14
+  The Aside catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Aside''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
+plans:
+- name: Aside Plans Pricing
+  plan_count: 4
+  slug: aside-plans-pricing
+random_paper: 38
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: Aside API Rules
+  rule_count: 38
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 1
+  slug: aside-rules
 score:
-  band: emerging
-  composite: 20.8
+  band: developing
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 15.1
+      score: 15.4
+      weight: 0.15
+    base: 53.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.01
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    artifact_dirs: 31
+    catalog_earned: 54.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
-    access_clarity: 31.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 55.0
-    operational_transparency: 15.8
-  previous_composite: 20.8
+    access_clarity: 66.0
+    contract_governance: 22.0
+    contract_quality: 55.6
+    developer_ergonomics: 66.7
+    discoverability: 71.7
+    operational_transparency: 28.6
+  previous_composite: 50.5
   provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/aside/aside-2026-07-25T201426.png
 security:
 - kind: domain-security
   name: Aside Domain Security
   slug: aside-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aside
 tags:
 - Company

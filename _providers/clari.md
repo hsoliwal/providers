@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -57,76 +67,211 @@ apis:
   baseurl_source: declared
   description: The Activity API API from Clari — 1 operation(s) for activity api.
   name: Clari Activity API
+  phrasing_intents:
+  - id: postExportActivity
+    intent: Export meeting and email activity
+    question: How do I export my sales team's emails and meetings from Clari?
+  phrasing_ops: 1
   slug: clari-activity-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Administrative API API from Clari — 1 operation(s) for administrative api.
   name: Clari Administrative API
+  phrasing_intents:
+  - id: limits
+    intent: View API limits and quota usage
+    question: How much of my API quota have I used this month?
+  phrasing_ops: 1
   slug: clari-administrative-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Audit API API from Clari — 2 operation(s) for audit api.
   name: Clari Audit API
+  phrasing_intents:
+  - id: exportAuditEvents
+    intent: Export audit events as a JSON file
+    question: How do I export the audit trail as a JSON file?
+  - id: listAuditEvents
+    intent: List audit events
+    question: Who changed what in the CRM and when?
+  phrasing_ops: 2
   slug: clari-audit-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Bulk Export Framework API from Clari — 3 operation(s) for bulk export framework.
   name: Clari Bulk Export Framework API
+  phrasing_intents:
+  - id: jobStatus
+    intent: Check the status of a bulk export job
+    question: Has my bulk export finished yet?
+  - id: updateJob
+    intent: Cancel a running bulk export job
+    question: How do I stop a bulk export that's still running?
+  - id: externalExportDownload
+    intent: Download the results of a finished export
+    question: Where do I download the file from a bulk export that's done?
+  - id: externalFcwExport
+    intent: List all exports a user started
+    question: Which bulk exports has a particular user kicked off?
+  phrasing_ops: 4
   slug: clari-bulk-export-framework-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Bulk Ingest Job Status API API from Clari — 1 operation(s) for bulk ingest job status api.
   name: Clari Bulk Ingest Job Status API
+  phrasing_intents:
+  - id: ingestJobStatus
+    intent: Check a bulk data upload job
+    question: Has my bulk account upload finished?
+  phrasing_ops: 1
   slug: clari-bulk-ingest-job-status-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Forecast API API from Clari — 1 operation(s) for forecast api.
   name: Clari Forecast API
+  phrasing_intents:
+  - id: externalFcwExport
+    intent: Export forecast tab data
+    question: How do I export a Clari forecast tab to a file?
+  phrasing_ops: 1
   slug: clari-forecast-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Ingestion API API from Clari — 3 operation(s) for ingestion api.
   name: Clari Ingestion API
+  phrasing_intents:
+  - id: ingestBulk
+    intent: Bulk upload field extensions to an entity
+    question: How do I bulk load field extensions and sub-objects into Clari?
+  - id: ingestIncremental
+    intent: Incrementally update an entity
+    question: How do I sync small, frequent updates to accounts or opportunities?
+  - id: ingestAddPicklist
+    intent: Add values to a picklist field
+    question: How do I add new values to a picklist field?
+  - id: ingestGetPicklist
+    intent: Get picklist values for an entity field
+    question: What values are in a picklist field on an account or opportunity?
+  phrasing_ops: 4
   slug: clari-ingestion-api-api
 - baseURL: https://api.clari.com/v4
   baseurl_source: declared
   description: The Opportunity API API from Clari — 1 operation(s) for opportunity api.
   name: Clari Opportunity API
+  phrasing_intents:
+  - id: externalOpportunityResource
+    intent: Get opportunity data
+    question: How do I pull opportunity data for a deal?
+  phrasing_ops: 1
   slug: clari-opportunity-api-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Accounts in CRM
   name: Clari Account API
+  phrasing_intents:
+  - id: postCreateAccount
+    intent: Create a company account
+    question: How do I add a new company to the Copilot system?
+  - id: getGetAccount
+    intent: Get a company account
+    question: What details are stored for a company in Copilot?
+  - id: putUpdateAccount
+    intent: Update a company account
+    question: How do I change a company's address or website?
+  - id: deleteDeleteAccount
+    intent: Delete a company account
+    question: How do I remove a company account?
+  phrasing_ops: 4
   slug: clari-account-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Calls in Copilot
   name: Clari Call API
+  phrasing_intents:
+  - id: getCalls
+    intent: List calls
+    question: How do I list calls from a specific source?
+  - id: getCallDetails
+    intent: Get a call's details
+    question: How do I get the details of one call?
+  - id: postCreateCall
+    intent: Create a call from a recording
+    question: How do I import a recorded call into Copilot?
+  phrasing_ops: 3
   slug: clari-call-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Contacts in CRM
   name: Clari Contact API
+  phrasing_intents:
+  - id: postCreateContact
+    intent: Create a contact in Copilot
+    question: How do I add a new contact from my CRM into Copilot?
+  - id: getGetContact
+    intent: Get a contact by source ID
+    question: How do I look up a contact's details using the ID from my CRM?
+  - id: putUpdateContact
+    intent: Update a contact's details
+    question: How do I change a contact's job title or emails?
+  - id: deleteDeleteContact
+    intent: Delete a contact
+    question: How do I delete a contact from Copilot?
+  phrasing_ops: 4
   slug: clari-contact-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Deals in CRM
   name: Clari Deal API
+  phrasing_intents:
+  - id: postCreateDeal
+    intent: Create a deal in Copilot
+    question: How do I add a new deal from my CRM into Copilot?
+  - id: getGetDeal
+    intent: Get a deal by its source ID
+    question: What stage and close date does a deal have in Copilot?
+  - id: putUpdateDeal
+    intent: Update a deal in Copilot
+    question: How do I move an existing deal to a new stage?
+  - id: deleteDeleteDeal
+    intent: Delete a deal from Copilot
+    question: How do I delete a deal from Copilot?
+  phrasing_ops: 4
   slug: clari-deal-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Scorecards in Copilot
   name: Clari Scorecard API
+  phrasing_intents:
+  - id: getScorecard
+    intent: List scorecards for calls
+    question: How do I see the scorecards assigned to a rep or scorer?
+  - id: getScorecardTemplate
+    intent: List scorecard templates
+    question: What scorecard templates are available for creating scorecards?
+  phrasing_ops: 2
   slug: clari-scorecard-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Topics in Copilot
   name: Clari Topics API
+  phrasing_intents:
+  - id: getTopics
+    intent: List keyword topics
+    question: What keyword topics are set up in Clari?
+  - id: getV2Topics
+    intent: List topics with a modified-time filter
+    question: Which topics were changed recently?
+  phrasing_ops: 2
   slug: clari-topics-api
 - baseURL: https://rest-api.copilot.clari.com
   baseurl_source: declared
   description: Users in Copilot
   name: Clari User API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users in the Copilot system
+    question: Who are the users in our Copilot system?
+  phrasing_ops: 1
   slug: clari-user-api
 artifact_total: 48
 collections:
@@ -167,7 +312,7 @@ common:
   url: https://www.postman.com/kinlaneapi/clari/overview
 - group: other
   href: https://artifacts.apis.io/clari/capabilities/clari-capability-edges.yml
-  title: ''
+  title: Clari Business Capability Map
   type: CapabilityMap
   url: capabilities/clari-capability-edges.yml
 - group: other
@@ -396,6 +541,16 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+- group: other
+  href: https://artifacts.apis.io/clari/privacy/clari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clari/compliance/clari-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clari-compliance.yml
 created: '2026-06-13'
 description: Clari is an enterprise revenue orchestration platform that publishes three machine surfaces. The Clari Revenue API v5 (api.clari.com/v4) is an asynchronous, job-based export and ingest surface — queue a forecast, activity or audit export, poll until the job reads DONE, then download the results — plus a partner Ingestion API for pushing third-party data into Clari accounts and opportunities. The Clari Copilot REST API (rest-api.copilot.clari.com) is a synchronous conversation-intelligence and CRM surface covering calls, transcripts, AI summaries, action items, competitor sentiment, coaching scorecards, and CRUD over accounts, contacts and deals keyed on the customer's own CRM id. Clari also runs a first-party remote MCP server at mcp.clari.com/mcp, OAuth protected via Okta and listed natively in the Claude connector directory, which exposes live Clari + Salesloft revenue context to AI agents. Both HTTP APIs authenticate with header API keys, support no idempotency keys, and
   return no rate-limit headers.
@@ -442,18 +597,18 @@ modified: '2026-09-16'
 name: Clari
 nav: Providers
 network: true
-overview: 'Clari publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Administrative API, Audit API, and 13 more. Tagged areas include Revenue Operations, Forecasting, Pipeline Management, Sales Intelligence, and Activity Intelligence.
+overview: 'Clari publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Administrative API, Audit API, and 13 more. Tagged areas include Revenue Operations, Forecasting, Pipeline Management, Sales Intelligence, and Activity Intelligence.
 
 
   The Clari catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clari''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 44 more developer resources.'
+  Clari''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 46 more developer resources.'
 plans:
 - name: Clari Plans Pricing
   plan_count: 0
   slug: clari-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Clari Rate Limits
@@ -477,23 +632,40 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 60.3
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 15.1
+      score: 37.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.64
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 21.3
     contract_governance: 28.0
-    contract_quality: 68.7
-    developer_ergonomics: 60.1
-    discoverability: 69.2
-    operational_transparency: 78.9
-  previous_composite: 59.1
+    contract_quality: 74.7
+    developer_ergonomics: 47.1
+    discoverability: 70.0
+    operational_transparency: 71.4
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -506,12 +678,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -525,7 +701,7 @@ security:
 - kind: domain-security
   name: Clari Domain Security
   slug: clari-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Clari Vulnerability Disclosure
   slug: clari-vulnerability-disclosure

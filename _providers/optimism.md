@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -128,7 +138,7 @@ common:
   type: ContributionGuide
   url: https://github.com/ethereum-optimism/optimism/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ethereum-optimism/optimism/blob/develop/LICENSE
 - group: agent
@@ -185,6 +195,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.optimism.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/optimism/data-license/optimism-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optimism-data-license.yml
 created: '2026-05-23'
 description: Optimism is an Ethereum Layer 2 scaling network and the originator of the OP Stack — an open-source, modular rollup framework that powers OP Mainnet and a growing Superchain of interoperable chains (Base, Mode, Zora, Worldchain, and others). Developers interact via standard Ethereum JSON-RPC, the Optimism (Viem-based) SDK, the canonical Optimism Bridge, OP Stack operator tooling (op-geth, op-node, op-deployer, op-batcher, op-proposer, op-challenger), and the Superchain Registry.
 finops:
@@ -205,18 +220,18 @@ modified: '2026-05-29'
 name: Optimism
 nav: Providers
 network: true
-overview: 'Optimism publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including OP Mainnet JSON-RPC, OP Sepolia JSON-RPC, JSON-RPC API, and 7 more. Tagged areas include Layer 2, Ethereum, OP Stack, Superchain, and JSON-RPC.
+overview: 'Optimism publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including OP Mainnet JSON-RPC, OP Sepolia JSON-RPC, JSON-RPC API, and 7 more. Tagged areas include Layer 2, Ethereum, OP Stack, Superchain, and JSON-RPC.
 
 
   The Optimism catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Optimism''s developer surface includes documentation, GitHub presence, status page, engineering blog, and 18 more developer resources.'
+  Optimism''s developer surface includes documentation, GitHub presence, status page, engineering blog, and 19 more developer resources.'
 plans:
 - name: Optimism Plans Pricing
   plan_count: 1
   slug: optimism-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Optimism Rate Limits
@@ -236,26 +251,48 @@ rules:
   slug: optimism-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: base
+      contribution: 6.7
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.06
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 55.9
-    developer_ergonomics: 16.7
+    contract_quality: 57.5
+    developer_ergonomics: 16.3
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 37.0
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     contracts:
@@ -269,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

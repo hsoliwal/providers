@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Shippingeasy Agentic Access
+  name: ShippingEasy Agentic Access
   operation_count: 8
   slug: shippingeasy-agentic-access
   summary_line: 8 operations · 3 acting
@@ -92,6 +102,14 @@ common:
   title: ''
   type: Pricing
   url: https://shippingeasy.com/pricing/
+- group: other
+  title: ''
+  type: Features
+  url: https://shippingeasy.com/features/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://shippingeasy.com/integrationpartners/
 - group: other
   title: ''
   type: ShippingAPI
@@ -160,6 +178,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://shippingeasy.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/shippingeasy/privacy/shippingeasy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shippingeasy-privacy-policy.yml
 created: '2026-05-25'
 description: ShippingEasy is an Austin, Texas shipping software platform for online merchants, providing multi-carrier label printing with discounted USPS, UPS, FedEx, and DHL rates, automated order import and workflow rules, inventory and product management, branded tracking, customer email marketing, and reporting. ShippingEasy was acquired by Stamps.com in 2016 and is part of the Auctane portfolio of shipping brands, which also includes ShipStation, ShipEngine, ShipWorks, MetaPack, Packlink, and Endicia. The company exposes a public Customer API focused on sending orders into ShippingEasy from custom marketplaces or storefronts not already covered by the built-in integration catalog; for fuller multi-carrier label, rate, and tracking APIs, ShippingEasy directs developers to sister brand ShipEngine.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shippingeasy.png
@@ -168,14 +191,14 @@ modified: '2026-05-25'
 name: ShippingEasy
 nav: Providers
 network: true
-overview: 'ShippingEasy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API and Stores API. Tagged areas include Shipping, Logistics, Multi-Carrier, Labels, and Order Management.
+overview: 'ShippingEasy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Orders API and Stores API. Tagged areas include Shipping, Logistics, Multi-Carrier, Labels, and Order Management.
 
 
   The ShippingEasy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ShippingEasy''s developer surface includes authentication, pricing, documentation, signup flow, support, engineering blog, YouTube channel, and 15 more developer resources.'
-random_paper: 4
+  ShippingEasy''s developer surface includes authentication, pricing, documentation, signup flow, support, engineering blog, YouTube channel, and 18 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -191,23 +214,40 @@ rules:
   slug: shippingeasy-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.89
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 1.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 50.5
-    developer_ergonomics: 40.5
+    contract_quality: 57.0
+    developer_ergonomics: 39.5
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 30.2
+    operational_transparency: 4.8
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -217,12 +257,12 @@ score:
       total: 2
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -230,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/shippingeasy/shippingeasy-2026-06-20T193821.png
 security:
 - kind: authentication
-  name: Shippingeasy Authentication
+  name: ShippingEasy Authentication
   slug: shippingeasy-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Shippingeasy Domain Security
+  name: ShippingEasy Domain Security
   slug: shippingeasy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shippingeasy

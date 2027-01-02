@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Asynchronous speech-to-text transcription API that turns audio and video into text with high accuracy. Supports batch, real-time, and human-in-the-loop transcription, multipart and remote-URL submissi
@@ -192,6 +202,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kensho-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kensho-technologies/spglobal-agent-skills
 created: '2026-07-17'
 description: 'Kensho Technologies is the AI innovation hub of S&P Global, building machine learning and AI systems that structure, connect, and extract meaning from the world''s financial and business data. Kensho''s developer platform exposes a suite of production APIs: Scribe for speech-to-text transcription of audio and video, Extract for turning PDF documents into structured JSON, NERD for named-entity recognition and disambiguation against Wikimedia and S&P Capital IQ knowledge bases, and the LLM-ready API (kfinance) that connects LLMs, agents, and AI applications to S&P Global''s trusted data through Adaptive Retrieval and a hosted, OAuth-secured Model Context Protocol (MCP) server. Authentication is bearer-token based, issued from Kensho''s services platform via personal tokens or production key pairs, with OAuth 2.0 (authorization code, client credentials, and refresh token flows, PKCE, and dynamic client registration) for the MCP surface.'
 image: https://services.kensho.com/icons/favicon-32x32.png
@@ -210,8 +224,8 @@ overview: 'Kensho is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Kensho catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kensho''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 22 more developer resources.'
-random_paper: 0
+  Kensho''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 23 more developer resources.'
+random_paper: 8
 scopes:
 - name: Kensho Scopes
   scope_count: 2
@@ -219,23 +233,34 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: developing
-  composite: 46.3
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.34
+      facet: regulatory
+      mean: 15.1
+      score: 30.7
+      weight: 0.15
+    base: 42.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 46.3
+    operational_transparency: 50.0
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -245,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -262,7 +287,7 @@ security:
 - kind: domain-security
   name: Kensho Domain Security
   slug: kensho-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Kensho Trust Center
   slug: kensho-trust-center

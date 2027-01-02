@@ -15,33 +15,42 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -61,6 +70,7 @@ apis:
   slug: billieio-authentication-api
 - baseURL: https://paella-sandbox.billie.io/api/v2
   baseurl_source: spec
+  conformant_ops: 0
   description: The Back-end Order Creation API from Billieio — 2 operation(s) for back-end order creation.
   name: Billieio Back-end Order Creation API
   slug: billieio-back-end-order-creation-api
@@ -79,12 +89,17 @@ apis:
   description: The Order Management API from Billieio — 2 operation(s) for order management.
   name: Billieio Order Management API
   slug: billieio-order-management-api
-artifact_total: 20
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Billieio Webhooks
   slug: billieio-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/billieio/capabilities/billieio-capability-edges.yml
+  title: Billieio Business Capability Map
+  type: CapabilityMap
+  url: capabilities/billieio-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/billieio/agentic-access/billieio-agentic-access.yml
   title: ''
@@ -233,9 +248,18 @@ json_schemas:
 - name: Hpp Checkout Session Create Request
   property_count: 11
   slug: billieio-hpp-checkout-session-telesales
+- name: Request OAuth Token
+  property_count: 3
+  slug: billieio-oauth-client-credentials-grant-request-body-params
+- name: Request Oauth Token Response
+  property_count: 3
+  slug: billieio-oauth-token-response-body
 - name: Order Entity
   property_count: 13
   slug: billieio-order
+- name: UUID
+  property_count: 0
+  slug: billieio-uuid
 jsonld:
 - class_count: 34
   name: Billieio Context
@@ -246,13 +270,13 @@ modified: '2026-09-28'
 name: Billieio
 nav: Providers
 network: true
-overview: 'Billieio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Back-end Order Creation API, Captures API, and 3 more. Tagged areas include Fintech, Payments, B2B, and Europe.
+overview: 'Billieio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Back-end Order Creation API, Captures API, and 3 more. Tagged areas include Fintech, Payments, B2B, and Europe.
 
 
   The Billieio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Billieio''s developer surface includes authentication, support, API reference, documentation, and 21 more developer resources.'
+  Billieio''s developer surface includes authentication, support, API reference, documentation, and 22 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -273,29 +297,46 @@ scopes:
   slug: billieio-scopes
   summary_line: 1 scope · password
 score:
-  band: developing
-  composite: 39.6
+  band: thin
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 19.5
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 73.0
-    developer_ergonomics: 27.4
-    discoverability: 51.8
-    operational_transparency: 34.2
+    contract_quality: 74.9
+    developer_ergonomics: 29.1
+    discoverability: 62.5
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 39.5
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,13 +351,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/billieio/billieio-2026-10-11T102211.png
 security:
 - kind: authentication

@@ -15,37 +15,48 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Scrapingbee Agentic Access
+  name: ScrapingBee Agentic Access
   operation_count: 3
   slug: scrapingbee-agentic-access
   summary_line: 3 operations · 1 acting
@@ -73,7 +84,7 @@ apis:
   description: Headless-browser scraping with proxy rotation, screenshots, and AI extraction.
   name: ScrapingBee HTML API
   slug: scrapingbee-html-api-api
-artifact_total: 20
+artifact_total: 23
 collections:
 - collection_type: postman
   name: ScrapingBee Google Search API API
@@ -91,6 +102,84 @@ collections:
   name: ScrapingBee API
   slug: open-scrapingbee
 common:
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/rules/scrapingbee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/scrapingbee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/json-ld/scrapingbee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/scrapingbee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/vocabulary/scrapingbee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/scrapingbee-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/data-model/scrapingbee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/scrapingbee-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/scrapingbee/cli/scrapingbee-cli.yml
+  title: ''
+  type: CLI
+  url: cli/scrapingbee-cli.yml
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/errors/scrapingbee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/scrapingbee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/scrapingbee/conformance/scrapingbee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/scrapingbee-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/scrapingbee/llms/scrapingbee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/scrapingbee-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/scrapingbee/well-known/scrapingbee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/scrapingbee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbee/hosts/scrapingbee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/scrapingbee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/scrapingbee/integrations/scrapingbee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/scrapingbee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbee/vendors/scrapingbee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/scrapingbee-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/scrapingbee/packages/scrapingbee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/scrapingbee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/scrapingbee/packages/scrapingbee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/scrapingbee-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.scrapingbee.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.scrapingbee.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -146,10 +235,6 @@ common:
   title: ''
   type: Status
   url: https://status.scrapingbee.com
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://www.scrapingbee.com/changelog/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -186,6 +271,18 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/ScrapingBee/mcp-server
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/ScrapingBee/scrapingbee-n8n
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/ScrapingBee/scrapy-scrapingbee
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/ScrapingBee/langchain-scrapingbee
 - group: commercial
   href: https://artifacts.apis.io/scrapingbee/plans/scrapingbee-plans-pricing.yml
   title: ''
@@ -201,17 +298,57 @@ common:
   title: ''
   type: FinOps
   url: finops/scrapingbee-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/scrapingbee/terms/scrapingbee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scrapingbee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbee/privacy/scrapingbee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scrapingbee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbee/eligibility/scrapingbee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scrapingbee-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scrapingbee/data-license/scrapingbee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scrapingbee-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: ScrapingBee provides only HTML documentation without a published OpenAPI or other machine-readable spec.
+  evidence:
+  - status: 200
+    url: https://www.scrapingbee.com/documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-26'
-description: ScrapingBee is a France-based web scraping API that handles headless browsers, proxy rotation, anti-bot defenses, and CAPTCHA solving so developers can extract data from any website with a single API call. The platform exposes a unified HTML scraping endpoint alongside dedicated APIs for Google Search, Amazon, Walmart, YouTube, and ChatGPT, with JavaScript rendering, AI-powered data extraction, screenshots, and an MCP server for agentic workflows.
+description: ScrapingBee is a France-based web scraping API that handles headless browsers, proxy rotation, anti-bot defenses, and CAPTCHA solving so developers can extract data from any website with a single API call. The platform exposes a unified HTML scraping endpoint alongside dedicated APIs for Google Search, Amazon, Walmart, YouTube, and ChatGPT, with JavaScript rendering, AI-powered data extraction, screenshots, and an MCP server for agentic workflows. It provides extensive documentation, pricing transparency, and a developer portal, supporting both free and paid tiers for scalable web data extraction.
 finops:
 - has_sources: true
   method: derived
-  name: Scrapingbee Finops
+  name: ScrapingBee Finops
   primary_unit: api credits
   service_category: ''
   slug: scrapingbee-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/scrapingbee.png
+json_schemas:
+- name: GoogleSerpResponse
+  property_count: 10
+  slug: scrapingbee-google-serp-response
+- name: JsonResponse
+  property_count: 5
+  slug: scrapingbee-json-response
+jsonld:
+- class_count: 3
+  name: Scrapingbee Context
+  property_count: 21
+  slug: scrapingbee-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -221,24 +358,24 @@ modified: '2026-09-16'
 name: ScrapingBee
 nav: Providers
 network: true
-overview: 'ScrapingBee publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Google Search API, HTML API, and 4 more. Tagged areas include AI Extraction, Anti-Bot, Data Aggregation, Data Extraction, and Browser Automation.
+overview: 'ScrapingBee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Google Search API, HTML API, and 4 more. Tagged areas include AI Extraction, Anti-Bot, Data Aggregation, Data Extraction, and Browser Automation.
 
 
-  The ScrapingBee catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ScrapingBee catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ScrapingBee''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, support, and 19 more developer resources.'
+  ScrapingBee''s developer surface includes CLI, authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, and 41 more developer resources.'
 plans:
-- name: Scrapingbee Plans Pricing
+- name: ScrapingBee Plans Pricing
   plan_count: 10
   slug: scrapingbee-plans-pricing
-- name: Scrapingbee Price Estimates
+- name: ScrapingBee Price Estimates
   plan_count: 0
   slug: scrapingbee-price-estimates
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 5
-  name: Scrapingbee Rate Limits
+  name: ScrapingBee Rate Limits
   slug: scrapingbee-rate-limits
 rules:
 - authorship: generated
@@ -254,44 +391,63 @@ rules:
     warn: 1
   slug: scrapingbee-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.22
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 59.5
+    artifact_dirs: 40
+    catalog_earned: 74.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 77.6
-    contract_governance: 13.6
-    contract_quality: 49.6
-    developer_ergonomics: 52.4
-    discoverability: 65.0
-    operational_transparency: 10.5
+    access_clarity: 87.2
+    contract_governance: 22.0
+    contract_quality: 65.9
+    developer_ergonomics: 60.5
+    discoverability: 75.0
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 47.9
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -299,11 +455,11 @@ score:
 screenshot: https://apis.io/screenshots/scrapingbee/scrapingbee-2026-06-20T193558.png
 security:
 - kind: authentication
-  name: Scrapingbee Authentication
+  name: ScrapingBee Authentication
   slug: scrapingbee-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Scrapingbee Domain Security
+  name: ScrapingBee Domain Security
   slug: scrapingbee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: scrapingbee

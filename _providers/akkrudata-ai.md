@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: AkkruData HTTP API providing financial data, metrics, ownership, corporate events and screening.
@@ -52,8 +62,13 @@ apis:
   description: 'AkkruData API as documented publicly: 67 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: AkkruData API
   slug: akkrudata-ai-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/akkrudata-ai/capabilities/akkrudata-ai-capability-edges.yml
+  title: AkkruData Business Capability Map
+  type: CapabilityMap
+  url: capabilities/akkrudata-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/akkrudata-ai/plans/akkrudata-ai-plans-pricing.yml
   title: ''
@@ -154,6 +169,19 @@ common:
   title: ''
   type: Website
   url: https://www.akkrudata.ai/
+- group: other
+  href: https://artifacts.apis.io/akkrudata-ai/privacy/akkrudata-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akkrudata-ai-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://akkrudata.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.akkrudata.ai/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-01'
   detail: Documentation provides a base URL but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -204,15 +232,15 @@ overview: 'AkkruData is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The AkkruData catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AkkruData''s developer surface includes CLI, authentication, pricing, getting-started guide, and 17 more developer resources.'
+  AkkruData''s developer surface includes CLI, authentication, pricing, getting-started guide, and 21 more developer resources.'
 plans:
-- name: Akkrudata Ai Plans Pricing
+- name: AkkruData Plans Pricing
   plan_count: 3
   slug: akkrudata-ai-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: Akkrudata Ai Rate Limits
+  name: AkkruData Rate Limits
   slug: akkrudata-ai-rate-limits
 rules:
 - authorship: generated
@@ -227,30 +255,42 @@ rules:
     info: 1
     warn: 1
   slug: akkrudata-ai-rules
-scopes:
-- name: Akkrudata Ai Scopes
-  scope_count: 0
-  slug: akkrudata-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.0
+      weight: 0.15
+    base: 37.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 32.1
-    discoverability: 56.7
+    contract_quality: 30.1
+    developer_ergonomics: 45.8
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 38.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.3
   provenance:
     conformance: derived
     contracts:
@@ -264,21 +304,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/akkrudata-ai/akkrudata-ai-2026-12-08T191840.png
 security:
 - kind: authentication
-  name: Akkrudata Ai Authentication
+  name: AkkruData Authentication
   slug: akkrudata-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Akkrudata Ai Domain Security
+  name: AkkruData Domain Security
   slug: akkrudata-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: akkrudata-ai

@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Afmr Ai Agentic Access
+  name: Agent Failure Mode Registry Agentic Access
   operation_count: 22
   slug: afmr-ai-agentic-access
   summary_line: 22 operations · 2 acting
@@ -61,16 +71,19 @@ apis:
   slug: afmr-ai-a2a-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agents.json API from Agent Failure Mode Registry — 1 operation(s) for agents.json.
   name: Agent Failure Mode Registry Agents.json API
   slug: afmr-ai-agents-json-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Changelog.json API from Agent Failure Mode Registry — 1 operation(s) for changelog.json.
   name: Agent Failure Mode Registry Changelog.json API
   slug: afmr-ai-changelog-json-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Evidence API from Agent Failure Mode Registry — 1 operation(s) for evidence.
   name: Agent Failure Mode Registry Evidence API
   slug: afmr-ai-evidence-api
@@ -81,6 +94,7 @@ apis:
   slug: afmr-ai-feed-xml-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Lift Evidence API from Agent Failure Mode Registry — 1 operation(s) for lift evidence.
   name: Agent Failure Mode Registry Lift Evidence API
   slug: afmr-ai-lift-evidence-api
@@ -96,11 +110,13 @@ apis:
   slug: afmr-ai-llms-txt-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Registries API from Agent Failure Mode Registry — 1 operation(s) for registries.
   name: Agent Failure Mode Registry Registries API
   slug: afmr-ai-registries-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Resources.json API from Agent Failure Mode Registry — 1 operation(s) for resources.json.
   name: Agent Failure Mode Registry Resources.json API
   slug: afmr-ai-resources-json-api
@@ -111,6 +127,7 @@ apis:
   slug: afmr-ai-rpc-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Server.json API from Agent Failure Mode Registry — 1 operation(s) for server.json.
   name: Agent Failure Mode Registry Server.json API
   slug: afmr-ai-server-json-api
@@ -121,16 +138,19 @@ apis:
   slug: afmr-ai-sitemap-xml-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Standards API from Agent Failure Mode Registry — 4 operation(s) for standards.
   name: Agent Failure Mode Registry Standards API
   slug: afmr-ai-standards-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status.json API from Agent Failure Mode Registry — 1 operation(s) for status.json.
   name: Agent Failure Mode Registry Status.json API
   slug: afmr-ai-status-json-api
 - baseURL: https://afmr.ai/api/rpc
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Agent Failure Mode Registry — 3 operation(s) for .well known.
   name: Agent Failure Mode Registry .well Known API
   slug: afmr-ai-well-known-api
@@ -169,7 +189,7 @@ common:
   type: APIReference
   url: https://afmr.ai/openapi.json
 - group: start
-  title: ''
+  title: Machine action path (llms.txt)
   type: GettingStarted
   url: https://afmr.ai/llms.txt
 - group: operate
@@ -177,7 +197,7 @@ common:
   type: ChangeLog
   url: https://afmr.ai/changelog.json
 - group: other
-  title: ''
+  title: Atom update feed
   type: Feed
   url: https://afmr.ai/feed.xml
 - group: other
@@ -185,19 +205,19 @@ common:
   type: Sitemap
   url: https://afmr.ai/sitemap.xml
 - group: commercial
-  title: ''
+  title: CC BY 4.0
   type: License
   url: https://creativecommons.org/licenses/by/4.0/
 - group: build
-  title: ''
+  title: wulfkaal — personal GitHub account hosting the governed AFMR 1.0 source (named as source by afmr.json)
   type: GitHub
   url: https://github.com/wulfkaal
 - group: build
-  title: ''
+  title: AFMR 1.0 vocabulary, schema and JSON-LD context source
   type: SourceCode
   url: https://github.com/wulfkaal/wulfkaal.github.io/tree/main/afmr
 - group: docs
-  title: ''
+  title: AFMR 1.0 specification (governed authority, not mirrored on afmr.ai)
   type: Specification
   url: https://wulfkaal.github.io/afmr/spec-1.0.html
 - group: other
@@ -210,7 +230,7 @@ common:
   url: https://afmr.ai/.well-known/afmr.json
 - group: agent
   href: https://artifacts.apis.io/afmr-ai/llms/afmr-ai-llms.txt
-  title: ''
+  title: Verbatim copy of https://afmr.ai/llms.txt
   type: LLMsTxt
   url: llms/afmr-ai-llms.txt
 - group: agent
@@ -229,7 +249,7 @@ common:
   url: well-known/afmr-ai-security.txt
 - group: auth
   href: https://artifacts.apis.io/afmr-ai/well-known/afmr-ai-security.txt
-  title: ''
+  title: RFC 9116 security.txt — Contact is the homepage URL; no Policy field (see security/afmr-ai-vulnerability-disclosure.yml)
   type: Security
   url: well-known/afmr-ai-security.txt
 - group: other
@@ -253,7 +273,7 @@ common:
   type: Lifecycle
   url: lifecycle/afmr-ai-lifecycle.yml
 - group: operate
-  title: ''
+  title: roadmap[] array inside the publication status document
   type: Roadmap
   url: https://afmr.ai/status.json
 - group: operate
@@ -293,17 +313,17 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/afmr-ai/skills/afmr-ai-discover-afmr-resources.md
-  title: ''
+  title: Discover AFMR resources
   type: AgentSkill
   url: skills/afmr-ai-discover-afmr-resources.md
 - group: agent
   href: https://artifacts.apis.io/afmr-ai/skills/afmr-ai-verify-reputation-attestation-contract.md
-  title: ''
+  title: Fetch the Reputation Attestation contract
   type: AgentSkill
   url: skills/afmr-ai-verify-reputation-attestation-contract.md
 - group: agent
   href: https://artifacts.apis.io/afmr-ai/skills/afmr-ai-lookup-failure-mode-via-mcp.md
-  title: ''
+  title: Look up an AFMR failure mode via MCP
   type: AgentSkill
   url: skills/afmr-ai-lookup-failure-mode-via-mcp.md
 created: '2026-09-19'
@@ -322,7 +342,7 @@ modified: '2026-09-19'
 name: Agent Failure Mode Registry
 nav: Providers
 network: true
-overview: 'Agent Failure Mode Registry publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agents.json API, Changelog.json API, and 14 more. Tagged areas include Company, AI Agents, Agent Governance, Standards, and Reputation.
+overview: 'Agent Failure Mode Registry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including A2a API, Agents.json API, Changelog.json API, and 14 more. Tagged areas include Company, AI Agents, Agent Governance, Standards, and Reputation.
 
 
   The Agent Failure Mode Registry catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -330,13 +350,13 @@ overview: 'Agent Failure Mode Registry publishes 17 API contracts indexed on the
 
   Agent Failure Mode Registry''s developer surface includes documentation, API reference, getting-started guide, changelog, GitHub presence, authentication, and 31 more developer resources.'
 plans:
-- name: Afmr Ai Plans Pricing
+- name: Agent Failure Mode Registry Plans Pricing
   plan_count: 0
   slug: afmr-ai-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 0
-  name: Afmr Ai Rate Limits
+  name: Agent Failure Mode Registry Rate Limits
   slug: afmr-ai-rate-limits
 rules:
 - authorship: generated
@@ -352,24 +372,41 @@ rules:
     warn: 1
   slug: afmr-ai-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.09
+      facet: regulatory
+      mean: 15.1
+      score: 22.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 52.3
-    developer_ergonomics: 33.9
-    discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 36.9
+    contract_quality: 59.2
+    developer_ergonomics: 41.3
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -385,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -395,15 +432,15 @@ score:
 screenshot: https://apis.io/screenshots/afmr-ai/afmr-ai-2026-10-11T093028.png
 security:
 - kind: authentication
-  name: Afmr Ai Authentication
+  name: Agent Failure Mode Registry Authentication
   slug: afmr-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Afmr Ai Domain Security
+  name: Agent Failure Mode Registry Domain Security
   slug: afmr-ai-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Afmr Ai Vulnerability Disclosure
+  name: Agent Failure Mode Registry Vulnerability Disclosure
   slug: afmr-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

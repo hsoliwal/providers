@@ -18,37 +18,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 6
   human_in_the_loop: 0
   name: Carbone Agentic Access
-  operation_count: 7
+  operation_count: 10
   slug: carbone-agentic-access
-  summary_line: 7 operations · 4 acting
+  summary_line: 10 operations · 6 acting
 api_count: 1
 apis:
 - description: Cloud-hosted Carbone API. Two flows — upload-once via POST /template then render with a template ID; or single-request inline-base64 render. Bearer-token auth (Authorization header). Sync and async vi
@@ -64,18 +74,66 @@ apis:
   baseurl_source: declared
   description: The Render API from Carbone — 3 operation(s) for render.
   name: Carbone Render API
+  phrasing_intents:
+  - id: renderTemplate
+    intent: Render a document from a stored template
+    question: How do I generate a PDF from a template I already stored?
+  - id: renderInline
+    intent: Render a document from an inline template
+    question: Can I send the template as base64 in the same request that renders it?
+  - id: downloadRender
+    intent: Download a rendered document
+    question: How do I fetch a document I rendered earlier?
+  phrasing_ops: 3
   slug: carbone-render-api
 - baseURL: https://api.carbone.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from Carbone — 1 operation(s) for status.
   name: Carbone Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the API status
+    question: Is the Carbone API up right now?
+  phrasing_ops: 1
   slug: carbone-status-api
 - baseURL: https://api.carbone.io
   baseurl_source: declared
   description: The Template API from Carbone — 2 operation(s) for template.
   name: Carbone Template API
+  phrasing_intents:
+  - id: uploadTemplate
+    intent: Upload a template
+    question: How do I upload a Word or Excel template to Carbone for later rendering?
+  - id: getTemplate
+    intent: Download a template
+    question: How do I download a template I uploaded earlier?
+  - id: deleteTemplate
+    intent: Delete a template
+    question: How do I delete a template I no longer need?
+  phrasing_ops: 3
   slug: carbone-template-api
-artifact_total: 17
+- baseURL: https://api.carbone.io
+  baseurl_source: declared
+  description: Generate Documents
+  name: Carbone Document API
+  phrasing_intents:
+  - id: postRenderByTemplateIdOrVersionId
+    intent: Render a document from a template
+    question: How do I generate a PDF from a Carbone template with my data?
+  phrasing_ops: 1
+  slug: carbone-document-api
+- baseURL: https://api.carbone.io
+  baseurl_source: declared
+  description: Convert Documents
+  name: Carbone Convert API
+  phrasing_intents:
+  - id: postRenderTemplate
+    intent: Convert a document template to another format
+    question: How do I turn a Word or Excel template into a PDF?
+  phrasing_ops: 1
+  slug: carbone-convert-api
+artifact_total: 19
 collections:
 - collection_type: open
   name: Carbone Cloud HTTP Render API
@@ -152,6 +210,14 @@ common:
   title: ''
   type: Blog
   url: https://carbone.io/blog/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/carboneio/carbone-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/carboneio/carbone-mcp
 created: '2026-05-08'
 description: Carbone is a document generation engine that uses Word, Excel, PowerPoint and ODF templates with JSON data to produce PDFs or office documents. The Carbone HTTP API offers a template-then-render workflow with both cloud (api.carbone.io) and on-prem deployments. The Carbone JS rendering engine is open-source and embeddable.
 finops:
@@ -168,13 +234,13 @@ modified: '2026-05-08'
 name: Carbone
 nav: Providers
 network: true
-overview: 'Carbone publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Render API, Status API, Template API, and 3 more. Tagged areas include Document Generation, PDF, Templates, Open Source, and Office.
+overview: 'Carbone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Render API, Status API, Template API, and 5 more. Tagged areas include Document Generation, PDF, Templates, Open Source, and Office.
 
 
   The Carbone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Carbone''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 9 more developer resources.'
+  Carbone''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Carbone Plans Pricing
   plan_count: 11
@@ -199,38 +265,61 @@ rules:
   slug: carbone-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 15.1
+      score: 14.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.73
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.4
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 47.5
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 32.9
+    contract_quality: 61.0
+    developer_ergonomics: 36.5
+    discoverability: 73.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
-      total: 9
+      marker_coverage: 80.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

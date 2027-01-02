@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Array's REST API for embedded consumer-credit, identity and background-data products. Confirmed live at https://array.io/api — the /api/user/v2 and /api/report/v2 routes answer with structured JSON va
@@ -155,6 +165,16 @@ common:
   title: ''
   type: Plans
   url: plans/array-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/array/terms/array-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/array-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/array/eligibility/array-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/array-eligibility.yml
 created: '2026-07-17'
 description: Array is an embedded fintech products platform that lets financial institutions, fintechs, credit-service companies, and consumer brands seamlessly integrate consumer credit, identity, and background data into their own user experiences and marketing funnels. Array packages products such as credit scores and monitoring (My Credit Manager), identity and privacy protection, background checks, credit building (BuildCredit), debt management and navigation, an offers engine, property and home-value data, and a subscription manager, delivered as embeddable white-label components, private- label experiences, and APIs so clients can drive engagement, conversion, revenue, and consumer financial progress. Headquartered in New York City and led by CEO Martin Toha, Array is backed by investors including General Catalyst. Array's production API is served from https://array.io/api with a mirrored sandbox at https://sandbox.array.io/api, and its embeddable web components load from https://embed.array.io.
   This profile was seeded from a VC portfolio lead and enriched from Array's public website, its live API error responses, its Statuspage API and its public embed loader; its developer documentation (docs.array.com, on ReadMe) is password-protected at every path, so the OpenAPI specification and Postman collection Array advertises there could not be harvested.
@@ -167,34 +187,45 @@ network: true
 overview: 'Array is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Embedded Finance, Credit Data, and Identity.
 
 
-  Array''s developer surface includes documentation, pricing, support, engineering blog, authentication, sandbox, and 18 more developer resources.'
+  Array''s developer surface includes documentation, pricing, support, engineering blog, authentication, sandbox, and 20 more developer resources.'
 plans:
 - name: Array Plans Pricing
   plan_count: 0
   slug: array-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Array Rate Limits
   slug: array-rate-limits
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 15.1
+      score: 16.3
+      weight: 0.15
+    base: 23.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.12
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.4
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 41.9
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,15 +233,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.9
+  previous_composite: 23.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

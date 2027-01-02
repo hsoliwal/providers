@@ -15,37 +15,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 64
-  human_in_the_loop: 0
-  name: Krea Ai Agentic Access
-  operation_count: 72
+- acting_count: 121
+  human_in_the_loop: 1
+  name: Krea Agentic Access
+  operation_count: 132
   slug: krea-ai-agentic-access
-  summary_line: 72 operations · 64 acting
+  summary_line: 132 operations · 121 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.krea.ai
@@ -146,7 +156,7 @@ common:
   url: https://www.krea.ai/
 - group: other
   href: https://artifacts.apis.io/krea-ai/capabilities/krea-ai-capability-edges.yml
-  title: ''
+  title: Krea Business Capability Map
   type: CapabilityMap
   url: capabilities/krea-ai-capability-edges.yml
 - group: agent
@@ -178,19 +188,19 @@ common:
   type: Documentation
   url: https://docs.krea.ai/
 - group: docs
-  title: ''
+  title: Krea API Reference
   type: Documentation
   url: https://docs.krea.ai/api-reference/introduction
 - group: start
-  title: ''
+  title: Developers Introduction
   type: GettingStarted
   url: https://docs.krea.ai/developers/introduction
 - group: docs
-  title: ''
+  title: LLMs Documentation Index
   type: Documentation
   url: https://docs.krea.ai/llms.txt
 - group: docs
-  title: ''
+  title: CLAUDE.md
   type: Documentation
   url: https://docs.krea.ai/CLAUDE.md
 - group: commercial
@@ -198,7 +208,7 @@ common:
   type: Pricing
   url: https://www.krea.ai/pricing
 - group: auth
-  title: ''
+  title: API Tokens
   type: Authentication
   url: https://www.krea.ai/settings/api-tokens
 - group: operate
@@ -210,7 +220,7 @@ common:
   type: Webhooks
   url: https://docs.krea.ai/developers/webhooks
 - group: docs
-  title: ''
+  title: Job Lifecycle
   type: Documentation
   url: https://docs.krea.ai/developers/job-lifecycle
 - group: operate
@@ -218,95 +228,95 @@ common:
   type: Deprecation
   url: https://docs.krea.ai/developers/deprecations
 - group: start
-  title: ''
+  title: Interactive Playground
   type: Sandbox
   url: https://docs.krea.ai/developers/interactiveexample
 - group: docs
-  title: ''
+  title: Krea Realtime
   type: Documentation
   url: https://docs.krea.ai/realtime
 - group: docs
-  title: ''
+  title: Image Generation
   type: Documentation
   url: https://docs.krea.ai/image-generation
 - group: docs
-  title: ''
+  title: Video Generation
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/video
 - group: docs
-  title: ''
+  title: 3D
   type: Documentation
   url: https://docs.krea.ai/3-d
 - group: docs
-  title: ''
+  title: Edit
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/edit
 - group: docs
-  title: ''
+  title: Enhancer
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/enhancer
 - group: docs
-  title: ''
+  title: Training (LoRA)
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/training
 - group: docs
-  title: ''
+  title: Nodes
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/nodes
 - group: docs
-  title: ''
+  title: Teams
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/teams
 - group: docs
-  title: ''
+  title: Audio
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/audio
 - group: docs
-  title: ''
+  title: Compute Units Guide
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/compute-units
 - group: docs
-  title: ''
+  title: SAML SSO Setup
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/saml-sso-setup
 - group: docs
-  title: ''
+  title: Domain Verification and Capture
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/domain-verification
 - group: docs
-  title: ''
+  title: Model Access Controls
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/model-access-controls
 - group: docs
-  title: ''
+  title: Manage Subscriptions
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/manage-subscriptions
 - group: docs
-  title: ''
+  title: Refunds and Billing
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/refunds-and-billing
 - group: build
-  title: ''
+  title: Krea AI GitHub
   type: GitHubOrganization
   url: https://github.com/krea-ai
 - group: other
-  title: ''
+  title: Krea Realtime 14B (open source video model)
   type: OpenSource
   url: https://github.com/krea-ai/realtime-video
 - group: other
-  title: ''
+  title: FLUX.1 Krea [dev]
   type: OpenSource
   url: https://github.com/krea-ai/flux-krea
 - group: other
-  title: ''
+  title: Open Prompts
   type: OpenSource
   url: https://github.com/krea-ai/open-prompts
 - group: other
-  title: ''
+  title: Prompt Search
   type: OpenSource
   url: https://github.com/krea-ai/prompt-search
 - group: other
-  title: ''
+  title: Krea Skills
   type: OpenSource
   url: https://github.com/krea-ai/skills
 - group: operate
@@ -326,13 +336,27 @@ common:
   type: YouTube
   url: https://www.youtube.com/@krea_ai
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.krea.ai/pricing
 - group: company
   title: ''
   type: Blog
   url: https://www.krea.ai/blog
+- group: operate
+  href: https://artifacts.apis.io/krea-ai/deprecation/krea-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/krea-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/krea-ai/compliance/krea-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/krea-ai-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/krea-ai/hermes-plugin
 created: '2026-05-25T00:00:00.000Z'
 description: Krea is a real-time AI creative suite that lets designers, filmmakers, brand teams, and everyday creators generate, edit, enhance, and animate images and videos with professional controls from a single workspace. The Krea API at https://api.krea.ai exposes 50+ third-party and proprietary image and video models — Flux, Imagen, Veo, Nano Banana, gpt-image, Runway, Kling, Seedream, Seedance, Hailuo, Wan, Ray, Grok Imagine, Ideogram, Qwen, Z Image, Topaz, and more — through one Bearer-token-authenticated REST surface with a unified async job lifecycle, compute-unit billing, asset management, LoRA style training, Nodes workflow execution, and webhook delivery. Krea also publishes open-source models including FLUX.1 Krea [dev] (in collaboration with Black Forest Labs) and Krea Realtime 14B, a Self-Forcing distillation of Wan 2.1 that produces 11 fps text-to-video on an NVIDIA B200.
 features:
@@ -363,14 +387,14 @@ modified: '2026-05-25'
 name: Krea
 nav: Providers
 network: true
-overview: 'Krea publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, General API, Image API, and 10 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Real-Time.
+overview: 'Krea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Assets API, General API, Image API, and 10 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Real-Time.
 
 
   The Krea catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 40 more developer resources.'
-random_paper: 18
+  Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 43 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -386,39 +410,56 @@ rules:
   slug: krea-ai-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 17.9
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.89
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 56.1
-    developer_ergonomics: 61.9
-    discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 39.3
+    contract_quality: 60.0
+    developer_ergonomics: 66.7
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 65.0
-      total: 20
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -426,15 +467,15 @@ score:
 screenshot: https://apis.io/screenshots/krea-ai/krea-ai-2026-06-20T184155.png
 security:
 - kind: authentication
-  name: Krea Ai Authentication
+  name: Krea Authentication
   slug: krea-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Krea Ai Domain Security
+  name: Krea Domain Security
   slug: krea-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Krea Ai Trust Center
+  name: Krea Trust Center
   slug: krea-ai-trust-center
   summary_line: SOC 2
 slug: krea-ai

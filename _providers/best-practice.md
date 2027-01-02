@@ -13,37 +13,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Best Practice Agentic Access
+  name: Best Practice Software Agentic Access
   operation_count: 29
   slug: best-practice-agentic-access
   summary_line: 29 operations · 11 acting
@@ -89,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/best-practice/capabilities/best-practice-capability-edges.yml
-  title: ''
+  title: Best Practice Software Business Capability Map
   type: CapabilityMap
   url: capabilities/best-practice-capability-edges.yml
 - group: agent
@@ -222,6 +232,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/best-practice/terms/best-practice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/best-practice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/best-practice/privacy/best-practice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/best-practice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/best-practice/eligibility/best-practice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/best-practice-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/best-practice/ai-preferences/best-practice-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/best-practice-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/best-practice/data-license/best-practice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/best-practice-data-license.yml
 created: '2026-07-24'
 description: Best Practice Software is an Australian clinical and practice-management software company, headquartered in Bundaberg, Queensland, and one half of the Australian GP-software duopoly (alongside MedicalDirector). Its flagship products - Bp Premier (general practice), Bp VIP.net (specialist and allied), and Bp Allied - run in thousands of Australian medical practices. Best Practice's programmatic surface is delivered through Halo Connect (Halo Cloud / Halo Link), a FHIR-based integration platform that lets approved partners query practice data over a modern API instead of the legacy SQL database. The FHIR API for Bp Premier is built to the AU Base 4.1.0 implementation guide, falling back to HL7 FHIR R4 (4.0.1), and exposes resources such as Patient, Appointment, Slot (Find Free Slots) and a Patient $summary document. Halo Cloud also offers SQL Passthrough and Registered Queries for structured practice data. Access is gated - integrators require a Halo Cloud subscription plus per-practice
   pairing and PMS-managed database credentials, authenticated with an Azure API Management subscription key (desktop apps additionally use a bearer JWT and device id). This is not a self-serve public API; it is a partner-onboarded, standards-aligned interoperability layer for the Australian primary-care market.
@@ -231,14 +266,14 @@ modified: '2026-07-24'
 name: Best Practice Software
 nav: Providers
 network: true
-overview: 'Best Practice Software publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including FHIR API, Registered Queries API, Sites API, and 2 more. Tagged areas include Healthcare, Australia, Electronic Health Records, FHIR, and HL7.
+overview: 'Best Practice Software publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including FHIR API, Registered Queries API, Sites API, and 2 more. Tagged areas include Healthcare, Australia, Electronic Health Records, FHIR, and HL7.
 
 
   The Best Practice Software catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Best Practice Software''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 22 more developer resources.'
-random_paper: 22
+  Best Practice Software''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 27 more developer resources.'
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -254,22 +289,39 @@ rules:
   slug: best-practice-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 12.1
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 59.2
-    developer_ergonomics: 66.1
+    contract_quality: 62.7
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +329,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.6
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -293,9 +345,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -303,13 +355,13 @@ score:
 screenshot: https://apis.io/screenshots/best-practice/best-practice-2026-07-25T202754.png
 security:
 - kind: authentication
-  name: Best Practice Authentication
+  name: Best Practice Software Authentication
   slug: best-practice-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Best Practice Domain Security
+  name: Best Practice Software Domain Security
   slug: best-practice-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Run an async SQL Passthrough query and page results

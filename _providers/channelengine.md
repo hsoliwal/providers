@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'Integrate the system of your choice (ERP, PIM, WMS, or webstore) with ChannelEngine. Synchronize product content and offers; retrieve, acknowledge and update orders, shipments, returns, cancellations '
@@ -247,12 +257,22 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/channelengine/privacy/channelengine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/channelengine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/channelengine/compliance/channelengine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/channelengine-compliance.yml
 created: '2026-07-17'
 description: 'ChannelEngine is a marketplace integration and multichannel e-commerce platform, founded in Leiden, Netherlands and backed by General Catalyst, that lets brands, retailers, and manufacturers connect their ERP, PIM, WMS, or webstore once and sell across 1,300+ global marketplaces, social platforms, and emerging AI commerce channels. It centralizes product listing, inventory and offer synchronization, order and fulfillment management, returns, and dynamic repricing from a single dashboard, and exposes three REST APIs: the Merchant API (integrate your own systems with ChannelEngine), the Channel API (build your own marketplace on ChannelEngine), and the Channel Management API (export marketplace categories and product attributes). The APIs use API-key authentication, JSON response envelopes, page-based pagination, header-based rate limiting, and webhooks for near-real-time events.'
 finops:
 - has_sources: true
   method: derived
-  name: Channelengine Finops
+  name: ChannelEngine Finops
   primary_unit: ''
   service_category: ''
   slug: channelengine-finops
@@ -269,30 +289,41 @@ overview: 'ChannelEngine is listed with 3 APIs on the [APIs.io](https://apis.io/
   The ChannelEngine catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ChannelEngine''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 35 more developer resources.'
+  ChannelEngine''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Channelengine Plans Pricing
+- name: ChannelEngine Plans Pricing
   plan_count: 1
   slug: channelengine-plans-pricing
-random_paper: 15
+random_paper: 39
 score:
   band: strong
-  composite: 59.0
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 15.1
+      score: 34.1
+      weight: 0.15
+    base: 53.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 78.6
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,7 +332,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 59.0
+  previous_composite: 55.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -315,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -326,19 +357,19 @@ score:
 screenshot: https://apis.io/screenshots/channelengine/channelengine-2026-07-25T205043.png
 security:
 - kind: authentication
-  name: Channelengine Authentication
+  name: ChannelEngine Authentication
   slug: channelengine-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Channelengine Domain Security
+  name: ChannelEngine Domain Security
   slug: channelengine-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Channelengine Vulnerability Disclosure
+  name: ChannelEngine Vulnerability Disclosure
   slug: channelengine-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Channelengine Trust Center
+  name: ChannelEngine Trust Center
   slug: channelengine-trust-center
   summary_line: ISO 27001, GDPR
 skill_count: 4

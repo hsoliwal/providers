@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://stage.abgapiservices.com
@@ -67,6 +77,11 @@ apis:
   slug: avis-budget-terms-and-conditions-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/avis-budget/capabilities/avis-budget-capability-edges.yml
+  title: Avis Budget Group Business Capability Map
+  type: CapabilityMap
+  url: capabilities/avis-budget-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/avis-budget/overlays/avis-budget-rental-cars-overlay.yaml
   title: ''
@@ -103,7 +118,7 @@ common:
   type: GettingStarted
   url: https://developer.avis.com/getting-started
 - group: docs
-  title: ''
+  title: API Design Guide
   type: Documentation
   url: https://developer.avis.com/guides
 - group: operate
@@ -115,7 +130,7 @@ common:
   type: Contact
   url: https://developer.avis.com/contact-us
 - group: operate
-  title: ''
+  title: Report a Bug
   type: IssueTracker
   url: https://developer.avis.com/report-bug
 - group: operate
@@ -242,6 +257,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/avis-budget/terms/avis-budget-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avis-budget-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avis-budget/privacy/avis-budget-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avis-budget-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avis-budget/eligibility/avis-budget-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avis-budget-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avis-budget/ai-preferences/avis-budget-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avis-budget-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avis-budget/data-license/avis-budget-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avis-budget-data-license.yml
 created: '2026-01-01'
 description: 'Avis Budget Group (NASDAQ: CAR) is a global provider of vehicle rental and mobility solutions operating the Avis, Budget, Budget Truck, Payless and Zipcar brands across roughly 11,000 rental locations in about 180 countries. The Avis Budget Group Developer Portal (developer.avis.com, a Kong-hosted portal) publishes the Rental Cars 2.0.0 REST API — location keyword search, vehicle availability and rate shopping, reservation create/view/modify/cancel, and location-specific terms and conditions — for travel, airline, OTA and partner applications, secured with OAuth 2.0 client credentials and gated behind partner sign-up and ABG approval. A white-label car rental booking solution is offered alongside the API.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/avis-budget.png
@@ -250,15 +290,15 @@ modified: '2026-09-18'
 name: Avis Budget Group
 nav: Providers
 network: true
-overview: 'Avis Budget Group publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Car Availability API, Car Locations API, Car Reservation API, and 1 more. Tagged areas include Fortune 500, Car Rental, Travel, Mobility, and Fleet Management.
+overview: 'Avis Budget Group publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Car Availability API, Car Locations API, Car Reservation API, and 1 more. Tagged areas include Fortune 500, Car Rental, Travel, Mobility, and Fleet Management.
 
 
   The Avis Budget Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Avis Budget Group''s developer surface includes documentation, API reference, getting-started guide, support, changelog, signup flow, sandbox, and 32 more developer resources.'
+  Avis Budget Group''s developer surface includes documentation, API reference, getting-started guide, support, changelog, signup flow, sandbox, and 38 more developer resources.'
 plans:
-- name: Avis Budget Plans Pricing
+- name: Avis Budget Group Plans Pricing
   plan_count: 0
   slug: avis-budget-plans-pricing
 press:
@@ -277,10 +317,10 @@ press:
 - date: ''
   title: Avis Budget Group's Strategy For AI, Innovation, And ...
   url: https://www.forbes.com/sites/peterhigh/2024/11/07/avis-budget-groups-strategy-for-ai-innovation-and-customer-focus/
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
-  name: Avis Budget Rate Limits
+  name: Avis Budget Group Rate Limits
   slug: avis-budget-rate-limits
 rules:
 - authorship: generated
@@ -296,29 +336,46 @@ rules:
     warn: 6
   slug: avis-budget-rules
 scopes:
-- name: Avis Budget Scopes
+- name: Avis Budget Group Scopes
   scope_count: 0
   slug: avis-budget-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.5
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.76
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 46.8
-    developer_ergonomics: 25.6
-    discoverability: 74.1
-    operational_transparency: 10.5
-  previous_composite: 35.5
+    contract_quality: 51.0
+    developer_ergonomics: 25.0
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 36.7
   provenance:
     conformance: derived
     contracts:
@@ -333,9 +390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -343,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/avis-budget/avis-budget-2026-07-25T201946.png
 security:
 - kind: authentication
-  name: Avis Budget Authentication
+  name: Avis Budget Group Authentication
   slug: avis-budget-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Avis Budget Domain Security
+  name: Avis Budget Group Domain Security
   slug: avis-budget-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

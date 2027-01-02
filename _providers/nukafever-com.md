@@ -1,0 +1,165 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: near-conformant
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 6.8
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/nukafever-com/llms/nukafever-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nukafever-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/nukafever-com/a2a/nukafever-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/nukafever-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/nukafever-com/mcp/nukafever-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/nukafever-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/nukafever-com/hosts/nukafever-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nukafever-com-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nukafever.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nukafever.com/legal/privacy
+- group: auth
+  href: https://artifacts.apis.io/nukafever-com/security/nukafever-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nukafever-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nukafever.com/
+coverage:
+  checked: '2026-11-19'
+  detail: API reference URL https://nukafever.com/api returned 404, no machine‑readable specification found.
+  evidence:
+  - status: 404
+    url: https://nukafever.com/api
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: 'nukafever-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+layout: provider
+mcp_servers:
+- description: Remote MCP server at nukafever.com.
+  name: nukafever-com MCP Server
+  slug: nukafever-com-mcp-yml
+modified: '2026-11-19'
+name: nukafever-com
+nav: Providers
+network: true
+overview: nukafever-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+random_paper: 11
+score:
+  band: minimal
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 15.1
+      score: 8.5
+      weight: 0.15
+    base: 7.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.24
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 15.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 100.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 38.3
+    operational_transparency: 0.0
+  previous_composite: 6.1
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: nukafever-com Domain Security
+  slug: nukafever-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: nukafever-com
+tags:
+- Company
+website: https://nukafever.com/
+---

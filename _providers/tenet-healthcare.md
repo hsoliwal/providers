@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,6 +121,11 @@ collections:
   name: Tenet Healthcare FHIR R4 Patient Appointments Patients API
   slug: open-tenet-healthcare-patients-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tenet-healthcare/capabilities/tenet-healthcare-capability-edges.yml
+  title: Tenet Healthcare Business Capability Map
+  type: CapabilityMap
+  url: capabilities/tenet-healthcare-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/tenet-healthcare/plans/tenet-healthcare-plans-pricing.yml
   title: ''
@@ -247,13 +262,13 @@ modified: '2026-05-19'
 name: Tenet Healthcare
 nav: Providers
 network: true
-overview: 'Tenet Healthcare publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Conditions API, Documents API, and 5 more. Tagged areas include Healthcare, Hospitals, Ambulatory Surgery Centers, Revenue Cycle Management, and Fortune 500.
+overview: 'Tenet Healthcare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Appointments API, Conditions API, Documents API, and 5 more. Tagged areas include Healthcare, Hospitals, Ambulatory Surgery Centers, Revenue Cycle Management, and Fortune 500.
 
 
   The Tenet Healthcare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tenet Healthcare''s developer surface includes authentication and 20 more developer resources.'
+  Tenet Healthcare''s developer surface includes authentication and 21 more developer resources.'
 plans:
 - name: Tenet Healthcare Plans Pricing
   plan_count: 1
@@ -274,7 +289,7 @@ press:
 - date: ''
   title: Artificial Intelligence at Tenet Healthcare
   url: https://emerj.com/artificial-intelligence-at-tenet-healthcare/
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Tenet Healthcare Rate Limits
@@ -310,23 +325,34 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.1
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 12.1
+      score: 21.0
+      weight: 0.15
+    base: 31.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 55.9
-    developer_ergonomics: 21.4
+    contract_quality: 62.8
+    developer_ergonomics: 20.9
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 32.1
+    operational_transparency: 4.8
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -339,9 +365,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -356,7 +382,7 @@ security:
 - kind: domain-security
   name: Tenet Healthcare Domain Security
   slug: tenet-healthcare-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: tenet-healthcare
 tags:
 - Healthcare

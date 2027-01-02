@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -78,7 +88,7 @@ apis:
   description: The Send API from Merit Systems — 1 operation(s) for send.
   name: Merit Systems Send API
   slug: merit-systems-send-api
-artifact_total: 18
+artifact_total: 19
 collections:
 - collection_type: open
   name: AgentCash Balances API
@@ -99,6 +109,11 @@ collections:
   name: AgentCash Balances Send API
   slug: open-merit-systems-send-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/merit-systems/security/merit-systems-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/merit-systems-domain-security.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -241,6 +256,38 @@ common:
   title: ''
   type: Overlay
   url: overlays/merit-systems-merit-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/merit-systems/terms/merit-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/merit-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/merit-systems/privacy/merit-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/merit-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/merit-systems/eligibility/merit-systems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/merit-systems-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/merit-systems/data-license/merit-systems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/merit-systems-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/merit-systems/agentcash-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/merit-systems/x402scan-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/merit-systems/claudelines
 created: '2026-07-17'
 description: 'Merit Systems builds the infrastructure for open agentic commerce — the discovery and payment rails that let AI agents find and pay for the APIs, data, and services they need. Merit originated the "open agentic commerce" framing and the x402 ecosystem index (x402scan), and ships a developer stack for pay-per-call APIs: AgentCash (an MCP server, CLI, and USDC wallet that lets any agent call payment-protected APIs over x402/MPP micropayments), @agentcash/router (a framework for building x402/MPP-compatible endpoints), the Echo "User Pays" AI SDK, and the Merit Terminal financial stack for funding open-source contributors and repositories. Backed by a $10M seed round led by a16z and Blockchain Capital.'
 image: https://agentcash.dev/logo-light-striped.svg
@@ -253,14 +300,14 @@ modified: '2026-10-06'
 name: Merit Systems
 nav: Providers
 network: true
-overview: 'Merit Systems publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balances API, Invite Codes API, Organizations API, and 3 more. Tagged areas include Company, Agentic Commerce, Payments, x402, and Micropayments.
+overview: 'Merit Systems publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Balances API, Invite Codes API, Organizations API, and 3 more. Tagged areas include Company, Agentic Commerce, Payments, x402, and Micropayments.
 
 
   The Merit Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Merit Systems'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 24 more developer resources.'
-random_paper: 14
+  Merit Systems'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 32 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -276,23 +323,40 @@ rules:
   slug: merit-systems-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.17
+      facet: regulatory
+      mean: 19.5
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 39.5
-    developer_ergonomics: 85.7
+    contract_quality: 44.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 46.9
+    operational_transparency: 28.6
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,9 +372,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -321,6 +385,10 @@ security:
   name: Merit Systems Authentication
   slug: merit-systems-authentication
   summary_line: apiKey/x402/mpp/siwx · 4 schemes
+- kind: domain-security
+  name: Merit Systems Domain Security
+  slug: merit-systems-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Merit Systems Vulnerability Disclosure
   slug: merit-systems-vulnerability-disclosure

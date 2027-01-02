@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The Index Fyi Agentic Access
+  name: The Index Agentic Access
   operation_count: 4
   slug: the-index-fyi-agentic-access
   summary_line: 4 operations
@@ -49,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://theindex.fyi/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Approved indie web and small web index sites.
   name: The Index Indexes API
   slug: the-index-fyi-indexes-api
@@ -108,7 +119,7 @@ description: theindex.fyi is a maintained meta-index of indie web and small web 
 finops:
 - has_sources: false
   method: generated
-  name: The Index Fyi Finops
+  name: The Index Finops
   primary_unit: ''
   service_category: API
   slug: the-index-fyi-finops
@@ -127,13 +138,13 @@ overview: 'The Index publishes 1 API contract indexed on the [APIs.io](https://a
 
   The Index''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: The Index Fyi Plans Pricing
+- name: The Index Plans Pricing
   plan_count: 1
   slug: the-index-fyi-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 2
-  name: The Index Fyi Rate Limits
+  name: The Index Rate Limits
   slug: the-index-fyi-rate-limits
 rules:
 - authorship: generated
@@ -150,7 +161,18 @@ rules:
   slug: the-index-fyi-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 13.3
+      score: 1.1
+      weight: 0.15
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.26
   coverage:
     artifact_dirs: 12
     catalog_earned: 45.5
@@ -158,15 +180,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 51.4
-    developer_ergonomics: 9.5
+    contract_quality: 58.0
+    developer_ergonomics: 9.3
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 23.6
+    operational_transparency: 4.8
+  previous_composite: 24.1
   provenance:
     agentic_access: derived
     contracts:
@@ -179,9 +201,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -190,9 +212,9 @@ score:
 screenshot: https://apis.io/screenshots/the-index-fyi/the-index-fyi-2026-06-20T195220.png
 security:
 - kind: domain-security
-  name: The Index Fyi Domain Security
+  name: The Index Domain Security
   slug: the-index-fyi-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: the-index-fyi
 tags:
 - Indie Web

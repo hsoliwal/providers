@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Trackingmore Agentic Access
+  name: TrackingMore Agentic Access
   operation_count: 9
   slug: trackingmore-agentic-access
   summary_line: 9 operations · 7 acting
@@ -66,7 +76,7 @@ apis:
   description: Create, retrieve, update, and delete shipment trackings
   name: TrackingMore Trackings API
   slug: trackingmore-trackings-api
-artifact_total: 41
+artifact_total: 55
 collections:
 - collection_type: open
   name: TrackingMore Air Waybills API
@@ -79,6 +89,71 @@ collections:
   slug: open-trackingmore-trackings-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/trackingmore/plans/trackingmore-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/trackingmore-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/rules/trackingmore-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trackingmore-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/rules/trackingmore-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trackingmore-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/json-ld/trackingmore-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/trackingmore-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/trackingmore/vocabulary/trackingmore-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/trackingmore-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/trackingmore/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/data-model/trackingmore-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trackingmore-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/errors/trackingmore-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trackingmore-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trackingmore/conformance/trackingmore-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trackingmore-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/trackingmore/hosts/trackingmore-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trackingmore-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trackingmore/integrations/trackingmore-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trackingmore-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trackingmore/vendors/trackingmore-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trackingmore-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/trackingmore/packages/trackingmore-packages.yml
+  title: ''
+  type: Packages
+  url: packages/trackingmore-packages.yml
+- group: commercial
   href: https://artifacts.apis.io/trackingmore/plans/trackingmore-plans.yml
   title: ''
   type: Plans
@@ -90,7 +165,7 @@ common:
   url: finops/trackingmore-finops.yml
 - group: other
   href: https://artifacts.apis.io/trackingmore/capabilities/trackingmore-capability-edges.yml
-  title: ''
+  title: TrackingMore Business Capability Map
   type: CapabilityMap
   url: capabilities/trackingmore-capability-edges.yml
 - group: agent
@@ -156,6 +231,14 @@ common:
   title: ''
   type: Blog
   url: https://www.trackingmore.com/blog/
+coverage:
+  checked: '2026-12-11'
+  detail: Docs are public but no machine-readable OpenAPI spec found at common endpoints.
+  evidence:
+  - status: 404
+    url: https://www.trackingmore.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: TrackingMore is a multi-carrier shipment tracking platform offering a unified REST API that integrates with 1,300+ global carriers including USPS, UPS, FedEx, DHL, and regional logistics providers. The platform provides real-time tracking updates, automated carrier detection, webhook notifications using HMAC-SHA256 signatures, and delivery analytics. SDKs are available for Python, Node.js, PHP, Go, Ruby, Java, and .NET. TrackingMore serves D2C merchants, ecommerce platforms, and enterprise logistics operations with 99.99% API uptime SLA and 24/7 technical support.
 examples:
@@ -197,7 +280,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Trackingmore Finops
+  name: TrackingMore Finops
   primary_unit: ''
   service_category: ''
   slug: trackingmore-finops
@@ -213,6 +296,39 @@ json_schemas:
 - name: Tracking
   property_count: 18
   slug: tracking
+- name: AirWaybillRequest
+  property_count: 1
+  slug: trackingmore-air-waybill-request
+- name: AirWaybillResponse
+  property_count: 3
+  slug: trackingmore-air-waybill-response
+- name: ApiResponse
+  property_count: 3
+  slug: trackingmore-api-response
+- name: BatchTrackingResponse
+  property_count: 3
+  slug: trackingmore-batch-tracking-response
+- name: CourierListResponse
+  property_count: 3
+  slug: trackingmore-courier-list-response
+- name: CreateTrackingRequest
+  property_count: 11
+  slug: trackingmore-create-tracking-request
+- name: DetectCourierRequest
+  property_count: 1
+  slug: trackingmore-detect-courier-request
+- name: DetectCourierResponse
+  property_count: 3
+  slug: trackingmore-detect-courier-response
+- name: TrackingListResponse
+  property_count: 3
+  slug: trackingmore-tracking-list-response
+- name: TrackingResponse
+  property_count: 3
+  slug: trackingmore-tracking-response
+- name: UpdateTrackingRequest
+  property_count: 6
+  slug: trackingmore-update-tracking-request
 jsonld:
 - class_count: 32
   name: Trackingmore Context
@@ -223,21 +339,24 @@ modified: '2026-06-13'
 name: TrackingMore
 nav: Providers
 network: true
-overview: 'TrackingMore publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Air Waybills API, Couriers API, and Trackings API. Tagged areas include Logistics, Shipping, Tracking, Parcel, and Webhook.
+overview: 'TrackingMore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Air Waybills API, Couriers API, and Trackings API. Tagged areas include Logistics, Shipping, Tracking, Parcel, and Webhook.
 
 
-  The TrackingMore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The TrackingMore catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TrackingMore''s developer surface includes authentication, documentation, getting-started guide, pricing, support, engineering blog, and 12 more developer resources.'
+  TrackingMore''s developer surface includes authentication, documentation, getting-started guide, pricing, support, engineering blog, and 25 more developer resources.'
 plans:
-- name: Trackingmore Plans
+- name: TrackingMore Plans Pricing
+  plan_count: 2
+  slug: trackingmore-plans-pricing
+- name: TrackingMore Plans
   plan_count: 4
   slug: trackingmore-plans
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Trackingmore Rate Limits
+  name: TrackingMore Rate Limits
   slug: trackingmore-rate-limits
 rules:
 - authorship: generated
@@ -251,54 +370,90 @@ rules:
     info: 1
     warn: 4
   slug: trackingmore-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: TrackingMore API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: trackingmore-rules
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.23
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 46.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 68.8
+    artifact_dirs: 31
+    catalog_earned: 70.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.5
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 59.4
-    developer_ergonomics: 57.1
+    access_clarity: 34.0
+    contract_governance: 31.8
+    contract_quality: 68.2
+    developer_ergonomics: 62.1
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 38.1
+    operational_transparency: 11.9
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/trackingmore/trackingmore-2026-06-20T195521.png
 security:
 - kind: authentication
-  name: Trackingmore Authentication
+  name: TrackingMore Authentication
   slug: trackingmore-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Trackingmore Domain Security
+  name: TrackingMore Domain Security
   slug: trackingmore-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: trackingmore-create-and-retrieve-tracking
+  slug: trackingmore-create-and-retrieve-tracking
 slug: trackingmore
 tags:
 - Logistics

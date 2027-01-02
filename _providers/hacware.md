@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 3
@@ -149,7 +159,7 @@ common:
   url: plans/hacware-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hacware/capabilities/hacware-capability-edges.yml
-  title: ''
+  title: Hacware Business Capability Map
   type: CapabilityMap
   url: capabilities/hacware-capability-edges.yml
 - group: agent
@@ -221,6 +231,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hacware-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hacware/terms/hacware-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hacware-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hacware/privacy/hacware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hacware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hacware/eligibility/hacware-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hacware-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hacware/data-license/hacware-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hacware-data-license.yml
 created: '2026-07-17'
 description: 'HacWare is an AI-powered security awareness training and phishing simulation platform that helps organizations reduce human-factor cyber risk. Its RESTful Security Awareness API lets partners and developers embed HacWare into their own products: schedule and manage AI-generated phishing simulations (clickable link, attachment, direct response, and SMS), enroll users in micro-training courses, lesson plans and quizzes, run dark web breach reporting and human-risk assessments, manage users, groups and Microsoft 365 security groups, and operate a multi-tenant partner/customer hierarchy with compliance evidence retrieval. The API is documented with apiDoc and exposes 114 operations across Phishing, Training, Reporting, User, Group, Compliance, and Multi-Tenant surfaces. HacWare is a Techstars portfolio company.'
 finops:
@@ -237,13 +267,13 @@ modified: '2026-07-19'
 name: Hacware
 nav: Providers
 network: true
-overview: 'Hacware publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Compliance API, Compliance-Tenant API, and 8 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness, and Phishing.
+overview: 'Hacware publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Compliance API, Compliance-Tenant API, and 8 more. Tagged areas include Company, Security, Cybersecurity, Security Awareness, and Phishing.
 
 
   The Hacware catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hacware''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 11 more developer resources.'
+  Hacware''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 15 more developer resources.'
 plans:
 - name: Hacware Plans Pricing
   plan_count: 3
@@ -267,28 +297,45 @@ rules:
   slug: hacware-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.94
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 47.2
-    developer_ergonomics: 58.9
+    contract_quality: 54.7
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 51.5
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
@@ -299,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

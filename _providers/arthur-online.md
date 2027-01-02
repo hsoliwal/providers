@@ -20,37 +20,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 137
+- acting_count: 136
   human_in_the_loop: 0
   name: Arthur Online Agentic Access
-  operation_count: 317
+  operation_count: 316
   slug: arthur-online-agentic-access
-  summary_line: 317 operations · 137 acting
+  summary_line: 316 operations · 136 acting
 api_count: 32
 apis:
 - baseURL: https://api.arthuronline.co.uk/v2
@@ -60,34 +70,9 @@ apis:
   slug: arthur-online-applicant-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
-  description: The Applicants API from Arthur Online — 4 operation(s) for applicants.
-  name: Arthur Online Applicants API
-  slug: arthur-online-applicants-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Assets API from Arthur Online — 7 operation(s) for assets.
-  name: Arthur Online Assets API
-  slug: arthur-online-assets-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Assigned Managers API from Arthur Online — 4 operation(s) for assigned managers.
-  name: Arthur Online Assigned Managers API
-  slug: arthur-online-assigned-managers-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Certificates API from Arthur Online — 5 operation(s) for certificates.
-  name: Arthur Online Certificates API
-  slug: arthur-online-certificates-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
   description: The Contractor Invoices API from Arthur Online — 2 operation(s) for contractor invoices.
   name: Arthur Online Contractor Invoices API
   slug: arthur-online-contractor-invoices-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Conversations API from Arthur Online — 11 operation(s) for conversations.
-  name: Arthur Online Conversations API
-  slug: arthur-online-conversations-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
   description: The Credit Checks API from Arthur Online — 1 operation(s) for credit checks.
@@ -100,11 +85,6 @@ apis:
   slug: arthur-online-entities-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
-  description: The General Information API from Arthur Online — 2 operation(s) for general information.
-  name: Arthur Online General Information API
-  slug: arthur-online-general-information-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
   description: The Invite API from Arthur Online — 1 operation(s) for invite.
   name: Arthur Online Invite API
   slug: arthur-online-invite-api
@@ -113,11 +93,6 @@ apis:
   description: The Messages API from Arthur Online — 2 operation(s) for messages.
   name: Arthur Online Messages API
   slug: arthur-online-messages-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Notes API from Arthur Online — 12 operation(s) for notes.
-  name: Arthur Online Notes API
-  slug: arthur-online-notes-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
   description: The Offers API from Arthur Online — 1 operation(s) for offers.
@@ -145,11 +120,6 @@ apis:
   slug: arthur-online-readings-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
-  description: The Recurrings API from Arthur Online — 2 operation(s) for recurrings.
-  name: Arthur Online Recurrings API
-  slug: arthur-online-recurrings-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
   description: The Register Deposit API from Arthur Online — 1 operation(s) for register deposit.
   name: Arthur Online Register Deposit API
   slug: arthur-online-register-deposit-api
@@ -160,14 +130,59 @@ apis:
   slug: arthur-online-subtasks-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
-  description: The Tags API from Arthur Online — 21 operation(s) for tags.
-  name: Arthur Online Tags API
-  slug: arthur-online-tags-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
   description: The Task API from Arthur Online — 3 operation(s) for task.
   name: Arthur Online Task API
   slug: arthur-online-task-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Types API from Arthur Online — 31 operation(s) for types.
+  name: Arthur Online Types API
+  slug: arthur-online-types-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Applicants API from Arthur Online — 4 operation(s) for applicants.
+  name: Arthur Online Applicants API
+  slug: arthur-online-applicants-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Assets API from Arthur Online — 7 operation(s) for assets.
+  name: Arthur Online Assets API
+  slug: arthur-online-assets-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Assigned Managers API from Arthur Online — 4 operation(s) for assigned managers.
+  name: Arthur Online Assigned Managers API
+  slug: arthur-online-assigned-managers-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Certificates API from Arthur Online — 5 operation(s) for certificates.
+  name: Arthur Online Certificates API
+  slug: arthur-online-certificates-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Conversations API from Arthur Online — 11 operation(s) for conversations.
+  name: Arthur Online Conversations API
+  slug: arthur-online-conversations-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The General Information API from Arthur Online — 2 operation(s) for general information.
+  name: Arthur Online General Information API
+  slug: arthur-online-general-information-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Notes API from Arthur Online — 12 operation(s) for notes.
+  name: Arthur Online Notes API
+  slug: arthur-online-notes-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Recurrings API from Arthur Online — 2 operation(s) for recurrings.
+  name: Arthur Online Recurrings API
+  slug: arthur-online-recurrings-api
+- baseURL: https://api.arthuronline.co.uk/v2
+  baseurl_source: declared
+  description: The Tags API from Arthur Online — 21 operation(s) for tags.
+  name: Arthur Online Tags API
+  slug: arthur-online-tags-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
   description: The Tasks API from Arthur Online — 26 operation(s) for tasks.
@@ -188,11 +203,6 @@ apis:
   description: The Transactions API from Arthur Online — 6 operation(s) for transactions.
   name: Arthur Online Transactions API
   slug: arthur-online-transactions-api
-- baseURL: https://api.arthuronline.co.uk/v2
-  baseurl_source: declared
-  description: The Types API from Arthur Online — 31 operation(s) for types.
-  name: Arthur Online Types API
-  slug: arthur-online-types-api
 - baseURL: https://api.arthuronline.co.uk/v2
   baseurl_source: declared
   description: The Units API from Arthur Online — 3 operation(s) for units.
@@ -223,7 +233,7 @@ arazzos:
 - description: 'Bring a new building into Arthur Online: create the property, add a lettable unit, file the compliance certificate, publish the information shared with occupants and attach the document. Every operati'
   name: Arthur Online - onboard a property
   slug: arthur-online-onboard-property
-artifact_total: 82
+artifact_total: 86
 asyncapis:
 - description: The Arthur Online webhook event surface. A property manager subscribes a webhook URL to one or more of the 125 published triggers on the Arthur webhook page; Arthur then POSTs a form-encoded payload t
   name: Arthur Online Webhooks
@@ -329,6 +339,50 @@ collections:
   name: Arthur Viewings API
   slug: open-arthur-online-viewings
 common:
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/finops/arthur-online-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/arthur-online-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/plans/arthur-online-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/arthur-online-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/arthur-online/rules/arthur-online-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/arthur-online-rules.yml
+- group: design
+  href: https://artifacts.apis.io/arthur-online/json-ld/arthur-online-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/arthur-online-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/arthur-online/asyncapi/arthur-online-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/arthur-online-webhooks-asyncapi.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/hosts/arthur-online-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/arthur-online-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/arthur-online/integrations/arthur-online-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/arthur-online-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/vendors/arthur-online-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/arthur-online-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.arthuronline.co.uk/leadership/team
 - group: company
   title: ''
   type: BlogRSS
@@ -465,6 +519,10 @@ common:
   title: ''
   type: Blog
   url: https://www.arthuronline.co.uk/arthur-insight/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.arthuronline.co.uk/connect/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -535,11 +593,6 @@ common:
   title: ''
   type: Plans
   url: plans/arthur-online-plans.yml
-- group: build
-  href: https://artifacts.apis.io/arthur-online/packages/arthur-online-packages.yml
-  title: ''
-  type: Packages
-  url: packages/arthur-online-packages.yml
 - group: design
   href: https://artifacts.apis.io/arthur-online/data-model/arthur-online-data-model.yml
   title: ''
@@ -551,20 +604,10 @@ common:
   type: Vocabulary
   url: vocabulary/arthur-online-vocabulary.yml
 - group: agent
-  href: https://artifacts.apis.io/arthur-online/llms/arthur-online-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/arthur-online-llms.txt
-- group: agent
   href: https://artifacts.apis.io/arthur-online/mcp/arthur-online-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/arthur-online-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/arthur-online/mcp/arthur-online-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/arthur-online-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/arthur-online/skills/_index.yml
   title: ''
@@ -590,6 +633,31 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/arthur-online-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/terms/arthur-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arthur-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/privacy/arthur-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arthur-online-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/eligibility/arthur-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arthur-online-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arthur-online/ai-preferences/arthur-online-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arthur-online-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/data-license/arthur-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arthur-online-data-license.yml
 created: '2026-07-26'
 description: 'Arthur Online is a London-headquartered UK property management software platform, founded in 2008 and acquired by Aareon in January 2021, that gives letting agents, self-managing landlords, block and social housing managers, and student accommodation operators a cloud system of record for properties, units, tenancies, tenants, applicants, viewings, maintenance work orders, certificates, utilities and rental financials, with companion mobile apps for managers, tenants, contractors and owners. It sits in the middle of the UK residential lettings value chain: it is the agency-side operational system that pushes stock out to the Rightmove and Zoopla portals and pulls accounting into Xero and QuickBooks, rather than a listings marketplace or a data cooperative. Its API posture is unusually open for the sector but is not open data: the full Arthur API v2 reference is published without a login as a public Postman collection at developer.arthuronline.co.uk covering 324 documented requests
   across 16 resource areas, yet every call is tenant-scoped OAuth 2.0 Authorization Code plus an X-EntityID header, credentials are issued only from inside a paying Arthur account after contacting Arthur support, and no data is readable anonymously. There is no RESO posture at all — the United Kingdom has no MLS, no NAR, and no RESO Data Dictionary or Web API certification regime, so listings interoperability here is portal-to-CRM feeds rather than a certified machine-readable standard.'
@@ -602,61 +670,95 @@ finops:
   slug: arthur-online-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/arthur-online.png
+json_schemas:
+- name: Pagination
+  property_count: 5
+  slug: arthur-online-pagination
+jsonld:
+- class_count: 2
+  name: Arthur Online Context
+  property_count: 8
+  slug: arthur-online-context
 layout: provider
 modified: '2026-10-06'
 name: Arthur Online
 nav: Providers
 network: true
-overview: 'Arthur Online is listed with 32 APIs on the [APIs.io](https://apis.io/) network, including Applicant API, Applicants API, Assets API, and 29 more. Tagged areas include Real Estate, United Kingdom, Property Management, PropTech, and Rentals.
+overview: 'Arthur Online is listed with 32 APIs on the [APIs.io](https://apis.io/) network, including Applicant API, Contractor Invoices API, Credit Checks API, and 29 more. Tagged areas include Real Estate, United Kingdom, Property Management, PropTech, and Rentals.
 
 
-  The Arthur Online catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
+  The Arthur Online catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 49 more developer resources.'
+  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 61 more developer resources.'
 plans:
+- name: Arthur Online Plans Pricing
+  plan_count: 3
+  slug: arthur-online-plans-pricing
 - name: Arthur Online Plans
   plan_count: 3
   slug: arthur-online-plans
 - name: Arthur Online Price Estimates
   plan_count: 0
   slug: arthur-online-price-estimates
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Arthur Online Rate Limits
   slug: arthur-online-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 115
+  effective_rule_count: 117
   extends:
   - spectral:oas
   name: Arthur Online API Rules
-  rule_count: 74
+  rule_count: 76
   severity_counts:
-    error: 64
+    error: 67
     hint: 0
     info: 3
-    warn: 7
+    warn: 6
   slug: arthur-online-rules
+scopes:
+- name: Arthur Online Scopes
+  scope_count: 0
+  slug: arthur-online-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.3
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.61
+      facet: regulatory
+      mean: 18.4
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.75
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 68.8
+    artifact_dirs: 47
+    catalog_earned: 79.2
     catalog_earned_first_party: 20.0
-    catalog_gap: 46.3
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 27.7
-    developer_ergonomics: 63.7
-    discoverability: 78.6
-    operational_transparency: 31.6
+    contract_quality: 36.4
+    developer_ergonomics: 62.2
+    discoverability: 80.4
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -665,7 +767,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.3
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -685,9 +787,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -704,15 +806,15 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
-- name: Take an applicant from enquiry to tenancy in Arthur
+- name: take-an-applicant-from-enquiry-to-tenancy-in-arthur
   slug: arthur-online-applicant-to-tenancy
-- name: Authorize an Arthur integration and keep it in sync
+- name: authorize-an-arthur-integration-and-keep-it-in-sync
   slug: arthur-online-authorize-and-sync
-- name: Track certificate compliance and utility readings in Arthur
+- name: track-certificate-compliance-and-utility-readings-in-arthur
   slug: arthur-online-compliance-and-utilities
-- name: List a property and onboard its units in Arthur
+- name: list-a-property-and-onboard-its-units-in-arthur
   slug: arthur-online-list-and-onboard-property
-- name: Turn a maintenance issue into a completed work order in Arthur
+- name: turn-a-maintenance-issue-into-a-completed-work-order-in-arthur
   slug: arthur-online-maintenance-to-workorder
 slug: arthur-online
 tags:

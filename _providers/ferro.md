@@ -1,14 +1,12 @@
 ---
 access_model:
-  confidence: low
-  gated_conflict: 'x-api-posture: private but 1 published API entry'
-  label: Enterprise
+  confidence: high
+  label: No public API program
   onboarding: unknown
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
   - plans
-  - security
   - '{''url'': ''https://www.ferro.com'', ''status'': 301, ''note'': ''declared website redirects to https://vibrantz.com/ — a different registrable domain (ferro.com -> vibrantz.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   - '{''url'': ''https://vibrantz.com/developers/'', ''status'': 404, ''note'': ''successor site publishes no developer program; api.ferro.com and developer.ferro.com are NXDOMAIN (probed 2026-09-17)''}'
   trial: false
@@ -21,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Machine-readable historical filing data for Ferro Corporation is available from the U.S. Securities and Exchange Commission, not from the company. The SEC EDGAR submissions API returns the full filing
@@ -138,7 +146,7 @@ description: 'Ferro Corporation was a Cleveland-area, NYSE-listed (FOE) Fortune 
 finops:
 - has_sources: true
   method: generated
-  name: Ferro Finops
+  name: Ferro Corporation Finops
   primary_unit: not applicable
   service_category: Specialty Chemicals / Materials
   slug: ferro-finops
@@ -154,17 +162,28 @@ overview: 'Ferro Corporation is listed with 1 API on the [APIs.io](https://apis.
 
   Ferro Corporation''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
-- name: Ferro Plans Pricing
+- name: Ferro Corporation Plans Pricing
   plan_count: 1
   slug: ferro-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Ferro Rate Limits
+  name: Ferro Corporation Rate Limits
   slug: ferro-rate-limits
 score:
   band: emerging
-  composite: 18.5
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 17.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.56
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -172,23 +191,24 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 74.1
-    operational_transparency: 5.3
-  previous_composite: 18.5
+    developer_ergonomics: 18.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -197,7 +217,7 @@ score:
 screenshot: https://apis.io/screenshots/ferro/ferro-2026-06-20T181142.png
 security:
 - kind: domain-security
-  name: Ferro Domain Security
+  name: Ferro Corporation Domain Security
   slug: ferro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ferro

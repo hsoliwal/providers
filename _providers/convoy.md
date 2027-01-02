@@ -23,33 +23,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 40
+- acting_count: 38
   human_in_the_loop: 1
   name: Convoy Agentic Access
   operation_count: 60
   slug: convoy-agentic-access
-  summary_line: 60 operations · 40 acting · 1 human-in-the-loop
+  summary_line: 60 operations · 38 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://us.getconvoy.cloud/api
@@ -343,7 +353,7 @@ arazzos:
 - description: Find a failed event delivery, retry it, and inspect the resulting delivery attempts.
   name: Convoy Retry a Failed Delivery
   slug: convoy-retry-failed-delivery-workflow
-artifact_total: 140
+artifact_total: 159
 collections:
 - collection_type: postman
   name: Convoy API Reference
@@ -396,7 +406,7 @@ common:
   url: https://www.getconvoy.io/
 - group: other
   href: https://artifacts.apis.io/convoy/capabilities/convoy-capability-edges.yml
-  title: ''
+  title: Convoy Business Capability Map
   type: CapabilityMap
   url: capabilities/convoy-capability-edges.yml
 - group: operate
@@ -432,62 +442,62 @@ common:
   url: https://www.postman.com/kinlaneapi/convoy/overview
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-attach-filter-to-subscription-workflow.yml
-  title: ''
+  title: Convoy Attach Filter to Subscription
   type: Arazzo
   url: arazzo/convoy-attach-filter-to-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-batch-retry-failed-deliveries-workflow.yml
-  title: ''
+  title: Convoy Batch Retry Failed Deliveries
   type: Arazzo
   url: arazzo/convoy-batch-retry-failed-deliveries-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-broadcast-event-and-track-workflow.yml
-  title: ''
+  title: Convoy Broadcast Event and Track
   type: Arazzo
   url: arazzo/convoy-broadcast-event-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-create-event-and-trace-delivery-workflow.yml
-  title: ''
+  title: Convoy Create Event and Trace Delivery
   type: Arazzo
   url: arazzo/convoy-create-event-and-trace-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-define-event-type-and-subscribe-workflow.yml
-  title: ''
+  title: Convoy Define Event Type and Subscribe
   type: Arazzo
   url: arazzo/convoy-define-event-type-and-subscribe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-fanout-event-to-owner-workflow.yml
-  title: ''
+  title: Convoy Fan Out Event to Owner
   type: Arazzo
   url: arazzo/convoy-fanout-event-to-owner-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-force-resend-deliveries-workflow.yml
-  title: ''
+  title: Convoy Force Resend Successful Deliveries
   type: Arazzo
   url: arazzo/convoy-force-resend-deliveries-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-inspect-delivery-attempts-workflow.yml
-  title: ''
+  title: Convoy Inspect Delivery Attempts
   type: Arazzo
   url: arazzo/convoy-inspect-delivery-attempts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-provision-endpoint-subscription-workflow.yml
-  title: ''
+  title: Convoy Provision Endpoint and Subscription
   type: Arazzo
   url: arazzo/convoy-provision-endpoint-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-register-incoming-source-workflow.yml
-  title: ''
+  title: Convoy Register Incoming Source
   type: Arazzo
   url: arazzo/convoy-register-incoming-source-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-replay-event-workflow.yml
-  title: ''
+  title: Convoy Replay Event
   type: Arazzo
   url: arazzo/convoy-replay-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/convoy/arazzo/convoy-retry-failed-delivery-workflow.yml
-  title: ''
+  title: Convoy Retry a Failed Delivery
   type: Arazzo
   url: arazzo/convoy-retry-failed-delivery-workflow.yml
 - group: start
@@ -565,47 +575,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/frain-dev
 - group: build
-  title: ''
+  title: convoy
   type: GitHubRepository
   url: https://github.com/frain-dev/convoy
 - group: build
-  title: ''
+  title: convoy-go
   type: SDKs
   url: https://github.com/frain-dev/convoy-go
 - group: build
-  title: ''
+  title: convoy.js
   type: SDKs
   url: https://github.com/frain-dev/convoy.js
 - group: build
-  title: ''
+  title: convoy-python
   type: SDKs
   url: https://github.com/frain-dev/convoy-python
 - group: build
-  title: ''
+  title: convoy-php
   type: SDKs
   url: https://github.com/frain-dev/convoy-php
 - group: build
-  title: ''
+  title: convoy.rb
   type: SDKs
   url: https://github.com/frain-dev/convoy.rb
 - group: build
-  title: ''
+  title: convoy-cli
   type: CLI
   url: https://github.com/frain-dev/convoy-cli
 - group: build
-  title: ''
+  title: homebrew-tools
   type: CLI
   url: https://github.com/frain-dev/homebrew-tools
 - group: build
-  title: ''
+  title: Helm Charts
+  type: Integrations
+  url: https://github.com/frain-dev/helm-charts
+- group: build
+  title: Prometheus + Grafana Dashboards
+  type: Integrations
+  url: https://github.com/frain-dev/prometheus-grafana-dashboard
+- group: build
+  title: Convoy Ingester
+  type: Integrations
+  url: https://github.com/frain-dev/convoy-ingester
+- group: build
+  title: convoy-playground
   type: CodeExamples
   url: https://github.com/frain-dev/convoy-playground
 - group: build
-  title: ''
+  title: webhooks-with-kafka-demo
   type: CodeExamples
   url: https://github.com/frain-dev/webhooks-with-kafka-demo
 - group: build
-  title: ''
+  title: convoy-paystack
   type: CodeExamples
   url: https://github.com/frain-dev/convoy-paystack
 - group: other
@@ -620,6 +642,16 @@ common:
   title: ''
   type: LlmsText
   url: https://eu.getconvoy.cloud/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/convoy/terms/convoy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/convoy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/convoy/eligibility/convoy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/convoy-eligibility.yml
 created: '2026-05-22'
 description: Convoy is an open-source, cloud-native webhooks gateway used to securely ingest, persist, debug, deliver, and manage events. It positions itself as "the complete solution for secure, scalable, and reliable webhook delivery," covering both outbound (sending) and inbound (receiving) webhooks with retries, payload signing, fan-out, rate limiting, message broker ingestion, and customer-facing portals. Convoy is offered as a self-hosted open-source project (Elastic License v2.0, with the OpenAPI spec under MPL 2.0) and a fully managed cloud service in US and EU regions.
 examples:
@@ -828,6 +860,25 @@ examples:
   name: Convoy Subscription Example
   slug: convoy-subscription-example
 features:
+- Outbound (sending) webhook delivery
+- Inbound (receiving) webhook ingestion
+- HMAC payload signing (simple and advanced/timestamped signatures, hex or base64 encoding)
+- Retry strategies (linear / constant time and exponential backoff with jitter)
+- Batch retries and force-resend
+- Fan-out routing by event type or payload structure
+- Per-endpoint rate limiting
+- Endpoint circuit breaking and pause/activate
+- Rolling endpoint secrets
+- Static IPs for restricted network environments (Cloud add-on)
+- mTLS client certificate support for endpoints
+- Webhook transformations with JavaScript
+- Customer-facing dashboards via Portal Links (iframe embeddable)
+- Email and Slack notifications for endpoint failures
+- OAuth2 (client credentials, JWT client assertion) for outbound auth
+- Apache Kafka
+- Google Cloud Pub/Sub
+- AWS SQS
+- RabbitMQ (AMQP)
 - GitHub
 - Shopify
 - Twitter/X
@@ -902,13 +953,13 @@ modified: '2026-05-22'
 name: Convoy
 nav: Providers
 network: true
-overview: 'Convoy publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 8 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
+overview: 'Convoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 8 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
 
 
   The Convoy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Convoy''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 45 more developer resources.'
+  Convoy''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 50 more developer resources.'
 plans:
 - name: Convoy Plans Pricing
   plan_count: 4
@@ -916,7 +967,7 @@ plans:
 - name: Convoy Price Estimates
   plan_count: 0
   slug: convoy-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Convoy Rate Limits
@@ -947,23 +998,40 @@ rules:
   slug: convoy-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 15.1
+      score: 26.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 86.0
     catalog_earned_first_party: 20.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 75.0
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 68.8
-    developer_ergonomics: 70.2
+    contract_quality: 74.9
+    developer_ergonomics: 70.9
     discoverability: 67.9
-    operational_transparency: 65.8
-  previous_composite: 68.5
+    operational_transparency: 66.7
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     contracts:
@@ -976,13 +1044,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/convoy/convoy-2026-06-20T175006.png
 security:
 - kind: authentication

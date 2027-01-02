@@ -16,64 +16,74 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 234
+- acting_count: 117
   human_in_the_loop: 0
   name: Syniverse Agentic Access
-  operation_count: 374
+  operation_count: 187
   slug: syniverse-agentic-access
-  summary_line: 374 operations · 234 acting
+  summary_line: 187 operations · 117 acting
 api_count: 11
 apis:
 - description: 'The webhook and event layer of the Syniverse Developer Community. The Event Subscription Service (ESS) API manages topics, topic-subscriptions, delivery-configurations, event-types, event-deliveries, '
   name: Syniverse Event Subscription Service API (Event Manager)
   slug: syniverse-event-subscription-service-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: The 10DLC ATT API from Syniverse — 1 operation(s) for 10dlc att.
   name: Syniverse 10DLC ATT API
   slug: syniverse-10dlc-att-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: The 10DLC LongCodes API from Syniverse — 1 operation(s) for 10dlc longcodes.
   name: Syniverse 10DLC LongCodes API
   slug: syniverse-10dlc-longcodes-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: The 10DLC Number Pools API from Syniverse — 2 operation(s) for 10dlc number pools.
   name: Syniverse 10DLC Number Pools API
   slug: syniverse-10dlc-number-pools-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: Initial 10DLC Number to Campaign Association Management
   name: Syniverse 10DLC v1 API
   slug: syniverse-10dlc-v1-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: Enhanced 10DLC Number Pool to Campaign Association Management
   name: Syniverse 10DLC v1 Number Pools API
   slug: syniverse-10dlc-v1-number-pools-api
@@ -107,8 +117,8 @@ apis:
   description: The Application Script API from Syniverse — 2 operation(s) for application script.
   name: Syniverse Application Script API
   slug: syniverse-application-script-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: The ATT DCA Campaigns API from Syniverse — 1 operation(s) for att dca campaigns.
   name: Syniverse ATT DCA Campaigns API
   slug: syniverse-att-dca-campaigns-api
@@ -137,8 +147,8 @@ apis:
   description: The Call API from Syniverse — 5 operation(s) for call.
   name: Syniverse Call API
   slug: syniverse-call-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com
+  baseurl_source: contract
   description: The Campaigns API from Syniverse — 4 operation(s) for campaigns.
   name: Syniverse Campaigns API
   slug: syniverse-campaigns-api
@@ -212,8 +222,8 @@ apis:
   description: The Keywords API from Syniverse — 2 operation(s) for keywords.
   name: Syniverse Keywords API
   slug: syniverse-keywords-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.syniverse.com/numberidentity/v3
+  baseurl_source: contract
   description: The Lookup API from Syniverse — 1 operation(s) for lookup.
   name: Syniverse Lookup API
   slug: syniverse-lookup-api
@@ -237,8 +247,8 @@ apis:
   description: The Message Template API from Syniverse — 2 operation(s) for message template.
   name: Syniverse Message Template API
   slug: syniverse-message-template-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mt1.messaging-trust.syniverse.com/api
+  baseurl_source: contract
   description: The MMS Resolver API API from Syniverse — 1 operation(s) for mms resolver api.
   name: Syniverse MMS Resolver API
   slug: syniverse-mms-resolver-api-api
@@ -247,8 +257,8 @@ apis:
   description: The Regenerate access token API from Syniverse — 1 operation(s) for regenerate access token.
   name: Syniverse Regenerate access token API
   slug: syniverse-regenerate-access-token-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mt1.messaging-trust.syniverse.com/api/v1
+  baseurl_source: contract
   description: The reports API from Syniverse — 1 operation(s) for reports.
   name: Syniverse Reports API
   slug: syniverse-reports-api
@@ -272,8 +282,8 @@ apis:
   description: The Sender Import Job API from Syniverse — 2 operation(s) for sender import job.
   name: Syniverse Sender Import Job API
   slug: syniverse-sender-import-job-api
-- baseURL: https://api.syniverse.com/scg-external-api/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mt1.messaging-trust.syniverse.com/api
+  baseurl_source: contract
   description: The Text Resolver API API from Syniverse — 1 operation(s) for text resolver api.
   name: Syniverse Text Resolver API
   slug: syniverse-text-resolver-api-api
@@ -326,7 +336,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/syniverse/capabilities/syniverse-capability-edges.yml
-  title: ''
+  title: Syniverse Business Capability Map
   type: CapabilityMap
   url: capabilities/syniverse-capability-edges.yml
 - group: other
@@ -411,62 +421,62 @@ common:
   url: authentication/syniverse-authentication.yml
 - group: build
   href: https://artifacts.apis.io/syniverse/packages/syniverse-packages.yml
-  title: ''
+  title: Syniverse client libraries and quickstarts
   type: Packages
   url: packages/syniverse-packages.yml
 - group: build
   href: https://artifacts.apis.io/syniverse/packages/syniverse-packages.yml
-  title: ''
+  title: Syniverse SDKs (Maven Central, npm, GitHub source)
   type: SDKs
   url: packages/syniverse-packages.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/conventions/syniverse-conventions.yml
-  title: ''
+  title: Syniverse API conventions
   type: Conventions
   url: conventions/syniverse-conventions.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/errors/syniverse-error-codes.yml
-  title: ''
+  title: SCG error code registry
   type: ErrorCatalog
   url: errors/syniverse-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/errors/syniverse-problem-types.yml
-  title: ''
+  title: Derived error responses from the published definitions
   type: ErrorCatalog
   url: errors/syniverse-problem-types.yml
 - group: operate
   href: https://artifacts.apis.io/syniverse/rate-limits/syniverse-rate-limits.yml
-  title: ''
+  title: Syniverse throughput and throttling
   type: RateLimits
   url: rate-limits/syniverse-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/lifecycle/syniverse-lifecycle.yml
-  title: ''
+  title: Syniverse versioning and deprecation posture
   type: Lifecycle
   url: lifecycle/syniverse-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/syniverse/sandbox/syniverse-sandbox.yml
-  title: ''
+  title: Trial account, public test channel and sandbox hosts
   type: Sandbox
   url: sandbox/syniverse-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/asyncapi/syniverse-event-manager-webhooks.yml
-  title: ''
+  title: Event Manager (Event Subscription Service) event catalog
   type: Webhooks
   url: asyncapi/syniverse-event-manager-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/conformance/syniverse-conformance.yml
-  title: ''
+  title: Standards conformance assessment
   type: Conformance
   url: conformance/syniverse-conformance.yml
 - group: design
   href: https://artifacts.apis.io/syniverse/data-model/syniverse-data-model.yml
-  title: ''
+  title: Syniverse Communication Gateway entity model
   type: DataModel
   url: data-model/syniverse-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/syniverse/skills/_index.yml
-  title: ''
+  title: Syniverse agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -534,6 +544,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.syniverse.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/syniverse/terms/syniverse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/syniverse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/syniverse/eligibility/syniverse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/syniverse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/syniverse/data-license/syniverse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/syniverse-data-license.yml
 created: '2026-07-25'
 description: 'Syniverse is a United States headquartered wholesale telecommunications company that sits between mobile network operators rather than in front of consumers. Its mobility business runs inter-carrier roaming, IPX network and signaling, 5G SEPP, clearing and settlement, global SIM and satellite roaming for carriers, and none of that carrier-side estate is exposed as a public API. Its messaging business is the opposite: an A2P/CPaaS aggregator selling SMS, MMS, RCS, WhatsApp, push, voice, 10DLC campaign registration, messaging trust/anti-spam and mobile identity services to enterprises, and it is published through a genuine self-serve developer portal, the Syniverse Developer Community (SDC), where anyone can sign up for a free API key, read the docs, and download eleven Redoc-rendered OpenAPI/Swagger definitions. On network APIs Syniverse is a channel, not a source — it joined GSMA Open Gateway in April 2025 as a channel partner and announced an integration with Aduna in June
   2025, but no CAMARA-defined API is documented or callable on its developer portal today.'
@@ -543,14 +568,14 @@ modified: '2026-07-25'
 name: Syniverse
 nav: Providers
 network: true
-overview: 'Syniverse publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including 10DLC ATT API, 10DLC LongCodes API, 10DLC Number Pools API, and 45 more. Tagged areas include Telecommunications, United States, CPaaS, Messaging, and SMS.
+overview: 'Syniverse publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including 10DLC ATT API, 10DLC LongCodes API, 10DLC Number Pools API, and 45 more. Tagged areas include Telecommunications, United States, CPaaS, Messaging, and SMS.
 
 
   The Syniverse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Syniverse''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, support, engineering blog, and 38 more developer resources.'
-random_paper: 16
+  Syniverse''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, support, engineering blog, and 41 more developer resources.'
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Syniverse Rate Limits
@@ -575,22 +600,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.0
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 20.4
+      score: 24.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.92
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 49.9
-    developer_ergonomics: 63.7
-    discoverability: 72.3
-    operational_transparency: 42.1
+    contract_quality: 50.0
+    developer_ergonomics: 62.2
+    discoverability: 73.2
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -598,7 +640,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -614,13 +662,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/syniverse/syniverse-2026-08-17T082233.png
 security:
 - kind: authentication

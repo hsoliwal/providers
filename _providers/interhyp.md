@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.interhyp.de/submission/v2
@@ -110,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/interhyp/capabilities/interhyp-capability-edges.yml
-  title: ''
+  title: Interhyp Business Capability Map
   type: CapabilityMap
   url: capabilities/interhyp-capability-edges.yml
 - group: other
@@ -224,6 +234,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/interhyp/terms/interhyp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/interhyp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/interhyp/privacy/interhyp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/interhyp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/interhyp/eligibility/interhyp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/interhyp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/interhyp/ai-preferences/interhyp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/interhyp-ai-preferences.yml
 created: '2026-07-17'
 description: Interhyp AG is Germany's leading platform for residential mortgage financing (Baufinanzierung), connecting homebuyers and partners with the best financing options by comparing offers from more than 500 loan partners. Through its Developer Studio (developer.ehyphome.de) Interhyp publishes a partner-facing REST API surface — most notably the Submission API — that lets brokers, referrers and platforms integrate mortgage submission workflows, financing applications, documents, logbooks and pre-submission checks directly into their own applications. The API is designed "API First" and "Mobile First", secured with OAuth 2.0 JWT bearer tokens plus an Api-Key header, uses cursor-based pagination, RFC 7807 problem+json error responses and traceId request tracing. Interhyp is part of the ING Group and operates the broker brand Prohyp.
 image: https://developer.ehyphome.de/favicon.ico
@@ -232,14 +262,14 @@ modified: '2026-07-19'
 name: Interhyp
 nav: Providers
 network: true
-overview: 'Interhyp publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commands API, Documents API, Financing Application API, and 5 more. Tagged areas include Company, Fintech, Mortgage, Lending, and Baufinanzierung.
+overview: 'Interhyp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Commands API, Documents API, Financing Application API, and 5 more. Tagged areas include Company, Fintech, Mortgage, Lending, and Baufinanzierung.
 
 
   The Interhyp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Interhyp''s developer surface includes documentation, getting-started guide, changelog, signup flow, support, authentication, sandbox, and 18 more developer resources.'
-random_paper: 19
+  Interhyp''s developer surface includes documentation, getting-started guide, changelog, signup flow, support, authentication, sandbox, and 22 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -255,22 +285,39 @@ rules:
   slug: interhyp-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 20.4
+      score: 15.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.27
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 52.3
-    developer_ergonomics: 56.5
+    contract_quality: 58.9
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +326,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 43.3
+  previous_composite: 45.2
   provenance:
     conformance: derived
     contracts:
@@ -294,9 +341,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -310,7 +357,7 @@ security:
 - kind: domain-security
   name: Interhyp Domain Security
   slug: interhyp-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Manage a mortgage submission

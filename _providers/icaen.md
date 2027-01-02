@@ -18,28 +18,38 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 2.3
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 5
+artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/icaen/hosts/icaen-hosts.yml
@@ -97,22 +107,28 @@ overview: 'ICAEN (Catalonia) is profiled on the [APIs.io](https://apis.io/) netw
 
   ICAEN (Catalonia)''s developer surface includes pricing, documentation, getting-started guide, and 5 more developer resources.'
 plans:
-- name: Icaen Plans Pricing
+- name: ICAEN (Catalonia) Plans Pricing
   plan_count: 0
   slug: icaen-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 0
-  name: Icaen Rate Limits
+  name: ICAEN (Catalonia) Rate Limits
   slug: icaen-rate-limits
-scopes:
-- name: Icaen Scopes
-  scope_count: 0
-  slug: icaen-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 9.8
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.2
+      score: 3.8
+      weight: 0.15
+    base: 12.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.15
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -120,12 +136,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.5
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
+    developer_ergonomics: 30.2
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -133,7 +149,7 @@ score:
     countries:
     - spain
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 14.0
+  previous_composite: 10.6
   provenance:
     conformance: unknown
     mcp: derived
@@ -142,9 +158,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -153,13 +169,13 @@ score:
 screenshot: https://apis.io/screenshots/icaen/icaen-2026-11-03T133609.png
 security:
 - kind: authentication
-  name: Icaen Authentication
+  name: ICAEN (Catalonia) Authentication
   slug: icaen-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Icaen Domain Security
+  name: ICAEN (Catalonia) Domain Security
   slug: icaen-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: icaen
 tags:
 - Company

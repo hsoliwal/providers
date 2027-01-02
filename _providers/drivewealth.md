@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Drivewealth Agentic Access
+  name: DriveWealth Agentic Access
   operation_count: 102
   slug: drivewealth-agentic-access
   summary_line: 102 operations · 28 acting
@@ -299,7 +309,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/drivewealth/capabilities/drivewealth-capability-edges.yml
-  title: ''
+  title: DriveWealth Business Capability Map
   type: CapabilityMap
   url: capabilities/drivewealth-capability-edges.yml
 - group: agent
@@ -408,18 +418,18 @@ created: 2026-06-12
 description: DriveWealth is a global B2B financial technology platform providing Brokerage-as-a-Service via a REST API, enabling fintechs, banks, broker-dealers, asset managers, and consumer brands to embed investing and trading experiences into their applications. The platform supports US equities, ETFs, mutual funds, fixed income, options, and fractional share trading starting at $1. DriveWealth powers account opening, KYC/AML compliance, portfolio management, order execution, funding operations, and reporting for 100+ partners worldwide. A FIX API is also available alongside the primary REST API for institutional connectivity.
 examples:
 - key_count: 4
-  name: Drivewealth Create Account Example
+  name: DriveWealth Create Account Example
   slug: drivewealth-create-account-example
 - key_count: 4
-  name: Drivewealth Deposit Example
+  name: DriveWealth Deposit Example
   slug: drivewealth-deposit-example
 - key_count: 4
-  name: Drivewealth Place Order Example
+  name: DriveWealth Place Order Example
   slug: drivewealth-place-order-example
 finops:
 - has_sources: false
   method: generated
-  name: Drivewealth Finops
+  name: DriveWealth Finops
   primary_unit: ''
   service_category: ''
   slug: drivewealth-finops
@@ -441,11 +451,11 @@ jsonld:
   property_count: 94
   slug: drivewealth-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: DriveWealth
 nav: Providers
 network: true
-overview: 'DriveWealth publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Advisor Reports API, Asset Transfer API, and 28 more. Tagged areas include Brokerage-as-a-Service, Embedded Investing, Fractional Shares, Trading, and Fintech.
+overview: 'DriveWealth publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounts API, Advisor Reports API, Asset Transfer API, and 28 more. Tagged areas include Brokerage-as-a-Service, Embedded Investing, Fractional Shares, Trading, and Fintech.
 
 
   The DriveWealth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -453,13 +463,13 @@ overview: 'DriveWealth publishes 31 API contracts indexed on the [APIs.io](https
 
   DriveWealth''s developer surface includes authentication, documentation, engineering blog, pricing, code examples, and 18 more developer resources.'
 plans:
-- name: Drivewealth Plans Pricing
+- name: DriveWealth Plans Pricing
   plan_count: 2
   slug: drivewealth-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Drivewealth Rate Limits
+  name: DriveWealth Rate Limits
   slug: drivewealth-rate-limits
 rules:
 - authorship: generated
@@ -475,7 +485,24 @@ rules:
   slug: drivewealth-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 20.6
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.62
   coverage:
     artifact_dirs: 20
     catalog_earned: 59.8
@@ -483,15 +510,15 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.5
   facets:
-    access_clarity: 15.8
+    access_clarity: 4.3
     contract_governance: 23.5
-    contract_quality: 64.3
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 33.6
+    contract_quality: 71.2
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     contracts:
@@ -504,9 +531,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -514,11 +541,11 @@ score:
 screenshot: https://apis.io/screenshots/drivewealth/drivewealth-2026-06-20T180237.png
 security:
 - kind: authentication
-  name: Drivewealth Authentication
+  name: DriveWealth Authentication
   slug: drivewealth-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Drivewealth Domain Security
+  name: DriveWealth Domain Security
   slug: drivewealth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: drivewealth

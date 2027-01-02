@@ -20,34 +20,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Asterpay Io Agentic Access
+  name: AsterPay Agentic Access
   operation_count: 68
   slug: asterpay-io-agentic-access
   summary_line: 68 operations · 11 acting
@@ -98,8 +108,13 @@ apis:
   description: The utility API from AsterPay — 1 operation(s) for utility.
   name: AsterPay Utility API
   slug: asterpay-io-utility-api
-artifact_total: 19
+artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/asterpay-io/capabilities/asterpay-io-capability-edges.yml
+  title: AsterPay Business Capability Map
+  type: CapabilityMap
+  url: capabilities/asterpay-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asterpay-io/agentic-access/asterpay-io-agentic-access.yml
   title: ''
@@ -292,8 +307,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://asterpay.io/privacy
+- group: other
+  href: https://artifacts.apis.io/asterpay-io/privacy/asterpay-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asterpay-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asterpay-io/compliance/asterpay-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/asterpay-io-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/asterpay/deerflow-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/asterpay/openclaw-skill-asterpay
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/asterpay/asterpay-skills
 created: '2026-11-01'
 description: AsterPay, operated by AELIRA LTD in Cyprus, provides an EUR‑native facilitator for AI agent payments. It supports x402 (Coinbase) and MPP (Stripe/Tempo) protocols, converting USDC to EUR via SEPA Instant, with KYA trust scoring and MiCA alignment. Agents can pay merchants directly to their bank accounts in under 10 seconds, with transparent fees and compliance features.
+finops:
+- has_sources: true
+  method: derived
+  name: AsterPay Finops
+  primary_unit: ''
+  service_category: ''
+  slug: asterpay-io-finops
+  template: true
 image: https://asterpay.io/assets/asterpay-icon.svg
 layout: provider
 mcp_servers:
@@ -304,21 +349,21 @@ modified: '2026-11-01'
 name: AsterPay
 nav: Providers
 network: true
-overview: 'AsterPay publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Crypto API, Data API, and 6 more. Tagged areas include Payments, Fintech, Artificial Intelligence, EUR, and Settlement.
+overview: 'AsterPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AI API, Crypto API, Data API, and 6 more. Tagged areas include Payments, Fintech, Artificial Intelligence, EUR, and Settlement.
 
 
   The AsterPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AsterPay''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 34 more developer resources.'
+  AsterPay''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 40 more developer resources.'
 plans:
-- name: Asterpay Io Plans Pricing
+- name: AsterPay Plans Pricing
   plan_count: 3
   slug: asterpay-io-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Asterpay Io Rate Limits
+  name: AsterPay Rate Limits
   slug: asterpay-io-rate-limits
 rules:
 - authorship: generated
@@ -334,24 +379,47 @@ rules:
     warn: 6
   slug: asterpay-io-rules
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 19.5
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.42
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 51.5
-    developer_ergonomics: 48.1
-    discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 61.6
+    contract_quality: 58.1
+    developer_ergonomics: 58.6
+    discoverability: 85.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,31 +435,31 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/asterpay-io/asterpay-io-2026-12-08T193100.png
 security:
 - kind: authentication
-  name: Asterpay Io Authentication
+  name: AsterPay Authentication
   slug: asterpay-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Asterpay Io Domain Security
+  name: AsterPay Domain Security
   slug: asterpay-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Asterpay Io Vulnerability Disclosure
+  name: AsterPay Vulnerability Disclosure
   slug: asterpay-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Asterpay Io Trust Center
+  name: AsterPay Trust Center
   slug: asterpay-io-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: GDPR
 skill_count: 1
 skills:
 - name: agent-trust-score

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 3
@@ -207,6 +217,7 @@ apis:
   slug: autodesk-fusion-thumbnails-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Token API from Autodesk Fusion — 7 operation(s) for token.
   name: Autodesk Fusion Token API
   slug: autodesk-fusion-token-api
@@ -337,7 +348,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/autodesk-fusion/capabilities/autodesk-fusion-capability-edges.yml
-  title: ''
+  title: Autodesk Fusion Business Capability Map
   type: CapabilityMap
   url: capabilities/autodesk-fusion-capability-edges.yml
 - group: agent
@@ -443,7 +454,7 @@ modified: '2026-06-13'
 name: Autodesk Fusion
 nav: Providers
 network: true
-overview: 'Autodesk Fusion publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Account Users API, Buckets API, and 34 more. Tagged areas include CAD, CAM, CAE, Manufacturing, and Design Automation.
+overview: 'Autodesk Fusion publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Account Management API, Account Users API, Buckets API, and 34 more. Tagged areas include CAD, CAM, CAE, Manufacturing, and Design Automation.
 
 
   The Autodesk Fusion catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -479,23 +490,40 @@ scopes:
   summary_line: 14 scopes · clientCredentials/implicit/authorizationCode
 score:
   band: thin
-  composite: 36.6
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 50.0
-    developer_ergonomics: 28.6
+    contract_quality: 54.4
+    developer_ergonomics: 27.9
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 36.6
+    operational_transparency: 23.8
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     contracts:
@@ -508,9 +536,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,37 +15,48 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Truefoundry Agentic Access
+  name: TrueFoundry Agentic Access
   operation_count: 14
   slug: truefoundry-agentic-access
   summary_line: 14 operations · 10 acting
@@ -67,48 +78,108 @@ apis:
   baseurl_source: declared
   description: Speech and audio processing
   name: TrueFoundry Audio API
+  phrasing_intents:
+  - id: createSpeech
+    intent: Convert text to speech
+    question: How do I turn a text prompt into spoken audio?
+  - id: createTranscription
+    intent: Transcribe speech to text
+    question: How do I turn an audio file into text?
+  phrasing_ops: 2
   slug: truefoundry-audio-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Batch request processing
   name: TrueFoundry Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Submit a batch of async requests
+    question: How do I send a large number of requests to the AI Gateway asynchronously?
+  - id: getBatch
+    intent: Check a batch's status
+    question: Has my batch finished processing?
+  phrasing_ops: 2
   slug: truefoundry-batches-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Text embedding operations
   name: TrueFoundry Embeddings API
+  phrasing_intents:
+  - id: createEmbeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a search phrase into vector embeddings for semantic similarity?
+  phrasing_ops: 1
   slug: truefoundry-embeddings-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: File upload and management
   name: TrueFoundry Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to the AI Gateway?
+  - id: uploadFile
+    intent: Upload a file for the API
+    question: How do I upload a file so I can use it with the API?
+  - id: getFile
+    intent: Get a file's metadata
+    question: What purpose and size does a particular uploaded file have?
+  - id: deleteFile
+    intent: Delete an uploaded file
+    question: How do I remove a file I uploaded?
+  phrasing_ops: 4
   slug: truefoundry-files-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Image generation and manipulation
   name: TrueFoundry Images API
+  phrasing_intents:
+  - id: generateImages
+    intent: Generate images from text prompts
+    question: How do I generate a picture from a text prompt?
+  phrasing_ops: 1
   slug: truefoundry-images-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Available model listing
   name: TrueFoundry Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available through the gateway
+    question: Which language models can I call through the TrueFoundry AI Gateway?
+  phrasing_ops: 1
   slug: truefoundry-models-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Content moderation
   name: TrueFoundry Moderations API
+  phrasing_intents:
+  - id: createModeration
+    intent: Moderate text for policy violations
+    question: Does this text violate content policy?
+  phrasing_ops: 1
   slug: truefoundry-moderations-api
 - baseURL: https://gateway.truefoundry.ai/api/llm
   baseurl_source: declared
   description: Reranking for search relevance
   name: TrueFoundry Rerank API
+  phrasing_intents:
+  - id: rerankDocuments
+    intent: Rerank documents by relevance to a query
+    question: How do I rank a list of documents by how relevant they are to a search?
+  phrasing_ops: 1
   slug: truefoundry-rerank-api
-- baseURL: https://gateway.truefoundry.ai
+- baseURL: https://app.truefoundry.com/api/llm
   baseurl_source: declared
   description: Chat completion operations for LLM conversation
   name: TrueFoundry Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate chat completions across 1000+ models
+    question: How do I send a chat message to a model through TrueFoundry?
+  phrasing_ops: 1
   slug: truefoundry-chat-completions-api
-artifact_total: 67
+artifact_total: 68
 collections:
 - collection_type: postman
   name: TrueFoundry AI Gateway Audio API
@@ -168,6 +239,133 @@ collections:
   name: TrueFoundry AI Gateway Audio Rerank API
   slug: open-truefoundry-rerank-api
 common:
+- group: design
+  href: https://artifacts.apis.io/truefoundry/rules/truefoundry-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truefoundry-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/rules/truefoundry-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truefoundry-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/json-ld/truefoundry-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/truefoundry-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/truefoundry/vocabulary/truefoundry-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/truefoundry-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/data-model/truefoundry-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/truefoundry-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.truefoundry.com/security
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://changelogs.truefoundry.com/announcements/deprecation-of-common-tools-v0-135-0/
+- group: design
+  href: https://artifacts.apis.io/truefoundry/lifecycle/truefoundry-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/truefoundry-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/errors/truefoundry-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/truefoundry-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/conformance/truefoundry-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/truefoundry-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/overlays/truefoundry-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/truefoundry-audio-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/llms/truefoundry-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/truefoundry-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-truefoundry-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/truefoundry-truefoundry-security.txt
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/truefoundry-security.txt
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/truefoundry-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/hosts/truefoundry-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/truefoundry-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/truefoundry/integrations/truefoundry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/truefoundry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/vendors/truefoundry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/truefoundry-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/truefoundry/packages/truefoundry-packages.yml
+  title: ''
+  type: Packages
+  url: packages/truefoundry-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.truefoundry.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.truefoundry.com/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.truefoundry.com/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.truefoundry.com/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.truefoundry.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.truefoundry.com/docs/api-reference/image/edit-images
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/security/truefoundry-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/truefoundry-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/truefoundry/plans/truefoundry-plans-pricing.yml
   title: ''
@@ -185,7 +383,7 @@ common:
   url: finops/truefoundry-finops.yml
 - group: other
   href: https://artifacts.apis.io/truefoundry/capabilities/truefoundry-capability-edges.yml
-  title: ''
+  title: TrueFoundry Business Capability Map
   type: CapabilityMap
   url: capabilities/truefoundry-capability-edges.yml
 - group: operate
@@ -206,7 +404,7 @@ common:
   url: https://www.postman.com/kinlaneapi/truefoundry/overview
 - group: other
   href: https://artifacts.apis.io/truefoundry/a2a/truefoundry-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/truefoundry-a2a.yml
 - group: agent
@@ -278,30 +476,66 @@ common:
   type: Signup
   url: https://app.truefoundry.com/signup
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/truefoundry/mcp-servers
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/truefoundry/skills
 - group: operate
   title: ''
   type: Support
   url: https://www.truefoundry.com/book-demo
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-ai-gateway-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-hermes-agent
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/truefoundry/tfy-local-ai-setup
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.truefoundry.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.truefoundry.com/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://truefoundry.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://truefoundry.com/.well-known/skills/index.json
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages are served as HTML with no machine‑readable OpenAPI spec discovered.
+  evidence:
+  - status: 200
+    url: https://www.truefoundry.com/docs/api-reference/image/edit-images
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-16'
 description: TrueFoundry is a Kubernetes-native enterprise AI platform for deploying and managing agentic AI workloads. It provides an AI Gateway, MCP Gateway, model serving, fine-tuning, and a full MLOps platform that works across on-premises, VPC, hybrid, or public cloud environments.
 examples:
 - key_count: 2
-  name: Truefoundry Chat Completion Example
+  name: TrueFoundry Chat Completion Example
   slug: truefoundry-chat-completion-example
 - key_count: 2
-  name: Truefoundry Embeddings Example
+  name: TrueFoundry Embeddings Example
   slug: truefoundry-embeddings-example
 finops:
 - has_sources: true
   method: derived
-  name: Truefoundry Finops
+  name: TrueFoundry Finops
   primary_unit: user
   service_category: ''
   slug: truefoundry-finops
@@ -339,10 +573,10 @@ json_schemas:
   property_count: 4
   slug: truefoundry-modelobject
 json_structures:
-- name: Truefoundry Chat Completion Structure
+- name: TrueFoundry Chat Completion Structure
   property_count: 0
   slug: truefoundry-chat-completion-structure
-- name: Truefoundry Structure
+- name: TrueFoundry Structure
   property_count: 0
   slug: truefoundry-structure
 jsonld:
@@ -359,24 +593,24 @@ modified: '2026-05-19'
 name: TrueFoundry
 nav: Providers
 network: true
-overview: 'TrueFoundry publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Batches API, Embeddings API, and 10 more. Tagged areas include AI Platform, Enterprise AI, Kubernetes, LLM Gateway, and MLOps.
+overview: 'TrueFoundry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Audio API, Batches API, Embeddings API, and 10 more. Tagged areas include AI Platform, Enterprise AI, Kubernetes, LLM Gateway, and MLOps.
 
 
   The TrueFoundry catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TrueFoundry''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, and 21 more developer resources.'
+  TrueFoundry''s developer surface includes API reference, authentication, documentation, getting-started guide, pricing, engineering blog, changelog, and 55 more developer resources.'
 plans:
-- name: Truefoundry Plans Pricing
+- name: TrueFoundry Plans Pricing
   plan_count: 3
   slug: truefoundry-plans-pricing
-- name: Truefoundry Price Estimates
+- name: TrueFoundry Price Estimates
   plan_count: 0
   slug: truefoundry-price-estimates
 random_paper: 23
 rate_limits:
 - limit_count: 6
-  name: Truefoundry Rate Limits
+  name: TrueFoundry Rate Limits
   slug: truefoundry-rate-limits
 rules:
 - authorship: generated
@@ -404,54 +638,84 @@ rules:
   slug: truefoundry-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.98
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 42
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.1
   facets:
-    access_clarity: 71.1
-    contract_governance: 27.3
-    contract_quality: 58.8
-    developer_ergonomics: 62.4
-    discoverability: 65.0
-    operational_transparency: 26.3
-  previous_composite: 54.9
+    access_clarity: 80.9
+    contract_governance: 45.5
+    contract_quality: 64.0
+    developer_ergonomics: 56.4
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/truefoundry/truefoundry-2026-06-20T195805.png
 security:
 - kind: authentication
-  name: Truefoundry Authentication
+  name: TrueFoundry Authentication
   slug: truefoundry-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Truefoundry Domain Security
+  name: TrueFoundry Domain Security
   slug: truefoundry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: TrueFoundry Vulnerability Disclosure
+  slug: truefoundry-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
-  name: Truefoundry Trust Center
+  name: TrueFoundry Trust Center
   slug: truefoundry-trust-center
   summary_line: HIPAA, GDPR
 skill_count: 9

@@ -15,32 +15,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: MCP JSON-RPC server for 1ClickReport, enabling Claude to query marketing data.
@@ -49,7 +60,7 @@ apis:
 - description: '1ClickReport API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: 1ClickReport API
   slug: 1clickreport-com-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/1clickreport-com/rules/1clickreport-com-rules.yml
@@ -148,6 +159,35 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/1clickreport
+- group: commercial
+  href: https://artifacts.apis.io/1clickreport-com/terms/1clickreport-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1clickreport-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1clickreport-com/privacy/1clickreport-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1clickreport-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1clickreport-com/eligibility/1clickreport-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1clickreport-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/1clickreport-com/ai-preferences/1clickreport-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/1clickreport-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/1clickreport-com/data-license/1clickreport-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/1clickreport-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/1clickreport/skills
 coverage:
   checked: '2026-10-31'
   detail: MCP JSON-RPC endpoint requires a valid session ID, returning 400 Bad Request without authentication.
@@ -183,15 +223,15 @@ overview: '1ClickReport is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The 1ClickReport catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  1ClickReport''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, pricing, and 15 more developer resources.'
+  1ClickReport''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: 1Clickreport Com Plans Pricing
+- name: 1ClickReport Plans Pricing
   plan_count: 0
   slug: 1clickreport-com-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 0
-  name: 1Clickreport Com Rate Limits
+  name: 1ClickReport Rate Limits
   slug: 1clickreport-com-rate-limits
 rules:
 - authorship: generated
@@ -206,30 +246,42 @@ rules:
     info: 1
     warn: 1
   slug: 1clickreport-com-rules
-scopes:
-- name: 1Clickreport Com Scopes
-  scope_count: 0
-  slug: 1clickreport-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    base: 34.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.84
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.1
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 16.4
-    developer_ergonomics: 31.0
-    discoverability: 56.7
-    operational_transparency: 2.6
-  previous_composite: 32.1
+    contract_quality: 18.4
+    developer_ergonomics: 50.5
+    discoverability: 66.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.7
   provenance:
     conformance: first-party
     contracts:
@@ -243,23 +295,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/1clickreport-com/1clickreport-com-2026-12-08T090421.png
 security:
 - kind: authentication
-  name: 1Clickreport Com Authentication
+  name: 1ClickReport Authentication
   slug: 1clickreport-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 1Clickreport Com Domain Security
+  name: 1ClickReport Domain Security
   slug: 1clickreport-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: 1clickreport-com
 tags:
 - Artificial Intelligence

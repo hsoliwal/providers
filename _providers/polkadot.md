@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 146
+- acting_count: 145
   human_in_the_loop: 0
   name: Polkadot Agentic Access
   operation_count: 496
   slug: polkadot-agentic-access
-  summary_line: 496 operations · 146 acting
+  summary_line: 496 operations · 145 acting
 api_count: 3
 apis:
 - baseURL: https://polkadot.api.subscan.io
@@ -59,6 +69,7 @@ apis:
   slug: polkadot-accounts-api
 - baseURL: https://polkadot.api.subscan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Asset Hub Migration information
   name: Polkadot Ahm API
   slug: polkadot-ahm-api
@@ -84,6 +95,7 @@ apis:
   slug: polkadot-block-api
 - baseURL: https://polkadot.api.subscan.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Block queries and extrinsic data
   name: Polkadot Blocks API
   slug: polkadot-blocks-api
@@ -189,6 +201,7 @@ apis:
   slug: polkadot-multisig-api
 - baseURL: https://polkadot.api.subscan.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Connected node information
   name: Polkadot Node API
   slug: polkadot-node-api
@@ -199,6 +212,7 @@ apis:
   slug: polkadot-nominationpools-api
 - baseURL: https://polkadot.api.subscan.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Runtime pallet metadata, storage, constants, events, errors
   name: Polkadot Pallets API
   slug: polkadot-pallets-api
@@ -506,6 +520,11 @@ collections:
   name: Polkadot REST Account Xcm API
   slug: open-polkadot-xcm-api
 common:
+- group: other
+  href: https://artifacts.apis.io/polkadot/capabilities/polkadot-capability-edges.yml
+  title: Polkadot Business Capability Map
+  type: CapabilityMap
+  url: capabilities/polkadot-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/polkadot/plans/subscan.yml
   title: ''
@@ -530,7 +549,7 @@ common:
   type: Releases
   url: https://github.com/paritytech/substrate-api-sidecar/releases
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/paritytech/substrate-api-sidecar/blob/master/LICENSE
 - group: agent
@@ -592,13 +611,13 @@ modified: '2026-06-13'
 name: Polkadot
 nav: Providers
 network: true
-overview: 'Polkadot publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Ahm API, and 54 more. Tagged areas include Blockchain, Polkadot, Parachain, Substrate, and Cryptocurrency.
+overview: 'Polkadot publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Account API, Accounts API, Ahm API, and 54 more. Tagged areas include Blockchain, Polkadot, Parachain, Substrate, and Cryptocurrency.
 
 
   The Polkadot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Polkadot''s developer surface includes engineering blog, GitHub presence, and 13 more developer resources.'
+  Polkadot''s developer surface includes engineering blog, GitHub presence, and 14 more developer resources.'
 plans:
 - name: Subscan
   plan_count: 3
@@ -624,25 +643,47 @@ rules:
 score:
   band: thin
   composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: base
+      contribution: -0.37
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.4
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 36.1
-    developer_ergonomics: 14.3
+    contract_quality: 40.5
+    developer_ergonomics: 16.3
     discoverability: 71.4
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 26.4
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -655,9 +696,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -667,7 +708,7 @@ security:
 - kind: domain-security
   name: Polkadot Domain Security
   slug: polkadot-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: polkadot
 tags:
 - Blockchain

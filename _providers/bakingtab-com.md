@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Baking conversion API offering ingredient amount, temperature conversion, ingredient search, recipe scaling, and unit listing.
@@ -47,7 +57,7 @@ apis:
 - description: 'BakingTab API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: BakingTab API
   slug: bakingtab-com-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: operate
   href: https://artifacts.apis.io/bakingtab-com/rate-limits/bakingtab-com-rate-limits.yml
@@ -136,10 +146,10 @@ overview: 'BakingTab is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   BakingTab''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Bakingtab Com Rate Limits
+  name: BakingTab Rate Limits
   slug: bakingtab-com-rate-limits
 rules:
 - authorship: generated
@@ -154,30 +164,42 @@ rules:
     info: 1
     warn: 1
   slug: bakingtab-com-rules
-scopes:
-- name: Bakingtab Com Scopes
-  scope_count: 0
-  slug: bakingtab-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.5
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 15.1
+      score: 10.2
+      weight: 0.15
+    base: 18.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.62
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 11.9
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 19.5
+    contract_quality: 19.7
+    developer_ergonomics: 11.6
+    discoverability: 60.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.7
   provenance:
     conformance: derived
     contracts:
@@ -191,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +223,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Bakingtab Com Authentication
+  name: BakingTab Authentication
   slug: bakingtab-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bakingtab Com Domain Security
+  name: BakingTab Domain Security
   slug: bakingtab-com-domain-security
   summary_line: TLSv1.3
 slug: bakingtab-com

@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API reference for Metal Build Token API as described in the Quick Start Guide.
@@ -50,6 +60,11 @@ apis:
   slug: metal-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/metal/capabilities/metal-capability-edges.yml
+  title: Metal Business Capability Map
+  type: CapabilityMap
+  url: capabilities/metal-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/metal/well-known/metal-calendly-security.txt
   title: ''
@@ -138,6 +153,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://metal.build/terms
+- group: commercial
+  href: https://artifacts.apis.io/metal/terms/metal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metal/eligibility/metal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metal/ai-preferences/metal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metal/data-license/metal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metal-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: Docs site renders via JavaScript and provides no machine‑readable OpenAPI spec.
@@ -184,8 +219,8 @@ overview: 'Metal is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Metal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Metal''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
-random_paper: 3
+  Metal''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -200,28 +235,39 @@ rules:
     warn: 1
   slug: metal-rules
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 15.1
+      score: 21.7
+      weight: 0.15
+    base: 29.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 25.6
-    developer_ergonomics: 28.6
-    discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 28.8
+    contract_quality: 28.9
+    developer_ergonomics: 32.6
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 30.4
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -231,13 +277,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/metal/metal-2026-11-03T135520.png
 security:
 - kind: authentication

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides local‑first agent intelligence layer with AI integration, data privacy, and operational resilience.
@@ -48,6 +58,11 @@ apis:
   slug: contextlattice-io-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/contextlattice-io/capabilities/contextlattice-io-capability-edges.yml
+  title: Context Lattice Business Capability Map
+  type: CapabilityMap
+  url: capabilities/contextlattice-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/contextlattice-io/plans/contextlattice-io-plans-pricing.yml
   title: ''
@@ -148,12 +163,12 @@ overview: 'Context Lattice is listed with 2 APIs on the [APIs.io](https://apis.i
   The Context Lattice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Context Lattice''s developer surface includes documentation, changelog, getting-started guide, and 11 more developer resources.'
+  Context Lattice''s developer surface includes documentation, changelog, getting-started guide, and 12 more developer resources.'
 plans:
-- name: Contextlattice Io Plans Pricing
+- name: Context Lattice Plans Pricing
   plan_count: 5
   slug: contextlattice-io-plans-pricing
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -169,21 +184,40 @@ rules:
   slug: contextlattice-io-rules
 score:
   band: emerging
-  composite: 25.3
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.47
+      facet: regulatory
+      mean: 15.1
+      score: 5.3
+      weight: 0.15
+    base: 25.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.34
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 15.8
+    contract_quality: 22.4
+    developer_ergonomics: 20.9
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.2
   provenance:
     conformance: derived
     contracts:
@@ -197,16 +231,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Contextlattice Io Domain Security
+  name: Context Lattice Domain Security
   slug: contextlattice-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: contextlattice-io

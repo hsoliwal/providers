@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Automate on-demand deliveries with GoGet — create, update, and cancel jobs, estimate fees, check coverage and availability, track GoGetters live, and receive job-status webhooks. Authenticated with an
@@ -142,6 +152,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/goget-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/goget/privacy/goget-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goget-privacy-policy.yml
 created: '2026-07-17'
 description: GoGet is a Malaysian on-demand workforce and delivery technology company whose network of verified workers, called GoGetters, powers same-day delivery, dispatch, and blended-workforce staffing for more than 10,000 businesses across Klang Valley, Penang, Negeri Sembilan and Johor Bahru. Beyond its consumer and business apps, GoGet exposes the GoGet Delivery API so merchants can automate on-demand deliveries end to end — create and manage jobs, estimate delivery fees, verify coverage and availability, track GoGetters live, and receive job lifecycle events via webhooks. Integration is free and typically completed in one to two weeks. GoGet is backed by 500 Global.
 image: https://web.goget.my/assets/images/og/logo_1200_630.png
@@ -156,26 +171,37 @@ overview: 'GoGet is listed with 1 API on the [APIs.io](https://apis.io/) network
   The GoGet catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  GoGet''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 6
+  GoGet''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 15 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 36.5
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 15.1
+      score: 14.1
+      weight: 0.15
+    base: 35.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.59
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,7 +209,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 36.5
+  previous_composite: 35.5
   provenance:
     mcp: derived
   regulatory:
@@ -191,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +228,11 @@ score:
 screenshot: https://apis.io/screenshots/goget/goget-2026-07-25T220015.png
 security:
 - kind: authentication
-  name: Goget Authentication
+  name: GoGet Authentication
   slug: goget-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Goget Domain Security
+  name: GoGet Domain Security
   slug: goget-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: goget

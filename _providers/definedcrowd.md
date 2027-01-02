@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Definedcrowd Agentic Access
+  name: Defined.ai (DefinedCrowd) Agentic Access
   operation_count: 29
   slug: definedcrowd-agentic-access
   summary_line: 29 operations · 14 acting
@@ -210,6 +220,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/definedcrowd/terms/definedcrowd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/definedcrowd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/definedcrowd/privacy/definedcrowd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/definedcrowd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/definedcrowd/compliance/definedcrowd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/definedcrowd-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/definedcrowd/eligibility/definedcrowd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/definedcrowd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/definedcrowd/ai-preferences/definedcrowd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/definedcrowd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/definedcrowd/data-license/definedcrowd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/definedcrowd-data-license.yml
 created: '2026-07-17'
 description: Defined.ai (formerly DefinedCrowd) is an AI training data platform and marketplace founded in 2015 by Daniela Braga, headquartered in Seattle with offices in Lisbon, Porto, and Tokyo. It provides ready-to-use datasets across speech, text, image, video, and multimodal, plus custom data collection, annotation, machine translation, conversational AI, LLM fine-tuning, and data and model evaluation services sourced from a global community of 1.6M+ vetted contributors across 150+ markets and 500+ languages, dialects, and locales. The Defined.ai Public API (v2.0) lets enterprise customers manage projects programmatically — create Mean Opinion Score and Pronunciation Validation projects, upload input units, configure supported languages, track project status and errors, manage jobs, retrieve deliverables, and subscribe to notifications. Data provenance and compliance are backed by ISO 27001, ISO 27701, ISO 42001, GDPR, and HIPAA.
 image: https://defined.ai/favicon.ico
@@ -218,14 +258,14 @@ modified: '2026-07-18'
 name: Defined.ai (DefinedCrowd)
 nav: Providers
 network: true
-overview: 'Defined.ai (DefinedCrowd) publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deliverables API, Input Units API, Jobs API, and 5 more. Tagged areas include Company, AI Training Data, Data Marketplace, Machine Learning, and Data Annotation.
+overview: 'Defined.ai (DefinedCrowd) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Deliverables API, Input Units API, Jobs API, and 5 more. Tagged areas include Company, AI Training Data, Data Marketplace, Machine Learning, and Data Annotation.
 
 
   The Defined.ai (DefinedCrowd) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Defined.ai (DefinedCrowd)''s developer surface includes authentication, documentation, engineering blog, support, signup flow, and 16 more developer resources.'
-random_paper: 14
+  Defined.ai (DefinedCrowd)''s developer surface includes authentication, documentation, engineering blog, support, signup flow, and 22 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -241,20 +281,37 @@ rules:
   slug: definedcrowd-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 15.1
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 48.9
-    developer_ergonomics: 47.0
+    contract_quality: 55.6
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -264,7 +321,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.5
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -286,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -296,11 +353,11 @@ score:
 screenshot: https://apis.io/screenshots/definedcrowd/definedcrowd-2026-07-25T211622.png
 security:
 - kind: authentication
-  name: Definedcrowd Authentication
+  name: Defined.ai (DefinedCrowd) Authentication
   slug: definedcrowd-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Definedcrowd Domain Security
+  name: Defined.ai (DefinedCrowd) Domain Security
   slug: definedcrowd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

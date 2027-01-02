@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 6.6
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 14
 common:
@@ -110,6 +120,34 @@ common:
   title: ''
   type: DomainSecurity
   url: security/expected-parrot-domain-security.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/ep-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/edsl
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/urteil
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/predict
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/ep-ra
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/expectedparrot/roboree
 created: '2026-07-17'
 description: Expected Parrot is a research-technology company building tools for AI-powered social science. Its open-source Python library EDSL (Expected Parrot Domain-Specific Language) lets researchers design, conduct, and analyze surveys and experiments in which large language models power simulated AI agents that answer questions, alongside or in place of human respondents. The Expected Parrot platform adds remote inference across many model providers (Anthropic, OpenAI, Google, Mistral, and more) via a single Expected Parrot API key, plus cloud storage, sharing, and collaboration for surveys, agents, scenarios, and results. It is used for market research, data labeling, digital twins, synthetic-user UX studies, and reproducible computational social science.
 image: https://github.com/expectedparrot.png
@@ -121,15 +159,26 @@ network: true
 overview: 'Expected Parrot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, LLM, Surveys, and Research.
 
 
-  Expected Parrot''s developer surface includes documentation, getting-started guide, pricing, authentication, changelog, and 10 more developer resources.'
+  Expected Parrot''s developer surface includes documentation, getting-started guide, pricing, authentication, changelog, and 17 more developer resources.'
 plans:
 - name: Expected Parrot Plans Pricing
   plan_count: 8
   slug: expected-parrot-plans-pricing
-random_paper: 23
+random_paper: 39
 score:
   band: emerging
-  composite: 24.5
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 15.1
+      score: 7.2
+      weight: 0.15
+    base: 24.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.37
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -137,15 +186,15 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 24.5
+    operational_transparency: 19.0
+  previous_composite: 23.1
   provenance:
     skills: first-party
   regulatory:
@@ -153,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

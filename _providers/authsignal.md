@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 18
+- acting_count: 17
   human_in_the_loop: 2
   name: Authsignal Agentic Access
   operation_count: 26
   slug: authsignal-agentic-access
-  summary_line: 26 operations · 18 acting · 2 human-in-the-loop
+  summary_line: 26 operations · 17 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: 'Server-to-server REST API used to track user actions, evaluate the rules engine, mint short-lived URLs for the pre-built authentication UI, issue client tokens, validate challenge results, and manage '
@@ -170,7 +180,7 @@ common:
   url: finops/authsignal-finops.yml
 - group: other
   href: https://artifacts.apis.io/authsignal/capabilities/authsignal-capability-edges.yml
-  title: ''
+  title: Authsignal Business Capability Map
   type: CapabilityMap
   url: capabilities/authsignal-capability-edges.yml
 - group: operate
@@ -182,7 +192,7 @@ common:
   type: Releases
   url: https://github.com/authsignal/authsignal-node/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/authsignal/authsignal-node/blob/main/LICENSE
 - group: agent
@@ -248,7 +258,7 @@ modified: '2026-05-23'
 name: Authsignal
 nav: Providers
 network: true
-overview: 'Authsignal publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Authenticators API, Challenges API, and 19 more. Tagged areas include Authentication, Passkeys, MFA, Step-Up, and Passwordless.
+overview: 'Authsignal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Actions API, Authenticators API, Challenges API, and 19 more. Tagged areas include Authentication, Passkeys, MFA, Step-Up, and Passwordless.
 
 
   The Authsignal catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -259,7 +269,7 @@ plans:
 - name: Authsignal Plans Pricing
   plan_count: 1
   slug: authsignal-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Authsignal Rate Limits
@@ -279,26 +289,48 @@ rules:
   slug: authsignal-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.72
+      facet: regulatory
+      mean: 17.9
+      score: 6.4
+      weight: 0.15
+    - against: base
+      contribution: -0.82
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.92
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 46.9
-    developer_ergonomics: 23.8
+    contract_quality: 53.1
+    developer_ergonomics: 23.3
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 29.6
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -311,9 +343,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

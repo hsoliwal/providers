@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://data.tankutility.com/api
@@ -130,7 +140,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tank-utility/arazzo/tank-utility-read-tank-level.yml
-  title: ''
+  title: Read propane tank level
   type: Arazzo
   url: arazzo/tank-utility-read-tank-level.yml
 - group: operate
@@ -157,6 +167,26 @@ common:
   title: ''
   type: Website
   url: https://tankutility.com
+- group: commercial
+  href: https://artifacts.apis.io/tank-utility/terms/tank-utility-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tank-utility-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tank-utility/eligibility/tank-utility-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tank-utility-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tank-utility/ai-preferences/tank-utility-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tank-utility-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tank-utility/data-license/tank-utility-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tank-utility-data-license.yml
 created: '2026-07-17'
 description: Tank Utility makes LTE-connected propane tank monitors, mobile apps, and a read-only API that surface their data. Its sensors report tank fuel level, temperature, and battery state so homeowners get low-fuel alerts and fuel marketers can route deliveries by real consumption instead of guesswork — Tank Utility says this drops the same gallons in up to 40% fewer deliveries. The Tank Utility API lets an account exchange credentials (HTTP Basic) for a short-lived token, list the monitors on the account, and read each device's latest reading. Tank Utility is owned by Anova.
 image: https://tankutility.com/wp-content/uploads/2025/06/logo_merge.png
@@ -165,14 +195,14 @@ modified: '2026-07-21'
 name: Tank Utility
 nav: Providers
 network: true
-overview: 'Tank Utility publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API and Devices API. Tagged areas include Propane, Tank Monitoring, IoT, Fuel Delivery, and Telemetry.
+overview: 'Tank Utility publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Devices API. Tagged areas include Propane, Tank Monitoring, IoT, Fuel Delivery, and Telemetry.
 
 
   The Tank Utility catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tank Utility''s developer surface includes authentication, CLI, support, engineering blog, and 16 more developer resources.'
-random_paper: 15
+  Tank Utility''s developer surface includes authentication, CLI, support, engineering blog, and 20 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -187,24 +217,35 @@ rules:
     warn: 1
   slug: tank-utility-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 13.2
+      score: 15.8
+      weight: 0.15
+    base: 26.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 14.2
-    developer_ergonomics: 28.0
+    contract_quality: 15.5
+    developer_ergonomics: 29.7
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 24.6
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -219,9 +260,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

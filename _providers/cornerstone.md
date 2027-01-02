@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Synchronize employee records and organizational unit (OU) structures between external systems and Cornerstone. Supports create, read, update, and deactivate operations for users and organizational hie
@@ -108,6 +118,10 @@ common:
   title: ''
   type: Website
   url: https://www.cornerstoneondemand.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cornerstoneondemand.com/platform/extend-integrations/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -135,12 +149,17 @@ common:
   title: ''
   type: FinOps
   url: finops/cornerstone-finops.yml
+- group: other
+  href: https://artifacts.apis.io/cornerstone/privacy/cornerstone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cornerstone-privacy-policy.yml
 created: '2026-06-13'
 description: Cornerstone OnDemand is an enterprise talent management platform offering REST APIs for learning management, performance reviews, succession planning, recruiting, and workforce analytics. The APIs are RESTful, support OAuth 2.0 Client Credentials authentication, and return JSON (with some XML support). Developers can integrate with modules including Core HR, Learning, Performance, Recruiting, Reporting, Bulk data import, Connectors, and Webhooks through the Cornerstone Developer Portal at csod.dev.
 finops:
 - has_sources: false
   method: generated
-  name: Cornerstone Finops
+  name: Cornerstone OnDemand Finops
   primary_unit: ''
   service_category: ''
   slug: cornerstone-finops
@@ -162,43 +181,55 @@ overview: 'Cornerstone OnDemand is listed with 7 APIs on the [APIs.io](https://a
   The Cornerstone OnDemand catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Cornerstone OnDemand''s developer surface includes engineering blog, developer portal, documentation, authentication, status page, and 12 more developer resources.'
+  Cornerstone OnDemand''s developer surface includes engineering blog, developer portal, documentation, authentication, status page, and 14 more developer resources.'
 plans:
-- name: Cornerstone Plans Pricing
+- name: Cornerstone OnDemand Plans Pricing
   plan_count: 5
   slug: cornerstone-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Cornerstone Rate Limits
+  name: Cornerstone OnDemand Rate Limits
   slug: cornerstone-rate-limits
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 18.4
+      score: 25.4
+      weight: 0.15
+    base: 24.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.28
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 10.7
-    developer_ergonomics: 33.3
+    contract_quality: 12.7
+    developer_ergonomics: 32.6
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 24.9
+    operational_transparency: 14.3
+  previous_composite: 25.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -207,7 +238,7 @@ score:
 screenshot: https://apis.io/screenshots/cornerstone/cornerstone-2026-06-20T175031.png
 security:
 - kind: domain-security
-  name: Cornerstone Domain Security
+  name: Cornerstone OnDemand Domain Security
   slug: cornerstone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cornerstone

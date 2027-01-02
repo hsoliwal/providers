@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Vgs Agentic Access
+  name: Very Good Security Agentic Access
   operation_count: 15
   slug: vgs-agentic-access
   summary_line: 15 operations · 7 acting
@@ -150,7 +160,7 @@ description: Very Good Security (VGS) is a data security and tokenization platfo
 finops:
 - has_sources: true
   method: generated
-  name: Vgs Finops
+  name: Very Good Security Finops
   primary_unit: ''
   service_category: Security and Identity
   slug: vgs-finops
@@ -161,7 +171,7 @@ modified: '2026-10-06'
 name: Very Good Security
 nav: Providers
 network: true
-overview: 'Very Good Security publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aliases API, Organizations API, Routes API, and 1 more. Tagged areas include Security, Tokenization, Privacy, PCI Compliance, and Vault.
+overview: 'Very Good Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Aliases API, Organizations API, Routes API, and 1 more. Tagged areas include Security, Tokenization, Privacy, PCI Compliance, and Vault.
 
 
   The Very Good Security catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -169,13 +179,13 @@ overview: 'Very Good Security publishes 4 API contracts indexed on the [APIs.io]
 
   Very Good Security''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Vgs Plans Pricing
+- name: Very Good Security Plans Pricing
   plan_count: 3
   slug: vgs-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Vgs Rate Limits
+  name: Very Good Security Rate Limits
   slug: vgs-rate-limits
 rules:
 - authorship: generated
@@ -192,7 +202,24 @@ rules:
   slug: vgs-rules
 score:
   band: thin
-  composite: 30.8
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 19.5
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.38
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -200,14 +227,14 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 51.9
-    developer_ergonomics: 32.1
+    contract_quality: 58.1
+    developer_ergonomics: 31.4
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 30.8
   provenance:
     agentic_access: derived
@@ -221,9 +248,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -231,15 +258,15 @@ score:
 screenshot: https://apis.io/screenshots/vgs/vgs-2026-06-20T201107.png
 security:
 - kind: authentication
-  name: Vgs Authentication
+  name: Very Good Security Authentication
   slug: vgs-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Vgs Domain Security
+  name: Very Good Security Domain Security
   slug: vgs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Vgs Trust Center
+  name: Very Good Security Trust Center
   slug: vgs-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: vgs

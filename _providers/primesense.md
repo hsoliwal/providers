@@ -16,26 +16,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -44,7 +54,7 @@ common:
   type: IssueTracker
   url: https://github.com/PrimeSense/Sensor/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/PrimeSense/Sensor/blob/master/LICENSE
 - group: build
@@ -55,6 +65,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/PrimeSense/Sensor
+- group: commercial
+  href: https://artifacts.apis.io/primesense/terms/primesense-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/primesense-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/primesense/data-license/primesense-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/primesense-data-license.yml
 created: '2026-07-17'
 description: PrimeSense was an Israeli fabless semiconductor and 3D-sensing company, best known for co-developing the depth-sensing technology behind Microsoft's Kinect and for sponsoring the open-source OpenNI (Open Natural Interaction) framework and its NiTE middleware for skeleton tracking and gesture recognition. The company shipped the PrimeSensor reference design and PS1080 system-on-chip for structured-light depth cameras. Apple acquired PrimeSense in November 2013 for roughly $360M; the OpenNI project and openni.org were subsequently wound down (openni.org now redirects to apple.com) and the company's developer program, website, and API/docs hosts are no longer online. Only legacy Apache-2.0 source repositories (the OpenNI sensor driver and NiTE controls) remain public on GitHub. There is no live web/REST API surface for PrimeSense.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/primesense.png
@@ -69,7 +89,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,14 +121,15 @@ score:
     applies: true
     score: 0.0
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for B2B data enrichment (emails, phones, profile/company enrichment, verification, search, SIRET/SIREN). Bearer API-key auth; requires Standard plan or above.
@@ -166,6 +176,15 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/DerrickAppOrg
+- group: other
+  href: https://artifacts.apis.io/derrick/privacy/derrick-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/derrick-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/derrickapporg/derrick-outbound-plugin
 created: '2026-09-09'
 description: B2B data-enrichment engine providing professional emails, phone numbers, LinkedIn/company enrichment, tech-stack detection, email verification, lead/company search, and French SIRET/SIREN data. Delivered via a Google Sheets add-on, a REST API, and an MCP server for AI agents.
 image: https://derrick-app.com/og/index.png
@@ -178,10 +197,10 @@ modified: '2026-09-09'
 name: Derrick
 nav: Providers
 network: true
-overview: 'Derrick is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Data Enrichment, Email Finder, Phone Finder, company-firmographics, and Lead Generation.
+overview: 'Derrick is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Data Enrichment, Email Finder, Phone Finder, Company Firmographics, and Lead Generation.
 
 
-  Derrick''s developer surface includes authentication, changelog, pricing, engineering blog, signup flow, and 19 more developer resources.'
+  Derrick''s developer surface includes authentication, changelog, pricing, engineering blog, signup flow, and 21 more developer resources.'
 plans:
 - name: Derrick Plans Pricing
   plan_count: 6
@@ -193,9 +212,20 @@ rate_limits:
   slug: derrick-rate-limits
 score:
   band: thin
-  composite: 35.8
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 15.1
+      score: 26.1
+      weight: 0.15
+    base: 33.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -203,25 +233,29 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
-    discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 35.8
+    developer_ergonomics: 25.0
+    discoverability: 85.0
+    operational_transparency: 52.4
+  previous_composite: 34.8
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -254,15 +288,15 @@ tags:
 - Data Enrichment
 - Email Finder
 - Phone Finder
-- company-firmographics
+- Company Firmographics
 - Lead Generation
 - Sales Intelligence
 - CRM Enrichment
 - Tech Stack Detection
 - Email Verification
-- siret-siren-france
+- Siret Siren France
 - MCP Server
-- Llms.txt
+- llms.txt
 - Google Sheets
 - GTM-Tools
 website: https://derrick-app.com

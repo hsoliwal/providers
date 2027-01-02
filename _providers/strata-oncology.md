@@ -17,30 +17,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.6
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Strata Oncology website at strataoncology.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -48,6 +58,11 @@ apis:
   slug: strataoncology-com-website-wordpress-rest
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/strata-oncology/capabilities/strata-oncology-capability-edges.yml
+  title: Strata Oncology Business Capability Map
+  type: CapabilityMap
+  url: capabilities/strata-oncology-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/strata-oncology/mcp/strata-oncology-mcp.yml
   title: ''
@@ -71,7 +86,7 @@ common:
   type: Contact
   url: https://strataoncology.com/contact-us/
 - group: company
-  title: ''
+  title: News & Publications
   type: Blog
   url: https://strataoncology.com/news-and-publications/
 - group: company
@@ -79,11 +94,11 @@ common:
   type: BlogRSS
   url: https://strataoncology.com/feed/
 - group: start
-  title: ''
+  title: Create a Strata Request Portal account
   type: SignUp
   url: https://strataoncology.com/create-account/
 - group: start
-  title: ''
+  title: Strata Request Portal
   type: Login
   url: https://portal.strataoncology.com/
 - group: commercial
@@ -95,7 +110,7 @@ common:
   type: PrivacyPolicy
   url: https://strataoncology.com/privacy-policy/
 - group: auth
-  title: ''
+  title: HIPAA Notice of Privacy Practices
   type: Compliance
   url: https://strataoncology.com/privacy-practices/
 - group: other
@@ -103,7 +118,7 @@ common:
   type: NoSurprisesAct
   url: https://strataoncology.com/no-surprises-act/
 - group: commercial
-  title: ''
+  title: Patient Billing and Financial Assistance
   type: Billing
   url: https://strataoncology.com/resources/patient-billing/
 - group: build
@@ -119,7 +134,7 @@ common:
   type: Twitter
   url: https://twitter.com/StrataOncology
 - group: other
-  title: ''
+  title: Forge Global
   type: SecondaryMarket
   url: https://forgeglobal.com/strata-oncology_stock/
 - group: design
@@ -167,6 +182,31 @@ common:
   title: ''
   type: DataModel
   url: data-model/strata-oncology-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/strata-oncology/terms/strata-oncology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/strata-oncology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/strata-oncology/privacy/strata-oncology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/strata-oncology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/strata-oncology/eligibility/strata-oncology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/strata-oncology-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/strata-oncology/ai-preferences/strata-oncology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/strata-oncology-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/strata-oncology/data-license/strata-oncology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/strata-oncology-data-license.yml
 created: '2026-08-02'
 description: Strata Oncology is a precision oncology company founded in 2015 by Dan Rhodes and Scott Tomlins and headquartered in Ann Arbor, Michigan. It develops and runs predictive biomarker tests out of its own high-throughput CLIA laboratory, including StrataNGS tumor genomic profiling, the Immunotherapy Response Score for anti-PD-1/PD-L1 monotherapy benefit, PD-L1 IHC testing, and Antibody-Drug Conjugate Treatment Response Scores. Testing is delivered to health systems through the Strata Precision Oncology Network, with ordering and results handled through the login-gated Strata Request Portal and the Strata Assistant app distributed in the Epic App Orchard. Strata Oncology publishes no public developer program or API documentation; the only anonymous machine-readable surface API Evangelist could verify is the WordPress REST content API behind strataoncology.com.
 image: https://strataoncology.com/wp-content/uploads/2022/09/Strata-Oncology-Logo_Symbol-Dark-Theme.svg
@@ -178,32 +218,43 @@ network: true
 overview: 'Strata Oncology is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Precision Medicine, Oncology, and Genomics.
 
 
-  Strata Oncology''s developer surface includes engineering blog, signup flow, and 25 more developer resources.'
+  Strata Oncology''s developer surface includes engineering blog, signup flow, and 31 more developer resources.'
 random_paper: 14
 score:
   band: emerging
-  composite: 19.6
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 12.1
+      score: 15.2
+      weight: 0.15
+    base: 20.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -0.6
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 8.9
+    contract_quality: 2.0
+    developer_ergonomics: 13.4
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.6
+  previous_composite: 21.6
   provenance:
     conformance: derived
     contracts:
@@ -222,9 +273,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

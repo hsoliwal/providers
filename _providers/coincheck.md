@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://coincheck.com/api
@@ -46,6 +56,7 @@ apis:
   slug: coincheck-private-api
 - baseURL: https://coincheck.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Unauthenticated market data
   name: Coincheck Public API
   slug: coincheck-public-api
@@ -135,7 +146,7 @@ overview: 'Coincheck is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Coincheck''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -151,21 +162,38 @@ rules:
   slug: coincheck-rules
 score:
   band: emerging
-  composite: 15.0
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.52
+      facet: regulatory
+      mean: 20.6
+      score: 10.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 20.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.84
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.3
   facets:
-    access_clarity: 11.8
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 11.6
-    developer_ergonomics: 11.9
-    discoverability: 67.0
+    contract_quality: 14.2
+    developer_ergonomics: 16.3
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -174,7 +202,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 18.7
+  previous_composite: 17.5
   provenance:
     conformance: derived
     contracts:
@@ -188,9 +216,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 12.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -200,7 +228,7 @@ security:
 - kind: domain-security
   name: Coincheck Domain Security
   slug: coincheck-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 slug: coincheck
 tags:
 - Company

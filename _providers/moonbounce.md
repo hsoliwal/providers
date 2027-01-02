@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -52,21 +62,53 @@ apis:
   baseurl_source: declared
   description: The Batch Processing API from Moonbounce — 2 operation(s) for batch processing.
   name: Moonbounce Batch Processing API
+  phrasing_intents:
+  - id: GatewayService_GetBatchJobs
+    intent: List batch jobs
+    question: Which batch jobs have I created?
+  - id: GatewayService_CreateBatchJob
+    intent: Create a batch job
+    question: How do I process many content items in one batch?
+  - id: GatewayService_CancelBatchJob
+    intent: Cancel a batch job
+    question: Can I stop a batch job that is still processing?
+  phrasing_ops: 3
   slug: moonbounce-batch-processing-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Create Jobs API from Moonbounce — 2 operation(s) for create jobs.
   name: Moonbounce Create Jobs API
+  phrasing_intents:
+  - id: GatewayService_CreateJob
+    intent: Submit a job for content evaluation
+    question: How do I send a piece of content to be evaluated against a policy?
+  - id: GatewayService_Evaluate
+    intent: Stream real-time results for content evaluation
+    question: Can I see content evaluation results as they come back, not after the job finishes?
+  phrasing_ops: 2
   slug: moonbounce-create-jobs-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Get Jobs API from Moonbounce — 2 operation(s) for get jobs.
   name: Moonbounce Get Jobs API
+  phrasing_intents:
+  - id: GatewayService_ListJobs
+    intent: List policy evaluation jobs
+    question: Which policy evaluation jobs were created in a given time range?
+  - id: GatewayService_GetJob
+    intent: Get a policy evaluation job
+    question: What did the evaluation results say for a completed job?
+  phrasing_ops: 2
   slug: moonbounce-get-jobs-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Labels API from Moonbounce — 1 operation(s) for labels.
   name: Moonbounce Labels API
+  phrasing_intents:
+  - id: LabelsService_EvaluateLabels
+    intent: Evaluate content against published labels
+    question: How do I check whether a piece of content passes my published label versions?
+  phrasing_ops: 1
   slug: moonbounce-labels-api
 artifact_total: 18
 asyncapis:
@@ -229,6 +271,31 @@ common:
   title: ''
   type: Website
   url: https://moonbounce.io
+- group: commercial
+  href: https://artifacts.apis.io/moonbounce/terms/moonbounce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moonbounce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moonbounce/privacy/moonbounce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moonbounce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moonbounce/eligibility/moonbounce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moonbounce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moonbounce/ai-preferences/moonbounce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moonbounce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moonbounce/data-license/moonbounce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moonbounce-data-license.yml
 created: '2026-07-17'
 description: Moonbounce (formerly Clavata) is a realtime AI control and content-moderation platform. Its policy-first engine uses a concise, structured policy syntax to evaluate text and image content in real time and enforce an organization's safety policies at scale. The Clavata Public API v1 exposes content-evaluation jobs, bulk batch processing (CSV via presigned URL), real-time streaming evaluation, completion webhooks, and label evaluation, backed by Python, JavaScript/TypeScript, and Go SDKs and bearer-token API keys. Founded by ex-Meta Integrity and ex-Apple AI-infrastructure leaders and backed by Amplify Partners.
 finops:
@@ -245,18 +312,18 @@ modified: '2026-07-20'
 name: Moonbounce
 nav: Providers
 network: true
-overview: 'Moonbounce publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch Processing API, Create Jobs API, Get Jobs API, and 1 more. Tagged areas include Company, Artificial Intelligence, Content Moderation, Trust and Safety, and AI Governance.
+overview: 'Moonbounce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Batch Processing API, Create Jobs API, Get Jobs API, and 1 more. Tagged areas include Company, Artificial Intelligence, Content Moderation, Trust and Safety, and AI Governance.
 
 
   The Moonbounce catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Moonbounce''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  Moonbounce''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Moonbounce Plans Pricing
   plan_count: 3
   slug: moonbounce-plans-pricing
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -272,9 +339,26 @@ rules:
   slug: moonbounce-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -282,18 +366,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 55.8
-    developer_ergonomics: 60.1
+    contract_quality: 58.8
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 52.0
+    operational_transparency: 26.2
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -304,9 +388,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

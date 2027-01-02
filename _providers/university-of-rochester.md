@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: SAML 2.0 / Shibboleth identity provider metadata for the University of Rochester, published machine-readably at its own entityID. The EntityDescriptor carries an IDPSSODescriptor supporting SAML 1.1 a
@@ -56,7 +66,7 @@ apis:
 artifact_total: 9
 common:
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/rochester-rcl/irplus/blob/master/LICENSE
 - group: company
@@ -163,7 +173,7 @@ description: 'The University of Rochester is a private research university in Ro
 finops:
 - has_sources: true
   method: generated
-  name: University Of Rochester Finops
+  name: University of Rochester Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-rochester-finops
@@ -174,7 +184,7 @@ modified: '2026-08-30'
 name: University of Rochester
 nav: Providers
 network: true
-overview: 'University of Rochester publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Oai Pmh API, and 3 more. Tagged areas include University, Higher Education, Education, United States, and New York.
+overview: 'University of Rochester publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Oai Pmh API, and 3 more. Tagged areas include University, Higher Education, Education, United States, and New York.
 
 
   The University of Rochester catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -182,13 +192,13 @@ overview: 'University of Rochester publishes 4 API contracts indexed on the [API
 
   University of Rochester''s developer surface includes GitHub presence, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: University Of Rochester Plans Pricing
+- name: University of Rochester Plans Pricing
   plan_count: 2
   slug: university-of-rochester-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: University Of Rochester Rate Limits
+  name: University of Rochester Rate Limits
   slug: university-of-rochester-rate-limits
 rules:
 - authorship: generated
@@ -205,7 +215,23 @@ rules:
   slug: university-of-rochester-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.61
+      facet: regulatory
+      mean: 18.4
+      score: 14.3
+      weight: 0.15
+    - against: base
+      contribution: -2.3
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 23.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.11
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -213,14 +239,14 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 14.3
-    developer_ergonomics: 26.2
+    contract_quality: 16.7
+    developer_ergonomics: 25.6
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -228,7 +254,10 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.7
+  open_source:
+    applies: true
+    score: 0.0
+  previous_composite: 19.9
   provenance:
     conformance: first-party
     contracts:
@@ -241,9 +270,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -252,7 +281,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-rochester/university-of-rochester-2026-06-20T200223.png
 security:
 - kind: domain-security
-  name: University Of Rochester Domain Security
+  name: University of Rochester Domain Security
   slug: university-of-rochester-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: university-of-rochester

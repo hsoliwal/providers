@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.qualified.com
@@ -200,7 +210,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/qualified-com/capabilities/qualified-com-capability-edges.yml
-  title: ''
+  title: Qualified Business Capability Map
   type: CapabilityMap
   url: capabilities/qualified-com-capability-edges.yml
 - group: auth
@@ -354,12 +364,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/qualified-com/terms/qualified-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qualified-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qualified-com/privacy/qualified-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qualified-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qualified-com/compliance/qualified-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qualified-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qualified-com/eligibility/qualified-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qualified-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qualified-com/ai-preferences/qualified-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qualified-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qualified-com/data-license/qualified-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qualified-com-data-license.yml
 created: '2026-08-26'
 description: Qualified is a San Francisco based B2B agentic marketing platform built around Piper, an AI SDR agent that engages website visitors in real time with chat, voice, video, email, meeting booking and personalized offers, and works natively alongside Salesforce, HubSpot, Marketo, Eloqua, Outreach, Salesloft, 6sense, Demandbase and Slack. The company publishes the Qualified Enterprise API, a versioned REST contract at api.qualified.com that exposes the underlying records behind the platform — leads, website sessions, conversations, messages, meetings and outbound emails — plus write endpoints for leads and companies, a bulk job endpoint and a GDPR deletion request endpoint, so customers can pipe engagement data into Snowflake, Databricks, BigQuery, Adobe AEP or Eloqua and write enriched records back. The API is bearer-token authenticated with named OAuth-style scopes, cursor paginated, documented for incremental (delta) sync, and is available on the Enterprise and Ultimate plan tiers.
 finops:
 - has_sources: true
   method: derived
-  name: Qualified Com Finops
+  name: Qualified Finops
   primary_unit: ''
   service_category: ''
   slug: qualified-com-finops
@@ -370,21 +410,21 @@ modified: '2026-08-26'
 name: Qualified
 nav: Providers
 network: true
-overview: 'Qualified publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bot Conversations API, Bulk API, Cancel Meeting API, and 9 more. Tagged areas include Company, Conversational Marketing, Sales, Marketing, and Artificial Intelligence.
+overview: 'Qualified publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Bot Conversations API, Bulk API, Cancel Meeting API, and 9 more. Tagged areas include Company, Conversational Marketing, Sales, Marketing, and Artificial Intelligence.
 
 
   The Qualified catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qualified''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Qualified''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
-- name: Qualified Com Plans Pricing
+- name: Qualified Plans Pricing
   plan_count: 3
   slug: qualified-com-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 4
-  name: Qualified Com Rate Limits
+  name: Qualified Rate Limits
   slug: qualified-com-rate-limits
 rules:
 - authorship: generated
@@ -400,15 +440,32 @@ rules:
     warn: 3
   slug: qualified-com-rules
 scopes:
-- name: Qualified Com Scopes
+- name: Qualified Scopes
   scope_count: 11
   slug: qualified-com-scopes
   summary_line: 11 scopes
 score:
   band: exemplar
-  composite: 68.5
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.99
+      facet: regulatory
+      mean: 15.1
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 60.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.42
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -416,13 +473,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 49.3
-    developer_ergonomics: 47.0
+    contract_quality: 55.5
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 81.6
-  previous_composite: 68.5
+    operational_transparency: 73.8
+  previous_composite: 67.4
   provenance:
     conformance: first-party
     contracts:
@@ -443,9 +500,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -453,19 +510,19 @@ score:
 screenshot: https://apis.io/screenshots/qualified-com/qualified-com-2026-09-02T152601.png
 security:
 - kind: authentication
-  name: Qualified Com Authentication
+  name: Qualified Authentication
   slug: qualified-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Qualified Com Domain Security
+  name: Qualified Domain Security
   slug: qualified-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Qualified Com Vulnerability Disclosure
+  name: Qualified Vulnerability Disclosure
   slug: qualified-com-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Qualified Com Trust Center
+  name: Qualified Trust Center
   slug: qualified-com-trust-center
   summary_line: SOC 2 Type II, EU-US Privacy Shield
 skill_count: 2

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -58,6 +68,7 @@ apis:
   slug: packagist-metadata-api
 - baseURL: https://repo.packagist.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Discover and manage Composer packages.
   name: Packagist Packages API
   slug: packagist-packages-api
@@ -73,6 +84,7 @@ apis:
   slug: packagist-security-api
 - baseURL: https://repo.packagist.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Download and registry statistics.
   name: Packagist Statistics API
   slug: packagist-statistics-api
@@ -103,7 +115,7 @@ common:
   url: https://www.postman.com/kinlaneapi/packagist/overview
 - group: other
   href: https://artifacts.apis.io/packagist/capabilities/packagist-capability-edges.yml
-  title: ''
+  title: Packagist Business Capability Map
   type: CapabilityMap
   url: capabilities/packagist-capability-edges.yml
 - group: company
@@ -134,7 +146,7 @@ common:
   type: Documentation
   url: https://packagist.org/apidoc
 - group: docs
-  title: ''
+  title: Composer Documentation
   type: Documentation
   url: https://getcomposer.org/doc/
 - group: company
@@ -150,67 +162,67 @@ common:
   type: GitHubOrganization
   url: https://github.com/composer
 - group: build
-  title: ''
+  title: composer/packagist (source)
   type: GitHubRepository
   url: https://github.com/composer/packagist
 - group: build
-  title: ''
+  title: composer/composer (CLI / resolver)
   type: GitHubRepository
   url: https://github.com/composer/composer
 - group: build
-  title: ''
+  title: composer/satis (static repo generator)
   type: GitHubRepository
   url: https://github.com/composer/satis
 - group: build
-  title: ''
+  title: composer/semver
   type: GitHubRepository
   url: https://github.com/composer/semver
 - group: build
-  title: ''
+  title: composer/spdx-licenses
   type: GitHubRepository
   url: https://github.com/composer/spdx-licenses
 - group: build
-  title: ''
+  title: composer/class-map-generator
   type: GitHubRepository
   url: https://github.com/composer/class-map-generator
 - group: build
-  title: ''
+  title: composer/ca-bundle
   type: GitHubRepository
   url: https://github.com/composer/ca-bundle
 - group: build
-  title: ''
+  title: composer/api-surface-check
   type: GitHubRepository
   url: https://github.com/composer/api-surface-check
 - group: build
-  title: ''
+  title: composer/docker
   type: GitHubRepository
   url: https://github.com/composer/docker
 - group: build
-  title: ''
+  title: Composer (PHP Dependency Manager)
   type: Tools
   url: https://getcomposer.org/
 - group: build
-  title: ''
+  title: Satis (static Composer repo generator)
   type: Tools
   url: https://github.com/composer/satis
 - group: docs
-  title: ''
+  title: Composer Basic Usage
   type: Documentation
   url: https://getcomposer.org/doc/01-basic-usage.md
 - group: docs
-  title: ''
+  title: composer.json Schema
   type: Documentation
   url: https://getcomposer.org/doc/04-schema.md
 - group: docs
-  title: ''
+  title: Composer Version Constraints
   type: Documentation
   url: https://getcomposer.org/doc/articles/versions.md
 - group: docs
-  title: ''
+  title: Updating Packages
   type: Documentation
   url: https://packagist.org/about#how-to-update-packages
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://packagist.org/apidoc#authentication
 - group: start
@@ -222,7 +234,7 @@ common:
   type: Login
   url: https://packagist.org/login/
 - group: auth
-  title: ''
+  title: User Profile (API Tokens)
   type: APIKeys
   url: https://packagist.org/profile/
 - group: auth
@@ -230,15 +242,15 @@ common:
   type: SecurityAdvisories
   url: https://packagist.org/apidoc#list-security-advisories
 - group: auth
-  title: ''
+  title: FriendsOfPHP/security-advisories
   type: SecurityAdvisories
   url: https://github.com/FriendsOfPHP/security-advisories
 - group: other
-  title: ''
+  title: Packagist Mirrors
   type: Mirror
   url: https://packagist.org/mirrors
 - group: start
-  title: ''
+  title: Private Packagist (commercial sibling)
   type: Sandbox
   url: https://packagist.com
 - group: commercial
@@ -250,7 +262,7 @@ common:
   type: TermsOfService
   url: https://packagist.com/terms-of-service
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/composer/packagist/blob/main/LICENSE
 - group: company
@@ -275,6 +287,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/packagist-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/packagist/data-license/packagist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/packagist-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Packagist is the default package repository for Composer, the PHP dependency manager. It indexes over 454,000 open-source PHP packages — versions, dependencies, maintainers, download statistics, security advisories — and exposes them through a free public HTTP API plus a high-throughput static Composer v2 metadata mirror at repo.packagist.org. Packagist is MIT-licensed open source (composer/packagist on GitHub) and is operated by the Composer team, with funding from Private Packagist (the commercial hosted/self-hosted sibling product at packagist.com) and infrastructure sponsorships from Bunny.net and Aikido. Together with the Composer CLI, the SemVer library, the SPDX licenses helper, and the Satis static repository generator, Packagist anchors PHP's modern software supply chain.
 examples:
@@ -322,18 +339,18 @@ modified: '2026-09-16'
 name: Packagist
 nav: Providers
 network: true
-overview: 'Packagist publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Packages API, Search API, and 2 more. Tagged areas include Composer, PHP, Package Registry, Dependency Management, and Open Source.
+overview: 'Packagist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Metadata API, Packages API, Search API, and 2 more. Tagged areas include Composer, PHP, Package Registry, Dependency Management, and Open Source.
 
 
   The Packagist catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Packagist''s developer surface includes authentication, developer portal, documentation, tooling, signup flow, sandbox, engineering blog, and 36 more developer resources.'
+  Packagist''s developer surface includes authentication, developer portal, documentation, tooling, signup flow, sandbox, engineering blog, and 37 more developer resources.'
 plans:
 - name: Packagist Plans Pricing
   plan_count: 3
   slug: packagist-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Packagist Rate Limits
@@ -363,24 +380,41 @@ rules:
     warn: 3
   slug: packagist-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 15.1
+      score: 13.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.71
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 14.5
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 61.2
-    developer_ergonomics: 46.4
+    contract_quality: 66.6
+    developer_ergonomics: 45.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.9
+    operational_transparency: 9.5
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -393,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

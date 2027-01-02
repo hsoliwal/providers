@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +101,37 @@ common:
   title: ''
   type: Website
   url: https://www.centreforsight.com
+- group: commercial
+  href: https://artifacts.apis.io/centre-for-sight/terms/centre-for-sight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centre-for-sight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centre-for-sight/privacy/centre-for-sight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centre-for-sight-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/centre-for-sight/data-license/centre-for-sight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centre-for-sight-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://centreforsight.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://centreforsight.com/.well-known/skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.centreforsight.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.centreforsight.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -112,29 +153,40 @@ network: true
 overview: 'Centre for Sight is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Ophthalmology, Eye Care, Medical, and United Kingdom.
 
 
-  Centre for Sight''s developer surface includes pricing, engineering blog, and 9 more developer resources.'
+  Centre for Sight''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Centre For Sight Plans Pricing
+- name: Centre for Sight Plans Pricing
   plan_count: 17
   slug: centre-for-sight-plans-pricing
-random_paper: 17
+random_paper: 1
 score:
   band: emerging
-  composite: 15.7
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 12.1
+      score: 11.3
+      weight: 0.15
+    base: 19.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.12
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 58.9
+    developer_ergonomics: 8.6
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -144,7 +196,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.5
+  previous_composite: 19.1
   provenance:
     mcp: derived
   regulatory:
@@ -152,9 +204,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -163,7 +215,7 @@ score:
 screenshot: https://apis.io/screenshots/centre-for-sight/centre-for-sight-2026-11-03T123654.png
 security:
 - kind: domain-security
-  name: Centre For Sight Domain Security
+  name: Centre for Sight Domain Security
   slug: centre-for-sight-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: centre-for-sight

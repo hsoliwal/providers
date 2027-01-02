@@ -18,37 +18,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 50
+- acting_count: 49
   human_in_the_loop: 0
   name: Devtron Agentic Access
   operation_count: 110
   slug: devtron-agentic-access
-  summary_line: 110 operations · 50 acting
+  summary_line: 110 operations · 49 acting
 api_count: 1
 apis:
 - baseURL: https://devtron.example.com/orchestrator
@@ -293,7 +303,7 @@ common:
   url: https://devtron.ai/blog/rss/
 - group: other
   href: https://artifacts.apis.io/devtron/capabilities/devtron-capability-edges.yml
-  title: ''
+  title: Devtron Business Capability Map
   type: CapabilityMap
   url: capabilities/devtron-capability-edges.yml
 - group: other
@@ -395,6 +405,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/devtron-notifications-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/devtron/terms/devtron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/devtron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/devtron/privacy/devtron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/devtron-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/devtron/eligibility/devtron-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/devtron-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/devtron/ai-preferences/devtron-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/devtron-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/devtron/data-license/devtron-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/devtron-data-license.yml
 created: '2026-07-17'
 description: Devtron is an open-source, AI-native Kubernetes management and software delivery platform that unifies application, infrastructure, and cost management for engineering, DevOps, and SRE teams. It provides Kubernetes-native CI/CD, GitOps (ArgoCD/FluxCD), multi-cluster operations, security and compliance governance, observability, and FinOps in a single interface, with 100+ tool integrations and an agentic SRE assistant. Devtron exposes a programmable orchestrator REST API (OpenAPI 3.0, 110 operations) covering application, job, Helm chart, deployment, bulk-action, RBAC, SSO, cluster/environment and notification management, authenticated with RBAC-scoped API tokens. Backed by Insight Partners. Enriched by the API Evangelist pipeline from Devtron's public developer surface.
 finops:
@@ -411,13 +446,13 @@ modified: '2026-10-06'
 name: Devtron
 nav: Providers
 network: true
-overview: 'Devtron publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authentication API, Bulk Other API, and 25 more. Tagged areas include Company, DevOps, Kubernetes, CI/CD, and GitOps.
+overview: 'Devtron publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Applications API, Authentication API, Bulk Other API, and 25 more. Tagged areas include Company, DevOps, Kubernetes, CI/CD, and GitOps.
 
 
   The Devtron catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Devtron''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 18 more developer resources.'
+  Devtron''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 23 more developer resources.'
 plans:
 - name: Devtron Plans Pricing
   plan_count: 8
@@ -425,7 +460,7 @@ plans:
 - name: Devtron Price Estimates
   plan_count: 0
   slug: devtron-price-estimates
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -441,23 +476,40 @@ rules:
   slug: devtron-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.38
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 46.1
-    developer_ergonomics: 53.0
+    contract_quality: 46.7
+    developer_ergonomics: 51.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 50.0
+    operational_transparency: 26.2
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -473,9 +525,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

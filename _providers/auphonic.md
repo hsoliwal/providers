@@ -18,70 +18,162 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
-  human_in_the_loop: 17
+  human_in_the_loop: 1
   name: Auphonic Agentic Access
   operation_count: 60
   slug: auphonic-agentic-access
-  summary_line: 60 operations · 45 acting · 17 human-in-the-loop
+  summary_line: 60 operations · 45 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://auphonic.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Query available formats, algorithms and service types. See the [Info API documentation](https://auphonic.com/help/api/query.html) for details.
   name: Auphonic Info API
+  phrasing_intents:
+  - id: getAllInfo
+    intent: Get all API information
+    question: What output file formats, service types and algorithms does the API support?
+  - id: getInfo
+    intent: Get info about a specific API subject
+    question: What algorithms does the API offer?
+  phrasing_ops: 2
   slug: auphonic-info-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: 'Create and manage production presets (templates). Presets can be **Singletrack** or **Multitrack** — each mode has different algorithm parameters. **Use the dropdown selector in the schemas to switch '
   name: Auphonic Presets API
+  phrasing_intents:
+  - id: listPresets
+    intent: List my production presets
+    question: Which audio production presets do I have saved?
+  - id: createPreset
+    intent: Create a production preset
+    question: How do I save a production template for my audio files?
+  - id: getPreset
+    intent: Get a preset's details
+    question: What settings does one of my presets use?
+  - id: updatePreset
+    intent: Update a preset
+    question: Can I change the settings of a preset I already made?
+  - id: deletePreset
+    intent: Delete a preset
+    question: How do I remove a preset I no longer use?
+  - id: uploadPresetImage
+    intent: Upload a preset cover image
+    question: Can I add a cover image to a preset?
+  - id: setPresetOutputFiles
+    intent: Set a preset's output files
+    question: Which files should a preset produce when it runs?
+  - id: deletePresetOutputFiles
+    intent: Clear a preset's output files
+    question: Can I reset a preset's output files to none?
+  phrasing_ops: 20
   slug: auphonic-presets-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: 'Create, manage and process audio productions. Productions can be **Singletrack** or **Multitrack** — each mode has different algorithm parameters. When viewing the request/response schemas, **use the '
   name: Auphonic Productions API
+  phrasing_intents:
+  - id: listProductions
+    intent: List my audio productions
+    question: Which audio productions have I created?
+  - id: createProduction
+    intent: Create an audio production
+    question: How do I create a new audio production?
+  - id: getProduction
+    intent: Get an audio production's details
+    question: What are the full details of one production?
+  - id: updateProduction
+    intent: Update an audio production
+    question: Can I change the algorithms or output files of an existing production?
+  - id: deleteProduction
+    intent: Delete an audio production
+    question: Can I delete an audio production I no longer need?
+  - id: uploadProductionFile
+    intent: Upload audio or cover image to a production
+    question: How do I upload my audio file to a production?
+  - id: startProduction
+    intent: Start processing an audio production
+    question: How do I kick off audio post production on a production?
+  - id: stopProduction
+    intent: Stop processing an audio production
+    question: Can I stop a production that is still processing?
+  phrasing_ops: 33
   slug: auphonic-productions-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: Manage external service integrations. See the [External Services documentation](https://auphonic.com/help/api/query.html#external-services) for details.
   name: Auphonic Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List external services
+    question: Which external services like Dropbox or FTP are connected to my account?
+  - id: listServiceFiles
+    intent: List files on an external service
+    question: What audio and video files are on an external service?
+  - id: connectService
+    intent: Connect an external webhook service
+    question: How do I register an external webhook service to publish production data?
+  phrasing_ops: 3
   slug: auphonic-services-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: Simplified **singletrack** production creation in a single multipart/form-data request. Only singletrack productions can be created with the Simple API. See the [Simple API documentation](https://auph
   name: Auphonic Simple API
+  phrasing_intents:
+  - id: createSimpleProduction
+    intent: Create a singletrack production in one request
+    question: How do I upload an audio file and start processing it in one Simple API request?
+  phrasing_ops: 1
   slug: auphonic-simple-api-api
 - baseURL: https://auphonic.com
   baseurl_source: spec
   description: User account information. See the [User API documentation](https://auphonic.com/help/api/query.html#user-account-info) for details.
   name: Auphonic User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my user account info
+    question: What account details are stored for my Auphonic user?
+  phrasing_ops: 1
   slug: auphonic-user-api
-artifact_total: 24
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Auphonic Webhooks
@@ -89,7 +181,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/auphonic/capabilities/auphonic-capability-edges.yml
-  title: ''
+  title: Auphonic Business Capability Map
   type: CapabilityMap
   url: capabilities/auphonic-capability-edges.yml
 - group: commercial
@@ -258,6 +350,12 @@ finops:
   slug: auphonic-finops
   template: true
 json_schemas:
+- name: AlgorithmInfo
+  property_count: 6
+  slug: auphonic-algorithm-info
+- name: ApiResponseEnvelope
+  property_count: 5
+  slug: auphonic-api-response-envelope
 - name: MultiInputFileRequest
   property_count: 9
   slug: auphonic-multi-input-file-request
@@ -267,9 +365,15 @@ json_schemas:
 - name: OutputFileRequest
   property_count: 9
   slug: auphonic-output-file-request
+- name: OutputFormatInfo
+  property_count: 6
+  slug: auphonic-output-format-info
 - name: ServiceAccount
   property_count: 20
   slug: auphonic-service-account
+- name: ServiceTypeInfo
+  property_count: 2
+  slug: auphonic-service-type-info
 - name: SpeechRecognitionRequest
   property_count: 7
   slug: auphonic-speech-recognition-request
@@ -286,7 +390,7 @@ modified: '2026-10-13'
 name: Auphonic
 nav: Providers
 network: true
-overview: 'Auphonic publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Info API, Presets API, Productions API, and 3 more. Tagged areas include Audio, Podcasts, Artificial Intelligence, Automation, and Media.
+overview: 'Auphonic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Info API, Presets API, Productions API, and 3 more. Tagged areas include Audio, Podcasts, Artificial Intelligence, Automation, and Media.
 
 
   The Auphonic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -321,29 +425,46 @@ scopes:
   slug: auphonic-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.37
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.5
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 65.6
-    developer_ergonomics: 50.6
-    discoverability: 61.6
-    operational_transparency: 18.4
+    contract_quality: 66.9
+    developer_ergonomics: 73.8
+    discoverability: 62.5
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - austria
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.6
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -363,10 +484,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +99,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://askrentai.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/askrentai-com/terms/askrentai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askrentai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askrentai-com/privacy/askrentai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askrentai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askrentai-com/eligibility/askrentai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askrentai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/askrentai-com/ai-preferences/askrentai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/askrentai-com-ai-preferences.yml
 coverage:
   checked: '2026-11-02'
   detail: OpenAPI spec endpoints returned 401, indicating no public machine‑readable contract.
@@ -108,27 +138,44 @@ network: true
 overview: 'AskRentAI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Real Estate, Property Management, and RentManager.
 
 
-  AskRentAI''s developer surface includes documentation, getting-started guide, signup flow, and 8 more developer resources.'
+  AskRentAI''s developer surface includes documentation, getting-started guide, signup flow, and 12 more developer resources.'
 random_paper: 6
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.3
+      facet: regulatory
+      mean: 15.1
+      score: 13.1
+      weight: 0.15
+    base: 17.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.5
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.1
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 48.2
+    developer_ergonomics: 20.9
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.4
   provenance:
     mcp: unknown
   regulatory:
@@ -136,17 +183,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/askrentai-com/askrentai-com-2026-12-08T193007.png
 security:
 - kind: domain-security
-  name: Askrentai Com Domain Security
+  name: AskRentAI Domain Security
   slug: askrentai-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: askrentai-com

@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Confident Lims Agentic Access
+  name: Confident LIMS Agentic Access
   operation_count: 45
   slug: confident-lims-agentic-access
   summary_line: 45 operations · 17 acting
@@ -55,51 +65,188 @@ apis:
   baseurl_source: declared
   description: Client organization information
   name: Confident LIMS Client Info API
+  phrasing_intents:
+  - id: getClient
+    intent: Get my client organization information
+    question: Which organization am I authenticated as?
+  phrasing_ops: 1
   slug: confident-lims-client-info-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Client relationship management
   name: Confident LIMS Clients API
+  phrasing_intents:
+  - id: getClients
+    intent: List clients
+    question: Which client organizations are linked to my lab?
+  - id: createClient
+    intent: Create a client organization
+    question: How do I add a new client organization to my lab?
+  - id: getClientDetails
+    intent: Get a client organization's details
+    question: What contact details are on file for a client?
+  - id: inviteUserToClient
+    intent: Invite a user to a client organization
+    question: How do I add a new user to a client organization?
+  phrasing_ops: 4
   slug: confident-lims-clients-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Lab organization information
   name: Confident LIMS Lab Info API
+  phrasing_intents:
+  - id: getLab
+    intent: Get my lab's information
+    question: What name and contact details are on file for my lab?
+  phrasing_ops: 1
   slug: confident-lims-lab-info-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: View associated labs
   name: Confident LIMS Labs API
+  phrasing_intents:
+  - id: getLabs
+    intent: List labs
+    question: Which labs are associated with my client account?
+  - id: getLabDetails
+    intent: Get a lab's details
+    question: What are the details of a specific lab?
+  phrasing_ops: 2
   slug: confident-lims-labs-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Order lifecycle state transitions
   name: Confident LIMS Order Status API
+  phrasing_intents:
+  - id: verifyOrder
+    intent: Start work on an order
+    question: How do I move an order from Placed to In Progress?
+  - id: completeOrder
+    intent: Mark an order as completed
+    question: How do I close out an order once testing is done?
+  - id: unverifyOrder
+    intent: Put an order back to Placed
+    question: How do I undo verification on an order?
+  - id: reviseOrder
+    intent: Reopen a completed order
+    question: How do I reopen an order after it was completed?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: How do I cancel an order that is still in progress?
+  - id: uncancelOrder
+    intent: Restore a canceled order
+    question: How do I undo a canceled order?
+  phrasing_ops: 6
   slug: confident-lims-order-status-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: View orders and order details
   name: Confident LIMS Orders API
+  phrasing_intents:
+  - id: getOrders
+    intent: List the client's orders
+    question: Which orders has my client placed?
+  - id: getOrderDetails
+    intent: Get a client order's details
+    question: What samples are included in a client order?
+  - id: getV0LabsOrders
+    intent: List orders for a lab
+    question: Which orders are pending or in progress at my lab?
+  - id: createOrder
+    intent: Place a new order
+    question: How do I place a new order with samples for a client?
+  - id: getV0LabsOrderByOrderId
+    intent: Get a lab order's details
+    question: What is the status of a lab order?
+  - id: editOrder
+    intent: Edit a lab order
+    question: Can I change the notes on a lab order?
+  - id: uploadOrderDocument
+    intent: Upload a document for an order
+    question: How do I attach a file to an order?
+  phrasing_ops: 7
   slug: confident-lims-orders-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Reference data for sample metadata
   name: Confident LIMS Reference Data API
+  phrasing_intents:
+  - id: getClientSampleTypes
+    intent: List sample types for a client
+    question: What sample types can a client submit?
+  - id: getClientSampleCategories
+    intent: List sample categories for a client
+    question: What sample categories does a client have?
+  - id: getClientSampleProductionMethods
+    intent: List sample production methods for a client
+    question: What extraction methods can a client submit?
+  - id: getClientSampleClassifications
+    intent: List sample classifications for a client
+    question: What classifications like Indica or Sativa can a client use?
+  - id: getCompounds
+    intent: List compounds and synonyms
+    question: What compound names and synonyms can I use in test results?
+  - id: getTestTypes
+    intent: List test types for clients
+    question: What test types are available to clients?
+  - id: getSampleTypes
+    intent: List sample types with categories
+    question: Which sample types are available and what categories do they belong to?
+  - id: getSampleCategories
+    intent: List sample categories
+    question: What sample categories exist in the system?
+  phrasing_ops: 14
   slug: confident-lims-reference-data-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Upload sample images and documents
   name: Confident LIMS Sample Files API
+  phrasing_intents:
+  - id: uploadSampleImage
+    intent: Upload an image for a sample
+    question: How do I upload a photo of a sample, like a chromatogram or micro plate?
+  - id: uploadSampleCOA
+    intent: Upload a Certificate of Analysis PDF
+    question: How do I submit the official Certificate of Analysis for a sample?
+  - id: uploadSampleCOAAddition
+    intent: Upload an additional CoA-related file
+    question: Can I upload extra documents that support a Certificate of Analysis?
+  phrasing_ops: 3
   slug: confident-lims-sample-files-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: View samples and test results
   name: Confident LIMS Samples API
+  phrasing_intents:
+  - id: getSamples
+    intent: List my client samples
+    question: Which samples does my client have in the lab?
+  - id: getSampleDetails
+    intent: Get a client sample's details
+    question: What test results are on a specific client sample?
+  - id: getV0LabsSamples
+    intent: List lab samples
+    question: Which samples are in my lab's inventory?
+  - id: getV0LabsSampleBySampleId
+    intent: Get a lab sample's details
+    question: What are the details of a specific lab sample?
+  - id: editSample
+    intent: Edit a lab sample's properties
+    question: Can I rename a lab sample or change its strain?
+  - id: adjustWeightOnHand
+    intent: Adjust a lab sample's weight on hand
+    question: How do I record that a lab sample was destroyed or used?
+  phrasing_ops: 6
   slug: confident-lims-samples-api
 - baseURL: https://api.confidentcannabis.com
   baseurl_source: declared
   description: Submit and manage test results
   name: Confident LIMS Test Results API
+  phrasing_intents:
+  - id: submitTestResults
+    intent: Submit test results for a sample
+    question: How do I report cannabinoid and terpene results for a cannabis sample?
+  phrasing_ops: 1
   slug: confident-lims-test-results-api
 arazzos:
 - description: A testing client confirms identity, lists recently changed orders, and pulls the finalized sample details for the first order (read-only client credentials).
@@ -147,7 +294,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/confident-lims/capabilities/confident-lims-capability-edges.yml
-  title: ''
+  title: Confident LIMS Business Capability Map
   type: CapabilityMap
   url: capabilities/confident-lims-capability-edges.yml
 - group: commercial
@@ -164,6 +311,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/confident-lims-clients-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/confident-lims/terms/confident-lims-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confident-lims-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confident-lims/privacy/confident-lims-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confident-lims-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confident-lims/eligibility/confident-lims-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confident-lims-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/confident-lims/ai-preferences/confident-lims-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/confident-lims-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/confident-lims/data-license/confident-lims-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/confident-lims-data-license.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -279,12 +451,12 @@ common:
   url: security/confident-lims-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/confident-lims/arazzo/confident-lims-lab-order-to-results.yml
-  title: ''
+  title: Lab order to finalized results
   type: Arazzo
   url: arazzo/confident-lims-lab-order-to-results.yml
 - group: design
   href: https://artifacts.apis.io/confident-lims/arazzo/confident-lims-client-results-sync.yml
-  title: ''
+  title: Client results sync
   type: Arazzo
   url: arazzo/confident-lims-client-results-sync.yml
 created: '2026-07-17'
@@ -292,7 +464,7 @@ description: Confident LIMS (CC Software LLC, formerly Confident Cannabis, found
 finops:
 - has_sources: true
   method: derived
-  name: Confident Lims Finops
+  name: Confident LIMS Finops
   primary_unit: tier fee / month
   service_category: ''
   slug: confident-lims-finops
@@ -303,21 +475,21 @@ modified: '2026-07-18'
 name: Confident LIMS
 nav: Providers
 network: true
-overview: 'Confident LIMS publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, LIMS, Laboratory Information Management, Analytical Testing, and Cannabis Testing.
+overview: 'Confident LIMS publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, LIMS, Laboratory Information Management, Analytical Testing, and Cannabis Testing.
 
 
   The Confident LIMS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Confident LIMS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Confident LIMS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Confident Lims Plans Pricing
+- name: Confident LIMS Plans Pricing
   plan_count: 24
   slug: confident-lims-plans-pricing
-- name: Confident Lims Price Estimates
+- name: Confident LIMS Price Estimates
   plan_count: 0
   slug: confident-lims-price-estimates
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -333,23 +505,40 @@ rules:
   slug: confident-lims-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 15.1
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.64
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: -0.1
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.2
-    developer_ergonomics: 32.7
+    contract_quality: 63.0
+    developer_ergonomics: 32.0
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 56.4
+    operational_transparency: 11.9
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -365,9 +554,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -375,13 +564,13 @@ score:
 screenshot: https://apis.io/screenshots/confident-lims/confident-lims-2026-07-25T210248.png
 security:
 - kind: authentication
-  name: Confident Lims Authentication
+  name: Confident LIMS Authentication
   slug: confident-lims-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Confident Lims Domain Security
+  name: Confident LIMS Domain Security
   slug: confident-lims-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Onboard a testing client and create an order

@@ -23,33 +23,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 17
+- acting_count: 47
   human_in_the_loop: 0
   name: Kevel Agentic Access
-  operation_count: 33
+  operation_count: 119
   slug: kevel-agentic-access
-  summary_line: 33 operations · 17 acting
+  summary_line: 119 operations · 47 acting
 api_count: 1
 apis:
 - description: The Decision API enables ad requests without using ad code. By posting to a RESTful endpoint, Kevel's ad engine returns decision data and creative contents for serving ads in your application across w
@@ -237,7 +247,7 @@ common:
   url: finops/kevel-finops.yml
 - group: other
   href: https://artifacts.apis.io/kevel/capabilities/kevel-capability-edges.yml
-  title: ''
+  title: Kevel Business Capability Map
   type: CapabilityMap
   url: capabilities/kevel-capability-edges.yml
 - group: agent
@@ -265,41 +275,46 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kevelapi
 - group: company
-  title: ''
+  title: Kevel Website
   type: Website
   url: https://www.kevel.com
 - group: start
-  title: ''
+  title: Kevel Developer Portal
   type: Portal
   url: https://dev.kevel.com/
 - group: docs
-  title: ''
+  title: Kevel Documentation
   type: Documentation
   url: https://dev.kevel.com/docs/understanding-kevel
 - group: start
-  title: ''
+  title: Getting Started with Kevel
   type: GettingStarted
   url: https://dev.kevel.com/reference/getting-started-with-kevel
 - group: docs
-  title: ''
+  title: Kevel API Reference
   type: Reference
   url: https://dev.kevel.com/reference
 - group: build
-  title: ''
+  title: Kevel SDKs
   type: SDKs
   url: https://dev.kevel.com/docs/sdks
 - group: company
-  title: ''
+  title: Kevel Blog
   type: Blog
   url: https://www.kevel.com/blog
 - group: commercial
-  title: ''
+  title: Kevel Pricing
   type: Pricing
   url: https://www.kevel.com/pricing
 - group: agent
   title: ''
   type: LlmsText
   url: https://dev.kevel.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/kevel/compliance/kevel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kevel-compliance.yml
 created: '2026-03-16'
 description: Kevel is an API-first ad serving platform that lets brands and publishers build unified, fully customized ad systems supporting any ad format, any creative, and multiple demand sources. Kevel exposes a Decision API for ad requests, a Management API for campaign and creative operations, a Reporting API for performance analytics, and a UserDB API for first-party audience and user data.
 finops:
@@ -320,18 +335,18 @@ modified: '2026-04-28'
 name: Kevel
 nav: Providers
 network: true
-overview: 'Kevel publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad API, Adtypes API, Advertiser API, and 25 more. Tagged areas include Ad Serving, Advertising, API-First, Audiences, and Monetization.
+overview: 'Kevel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Ad API, Adtypes API, Advertiser API, and 25 more. Tagged areas include Ad Serving, Advertising, API-First, Audiences, and Monetization.
 
 
   The Kevel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kevel''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
+  Kevel''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Kevel Plans Pricing
   plan_count: 3
   slug: kevel-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Kevel Rate Limits
@@ -350,44 +365,61 @@ rules:
     warn: 10
   slug: kevel-rules
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 39.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.22
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -2.6
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 49.1
-    developer_ergonomics: 59.5
+    contract_quality: 59.9
+    developer_ergonomics: 58.1
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 39.2
+    operational_transparency: 7.1
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     contracts:
-      callable: 31.4
+      callable: 100.0
       derived: 0
-      marker_coverage: 68.6
-      total: 35
+      marker_coverage: 100.0
+      total: 24
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/kevel/kevel-2026-06-20T184002.png
 security:
 - kind: authentication

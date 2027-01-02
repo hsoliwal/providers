@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -115,6 +125,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/somatus-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/somatus/terms/somatus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/somatus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/somatus/privacy/somatus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/somatus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/somatus/compliance/somatus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/somatus-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/somatus/eligibility/somatus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/somatus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/somatus/data-license/somatus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/somatus-data-license.yml
 created: '2026-07-31'
 description: Somatus is a value-based kidney and heart care management company founded in 2016 and headquartered in McLean, Virginia. It partners with health plans, provider groups and nephrology practices to slow the progression of chronic kidney disease (CKD), end-stage kidney disease (ESKD) and congestive heart failure, surrounding patients with in-home and virtual care teams of nurses, community health workers, pharmacists, dietitians and social workers across all 50 states and DC. Its proprietary RenalIQ technology platform applies predictive analytics and machine learning across claims, clinical and social data to prioritize interventions, and is surfaced to partners through a patient portal and a provider/health-plan self-service portal. Somatus is HITRUST CSF certified and holds NCQA accreditations for Case Management, Population Health and Health Equity. Somatus publishes no public developer program, API documentation or machine-readable API contract; RenalIQ is delivered as a partner
   portal rather than a public API.
@@ -127,25 +162,36 @@ network: true
 overview: 'Somatus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Kidney Care, Value-Based Care, and Chronic Care Management.
 
 
-  Somatus'' developer surface includes developer portal, support, engineering blog, and 15 more developer resources.'
-random_paper: 12
+  Somatus'' developer surface includes developer portal, support, engineering blog, and 20 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 19.3
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 12.1
+      score: 17.0
+      weight: 0.15
+    base: 20.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.03
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 35.5
+    access_clarity: 45.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 56.3
+    developer_ergonomics: 16.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -154,17 +200,21 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.3
+  previous_composite: 20.6
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

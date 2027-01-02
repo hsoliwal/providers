@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API provides access to healthcare commercial intelligence data as described on the pricing page.
@@ -105,6 +115,29 @@ common:
   title: ''
   type: Website
   url: https://alphasophia.com/
+- group: commercial
+  href: https://artifacts.apis.io/alphasophia-com/terms/alphasophia-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alphasophia-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alphasophia-com/privacy/alphasophia-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphasophia-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphasophia-com/data-license/alphasophia-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alphasophia-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alphasophia/cursor-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/alphasophia/claude-plugins
 coverage:
   checked: '2026-11-01'
   detail: Pricing page loads content via JavaScript, no machine‑readable spec is available.
@@ -124,31 +157,48 @@ network: true
 overview: 'Alpha Sophia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Data, Commercial Intelligence, and Platform.
 
 
-  Alpha Sophia''s developer surface includes authentication, pricing, engineering blog, and 10 more developer resources.'
+  Alpha Sophia''s developer surface includes authentication, pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Alphasophia Com Plans Pricing
+- name: Alpha Sophia Plans Pricing
   plan_count: 2
   slug: alphasophia-com-plans-pricing
-random_paper: 14
+random_paper: 6
 score:
   band: emerging
-  composite: 15.2
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 12.1
+      score: 11.3
+      weight: 0.15
+    base: 19.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.02
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 20.3
+    developer_ergonomics: 20.2
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -157,21 +207,22 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/alphasophia-com/alphasophia-com-2026-12-08T192025.png
 security:
 - kind: authentication
-  name: Alphasophia Com Authentication
+  name: Alpha Sophia Authentication
   slug: alphasophia-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Alphasophia Com Domain Security
+  name: Alpha Sophia Domain Security
   slug: alphasophia-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: alphasophia-com

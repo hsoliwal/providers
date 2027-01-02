@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 0
+- acting_count: 17
   human_in_the_loop: 0
-  name: Kpmg Agentic Access
-  operation_count: 6
+  name: KPMG Agentic Access
+  operation_count: 28
   slug: kpmg-agentic-access
-  summary_line: 6 operations
+  summary_line: 28 operations · 17 acting
 api_count: 1
 apis:
 - description: KPMG Origins is the public-facing platform implementing the NSW Integrated Waste Tracking System (IWTS) and is the single discoverable public REST API surface inside the KPMG brand. It exposes two API
@@ -124,59 +134,59 @@ common:
   type: Website
   url: https://kpmg.com/
 - group: company
-  title: ''
+  title: KPMG Global Organization
   type: About
   url: https://kpmg.com/xx/en/about.html
 - group: other
-  title: ''
+  title: What We Do
   type: Services
   url: https://kpmg.com/xx/en/what-we-do.html
 - group: other
-  title: ''
+  title: KPMG Insights (Global)
   type: KnowledgeCenter
   url: https://kpmg.com/xx/en/our-insights.html
 - group: other
-  title: ''
+  title: KPMG Insights and Resources (US)
   type: KnowledgeCenter
   url: https://kpmg.com/us/en/insights-and-resources.html
 - group: other
-  title: ''
+  title: KPMG AI Services
   type: Hub
   url: https://kpmg.com/xx/en/what-we-do/services/ai/ai-services.html
 - group: other
-  title: ''
+  title: KPMG Trusted AI Framework
   type: Framework
   url: https://kpmg.com/xx/en/what-we-do/services/ai/trusted-ai-framework.html
 - group: other
-  title: ''
+  title: KPMG AI Trust (US)
   type: Services
   url: https://kpmg.com/us/en/capabilities-services/ai/trusted-ai.html
 - group: other
-  title: ''
+  title: KPMG Lakehouse (Orlando)
   type: Facility
   url: https://kpmg.com/us/en/capabilities-services/kpmg-innovation-services/lakehouse.html
 - group: company
-  title: ''
+  title: US Subscription Center
   type: Newsletter
   url: https://kpmg.com/us/en/subscription.html
 - group: other
-  title: ''
+  title: KPMG Account / Newsletter Registration
   type: Registration
   url: https://kpmg.com/xx/en/account/register.html
 - group: operate
-  title: ''
+  title: How to use KPMG RSS feeds
   type: Help
   url: https://kpmg.com/us/en/home/misc/how-to-use-rss-feeds.html
 - group: other
-  title: ''
+  title: KPMG Careers — All Feeds (Talent-Soft)
   type: RSS
   url: https://kpmg-career.talent-soft.com/job/all-rss-feeds.aspx
 - group: other
-  title: ''
+  title: KPMG Australia Business Insights
   type: Podcast
   url: https://feeds.blubrry.com/feeds/kpmg_au_bi.xml
 - group: other
-  title: ''
+  title: KPMG Origins (IWTS)
   type: Product
   url: https://kpmgorigins.com/
 - group: company
@@ -214,7 +224,7 @@ description: 'KPMG is one of the Big Four professional services organizations, o
 finops:
 - has_sources: true
   method: generated
-  name: Kpmg Finops
+  name: KPMG Finops
   primary_unit: ''
   service_category: Professional Services
   slug: kpmg-finops
@@ -230,7 +240,7 @@ modified: '2026-05-23'
 name: KPMG
 nav: Providers
 network: true
-overview: 'KPMG publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Organizations API, Product Templates API, and 2 more. Tagged areas include Consulting, Audit, Tax, Legal, and Professional Services.
+overview: 'KPMG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Locations API, Organizations API, Product Templates API, and 2 more. Tagged areas include Consulting, Audit, Tax, Legal, and Professional Services.
 
 
   The KPMG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -238,13 +248,13 @@ overview: 'KPMG publishes 5 API contracts indexed on the [APIs.io](https://apis.
 
   KPMG''s developer surface includes authentication, YouTube channel, and 26 more developer resources.'
 plans:
-- name: Kpmg Plans Pricing
+- name: KPMG Plans Pricing
   plan_count: 3
   slug: kpmg-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 2
-  name: Kpmg Rate Limits
+  name: KPMG Rate Limits
   slug: kpmg-rate-limits
 rules:
 - authorship: generated
@@ -261,7 +271,24 @@ rules:
   slug: kpmg-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.44
   coverage:
     artifact_dirs: 18
     catalog_earned: 54.5
@@ -269,30 +296,30 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 48.7
-    developer_ergonomics: 26.2
+    contract_quality: 54.3
+    developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 32.1
+    operational_transparency: 19.0
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 42.9
+      callable: 0.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -300,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/kpmg/kpmg-2026-06-20T184147.png
 security:
 - kind: authentication
-  name: Kpmg Authentication
+  name: KPMG Authentication
   slug: kpmg-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kpmg Domain Security
+  name: KPMG Domain Security
   slug: kpmg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kpmg

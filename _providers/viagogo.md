@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://api.viagogo.net
@@ -219,7 +229,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/viagogo/capabilities/viagogo-capability-edges.yml
-  title: ''
+  title: viagogo Business Capability Map
   type: CapabilityMap
   url: capabilities/viagogo-capability-edges.yml
 - group: agent
@@ -361,6 +371,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/viagogo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/viagogo/terms/viagogo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viagogo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viagogo/privacy/viagogo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viagogo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viagogo/eligibility/viagogo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viagogo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/viagogo/ai-preferences/viagogo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/viagogo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/viagogo/data-license/viagogo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/viagogo-data-license.yml
 created: '2026-08-05'
 description: viagogo is a global online ticket marketplace for live events — concerts, sport and theatre — operating in more than 90 countries and, since the 2020 acquisition of StubHub, part of StubHub Holdings. viagogo publishes a public developer program at developer.viagogo.net covering five OAuth2-secured HTTP APIs — Catalog (events, venues, categories and instant-liquidity listing offers), Account (users, addresses, payment methods), Inventory (seller listings, listing constraints, e-tickets and shipments), Sales (sales, payments, ticket holders, transfer proof) and Webhooks (topic subscriptions) — all served from api.viagogo.net over application/hal+json with a matching sandbox.api.viagogo.net environment, official GogoKit client libraries for .NET, Python, Ruby and PHP, and machine-readable OpenAPI 3.0 definitions synced nightly from the API host into the public docs repository.
 image: https://img.vggcdn.net/img/assets/logo/viagogo_logo_apidocs.png
@@ -369,14 +404,14 @@ modified: '2026-08-05'
 name: viagogo
 nav: Providers
 network: true
-overview: 'viagogo publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Categories API, E Tickets API, and 18 more. Tagged areas include Company, Ticketing, Event, Marketplace, and Entertainment.
+overview: 'viagogo publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Addresses API, Categories API, E Tickets API, and 18 more. Tagged areas include Company, Ticketing, Event, Marketplace, and Entertainment.
 
 
   The viagogo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  viagogo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
-random_paper: 4
+  viagogo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 29 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -391,29 +426,46 @@ rules:
     warn: 12
   slug: viagogo-rules
 scopes:
-- name: Viagogo Scopes
+- name: viagogo Scopes
   scope_count: 17
   slug: viagogo-scopes
   summary_line: 17 scopes
 score:
   band: developing
-  composite: 51.8
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.62
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 55.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 51.1
+    operational_transparency: 26.2
+  previous_composite: 53.5
   provenance:
     conformance: derived
     contracts:
@@ -428,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -438,13 +490,13 @@ score:
 screenshot: https://apis.io/screenshots/viagogo/viagogo-2026-08-17T082740.png
 security:
 - kind: authentication
-  name: Viagogo Authentication
+  name: viagogo Authentication
   slug: viagogo-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Viagogo Domain Security
+  name: viagogo Domain Security
   slug: viagogo-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: viagogo-create-a-listing

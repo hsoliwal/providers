@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: ThetaRay publishes an API developer portal at api.thetaray.com, hosted on Redocly Cloud. The portal root redirects to /openapi and then to an OIDC login at auth.cloud.redocly.com, so the API reference
@@ -105,6 +115,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/thetaray-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/thetaray/terms/thetaray-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thetaray-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thetaray/privacy/thetaray-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thetaray-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thetaray/eligibility/thetaray-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thetaray-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thetaray/data-license/thetaray-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thetaray-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: ThetaRay's API developer portal at api.thetaray.com is a Redocly Cloud site whose every route — including /openapi and /_spec/* — 302s to an OIDC login at auth.cloud.redocly.com, and the separate docs.thetaray.com host 302s to a Microsoft Entra SAML sign-in, so the OpenAPI that portal exists to serve is readable only by existing ThetaRay customers.
@@ -139,32 +169,43 @@ network: true
 overview: 'ThetaRay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AML, Financial Crime, Transaction Monitoring, Sanctions Screening, and KYC.
 
 
-  ThetaRay''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 2
+  ThetaRay''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 26
 scopes:
-- name: Thetaray Scopes
+- name: ThetaRay Scopes
   scope_count: 4
   slug: thetaray-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 22.2
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 20.4
+      score: 21.4
+      weight: 0.15
+    base: 22.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.01
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 68.3
+    developer_ergonomics: 27.9
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.2
+  previous_composite: 23.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -173,9 +214,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/thetaray/thetaray-2026-09-02T163525.png
 security:
 - kind: authentication
-  name: Thetaray Authentication
+  name: ThetaRay Authentication
   slug: thetaray-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Thetaray Domain Security
+  name: ThetaRay Domain Security
   slug: thetaray-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thetaray

@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
-  human_in_the_loop: 25
+  human_in_the_loop: 0
   name: Altruistiq Agentic Access
   operation_count: 44
   slug: altruistiq-agentic-access
-  summary_line: 44 operations · 29 acting · 25 human-in-the-loop
+  summary_line: 44 operations · 29 acting
 api_count: 1
 apis:
 - baseURL: https://app.altruistiq.com/api/public/v1
@@ -191,6 +201,22 @@ common:
   title: ''
   type: Capabilities
   url: https://www.altruistiq.com/data-capabilities
+- group: other
+  title: Corporate Carbon Footprint
+  type: Solutions
+  url: https://www.altruistiq.com/solutions/corporate-carbon-footprint
+- group: other
+  title: Product Carbon Footprint
+  type: Solutions
+  url: https://www.altruistiq.com/solutions/product-carbon-footprint
+- group: other
+  title: Supply Chain Decarbonisation
+  type: Solutions
+  url: https://www.altruistiq.com/solutions/supply-chain-decarbonisation
+- group: other
+  title: Evie AI
+  type: Solutions
+  url: https://www.altruistiq.com/evie
 - group: auth
   title: ''
   type: Security
@@ -220,23 +246,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/altruistiq
 - group: other
-  title: ''
+  title: PACT Pathfinder Framework
   type: Standards
   url: https://www.carbon-transparency.org
 - group: other
-  title: ''
+  title: ISO 14064-1
   type: Standards
   url: https://www.iso.org/standard/66453.html
 - group: other
-  title: ''
+  title: GHG Protocol
   type: Standards
   url: https://ghgprotocol.org
 - group: other
-  title: ''
+  title: SBTi
   type: Standards
   url: https://sciencebasedtargets.org
 - group: other
-  title: ''
+  title: CSRD
   type: Standards
   url: https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/company-reporting-and-auditing/company-reporting/corporate-sustainability-reporting_en
 - group: commercial
@@ -254,6 +280,11 @@ common:
   title: ''
   type: FinOps
   url: finops/altruistiq-finops.yml
+- group: other
+  href: https://artifacts.apis.io/altruistiq/compliance/altruistiq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/altruistiq-compliance.yml
 created: '2026-05-25'
 description: Altruistiq is a London-based climate intelligence platform for food and beverage and other FMCG enterprises managing complex supply chains. The platform unifies corporate carbon footprint reporting, product carbon footprint (PCF) calculation, and supplier engagement on a single ISO 14064-1 assured calculation engine, drawing raw operational data from finance, procurement, and supply chain systems to produce activity-based Scope 1, 2, and 3 emissions measurements. Altruistiq exposes a public Datasource API and a PACT-conformant Product Carbon Footprint data exchange API (OAuth 2.0 client credentials) for uploading activity data, managing products, bills of materials, facilities, and exporting calculated emissions. Customers include Starbucks, Kraft Heinz, Huel, Nando's, Octopus Energy, and other FMCG and food and beverage brands.
 examples:
@@ -321,18 +352,18 @@ modified: '2026-05-25'
 name: Altruistiq
 nav: Providers
 network: true
-overview: 'Altruistiq publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, Facility API, Location API, and 6 more. Tagged areas include Sustainability, Climate, Carbon Accounting, Emissions, and Greenhouse Gas.
+overview: 'Altruistiq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Export API, Facility API, Location API, and 6 more. Tagged areas include Sustainability, Climate, Carbon Accounting, Emissions, and Greenhouse Gas.
 
 
   The Altruistiq catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Altruistiq''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, and 25 more developer resources.'
+  Altruistiq''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, and 30 more developer resources.'
 plans:
 - name: Altruistiq Plans Pricing
   plan_count: 4
   slug: altruistiq-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Altruistiq Rate Limits
@@ -368,22 +399,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.3
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 13.2
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.95
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 66.5
-    developer_ergonomics: 31.0
+    contract_quality: 72.4
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -392,7 +440,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.3
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     contracts:
@@ -405,9 +453,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

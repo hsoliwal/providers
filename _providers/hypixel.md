@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -68,15 +78,17 @@ apis:
   slug: hypixel-player-data-api
 - baseURL: https://api.hypixel.net/v2
   baseurl_source: declared
+  conformant_ops: 5
   description: Static reference data — games, achievements, challenges, quests, guild achievements, vanity pets and companions.
   name: Hypixel Resources API
   slug: hypixel-resources-api
 - baseURL: https://api.hypixel.net/v2
   baseurl_source: declared
+  conformant_ops: 7
   description: Hypixel SkyBlock — auctions, bazaar, profiles, museum, garden, bingo, fire sales, and SkyBlock-specific reference data.
   name: Hypixel SkyBlock API
   slug: hypixel-skyblock-api
-artifact_total: 52
+artifact_total: 64
 collections:
 - collection_type: open
   name: Hypixel Public Housing API
@@ -97,6 +109,110 @@ collections:
   name: Hypixel Public Housing SkyBlock API
   slug: open-hypixel-skyblock-api
 common:
+- group: design
+  href: https://artifacts.apis.io/hypixel/rules/hypixel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hypixel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hypixel/rules/hypixel-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hypixel-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hypixel/json-ld/hypixel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hypixel-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hypixel/data-model/hypixel-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hypixel-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hypixel.net/bounty
+- group: design
+  href: https://artifacts.apis.io/hypixel/errors/hypixel-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hypixel-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hypixel/conformance/hypixel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hypixel-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hypixel/overlays/hypixel-resources-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hypixel-resources-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-translate-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hypixel-translate-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hypixel-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-resourcepacks-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hypixel-resourcepacks-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hypixel-developer-security.txt
+- group: auth
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hypixel-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/hypixel/well-known/hypixel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hypixel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hypixel/hosts/hypixel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hypixel-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hypixel/vendors/hypixel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hypixel-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hypixel/packages/hypixel-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hypixel-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.hypixel.net
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.hypixel.net
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hypixel.net/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://hypixel.net/login/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://github.com/Redocly/redoc
 - group: operate
   title: ''
   type: IssueTracker
@@ -106,7 +222,7 @@ common:
   type: Releases
   url: https://github.com/HypixelDev/PublicAPI/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/HypixelDev/PublicAPI/blob/master/LICENSE
 - group: agent
@@ -191,6 +307,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/hypixel-public-api-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/hypixel/terms/hypixel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hypixel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hypixel/eligibility/hypixel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hypixel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hypixel/ai-preferences/hypixel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hypixel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypixel/data-license/hypixel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hypixel-data-license.yml
 created: '2026-05-28'
 description: Hypixel Public API — the official REST API of the Hypixel Minecraft server network, the largest Minecraft minigame server. The API exposes player profiles and stats, guilds, friends, recent games, online status, server-wide counts, network boosters, punishment statistics, leaderboards, housing, and the full SkyBlock economy (auctions, bazaar, profiles, museum, garden, bingo, fire sales). All endpoints are read-only HTTP GET requests returning JSON, authenticated with a per-application API key issued via the Hypixel Developer Dashboard.
 examples:
@@ -233,6 +369,15 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hypixel.pn
 json_schemas:
 - name: ActiveBooster
   property_count: 8
+  slug: hypixel-active-booster
+- name: Game
+  property_count: 6
+  slug: hypixel-game
+- name: HousingHouse
+  property_count: 6
+  slug: hypixel-housing-house
+- name: ActiveBooster
+  property_count: 8
   slug: hypixel-public-api-active-booster
 - name: Booster
   property_count: 7
@@ -264,6 +409,27 @@ json_schemas:
 - name: SkyBlockProfile
   property_count: 7
   slug: hypixel-public-api-sky-block-profile
+- name: QueuedBooster
+  property_count: 8
+  slug: hypixel-queued-booster
+- name: SkyBlockAuction
+  property_count: 18
+  slug: hypixel-sky-block-auction
+- name: SkyBlockFireSale
+  property_count: 5
+  slug: hypixel-sky-block-fire-sale
+- name: SkyBlockGarden
+  property_count: 10
+  slug: hypixel-sky-block-garden
+- name: SkyBlockItem
+  property_count: 6
+  slug: hypixel-sky-block-item
+- name: SkyBlockMuseum
+  property_count: 4
+  slug: hypixel-sky-block-museum
+- name: SkyBlockProfile
+  property_count: 7
+  slug: hypixel-sky-block-profile
 json_structures:
 - name: Hypixel Public Api Active Booster Structure
   property_count: 0
@@ -299,6 +465,10 @@ json_structures:
   property_count: 7
   slug: hypixel-public-api-sky-block-profile-structure
 jsonld:
+- class_count: 9
+  name: Hypixel Context
+  property_count: 58
+  slug: hypixel-context
 - class_count: 11
   name: Hypixel Public Api Context
   property_count: 74
@@ -308,18 +478,18 @@ modified: '2026-05-30'
 name: Hypixel
 nav: Providers
 network: true
-overview: 'Hypixel publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Housing API, Other API, Player Data API, and 2 more. Tagged areas include Gaming, Minecraft, Player Stats, Leaderboards, and SkyBlock.
+overview: 'Hypixel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Housing API, Other API, Player Data API, and 2 more. Tagged areas include Gaming, Minecraft, Player Stats, Leaderboards, and Sky Block.
 
 
-  The Hypixel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Hypixel catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Hypixel''s developer surface includes authentication and 20 more developer resources.'
+  Hypixel''s developer surface includes support, API reference, authentication, and 44 more developer resources.'
 plans:
 - name: Hypixel Plans Pricing
   plan_count: 2
   slug: hypixel-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Hypixel Rate Limits
@@ -337,6 +507,18 @@ rules:
     warn: 3
   slug: hypixel-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Hypixel API Rules
+  rule_count: 60
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 3
+    warn: 2
+  slug: hypixel-rules
+- authorship: generated
   effective_rule_count: 81
   extends:
   - spectral:oas
@@ -349,42 +531,60 @@ rules:
     warn: 18
   slug: hypixel-spectral-rules
 score:
-  band: developing
-  composite: 41.9
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: base
+      contribution: -3.0
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 55.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.56
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 62.0
+    artifact_dirs: 37
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 15.8
-    contract_governance: 27.3
-    contract_quality: 62.7
-    developer_ergonomics: 38.1
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 75.0
+    developer_ergonomics: 48.8
+    discoverability: 76.8
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 41.9
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 7
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -410,7 +610,7 @@ tags:
 - Minecraft
 - Player Stats
 - Leaderboards
-- SkyBlock
+- Sky Block
 - Public APIs
 - Video Games
 website: https://hypixel.net/

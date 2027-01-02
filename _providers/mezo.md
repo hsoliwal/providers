@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 2.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: EVM-compatible Ethereum JSON-RPC interface to the Mezo chain (eth_* methods) for reading chain state and submitting transactions. Mainnet EVM chain ID 31612, testnet 31611; BTC is the native gas token
@@ -167,6 +177,26 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/mezo-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/mezo/terms/mezo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mezo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mezo/privacy/mezo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mezo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mezo/eligibility/mezo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mezo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mezo/ai-preferences/mezo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mezo-ai-preferences.yml
 created: '2026-07-17'
 description: 'Mezo is Bitcoin''s economic layer — a Cosmos SDK-based appchain with full EVM compatibility, built by Thesis (creators of tBTC, Fold, and Taho). It lets Bitcoiners borrow, lend, spend, save, and earn yield without selling their BTC: BTC is used natively for gas, tBTC provides reliable bridging, and MUSD is a Bitcoin-backed stablecoin pegged 1:1 to the U.S. dollar. The chain runs the mezod reference client (forked from Evmos) on CometBFT consensus with a dual-staking model, and exposes Ethereum JSON-RPC, Cosmos REST/gRPC + CometBFT RPC, and a Blockscout explorer API. Developers deploy Solidity contracts with Hardhat or Foundry against mainnet EVM chain ID 31612 and testnet 31611, and can accept MUSD payments over the x402 (HTTP 402) protocol.'
 image: https://avatars.githubusercontent.com/u/175807022?v=4
@@ -178,27 +208,38 @@ network: true
 overview: 'Mezo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Blockchain, Bitcoin, and DeFi.
 
 
-  Mezo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 20 more developer resources.'
-random_paper: 11
+  Mezo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 24 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 33.8
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    base: 33.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 60.5
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 33.8
+    operational_transparency: 42.9
+  previous_composite: 35.0
   provenance:
     conformance: derived
   regulatory:
@@ -206,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

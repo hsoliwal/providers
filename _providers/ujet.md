@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -122,6 +132,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ujet-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ujet/terms/ujet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ujet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ujet/privacy/ujet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ujet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ujet/compliance/ujet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ujet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ujet/eligibility/ujet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ujet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ujet/data-license/ujet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ujet-data-license.yml
 created: '2026-07-17'
 description: UJET is an AI-powered cloud contact center (CCaaS) platform that unifies voice, chat, SMS, email, WhatsApp, and in-app mobile support into a single agentic customer-experience system. Built CRM-native so PII stays in the customer's CRM rather than the contact center layer, UJET pairs its CCaaS foundation with Agentic Experience Orchestration (AXO) and Spiral conversational intelligence, and ships embedded mobile and web SDKs for in-app support. UJET is the platform behind Google Cloud's Contact Center AI (CCAI) Platform and is backed by GV, DCM Ventures, and Sapphire Ventures. Its developer documentation is login-gated; the publicly verifiable developer surface is its SDKs, GitHub organization, status page, and SLA.
 image: https://assets.ujet.cx/website-mage2_Social-LI-TW.png
@@ -133,31 +168,42 @@ network: true
 overview: 'UJET is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Contact Center, CCaaS, and Customer Experience.
 
 
-  UJET''s developer surface includes engineering blog, pricing, support, and 15 more developer resources.'
+  UJET''s developer surface includes engineering blog, pricing, support, and 20 more developer resources.'
 plans:
-- name: Ujet Plans Pricing
+- name: UJET Plans Pricing
   plan_count: 11
   slug: ujet-plans-pricing
-random_paper: 8
+random_paper: 0
 score:
   band: thin
-  composite: 27.2
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 26.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.48
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 71.1
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 27.2
+    operational_transparency: 19.0
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -171,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -182,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/ujet/ujet-2026-09-02T164749.png
 security:
 - kind: domain-security
-  name: Ujet Domain Security
+  name: UJET Domain Security
   slug: ujet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ujet

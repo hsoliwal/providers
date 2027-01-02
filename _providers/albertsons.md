@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,7 +76,7 @@ apis:
   description: Generate and retrieve performance reports.
   name: albertsons Reporting API
   slug: albertsons-reporting-api
-artifact_total: 62
+artifact_total: 66
 collections:
 - collection_type: open
   name: Albertsons Media Collective Audiences API
@@ -84,6 +94,66 @@ collections:
   name: Albertsons Media Collective API
   slug: open-albertsons-retail-media-api
 common:
+- group: design
+  href: https://artifacts.apis.io/albertsons/rules/albertsons-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albertsons-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/rules/albertsons-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albertsons-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/rules/albertsons-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/albertsons-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/json-ld/albertsons-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/albertsons-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/albertsons/vocabulary/albertsons-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/albertsons-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/albertsons/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/data-model/albertsons-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/albertsons-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/errors/albertsons-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/albertsons-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/albertsons/conformance/albertsons-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/albertsons-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/hosts/albertsons-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/albertsons-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/albertsons/integrations/albertsons-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/albertsons-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/vendors/albertsons-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/albertsons-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/albertsons/plans/albertsons-plans-pricing.yml
   title: ''
@@ -147,11 +217,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/albertsons-lifecycle.yml
-- group: agent
-  href: https://artifacts.apis.io/albertsons/llms/albertsons-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/albertsons-llms.txt
 - group: design
   href: https://artifacts.apis.io/albertsons/rules/albertsons-spectral-rules.yml
   title: ''
@@ -167,22 +232,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/albertsons-retail-media-api-context.jsonld
-coverage:
-  checked: '2026-08-13'
-  detail: The Albertsons Media Collective API announced 2025-01-07 is issued only inside an advertising agreement, and the Azure API Management developer portal that fronted it is gone — the entire stratus.albertsons.com DNS zone now returns SERVFAIL from every public resolver, and the recorded base host api.albertsons.com is a stale record pointing at a decommissioned MyWebGrocer address with TCP 80 and 443 filtered, so there is no public reference or spec left to read.
-  evidence:
-  - status: 0
-    url: https://portal-prod.apim.azwestus.stratus.albertsons.com/
-  - status: 0
-    url: https://api.albertsons.com/openapi.json
-  - status: 404
-    url: https://www.albertsons.com/llms.txt
-  - status: 404
-    url: https://www.albertsonsmediacollective.com/openapi.json
-  - status: 200
-    url: https://www.albertsonsmediacollective.com/.well-known/agent-card.json
-  reason: sales-gate
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/albertsons/terms/albertsons-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albertsons-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/privacy/albertsons-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albertsons-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/eligibility/albertsons-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/albertsons-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/albertsons/ai-preferences/albertsons-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/albertsons-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/albertsons/data-license/albertsons-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albertsons-data-license.yml
 created: '2026-03-23'
 description: Albertsons Companies is one of the largest food and drug retailers in the United States, operating supermarkets and pharmacies under banners including Albertsons, Safeway, Vons, Jewel-Osco, Acme, Shaw's, Star Market, and others. The company operates the Albertsons Media Collective, a retail media network that provides advertisers API access to near-real-time campaign performance data and audience targeting capabilities based on shopper purchase behavior across its banner network.
 examples:
@@ -308,6 +382,10 @@ json_structures:
   property_count: 4
   slug: retail-media-api-report-response-structure
 jsonld:
+- class_count: 10
+  name: Albertsons Context
+  property_count: 33
+  slug: albertsons-context
 - class_count: 13
   name: Albertsons Retail Media Api Context
   property_count: 30
@@ -320,10 +398,10 @@ network: true
 overview: 'Albertsons is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Audiences API, Campaigns API, Performance API, and 1 more. Tagged areas include Grocery, Retail, Retail Media, Advertising, and Campaigns.
 
 
-  The Albertsons catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Albertsons catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Albertsons'' developer surface includes authentication, developer portal, support, and 15 more developer resources.'
+  Albertsons'' developer surface includes authentication, developer portal, support, and 31 more developer resources.'
 plans:
 - name: Albertsons Plans Pricing
   plan_count: 0
@@ -346,6 +424,18 @@ rules:
     warn: 3
   slug: albertsons-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Albertsons API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: albertsons-rules
+- authorship: generated
   effective_rule_count: 83
   extends:
   - spectral:oas
@@ -359,39 +449,58 @@ rules:
   slug: albertsons-spectral-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 39
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 27.3
-    contract_quality: 28.6
-    developer_ergonomics: 25.0
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 32.6
+    developer_ergonomics: 26.2
     discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 27.5
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -406,6 +515,12 @@ security:
   name: Albertsons Domain Security
   slug: albertsons-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: albertsons-create-campaign
+  slug: albertsons-create-campaign
+- name: list-audiences
+  slug: albertsons-list-audiences
 slug: albertsons
 tags:
 - Grocery

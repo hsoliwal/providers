@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -52,23 +62,53 @@ apis:
   baseurl_source: declared
   description: The Bookings API from handy — 1 operation(s) for bookings.
   name: handy Bookings API
+  phrasing_intents:
+  - id: getApiV1BookingsById
+    intent: Get a scheduled service booking
+    question: What are the details of a scheduled Angi service booking?
+  phrasing_ops: 1
   slug: handy-bookings-api
 - baseURL: https://partners.services.handy.com/api/v1
   baseurl_source: declared
   description: The Order Products API from handy — 2 operation(s) for order products.
   name: handy Order Products API
+  phrasing_intents:
+  - id: deleteApiV1OrdersProductsById
+    intent: Cancel an order by its product external ID
+    question: How do I cancel an order when I only have the product external ID?
+  - id: postApiV1OrdersByPartnerOrderIdLineItemsByLineNoCancel
+    intent: Cancel one line item of a partner order
+    question: Can I cancel just one line item of a multi-line order?
+  phrasing_ops: 2
   slug: handy-order-products-api
 - baseURL: https://partners.services.handy.com/api/v1
   baseurl_source: declared
   description: The Orders API from handy — 2 operation(s) for orders.
   name: handy Orders API
+  phrasing_intents:
+  - id: postApiV1Orders
+    intent: Create a partner order
+    question: How do I create an order for a customer through the API?
+  - id: getApiV1Orders
+    intent: List partner orders
+    question: What is the status of the orders I created through the API?
+  - id: getApiV1OrdersByPartnerOrderId
+    intent: Get a partner order
+    question: Has a particular order I created been submitted yet?
+  - id: patchApiV1OrdersByPartnerOrderId
+    intent: Update an order's service date
+    question: Can I reschedule the service date on an order?
+  - id: deleteApiV1OrdersByPartnerOrderId
+    intent: Cancel a partner order
+    question: How do I cancel an order and its bookings?
+  phrasing_ops: 5
   slug: handy-orders-api
 - baseURL: https://partners.services.handy.com/api/v1
   baseurl_source: declared
   description: The Testing API from handy — 1 operation(s) for testing.
   name: handy Testing API
   slug: handy-testing-api
-artifact_total: 15
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Handy Webhooks
@@ -87,9 +127,34 @@ collections:
   name: Handy’s Partner Bookings Testing API
   slug: open-handy-testing-api
 common:
+- group: design
+  href: https://artifacts.apis.io/handy/rules/handy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/handy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/handy/json-ld/handy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/handy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/handy/vocabulary/handy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/handy-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/handy/hosts/handy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/handy-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/handy/vendors/handy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/handy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/handy/capabilities/handy-capability-edges.yml
-  title: ''
+  title: handy Business Capability Map
   type: CapabilityMap
   url: capabilities/handy-capability-edges.yml
 - group: agent
@@ -175,11 +240,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/handy/llms/handy-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/handy-llms.txt
 - group: other
   href: https://artifacts.apis.io/handy/overlays/handy-orders-overlay.yaml
   title: ''
@@ -212,29 +272,71 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://handy.com
+  url: https://www.handy.com
+- group: commercial
+  href: https://artifacts.apis.io/handy/terms/handy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/handy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/handy/privacy/handy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/handy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/handy/eligibility/handy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/handy-eligibility.yml
 created: '2026-07-17'
 description: 'Handy is a home-services marketplace, now part of Angi (ANGI Homeservices), that connects customers with pre-screened independent professionals for house cleaning, handyman work, furniture assembly, and in-home installations. Handy''s Partner API lets retailers offer fixed-price installation and service bookings at eCommerce or in-store checkout: partners create and manage orders, products, and line items, retrieve bookings and their assigned providers, and receive booking-lifecycle webhooks. Requests are authenticated with a custom RSA-SHA256 signed-request scheme.'
 image: https://www.handy.com/favicon.ico
+json_schemas:
+- name: booking_response
+  property_count: 7
+  slug: handy-booking-response
+- name: order_creation_params
+  property_count: 3
+  slug: handy-order-creation-params
+- name: order_product_response_cancel_product
+  property_count: 15
+  slug: handy-order-product-response-cancel-product
+- name: order_response
+  property_count: 8
+  slug: handy-order-response
+- name: recent_orders_response
+  property_count: 8
+  slug: handy-recent-orders-response
+- name: retrieve_order_response
+  property_count: 8
+  slug: handy-retrieve-order-response
+- name: update_order_req_body
+  property_count: 2
+  slug: handy-update-order-req-body
+jsonld:
+- class_count: 15
+  name: Handy Context
+  property_count: 46
+  slug: handy-context
 layout: provider
 modified: '2026-07-19'
-name: handy
+name: Handy
 nav: Providers
 network: true
-overview: 'handy publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Order Products API, Orders API, and 1 more. Tagged areas include Company, Home Services, Marketplace, Cleaning, and Handyman.
+overview: 'Handy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Bookings API, Order Products API, Orders API, and 1 more. Tagged areas include Company, Home Services, Marketplace, Cleaning, and Handyman.
 
 
-  The handy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Handy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  handy''s developer surface includes documentation, API reference, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 4
+  Handy''s developer surface includes documentation, API reference, support, authentication, sandbox, and 29 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 88
   extends:
   - spectral:oas
-  name: handy API Rules
+  name: Handy API Rules
   rule_count: 47
   severity_counts:
     error: 44
@@ -244,23 +346,40 @@ rules:
   slug: handy-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 46.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.82
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.1
   facets:
-    access_clarity: 21.1
-    contract_governance: 18.2
-    contract_quality: 59.6
-    developer_ergonomics: 51.8
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 73.0
+    developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 42.5
+    operational_transparency: 16.7
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -299,7 +418,7 @@ security:
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
-- name: Create and track a Handy installation order
+- name: create-and-track-a-handy-installation-order
   slug: handy-create-installation-order
 slug: handy
 tags:
@@ -315,5 +434,5 @@ tags:
 - Webhook
 - Retail
 - Angi
-website: https://handy.com
+website: https://www.handy.com
 ---

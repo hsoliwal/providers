@@ -15,40 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 93
-  human_in_the_loop: 3
+  human_in_the_loop: 1
   name: Teradata Agentic Access
   operation_count: 170
   slug: teradata-agentic-access
-  summary_line: 170 operations · 93 acting · 3 human-in-the-loop
+  summary_line: 170 operations · 93 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://querygrid.teradata.com/api/v1
@@ -81,13 +91,13 @@ apis:
   description: The Operations API from Teradata — 3 operation(s) for operations.
   name: Teradata Operations API
   slug: teradata-operations-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Queries API from Teradata — 2 operation(s) for queries.
   name: Teradata Queries API
   slug: teradata-queries-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Sessions API from Teradata — 2 operation(s) for sessions.
   name: Teradata Sessions API
   slug: teradata-sessions-api
@@ -96,8 +106,8 @@ apis:
   description: The Software API from Teradata — 1 operation(s) for software.
   name: Teradata Software API
   slug: teradata-software-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Systems API from Teradata — 1 operation(s) for systems.
   name: Teradata Systems API
   slug: teradata-systems-api
@@ -106,6 +116,121 @@ apis:
   description: The Users API from Teradata — 1 operation(s) for users.
   name: Teradata Users API
   slug: teradata-users-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage bridges used for routing QueryGrid communication between systems without direct connectivity
+  name: Teradata Config - Bridges API
+  slug: teradata-config-bridges-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage communication policies that define how data is transferred between systems
+  name: Teradata Config - Communication Policies API
+  slug: teradata-config-communication-policies-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage connectors that connect data sources to the QueryGrid Fabric
+  name: Teradata Config - Connectors API
+  slug: teradata-config-connectors-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage data centers (a.k.a regions) where QueryGrid software is deployed
+  name: Teradata Config - Data Centers API
+  slug: teradata-config-data-centers-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage fabrics responsible for QueryGrid inter-node communication
+  name: Teradata Config - Fabrics API
+  slug: teradata-config-fabrics-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage links that enable connectivity between connectors
+  name: Teradata Config - Links API
+  slug: teradata-config-links-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage network rules that determine the network interfaces to use for communications
+  name: Teradata Config - Networks API
+  slug: teradata-config-networks-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage virtual IPs associated with nodes
+  name: Teradata Config - Node Virtual IPs API
+  slug: teradata-config-node-virtual-ips-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Manage the systems or platforms associated with QueryGrid connectors
+  name: Teradata Config - Systems API
+  slug: teradata-config-systems-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Map initiator user and roles to target user and roles
+  name: Teradata Config - User/Role Mappings API
+  slug: teradata-config-user-role-mappings-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Register a new data source to QueryGrid Manager
+  name: Teradata Operations - Add Data Source API
+  slug: teradata-operations-add-data-source-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Bulk delete nodes or issues
+  name: Teradata Operations - Bulk Delete API
+  slug: teradata-operations-bulk-delete-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Create a foreign server for a given link
+  name: Teradata Operations - Create Foreign Server API
+  slug: teradata-operations-create-foreign-server-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate node registration zip file for a given datasource
+  name: Teradata Operations - Data Source Registration File API
+  slug: teradata-operations-data-source-registration-file-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Start and monitor diagnostic check and connector install operations
+  name: Teradata Operations - Diagnostic Checks / Connector Install API
+  slug: teradata-operations-diagnostic-checks-connector-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Disable system alerts for a specific system and issue type
+  name: Teradata Operations - Disable System Alerts API
+  slug: teradata-operations-disable-system-alerts-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Import a system from a different QueryGrid Manager cluster
+  name: Teradata Operations - Import System API
+  slug: teradata-operations-import-system-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Automate install and registration of nodes with QueryGrid Manager
+  name: Teradata Operations - Nodes Auto Install API
+  slug: teradata-operations-nodes-auto-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Download config file needed for manual install and registration of nodes with QueryGrid Manager
+  name: Teradata Operations - Nodes Manual Install API
+  slug: teradata-operations-nodes-manual-install-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate private link template file for a given cloud platform
+  name: Teradata Operations - Private Link Template API
+  slug: teradata-operations-private-link-template-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Register current system nodes to remote lake system
+  name: Teradata Operations - Register Remote Lake System API
+  slug: teradata-operations-register-remote-lake-system-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Estimate memory needed for QueryGrid operations
+  name: Teradata Operations - Shared Memory Estimator API
+  slug: teradata-operations-shared-memory-estimator-api
+- baseURL: https://querygrid.teradata.com/api/v1
+  baseurl_source: declared
+  description: Generate support archive for a Manager, System, Node, Query, or Bandwidth Tests issues
+  name: Teradata Support Archive API
+  slug: teradata-support-archive-api
 arazzos:
 - description: Pick a software version, trigger an automated node install, then verify the nodes.
   name: Teradata Auto-Install Node Software
@@ -140,7 +265,7 @@ arazzos:
 - description: Create a query session, verify it is active, then close it.
   name: Teradata Session Lifecycle
   slug: teradata-session-lifecycle-workflow
-artifact_total: 110
+artifact_total: 142
 collections:
 - collection_type: postman
   name: Teradata Query Service API
@@ -222,57 +347,57 @@ common:
   url: https://www.postman.com/kinlaneapi/teradata/overview
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-auto-install-node-software-workflow.yml
-  title: ''
+  title: Teradata Auto-Install Node Software
   type: Arazzo
   url: arazzo/teradata-auto-install-node-software-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-build-data-fabric-workflow.yml
-  title: ''
+  title: Teradata Build a Data Fabric
   type: Arazzo
   url: arazzo/teradata-build-data-fabric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-cancel-running-query-workflow.yml
-  title: ''
+  title: Teradata Cancel a Running Query
   type: Arazzo
   url: arazzo/teradata-cancel-running-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-import-and-verify-system-workflow.yml
-  title: ''
+  title: Teradata Import and Verify a Remote System
   type: Arazzo
   url: arazzo/teradata-import-and-verify-system-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-poll-query-results-workflow.yml
-  title: ''
+  title: Teradata Submit Query and Poll for Results
   type: Arazzo
   url: arazzo/teradata-poll-query-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-provision-cross-system-link-workflow.yml
-  title: ''
+  title: Teradata Provision a Cross-System Link
   type: Arazzo
   url: arazzo/teradata-provision-cross-system-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-register-system-in-datacenter-workflow.yml
-  title: ''
+  title: Teradata Register a System in a New Data Center
   type: Arazzo
   url: arazzo/teradata-register-system-in-datacenter-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-review-environment-health-workflow.yml
-  title: ''
+  title: Teradata Review QueryGrid Environment Health
   type: Arazzo
   url: arazzo/teradata-review-environment-health-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-run-connectivity-diagnostic-workflow.yml
-  title: ''
+  title: Teradata Run a Connectivity Diagnostic
   type: Arazzo
   url: arazzo/teradata-run-connectivity-diagnostic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-run-query-session-workflow.yml
-  title: ''
+  title: Teradata Run Query in a Session
   type: Arazzo
   url: arazzo/teradata-run-query-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-session-lifecycle-workflow.yml
-  title: ''
+  title: Teradata Session Lifecycle
   type: Arazzo
   url: arazzo/teradata-session-lifecycle-workflow.yml
 - group: company
@@ -361,14 +486,46 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/teradata-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.teradata.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Teradata/teradata-mcp-server
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.teradata.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/teradata/terms/teradata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teradata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teradata/privacy/teradata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teradata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teradata/eligibility/teradata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teradata-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/teradata/data-license/teradata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teradata-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/teradata/teradata-mcp-server
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/teradata/ai-native-data-products
 created: '2026-04-18'
 description: Teradata provides enterprise analytics and data management solutions. The Teradata VantageCloud platform delivers connected multi-cloud data analytics with capabilities for data warehousing, advanced analytics, and machine learning at scale. Teradata offers REST APIs for managing QueryGrid data fabric connections, running SQL queries, and administering platform resources.
 examples:
@@ -409,6 +566,25 @@ finops:
   slug: teradata-finops
   template: true
 image: /assets/icons/teradata.png
+integrations:
+- description: dbt adapter for Teradata Vantage enabling data transformations using dbt workflows.
+  name: dbt
+- description: Airflow provider for orchestrating Teradata data pipeline workflows.
+  name: Apache Airflow
+- description: Dagster integration for Teradata data orchestration and observability.
+  name: Dagster
+- description: Airbyte connector for ELT data pipelines to and from Teradata.
+  name: Airbyte
+- description: Fivetran destination connector for automated data loading into Teradata.
+  name: Fivetran
+- description: MuleSoft connector for integrating Teradata with enterprise application networks.
+  name: MuleSoft
+- description: Dataiku plugin for running analytics within the Teradata Vantage environment.
+  name: Dataiku
+- description: LangChain integration for using Teradata as a vector store and data source in AI applications.
+  name: LangChain
+- description: Teradata support for Apache Iceberg open table format for lakehouse analytics.
+  name: Apache Iceberg
 json_schemas:
 - name: QueryResult
   property_count: 6
@@ -556,13 +732,13 @@ modified: '2026-05-19'
 name: Teradata
 nav: Providers
 network: true
-overview: 'Teradata publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Info API, Configuration API, Issues API, and 8 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
+overview: 'Teradata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including API Info API, Configuration API, Issues API, and 31 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
 
 
   The Teradata catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 35 more developer resources.'
+  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 42 more developer resources.'
 plans:
 - name: Teradata Plans Pricing
   plan_count: 3
@@ -592,7 +768,7 @@ press:
 - date: ''
   title: Teradata Accelerates AI Innovation with More than 150 Enterprise AI Engagements in 2025
   url: https://www.teradata.com/press-releases/2026/teradata-accelerates-150-enterprise-ai-engage
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Teradata Rate Limits
@@ -635,23 +811,46 @@ rules:
   slug: teradata-spectral-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 15.1
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.0
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 57.8
     developer_ergonomics: 75.0
-    discoverability: 80.4
-    operational_transparency: 21.1
-  previous_composite: 51.1
+    discoverability: 83.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -667,9 +866,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

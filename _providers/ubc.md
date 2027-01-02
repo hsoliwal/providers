@@ -18,33 +18,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 177
+- acting_count: 176
   human_in_the_loop: 5
-  name: Ubc Agentic Access
-  operation_count: 378
+  name: University of British Columbia Agentic Access
+  operation_count: 383
   slug: ubc-agentic-access
-  summary_line: 378 operations · 177 acting · 5 human-in-the-loop
+  summary_line: 383 operations · 176 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - description: 'IIIF Presentation manifests for Open Collections items, served from UBC Library''s own host. Verified live 2026-08-19: a 10,560-byte JSON manifest returned for an item in the UBC Archives Photograph Co'
@@ -72,7 +82,7 @@ apis:
   description: Collection-level metadata and item traversal.
   name: University of British Columbia Collections API
   slug: ubc-collections-api
-artifact_total: 50
+artifact_total: 49
 collections:
 - collection_type: open
   name: UBC Abacus Dataverse Access API
@@ -143,7 +153,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ubc/capabilities/ubc-capability-edges.yml
-  title: ''
+  title: University of British Columbia Business Capability Map
   type: CapabilityMap
   url: capabilities/ubc-capability-edges.yml
 - group: company
@@ -282,29 +292,44 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubc/terms/ubc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubc-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/ubc/ai-preferences/ubc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ubc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubc/data-license/ubc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ubc-data-license.yml
 created: '2026-06-03'
 description: 'The University of British Columbia is a public research university with campuses in Vancouver and Kelowna, British Columbia, and a member of Canada''s U15 research group. Its programmable footprint is real but narrow, and almost all of it sits in UBC Library rather than in central IT. UBC Library operates the Open Collections API over the university''s digitized archival and research collections, a IIIF Presentation endpoint over the same items, and the Abacus research-data repository — a Dataverse 5.9 deployment on UBC''s own infrastructure that also serves a live OAI-PMH archive emitting DataCite kernel-4 and DDI Codebook metadata. Central IT publishes exactly one machine-readable artifact to the open internet: the SAML metadata for UBC''s own Shibboleth identity provider at authentication.ubc.ca. Everything else the Office of the CIO runs is deliberately closed — the Integration Enablement Centre''s MuleSoft gateway answers at api.ubc.ca with a flat 403, its API catalogue
   sits behind UBC''s Confluence login, and entitlement is granted per-API through a Data Access Framework request rather than a developer portal. There is no public course, timetable or registrar API; course planning moved into Workday and the community projects that fill the gap are student-built and not endorsed by the university. UBC has no central developer portal, no API changelog and no deprecation policy, and every ubc.ca host sits behind a bot defence that answers automated clients with an HTML block page carrying HTTP 200.'
 examples:
 - key_count: 4
-  name: Ubc Get Dataverse Example
+  name: University of British Columbia Get Dataverse Example
   slug: ubc-get-dataverse-example
 - key_count: 2
-  name: Ubc Open Collections Collection Example
+  name: University of British Columbia Open Collections Collection Example
   slug: ubc-open-collections-collection-example
 - key_count: 2
-  name: Ubc Open Collections Items Example
+  name: University of British Columbia Open Collections Items Example
   slug: ubc-open-collections-items-example
 - key_count: 2
-  name: Ubc Open Collections Search Example
+  name: University of British Columbia Open Collections Search Example
   slug: ubc-open-collections-search-example
 - key_count: 4
-  name: Ubc Search Datasets Example
+  name: University of British Columbia Search Datasets Example
   slug: ubc-search-datasets-example
 finops:
 - has_sources: true
   method: generated
-  name: Ubc Finops
+  name: University of British Columbia Finops
   primary_unit: ''
   service_category: Education
   slug: ubc-finops
@@ -321,10 +346,10 @@ json_schemas:
   property_count: 11
   slug: ubc-dataverse
 json_structures:
-- name: Ubc Dataset Structure
+- name: University of British Columbia Dataset Structure
   property_count: 13
   slug: ubc-dataset-structure
-- name: Ubc Dataverse Structure
+- name: University of British Columbia Dataverse Structure
   property_count: 8
   slug: ubc-dataverse-structure
 jsonld:
@@ -337,21 +362,21 @@ modified: '2026-08-19'
 name: University of British Columbia
 nav: Providers
 network: true
-overview: 'University of British Columbia publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including UBC Library Abacus Dataverse API, Collections API, and 5 more. Tagged areas include Education, Higher Education, University, Public Research University, and Canada.
+overview: 'University of British Columbia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including UBC Library Abacus Dataverse API, Collections API, and 5 more. Tagged areas include Education, Higher Education, University, Public Research University, and Canada.
 
 
   The University of British Columbia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of British Columbia''s developer surface includes documentation, API reference, engineering blog, status page, support, authentication, and 26 more developer resources.'
+  University of British Columbia''s developer surface includes documentation, API reference, engineering blog, status page, support, authentication, and 29 more developer resources.'
 plans:
-- name: Ubc Plans Pricing
+- name: University of British Columbia Plans Pricing
   plan_count: 2
   slug: ubc-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 5
-  name: Ubc Rate Limits
+  name: University of British Columbia Rate Limits
   slug: ubc-rate-limits
 rules:
 - authorship: generated
@@ -377,29 +402,41 @@ rules:
     info: 1
     warn: 3
   slug: ubc-rules
-scopes:
-- name: Ubc Scopes
-  scope_count: 0
-  slug: ubc-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.9
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 18.4
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.26
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 67.3
     catalog_earned_first_party: 12.0
     catalog_gap: 47.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 17.4
-    contract_quality: 55.0
-    developer_ergonomics: 35.7
+    contract_quality: 59.7
+    developer_ergonomics: 34.9
     discoverability: 66.1
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -409,7 +446,7 @@ score:
     - europe
     - north-america
     - united-kingdom-ireland
-  previous_composite: 45.9
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -423,9 +460,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -433,15 +470,15 @@ score:
 screenshot: https://apis.io/screenshots/ubc/ubc-2026-06-20T195923.png
 security:
 - kind: authentication
-  name: Ubc Authentication
+  name: University of British Columbia Authentication
   slug: ubc-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ubc Domain Security
+  name: University of British Columbia Domain Security
   slug: ubc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ubc Vulnerability Disclosure
+  name: University of British Columbia Vulnerability Disclosure
   slug: ubc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ubc

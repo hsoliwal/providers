@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -84,7 +94,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ocean-security/capabilities/ocean-security-capability-edges.yml
-  title: ''
+  title: Ocean Security Business Capability Map
   type: CapabilityMap
   url: capabilities/ocean-security-capability-edges.yml
 - group: agent
@@ -177,6 +187,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/ocean-security-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocean-security/terms/ocean-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ocean-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ocean-security/privacy/ocean-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ocean-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ocean-security/compliance/ocean-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ocean-security-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ocean-security/eligibility/ocean-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ocean-security-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocean-security/data-license/ocean-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ocean-security-data-license.yml
 created: '2026-07-17'
 description: Ocean Security (Ocean) is an AI-native, agentic email security platform that stops targeted, AI-powered email attacks that surface-level detection tools miss. At its core is Ray, an autonomous investigation engine that reviews every inbound email in real time — checking the sender, content, links, technical infrastructure, and business context to decide whether a message can be trusted — enabling enterprises to stop phishing, business email compromise (BEC), impersonation, and financial fraud. The platform pairs deep email investigation with autonomous SOC triage and real-time employee inbox guidance. Ocean's REST API gives security teams programmatic access to detected threats, phishing reports (SONAR), allow/deny list settings, and ROI/security metrics such as hours saved and financial loss prevented. Founded in Israel and backed by Lightspeed Venture Partners, Ocean protects hundreds of thousands of mailboxes across Global Fortune 500 organizations.
 image: https://ocean.security/favicon.ico
@@ -185,13 +220,13 @@ modified: '2026-07-20'
 name: Ocean Security
 nav: Providers
 network: true
-overview: 'Ocean Security publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, Settings API, Sonar API, and 1 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Phishing.
+overview: 'Ocean Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Metrics API, Settings API, Sonar API, and 1 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Phishing.
 
 
   The Ocean Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ocean Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 15 more developer resources.'
+  Ocean Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 20 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -207,24 +242,41 @@ rules:
     warn: 4
   slug: ocean-security-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 15.1
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.46
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 53.0
-    developer_ergonomics: 42.3
+    contract_quality: 58.6
+    developer_ergonomics: 41.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 38.5
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -240,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

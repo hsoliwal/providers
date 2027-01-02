@@ -20,33 +20,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 56
+- acting_count: 55
   human_in_the_loop: 0
   name: Pleo Agentic Access
   operation_count: 117
   slug: pleo-agentic-access
-  summary_line: 117 operations · 56 acting
+  summary_line: 117 operations · 55 acting
 api_count: 11
 apis:
 - baseURL: https://external.pleo.io
@@ -222,7 +232,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/pleo/capabilities/pleo-capability-edges.yml
-  title: ''
+  title: Pleo Business Capability Map
   type: CapabilityMap
   url: capabilities/pleo-capability-edges.yml
 - group: agent
@@ -298,7 +308,7 @@ common:
   type: JSONLDContext
   url: json-ld/pleo-context.jsonld
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://developers.pleo.io/docs/current/pleo-mcp/get-started/pleo-mcp-overview
 created: 2026-06-12
@@ -406,7 +416,7 @@ modified: '2026-09-13'
 name: Pleo
 nav: Providers
 network: true
-overview: 'Pleo publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Entries API, Accounting Entries External API, AccountingEntryEnrichmentV2 API, and 18 more. Tagged areas include Expense Management, Company Cards, Spend Management, Reimbursement, and Accounting.
+overview: 'Pleo publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Accounting Entries API, Accounting Entries External API, AccountingEntryEnrichmentV2 API, and 18 more. Tagged areas include Expense Management, Company Cards, Spend Management, Reimbursement, and Accounting.
 
 
   The Pleo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -417,7 +427,7 @@ plans:
 - name: Pleo Plans Pricing
   plan_count: 4
   slug: pleo-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Pleo Rate Limits
@@ -436,23 +446,40 @@ rules:
   slug: pleo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 38.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 57.5
-    developer_ergonomics: 23.8
-    discoverability: 73.3
-    operational_transparency: 26.3
-  previous_composite: 37.8
+    contract_quality: 63.7
+    developer_ergonomics: 23.3
+    discoverability: 80.0
+    operational_transparency: 31.0
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -466,9 +493,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

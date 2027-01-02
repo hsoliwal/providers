@@ -19,37 +19,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 16
+- acting_count: 20
   human_in_the_loop: 0
   name: Authenticx Agentic Access
-  operation_count: 46
+  operation_count: 53
   slug: authenticx-agentic-access
-  summary_line: 46 operations · 16 acting
+  summary_line: 53 operations · 20 acting
 api_count: 1
 apis:
 - baseURL: https://api.beauthenticx.com
@@ -210,7 +220,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/authenticx/capabilities/authenticx-capability-edges.yml
-  title: ''
+  title: Authenticx Business Capability Map
   type: CapabilityMap
   url: capabilities/authenticx-capability-edges.yml
 - group: company
@@ -360,6 +370,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/authenticx-emissions-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/authenticx/terms/authenticx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/authenticx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/authenticx/eligibility/authenticx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/authenticx-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/authenticx/data-license/authenticx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/authenticx-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/authenticx/privacy/authenticx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/authenticx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/authenticx/compliance/authenticx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/authenticx-compliance.yml
 created: '2026-08-06'
 description: Authenticx is a healthcare conversation intelligence platform that ingests contact-center interactions — call audio, chat transcripts, and email — and applies speech analytics and machine-learning classifiers to surface patient and member experience signals, quality-assurance scoring, and pharmacovigilance / adverse-event detection. Its AcxAPI is a REST API described by a live OpenAPI 3.0.1 definition covering conversation insights, transcriptions, model results, evaluations, metadata, workflows, audio and text media upload, agent, hierarchy and role administration, and SCIM 2.0 user provisioning. Interaction ingestion also runs through out-of-the-box connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9, Vonage Contact Center and Talkdesk, plus Salesforce/MuleSoft conversation enrichment and SFTP batch delivery. Authentication is OAuth 2.0 client credentials against an OpenID Connect provider, with separate production and experimental (staging) hosts.
 finops:
@@ -376,13 +411,13 @@ modified: '2026-08-14'
 name: Authenticx
 nav: Providers
 network: true
-overview: 'Authenticx publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Conversations API, Evaluations API, and 16 more. Tagged areas include Conversation Intelligence, Healthcare, Speech Analytics, Contact Center, and Customer Experience.
+overview: 'Authenticx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Agent API, Conversations API, Evaluations API, and 16 more. Tagged areas include Conversation Intelligence, Healthcare, Speech Analytics, Contact Center, and Customer Experience.
 
 
   The Authenticx catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Authenticx''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 27 more developer resources.'
+  Authenticx''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 32 more developer resources.'
 plans:
 - name: Authenticx Plans Pricing
   plan_count: 0
@@ -412,31 +447,48 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 52.6
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 12.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -2.7
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 65.2
-    developer_ergonomics: 47.0
+    contract_quality: 69.8
+    developer_ergonomics: 45.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 52.0
+    operational_transparency: 11.9
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.5
-      total: 40
+      marker_coverage: 100.0
+      total: 19
     mcp: derived
     skills: derived
   regulatory:
@@ -444,13 +496,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/authenticx/authenticx-2026-08-07T161942.png
 security:
 - kind: authentication

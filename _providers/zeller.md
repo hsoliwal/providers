@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Connect point-of-sale software directly to Zeller Terminal hardware to initiate and manage in-person card payments. Delivered through the Zeller Payments SDK (React, React Native, Windows .NET, Androi
@@ -139,6 +149,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://au.linkedin.com/company/zeller
+- group: commercial
+  href: https://artifacts.apis.io/zeller/terms/zeller-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zeller-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zeller/privacy/zeller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zeller-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zeller/compliance/zeller-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeller-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zeller/eligibility/zeller-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zeller-eligibility.yml
 created: '2026-07-24'
 description: 'Zeller is a Melbourne-founded Australian payments and business banking company (founded 2020 by former Square Australia executives Ben Pfisterer and Dominic Yap) that gives SMEs an integrated stack of card payment acceptance, a transaction account, a Mastercard debit card, and financial management tools in one place. As a merchant acquirer it processes in-person and online card payments (Visa, Mastercard, eftpos, American Express, JCB, Apple Pay, Google Wallet) across its Zeller Terminal hardware, Tap to Pay on mobile, and online checkout, positioning itself against Square and fellow ASX-adjacent acquirer Tyro. Zeller reached unicorn status on a 2022 Series B. Its API posture is developer-account-gated: the Zeller Developer Suite ships Payments SDKs (React, React Native, Windows .NET, Android, iOS) plus Terminal, Online, and Tap to Pay integration APIs, with reference documentation unlocked only after creating a free developer account. The developer portal authenticates through
   an Auth0 (OAuth2 / OpenID Connect) tenant; no OpenAPI specification is published for anonymous download.'
@@ -155,26 +185,37 @@ network: true
 overview: 'Zeller is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Acquiring.
 
 
-  Zeller''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 14 more developer resources.'
-random_paper: 6
+  Zeller''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 18 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 29.7
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.6
+      facet: regulatory
+      mean: 19.5
+      score: 30.2
+      weight: 0.15
+    base: 31.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 44.0
+    developer_ergonomics: 51.2
     discoverability: 69.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -182,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 29.7
+  previous_composite: 32.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -191,9 +232,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

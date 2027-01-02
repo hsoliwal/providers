@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +117,21 @@ common:
   title: ''
   type: Contact
   url: https://aonflow.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/aonflow/terms/aonflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aonflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aonflow/privacy/aonflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aonflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aonflow/eligibility/aonflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aonflow-eligibility.yml
 coverage:
   checked: '2026-10-19'
   detail: Documentation page exists but no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract was found.
@@ -126,31 +151,42 @@ network: true
 overview: 'DAX Software Solutions is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, iPaaS, Low-Code, and Automation.
 
 
-  DAX Software Solutions'' developer surface includes pricing, getting-started guide, documentation, engineering blog, and 11 more developer resources.'
+  DAX Software Solutions'' developer surface includes pricing, getting-started guide, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Aonflow Plans Pricing
+- name: DAX Software Solutions Plans Pricing
   plan_count: 3
   slug: aonflow-plans-pricing
-random_paper: 14
+random_paper: 38
 score:
   band: emerging
-  composite: 20.6
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 24.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.54
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 23.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 27.7
+  previous_composite: 24.5
   provenance:
     conformance: first-party
     mcp: unknown
@@ -159,10 +195,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +206,7 @@ score:
 screenshot: https://apis.io/screenshots/aonflow/aonflow-2026-11-03T120913.png
 security:
 - kind: domain-security
-  name: Aonflow Domain Security
+  name: DAX Software Solutions Domain Security
   slug: aonflow-domain-security
   summary_line: TLSv1.3
 slug: aonflow

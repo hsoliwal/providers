@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Asrai Me Agentic Access
+  name: Asrai Agentic Access
   operation_count: 43
   slug: asrai-me-agentic-access
   summary_line: 43 operations · 1 acting
@@ -78,6 +88,11 @@ apis:
   slug: asrai-me-technical-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/asrai-me/capabilities/asrai-me-capability-edges.yml
+  title: Asrai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/asrai-me-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asrai-me/agentic-access/asrai-me-agentic-access.yml
   title: ''
@@ -166,29 +181,57 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://asrai.me/privacy
+- group: commercial
+  href: https://artifacts.apis.io/asrai-me/terms/asrai-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/asrai-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/asrai-me/privacy/asrai-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asrai-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asrai-me/eligibility/asrai-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/asrai-me-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/asrai-me/data-license/asrai-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/asrai-me-data-license.yml
 created: '2026-11-01'
 description: Asrai is a crypto AI agent platform that scans thousands of coins daily with ALSAT, AlphaTrend and TD, provides AI‑powered trading signals, market analysis, 90‑day outlooks, and a public track record. It offers free starter access and integrates with Telegram.
+finops:
+- has_sources: true
+  method: derived
+  name: Asrai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: asrai-me-finops
+  template: true
 image: https://asrai.me/icons/og-image.png
 layout: provider
 modified: '2026-11-01'
 name: Asrai
 nav: Providers
 network: true
-overview: 'Asrai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Cashflow API, Market Data API, and 2 more. Tagged areas include Cryptocurrency, Artificial Intelligence, Trading, Signals, and Telegram.
+overview: 'Asrai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including AI API, Cashflow API, Market Data API, and 2 more. Tagged areas include Cryptocurrency, Artificial Intelligence, Trading, Signals, and Telegram.
 
 
   The Asrai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Asrai''s developer surface includes authentication, API reference, and 17 more developer resources.'
+  Asrai''s developer surface includes authentication, API reference, and 22 more developer resources.'
 plans:
-- name: Asrai Me Plans Pricing
+- name: Asrai Plans Pricing
   plan_count: 3
   slug: asrai-me-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Asrai Me Rate Limits
+  name: Asrai Rate Limits
   slug: asrai-me-rate-limits
 rules:
 - authorship: generated
@@ -203,30 +246,48 @@ rules:
     info: 1
     warn: 1
   slug: asrai-me-rules
-scopes:
-- name: Asrai Me Scopes
-  scope_count: 0
-  slug: asrai-me-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.03
+      facet: regulatory
+      mean: 20.6
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.3
   facets:
-    access_clarity: 52.6
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 46.0
-    developer_ergonomics: 21.9
-    discoverability: 67.0
+    contract_quality: 52.1
+    developer_ergonomics: 24.9
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 45.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -242,21 +303,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/asrai-me/asrai-me-2026-12-08T193025.png
 security:
 - kind: authentication
-  name: Asrai Me Authentication
+  name: Asrai Authentication
   slug: asrai-me-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Asrai Me Domain Security
+  name: Asrai Domain Security
   slug: asrai-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

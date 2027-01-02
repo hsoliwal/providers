@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 30
+- acting_count: 75
   human_in_the_loop: 0
   name: Basis Theory Agentic Access
-  operation_count: 49
+  operation_count: 123
   slug: basis-theory-agentic-access
-  summary_line: 49 operations · 30 acting
+  summary_line: 123 operations · 75 acting
 api_count: 1
 apis:
 - baseURL: https://api.basistheory.com
@@ -201,7 +211,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/basis-theory/capabilities/basis-theory-capability-edges.yml
-  title: ''
+  title: Basis Theory Business Capability Map
   type: CapabilityMap
   url: capabilities/basis-theory-capability-edges.yml
 - group: auth
@@ -287,6 +297,31 @@ common:
   title: ''
   type: Blog
   url: https://blog.basistheory.com/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/basis-theory/terms/basis-theory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basis-theory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basis-theory/privacy/basis-theory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basis-theory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basis-theory/eligibility/basis-theory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basis-theory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/basis-theory/ai-preferences/basis-theory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/basis-theory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/basis-theory/data-license/basis-theory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/basis-theory-data-license.yml
 created: '2026-06-20'
 description: Basis Theory is a PCI Level 1 compliant tokenization and data vault platform. Its API-first product lets developers tokenize, store, and use sensitive data - cardholder data, PII, PHI, and bank account numbers - without that data ever touching their own systems, using tokens, a detokenizing Proxy, serverless Reactors, and 3D Secure authentication.
 finops:
@@ -303,13 +338,13 @@ modified: '2026-06-20'
 name: Basis Theory
 nav: Providers
 network: true
-overview: 'Basis Theory publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Logs API, Reactors API, and 20 more. Tagged areas include Tokenization, Data Vault, PCI Compliance, Payments, and Security.
+overview: 'Basis Theory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Applications API, Logs API, Reactors API, and 20 more. Tagged areas include Tokenization, Data Vault, PCI Compliance, Payments, and Security.
 
 
   The Basis Theory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Basis Theory''s developer surface includes pricing, signup flow, authentication, documentation, engineering blog, and 15 more developer resources.'
+  Basis Theory''s developer surface includes pricing, signup flow, authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Basis Theory Plans Pricing
   plan_count: 2
@@ -317,7 +352,7 @@ plans:
 - name: Basis Theory Price Estimates
   plan_count: 0
   slug: basis-theory-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Basis Theory Rate Limits
@@ -337,38 +372,55 @@ rules:
   slug: basis-theory-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 19.5
+      score: 25.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 29
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.5
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 13.6
-    contract_quality: 50.3
-    developer_ergonomics: 39.3
+    contract_quality: 56.6
+    developer_ergonomics: 38.4
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 48.3
+    operational_transparency: 33.3
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 67.6
-      total: 34
+      marker_coverage: 100.0
+      total: 23
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

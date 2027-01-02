@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,7 +73,7 @@ apis:
   description: Predict labels for customer-support tickets.
   name: Forethought Predictions API
   slug: forethought-predictions-api
-artifact_total: 60
+artifact_total: 62
 collections:
 - collection_type: open
   name: Forethought Solve Conversations API
@@ -81,9 +91,90 @@ collections:
   name: Forethought Triage API
   slug: open-forethought-triage-api
 common:
+- group: design
+  href: https://artifacts.apis.io/forethought/rules/forethought-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/forethought-rules.yml
+- group: design
+  href: https://artifacts.apis.io/forethought/rules/forethought-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/forethought-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/forethought/vocabulary/forethought-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/forethought-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/forethought/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/forethought/data-model/forethought-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/forethought-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/forethought/errors/forethought-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/forethought-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/forethought/conformance/forethought-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/forethought-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/forethought/llms/forethought-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/forethought-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/forethought/well-known/forethought-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/forethought-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/forethought/hosts/forethought-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/forethought-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/forethought/integrations/forethought-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/forethought-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/forethought/vendors/forethought-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/forethought-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/forethought/packages/forethought-packages.yml
+  title: ''
+  type: Packages
+  url: packages/forethought-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://forethought.ai/terms-and-conditions-for-website-visitors
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.forethought.ai/
+- group: auth
+  title: ''
+  type: Security
+  url: https://forethought.ai/platform/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://forethought.ai/press
 - group: other
   href: https://artifacts.apis.io/forethought/capabilities/forethought-capability-edges.yml
-  title: ''
+  title: Forethought Business Capability Map
   type: CapabilityMap
   url: capabilities/forethought-capability-edges.yml
 - group: agent
@@ -119,11 +210,11 @@ common:
   type: Documentation
   url: https://support.forethought.ai/hc/en-us
 - group: docs
-  title: ''
+  title: Solve API Developer Reference
   type: Documentation
   url: https://support.forethought.ai/hc/en-us/articles/31636750750227-Solve-API-Developer-Reference
 - group: docs
-  title: ''
+  title: Triage API Guide
   type: Documentation
   url: https://support.forethought.ai/hc/en-us/articles/26701042038419-Triage-API-Guide-for-Users
 - group: commercial
@@ -150,7 +241,7 @@ common:
   type: Blog
   url: https://forethought.ai/resource-center
 - group: company
-  title: ''
+  title: Forethought AI Engineering Blog
   type: Blog
   url: https://engineering.forethought.ai/blog/
 - group: company
@@ -174,19 +265,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/Forethought-Technologies
 - group: build
-  title: ''
+  title: Solve iOS SDK
   type: SDKs
   url: https://github.com/Forethought-Technologies/solve-ios
 - group: build
-  title: ''
+  title: Solve Android SDK
   type: SDKs
   url: https://github.com/Forethought-Technologies/solve-android
 - group: build
-  title: ''
+  title: AutoChain (open-source LLM agent framework)
   type: Tools
   url: https://github.com/Forethought-Technologies/AutoChain
 - group: docs
-  title: ''
+  title: AutoChain Docs
   type: Documentation
   url: https://autochain.forethought.ai
 - group: other
@@ -197,6 +288,11 @@ common:
   title: ''
   type: Customers
   url: ''
+- group: other
+  href: https://artifacts.apis.io/forethought/compliance/forethought-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/forethought-compliance.yml
 created: '2026-05-24'
 description: 'Forethought is a San Francisco-based generative AI customer-support platform. Its multi-agent product suite — Solve (omnichannel resolution), Triage (ticket classification and routing), Discover (knowledge-gap detection and article generation), Assist (agentic copilot for human agents), and Agent QA (automated quality scoring) — is powered by SupportGPT, Forethought''s fine-tuned generative AI engine. The platform supports chat, email, voice, Slack, mobile, and a Headless API channel, and integrates with Zendesk, Salesforce, Intercom, Front, Gorgias, Genesys, Five9, LiveChat, and knowledge sources including Notion, Document360, and Stonly. Forethought exposes two public REST APIs on the Enterprise plan: the Solve API (https://app.forethought.ai/solve/api/v1) for starting and continuing AI conversations and inspecting workspace context variables, and the Triage API (https://api.forethought.ai/api/predict) for classifying tickets against customer-trained models. Public iOS and
   Android SDKs (Forethought- Technologies/solve-ios, solve-android) embed Solve into mobile apps. The Forethought engineering team also maintains AutoChain, an open-source lightweight framework for building and testing LLM agents. Forethought is now part of Zendesk.'
@@ -299,18 +395,18 @@ modified: '2026-05-24'
 name: Forethought
 nav: Providers
 network: true
-overview: 'Forethought publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Conversations API, Metadata API, and Predictions API. Tagged areas include Artificial Intelligence, Customer Service, Generative AI, SupportGPT, and Conversational AI.
+overview: 'Forethought publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Conversations API, Metadata API, and Predictions API. Tagged areas include Artificial Intelligence, Customer Service, Generative AI, SupportGPT, and Conversational AI.
 
 
   The Forethought catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Forethought''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 19 more developer resources.'
+  Forethought''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 37 more developer resources.'
 plans:
 - name: Forethought Plans Pricing
   plan_count: 6
   slug: forethought-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Forethought Rate Limits
@@ -340,23 +436,40 @@ rules:
     warn: 1
   slug: forethought-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 17.9
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.41
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 56.5
+    artifact_dirs: 35
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
-    contract_governance: 13.6
-    contract_quality: 64.3
-    developer_ergonomics: 40.5
-    discoverability: 57.1
-    operational_transparency: 2.6
+    access_clarity: 40.4
+    contract_governance: 45.5
+    contract_quality: 72.0
+    developer_ergonomics: 41.3
+    discoverability: 66.1
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -364,22 +477,33 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.3
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -397,7 +521,13 @@ security:
 - kind: trust-center
   name: Forethought Trust Center
   slug: forethought-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: conversation
+  slug: forethought-conversation-skill
+- name: forethought-start-and-continue-conversation
+  slug: forethought-start-and-continue-conversation
 slug: forethought
 tags:
 - Artificial Intelligence

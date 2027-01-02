@@ -21,27 +21,37 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The regionally partitioned HTTP API behind the HungryPanda merchant back office (merchant.hungrypanda.co) and the POS/middleware partner integrations. It carries merchant onboarding and authentication
@@ -49,6 +59,21 @@ apis:
   slug: merchant-api
 artifact_total: 6
 common:
+- group: operate
+  href: https://artifacts.apis.io/hungrypanda/lifecycle/hungrypanda-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/hungrypanda-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/hungrypanda/hosts/hungrypanda-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hungrypanda-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hungrypanda/vendors/hungrypanda-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hungrypanda-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/hungrypanda/security/hungrypanda-domain-security.yml
   title: ''
@@ -87,16 +112,6 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/hungrypanda-vulnerability-disclosure.yml
-- group: build
-  href: https://artifacts.apis.io/hungrypanda/packages/hungrypanda-packages.yml
-  title: ''
-  type: Packages
-  url: packages/hungrypanda-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/hungrypanda/llms/hungrypanda-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/hungrypanda-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/hungrypanda/plans/hungrypanda-plans-pricing.yml
   title: ''
@@ -107,6 +122,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/hungrypanda-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/hungrypanda/terms/hungrypanda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hungrypanda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hungrypanda/eligibility/hungrypanda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hungrypanda-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hungrypanda/data-license/hungrypanda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hungrypanda-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: HungryPanda runs a real regionally partitioned merchant/partner ordering API — its own merchant back-office bundle names api-{uk,usa,eur,ca,aus,nzd,jp,kr,sg}-f2e.hungrypanda.co and matching regional gateways — but the only route to it is the merchant application form at hungrypanda.co/merchants/, and every anonymous call to the live API host answers HTTP 200 with {"code":40001} while no host on the estate serves an OpenAPI, GraphQL SDL, WSDL, .proto or any /.well-known/ document.
@@ -134,48 +164,61 @@ network: true
 overview: 'HungryPanda is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food Delivery, Delivery, Marketplace, and Restaurant.
 
 
-  HungryPanda''s developer surface includes signup flow, support, engineering blog, and 10 more developer resources.'
+  HungryPanda''s developer surface includes signup flow, support, engineering blog, and 14 more developer resources.'
 plans:
-- name: Hungrypanda Plans Pricing
+- name: HungryPanda Plans Pricing
   plan_count: 0
   slug: hungrypanda-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Hungrypanda Rate Limits
+  name: HungryPanda Rate Limits
   slug: hungrypanda-rate-limits
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 19.5
+      score: 20.0
+      weight: 0.15
+    base: 17.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.5
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
-    access_clarity: 23.7
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 7.0
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 15.2
+  previous_composite: 17.2
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -184,15 +227,15 @@ score:
 screenshot: https://apis.io/screenshots/hungrypanda/hungrypanda-2026-09-02T145757.png
 security:
 - kind: authentication
-  name: Hungrypanda Authentication
+  name: HungryPanda Authentication
   slug: hungrypanda-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hungrypanda Domain Security
+  name: HungryPanda Domain Security
   slug: hungrypanda-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hungrypanda Vulnerability Disclosure
+  name: HungryPanda Vulnerability Disclosure
   slug: hungrypanda-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: hungrypanda

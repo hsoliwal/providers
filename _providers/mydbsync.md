@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: DBSync provides a data integration and replication platform with a developer portal at https://www.mydbsync.com/developers.
@@ -116,6 +126,26 @@ common:
   title: ''
   type: Website
   url: https://mydbsync.com/
+- group: commercial
+  href: https://artifacts.apis.io/mydbsync/terms/mydbsync-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mydbsync-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/mydbsync/data-license/mydbsync-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mydbsync-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/mydbsync/privacy/mydbsync-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mydbsync-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mydbsync/eligibility/mydbsync-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mydbsync-eligibility.yml
 created: '2026-10-21'
 description: DBSync provides a data integration and replication platform enabling real-time bidirectional sync across a wide array of applications and databases. The company offers cloud workflow automation, AI‑agents for intelligent document processing, and SaaS replication solutions for enterprises. Its platform supports Salesforce, QuickBooks, Microsoft Dynamics, Shopify, and many other systems, delivering data accuracy, disaster recovery, and migration capabilities. DBSync serves finance, banking, legal, and IT sectors with robust data warehousing and order‑to‑cash automation.
 image: https://www.mydbsync.com/wp-content/uploads/2026/01/data-integration-and-replication.webp
@@ -127,31 +157,42 @@ network: true
 overview: 'DBSync is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Integration, Replication, Cloud Workflow, AI Agents, and Enterprise.
 
 
-  DBSync''s developer surface includes support, pricing, getting-started guide, documentation, and 12 more developer resources.'
+  DBSync''s developer surface includes support, pricing, getting-started guide, documentation, and 16 more developer resources.'
 plans:
-- name: Mydbsync Plans Pricing
+- name: DBSync Plans Pricing
   plan_count: 3
   slug: mydbsync-plans-pricing
-random_paper: 9
+random_paper: 33
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 15.1
+      score: 14.3
+      weight: 0.15
+    base: 31.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.61
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 34.9
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 33.8
+    operational_transparency: 9.5
+  previous_composite: 31.4
   provenance:
     conformance: first-party
   regulatory:
@@ -165,17 +206,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Mydbsync Domain Security
+  name: DBSync Domain Security
   slug: mydbsync-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mydbsync

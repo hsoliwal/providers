@@ -18,123 +18,335 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 21
+- acting_count: 17
   human_in_the_loop: 0
-  name: Enrich So Agentic Access
+  name: Enrich Agentic Access
   operation_count: 64
   slug: enrich-so-agentic-access
-  summary_line: 64 operations · 21 acting
+  summary_line: 64 operations · 17 acting
 api_count: 7
 apis:
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Find a professional email from a first name, last name and company domain, single or in batches of up to 500,000 leads.
   name: Enrich Email Finder API
+  phrasing_intents:
+  - id: findProfessionalEmail
+    intent: Find a professional email from a name and domain
+    question: How do I find a person's work email from their first name, last name and company domain?
+  - id: findEmailsBatch
+    intent: Submit a batch of names and domains to find emails
+    question: Can I find professional emails for many people in one request?
+  - id: getEmailFinderBatchStatus
+    intent: Check a batch email lookup's progress
+    question: Has my batch of email lookups finished yet?
+  - id: getEmailFinderBatchResults
+    intent: Get the results of a finished email batch
+    question: Where do I get the emails found in my batch?
+  phrasing_ops: 4
   slug: enrich-so-email-finder-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Search, count, reveal, enrich, unlock and export leads across people and organizations, with saved searches and asynchronous reveal and export jobs.
   name: Enrich Lead Finder API
+  phrasing_intents:
+  - id: searchLeads
+    intent: Search people, companies and insights
+    question: How do I find people and companies matching a set of filters?
+  - id: countMatchingLeads
+    intent: Count leads matching filters
+    question: How many leads match my filters without returning records?
+  - id: revealContactInfo
+    intent: Reveal email and phone for leads
+    question: How do I get the email address of a lead I found?
+  - id: enrichLeads
+    intent: Enrich leads with email or phone
+    question: What does it cost to enrich a lead with a phone number compared to an email?
+  - id: exportLeads
+    intent: Export leads to CSV
+    question: How do I export leads to a CSV file with their email addresses?
+  - id: listExportJobs
+    intent: List lead export jobs
+    question: Which CSV exports have I run recently?
+  - id: getExportJob
+    intent: Check a lead export job
+    question: Has my lead export finished yet?
+  - id: downloadExportJob
+    intent: Download a lead export CSV
+    question: Where do I download the CSV file from a completed lead export?
+  phrasing_ops: 16
   slug: enrich-so-lead-finder-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Find phone and mobile numbers for a person from an email address or profile URL, single or in bulk.
   name: Enrich Phone Finder API
+  phrasing_intents:
+  - id: findPhoneNumbers
+    intent: Find phone numbers for a person
+    question: Can I get a person's phone number from their email address?
+  - id: findPhoneNumbersBatch
+    intent: Submit people for phone lookup in bulk
+    question: Can I submit a batch of people to find their phone numbers asynchronously?
+  - id: createPhoneBulkJob
+    intent: Submit a large batch of people for phone lookup
+    question: Can I submit up to 500,000 emails or profile URLs for phone lookup?
+  - id: getPhoneBulkJobStatus
+    intent: Check a bulk phone lookup job's progress
+    question: How far along is my bulk phone lookup job?
+  - id: getPhoneBulkJobResults
+    intent: Get results of a bulk phone lookup
+    question: Which people actually had phone numbers found in my bulk lookup?
+  phrasing_ops: 5
   slug: enrich-so-phone-finder-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: List team members and manage pending team invitations for the organization behind the API key.
   name: Enrich Teams API
+  phrasing_intents:
+  - id: inviteTeamMember
+    intent: Invite someone to a team
+    question: How do I invite a colleague to join my team?
+  - id: listTeamInvitations
+    intent: List pending team invitations
+    question: Who has been invited to my team but hasn't accepted yet?
+  - id: cancelInvitation
+    intent: Cancel a pending team invitation
+    question: Can I withdraw an invitation before the person accepts?
+  - id: listTeamMembers
+    intent: List everyone in a team
+    question: Who are the members of my team and what roles do they hold?
+  phrasing_ops: 4
   slug: enrich-so-teams-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Find employees at a company and run cascading ICP (ideal customer profile) people searches.
   name: Enrich People Search API
+  phrasing_intents:
+  - id: employeeFinder
+    intent: Find employees at a company
+    question: How do I find the people at a company from its LinkedIn URL?
+  - id: waterfallIcpSearch
+    intent: Search people with cascading ICP filters
+    question: How do I find people at a company using a cascading ICP filter?
+  phrasing_ops: 2
   slug: enrich-so-people-search-api
-- baseURL: https://dev.enrich.so/api/v3
-  baseurl_source: declared
+- baseURL: https://api.enrich.so
+  baseurl_source: contract
   description: The Authentication API from Enrich — 1 operation(s) for authentication.
   name: Enrich Authentication API
+  phrasing_intents:
+  - id: getV1ApiAuth
+    intent: Get an API authentication token
+    question: How do I get an API key to call Enrich Labs services?
+  phrasing_ops: 1
   slug: enrich-so-authentication-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The Company Followers API from Enrich — 7 operation(s) for company followers.
   name: Enrich Company Followers API
+  phrasing_intents:
+  - id: continueCompanyFollowerScrape
+    intent: Continue a partial company follower scrape
+    question: How do I fill the gap in a company follower scrape that under-delivered?
+  - id: checkCompanyFollowerLimit
+    intent: Check the company follower scraping limit
+    question: What is my team's daily company follower scraping limit?
+  - id: exportCompanyFollowerCsv
+    intent: Export company follower results as CSV
+    question: How do I download the scraped company follower profiles as a CSV?
+  - id: getCompanyFollowerProgress
+    intent: Check a company follower scrape's progress
+    question: Is my company follower data scrape finished?
+  - id: getCompanyFollowerResults
+    intent: Get company follower profiles for a batch
+    question: What company follower profiles were found in my completed batch?
+  phrasing_ops: 5
   slug: enrich-so-company-followers-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The Company Followers/Count Estimation API from Enrich — 2 operation(s) for company followers/count estimation.
   name: Enrich Company Followers/Count Estimation API
+  phrasing_intents:
+  - id: startCountEstimate
+    intent: Estimate a company's followers by filters
+    question: How many people at a company match certain job titles or seniority?
+  - id: getCountEstimateStatus
+    intent: Get a follower count estimation result
+    question: Is my follower count estimation finished?
+  phrasing_ops: 2
   slug: enrich-so-company-followers-count-estimation-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The Email Validation API from Enrich — 4 operation(s) for email validation.
   name: Enrich Email Validation API
+  phrasing_intents:
+  - id: validateEmail
+    intent: Check whether an email is deliverable
+    question: Is a given email address deliverable?
+  - id: batchValidateEmails
+    intent: Validate a batch of emails
+    question: How do I validate up to half a million emails in one request?
+  - id: getEmailValidationBatchStatus
+    intent: Check a batch validation's progress
+    question: Has my batch of email validations finished yet?
+  - id: getEmailValidationBatchResults
+    intent: Get the results of an email validation batch
+    question: Where do I get the deliverability results for a batch of emails?
+  phrasing_ops: 4
   slug: enrich-so-email-validation-api
-- baseURL: https://dev.enrich.so/api/v3
-  baseurl_source: declared
+- baseURL: https://api.enrich.so
+  baseurl_source: contract
   description: The Enrich API from Enrich — 1 operation(s) for enrich.
   name: Enrich API
+  phrasing_intents:
+  - id: getV2ApiPerson
+    intent: Enrich a person by email
+    question: Can I enrich a person's profile from just their email address?
+  phrasing_ops: 1
   slug: enrich-so-enrich-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The IP to Company API from Enrich — 4 operation(s) for ip to company.
   name: Enrich IP to Company API
+  phrasing_intents:
+  - id: ipToCompany
+    intent: Resolve a company from an IP address
+    question: Which company owns a given IP address?
+  - id: batchIpToCompany
+    intent: Look up many IPs in one batch
+    question: How do I resolve company and geolocation for thousands of IPs at once?
+  - id: getIpToCompanyBatchStatus
+    intent: Check a batch lookup's progress
+    question: Has my IP batch lookup finished yet?
+  - id: getIpToCompanyBatchResults
+    intent: Get results of a finished IP batch
+    question: Where do I download the company results from a finished batch?
+  phrasing_ops: 4
   slug: enrich-so-ip-to-company-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The Reverse Email Lookup API from Enrich — 4 operation(s) for reverse email lookup.
   name: Enrich Reverse Email Lookup API
+  phrasing_intents:
+  - id: bulkReverseLookup
+    intent: Look up many emails in one batch
+    question: How do I enrich a whole list of email addresses at once?
+  - id: getBulkLookupStatus
+    intent: Check a bulk lookup's progress
+    question: Has my bulk email lookup finished yet?
+  - id: getBulkLookupResults
+    intent: Get the results of a bulk lookup
+    question: Where do I get the professional profiles from a bulk lookup?
+  - id: reverseLookup
+    intent: Look up one professional profile by email
+    question: How do I find a person's professional profile from their email?
+  phrasing_ops: 4
   slug: enrich-so-reverse-email-lookup-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: The Wallets API from Enrich — 2 operation(s) for wallets.
   name: Enrich Wallets API
+  phrasing_intents:
+  - id: getWalletBalance
+    intent: Check my credit balance
+    question: How many credits are left on my Enrich credit wallet?
+  - id: getWalletTransactions
+    intent: List credit wallet transactions
+    question: What has been deducted from my credit wallet recently?
+  phrasing_ops: 2
   slug: enrich-so-wallets-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Credit balance and transaction history.
   name: Enrich Account API
+  phrasing_intents:
+  - id: getCreditBalance
+    intent: Check my prepaid credit balance
+    question: How many prepaid credits do I have left?
+  - id: getTransactionHistory
+    intent: List credit transaction history
+    question: What credit transactions have been charged or refunded against my account?
+  phrasing_ops: 2
   slug: enrich-so-account-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: IP-to-company resolution and LinkedIn company-follower scraping.
   name: Enrich Company Intelligence API
+  phrasing_intents:
+  - id: resolveCompanyFromIp
+    intent: Resolve a company from an IP address
+    question: Which company and country owns a given IP address?
+  - id: startCompanyFollowerScrape
+    intent: Scrape a company's LinkedIn followers
+    question: How do I pull the LinkedIn followers of a company page?
+  - id: getCompanyFollowerResults
+    intent: Get a company follower scrape's results
+    question: Where do I fetch the profiles scraped from a company's followers?
+  phrasing_ops: 3
   slug: enrich-so-company-intelligence-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Validate email addresses for deliverability.
   name: Enrich Email Verification API
+  phrasing_intents:
+  - id: validateEmail
+    intent: Check whether an email is deliverable
+    question: Is a given email address valid and deliverable?
+  - id: validateEmailsBatch
+    intent: Validate up to 500,000 emails in one batch
+    question: Can I validate a large list of emails at once?
+  phrasing_ops: 2
   slug: enrich-so-email-verification-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
   description: Reverse email lookup returning a person's professional profile.
   name: Enrich Person Enrichment API
+  phrasing_intents:
+  - id: lookupProfileByEmail
+    intent: Look up a professional profile by email
+    question: Can I get a person's headline, company and skills from just their email?
+  - id: lookupProfilesBatch
+    intent: Look up many profiles in a batch
+    question: Can I submit a list of emails for enrichment in one request?
+  - id: getBulkLookupResults
+    intent: Check a bulk lookup batch
+    question: Has my batch of email lookups finished?
+  phrasing_ops: 3
   slug: enrich-so-person-enrichment-api
 - baseURL: https://dev.enrich.so/api/v3
   baseurl_source: declared
@@ -180,7 +392,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/enrich-so/capabilities/enrich-so-capability-edges.yml
-  title: ''
+  title: Enrich Business Capability Map
   type: CapabilityMap
   url: capabilities/enrich-so-capability-edges.yml
 - group: other
@@ -374,13 +586,28 @@ common:
   title: ''
   type: OpenCollection
   url: collections/enrich-so.opencollection.json
+- group: commercial
+  href: https://artifacts.apis.io/enrich-so/terms/enrich-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enrich-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enrich-so/privacy/enrich-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enrich-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enrich-so/eligibility/enrich-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enrich-so-eligibility.yml
 created: '2026-07-11'
 description: Enrich (enrich.so), operated by Enrich Labs, is a person and company data enrichment API for B2B go-to-market, sales, and web intelligence teams. From a single REST interface at https://dev.enrich.so/api/v3 it resolves a professional profile from an email address (reverse email lookup), finds and verifies professional email addresses, finds mobile and phone numbers, resolves a company and geolocation from an IP address, searches a lead-finder database of people and organizations, finds employees at a company, and scrapes LinkedIn company followers. Fifty-one operations across nine products, every one of them metered against a single prepaid credit balance and refunded when a lookup finds nothing. Every bulk product follows one submit/poll/results shape with reserve-and-settle billing, ten typed webhook callbacks, RFC 9457 problem details on every error, and official TypeScript and Go SDKs. Enrich also operates a first-party remote MCP server at mcp.enrich.so with OAuth 2.0 and
   dynamic client registration.
 finops:
 - has_sources: true
   method: searched
-  name: Enrich So Finops
+  name: Enrich Finops
   primary_unit: ''
   service_category: Data Enrichment and Intelligence
   slug: enrich-so-finops
@@ -395,24 +622,24 @@ modified: '2026-09-16'
 name: Enrich
 nav: Providers
 network: true
-overview: 'Enrich publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Email Finder API, Lead Finder API, Phone Finder API, and 15 more. Tagged areas include Data Enrichment, Contact Discovery, Web Intelligence, B2B Data, and Lead Enrichment.
+overview: 'Enrich publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Email Finder API, Lead Finder API, Phone Finder API, and 15 more. Tagged areas include Data Enrichment, Contact Discovery, Web Intelligence, B2B Data, and Lead Enrichment.
 
 
   The Enrich catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Enrich''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, pricing, and 35 more developer resources.'
+  Enrich''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, pricing, and 38 more developer resources.'
 plans:
-- name: Enrich So Plans Pricing
+- name: Enrich Plans Pricing
   plan_count: 3
   slug: enrich-so-plans-pricing
-- name: Enrich So Price Estimates
+- name: Enrich Price Estimates
   plan_count: 0
   slug: enrich-so-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 18
-  name: Enrich So Rate Limits
+  name: Enrich Rate Limits
   slug: enrich-so-rate-limits
 rules:
 - authorship: generated
@@ -428,29 +655,52 @@ rules:
     warn: 12
   slug: enrich-so-rules
 scopes:
-- name: Enrich So Scopes
+- name: Enrich Scopes
   scope_count: 1
   slug: enrich-so-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 64.1
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.54
+      facet: regulatory
+      mean: 15.1
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.31
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 65.8
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 61.9
-    developer_ergonomics: 62.5
+    contract_quality: 62.9
+    developer_ergonomics: 61.0
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 64.1
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -466,9 +716,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -476,11 +726,11 @@ score:
 screenshot: https://apis.io/screenshots/enrich-so/enrich-so-2026-07-25T213424.png
 security:
 - kind: authentication
-  name: Enrich So Authentication
+  name: Enrich Authentication
   slug: enrich-so-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Enrich So Domain Security
+  name: Enrich Domain Security
   slug: enrich-so-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -244,6 +254,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/blink-ledger-systems-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/blink-ledger-systems/terms/blink-ledger-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blink-ledger-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blink-ledger-systems/privacy/blink-ledger-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blink-ledger-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blink-ledger-systems/eligibility/blink-ledger-systems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blink-ledger-systems-eligibility.yml
 created: '2026-07-17'
 description: Blink (Blink Ledger Systems Inc.) builds online identity and payment technologies for digital publishers. A single Blink account works across publishers, giving readers one universal login and frictionless payment so they can subscribe, donate, or buy an individual article or podcast with one click, or enable autopay for small frequent purchases. Publishers integrate three products — Blink Identity, Blink Pay and Blink Donate — through one hosted JavaScript SDK that places Blink-managed panels into the page, a dashboard-configured User Journeys rules engine, four server-side JSON endpoints for OAuth2 login, and a signed webhook notification stream covering subscription, payment and donation events. Founded 2017; incorporated in the US in 2018 and surfaced in the API Evangelist network as a Polychain portfolio company.
 image: https://blink.net/resources/favicon.png
@@ -276,14 +301,14 @@ modified: '2026-10-06'
 name: Blink Ledger Systems
 nav: Providers
 network: true
-overview: 'Blink Ledger Systems publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, OAuth Applications API, Users API, and 2 more. Tagged areas include Company, Infrastructure, Payments, Identity, and Authentication.
+overview: 'Blink Ledger Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, OAuth Applications API, Users API, and 2 more. Tagged areas include Company, Infrastructure, Payments, Identity, and Authentication.
 
 
   The Blink Ledger Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Blink Ledger Systems'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 27 more developer resources.'
-random_paper: 21
+  Blink Ledger Systems'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 30 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -299,23 +324,40 @@ rules:
   slug: blink-ledger-systems-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 19.5
+      score: 9.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 34.4
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 34.1
+    operational_transparency: 33.3
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,9 +373,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

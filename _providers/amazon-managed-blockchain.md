@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -46,29 +57,119 @@ agentic_access:
   operation_count: 27
   slug: amazon-managed-blockchain-agentic-access
   summary_line: 27 operations · 14 acting
-api_count: 1
+api_count: 5
 apis:
-- baseURL: https://managedblockchain.amazonaws.com
+- baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Accessors API from Amazon Managed Blockchain — 2 operation(s) for accessors.
   name: Amazon Managed Blockchain Accessors API
+  phrasing_intents:
+  - id: CreateAccessor
+    intent: Create a billing token accessor
+    question: How do I create a billing token for an Ethereum node?
+  - id: ListAccessors
+    intent: List Ethereum node accessors
+    question: Which accessors have I created for token-based access to Ethereum nodes?
+  - id: DeleteAccessor
+    intent: Delete an accessor
+    question: How do I delete an accessor so its billing token stops working?
+  - id: GetAccessor
+    intent: Get an accessor
+    question: What information is stored in a specific accessor?
+  phrasing_ops: 4
   slug: amazon-managed-blockchain-accessors-api
-- baseURL: https://managedblockchain.amazonaws.com
+- baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Invitations API from Amazon Managed Blockchain — 2 operation(s) for invitations.
   name: Amazon Managed Blockchain Invitations API
+  phrasing_intents:
+  - id: ListInvitations
+    intent: List invitations to join a network
+    question: Which invitations to join a Hyperledger Fabric network have I received?
+  - id: RejectInvitation
+    intent: Reject an invitation to join a network
+    question: How do I decline an invitation to join a Hyperledger Fabric network?
+  phrasing_ops: 2
   slug: amazon-managed-blockchain-invitations-api
-- baseURL: https://managedblockchain.amazonaws.com
+- baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Networks API from Amazon Managed Blockchain — 9 operation(s) for networks.
   name: Amazon Managed Blockchain Networks API
+  phrasing_intents:
+  - id: CreateNetwork
+    intent: Create a blockchain network
+    question: How do I create a new Hyperledger Fabric network?
+  - id: ListNetworks
+    intent: List blockchain networks
+    question: Which blockchain networks does my AWS account participate in?
+  - id: GetNetwork
+    intent: Get a blockchain network
+    question: What are the details of one blockchain network?
+  - id: CreateMember
+    intent: Invite a member to a network
+    question: How do I invite a new member to a Hyperledger Fabric network?
+  - id: ListMembers
+    intent: List members of a network
+    question: Who are the members of a Hyperledger Fabric network?
+  - id: DeleteMember
+    intent: Remove a member from a network
+    question: How do I remove a member from a Hyperledger Fabric network?
+  - id: GetMember
+    intent: Get a network member
+    question: What are the details of one member in a network?
+  - id: UpdateMember
+    intent: Update a member's configuration
+    question: How do I change the log publishing settings of a network member?
+  phrasing_ops: 18
   slug: amazon-managed-blockchain-networks-api
-- baseURL: https://managedblockchain.amazonaws.com
+- baseURL: https://managedblockchain.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Managed Blockchain — 2 operation(s) for tags.
   name: Amazon Managed Blockchain Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: What tags are applied to a managed blockchain resource?
+  - id: TagResource
+    intent: Tag a resource with keys and values
+    question: How do I tag a managed blockchain resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from a managed blockchain resource?
+  phrasing_ops: 3
   slug: amazon-managed-blockchain-tags-api
-artifact_total: 491
+- baseURL: https://managedblockchain-query.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Managed Blockchain Operations API from Amazon Managed Blockchain — 9 operation(s) for managed blockchain operations.
+  name: Amazon Managed Blockchain Managed Blockchain Operations API
+  phrasing_intents:
+  - id: BatchGetTokenBalance
+    intent: Get balances for several tokens at once
+    question: Can I check the balances of many tokens in one call?
+  - id: GetAssetContract
+    intent: Get details of a deployed contract
+    question: What information is stored for a contract deployed on my blockchain network?
+  - id: GetTokenBalance
+    intent: Get a token balance for an address
+    question: How much of a native or ERC token does a wallet or contract hold?
+  - id: GetTransaction
+    intent: Get details of a confirmed transaction
+    question: What happened in a transaction that is confirmed but not yet final?
+  - id: ListAssetContracts
+    intent: List contracts deployed by an address
+    question: Which contracts has a given address deployed?
+  - id: ListFilteredTransactionEvents
+    intent: List transaction events for an address on Bitcoin
+    question: Can I see only the transaction events for an address on Bitcoin?
+  - id: ListTokenBalances
+    intent: List token balances for an address or contract
+    question: What tokens does a wallet or contract own?
+  - id: ListTransactionEvents
+    intent: List events for a transaction
+    question: What events happened on a transaction, even if it's not final?
+  phrasing_ops: 9
+  slug: amazon-managed-blockchain-operations-api
+artifact_total: 504
 collections:
 - collection_type: postman
   name: Amazon Managed Blockchain Accessors API
@@ -95,9 +196,134 @@ collections:
   name: Amazon Managed Blockchain Accessors Tags API
   slug: open-amazon-managed-blockchain-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/rules/amazon-managed-blockchain-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-blockchain-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/rules/amazon-managed-blockchain-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-blockchain-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/rules/amazon-managed-blockchain-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-blockchain-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/vocabulary/amazon-managed-blockchain-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-managed-blockchain-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-blockchain/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/data-model/amazon-managed-blockchain-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-managed-blockchain-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-blockchain/cli/amazon-managed-blockchain-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-managed-blockchain-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-managed-blockchain/changelog/amazon-managed-blockchain-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-managed-blockchain-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/conventions/amazon-managed-blockchain-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-managed-blockchain-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/conventions/amazon-managed-blockchain-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-managed-blockchain-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-end-of-support.html
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/lifecycle/amazon-managed-blockchain-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-managed-blockchain-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/errors/amazon-managed-blockchain-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-managed-blockchain-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-blockchain/conformance/amazon-managed-blockchain-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-managed-blockchain-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-blockchain/llms/amazon-managed-blockchain-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-managed-blockchain-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-managed-blockchain/well-known/amazon-managed-blockchain-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-managed-blockchain-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-blockchain/well-known/amazon-managed-blockchain-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-managed-blockchain-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-blockchain/hosts/amazon-managed-blockchain-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-managed-blockchain-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-blockchain/integrations/amazon-managed-blockchain-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-managed-blockchain-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-blockchain/vendors/amazon-managed-blockchain-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-managed-blockchain-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-blockchain/packages/amazon-managed-blockchain-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-managed-blockchain-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-blockchain/packages/amazon-managed-blockchain-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-managed-blockchain-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-managed-blockchain/capabilities/amazon-managed-blockchain-capability-edges.yml
-  title: ''
+  title: Amazon Managed Blockchain Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-managed-blockchain-capability-edges.yml
 - group: commercial
@@ -202,6 +428,30 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-managed-blockchain-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-managed-blockchain/terms/amazon-managed-blockchain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-managed-blockchain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-blockchain/privacy/amazon-managed-blockchain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-managed-blockchain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-blockchain/eligibility/amazon-managed-blockchain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-managed-blockchain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-managed-blockchain/ai-preferences/amazon-managed-blockchain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-managed-blockchain-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Managed Blockchain is a fully managed service that allows you to create and manage scalable blockchain networks using popular open-source frameworks such as Hyperledger Fabric and Ethereum. It eliminates the overhead required to create the network or join a public network, and automatically scales to meet the demands of thousands of applications running millions of transactions.
 examples:
@@ -684,6 +934,13 @@ finops:
   slug: amazon-managed-blockchain-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-managed-blockchain.png
+integrations:
+- description: Store blockchain application code and configuration in S3 buckets.
+  name: Amazon S3
+- description: Encrypt blockchain network data using AWS Key Management Service.
+  name: AWS KMS
+- description: Monitor blockchain node and network metrics in CloudWatch.
+  name: Amazon CloudWatch
 json_schemas:
 - name: AccessDeniedException
   property_count: 0
@@ -814,6 +1071,9 @@ json_schemas:
 - name: GetProposalOutput
   property_count: 1
   slug: amazon-managed-blockchain-get-proposal-output
+- name: GetTransactionInput
+  property_count: 3
+  slug: amazon-managed-blockchain-get-transaction-input
 - name: IllegalActionException
   property_count: 0
   slug: amazon-managed-blockchain-illegal-action-exception
@@ -853,6 +1113,12 @@ json_schemas:
 - name: ListAccessorsOutput
   property_count: 2
   slug: amazon-managed-blockchain-list-accessors-output
+- name: ListAssetContractsInput
+  property_count: 3
+  slug: amazon-managed-blockchain-list-asset-contracts-input
+- name: ListFilteredTransactionEventsInput
+  property_count: 8
+  slug: amazon-managed-blockchain-list-filtered-transaction-events-input
 - name: ListInvitationsInput
   property_count: 0
   slug: amazon-managed-blockchain-list-invitations-input
@@ -895,6 +1161,15 @@ json_schemas:
 - name: ListTagsForResourceResponse
   property_count: 1
   slug: amazon-managed-blockchain-list-tags-for-resource-response
+- name: ListTokenBalancesInput
+  property_count: 4
+  slug: amazon-managed-blockchain-list-token-balances-input
+- name: ListTransactionEventsInput
+  property_count: 5
+  slug: amazon-managed-blockchain-list-transaction-events-input
+- name: ListTransactionsInput
+  property_count: 8
+  slug: amazon-managed-blockchain-list-transactions-input
 - name: LogConfiguration
   property_count: 1
   slug: amazon-managed-blockchain-log-configuration
@@ -1614,20 +1889,20 @@ modified: '2026-09-16'
 name: Amazon Managed Blockchain
 nav: Providers
 network: true
-overview: 'Amazon Managed Blockchain publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessors API, Invitations API, Networks API, and 1 more. Tagged areas include Amazon Web Services, Blockchain, Distributed Ledger, Hyperledger Fabric, and Ethereum.
+overview: 'Amazon Managed Blockchain is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Accessors API, Invitations API, Networks API, and 2 more. Tagged areas include Amazon Web Services, Blockchain, Distributed Ledger, Hyperledger Fabric, and Ethereum.
 
 
-  The Amazon Managed Blockchain catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Managed Blockchain catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Managed Blockchain''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, and 18 more developer resources.'
+  Amazon Managed Blockchain''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 48 more developer resources.'
 plans:
 - name: Amazon Managed Blockchain Plans Pricing
   plan_count: 5
   slug: amazon-managed-blockchain-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
-- limit_count: 5
+- limit_count: 14
   name: Amazon Managed Blockchain Rate Limits
   slug: amazon-managed-blockchain-rate-limits
 rules:
@@ -1643,6 +1918,18 @@ rules:
     warn: 4
   slug: amazon-managed-blockchain-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Managed Blockchain API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-managed-blockchain-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -1655,39 +1942,59 @@ rules:
     warn: 11
   slug: amazon-managed-blockchain-spectral-rules
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 80.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 76.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.26
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    artifact_dirs: 48
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.1
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 63.5
-    developer_ergonomics: 56.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.4
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 72.7
+    discoverability: 91.1
+    operational_transparency: 78.6
+  previous_composite: 80.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 100.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1710,6 +2017,12 @@ security:
   name: Amazon Managed Blockchain Trust Center
   slug: amazon-managed-blockchain-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: provision-fabric-node
+  slug: amazon-managed-blockchain-provision-fabric-node
+- name: query-token-balances
+  slug: amazon-managed-blockchain-query-token-balances
 slug: amazon-managed-blockchain
 tags:
 - Amazon Web Services

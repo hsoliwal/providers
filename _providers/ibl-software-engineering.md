@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,10 +105,21 @@ overview: 'IBL Software Engineering is profiled on the [APIs.io](https://apis.io
 
 
   IBL Software Engineering''s developer surface includes documentation, getting-started guide, support, and 7 more developer resources.'
-random_paper: 15
+random_paper: 39
 score:
   band: minimal
-  composite: 7.2
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 15.1
+      score: 13.3
+      weight: 0.15
+    base: 11.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.82
   coverage:
     artifact_dirs: 8
     catalog_earned: 22.0
@@ -106,21 +127,21 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 40.2
-    operational_transparency: 7.9
+    developer_ergonomics: 25.6
+    discoverability: 41.1
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.8
+  previous_composite: 10.6
   provenance:
     mcp: unknown
   regulatory:
@@ -128,9 +149,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -139,7 +160,7 @@ score:
 screenshot: https://apis.io/screenshots/ibl-software-engineering/ibl-software-engineering-2026-11-03T133810.png
 security:
 - kind: domain-security
-  name: Ibl Software Engineering Domain Security
+  name: IBL Software Engineering Domain Security
   slug: ibl-software-engineering-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ibl-software-engineering

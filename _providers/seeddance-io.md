@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,44 +8,132 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: SeedVideo AI Agentic Access
+  operation_count: 3
+  slug: seeddance-io-agentic-access
+  summary_line: 3 operations · 1 acting
 api_count: 1
 apis:
 - description: Use the SeedVideo AI API to create video tasks, track their status, and check your available credits.
   name: SeedVideo AI
   slug: seedvideo-ai
-artifact_total: 4
+- baseURL: https://www.seeddance.io
+  baseurl_source: declared
+  description: Check total, reserved, and available credits.
+  name: SeedVideo AI Credits API
+  slug: seeddance-io-credits-api
+- baseURL: https://www.seeddance.io
+  baseurl_source: declared
+  description: Check the status of tasks created by your account.
+  name: SeedVideo AI Tasks API
+  slug: seeddance-io-tasks-api
+- baseURL: https://www.seeddance.io
+  baseurl_source: declared
+  description: Create videos with Seedance models.
+  name: SeedVideo AI Video generation API
+  slug: seeddance-io-video-generation-api
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/seeddance-io/capabilities/seeddance-io-capability-edges.yml
+  title: SeedVideo AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/seeddance-io-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/seeddance-io/rate-limits/seeddance-io-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/seeddance-io-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/conventions/seeddance-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/seeddance-io-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/seeddance-io/agentic-access/seeddance-io-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/seeddance-io-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/rules/seeddance-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/seeddance-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/json-ld/seeddance-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/seeddance-io-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/vocabulary/seeddance-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/seeddance-io-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/seeddance-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/data-model/seeddance-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/seeddance-io-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/seeddance-io/errors/seeddance-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/seeddance-io-problem-types.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.seeddance.io/press
 - group: commercial
   href: https://artifacts.apis.io/seeddance-io/plans/seeddance-io-plans-pricing.yml
   title: ''
@@ -118,64 +206,146 @@ common:
   title: ''
   type: Documentation
   url: https://www.seeddance.io/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.seeddance.io/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.seeddance.io/docs/createVideoGeneration
 created: '2026-11-04'
 description: SeedVideo AI provides all‑in‑one access to Seedance, Veo, Kling and other top‑tier video models. The platform enables developers to create production‑ready videos from text, images or video in seconds via a REST API, offering generation, upscaling, and model selection capabilities for AI‑driven video creation.
 image: https://www.seeddance.io/uploads/a27d29e09f0572ad727363ef49ac2fca.png
+json_schemas:
+- name: Credits
+  property_count: 3
+  slug: seeddance-io-credits
+- name: TaskAccepted
+  property_count: 3
+  slug: seeddance-io-task-accepted
+- name: Task
+  property_count: 8
+  slug: seeddance-io-task
+- name: VideoGenerationRequest
+  property_count: 13
+  slug: seeddance-io-video-generation-request
+jsonld:
+- class_count: 6
+  name: Seeddance Io Context
+  property_count: 24
+  slug: seeddance-io-context
 layout: provider
-modified: '2026-11-04'
+modified: '2026-12-03'
 name: SeedVideo AI
 nav: Providers
 network: true
-overview: 'SeedVideo AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Video Generation, Video Generation, Image-to-Video, and Creative Tools.
+overview: 'SeedVideo AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including SeedVideo AI, Credits API, Tasks API, and 1 more. Tagged areas include AI Video Generation, Video Generation, Image-to-Video, and Creative Tools.
 
 
-  SeedVideo AI''s developer surface includes changelog, authentication, support, pricing, engineering blog, documentation, and 10 more developer resources.'
+  The SeedVideo AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  SeedVideo AI''s developer surface includes changelog, authentication, support, pricing, engineering blog, documentation, getting-started guide, and 22 more developer resources.'
 plans:
-- name: Seeddance Io Plans Pricing
+- name: SeedVideo AI Plans Pricing
   plan_count: 3
   slug: seeddance-io-plans-pricing
-random_paper: 9
+random_paper: 25
+rate_limits:
+- limit_count: 1
+  name: SeedVideo AI Rate Limits
+  slug: seeddance-io-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: SeedVideo AI API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: seeddance-io-rules
 score:
-  band: thin
-  composite: 27.7
+  band: developing
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 17.9
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.86
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 44.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 71.0
+    artifact_dirs: 27
+    catalog_earned: 77.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 63.2
-    contract_governance: 4.5
-    contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 57.1
-    operational_transparency: 15.8
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 79.3
+    developer_ergonomics: 48.3
+    discoverability: 66.1
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.7
   provenance:
+    agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Seeddance Io Authentication
+  name: SeedVideo AI Authentication
   slug: seeddance-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Seeddance Io Domain Security
+  name: SeedVideo AI Domain Security
   slug: seeddance-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: video-generation
+  slug: seeddance-io-video-generation-skill
 slug: seeddance-io
 tags:
 - AI Video Generation

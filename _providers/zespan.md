@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Zespan AI agent reliability platform
@@ -52,7 +62,7 @@ apis:
   description: 'Zespan API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-19); not the provider''s own document.'
   name: Zespan API
   slug: zespan-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Zespan Webhooks
@@ -195,6 +205,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zespan.com/privacy-policy
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.zespan.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.zespan.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -210,6 +228,14 @@ coverage:
   state: gated
 created: '2026-10-19'
 description: Zespan provides AI agent reliability tooling that detects and prevents silent mistakes in production AI agents. It offers guardrails, monitoring, tracing, evaluation, and cost management across major LLM providers. Users can self‑host or use a SaaS version, integrating with OpenAI, Anthropic, Google Gemini, AWS Bedrock, LangChain, CrewAI, and more, to ensure AI agents behave as intended.
+finops:
+- has_sources: true
+  method: derived
+  name: Zespan Finops
+  primary_unit: seat
+  service_category: ''
+  slug: zespan-finops
+  template: false
 image: https://zespan.com/dashboard.png
 json_schemas:
 - name: GetV1OrgsOrgidPoliciesResponse
@@ -246,12 +272,12 @@ overview: 'Zespan is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Zespan catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Zespan''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
+  Zespan''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Zespan Plans Pricing
   plan_count: 5
   slug: zespan-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -267,23 +293,34 @@ rules:
   slug: zespan-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 49.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.47
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 28
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 38.1
+    contract_quality: 34.2
+    developer_ergonomics: 62.1
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 49.0
+    operational_transparency: 35.7
+  previous_composite: 50.3
   provenance:
     conformance: derived
     contracts:
@@ -297,13 +334,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/zespan/zespan-2026-11-03T150514.png
 security:
 - kind: authentication
@@ -313,7 +351,7 @@ security:
 - kind: domain-security
   name: Zespan Domain Security
   slug: zespan-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: zespan
 tags:
 - Artificial Intelligence

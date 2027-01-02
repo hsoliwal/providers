@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,6 +72,7 @@ apis:
   slug: balena-supervisor-api
 - baseURL: https://api.balena-cloud.com/v7
   baseurl_source: declared
+  conformant_ops: 2
   description: Fleets (applications)
   name: Balena Applications API
   slug: balena-applications-api
@@ -100,7 +111,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/balena/capabilities/balena-capability-edges.yml
-  title: ''
+  title: Balena Business Capability Map
   type: CapabilityMap
   url: capabilities/balena-capability-edges.yml
 - group: commercial
@@ -203,10 +214,39 @@ common:
   title: ''
   type: ChangeLog
   url: https://github.com/balena-io/balena-cli/blob/master/CHANGELOG.md
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.balena.io/partners
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.balena.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/balena/terms/balena-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/balena-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/balena/privacy/balena-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/balena-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/balena/eligibility/balena-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/balena-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/balena/ai-preferences/balena-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/balena-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/balena/data-license/balena-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/balena-data-license.yml
 created: '2026-05-23'
 description: Balena is a complete platform for building, deploying, and managing fleets of connected Linux devices. The platform combines balenaOS, balenaEngine, balenaCloud, the balena CLI, and the balena SDK so teams can build container-based device images and continuously deliver them to devices in the field. The balenaCloud REST API exposes device, fleet, release, and organization management using OData-style queries.
 finops:
@@ -223,13 +263,13 @@ modified: '2026-05-23'
 name: Balena
 nav: Providers
 network: true
-overview: 'Balena publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Device Tags API, Devices API, and 4 more. Tagged areas include Containers, Device Management, Edge, Embedded Linux, and Fleet Management.
+overview: 'Balena publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Applications API, Device Tags API, Devices API, and 4 more. Tagged areas include Containers, Device Management, Edge, Embedded Linux, and Fleet Management.
 
 
   The Balena catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Balena''s developer surface includes authentication, documentation, CLI, GitHub presence, engineering blog, pricing, support, and 18 more developer resources.'
+  Balena''s developer surface includes authentication, documentation, CLI, GitHub presence, engineering blog, pricing, support, and 24 more developer resources.'
 plans:
 - name: Balena Plans Pricing
   plan_count: 12
@@ -256,24 +296,41 @@ rules:
     warn: 1
   slug: balena-rules
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 13.6
-    contract_quality: 45.3
-    developer_ergonomics: 42.9
+    contract_quality: 51.3
+    developer_ergonomics: 44.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 53.1
+    operational_transparency: 47.6
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     contracts:
@@ -286,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

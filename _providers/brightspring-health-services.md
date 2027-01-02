@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -101,6 +111,31 @@ common:
   title: ''
   type: Support
   url: https://www.brightspringhealth.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/brightspring-health-services/terms/brightspring-health-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brightspring-health-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brightspring-health-services/privacy/brightspring-health-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brightspring-health-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brightspring-health-services/eligibility/brightspring-health-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brightspring-health-services-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brightspring-health-services/ai-preferences/brightspring-health-services-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brightspring-health-services-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brightspring-health-services/data-license/brightspring-health-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brightspring-health-services-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: BrightSpring's entire 633-URL corporate sitemap carries no developer, API or docs section, no api./developer./portal./fhir. subdomain resolves on brightspringhealth.com or pharmerica.com, and the one integration page any BrightSpring brand publishes (pharmerica.com/pccapi/) describes PharMerica CONSUMING PointClickCare's API rather than shipping one of its own.
@@ -126,45 +161,62 @@ network: true
 overview: 'BrightSpring Health Services is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Home Care, Healthcare, Pharmacy, Rehabilitation, and Managed Care.
 
 
-  BrightSpring Health Services'' developer surface includes engineering blog, support, and 12 more developer resources.'
+  BrightSpring Health Services'' developer surface includes engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Brightspring Health Services Plans Pricing
+- name: BrightSpring Health Services Plans Pricing
   plan_count: 0
   slug: brightspring-health-services-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Brightspring Health Services Rate Limits
+  name: BrightSpring Health Services Rate Limits
   slug: brightspring-health-services-rate-limits
 score:
   band: emerging
-  composite: 16.6
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 12.1
+      score: 16.1
+      weight: 0.15
+    base: 16.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 17.8
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +225,7 @@ score:
 screenshot: https://apis.io/screenshots/brightspring-health-services/brightspring-health-services-2026-06-20T173702.png
 security:
 - kind: domain-security
-  name: Brightspring Health Services Domain Security
+  name: BrightSpring Health Services Domain Security
   slug: brightspring-health-services-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brightspring-health-services

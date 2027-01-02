@@ -15,44 +15,57 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://exchange.derivadex.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Order book, tickers, mark prices, and order updates
   name: DerivaDEX Market API
   slug: derivadex-market-api
 - baseURL: https://exchange.derivadex.com
   baseurl_source: declared
+  conformant_ops: 5
   description: Protocol aggregations, supply, positions, strategies, fees, and trader data
   name: DerivaDEX Stats API
   slug: derivadex-stats-api
 - baseURL: https://exchange.derivadex.com
   baseurl_source: declared
+  conformant_ops: 4
   description: Health, server time, and exchange configuration
   name: DerivaDEX System API
   slug: derivadex-system-api
@@ -173,14 +186,14 @@ modified: '2026-07-18'
 name: DerivaDEX
 nav: Providers
 network: true
-overview: 'DerivaDEX publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Market API, Stats API, and System API. Tagged areas include Company, Defi Derivatives, Cryptocurrency, Derivatives, and Perpetual Swaps.
+overview: 'DerivaDEX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Market API, Stats API, and System API. Tagged areas include Company, Defi Derivatives, Cryptocurrency, Derivatives, and Perpetual Swaps.
 
 
   The DerivaDEX catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   DerivaDEX''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, sandbox, and 15 more developer resources.'
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -196,23 +209,34 @@ rules:
   slug: derivadex-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.6
+      score: 12.8
+      weight: 0.15
+    base: 37.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.45
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.4
   facets:
-    access_clarity: 6.6
+    access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 49.7
-    developer_ergonomics: 58.9
+    contract_quality: 56.5
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 34.1
+    operational_transparency: 19.0
+  previous_composite: 36.0
   provenance:
     conformance: derived
     contracts:
@@ -227,9 +251,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -238,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/derivadex/derivadex-2026-07-25T211741.png
 security:
 - kind: authentication
-  name: Derivadex Authentication
+  name: DerivaDEX Authentication
   slug: derivadex-authentication
   summary_line: none/wallet-signature · 2 schemes
 - kind: domain-security
-  name: Derivadex Domain Security
+  name: DerivaDEX Domain Security
   slug: derivadex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

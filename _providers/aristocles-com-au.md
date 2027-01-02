@@ -17,34 +17,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Aristocles Com Au Agentic Access
+  name: Aristocles Pty Ltd Agentic Access
   operation_count: 163
   slug: aristocles-com-au-agentic-access
   summary_line: 163 operations · 5 acting · 1 human-in-the-loop
@@ -297,6 +307,11 @@ apis:
   slug: aristocles-com-au-weather-alerts-api
 artifact_total: 64
 common:
+- group: other
+  href: https://artifacts.apis.io/aristocles-com-au/capabilities/aristocles-com-au-capability-edges.yml
+  title: Aristocles Pty Ltd Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aristocles-com-au-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aristocles-com-au/agentic-access/aristocles-com-au-agentic-access.yml
   title: ''
@@ -407,6 +422,31 @@ common:
   title: ''
   type: Security
   url: https://www.aristocles.com.au/security
+- group: commercial
+  href: https://artifacts.apis.io/aristocles-com-au/terms/aristocles-com-au-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aristocles-com-au-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aristocles-com-au/privacy/aristocles-com-au-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aristocles-com-au-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aristocles-com-au/eligibility/aristocles-com-au-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aristocles-com-au-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aristocles-com-au/ai-preferences/aristocles-com-au-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aristocles-com-au-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aristocles-com-au/data-license/aristocles-com-au-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aristocles-com-au-data-license.yml
 created: '2026-11-01'
 description: Aristocles Pty Ltd builds consumer SaaS products across career, personal finance, and AI-powered data services. The company operates from Australia, offering subscription pricing, trade cost data, PBS drug pricing, and rental market insights through a unified API platform. Their mission is to provide practical tools with clean UX, no bloat, and transparent data handling.
 image: https://aristocles.com.au/logo.svg
@@ -426,6 +466,9 @@ json_schemas:
 - name: ApiResponse[RegisterResponse]
   property_count: 2
   slug: aristocles-com-au-api-response-register-response
+- name: ApiResponse[UsageDashboard]
+  property_count: 2
+  slug: aristocles-com-au-api-response-usage-dashboard
 - name: RegisterRequest
   property_count: 2
   slug: aristocles-com-au-register-request
@@ -443,14 +486,14 @@ modified: '2026-11-01'
 name: Aristocles Pty Ltd
 nav: Providers
 network: true
-overview: 'Aristocles Pty Ltd publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alternatives API, Asteroid Approaches API, Auth API, and 46 more. Tagged areas include Artificial Intelligence, Data, Software-as-a-Service, Australia, and Software.
+overview: 'Aristocles Pty Ltd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Alternatives API, Asteroid Approaches API, Auth API, and 46 more. Tagged areas include Artificial Intelligence, Data, Software-as-a-Service, Australia, and Software.
 
 
   The Aristocles Pty Ltd catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aristocles Pty Ltd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
-random_paper: 0
+  Aristocles Pty Ltd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -464,29 +507,41 @@ rules:
     info: 2
     warn: 7
   slug: aristocles-com-au-rules
-scopes:
-- name: Aristocles Com Au Scopes
-  scope_count: 0
-  slug: aristocles-com-au-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 15.1
+      score: 22.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.9
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 55.6
-    developer_ergonomics: 29.0
-    discoverability: 65.0
-    operational_transparency: 5.3
+    contract_quality: 62.5
+    developer_ergonomics: 50.5
+    discoverability: 75.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -494,7 +549,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 41.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,25 +571,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/aristocles-com-au/aristocles-com-au-2026-12-08T192828.png
 security:
 - kind: authentication
-  name: Aristocles Com Au Authentication
+  name: Aristocles Pty Ltd Authentication
   slug: aristocles-com-au-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aristocles Com Au Domain Security
+  name: Aristocles Pty Ltd Domain Security
   slug: aristocles-com-au-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Aristocles Com Au Vulnerability Disclosure
+  name: Aristocles Pty Ltd Vulnerability Disclosure
   slug: aristocles-com-au-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

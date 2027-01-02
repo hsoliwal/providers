@@ -15,33 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -218,7 +228,7 @@ common:
   url: finops/ansible-finops.yml
 - group: other
   href: https://artifacts.apis.io/ansible/capabilities/ansible-capability-edges.yml
-  title: ''
+  title: Ansible Business Capability Map
   type: CapabilityMap
   url: capabilities/ansible-capability-edges.yml
 - group: company
@@ -330,13 +340,45 @@ common:
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ansible/refs/heads/main/vocabulary/ansible-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/ansible/aap-mcp-server
 - group: design
   title: ''
   type: SpectralRules
   url: https://github.com/ansible/ansible-backstage-plugins/blob/ac1d3fc3500137b6a88fcd43eaa53c6b1363407d/api/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ansible/terms/ansible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ansible/eligibility/ansible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ansible-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ansible/ai-preferences/ansible-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ansible-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansible/data-license/ansible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansible-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/aap-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/tox-ansible
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ansible/apme
 created: '2024-01-01'
 description: Ansible is an open-source IT automation platform developed by Red Hat that provides agentless configuration management, application deployment, cloud provisioning, and orchestration. Using YAML-based playbooks and an SSH-native architecture, Ansible automates infrastructure at scale without requiring agents or custom security infrastructure on managed nodes.
 examples:
@@ -398,13 +440,13 @@ modified: '2026-09-16'
 name: Ansible
 nav: Providers
 network: true
-overview: 'Ansible publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Credentials API, Hosts API, and 13 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
+overview: 'Ansible publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Auth API, Credentials API, Hosts API, and 13 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
 
 
   The Ansible catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ansible''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, training material, and 25 more developer resources.'
+  Ansible''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, training material, and 32 more developer resources.'
 plans:
 - name: Ansible Plans Pricing
   plan_count: 3
@@ -422,10 +464,10 @@ rules:
   name: Ansible — ansible backstage plugins rules
   rule_count: 0
   severity_counts:
-    error: 0
+    error: 4
     hint: 0
     info: 0
-    warn: 0
+    warn: 1
   slug: ansible-ansible-backstage-plugins-spectral-rules
 - authorship: generated
   effective_rule_count: 5
@@ -440,23 +482,40 @@ rules:
   slug: ansible-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.5
+    artifact_dirs: 29
+    catalog_earned: 59.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 51.5
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 28.9
-    contract_governance: 37.9
-    contract_quality: 49.0
-    developer_ergonomics: 63.1
+    access_clarity: 34.0
+    contract_governance: 24.2
+    contract_quality: 55.3
+    developer_ergonomics: 67.9
     discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 48.1
+    operational_transparency: 35.7
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     contracts:
@@ -469,9 +528,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

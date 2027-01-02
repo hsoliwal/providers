@@ -20,34 +20,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-06'
+  score: 66.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Findlocal Agentic Access
+  name: FindLocal Agentic Access
   operation_count: 3
   slug: findlocal-agentic-access
   summary_line: 3 operations
@@ -57,14 +67,32 @@ apis:
   baseurl_source: declared
   description: Search upcoming events and look up a single event across 85 US and UK metros.
   name: FindLocal Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: Search upcoming events in a metro
+    question: What concerts and readings are happening in Boston this weekend?
+  - id: getEvent
+    intent: Get one event
+    question: What are the details of a single event?
+  phrasing_ops: 2
   slug: findlocal-events-api
 - baseURL: https://findlocal.community/api
   baseurl_source: declared
   description: The Venues API from FindLocal — 1 operation(s) for venues.
   name: FindLocal Venues API
+  phrasing_intents:
+  - id: listVenues
+    intent: List active venues in a city
+    question: Which active music venues are in Austin?
+  phrasing_ops: 1
   slug: findlocal-venues-api
 artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/findlocal/mcp/findlocal-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/findlocal-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/findlocal/agentic-access/findlocal-agentic-access.yml
   title: ''
@@ -234,16 +262,41 @@ common:
   title: ''
   type: MCPServer
   url: https://mcp.findlocal.community/mcp
+- group: commercial
+  href: https://artifacts.apis.io/findlocal/terms/findlocal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/findlocal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/findlocal/privacy/findlocal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/findlocal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/findlocal/eligibility/findlocal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/findlocal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/findlocal/ai-preferences/findlocal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/findlocal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/findlocal/data-license/findlocal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/findlocal-data-license.yml
 created: '2026-09-25'
 description: 'FindLocal is a hyper-local events API covering 85 metros across the US and UK (84 US metros plus London), with 86,000+ upcoming events from 15,000+ venues: concerts, comedy, theater, author readings, film, talks, classes and community events. Data comes from venues'' own calendars and is updated daily, available through a JSON REST API, an MCP server and free embeddable widgets.'
 finops:
 - has_sources: true
   method: derived
-  name: Findlocal Finops
-  primary_unit: ''
+  name: FindLocal Finops
+  primary_unit: subscription
   service_category: ''
   slug: findlocal-finops
-  template: true
+  template: false
 image: https://findlocal.community/og-default.png
 json_schemas:
 - name: Event
@@ -266,21 +319,21 @@ modified: '2026-11-04'
 name: FindLocal
 nav: Providers
 network: true
-overview: 'FindLocal publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API and Venues API. Tagged areas include Event, Hyperlocal, Community, Data, and Open Data.
+overview: 'FindLocal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Events API and Venues API. Tagged areas include Event, Hyperlocal, Community, Data, and Open Data.
 
 
   The FindLocal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FindLocal''s developer surface includes changelog, sandbox, authentication, engineering blog, documentation, API reference, getting-started guide, and 29 more developer resources.'
+  FindLocal''s developer surface includes changelog, sandbox, authentication, engineering blog, documentation, API reference, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Findlocal Plans Pricing
+- name: FindLocal Plans Pricing
   plan_count: 4
   slug: findlocal-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Findlocal Rate Limits
+  name: FindLocal Rate Limits
   slug: findlocal-rate-limits
 rules:
 - authorship: generated
@@ -297,23 +350,34 @@ rules:
   slug: findlocal-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.3
+      score: 19.8
+      weight: 0.15
+    base: 63.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.37
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 80.2
+    artifact_dirs: 42
+    catalog_earned: 83.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.9
+    catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.6
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 65.6
-    developer_ergonomics: 36.3
-    discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 45.7
+    contract_quality: 73.6
+    developer_ergonomics: 50.6
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -335,10 +399,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -346,13 +410,13 @@ score:
 screenshot: https://apis.io/screenshots/findlocal/findlocal-2026-10-11T104451.png
 security:
 - kind: authentication
-  name: Findlocal Authentication
+  name: FindLocal Authentication
   slug: findlocal-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Findlocal Domain Security
+  name: FindLocal Domain Security
   slug: findlocal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: discover-venues-in-a-metro

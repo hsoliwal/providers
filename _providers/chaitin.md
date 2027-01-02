@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - baseURL: https://docs.waf.chaitin.com
@@ -4493,7 +4503,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/chaitin/capabilities/chaitin-capability-edges.yml
-  title: ''
+  title: Chaitin Tech Business Capability Map
   type: CapabilityMap
   url: capabilities/chaitin-capability-edges.yml
 - group: company
@@ -4603,6 +4613,22 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chaitin/MonkeyAI
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chaitin/OctoBus
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chaitin/MonkeyCodeOfficialPlugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/chaitin/KoalaQA
 created: '2026-07-17'
 description: Chaitin Tech (长亭科技) is a Chinese cybersecurity company best known for SafeLine (雷池), a self-hosted, semantic-analysis Web Application Firewall and reverse proxy with 22k+ GitHub stars. Its broader security portfolio spans web application firewalling, vulnerability and risk assessment (X-Ray), automated penetration testing, asset exposure management (Cloud Atlas), container security (VeinMind), host workload protection (CloudWalker), API security (APISec), threat deception (D-Sensor), traffic threat detection (T-Answer), static application security testing (CodeInsight), and AI security tooling. Chaitin products expose machine APIs authenticated with a per-instance API token header (SafeLine uses X-SLCE-API-TOKEN on port 9443, /api/open/*) and are managed through a unified command-line tool, chaitin-cli, which also ships as an installable agent skill. Chaitin is backed by Qiming Venture Partners.
 image: https://avatars.githubusercontent.com/u/7302766?v=4
@@ -4611,13 +4637,13 @@ modified: '2026-07-18'
 name: Chaitin Tech
 nav: Providers
 network: true
-overview: 'Chaitin Tech publishes 556 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, account/staff_devices/{staff_id}/add API, account/staff_devices/{staff_id}/remove API, and 553 more. Tagged areas include Security, Web Application Firewall, WAF, Cybersecurity, and API Security.
+overview: 'Chaitin Tech publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 556 APIs, including Account API, account/staff_devices/{staff_id}/add API, account/staff_devices/{staff_id}/remove API, and 553 more. Tagged areas include Security, Web Application Firewall, WAF, Cybersecurity, and API Security.
 
 
   The Chaitin Tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chaitin Tech''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 17 more developer resources.'
+  Chaitin Tech''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 21 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -4634,28 +4660,45 @@ rules:
   slug: chaitin-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.46
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 35.0
-    developer_ergonomics: 71.4
+    contract_quality: 38.1
+    developer_ergonomics: 72.1
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 36.1
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -4670,9 +4713,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -4680,11 +4723,11 @@ score:
 screenshot: https://apis.io/screenshots/chaitin/chaitin-2026-07-25T205025.png
 security:
 - kind: authentication
-  name: Chaitin Authentication
+  name: Chaitin Tech Authentication
   slug: chaitin-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Chaitin Domain Security
+  name: Chaitin Tech Domain Security
   slug: chaitin-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 1

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -152,6 +162,7 @@ apis:
   slug: clevergy-tickets-api
 - baseURL: https://connect.clever.gy
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tips API from Clevergy — 1 operation(s) for tips.
   name: Clevergy Tips API
   slug: clevergy-tips-api
@@ -178,7 +189,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/clevergy/capabilities/clevergy-capability-edges.yml
-  title: ''
+  title: Clevergy Business Capability Map
   type: CapabilityMap
   url: capabilities/clevergy-capability-edges.yml
 - group: other
@@ -346,7 +357,7 @@ modified: '2026-08-17'
 name: Clevergy
 nav: Providers
 network: true
-overview: 'Clevergy publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access control API, Connections API, Contracts API, and 22 more. Tagged areas include Company, Climate Tech, Energy, Energy Management, and Utilities.
+overview: 'Clevergy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Access control API, Connections API, Contracts API, and 22 more. Tagged areas include Company, Climate Tech, Energy, Energy Management, and Utilities.
 
 
   The Clevergy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -357,7 +368,7 @@ plans:
 - name: Clevergy Plans Pricing
   plan_count: 2
   slug: clevergy-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Clevergy Rate Limits
@@ -377,22 +388,39 @@ rules:
   slug: clevergy-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 13.2
+      score: 10.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.73
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -3.4
   facets:
-    access_clarity: 55.3
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 62.8
-    developer_ergonomics: 61.3
+    contract_quality: 65.4
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -401,7 +429,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.6
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -417,13 +445,13 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/clevergy/clevergy-2026-09-02T145107.png
 security:
 - kind: authentication
@@ -433,7 +461,7 @@ security:
 - kind: domain-security
   name: Clevergy Domain Security
   slug: clevergy-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 7
 skills:
 - name: Embed a Clevergy microfrontend with a user JWT

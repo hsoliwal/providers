@@ -15,37 +15,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-06'
+  score: 63.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 66
+- acting_count: 56
   human_in_the_loop: 4
-  name: Inite Ai Agentic Access
-  operation_count: 141
+  name: inite-ai Agentic Access
+  operation_count: 114
   slug: inite-ai-agentic-access
-  summary_line: 141 operations · 66 acting · 4 human-in-the-loop
+  summary_line: 114 operations · 56 acting · 4 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://inite.ai
@@ -55,6 +65,7 @@ apis:
   slug: inite-ai-agent-api
 - baseURL: https://inite.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The atlas API from inite-ai — 4 operation(s) for atlas.
   name: inite-ai Atlas API
   slug: inite-ai-atlas-api
@@ -130,6 +141,7 @@ apis:
   slug: inite-ai-projections-api
 - baseURL: https://inite.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The public API from inite-ai — 2 operation(s) for public.
   name: inite-ai Public API
   slug: inite-ai-public-api
@@ -174,6 +186,11 @@ asyncapis:
   name: Inite Ai Webhooks
   slug: inite-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/inite-ai/capabilities/inite-ai-capability-edges.yml
+  title: inite-ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/inite-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/inite-ai/agentic-access/inite-ai-agentic-access.yml
   title: ''
@@ -341,6 +358,67 @@ common:
   title: ''
   type: Login
   url: https://app.inite.ai/
+- group: commercial
+  href: https://artifacts.apis.io/inite-ai/terms/inite-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inite-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inite-ai/privacy/inite-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inite-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inite-ai/eligibility/inite-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inite-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inite-ai/ai-preferences/inite-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inite-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inite-ai/data-license/inite-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inite-ai-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-brain-service
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-billing-service
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-triad
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-auth-service
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-visibility
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-diagnostic
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/ideaudit-mcp
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-club-mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://inite.ai/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -375,14 +453,14 @@ modified: '2026-10-29'
 name: inite-ai
 nav: Providers
 network: true
-overview: 'inite-ai publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Atlas API, Beliefs API, and 21 more. Tagged areas include Company, Artificial Intelligence, Automation, Software-as-a-Service, and Workflows.
+overview: 'inite-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agent API, Atlas API, Beliefs API, and 21 more. Tagged areas include Company, Artificial Intelligence, Automation, Software-as-a-Service, and Workflows.
 
 
   The inite-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  inite-ai''s developer surface includes authentication, engineering blog, documentation, API reference, pricing, support, and 30 more developer resources.'
-random_paper: 16
+  inite-ai''s developer surface includes authentication, engineering blog, documentation, API reference, pricing, support, and 45 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -397,30 +475,47 @@ rules:
     warn: 3
   slug: inite-ai-rules
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 51.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.64
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.1
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 65.6
-    developer_ergonomics: 35.0
-    discoverability: 75.8
-    operational_transparency: 15.8
+    contract_quality: 67.5
+    developer_ergonomics: 50.5
+    discoverability: 86.7
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.3
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,25 +531,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0
 screenshot: https://apis.io/screenshots/inite-ai/inite-ai-2026-11-03T133811.png
 security:
 - kind: authentication
-  name: Inite Ai Authentication
+  name: inite-ai Authentication
   slug: inite-ai-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Inite Ai Domain Security
+  name: inite-ai Domain Security
   slug: inite-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Inite Ai Vulnerability Disclosure
+  name: inite-ai Vulnerability Disclosure
   slug: inite-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 10

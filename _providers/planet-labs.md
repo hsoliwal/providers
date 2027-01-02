@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -169,7 +179,7 @@ common:
   type: ContributionGuide
   url: https://github.com/planetlabs/planet-client-python/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/planetlabs/planet-client-python/blob/main/LICENSE
 - group: agent
@@ -231,6 +241,16 @@ common:
   title: ''
   type: X
   url: https://x.com/planet
+- group: commercial
+  href: https://artifacts.apis.io/planet-labs/terms/planet-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/planet-labs-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/planet-labs/data-license/planet-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/planet-labs-data-license.yml
 created: '2026-05-23'
 description: 'Planet Labs operates the world''s largest commercial Earth observation constellation, imaging the entire landmass of the planet daily with its PlanetScope satellites and capturing high-resolution targeted imagery with SkySat and Pelican. The Planet Insights Platform is API-first: developers search the archive through the Data and Catalog APIs, order processed bundles through the Orders API, set up standing area-of-interest deliveries through the Subscriptions API, request tip-and-cue collections through the Tasking API, and consume mosaics through the Basemaps and Tiles APIs. Analytics, Processing, Statistical, and Batch APIs run server-side workflows over the catalog and over Planetary Variables. All APIs sit under api.planet.com, authenticate with an API key over HTTP Basic, and are wrapped by the official Planet Python SDK.'
 finops:
@@ -247,18 +267,18 @@ modified: '2026-05-23'
 name: Planet Labs
 nav: Providers
 network: true
-overview: 'Planet Labs publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data - Item Types API, Data - Items API, Data - Search API, and 15 more. Tagged areas include Earth Observation, Satellite Imagery, Geospatial, PlanetScope, and SkySat.
+overview: 'Planet Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Data - Item Types API, Data - Items API, Data - Search API, and 15 more. Tagged areas include Earth Observation, Satellite Imagery, Geospatial, Planet Scope, and Sky Sat.
 
 
   The Planet Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Planet Labs'' developer surface includes authentication, documentation, API reference, engineering blog, pricing, status page, and 15 more developer resources.'
+  Planet Labs'' developer surface includes authentication, documentation, API reference, engineering blog, pricing, status page, and 17 more developer resources.'
 plans:
 - name: Planet Labs Plans Pricing
   plan_count: 1
   slug: planet-labs-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Planet Labs Rate Limits
@@ -278,26 +298,48 @@ rules:
   slug: planet-labs-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    - against: base
+      contribution: 1.56
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.8
-    developer_ergonomics: 31.0
+    contract_quality: 52.9
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.9
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -310,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -332,8 +374,8 @@ tags:
 - Earth Observation
 - Satellite Imagery
 - Geospatial
-- PlanetScope
-- SkySat
+- Planet Scope
+- Sky Sat
 - Pelican
 - Tasking
 - Basemaps

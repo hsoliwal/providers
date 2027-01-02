@@ -13,30 +13,40 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -140,6 +150,20 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/feedzai-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedzai/terms/feedzai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feedzai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feedzai/privacy/feedzai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feedzai-privacy-policy.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/feedzai/building-agents-with-crewai-and-mcp
 created: '2026-07-17'
 description: Feedzai is an AI-native, end-to-end financial crime prevention platform — the self-described "world's first RiskOps platform" — used by leading financial institutions to stop fraud, scams, and money laundering across the customer lifecycle. Its RiskOps platform unifies data, machine-learning models, real-time decisioning, case management, and reporting to cover account opening, transaction fraud, account takeover, scam prevention, KYC/CDD, AML transaction monitoring, and watchlist/sanctions screening. Feedzai protects over 900 million consumers and scores trillions of dollars of transactions, covering roughly 45% of US debit card activity. Its product APIs are delivered to enterprise customers through a contract/NDA-gated documentation portal; publicly it ships open-source model integration (OpenML) and developer tooling libraries, an RFC 9116 security.txt, an llms.txt, and a public status page.
 image: https://logo.clearbit.com/feedzai.com
@@ -151,27 +175,38 @@ network: true
 overview: 'Feedzai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fraud Prevention, Financial Crime, Risk Management, and AML.
 
 
-  Feedzai''s developer surface includes documentation, support, engineering blog, and 19 more developer resources.'
+  Feedzai''s developer surface includes documentation, support, engineering blog, and 22 more developer resources.'
 random_paper: 8
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 20.4
+      score: 25.5
+      weight: 0.15
+    base: 26.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.63
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 25.8
+    operational_transparency: 28.6
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -183,9 +218,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -212,7 +247,7 @@ tags:
 - Financial Crime
 - Risk Management
 - AML
-- RiskOps
+- Risk Ops
 - Machine Learning
 - Payments
 - Transaction Monitoring

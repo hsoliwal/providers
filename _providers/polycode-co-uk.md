@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Polycode Co Uk Agentic Access
+  name: Polycode Agentic Access
   operation_count: 50
   slug: polycode-co-uk-agentic-access
   summary_line: 50 operations · 24 acting
@@ -150,7 +160,7 @@ common:
   url: https://marginalia.polycode.co.uk/blog/
 - group: other
   href: https://artifacts.apis.io/polycode-co-uk/capabilities/polycode-co-uk-capability-edges.yml
-  title: ''
+  title: Polycode Business Capability Map
   type: CapabilityMap
   url: capabilities/polycode-co-uk-capability-edges.yml
 - group: other
@@ -163,7 +173,7 @@ common:
   type: Website
   url: https://marginalia.polycode.co.uk/
 - group: start
-  title: ''
+  title: 'developers page (client-rendered: model, deployed commit, Swagger UI at /developers/api)'
   type: DeveloperPortal
   url: https://marginalia.polycode.co.uk/developers
 - group: docs
@@ -175,31 +185,31 @@ common:
   type: APIReference
   url: https://marginalia.polycode.co.uk/api/openapi.json
 - group: start
-  title: ''
+  title: 'README — Talk to it: the A2A API (curl examples)'
   type: GettingStarted
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/README.md#talk-to-it--the-a2a-api
 - group: start
-  title: ''
+  title: Tier-1 login (Google via Amazon Cognito)
   type: Login
   url: https://marginalia.polycode.co.uk/auth/login
 - group: operate
-  title: ''
+  title: Operator contact (email) — issues, security disclosures, GDPR requests
   type: Support
   url: mailto:antony@polycode.co.uk
 - group: commercial
-  title: ''
+  title: Terms (inline dialog on the chat surface, static HTML)
   type: TermsOfService
   url: https://marginalia.polycode.co.uk/#legal-text-terms
 - group: commercial
-  title: ''
+  title: Privacy (inline dialog on the chat surface, static HTML)
   type: PrivacyPolicy
   url: https://marginalia.polycode.co.uk/#legal-text-privacy
 - group: commercial
-  title: ''
+  title: ETHICS.md — redact-at-ingest privacy policy and visitor rights
   type: PrivacyPolicy
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0-only (code); CC-BY-SA 4.0 (visitor contributions)
   type: License
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/LICENSE
 - group: other
@@ -215,7 +225,7 @@ common:
   type: GitLabOrganizations
   url: https://gitlab.com/polycode-projects
 - group: operate
-  title: ''
+  title: NEXT.md — living handover and open items
   type: RoadMap
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/NEXT.md
 - group: other
@@ -309,32 +319,37 @@ common:
   type: VulnerabilityDisclosure
   url: security/polycode-co-uk-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security disclosures — email channel stated in ETHICS.md ("Issues, security disclosures, GDPR requests")
   type: Security
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: other
-  title: ''
+  title: UK GDPR access / rectification / erasure by email with the session UUID
   type: DataSubjectRequest
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: other
-  title: ''
+  title: AI-system disclaimer shown before the first message (model, region, operator)
   type: AITransparency
   url: https://marginalia.polycode.co.uk/
 - group: other
-  title: ''
+  title: Flag this memory (dialog + POST /api/flag) — operator review flow
   type: NoticeAndAction
   url: https://marginalia.polycode.co.uk/
 - group: other
-  title: ''
+  title: Hosting/inference region statement (Amazon Bedrock, eu-west-2)
   type: DataResidency
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/README.md#operating
+- group: other
+  href: https://artifacts.apis.io/polycode-co-uk/privacy/polycode-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polycode-co-uk-privacy-policy.yml
 created: '2026-09-19'
 description: 'Polycode Limited is a UK information-technology consultancy (Companies House 10172940, Leeds, incorporated 2016) that operates marginalia, a small public chat experiment built on a shared, provenance-tracked memory graph: a language model synthesises conversations into an OWL-typed graph and questions are answered by narrowing that graph with SPARQL. marginalia publishes a public REST API (OpenAPI 3.0.3, 50 operations at https://marginalia.polycode.co.uk/api — async chat with task polling, session search and history, insights, projects, usage and budget, key-authed private graphs; no key for reads and chat), an A2A 0.3.0 agent card at /.well-known/agent-card.json with a live JSON-RPC endpoint (message/send, message/stream, tasks/get) advertising chat, recall-memory and research-projects skills, an OpenAI-shaped zero-token completion shim, a first-party CLI and the AGPL-3.0 source on GitLab. Visitor contributions are PII-redacted at ingest and republished under CC-BY-SA 4.0;
   a volatile flag keeps a turn out of shared memory. The corporate apex polycode.co.uk did not resolve when profiled; the product host is the live web presence.'
 finops:
 - has_sources: true
   method: derived
-  name: Polycode Co Uk Finops
+  name: Polycode Finops
   primary_unit: ''
   service_category: ''
   slug: polycode-co-uk-finops
@@ -345,21 +360,21 @@ modified: '2026-10-06'
 name: Polycode
 nav: Providers
 network: true
-overview: 'Polycode publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Budget API, Chat API, and 16 more. Tagged areas include Chat, Memory, Agents, A2A, and Knowledge Graph.
+overview: 'Polycode publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Admin API, Budget API, Chat API, and 16 more. Tagged areas include Chat, Memory, Agents, A2A, and Knowledge Graph.
 
 
   The Polycode catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Polycode''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 34 more developer resources.'
+  Polycode''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 35 more developer resources.'
 plans:
-- name: Polycode Co Uk Plans Pricing
+- name: Polycode Plans Pricing
   plan_count: 0
   slug: polycode-co-uk-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 3
-  name: Polycode Co Uk Rate Limits
+  name: Polycode Rate Limits
   slug: polycode-co-uk-rate-limits
 rules:
 - authorship: generated
@@ -376,22 +391,39 @@ rules:
   slug: polycode-co-uk-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.75
+      facet: regulatory
+      mean: 15.1
+      score: 40.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: -0.1
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 42.9
-    developer_ergonomics: 54.2
+    contract_quality: 46.7
+    developer_ergonomics: 65.7
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -400,7 +432,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.5
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,25 +448,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/polycode-co-uk/polycode-co-uk-2026-10-11T112655.png
 security:
 - kind: authentication
-  name: Polycode Co Uk Authentication
+  name: Polycode Authentication
   slug: polycode-co-uk-authentication
   summary_line: none/apiKey/openIdConnect/hmac · 4 schemes
 - kind: domain-security
-  name: Polycode Co Uk Domain Security
+  name: Polycode Domain Security
   slug: polycode-co-uk-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
-  name: Polycode Co Uk Vulnerability Disclosure
+  name: Polycode Vulnerability Disclosure
   slug: polycode-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

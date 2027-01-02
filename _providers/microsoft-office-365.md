@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -78,21 +88,119 @@ apis:
   baseurl_source: declared
   description: Access and manage Outlook calendar events, calendars, and calendar groups. Supports scheduling, meeting management, and free/busy lookups.
   name: Microsoft Office 365 Calendar API
+  phrasing_intents:
+  - id: listEvents
+    intent: List my calendar events
+    question: What meetings are on my calendar this week?
+  - id: createEvent
+    intent: Create a calendar event
+    question: How do I schedule a meeting in my calendar?
+  - id: getEvent
+    intent: Get a calendar event
+    question: What are the details of a specific meeting?
+  - id: updateEvent
+    intent: Update a calendar event
+    question: Can I reschedule an existing meeting?
+  - id: deleteEvent
+    intent: Delete a calendar event
+    question: How do I remove a meeting from my calendar?
+  - id: listCalendars
+    intent: List my calendars
+    question: Which calendars do I have access to?
+  - id: getCalendarView
+    intent: Get a calendar view for a date range
+    question: What events happen between two dates?
+  - id: acceptEvent
+    intent: Accept a meeting invitation
+    question: How do I accept an invitation to a meeting?
+  phrasing_ops: 9
   slug: microsoft-office-365-calendar-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Microsoft 365 groups and security groups. Groups provide shared access to resources such as SharePoint sites, shared mailboxes, Planner plans, OneNote notebooks, and conversations.
   name: Microsoft Office 365 Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in the organization
+    question: Which Microsoft 365 groups, security groups and distribution groups exist in our organization?
+  - id: createGroup
+    intent: Create a new group
+    question: How do I create a new Microsoft 365 group through the API?
+  - id: getGroup
+    intent: Get a group's properties
+    question: What are the properties of a specific group?
+  - id: updateGroup
+    intent: Update a group's properties
+    question: How do I change a group's description or visibility?
+  - id: deleteGroup
+    intent: Delete a group
+    question: What happens to a Microsoft 365 group when I delete it?
+  - id: listGroupMembers
+    intent: List a group's members
+    question: Who are the members of a particular group?
+  - id: addGroupMember
+    intent: Add a member to a group
+    question: How do I add a user to a Microsoft 365 group?
+  - id: removeGroupMember
+    intent: Remove a member from a group
+    question: How do I remove someone from a group?
+  phrasing_ops: 8
   slug: microsoft-office-365-groups-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Access and manage Outlook mail messages, mail folders, and message attachments. Supports reading, creating, sending, replying, forwarding, and organizing email.
   name: Microsoft Office 365 Mail API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in the signed-in user's mailbox
+    question: How do I read the emails in my mailbox with Microsoft Graph?
+  - id: createMessage
+    intent: Create a draft email
+    question: How do I draft a new email without sending it?
+  - id: getMessage
+    intent: Get a message
+    question: How do I read the full details of one email?
+  - id: updateMessage
+    intent: Update a message
+    question: How do I mark an email as read or change its importance?
+  - id: deleteMessage
+    intent: Delete a message
+    question: How do I delete an email from my mailbox?
+  - id: sendMail
+    intent: Send an email
+    question: How do I send an email from my mailbox?
+  - id: listMailFolders
+    intent: List mail folders
+    question: What mail folders does my mailbox contain?
+  - id: listMailFolderMessages
+    intent: List messages in a mail folder
+    question: How do I read the messages inside a specific folder like Drafts or Deleted Items?
+  phrasing_ops: 8
   slug: microsoft-office-365-mail-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage users in Azure Active Directory. Users are the core identity resource representing a person, including their profile, organizational relationships, and access to services.
   name: Microsoft Office 365 Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the directory
+    question: How do I list all users in my Office 365 tenant?
+  - id: createUser
+    intent: Create a new user account
+    question: How do I add a new employee to the directory with a password?
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a user's job title and department by their email?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change an existing user's job title or phone number?
+  - id: deleteUser
+    intent: Delete a user account
+    question: How do I remove a former employee's account from the directory?
+  - id: getSignedInUser
+    intent: Get the signed-in user's profile
+    question: How do I get the profile of the user whose token I'm using?
+  phrasing_ops: 6
   slug: microsoft-office-365-users-api
 - description: Access email, manage folders, send mail, and manage mail settings via Microsoft Graph.
   name: Outlook Mail API
@@ -325,7 +433,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-office-365/capabilities/microsoft-office-365-capability-edges.yml
-  title: ''
+  title: Microsoft Office 365 Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-office-365-capability-edges.yml
 - group: agent
@@ -359,97 +467,97 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-office-365/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-cancel-event-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Cancel Event
   type: Arazzo
   url: arazzo/microsoft-office-365-cancel-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-cleanup-draft-message-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Cleanup Draft Message
   type: Arazzo
   url: arazzo/microsoft-office-365-cleanup-draft-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-create-group-with-members-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Create Group With Members
   type: Arazzo
   url: arazzo/microsoft-office-365-create-group-with-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-deprovision-user-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Deprovision User
   type: Arazzo
   url: arazzo/microsoft-office-365-deprovision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-draft-and-send-mail-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Draft and Send Mail
   type: Arazzo
   url: arazzo/microsoft-office-365-draft-and-send-mail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-find-event-in-window-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Find Event in Window
   type: Arazzo
   url: arazzo/microsoft-office-365-find-event-in-window-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-find-or-create-group-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Find or Create Group
   type: Arazzo
   url: arazzo/microsoft-office-365-find-or-create-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-notify-new-user-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Notify New User
   type: Arazzo
   url: arazzo/microsoft-office-365-notify-new-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-onboard-user-to-group-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Onboard User to Group
   type: Arazzo
   url: arazzo/microsoft-office-365-onboard-user-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-provision-user-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Provision User
   type: Arazzo
   url: arazzo/microsoft-office-365-provision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-reschedule-event-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Reschedule Event
   type: Arazzo
   url: arazzo/microsoft-office-365-reschedule-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-respond-to-invitation-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Respond to Invitation
   type: Arazzo
   url: arazzo/microsoft-office-365-respond-to-invitation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-rotate-group-member-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Rotate Group Member
   type: Arazzo
   url: arazzo/microsoft-office-365-rotate-group-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-schedule-and-accept-event-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Schedule and Accept Event
   type: Arazzo
   url: arazzo/microsoft-office-365-schedule-and-accept-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-schedule-event-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Schedule Event
   type: Arazzo
   url: arazzo/microsoft-office-365-schedule-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-triage-inbox-message-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Triage Inbox Message
   type: Arazzo
   url: arazzo/microsoft-office-365-triage-inbox-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-update-draft-and-send-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Update Draft and Send
   type: Arazzo
   url: arazzo/microsoft-office-365-update-draft-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-update-group-and-verify-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Update Group and Verify
   type: Arazzo
   url: arazzo/microsoft-office-365-update-group-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office-365/arazzo/microsoft-office-365-update-user-profile-workflow.yml
-  title: ''
+  title: Microsoft Office 365 Update User Profile
   type: Arazzo
   url: arazzo/microsoft-office-365-update-user-profile-workflow.yml
 - group: company
@@ -529,6 +637,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/microsoft-office-365-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-office-365/terms/microsoft-office-365-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-office-365-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-office-365/privacy/microsoft-office-365-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-office-365-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-office-365/deprecation/microsoft-office-365-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-office-365-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-office-365/eligibility/microsoft-office-365-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-office-365-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-office-365/data-license/microsoft-office-365-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-office-365-data-license.yml
 created: '2024-01-15'
 description: Microsoft Office 365 (Microsoft 365) exposes its productivity and collaboration services through Microsoft Graph at graph.microsoft.com, covering Outlook mail, calendar and contacts, OneNote, Excel workbooks, To Do, Teams, users and groups, plus a hosted MCP server for AI agents, with SDKs in nine languages.
 examples:
@@ -1165,13 +1298,13 @@ modified: '2026-09-15'
 name: Microsoft Office 365
 nav: Providers
 network: true
-overview: 'Microsoft Office 365 publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Groups API, Mail API, and 14 more. Tagged areas include Cloud, Collaboration, Enterprise, Microsoft, and Productivity.
+overview: 'Microsoft Office 365 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Calendar API, Groups API, Mail API, and 14 more. Tagged areas include Cloud, Collaboration, Enterprise, Microsoft, and Productivity.
 
 
   The Microsoft Office 365 catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Office 365''s developer surface includes pricing, authentication, support, engineering blog, developer console, changelog, release notes, and 66 more developer resources.'
+  Microsoft Office 365''s developer surface includes pricing, authentication, support, engineering blog, developer console, changelog, release notes, and 71 more developer resources.'
 plans:
 - name: Microsoft Office 365 Plans Pricing
   plan_count: 7
@@ -1179,7 +1312,7 @@ plans:
 - name: Microsoft Office 365 Price Estimates
   plan_count: 0
   slug: microsoft-office-365-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Microsoft Office 365 Rate Limits
@@ -1227,23 +1360,40 @@ scopes:
   summary_line: 18 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 69.5
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.38
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 67.4
     catalog_earned_first_party: 12.0
     catalog_gap: 47.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: 0.1
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 70.6
-    developer_ergonomics: 74.4
-    discoverability: 61.7
-    operational_transparency: 44.7
-  previous_composite: 63.3
+    contract_quality: 79.3
+    developer_ergonomics: 72.7
+    discoverability: 75.0
+    operational_transparency: 47.6
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1259,10 +1409,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

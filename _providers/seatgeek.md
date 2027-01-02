@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Seatgeek Agentic Access
+  name: SeatGeek Agentic Access
   operation_count: 9
   slug: seatgeek-agentic-access
   summary_line: 9 operations
@@ -76,7 +86,7 @@ apis:
   description: The Venues API from SeatGeek — 2 operation(s) for venues.
   name: SeatGeek Venues API
   slug: seatgeek-venues-api
-artifact_total: 30
+artifact_total: 36
 collections:
 - collection_type: postman
   name: SeatGeek Platform Events API
@@ -112,6 +122,56 @@ collections:
   name: SeatGeek Platform Events Venues API
   slug: open-seatgeek-venues-api
 common:
+- group: design
+  href: https://artifacts.apis.io/seatgeek/rules/seatgeek-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/seatgeek-rules.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/rules/seatgeek-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/seatgeek-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/json-ld/seatgeek-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/seatgeek-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/seatgeek/data-model/seatgeek-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/seatgeek-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/errors/seatgeek-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/seatgeek-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/seatgeek/conformance/seatgeek-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/seatgeek-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/seatgeek/mcp/seatgeek-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/seatgeek-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/seatgeek/hosts/seatgeek-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/seatgeek-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/seatgeek/vendors/seatgeek-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/seatgeek-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/seatgeek/packages/seatgeek-packages.yml
+  title: ''
+  type: Packages
+  url: packages/seatgeek-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/seatgeek/plans/seatgeek-plans-pricing.yml
   title: ''
@@ -151,31 +211,31 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/seatgeek
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://seatgeek.com
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://seatgeek.com/build
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://seatgeek.github.io/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/seatgeek
 - group: build
-  title: ''
+  title: iOS SDK
   type: SDKs
   url: https://github.com/seatgeek/SGAPI
 - group: operate
-  title: ''
+  title: API Support
   type: Support
   url: https://github.com/seatgeek/api-support
 - group: commercial
-  title: ''
+  title: API Terms
   type: TermsOfService
   url: https://seatgeek.com/api-terms
 - group: docs
@@ -209,19 +269,26 @@ common:
   type: Vocabulary
   url: vocabulary/seatgeek-vocabulary.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/seatgeek/mcp-pdb
+coverage:
+  detail: Developer portal requires login and renders via JavaScript, preventing machine-readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developer.seatgeek.com/
+  reason: partner-login
+  state: gated
 created: '2026-05-02'
 description: SeatGeek is a live event ticketing and discovery platform that aggregates ticket inventory from multiple sources and provides a transparent, data-driven ticket buying experience. The SeatGeek Platform API gives developers access to a canonical dataset of live events including concerts, sports, and theater performances, along with performer and venue information, seating maps, ticket pricing, and personalized event recommendations. The API uses HTTP Basic Auth or query parameter authentication with a client ID and supports RESTful access to events, performers, venues, and taxonomies.
 examples:
 - key_count: 2
-  name: Seatgeek List Events Example
+  name: SeatGeek List Events Example
   slug: seatgeek-list-events-example
 finops:
 - has_sources: false
   method: generated
-  name: Seatgeek Finops
+  name: SeatGeek Finops
   primary_unit: request
   service_category: API
   slug: seatgeek-finops
@@ -231,8 +298,26 @@ json_schemas:
 - name: SeatGeek Event
   property_count: 14
   slug: seatgeek-event
+- name: EventsResponse
+  property_count: 2
+  slug: seatgeek-events-response
+- name: Performer
+  property_count: 11
+  slug: seatgeek-performer
+- name: PerformersResponse
+  property_count: 2
+  slug: seatgeek-performers-response
+- name: TaxonomiesResponse
+  property_count: 1
+  slug: seatgeek-taxonomies-response
+- name: Venue
+  property_count: 14
+  slug: seatgeek-venue
+- name: VenuesResponse
+  property_count: 2
+  slug: seatgeek-venues-response
 json_structures:
-- name: Seatgeek Event Structure
+- name: SeatGeek Event Structure
   property_count: 13
   slug: seatgeek-event-structure
 jsonld:
@@ -252,21 +337,21 @@ modified: '2026-05-19'
 name: SeatGeek
 nav: Providers
 network: true
-overview: 'SeatGeek publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Performers API, Recommendations API, and 2 more. Tagged areas include Event, Ticketing, Live Events, Concerts, and Sports.
+overview: 'SeatGeek publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Events API, Performers API, Recommendations API, and 2 more. Tagged areas include Event, Ticketing, Live Events, Concerts, and Sports.
 
 
   The SeatGeek catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SeatGeek''s developer surface includes authentication, developer portal, documentation, support, code examples, and 17 more developer resources.'
+  SeatGeek''s developer surface includes authentication, developer portal, documentation, support, code examples, and 27 more developer resources.'
 plans:
-- name: Seatgeek Plans Pricing
+- name: SeatGeek Plans Pricing
   plan_count: 3
   slug: seatgeek-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Seatgeek Rate Limits
+  name: SeatGeek Rate Limits
   slug: seatgeek-rate-limits
 rules:
 - authorship: generated
@@ -294,25 +379,37 @@ rules:
   slug: seatgeek-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 40.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.97
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 60.0
+    artifact_dirs: 33
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 18.4
-    contract_governance: 27.3
-    contract_quality: 56.5
-    developer_ergonomics: 44.0
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 68.2
+    developer_ergonomics: 43.0
     discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 39.3
+    operational_transparency: 11.9
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -324,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -335,11 +432,11 @@ score:
 screenshot: https://apis.io/screenshots/seatgeek/seatgeek-2026-06-20T193620.png
 security:
 - kind: authentication
-  name: Seatgeek Authentication
+  name: SeatGeek Authentication
   slug: seatgeek-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Seatgeek Domain Security
+  name: SeatGeek Domain Security
   slug: seatgeek-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: seatgeek

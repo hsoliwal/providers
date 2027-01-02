@@ -15,79 +15,158 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 api_count: 26
 apis:
 - description: Hosted, beta Model Context Protocol server exposing Sovrn Commerce affiliate data, campaigns and products to AI clients — twelve tools covering price search, link checking, product recommendations and
   name: Sovrn Commerce MCP Server
   slug: sovrn-commerce-mcp-server
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://rest.viglink.com/api
+  baseurl_source: contract
   description: The Account API from Sovrn — 1 operation(s) for account.
   name: Sovrn Account API
+  phrasing_intents:
+  - id: campaigns
+    intent: List or search my campaigns
+    question: How do I find a campaign by name or campaign ID?
+  phrasing_ops: 1
   slug: sovrn-account-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://shopping-gallery.prd-commerce.sovrnservices.com
+  baseurl_source: contract
   description: The Ai Orchestration API from Sovrn — 1 operation(s) for ai orchestration.
   name: Sovrn Ai Orchestration API
+  phrasing_intents:
+  - id: get_product_recommendations
+    intent: Get product recommendations for content
+    question: How do I get product recommendations for a page of content?
+  phrasing_ops: 1
   slug: sovrn-ai-orchestration-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://api.viglink.com
+  baseurl_source: contract
   description: The Bid API from Sovrn — 1 operation(s) for bid.
   name: Sovrn Bid API
+  phrasing_intents:
+  - id: getBid
+    intent: Check a real-time bid on a click
+    question: Can I check whether a click on my site is worth a bid in real time?
+  phrasing_ops: 1
   slug: sovrn-bid-api
 - baseURL: https://api.viglink.com/api
   baseurl_source: declared
   description: The Link API from Sovrn — 1 operation(s) for link.
   name: Sovrn Link API
+  phrasing_intents:
+  - id: link
+    intent: Check whether a URL can be monetized
+    question: Can this URL be monetized on Sovrn?
+  phrasing_ops: 1
   slug: sovrn-link-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/merchants/rates
+  baseurl_source: contract
   description: The Merchant Group Summaries API from Sovrn — 2 operation(s) for merchant group summaries.
   name: Sovrn Merchant Group Summaries API
+  phrasing_intents:
+  - id: getSummariesDelta
+    intent: Get merchants updated since my last query
+    question: Which merchants have changed since my last merchant list request?
+  - id: postSummaries
+    intent: List all approved merchants
+    question: What approved merchants can I work with?
+  phrasing_ops: 2
   slug: sovrn-merchant-group-summaries-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/coupons
+  baseurl_source: contract
   description: The Product Coupons API from Sovrn — 1 operation(s) for product coupons.
   name: Sovrn Product Coupons API
+  phrasing_intents:
+  - id: getProduct
+    intent: Get coupons for a product URL
+    question: What coupon codes are available for a product page?
+  phrasing_ops: 1
   slug: sovrn-product-coupons-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://api.sovrn.com
+  baseurl_source: contract
   description: The reporting API from Sovrn — 1 operation(s) for reporting.
   name: Sovrn Reporting API
+  phrasing_intents:
+  - id: getReportingAdvertisingPublishersByPublisherId
+    intent: Get advertising reporting for a publisher
+    question: How do I pull ad performance data for one publisher over a date range?
+  phrasing_ops: 1
   slug: sovrn-reporting-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/v1
+  baseurl_source: contract
   description: The reports API from Sovrn — 8 operation(s) for reports.
   name: Sovrn Reports API
+  phrasing_intents:
+  - id: getReportsCuids
+    intent: Report performance by CUID
+    question: How do I see which custom tracking IDs earned the most?
+  - id: getReportsLinks
+    intent: Report performance by merchant link
+    question: How do I see which merchant links performed best?
+  - id: getReportsMerchandise
+    intent: Report performance by product
+    question: How do I see which products sold the most?
+  - id: getReportsMerchants
+    intent: Report performance by merchant
+    question: How do I see which merchants earned the most?
+  - id: getReportsMerchantsbydate
+    intent: Report merchant performance by day
+    question: How do I see merchant performance day by day?
+  - id: getReportsNetworks
+    intent: Report performance by network
+    question: How do I see which networks earned the most?
+  - id: getReportsPages
+    intent: Report performance by page
+    question: How do I see which pages earned the most?
+  - id: getReportsTransactions
+    intent: Report commission transactions
+    question: How do I see all commission events for a given date?
+  phrasing_ops: 8
   slug: sovrn-reports-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://comparisons.sovrn.com/api/affiliate/v3.5
+  baseurl_source: contract
   description: The Sites API from Sovrn — 1 operation(s) for sites.
   name: Sovrn Sites API
+  phrasing_intents:
+  - id: getSitesBySiteApiKeyComparePricesByMarketByAccuracy
+    intent: Compare prices across sites for a barcode
+    question: How do I compare prices for a product barcode across sites in a market?
+  phrasing_ops: 1
   slug: sovrn-sites-api
 artifact_total: 34
 collections:
@@ -121,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sovrn/capabilities/sovrn-capability-edges.yml
-  title: ''
+  title: Sovrn Business Capability Map
   type: CapabilityMap
   url: capabilities/sovrn-capability-edges.yml
 - group: other
@@ -307,6 +386,26 @@ common:
   title: ''
   type: LLMsTxt
   url: https://developer.sovrn.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sovrn/terms/sovrn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sovrn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sovrn/privacy/sovrn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sovrn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sovrn/eligibility/sovrn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sovrn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sovrn/data-license/sovrn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sovrn-data-license.yml
 created: '2026-07-17'
 description: Sovrn is an advertising technology and content monetization company that helps online publishers, advertisers, and creators earn revenue from their websites and audiences. Its platform spans Ad Exchange (an omnichannel programmatic demand pipeline connecting publisher inventory to buyers and DSPs), Signal (ad-inventory and yield optimization), Commerce (affiliate and commerce-content monetization, formerly VigLink, with access to tens of thousands of merchants), and Data solutions for first-party data activation. Sovrn publishes a ReadMe-hosted developer center at developer.sovrn.com carrying eight OpenAPI definitions across seventeen operations — affiliate link checking, real-time bid pricing on clicks, campaign management, real-time commission reporting, merchant rate summaries, product recommendations, price comparisons, promo codes, and Ad Exchange performance reporting — plus a beta hosted Commerce MCP server at mcp.sovrn.com/commerce, an Agent Skills discovery document,
   and llms.txt files on three hosts. Sovrn is headquartered in Boulder, Colorado.
@@ -328,18 +427,18 @@ modified: '2026-08-12'
 name: Sovrn
 nav: Providers
 network: true
-overview: 'Sovrn publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Ai Orchestration API, Bid API, and 7 more. Tagged areas include Company, AdTech, Advertising, Monetization, and Affiliate Marketing.
+overview: 'Sovrn publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Ai Orchestration API, Bid API, and 7 more. Tagged areas include Company, AdTech, Advertising, Monetization, and Affiliate Marketing.
 
 
   The Sovrn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sovrn''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
+  Sovrn''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 38 more developer resources.'
 plans:
 - name: Sovrn Plans Pricing
   plan_count: 0
   slug: sovrn-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Sovrn Rate Limits
@@ -358,23 +457,40 @@ rules:
     warn: 12
   slug: sovrn-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 52.9
-    developer_ergonomics: 58.9
+    contract_quality: 58.0
+    developer_ergonomics: 57.6
     discoverability: 90.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -382,7 +498,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.4
   provenance:
     conformance: derived
     contracts:
@@ -397,9 +519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

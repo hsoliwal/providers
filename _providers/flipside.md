@@ -23,30 +23,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Flipside Agentic Access
+  name: Flipside Crypto Agentic Access
   operation_count: 1
   slug: flipside-agentic-access
   summary_line: 1 operation · 1 acting
@@ -117,7 +127,7 @@ description: Flipside Crypto is a blockchain analytics platform that lets analys
 finops:
 - has_sources: true
   method: generated
-  name: Flipside Finops
+  name: Flipside Crypto Finops
   primary_unit: ''
   service_category: Analytics
   slug: flipside-finops
@@ -136,13 +146,13 @@ overview: 'Flipside Crypto publishes 1 API contract indexed on the [APIs.io](htt
 
   Flipside Crypto''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Flipside Plans Pricing
+- name: Flipside Crypto Plans Pricing
   plan_count: 4
   slug: flipside-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Flipside Rate Limits
+  name: Flipside Crypto Rate Limits
   slug: flipside-rate-limits
 rules:
 - authorship: generated
@@ -159,7 +169,24 @@ rules:
   slug: flipside-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.33
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -167,19 +194,19 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.4
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.6
+    contract_quality: 59.3
+    developer_ergonomics: 23.3
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
@@ -188,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -198,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/flipside/flipside-2026-07-25T214804.png
 security:
 - kind: authentication
-  name: Flipside Authentication
+  name: Flipside Crypto Authentication
   slug: flipside-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Flipside Domain Security
+  name: Flipside Crypto Domain Security
   slug: flipside-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: flipside

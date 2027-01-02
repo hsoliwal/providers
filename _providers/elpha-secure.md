@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -110,6 +120,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/elpha-secure-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/elpha-secure/terms/elpha-secure-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elpha-secure-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elpha-secure/privacy/elpha-secure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elpha-secure-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elpha-secure/compliance/elpha-secure-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elpha-secure-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elpha-secure/eligibility/elpha-secure-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elpha-secure-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elpha-secure/ai-preferences/elpha-secure-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elpha-secure-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elpha-secure/data-license/elpha-secure-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elpha-secure-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: Elpha Secure's Terms of Service section 9 defines "Elpha Secure API's" as SOAP- or REST-based interfaces and says Sample Code and API documentation sit on "the Site" for third parties building integrations, but no such page is publicly linked or reachable — the only entry point is the my.elphasecure.com portal sign-in behind a broker appointment, and api/docs/developer.elphasecure.com do not resolve at all.
@@ -135,7 +175,7 @@ network: true
 overview: 'Elpha Secure is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Cyber Insurance, Insurance, and Insurtech.
 
 
-  Elpha Secure''s developer surface includes engineering blog, support, and 14 more developer resources.'
+  Elpha Secure''s developer surface includes engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Elpha Secure Plans Pricing
   plan_count: 0
@@ -147,22 +187,33 @@ rate_limits:
   slug: elpha-secure-rate-limits
 score:
   band: emerging
-  composite: 18.7
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 16.6
+      score: 18.0
+      weight: 0.15
+    base: 21.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 13.2
+    developer_ergonomics: 7.0
+    discoverability: 57.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,7 +221,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.7
+  previous_composite: 21.7
   provenance:
     conformance: first-party
   regulatory:
@@ -178,9 +229,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

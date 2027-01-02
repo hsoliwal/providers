@@ -22,30 +22,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Mobileapi Dev Agentic Access
+  name: MobileAPI.dev Agentic Access
   operation_count: 57
   slug: mobileapi-dev-agentic-access
   summary_line: 57 operations · 1 acting
@@ -55,46 +65,143 @@ apis:
   baseurl_source: declared
   description: The api-token-auth API from MobileAPI.dev — 1 operation(s) for api-token-auth.
   name: MobileAPI.dev API Token Auth API
+  phrasing_intents:
+  - id: api-token-auth_create
+    intent: Request an API token with username and password
+    question: How do I get an API token to call the Mobile API?
+  phrasing_ops: 1
   slug: mobileapi-dev-api-token-auth-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The demo-x7k9m2p4 API from MobileAPI.dev — 23 operation(s) for demo-x7k9m2p4.
   name: MobileAPI.dev Demo X7k9m2p4 API
+  phrasing_intents:
+  - id: demo-x7k9m2p4_devices_list
+    intent: List all devices
+    question: How do I get every device in the catalog?
+  - id: demo-x7k9m2p4_devices_ai_query
+    intent: Ask a natural-language question about devices
+    question: Can I ask which devices have the most RAM?
+  - id: demo-x7k9m2p4_devices_autocomplete
+    intent: Autocomplete device names
+    question: How do I suggest device names as a user types?
+  - id: demo-x7k9m2p4_devices_by_brand
+    intent: List devices by brand (deprecated)
+    question: Is the old by-brand endpoint still supported?
+  - id: demo-x7k9m2p4_devices_by_manufacturer
+    intent: List devices by manufacturer
+    question: How do I list every device a manufacturer makes?
+  - id: demo-x7k9m2p4_devices_by_type
+    intent: List devices of a given type
+    question: Which phones, tablets, laptops or wearables are in the catalog?
+  - id: demo-x7k9m2p4_devices_by_year
+    intent: List devices by launch year
+    question: Which devices launched in a given year?
+  - id: demo-x7k9m2p4_devices_search
+    intent: Search a device by name or model number
+    question: How do I look up a phone by its model number?
+  phrasing_ops: 23
   slug: mobileapi-dev-demo-x7k9m2p4-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The devices API from MobileAPI.dev — 24 operation(s) for devices.
   name: MobileAPI.dev Devices API
+  phrasing_intents:
+  - id: devices_list
+    intent: List all devices
+    question: Can I page through every device in the catalog?
+  - id: devices_ai_query
+    intent: Ask a natural-language question about devices
+    question: Can I ask which phones have the best camera and get a ranked list back?
+  - id: devices_autocomplete
+    intent: Suggest device names for a search
+    question: How do I get device name suggestions as a user types?
+  - id: devices_by_brand
+    intent: List devices by brand (deprecated)
+    question: Is the old by-brand endpoint still supported?
+  - id: devices_by_manufacturer
+    intent: List devices by manufacturer
+    question: Can I list every iPhone model in the catalog?
+  - id: devices_by_type
+    intent: List devices of a given type
+    question: How do I find all smartphones in the device catalog?
+  - id: devices_by_year
+    intent: List devices launched in a year
+    question: What devices came out in 2023?
+  - id: devices_search
+    intent: Search devices by name or model
+    question: Can I look up a device by its model number instead of its name?
+  phrasing_ops: 24
   slug: mobileapi-dev-devices-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The images API from MobileAPI.dev — 1 operation(s) for images.
   name: MobileAPI.dev Images API
+  phrasing_intents:
+  - id: images_read
+    intent: Serve a full-resolution device image
+    question: How do I get the full-resolution image of a smartphone model?
+  phrasing_ops: 1
   slug: mobileapi-dev-images-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The manufacturers API from MobileAPI.dev — 2 operation(s) for manufacturers.
   name: MobileAPI.dev Manufacturers API
+  phrasing_intents:
+  - id: manufacturers_list
+    intent: List device manufacturers
+    question: Which device manufacturers are in the catalog?
+  - id: manufacturers_read
+    intent: Get a device manufacturer
+    question: What website and logo does a particular manufacturer have?
+  phrasing_ops: 2
   slug: mobileapi-dev-manufacturers-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The me API from MobileAPI.dev — 1 operation(s) for me.
   name: MobileAPI.dev Me API
+  phrasing_intents:
+  - id: me_list
+    intent: List my device specifications
+    question: Which devices are in my device specifications catalog?
+  phrasing_ops: 1
   slug: mobileapi-dev-me-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The payment_successful API from MobileAPI.dev — 2 operation(s) for payment_successful.
   name: MobileAPI.dev Payment Successful API
+  phrasing_intents:
+  - id: payment_successful_list
+    intent: List successful payments
+    question: Which payments have gone through successfully?
+  - id: getPaymentSuccessful
+    intent: Get a successful payment
+    question: How do I look up one successful payment?
+  phrasing_ops: 2
   slug: mobileapi-dev-payment-successful-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
+  conformant_ops: 0
   description: The status API from MobileAPI.dev — 1 operation(s) for status.
   name: MobileAPI.dev Status API
+  phrasing_intents:
+  - id: status_list
+    intent: Check the server status
+    question: Is the server up and responding?
+  phrasing_ops: 1
   slug: mobileapi-dev-status-api
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
   description: The Firewall API from MobileAPI.dev — 2 operation(s) for firewall.
   name: MobileAPI.dev Firewall API
+  phrasing_intents:
+  - id: api_firewall_list
+    intent: List firewall log entries
+    question: What firewall log entries have been recorded?
+  - id: api_firewall_read
+    intent: View one firewall log entry
+    question: Can I read a single firewall log entry by its ID?
+  phrasing_ops: 2
   slug: mobileapi-dev-firewall-api
 arazzos:
 - description: Confirm the account, run a natural-language device query, and load the top result's detail.
@@ -115,7 +222,7 @@ arazzos:
 - description: Search the catalog by device name, then load the full record and gallery images for the best match.
   name: MobileAPI Search Device and Load Full Detail
   slug: mobileapi-dev-search-device-detail-workflow
-artifact_total: 100
+artifact_total: 103
 collections:
 - collection_type: postman
   name: MobileAPI
@@ -153,7 +260,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mobileapi-dev/capabilities/mobileapi-dev-capability-edges.yml
-  title: ''
+  title: MobileAPI.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/mobileapi-dev-capability-edges.yml
 - group: company
@@ -186,32 +293,32 @@ common:
   url: https://www.postman.com/kinlaneapi/mobileapidev/overview
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-ai-query-with-account-check-workflow.yml
-  title: ''
+  title: MobileAPI AI Query with Account Check
   type: Arazzo
   url: arazzo/mobileapi-dev-ai-query-with-account-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-assemble-spec-sheet-workflow.yml
-  title: ''
+  title: MobileAPI Assemble Device Spec Sheet
   type: Arazzo
   url: arazzo/mobileapi-dev-assemble-spec-sheet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-autocomplete-resolve-device-workflow.yml
-  title: ''
+  title: MobileAPI Autocomplete and Resolve Device
   type: Arazzo
   url: arazzo/mobileapi-dev-autocomplete-resolve-device-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-browse-manufacturer-catalog-workflow.yml
-  title: ''
+  title: MobileAPI Browse a Manufacturer Catalog
   type: Arazzo
   url: arazzo/mobileapi-dev-browse-manufacturer-catalog-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-browse-type-year-workflow.yml
-  title: ''
+  title: MobileAPI Browse Devices by Type and Year
   type: Arazzo
   url: arazzo/mobileapi-dev-browse-type-year-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-search-device-detail-workflow.yml
-  title: ''
+  title: MobileAPI Search Device and Load Full Detail
   type: Arazzo
   url: arazzo/mobileapi-dev-search-device-detail-workflow.yml
 - group: company
@@ -310,6 +417,21 @@ common:
   title: ''
   type: LlmsText
   url: https://mobileapi.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mobileapi-dev/terms/mobileapi-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mobileapi-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mobileapi-dev/privacy/mobileapi-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mobileapi-dev-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/mobileapi-dev/data-license/mobileapi-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mobileapi-dev-data-license.yml
 created: '2026-05-06'
 description: MobileAPI.dev is a commercial REST API that provides structured device specifications, product images, and metadata for over 31,500 smartphones, tablets, smartwatches, and laptops from more than 200 brands. The API exposes 12 normalized spec categories per device (Network, Body, Display, Platform, Memory, Main Camera, Selfie Camera, Sound, Comms, Features, Battery, Misc), fuzzy search, autocomplete, manufacturer indices, and a natural-language AI query endpoint, replacing in-house scraping of GSMArena-style sources for device-catalog, comparison, e-commerce, trade-in, repair, and insurance applications.
 examples:
@@ -351,7 +473,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Mobileapi Dev Finops
+  name: MobileAPI.dev Finops
   primary_unit: subscription
   service_category: ''
   slug: mobileapi-dev-finops
@@ -384,6 +506,15 @@ json_schemas:
 - name: Comms
   property_count: 7
   slug: mobileapi-comms
+- name: AuthToken
+  property_count: 3
+  slug: mobileapi-dev-auth-token
+- name: FirewallAPILog
+  property_count: 7
+  slug: mobileapi-dev-firewall-apilog
+- name: ManufacturerList
+  property_count: 3
+  slug: mobileapi-dev-manufacturer-list
 - name: Device
   property_count: 29
   slug: mobileapi-device
@@ -482,24 +613,24 @@ modified: '2026-09-16'
 name: MobileAPI.dev
 nav: Providers
 network: true
-overview: 'MobileAPI.dev publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Token Auth API, Demo X7k9m2p4 API, Devices API, and 6 more. Tagged areas include Data API, Developer Tools, Device Specifications, Mobile Data, and Phone Specs.
+overview: 'MobileAPI.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Token Auth API, Demo X7k9m2p4 API, Devices API, and 6 more. Tagged areas include Data API, Developer Tools, Device Specifications, Mobile Data, and Phone Specs.
 
 
   The MobileAPI.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MobileAPI.dev''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, support, and 27 more developer resources.'
+  MobileAPI.dev''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, support, and 30 more developer resources.'
 plans:
-- name: Mobileapi Dev Plans Pricing
+- name: MobileAPI.dev Plans Pricing
   plan_count: 3
   slug: mobileapi-dev-plans-pricing
-- name: Mobileapi Dev Price Estimates
+- name: MobileAPI.dev Price Estimates
   plan_count: 0
   slug: mobileapi-dev-price-estimates
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 6
-  name: Mobileapi Dev Rate Limits
+  name: MobileAPI.dev Rate Limits
   slug: mobileapi-dev-rate-limits
 rules:
 - authorship: generated
@@ -527,23 +658,40 @@ rules:
   slug: mobileapi-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.35
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 76.5
     catalog_earned_first_party: 12.0
     catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 72.4
+    access_clarity: 74.5
     contract_governance: 13.6
-    contract_quality: 61.1
-    developer_ergonomics: 58.3
+    contract_quality: 66.5
+    developer_ergonomics: 57.0
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 56.7
+    operational_transparency: 35.7
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     contracts:
@@ -556,9 +704,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -566,15 +714,15 @@ score:
 screenshot: https://apis.io/screenshots/mobileapi-dev/mobileapi-dev-2026-06-20T185631.png
 security:
 - kind: authentication
-  name: Mobileapi Dev Authentication
+  name: MobileAPI.dev Authentication
   slug: mobileapi-dev-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Mobileapi Dev Domain Security
+  name: MobileAPI.dev Domain Security
   slug: mobileapi-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Mobileapi Dev Vulnerability Disclosure
+  name: MobileAPI.dev Vulnerability Disclosure
   slug: mobileapi-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mobileapi-dev

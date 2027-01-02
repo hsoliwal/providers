@@ -17,108 +17,293 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 56.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
-  human_in_the_loop: 5
+  human_in_the_loop: 1
   name: Gumloop Agentic Access
   operation_count: 49
   slug: gumloop-agentic-access
-  summary_line: 49 operations · 23 acting · 5 human-in-the-loop
+  summary_line: 49 operations · 23 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Agents API from Gumloop — 5 operation(s) for agents.
   name: Gumloop Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List agents
+    question: Which agents do I have access to?
+  - id: createAgent
+    intent: Create an agent
+    question: How do I create a new agent with a system prompt?
+  - id: retrieveAgent
+    intent: Get an agent
+    question: What model and tools does a specific agent use?
+  - id: updateAgent
+    intent: Update an agent
+    question: How do I rename an existing agent?
+  - id: updateAgentSkills
+    intent: Attach or detach an agent's skills
+    question: How do I give an agent a new skill?
+  - id: listAgentMcpServers
+    intent: List an agent's MCP servers
+    question: Which connectors are attached to an agent?
+  - id: attachAgentMcpServer
+    intent: Attach an MCP server to an agent
+    question: How do I connect an agent to a connector?
+  - id: detachAgentMcpServer
+    intent: Detach an MCP server from an agent
+    question: How do I disconnect a connector from an agent?
+  phrasing_ops: 8
   slug: gumloop-agents-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Artifacts API from Gumloop — 2 operation(s) for artifacts.
   name: Gumloop Artifacts API
+  phrasing_intents:
+  - id: listArtifacts
+    intent: List an agent's produced artifacts
+    question: Which files did an agent produce in a session?
+  - id: downloadArtifact
+    intent: Download an artifact
+    question: How do I download a file an agent produced?
+  phrasing_ops: 2
   slug: gumloop-artifacts-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Brain API from Gumloop — 1 operation(s) for brain.
   name: Gumloop Brain API
+  phrasing_intents:
+  - id: searchBrain
+    intent: Search Company Brain for answers
+    question: How do I find the most relevant snippets from my company's knowledge sources?
+  phrasing_ops: 1
   slug: gumloop-brain-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Chat completions API from Gumloop — 1 operation(s) for chat completions.
   name: Gumloop Chat completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat completion
+    question: How do I send a chat message to a model and get a reply?
+  phrasing_ops: 1
   slug: gumloop-chat-completions-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Data Access API from Gumloop — 5 operation(s) for data access.
   name: Gumloop Data Access API
+  phrasing_intents:
+  - id: getAutomationRun
+    intent: Check a flow run's status and outputs
+    question: How do I poll a flow run until it finishes and get its final outputs?
+  - id: listWorkbooks
+    intent: List workbooks and their saved flows
+    question: Which workbooks exist and what flows are saved in each?
+  - id: listSavedAutomations
+    intent: List saved flows
+    question: What flows have I saved to my account?
+  - id: getInputs
+    intent: Get the input schema of a saved flow
+    question: What inputs does a saved flow expect?
+  - id: getAutomationRunHistory
+    intent: List recent runs of a workbook or saved flow
+    question: What are the 10 most recent runs of a workbook?
+  phrasing_ops: 5
   slug: gumloop-data-access-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Evaluations API from Gumloop — 4 operation(s) for evaluations.
   name: Gumloop Evaluations API
+  phrasing_intents:
+  - id: listEvaluations
+    intent: List an agent's evaluation results
+    question: What grades have my agent's evaluations received?
+  - id: getEvaluationMetrics
+    intent: Get an agent's evaluation metrics
+    question: What is my agent's average grade over the last 30 days?
+  - id: retrieveEvaluation
+    intent: Retrieve one evaluation result
+    question: What did my agent score on a specific evaluation?
+  - id: getEvaluationConfig
+    intent: Get an agent's evaluation configuration
+    question: What criteria, tags and data points does my agent get evaluated on?
+  - id: updateEvaluationConfig
+    intent: Update an agent's evaluation configuration
+    question: Can I change the evaluation criteria my agent is scored on?
+  phrasing_ops: 5
   slug: gumloop-evaluations-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Execution API from Gumloop — 2 operation(s) for execution.
   name: Gumloop Execution API
+  phrasing_intents:
+  - id: startFlow
+    intent: Start a flow run
+    question: How do I trigger a flow run through the API?
+  - id: killPipeline
+    intent: Kill a flow run
+    question: How do I stop a running flow run and all its subflows?
+  phrasing_ops: 2
   slug: gumloop-execution-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The File Handling API from Gumloop — 4 operation(s) for file handling.
   name: Gumloop File Handling API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a file
+    question: How do I download a single file from a flow run?
+  - id: downloadFiles
+    intent: Download several files
+    question: Can I download multiple files from a run at once?
+  - id: uploadFile
+    intent: Upload a file
+    question: How do I upload a single file to a project?
+  - id: uploadFiles
+    intent: Upload several files
+    question: Can I upload multiple files to a project in one request?
+  phrasing_ops: 4
   slug: gumloop-file-handling-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The MCP API from Gumloop — 4 operation(s) for mcp.
   name: Gumloop MCP API
+  phrasing_intents:
+  - id: listMcpServers
+    intent: List MCP servers
+    question: Which MCP servers can I connect to?
+  - id: retrieveMcpServer
+    intent: Get an MCP server
+    question: What tools can I call on a specific MCP server?
+  - id: listMcpServerTools
+    intent: List tools on an MCP server
+    question: Which tools does an MCP server expose?
+  - id: callMcpTools
+    intent: Call MCP tools
+    question: How do I run several MCP tools in one request?
+  phrasing_ops: 4
   slug: gumloop-mcp-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Models API from Gumloop — 1 operation(s) for models.
   name: Gumloop Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available LLMs and model chains
+    question: Which language models and preset model chains can I pick from?
+  phrasing_ops: 1
   slug: gumloop-models-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Organization API from Gumloop — 5 operation(s) for organization.
   name: Gumloop Organization API
+  phrasing_intents:
+  - id: getOrganizationAuditLogs
+    intent: Get audit logs for an organization
+    question: Who changed what in my organization over a time period?
+  - id: manageProjectUsers
+    intent: Add or remove users from a workspace
+    question: How do I add a teammate to a workspace?
+  - id: managePermissionGroupUsers
+    intent: Add or remove users from a custom role
+    question: How do I give a teammate a custom role?
+  - id: exportData
+    intent: Export organization data
+    question: How do I export all workflow runs and agent data for an audit?
+  - id: exportStatus
+    intent: Check a data export job
+    question: Has my data export finished?
+  phrasing_ops: 5
   slug: gumloop-organization-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Sessions API from Gumloop — 4 operation(s) for sessions.
   name: Gumloop Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List an agent's sessions
+    question: What conversations has my agent had?
+  - id: createSession
+    intent: Start a new agent session
+    question: How do I start a new conversation with my agent?
+  - id: retrieveSession
+    intent: Get an agent session
+    question: What messages and state does a particular session have?
+  - id: sendMessage
+    intent: Send a message to an agent session
+    question: How do I continue a conversation with my agent?
+  - id: cancelSession
+    intent: Cancel an in-progress agent session
+    question: How do I stop an agent session that is still processing?
+  phrasing_ops: 5
   slug: gumloop-sessions-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Skills API from Gumloop — 3 operation(s) for skills.
   name: Gumloop Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List my skills
+    question: Which skills do I have access to?
+  - id: createSkill
+    intent: Upload a new skill
+    question: How do I upload a skill package?
+  - id: updateSkill
+    intent: Replace a skill's files
+    question: How do I replace the files of an existing skill?
+  - id: deleteSkill
+    intent: Delete a skill
+    question: Can I permanently remove a skill?
+  - id: downloadSkill
+    intent: Download a skill as a ZIP archive
+    question: Can I download a skill as a ZIP archive?
+  phrasing_ops: 5
   slug: gumloop-skills-api
 - baseURL: https://api.gumloop.com/api/v1
   baseurl_source: declared
   description: The Teams API from Gumloop — 1 operation(s) for teams.
   name: Gumloop Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams I belong to
+    question: Which teams am I a member of?
+  phrasing_ops: 1
   slug: gumloop-teams-api
 artifact_total: 42
 asyncapis:
@@ -176,7 +361,7 @@ common:
   url: plans/gumloop-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/gumloop/capabilities/gumloop-capability-edges.yml
-  title: ''
+  title: Gumloop Business Capability Map
   type: CapabilityMap
   url: capabilities/gumloop-capability-edges.yml
 - group: other
@@ -326,6 +511,36 @@ common:
   title: ''
   type: Website
   url: https://www.gumloop.com
+- group: commercial
+  href: https://artifacts.apis.io/gumloop/terms/gumloop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gumloop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/privacy/gumloop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gumloop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/compliance/gumloop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gumloop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/eligibility/gumloop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gumloop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gumloop/ai-preferences/gumloop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gumloop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gumloop/data-license/gumloop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gumloop-data-license.yml
 created: '2026-07-17'
 description: Gumloop is an AI-agent automation platform for building, deploying, and governing agents that automate real work — data analysis, customer support, CRM management, and back-office tasks — across tools like Slack, Microsoft Teams, and Gmail. Its public REST API (https://api.gumloop.com/api/v1) exposes 49 operations spanning flow execution, agents and sessions, an OpenAI-compatible chat/completions endpoint, Company Brain search, agent skills, artifacts, MCP server management, evaluations, file handling, teams, and organization administration. Gumloop ships first-party Python and JavaScript SDKs, a `gumloop` CLI, a hosted MCP server for Claude/Cursor/ VS Code, OAuth 2.0 with PKCE, webhook/schedule/event triggers, and enterprise controls (SSO/SAML/SCIM, audit logging, app policies).
 finops:
@@ -346,13 +561,13 @@ modified: '2026-07-19'
 name: Gumloop
 nav: Providers
 network: true
-overview: 'Gumloop publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Artifacts API, Brain API, and 11 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Automation, and Workflow Automation.
+overview: 'Gumloop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Artifacts API, Brain API, and 11 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Automation, and Workflow Automation.
 
 
   The Gumloop catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gumloop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 27 more developer resources.'
+  Gumloop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 33 more developer resources.'
 plans:
 - name: Gumloop Plans Pricing
   plan_count: 2
@@ -360,7 +575,7 @@ plans:
 - name: Gumloop Price Estimates
   plan_count: 0
   slug: gumloop-price-estimates
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -381,23 +596,40 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.3
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 15.1
+      score: 27.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 52.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.4
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 57.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 36.6
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 65.3
+    operational_transparency: 40.5
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,9 +645,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

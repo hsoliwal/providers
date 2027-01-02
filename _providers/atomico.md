@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-06'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: 'Atomico is a London-headquartered European venture capital firm fo
   and Stockholm and is known for backing category-defining companies including Klarna, Stripe, Supercell, Graphcore, DeepL, Pipedrive, Truecaller, Wellhub, Lilium, Compass, Hinge Health and Sorare. Atomico also publishes the annual State of European Tech report, the definitive data-driven analysis of the European technology ecosystem.'
 image: https://atomico.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Atomico
 nav: Providers
 network: true
-random_paper: 4
+random_paper: 28
 slug: atomico
 tags:
 - Venture Capital

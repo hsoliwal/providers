@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Collaborative platform API for gathering feedback, forms, moodboards and comparisons.
@@ -45,6 +55,11 @@ apis:
   slug: encorehq-api
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/encorehq-co/mcp/encorehq-co-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/encorehq-co-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/encorehq-co/plans/encorehq-co-plans-pricing.yml
   title: ''
@@ -95,6 +110,26 @@ common:
   title: ''
   type: Website
   url: https://encorehq.co/
+- group: commercial
+  href: https://artifacts.apis.io/encorehq-co/terms/encorehq-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/encorehq-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/encorehq-co/privacy/encorehq-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/encorehq-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/encorehq-co/eligibility/encorehq-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/encorehq-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/encorehq-co/ai-preferences/encorehq-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/encorehq-co-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec found despite public website and docs links.
@@ -116,29 +151,40 @@ network: true
 overview: 'encorehq-co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Collaboration, Feedback, Design, Product, and Software-as-a-Service.
 
 
-  encorehq-co''s developer surface includes pricing and 10 more developer resources.'
+  encorehq-co''s developer surface includes pricing and 15 more developer resources.'
 plans:
-- name: Encorehq Co Plans Pricing
+- name: encorehq-co Plans Pricing
   plan_count: 3
   slug: encorehq-co-plans-pricing
-random_paper: 4
+random_paper: 28
 score:
   band: emerging
-  composite: 17.3
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 21.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.59
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 64.3
+    discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -146,18 +192,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.4
+  previous_composite: 21.4
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -165,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/encorehq-co/encorehq-co-2026-11-03T131513.png
 security:
 - kind: domain-security
-  name: Encorehq Co Domain Security
+  name: encorehq-co Domain Security
   slug: encorehq-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: encorehq-co

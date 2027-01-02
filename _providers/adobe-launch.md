@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
@@ -172,8 +182,8 @@ apis:
     question: How do I add a data element to a server-side event forwarding property?
   phrasing_ops: 14
   slug: adobe-launch-data-elements-api
-- baseURL: https://edge.adobedc.net/ee
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net
+  baseurl_source: contract
   description: Send event data directly to the Adobe Experience Platform Edge Network. Supports both interactive (interact) and non-interactive (collect) data collection with authenticated and non-authenticated mode
   name: Adobe Launch Edge Network API
   phrasing_intents:
@@ -340,8 +350,8 @@ apis:
     question: How do I compile a library into a build so it deploys to its environment?
   phrasing_ops: 43
   slug: adobe-launch-libraries-api
-- baseURL: https://edge.adobedc.net/ee/va/v1
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net
+  baseurl_source: contract
   description: Track media playback events through the Adobe Experience Platform Edge Network. Requires the Streaming Media Collection Add-on. Supports session management, play/pause tracking, buffering, and error r
   name: Adobe Launch Media Edge API
   phrasing_intents:
@@ -923,7 +933,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-launch/capabilities/adobe-launch-capability-edges.yml
-  title: ''
+  title: Adobe Launch Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-launch-capability-edges.yml
 - group: agent
@@ -952,67 +962,67 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-launch/overview
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-add-rule-component-workflow.yml
-  title: ''
+  title: Adobe Launch Add a Component to an Existing Rule
   type: Arazzo
   url: arazzo/adobe-launch-add-rule-component-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-audit-property-contents-workflow.yml
-  title: ''
+  title: Adobe Launch Audit a Property's Contents
   type: Arazzo
   url: arazzo/adobe-launch-audit-property-contents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-bootstrap-event-forwarding-workflow.yml
-  title: ''
+  title: Adobe Launch Bootstrap an Event Forwarding Property
   type: Arazzo
   url: arazzo/adobe-launch-bootstrap-event-forwarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-bootstrap-property-rule-workflow.yml
-  title: ''
+  title: Adobe Launch Bootstrap a Property with a Rule
   type: Arazzo
   url: arazzo/adobe-launch-bootstrap-property-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-create-and-verify-data-element-workflow.yml
-  title: ''
+  title: Adobe Launch Create and Verify a Data Element
   type: Arazzo
   url: arazzo/adobe-launch-create-and-verify-data-element-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-create-event-forwarding-secret-workflow.yml
-  title: ''
+  title: Adobe Launch Create an Event Forwarding Secret
   type: Arazzo
   url: arazzo/adobe-launch-create-event-forwarding-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-install-extension-workflow.yml
-  title: ''
+  title: Adobe Launch Install an Extension from a Package
   type: Arazzo
   url: arazzo/adobe-launch-install-extension-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-library-build-and-poll-workflow.yml
-  title: ''
+  title: Adobe Launch Build a Library and Poll for Completion
   type: Arazzo
   url: arazzo/adobe-launch-library-build-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-provision-environment-workflow.yml
-  title: ''
+  title: Adobe Launch Provision a Host and Environment
   type: Arazzo
   url: arazzo/adobe-launch-provision-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-publish-library-workflow.yml
-  title: ''
+  title: Adobe Launch Submit, Approve, and Build a Library
   type: Arazzo
   url: arazzo/adobe-launch-publish-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-register-callback-workflow.yml
-  title: ''
+  title: Adobe Launch Register a Build Callback Webhook
   type: Arazzo
   url: arazzo/adobe-launch-register-callback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-republish-latest-build-workflow.yml
-  title: ''
+  title: Adobe Launch Republish a Library's Latest Build
   type: Arazzo
   url: arazzo/adobe-launch-republish-latest-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-search-and-fetch-property-workflow.yml
-  title: ''
+  title: Adobe Launch Search for a Property and Fetch It
   type: Arazzo
   url: arazzo/adobe-launch-search-and-fetch-property-workflow.yml
 - group: commercial
@@ -2513,7 +2523,7 @@ modified: '2026-09-16'
 name: Adobe Launch
 nav: Providers
 network: true
-overview: 'Adobe Launch publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Callbacks API, Companies API, and 33 more. Tagged areas include Data Collection, Edge Network, Event Forwarding, Marketing Technology, and Tag Management.
+overview: 'Adobe Launch publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Builds API, Callbacks API, Companies API, and 33 more. Tagged areas include Data Collection, Edge Network, Event Forwarding, Marketing Technology, and Tag Management.
 
 
   The Adobe Launch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 2 Spectral governance rulesets.
@@ -2524,7 +2534,7 @@ plans:
 - name: Adobe Launch Plans Pricing
   plan_count: 1
   slug: adobe-launch-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Adobe Launch Rate Limits
@@ -2560,9 +2570,26 @@ scopes:
   summary_line: 5 scopes · client_credentials
 score:
   band: exemplar
-  composite: 73.9
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.59
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 43
     catalog_earned: 84.5
     catalog_earned_first_party: 20.0
     catalog_gap: 30.5
@@ -2570,18 +2597,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 70.7
-    developer_ergonomics: 91.1
+    contract_quality: 71.1
+    developer_ergonomics: 91.3
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2594,12 +2627,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fedramp
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2613,7 +2654,7 @@ security:
 - kind: domain-security
   name: Adobe Launch Domain Security
   slug: adobe-launch-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Launch Vulnerability Disclosure
   slug: adobe-launch-vulnerability-disclosure

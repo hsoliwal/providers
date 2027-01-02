@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.cargomatic.com
@@ -86,7 +96,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cargomatic/capabilities/cargomatic-capability-edges.yml
-  title: ''
+  title: Cargomatic Business Capability Map
   type: CapabilityMap
   url: capabilities/cargomatic-capability-edges.yml
 - group: other
@@ -154,11 +164,6 @@ common:
   title: ''
   type: SupportEmail
   url: mailto:apisupport@cargomatic.com
-- group: docs
-  href: https://artifacts.apis.io/cargomatic/openapi/_original/cargomatic-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/cargomatic-openapi-original.yml
 - group: auth
   href: https://artifacts.apis.io/cargomatic/authentication/cargomatic-authentication.yml
   title: ''
@@ -196,7 +201,7 @@ common:
   url: sandbox/cargomatic-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/cargomatic/mcp/cargomatic-mcp.yml
-  title: ''
+  title: Cargomatic MCP Server manifest (candidate)
   type: X-MCPServerCandidate
   url: mcp/cargomatic-mcp.yml
 - group: agent
@@ -214,6 +219,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cargomatic/terms/cargomatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cargomatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cargomatic/privacy/cargomatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cargomatic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cargomatic/eligibility/cargomatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cargomatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cargomatic/ai-preferences/cargomatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cargomatic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cargomatic/data-license/cargomatic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cargomatic-data-license.yml
 created: '2026-07-17'
 description: Cargomatic is a technology-enabled marketplace for local freight and drayage that connects shippers with a network of more than 35,000 professional truck drivers across the top 20 ports in the continental United States. Its platform automates quoting, booking, dispatch, tracking, and document exchange for drayage, intermodal, less-than-truckload (LTL), full-truckload (FTL), and white-glove final-mile delivery. Cargomatic exposes a public REST API (the Cargomatic Public API) so shippers and carriers can automate the same quoting, order-creation, shipment-status, stop-management, driver-assignment, and document workflows available in the Cargomatic portal, authenticating with JWT bearer tokens issued from an authentication endpoint. The company is headquartered in Long Beach, California and is backed by Canaan Partners and the SoftBank Vision Fund.
 image: https://cargomatic.com/wp-content/uploads/2021/01/cargomatic-logo.png
@@ -222,14 +252,14 @@ modified: '2026-07-18'
 name: Cargomatic
 nav: Providers
 network: true
-overview: 'Cargomatic publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Carrier API, Document API, and 2 more. Tagged areas include Company, Logistics, Freight, Drayage, and Transportation.
+overview: 'Cargomatic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authorization API, Carrier API, Document API, and 2 more. Tagged areas include Company, Logistics, Freight, Drayage, and Transportation.
 
 
   The Cargomatic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cargomatic''s developer surface includes documentation, API reference, support, FAQ, engineering blog, signup flow, authentication, and 22 more developer resources.'
-random_paper: 18
+  Cargomatic''s developer surface includes documentation, API reference, support, FAQ, engineering blog, signup flow, authentication, and 26 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -245,22 +275,39 @@ rules:
   slug: cargomatic-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 47.3
-    developer_ergonomics: 25.6
+    contract_quality: 61.1
+    developer_ergonomics: 25.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,14 +315,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.8
+  previous_composite: 38.7
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 45.5
-      total: 11
+      marker_coverage: 100.0
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -283,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -299,7 +346,7 @@ security:
 - kind: domain-security
   name: Cargomatic Domain Security
   slug: cargomatic-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Accept a shipment and dispatch a driver with Cargomatic

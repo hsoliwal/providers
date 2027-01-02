@@ -13,33 +13,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,6 +63,14 @@ apis:
   baseurl_source: declared
   description: The Replicant API from Replicant — 2 operation(s) for replicant.
   name: Replicant API
+  phrasing_intents:
+  - id: placeCall
+    intent: Place an outbound call
+    question: How do I call a number through a campaign?
+  - id: sendSMS
+    intent: Send an outbound SMS
+    question: How do I send an SMS to a number from a campaign?
+  phrasing_ops: 2
   slug: replicant-replicant-api
 artifact_total: 13
 asyncapis:
@@ -62,7 +80,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/replicant/capabilities/replicant-capability-edges.yml
-  title: ''
+  title: Replicant Business Capability Map
   type: CapabilityMap
   url: capabilities/replicant-capability-edges.yml
 - group: agent
@@ -191,6 +209,26 @@ common:
   title: ''
   type: Support
   url: https://www.replicant.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/replicant/terms/replicant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replicant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replicant/privacy/replicant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replicant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replicant/compliance/replicant-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/replicant-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/replicant/ai-preferences/replicant-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replicant-ai-preferences.yml
 created: '2026-07-17'
 description: Replicant is an enterprise agentic customer service platform that automates high-volume contact center conversations across voice, chat, and messaging, and analyzes 100% of interactions for QA, compliance, and automation insights. Its two products — Conversation Automation and Conversation Intelligence — replicate top-performing human agents using a hybrid agentic-plus-deterministic architecture with human-in-the-loop escalation, and integrate with existing CCaaS, CRM, telephony, and ticketing stacks. Replicant is telephony-native, runs multi-region on Google Cloud, and is built for SOC 2, HIPAA, PCI, and GDPR requirements. It is sales-led with no public developer portal, but it does publish one machine-readable contract — the Replicant Outbound API (OpenAPI 3.0.0, v2.0.1), served from the provider's own Swagger UI at docs.replicant.ai and live on api.replicant.ai — which places outbound AI voice calls and SMS against a configured campaign and notifies the caller of call status.
 finops:
@@ -213,7 +251,7 @@ overview: 'Replicant publishes 1 API contract indexed on the [APIs.io](https://a
   The Replicant catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Replicant''s developer surface includes authentication, engineering blog, pricing, support, and 24 more developer resources.'
+  Replicant''s developer surface includes authentication, engineering blog, pricing, support, and 28 more developer resources.'
 plans:
 - name: Replicant Plans Pricing
   plan_count: 3
@@ -238,23 +276,40 @@ rules:
   slug: replicant-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 17.9
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.2
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 65.8
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 56.1
+    operational_transparency: 35.7
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,9 +331,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

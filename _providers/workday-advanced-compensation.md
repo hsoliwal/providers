@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -243,7 +253,7 @@ common:
   type: LLMsTxt
   url: llms/workday-advanced-compensation-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://developer.workday.com/llms.txt
 - group: design
@@ -262,7 +272,7 @@ common:
   type: Lifecycle
   url: lifecycle/workday-advanced-compensation-lifecycle.yml
 - group: operate
-  title: ''
+  title: Version retirement signal (archivedServices)
   type: Deprecation
   url: https://developer.workday.com/bundles/rest-directory-ui/public/static/services_oas3.json
 - group: operate
@@ -310,7 +320,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: GraphQL schema (provider-hosted SDL)
   type: GraphQL
   url: https://developer.workday.com/bundles/graphql-changelog/public/static/schema/schema.txt
 - group: docs
@@ -334,7 +344,7 @@ common:
   type: Support
   url: https://www.workday.com/en-us/company/about-workday/contact-us.html
 - group: auth
-  title: ''
+  title: Workday Trust Center
   type: TrustCenter
   url: https://security.workday.com/
 - group: start
@@ -342,9 +352,19 @@ common:
   type: GettingStarted
   url: https://developer.workday.com/doc/GUID-1293c9bb-ea02-48cd-a523-254b5060b3a6-enHYPHENus.md
 - group: operate
-  title: ''
+  title: Agent-Ready MCP Tools Roadmap 2026
   type: Roadmap
   url: https://developer.workday.com/doc/GUID-7ac8632c-1c99-44cd-b939-44c675ea6198.md
+- group: other
+  href: https://artifacts.apis.io/workday-advanced-compensation/privacy/workday-advanced-compensation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-advanced-compensation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-advanced-compensation/compliance/workday-advanced-compensation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-advanced-compensation-compliance.yml
 created: '2024-01-15'
 description: 'Workday Advanced Compensation is the Workday HCM module for total-rewards administration — compensation plans and grades, merit and bonus cycles, stock and equity awards, compensation scorecards, budget pools and compensation review processes. Workday exposes it through three first-party machine-readable contracts published anonymously on its own hosts: a REST service (compensation v1-v3, OpenAPI 3.0.1) whose operation descriptions name the Advanced Compensation scope directly, the Compensation and Compensation_Review Workday Web Services SOAP contracts (89 operations across two WSDLs, v47.0), and a Compensation namespace inside Workday''s published GraphQL schema. The capability surface is overwhelmingly SOAP: 89 SOAP operations against 14 REST operations. Every surface runs against a customer''s own Workday tenant under OAuth 2.0 with Workday security domains; there is no public sandbox, no published pricing and no idempotency contract on any compensation write.'
 examples:
@@ -454,18 +474,18 @@ modified: '2026-09-17'
 name: Workday Advanced Compensation
 nav: Providers
 network: true
-overview: 'Workday Advanced Compensation publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bonus Plans API, Budgets API, Grades API, and 10 more. Tagged areas include Compensation, Human Resources, Payroll, HCM, and Enterprise Software.
+overview: 'Workday Advanced Compensation publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Bonus Plans API, Budgets API, Grades API, and 10 more. Tagged areas include Compensation, Human Resources, Payroll, HCM, and Enterprise Software.
 
 
   The Workday Advanced Compensation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Advanced Compensation''s developer surface includes authentication, sandbox, changelog, documentation, API reference, engineering blog, support, and 38 more developer resources.'
+  Workday Advanced Compensation''s developer surface includes authentication, sandbox, changelog, documentation, API reference, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: Workday Advanced Compensation Plans Pricing
   plan_count: 0
   slug: workday-advanced-compensation-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Workday Advanced Compensation Rate Limits
@@ -501,23 +521,40 @@ scopes:
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 46.7
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.07
+      facet: regulatory
+      mean: 18.8
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.91
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 45.5
-    contract_quality: 30.7
-    developer_ergonomics: 55.4
+    contract_quality: 33.5
+    developer_ergonomics: 54.1
     discoverability: 69.6
-    operational_transparency: 44.7
-  previous_composite: 48.6
+    operational_transparency: 40.5
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -533,9 +570,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

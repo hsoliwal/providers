@@ -18,30 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Hosted remote MCP server at https://mcp.samaya.ai/mcp that connects ChatGPT, Claude and other AI applications to Samaya''s expert financial research capabilities. Live and reachable: an anonymous tools'
@@ -65,7 +75,7 @@ apis:
   description: The Users API from Samaya AI — 1 operation(s) for users.
   name: Samaya AI Users API
   slug: samaya-ai-users-api
-artifact_total: 15
+artifact_total: 14
 common:
 - group: company
   title: ''
@@ -199,6 +209,20 @@ common:
   title: ''
   type: Research
   url: https://samaya.ai/research
+- group: other
+  href: https://artifacts.apis.io/samaya-ai/privacy/samaya-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/samaya-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/samaya-ai/compliance/samaya-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/samaya-ai-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/samaya-ai/samaya-finance-skills
 created: '2026-08-26'
 description: 'Samaya AI builds domain-trained "Expert AI Agents" for financial services — investment research, client advisory and deal diligence — deployed across 10,000+ seats at bulge-bracket banks including Morgan Stanley. The platform ingests filings, broker research and a firm''s own proprietary documents, reconciles figures across them, and cites every number it returns. Founded in 2022 by Maithra Raghu (formerly Google Brain) and Fabio Petroni, it raised a $43.5M Series A led by NEA with NVentures (NVIDIA), Databricks Ventures, Eric Schmidt and Yann LeCun participating. Its machine surface is agent-first: a live OAuth-protected remote MCP server at mcp.samaya.ai that connects ChatGPT, Claude and other AI applications to Samaya''s research capabilities, plus a small "Samaya Public API" for org/team/user provisioning and an authenticated GraphQL endpoint behind the app.'
 image: https://cdn.prod.website-files.com/68d859e7b33c148e692a2d17/68e48e3a26edcad357d09fa9_open-graph-image.png
@@ -211,21 +235,21 @@ modified: '2026-10-06'
 name: Samaya AI
 nav: Providers
 network: true
-overview: 'Samaya AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organizations API, Teams API, Users API, and 2 more. Tagged areas include Artificial Intelligence, Financial Services, Investment Research, AI Agents, and MCP.
+overview: 'Samaya AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Organizations API, Teams API, Users API, and 2 more. Tagged areas include Artificial Intelligence, Financial Services, Investment Research, AI Agents, and MCP.
 
 
   The Samaya AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Samaya AI''s developer surface includes API reference, engineering blog, signup flow, support, authentication, and 24 more developer resources.'
+  Samaya AI''s developer surface includes API reference, engineering blog, signup flow, support, authentication, and 27 more developer resources.'
 plans:
-- name: Samaya Ai Plans Pricing
+- name: Samaya AI Plans Pricing
   plan_count: 0
   slug: samaya-ai-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Samaya Ai Rate Limits
+  name: Samaya AI Rate Limits
   slug: samaya-ai-rate-limits
 rules:
 - authorship: generated
@@ -240,30 +264,42 @@ rules:
     info: 1
     warn: 1
   slug: samaya-ai-rules
-scopes:
-- name: Samaya Ai Scopes
-  scope_count: 0
-  slug: samaya-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.8
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 15.1
+      score: 29.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.38
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 41.0
-    developer_ergonomics: 28.0
+    contract_quality: 44.7
+    developer_ergonomics: 27.3
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 36.8
+    operational_transparency: 23.8
+  previous_composite: 38.1
   provenance:
     conformance: first-party
     contracts:
@@ -278,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -288,15 +324,15 @@ score:
 screenshot: https://apis.io/screenshots/samaya-ai/samaya-ai-2026-10-11T125547.png
 security:
 - kind: authentication
-  name: Samaya Ai Authentication
+  name: Samaya AI Authentication
   slug: samaya-ai-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Samaya Ai Domain Security
+  name: Samaya AI Domain Security
   slug: samaya-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Samaya Ai Trust Center
+  name: Samaya AI Trust Center
   slug: samaya-ai-trust-center
   summary_line: SOC 2
 skill_count: 2

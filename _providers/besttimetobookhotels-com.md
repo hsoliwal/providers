@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: verified
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Besttimetobookhotels Com Agentic Access
+  name: Best Time To Book Hotels Agentic Access
   operation_count: 5
   slug: besttimetobookhotels-com-agentic-access
   summary_line: 5 operations
@@ -71,11 +81,17 @@ apis:
   slug: besttimetobookhotels-com-deals-api
 - baseURL: https://www.besttimetobookhotels.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health.
   name: Best Time To Book Hotels Operations API
   slug: besttimetobookhotels-com-operations-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/besttimetobookhotels-com/capabilities/besttimetobookhotels-com-capability-edges.yml
+  title: Best Time To Book Hotels Business Capability Map
+  type: CapabilityMap
+  url: capabilities/besttimetobookhotels-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/besttimetobookhotels-com/skills/_index.yml
   title: ''
@@ -147,17 +163,17 @@ modified: '2026-11-02'
 name: Best Time To Book Hotels
 nav: Providers
 network: true
-overview: 'Best Time To Book Hotels publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking Timing API, Content API, Deals API, and 2 more. Tagged areas include Travel, Hotels, Pricing, Data, and Multilingual.
+overview: 'Best Time To Book Hotels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Booking Timing API, Content API, Deals API, and 2 more. Tagged areas include Travel, Hotels, Pricing, Data, and Multilingual.
 
 
   The Best Time To Book Hotels catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Best Time To Book Hotels'' developer surface includes API reference and 8 more developer resources.'
+  Best Time To Book Hotels'' developer surface includes API reference and 9 more developer resources.'
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Besttimetobookhotels Com Rate Limits
+  name: Best Time To Book Hotels Rate Limits
   slug: besttimetobookhotels-com-rate-limits
 rules:
 - authorship: generated
@@ -172,28 +188,42 @@ rules:
     info: 3
     warn: 1
   slug: besttimetobookhotels-com-rules
-scopes:
-- name: Besttimetobookhotels Com Scopes
-  scope_count: 0
-  slug: besttimetobookhotels-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 27.3
+  band: emerging
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 15.1
+      score: 5.7
+      weight: 0.15
+    base: 27.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.62
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 58.5
     catalog_earned_first_party: 8.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 56.9
-    developer_ergonomics: 5.4
-    discoverability: 62.5
-    operational_transparency: 21.1
+    contract_quality: 53.2
+    developer_ergonomics: 5.2
+    discoverability: 80.4
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -209,22 +239,23 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Besttimetobookhotels Com Authentication
+  name: Best Time To Book Hotels Authentication
   slug: besttimetobookhotels-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Besttimetobookhotels Com Domain Security
+  name: Best Time To Book Hotels Domain Security
   slug: besttimetobookhotels-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 skill_count: 1
 skills:
 - name: hotel-booking-timing

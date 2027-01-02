@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL API providing access to Suunto data and services.
@@ -128,6 +138,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.suunto.com/Redirects/For-navigation/Contact-information/
+- group: commercial
+  href: https://artifacts.apis.io/suunto/terms/suunto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/suunto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/suunto/privacy/suunto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/suunto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/suunto/eligibility/suunto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/suunto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/suunto/ai-preferences/suunto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/suunto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/suunto/data-license/suunto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/suunto-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: GraphQL endpoint returned a schema unrelated to Suunto, preventing verification of ownership.
@@ -146,32 +181,43 @@ network: true
 overview: 'Suunto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Wearables, Outdoor, and Navigation.
 
 
-  Suunto''s developer surface includes documentation, support, engineering blog, pricing, getting-started guide, signup flow, and 13 more developer resources.'
-random_paper: 14
+  Suunto''s developer surface includes documentation, support, engineering blog, pricing, getting-started guide, signup flow, and 18 more developer resources.'
+random_paper: 6
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 15.1
+      score: 20.7
+      weight: 0.15
+    base: 34.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.4
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.2
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
-    contract_quality: 29.8
-    developer_ergonomics: 14.3
-    discoverability: 60.7
-    operational_transparency: 13.2
+    contract_quality: 34.1
+    developer_ergonomics: 27.9
+    discoverability: 71.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 32.3
+  previous_composite: 35.2
   provenance:
     mcp: derived
   regulatory:
@@ -179,10 +225,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -192,7 +238,7 @@ security:
 - kind: domain-security
   name: Suunto Domain Security
   slug: suunto-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Suunto Vulnerability Disclosure
   slug: suunto-vulnerability-disclosure

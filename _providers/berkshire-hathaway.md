@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The BNSF API Center provides customer APIs for programmatic integration with BNSF Railway freight shipping operations. APIs enable real-time shipment tracing, intermodal hub operations, pricing and ra
@@ -64,11 +74,11 @@ common:
   type: Newsroom
   url: https://www.berkshirehathaway.com/news/2026news.html
 - group: company
-  title: ''
+  title: Annual & Interim Reports
   type: InvestorRelations
   url: https://www.berkshirehathaway.com/reports.html
 - group: other
-  title: ''
+  title: Corporate Governance
   type: Governance
   url: https://www.berkshirehathaway.com/govern/govern.html
 - group: build
@@ -80,7 +90,7 @@ common:
   type: Sustainability
   url: https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html
 - group: commercial
-  title: ''
+  title: Legal Disclaimer
   type: TermsOfService
   url: https://www.berkshirehathaway.com/disclaimer.html
 - group: agent
@@ -114,29 +124,34 @@ common:
   type: FinOps
   url: finops/berkshire-hathaway-finops.yml
 - group: other
-  title: ''
+  title: BNSF Railway
   type: Subsidiary
   url: https://apis.io/providers/bnsf/
 - group: other
-  title: ''
+  title: GEICO
   type: Subsidiary
   url: https://apis.io/providers/geico/
 - group: other
-  title: ''
+  title: Precision Castparts Corp.
   type: Subsidiary
   url: https://apis.io/providers/precision-castparts/
 - group: other
-  title: ''
+  title: International Dairy Queen
   type: Subsidiary
   url: https://apis.io/providers/dairyqueen/
 - group: other
-  title: ''
+  title: Alleghany Corporation
   type: Subsidiary
   url: https://apis.io/providers/alleghany/
 - group: company
-  title: ''
+  title: Links to Berkshire Operating Companies
   type: About
   url: https://www.berkshirehathaway.com/subs/sublinks.html
+- group: commercial
+  href: https://artifacts.apis.io/berkshire-hathaway/terms/berkshire-hathaway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/berkshire-hathaway-terms-of-service.yml
 created: '2026-03-21'
 description: Berkshire Hathaway is a multinational conglomerate holding company headquartered in Omaha, Nebraska. The company's diversified subsidiaries span insurance (GEICO, Berkshire Hathaway Specialty Insurance, National Indemnity), freight rail transportation (BNSF Railway), utilities and energy (Berkshire Hathaway Energy), manufacturing (Precision Castparts, Iscar), wholesale distribution (McLane Company), and services and retailing. BNSF Railway, one of North America's largest freight rail networks, operates a public API Center providing customer APIs for shipment tracking, pricing, scheduling, and waybill management.
 features:
@@ -190,43 +205,55 @@ press:
 - date: ''
   title: 'Berkshire Hathaway Specialty''s Mirza: How Generative AI ...'
   url: https://www.ambest.com/video/MediaArchive.aspx?lid=1068187747001&vid=6341117189112
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Berkshire Hathaway Rate Limits
   slug: berkshire-hathaway-rate-limits
 score:
   band: emerging
-  composite: 23.9
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 13.2
+      score: 5.0
+      weight: 0.15
+    base: 24.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.78
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 67.0
-    operational_transparency: 39.5
+    developer_ergonomics: 39.5
+    discoverability: 67.9
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 23.9
+  previous_composite: 22.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -237,7 +264,7 @@ security:
 - kind: domain-security
   name: Berkshire Hathaway Domain Security
   slug: berkshire-hathaway-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: berkshire-hathaway
 tags:
 - Conglomerate

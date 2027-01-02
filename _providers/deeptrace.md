@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.deeptrace.com
@@ -71,7 +81,7 @@ common:
   url: https://deeptrace.com/blog
 - group: other
   href: https://artifacts.apis.io/deeptrace/capabilities/deeptrace-capability-edges.yml
-  title: ''
+  title: Deeptrace Business Capability Map
   type: CapabilityMap
   url: capabilities/deeptrace-capability-edges.yml
 - group: company
@@ -185,6 +195,31 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/deeptraceai
+- group: commercial
+  href: https://artifacts.apis.io/deeptrace/terms/deeptrace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deeptrace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deeptrace/privacy/deeptrace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deeptrace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deeptrace/eligibility/deeptrace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deeptrace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deeptrace/ai-preferences/deeptrace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deeptrace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deeptrace/data-license/deeptrace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deeptrace-data-license.yml
 created: '2026-07-17'
 description: Deeptrace is an AI SRE (site reliability engineering) agent that automatically investigates and root-causes production alerts by reasoning across logs, traces, metrics, and code. It triages and prioritizes alerts, produces evidence-backed root cause analyses in a couple of minutes, answers natural-language questions about production from Slack or the web app, and can auto-generate remediation such as pull requests and GitHub Actions. Deeptrace connects to the existing toolchain — Datadog, Grafana, New Relic, Sentry, Honeycomb, Coralogix, AWS CloudWatch, PagerDuty, GitHub, Linear, and Slack — to cut mean time to resolution. It exposes a REST API to trigger investigations, poll results, and drive AI chat programmatically. Founded 2025 and backed by Felicis, Matrix, and Y Combinator.
 finops:
@@ -201,18 +236,18 @@ modified: '2026-10-06'
 name: Deeptrace
 nav: Providers
 network: true
-overview: 'Deeptrace publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Chat API and Investigations API. Tagged areas include Company, AIOps, Site Reliability Engineering, Observability, and Incident Management.
+overview: 'Deeptrace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Chat API and Investigations API. Tagged areas include Company, AIOps, Site Reliability Engineering, Observability, and Incident Management.
 
 
   The Deeptrace catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deeptrace''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, changelog, and 21 more developer resources.'
+  Deeptrace''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, changelog, and 26 more developer resources.'
 plans:
 - name: Deeptrace Plans Pricing
   plan_count: 2
   slug: deeptrace-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -228,23 +263,40 @@ rules:
   slug: deeptrace-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 50.3
-    developer_ergonomics: 54.2
+    contract_quality: 56.8
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 48.5
+    operational_transparency: 33.3
+  previous_composite: 49.1
   provenance:
     conformance: derived
     contracts:
@@ -259,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

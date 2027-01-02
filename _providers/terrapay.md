@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GSMA Mobile Money API profile for account validation, FX quotations, and multi-rail money movement (wallet/bank/card) across international corridors.
@@ -145,10 +155,21 @@ overview: 'TerraPay is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   TerraPay''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 12 more developer resources.'
-random_paper: 8
+random_paper: 32
 score:
   band: thin
-  composite: 27.5
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.07
+      facet: regulatory
+      mean: 19.5
+      score: 12.4
+      weight: 0.15
+    base: 29.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.63
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -156,15 +177,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    operational_transparency: 7.1
+  previous_composite: 28.2
   provenance:
     conformance: derived
     mcp: derived
@@ -173,9 +194,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +205,11 @@ score:
 screenshot: https://apis.io/screenshots/terrapay/terrapay-2026-09-02T163159.png
 security:
 - kind: authentication
-  name: Terrapay Authentication
+  name: TerraPay Authentication
   slug: terrapay-authentication
   summary_line: apiKey/custom-signed-headers/mutualTLS · 6 schemes
 - kind: domain-security
-  name: Terrapay Domain Security
+  name: TerraPay Domain Security
   slug: terrapay-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: terrapay

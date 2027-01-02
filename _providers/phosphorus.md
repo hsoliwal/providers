@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://{tenant}.phosphorus.io
@@ -93,7 +103,7 @@ common:
   url: https://phosphorus.io/feed/
 - group: other
   href: https://artifacts.apis.io/phosphorus/capabilities/phosphorus-capability-edges.yml
-  title: ''
+  title: Phosphorus Business Capability Map
   type: CapabilityMap
   url: capabilities/phosphorus-capability-edges.yml
 - group: other
@@ -135,7 +145,7 @@ common:
   type: PrivacyPolicy
   url: https://phosphorus.io/privacy-policy/
 - group: start
-  title: ''
+  title: Partner Portal login
   type: Login
   url: https://partners.phosphorus.io/login
 - group: operate
@@ -186,6 +196,26 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/phosphorus_stock/
+- group: commercial
+  href: https://artifacts.apis.io/phosphorus/terms/phosphorus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phosphorus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phosphorus/privacy/phosphorus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phosphorus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phosphorus/eligibility/phosphorus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phosphorus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/phosphorus/data-license/phosphorus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phosphorus-data-license.yml
 created: '2026-08-26'
 description: Phosphorus Cybersecurity is a Nashville, Tennessee cyber-physical systems (CPS) security company founded in 2017 by Chris Rouland, Earle Ady and Rebecca Rouland, and acquired by Dragos on 1 June 2026. Its agentless xIoT platform discovers, assesses, hardens and remediates IoT, OT, IIoT and IoMT devices across enterprise and critical infrastructure networks, automating credential rotation, firmware updates, certificate management, and vulnerability assessment at scale without additional hardware or endpoint agents. The platform exposes a customer-facing REST API (v2 and v3) described by an OpenAPI 3.0.0 contract that Phosphorus serves from each tenant instance at /api/swagger/public/swagger.json, covering devices, alerts, firmware, certificates, credentials, sites, search, dynamic scans, integration providers, and the Phosphorus Vault, authenticated with an X-API-KEY request header.
 image: https://phosphorus.io/wp-content/uploads/2026/01/300x300.jpg
@@ -194,18 +224,18 @@ modified: '2026-10-06'
 name: Phosphorus
 nav: Providers
 network: true
-overview: 'Phosphorus publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Device API, Devices API, and 5 more. Tagged areas include Cybersecurity, xIoT Security, IoT Security, OT Security, and IoMT.
+overview: 'Phosphorus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Alerts API, Device API, Devices API, and 5 more. Tagged areas include Cybersecurity, xIoT Security, IoT Security, OT Security, and IoMT.
 
 
   The Phosphorus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Phosphorus'' developer surface includes support, engineering blog, and 21 more developer resources.'
+  Phosphorus'' developer surface includes support, engineering blog, and 25 more developer resources.'
 plans:
 - name: Phosphorus Plans Pricing
   plan_count: 0
   slug: phosphorus-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Phosphorus Rate Limits
@@ -225,23 +255,40 @@ rules:
   slug: phosphorus-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.67
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.3
-    developer_ergonomics: 20.8
+    contract_quality: 48.2
+    developer_ergonomics: 20.3
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 34.2
+    operational_transparency: 14.3
+  previous_composite: 36.4
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 11.2
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -53,9 +63,14 @@ common:
   url: mcp/moss-mcp.yml
 - group: other
   href: https://artifacts.apis.io/moss/a2a/moss-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/moss-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/moss/compliance/moss-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moss-compliance.yml
 created: '2026-07-17'
 description: Moss is a company surfaced as a portfolio company of y-combinator and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 layout: provider
@@ -68,23 +83,34 @@ name: Moss
 nav: Providers
 network: true
 overview: Moss is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and A2A.
-random_paper: 18
+random_paper: 10
 score:
   band: minimal
-  composite: 4.8
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.85
+      facet: regulatory
+      mean: 15.1
+      score: 2.8
+      weight: 0.15
+    base: 9.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.96
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 15.0
     catalog_earned_first_party: 0.0
     catalog_gap: 100.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 16.3
     discoverability: 35.0
     operational_transparency: 0.0
   needs_work:
@@ -93,7 +119,7 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 4.8
+  previous_composite: 7.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -107,9 +133,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

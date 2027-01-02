@@ -22,30 +22,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
-    delegated_identity: false
+    cli: na
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 56.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -383,7 +393,7 @@ common:
   url: finops/facebook-business-manager-finops.yml
 - group: other
   href: https://artifacts.apis.io/facebook-business-manager/capabilities/facebook-business-manager-capability-edges.yml
-  title: ''
+  title: Facebook Business Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/facebook-business-manager-capability-edges.yml
 - group: build
@@ -495,7 +505,7 @@ common:
   type: LlmsText
   url: https://developers.facebook.com/llms.txt
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview
 - group: build
@@ -633,6 +643,26 @@ common:
   title: ''
   type: BugTracker
   url: https://developers.facebook.com/support/bugs/
+- group: commercial
+  href: https://artifacts.apis.io/facebook-business-manager/terms/facebook-business-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/facebook-business-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/facebook-business-manager/privacy/facebook-business-manager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/facebook-business-manager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/facebook-business-manager/eligibility/facebook-business-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/facebook-business-manager-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/facebook-business-manager/data-license/facebook-business-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/facebook-business-manager-data-license.yml
 created: '2024-01-01'
 description: APIs for managing Facebook Business accounts, advertising, pages, and assets across the Meta platform family. Facebook Business Manager exposes a deep catalog of Graph API surfaces for marketing, pages, conversions, business asset management, Instagram, insights, Messenger, catalogs, live video, Threads, and the WhatsApp Business Platform, all governed through a shared authentication and access model.
 finops:
@@ -754,13 +784,13 @@ modified: '2026-08-13'
 name: Facebook Business Manager
 nav: Providers
 network: true
-overview: 'Facebook Business Manager publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Accounts API, Ad Creatives API, Ad Images API, and 20 more. Tagged areas include Advertising, Analytics, Business Management, Marketing, and Social Media.
+overview: 'Facebook Business Manager publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Ad Accounts API, Ad Creatives API, Ad Images API, and 20 more. Tagged areas include Advertising, Analytics, Business Management, Marketing, and Social Media.
 
 
   The Facebook Business Manager catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Facebook Business Manager''s developer surface includes authentication, developer portal, developer console, support, getting-started guide, documentation, changelog, and 50 more developer resources.'
+  Facebook Business Manager''s developer surface includes authentication, developer portal, developer console, support, getting-started guide, documentation, changelog, and 54 more developer resources.'
 plans:
 - name: Facebook Business Manager Plans Pricing
   plan_count: 3
@@ -789,28 +819,45 @@ scopes:
   summary_line: 85 scopes
 score:
   band: exemplar
-  composite: 71.8
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.04
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 64.3
     catalog_earned_first_party: 24.0
     catalog_gap: 50.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.1
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 28.0
-    contract_quality: 59.8
-    developer_ergonomics: 83.9
-    discoverability: 75.0
-    operational_transparency: 76.3
+    contract_quality: 61.6
+    developer_ergonomics: 82.0
+    discoverability: 85.0
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.0
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -826,9 +873,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -23,30 +23,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
-  name: Nomad Agentic Access
+  name: HashiCorp Nomad Agentic Access
   operation_count: 79
   slug: nomad-agentic-access
   summary_line: 79 operations · 33 acting · 1 human-in-the-loop
@@ -297,7 +307,7 @@ common:
   url: finops/nomad-finops.yml
 - group: other
   href: https://artifacts.apis.io/nomad/capabilities/nomad-capability-edges.yml
-  title: ''
+  title: HashiCorp Nomad Business Capability Map
   type: CapabilityMap
   url: capabilities/nomad-capability-edges.yml
 - group: build
@@ -360,12 +370,32 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/nomad-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/nomad/terms/nomad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nomad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nomad/privacy/nomad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nomad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nomad/eligibility/nomad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nomad-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nomad/data-license/nomad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nomad-data-license.yml
 created: '2026-03-20'
 description: HashiCorp Nomad is a flexible workload orchestrator that enables organizations to deploy and manage containers, legacy applications, and batch jobs across any infrastructure. The Nomad developer platform provides a comprehensive HTTP API, official SDKs, and tooling for automating job scheduling, cluster management, and service orchestration at scale.
 finops:
 - has_sources: true
   method: generated
-  name: Nomad Finops
+  name: HashiCorp Nomad Finops
   primary_unit: ''
   service_category: Workload Orchestration
   slug: nomad-finops
@@ -385,21 +415,21 @@ modified: '2026-05-19'
 name: HashiCorp Nomad
 nav: Providers
 network: true
-overview: 'HashiCorp Nomad publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACL API, Agent API, Allocations API, and 19 more. Tagged areas include Workload Orchestration, Container Orchestration, Scheduling, Infrastructure, and DevOps.
+overview: 'HashiCorp Nomad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including ACL API, Agent API, Allocations API, and 19 more. Tagged areas include Workload Orchestration, Container Orchestration, Scheduling, Infrastructure, and DevOps.
 
 
   The HashiCorp Nomad catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  HashiCorp Nomad''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 13 more developer resources.'
+  HashiCorp Nomad''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Nomad Plans Pricing
+- name: HashiCorp Nomad Plans Pricing
   plan_count: 3
   slug: nomad-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 4
-  name: Nomad Rate Limits
+  name: HashiCorp Nomad Rate Limits
   slug: nomad-rate-limits
 rules:
 - authorship: generated
@@ -426,24 +456,41 @@ rules:
     warn: 5
   slug: nomad-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.28
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 55.9
     catalog_earned_first_party: 0.0
     catalog_gap: 59.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 25.0
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 62.9
-    developer_ergonomics: 38.1
+    contract_quality: 64.7
+    developer_ergonomics: 32.6
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 39.1
+    operational_transparency: 7.1
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
@@ -456,9 +503,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -466,11 +513,11 @@ score:
 screenshot: https://apis.io/screenshots/nomad/nomad-2026-06-20T190354.png
 security:
 - kind: authentication
-  name: Nomad Authentication
+  name: HashiCorp Nomad Authentication
   slug: nomad-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Nomad Domain Security
+  name: HashiCorp Nomad Domain Security
   slug: nomad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nomad

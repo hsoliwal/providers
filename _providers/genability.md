@@ -13,51 +13,92 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 3
+- acting_count: 1
   human_in_the_loop: 0
   name: Genability Agentic Access
   operation_count: 33
   slug: genability-agentic-access
-  summary_line: 33 operations · 3 acting
+  summary_line: 33 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.genability.com
   baseurl_source: declared
   description: The GET API from Genability — 1 operation(s) for get.
   name: Genability GET API
+  phrasing_intents:
+  - id: get-utility-taxes
+    intent: List utility taxes
+    question: What taxes apply to a given territory?
+  phrasing_ops: 1
   slug: genability-get-api
 - baseURL: https://api.genability.com
   baseurl_source: declared
   description: The Rest API from Genability — 32 operation(s) for rest.
   name: Genability Rest API
+  phrasing_intents:
+  - id: echo
+    intent: Echo an error code back
+    question: How do I test my API credentials by echoing an error code?
+  - id: echo-api-hello
+    intent: Say hello with valid credentials
+    question: How do I confirm my appId and appKey are valid?
+  - id: echo-api-errors
+    intent: Simulate API error messages
+    question: How do I test how my app handles a 404 error?
+  - id: echo-api-authenticate
+    intent: Check that my app credentials work
+    question: Is the app key and app ID I'm sending valid?
+  - id: echo-api-validate
+    intent: Validate input formats
+    question: How do I check that a date string is in ISO 8601 format?
+  - id: calculate
+    intent: Run one on-demand cost calculation
+    question: How do I calculate the cost of a tariff over a date range for a property?
+  - id: mass-calculate
+    intent: Run multiple on-demand scenarios
+    question: How do I run several cost scenarios in one request?
+  - id: smart-price-api
+    intent: Get marginal prices for a location
+    question: What are the marginal electricity prices for a zip code over a time window?
+  phrasing_ops: 32
   slug: genability-rest-api
 artifact_total: 11
 collections:
@@ -252,14 +293,14 @@ modified: '2026-07-27'
 name: Genability
 nav: Providers
 network: true
-overview: 'Genability publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: GET API and Rest API. Tagged areas include Energy, United States, Utilities, Electricity, and Tariffs.
+overview: 'Genability publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: GET API and Rest API. Tagged areas include Energy, United States, Utilities, Electricity, and Tariffs.
 
 
   The Genability catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Genability''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 33 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -275,22 +316,39 @@ rules:
   slug: genability-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 13.2
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: -1.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 49.9
-    developer_ergonomics: 82.7
+    contract_quality: 56.3
+    developer_ergonomics: 80.8
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.3
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +372,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

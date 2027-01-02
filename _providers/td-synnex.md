@@ -15,37 +15,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Td Synnex Agentic Access
+  name: TD SYNNEX Agentic Access
   operation_count: 34
   slug: td-synnex-agentic-access
   summary_line: 34 operations · 14 acting
@@ -101,7 +111,7 @@ apis:
   description: Cloud subscription management
   name: TD SYNNEX Subscriptions API
   slug: td-synnex-subscriptions-api
-artifact_total: 36
+artifact_total: 53
 collections:
 - collection_type: open
   name: TD SYNNEX StreamOne Ion Partner Authentication API
@@ -137,6 +147,73 @@ collections:
   name: TD SYNNEX StreamOne Ion Partner Authentication Subscriptions API
   slug: open-td-synnex-subscriptions-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.tdsynnex.com/api-center/reseller/getting-started
+- group: design
+  href: https://artifacts.apis.io/td-synnex/rules/td-synnex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/td-synnex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/td-synnex/rules/td-synnex-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/td-synnex-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/td-synnex/json-ld/td-synnex-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/td-synnex-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/td-synnex/vocabulary/td-synnex-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/td-synnex-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/td-synnex/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/td-synnex/data-model/td-synnex-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/td-synnex-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/td-synnex/errors/td-synnex-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/td-synnex-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/td-synnex/conformance/td-synnex-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/td-synnex-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/td-synnex/hosts/td-synnex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/td-synnex-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/td-synnex/integrations/td-synnex-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/td-synnex-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/td-synnex/vendors/td-synnex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/td-synnex-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tdsynnex.com/us/en/terms-and-conditions.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tdsynnex.com/us/en/privacy.html
 - group: commercial
   href: https://artifacts.apis.io/td-synnex/plans/td-synnex-plans-pricing.yml
   title: ''
@@ -154,7 +231,7 @@ common:
   url: finops/td-synnex-finops.yml
 - group: other
   href: https://artifacts.apis.io/td-synnex/capabilities/td-synnex-capability-edges.yml
-  title: ''
+  title: TD SYNNEX Business Capability Map
   type: CapabilityMap
   url: capabilities/td-synnex-capability-edges.yml
 - group: agent
@@ -181,69 +258,130 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/tdsynnex
+- group: operate
+  title: ''
+  type: Support
+  url: https://docs.streamone.cloud/#support
 - group: company
   title: ''
   type: Website
   url: https://www.tdsynnex.com/na/us/
 - group: docs
-  title: ''
+  title: StreamOne Ion API Documentation
   type: Documentation
   url: https://docs.streamone.cloud/
 - group: start
-  title: ''
+  title: StreamOne Ion API Portal
   type: Portal
   url: https://www.tdsynnex.com/ion/api/
 - group: docs
-  title: ''
+  title: TD SYNNEX StreamOne Ion OpenAPI Specification
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/openapi/td-synnex-streamone-ion-openapi.yml
 - group: design
-  title: ''
+  title: TD SYNNEX Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/vocabulary/td-synnex-vocabulary.yml
 - group: docs
-  title: ''
+  title: Customer Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-schema/td-synnex-customer-schema.json
 - group: docs
-  title: ''
+  title: Order Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-schema/td-synnex-order-schema.json
 - group: design
-  title: ''
+  title: TD SYNNEX JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-ld/td-synnex-context.jsonld
 - group: design
-  title: ''
+  title: TD SYNNEX Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/rules/td-synnex-rules.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.tdsynnex.com
+coverage:
+  checked: '2026-12-11'
+  detail: HTML documentation at https://developer.tdsynnex.com/api-center/reseller/home?resource=%2F provides API details but no OpenAPI/GraphQL/AsyncAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.tdsynnex.com/api-center/reseller/home?resource=%2F
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-24'
 description: TD SYNNEX is one of the world's largest IT distributors and solutions aggregators, serving over 150,000 resellers, retailers, and other customers in more than 100 countries. The company provides technology distribution, integration, and solutions services. TD SYNNEX offers the StreamOne Ion platform with REST APIs that enable partners to manage cloud subscriptions, customers, orders, and billing through a unified interface supporting multiple cloud vendors. Named NVIDIA EMEA Distributor of the Year 2026.
 examples:
 - key_count: 2
-  name: Td Synnex Create Customer Example
+  name: TD SYNNEX Create Customer Example
   slug: td-synnex-create-customer-example
 - key_count: 2
-  name: Td Synnex Create Order Example
+  name: TD SYNNEX Create Order Example
   slug: td-synnex-create-order-example
 finops:
 - has_sources: true
   method: generated
-  name: Td Synnex Finops
+  name: TD SYNNEX Finops
   primary_unit: ''
   service_category: Technology Distribution
   slug: td-synnex-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/td-synnex.png
 json_schemas:
+- name: CartItemRequest
+  property_count: 2
+  slug: td-synnex-cart-item-request
+- name: CartItem
+  property_count: 6
+  slug: td-synnex-cart-item
+- name: CartRequest
+  property_count: 1
+  slug: td-synnex-cart-request
+- name: Cart
+  property_count: 6
+  slug: td-synnex-cart
+- name: CloudProfile
+  property_count: 4
+  slug: td-synnex-cloud-profile
+- name: CloudProviderRequest
+  property_count: 2
+  slug: td-synnex-cloud-provider-request
+- name: CloudProvider
+  property_count: 5
+  slug: td-synnex-cloud-provider
+- name: CustomerRequest
+  property_count: 4
+  slug: td-synnex-customer-request
 - name: TD SYNNEX StreamOne Customer
   property_count: 9
   slug: td-synnex-customer
+- name: OrderRequest
+  property_count: 3
+  slug: td-synnex-order-request
 - name: TD SYNNEX StreamOne Order
   property_count: 9
   slug: td-synnex-order
+- name: Product
+  property_count: 10
+  slug: td-synnex-product
+- name: ProvisioningTemplate
+  property_count: 5
+  slug: td-synnex-provisioning-template
+- name: ReportData
+  property_count: 4
+  slug: td-synnex-report-data
+- name: ReportMetadata
+  property_count: 5
+  slug: td-synnex-report-metadata
+- name: Subscription
+  property_count: 13
+  slug: td-synnex-subscription
+- name: TokenResponse
+  property_count: 3
+  slug: td-synnex-token-response
 json_structures:
-- name: Td Synnex Customer Structure
+- name: TD SYNNEX Customer Structure
   property_count: 0
   slug: td-synnex-customer-structure
 jsonld:
@@ -256,21 +394,21 @@ modified: '2026-05-19'
 name: TD SYNNEX
 nav: Providers
 network: true
-overview: 'TD SYNNEX publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Cart Items API, Carts API, and 7 more. Tagged areas include Technology Distribution, IT Distribution, Cloud, Reseller, and StreamOne.
+overview: 'TD SYNNEX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Cart Items API, Carts API, and 7 more. Tagged areas include Technology Distribution, IT Distribution, Cloud, Reseller, and Stream One.
 
 
   The TD SYNNEX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TD SYNNEX''s developer surface includes authentication, documentation, developer portal, and 15 more developer resources.'
+  TD SYNNEX''s developer surface includes getting-started guide, authentication, support, documentation, developer portal, and 29 more developer resources.'
 plans:
-- name: Td Synnex Plans Pricing
+- name: TD SYNNEX Plans Pricing
   plan_count: 1
   slug: td-synnex-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Td Synnex Rate Limits
+  name: TD SYNNEX Rate Limits
   slug: td-synnex-rate-limits
 rules:
 - authorship: generated
@@ -297,44 +435,64 @@ rules:
     warn: 9
   slug: td-synnex-rules
 scopes:
-- name: Td Synnex Scopes
+- name: TD SYNNEX Scopes
   scope_count: 2
   slug: td-synnex-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 15.1
+      score: 30.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.53
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 58.0
+    artifact_dirs: 32
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 56.0
-    developer_ergonomics: 31.0
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 68.0
+    developer_ergonomics: 48.3
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 32.8
+    operational_transparency: 4.8
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -342,21 +500,32 @@ score:
 screenshot: https://apis.io/screenshots/td-synnex/td-synnex-2026-06-20T194950.png
 security:
 - kind: authentication
-  name: Td Synnex Authentication
+  name: TD SYNNEX Authentication
   slug: td-synnex-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Td Synnex Domain Security
+  name: TD SYNNEX Domain Security
   slug: td-synnex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: td-synnex-create-order
+  slug: td-synnex-create-order
+- name: td-synnex-list-and-get-products
+  slug: td-synnex-list-and-get-products
 slug: td-synnex
 tags:
 - Technology Distribution
 - IT Distribution
 - Cloud
 - Reseller
-- StreamOne
+- Stream One
 - Fortune 100
 - B2B
+- Cloud Marketplace
+- Supply Chain
+- Distribution
+- Information Technology
+- Partners
 website: https://www.tdsynnex.com/na/us/
 ---

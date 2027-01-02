@@ -16,30 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 141
   human_in_the_loop: 4
@@ -603,7 +613,7 @@ common:
   url: vendors/dream-sports-vendors.yml
 - group: other
   href: https://artifacts.apis.io/dream-sports/capabilities/dream-sports-capability-edges.yml
-  title: ''
+  title: Dream Sports Business Capability Map
   type: CapabilityMap
   url: capabilities/dream-sports-capability-edges.yml
 - group: other
@@ -758,6 +768,35 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/dream-sports/terms/dream-sports-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dream-sports-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dream-sports/privacy/dream-sports-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dream-sports-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dream-sports/eligibility/dream-sports-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dream-sports-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dream-sports/ai-preferences/dream-sports-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dream-sports-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dream-sports/data-license/dream-sports-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dream-sports-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/dream-horizon-org/pulse-for-ai
 created: '2026-08-04'
 description: 'Dream Sports is India''s largest sports technology company, founded by Harsh Jain and Bhavit Sheth, whose consumer brands include Dream11 (fantasy sports), FanCode (sports content, streaming and commerce), DreamSetGo (sports travel and experiences), Dream Cricket, Dream Money and DreamStreet, alongside the Dream Sports Foundation. Its public machine-readable API surface is not a consumer product API but two engineering surfaces: the "Login with Dream11" OpenID Connect identity service at auth.dream11.com, which publishes an OIDC discovery document, and Dream Horizon (also branded HorizonOS) — the company''s open-source initiative that releases the platform engineering stack built to run Dream11 at 250M+ users. Dream Horizon publishes real OpenAPI 3.x specifications for Guardian (authentication and authorization), Checkmate (test management), Raven and Raven Thunder (in-app messaging and journeys), Delivr and DOTA (over-the-air mobile updates), protobuf service definitions for
   Odin (its internal developer platform), a first-party stdio MCP server for Odin, an llms.txt, and client SDKs published to npm under the @d11 scope and to LuaRocks under the dream11 namespace.'
@@ -957,14 +996,14 @@ modified: '2026-08-04'
 name: Dream Sports
 nav: Providers
 network: true
-overview: 'Dream Sports publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Keys API, Account API, Acquisition API, and 58 more. Tagged areas include Company, Sports Technology, Fantasy Sports, Open Source, and Developer Tools.
+overview: 'Dream Sports publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Access Keys API, Account API, Acquisition API, and 58 more. Tagged areas include Company, Sports Technology, Fantasy Sports, Open Source, and Developer Tools.
 
 
   The Dream Sports catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dream Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 40 more developer resources.'
-random_paper: 1
+  Dream Sports'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 46 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -984,23 +1023,40 @@ scopes:
   slug: dream-sports-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: strong
-  composite: 55.8
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.45
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 66.7
-    developer_ergonomics: 73.2
+    contract_quality: 67.5
+    developer_ergonomics: 45.9
     discoverability: 68.3
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1008,7 +1064,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 52.0
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1025,8 +1081,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

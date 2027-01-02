@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 10
+- acting_count: 9
   human_in_the_loop: 0
-  name: Micro1 Agentic Access
+  name: micro1 Agentic Access
   operation_count: 18
   slug: micro1-agentic-access
-  summary_line: 18 operations · 10 acting
+  summary_line: 18 operations · 9 acting
 api_count: 1
 apis:
 - baseURL: https://public.api.micro1.ai
@@ -89,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/micro1/capabilities/micro1-capability-edges.yml
-  title: ''
+  title: micro1 Business Capability Map
   type: CapabilityMap
   url: capabilities/micro1-capability-edges.yml
 - group: company
@@ -216,6 +226,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/micro1-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/micro1/privacy/micro1-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/micro1-privacy-policy.yml
 created: '2026-07-31'
 description: 'micro1 is an AI-native talent and human-data company. Its AI recruiter, Zara, runs conversational technical interviews at scale — generating role-specific questions from the skills you want tested, branching in real time, adding an optional coding exercise, and returning a structured report with per-skill AI ratings, CEFR-style soft-skill scores, a proctoring integrity score, transcripts and session recordings. The company also operates an expert-human-data business (Realm reinforcement- learning environments, Cortex agent evaluations, and robotics data collection) that supplies training and evaluation data to frontier AI labs. The micro1 Public API exposes the AI-interview platform: create standard or custom-question interviews, invite candidates, list jobs and job applicants, retrieve completed reports and recordings, and register webhooks so an ATS is notified in real time when interviews start, reports are generated, recordings finish processing, or resume scores land.'
 image: https://cdn.prod.website-files.com/6a04bd23eb9d40f76dac1249/6a21b7903ec396493b15c2a1_OG%20(52)%20(1).jpg
@@ -228,14 +243,14 @@ modified: '2026-07-31'
 name: micro1
 nav: Providers
 network: true
-overview: 'micro1 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Interview API, Interview Reports API, Invite Candidate API, and 3 more. Tagged areas include Company, Recruiting, Hiring, AI Interviews, and Talent Assessment.
+overview: 'micro1 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Interview API, Interview Reports API, Invite Candidate API, and 3 more. Tagged areas include Company, Recruiting, Hiring, AI Interviews, and Talent Assessment.
 
 
   The micro1 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  micro1''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 11
+  micro1''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 22 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -251,23 +266,40 @@ rules:
   slug: micro1-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.02
+      facet: regulatory
+      mean: 18.8
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.98
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 62.4
-    developer_ergonomics: 64.3
+    contract_quality: 65.1
+    developer_ergonomics: 62.8
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 43.5
+    operational_transparency: 7.1
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,9 +315,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -293,11 +325,11 @@ score:
 screenshot: https://apis.io/screenshots/micro1/micro1-2026-08-07T172821.png
 security:
 - kind: authentication
-  name: Micro1 Authentication
+  name: micro1 Authentication
   slug: micro1-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Micro1 Domain Security
+  name: micro1 Domain Security
   slug: micro1-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

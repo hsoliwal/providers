@@ -16,34 +16,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Markifact Com Agentic Access
+  name: markifact-com Agentic Access
   operation_count: 11
   slug: markifact-com-agentic-access
   summary_line: 11 operations · 3 acting
@@ -53,19 +63,63 @@ apis:
   baseurl_source: declared
   description: The Connections API from markifact-com — 5 operation(s) for connections.
   name: markifact-com Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List connections in my workspace
+    question: Which connections have I set up in my Markifact workspace?
+  - id: createConnection
+    intent: Create a connection with my own credentials
+    question: How do I connect my own credentials to a connection type that supports manual auth?
+  - id: listConnectionTypes
+    intent: List connection types and their auth methods
+    question: What connection types does Markifact support, and how are they authenticated?
+  - id: getConnection
+    intent: Look up a connection by ID or external ID
+    question: How do I find a connection using my own external ID?
+  - id: deleteConnection
+    intent: Delete a connection
+    question: How do I remove a connection from my workspace?
+  - id: createAuthLink
+    intent: Create a shareable OAuth link
+    question: How do I generate a link that lets someone connect an external account to my workspace?
+  - id: getAuthLinkStatus
+    intent: Check an OAuth link's status
+    question: Has the OAuth link I shared been used to connect an account?
+  phrasing_ops: 7
   slug: markifact-com-connections-api
 - baseURL: https://api.markifact.com
   baseurl_source: declared
   description: The Credits API from markifact-com — 2 operation(s) for credits.
   name: markifact-com Credits API
+  phrasing_intents:
+  - id: getCreditBalance
+    intent: Get the team's credit balance
+    question: How many credits does my team have left?
+  - id: listCreditLogs
+    intent: List credit charges
+    question: Which workflows or MCP servers have used our credits?
+  phrasing_ops: 2
   slug: markifact-com-credits-api
 - baseURL: https://api.markifact.com
   baseurl_source: declared
   description: The Logs API from markifact-com — 2 operation(s) for logs.
   name: markifact-com Logs API
+  phrasing_intents:
+  - id: listLogs
+    intent: List operation logs
+    question: What operations has my team run in Markifact?
+  - id: getLog
+    intent: Get an operation log
+    question: How do I read the details of one operation log?
+  phrasing_ops: 2
   slug: markifact-com-logs-api
 artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/markifact-com/mcp/markifact-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/markifact-com-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/markifact-com/well-known/markifact-com-platform-security.txt
   title: ''
@@ -208,6 +262,48 @@ common:
   title: ''
   type: Changelog
   url: https://www.markifact.com/changelog
+- group: commercial
+  href: https://artifacts.apis.io/markifact-com/terms/markifact-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/markifact-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/markifact-com/privacy/markifact-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/markifact-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/markifact-com/compliance/markifact-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/markifact-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/markifact-com/eligibility/markifact-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/markifact-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/markifact-com/ai-preferences/markifact-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/markifact-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/markifact-com/data-license/markifact-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/markifact-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/markifact/markifact-mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.markifact.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.markifact.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -223,6 +319,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: Markifact provides AI-driven marketing automation platform that enables marketers to create, analyze, and automate campaigns across multiple channels. Leveraging large language models, Markifact offers agents and workflows to generate ad creatives, produce performance reports, and integrate with advertising platforms like Google and Meta. The service includes a marketplace of pre-built templates, white‑label connections, and a credit‑based usage model, targeting enterprises and agencies seeking scalable AI marketing solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: markifact-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: markifact-com-finops
+  template: false
 image: https://www.markifact.com/images/og-image.webp
 json_schemas:
 - name: AuthLinkStatus
@@ -253,21 +357,21 @@ modified: '2026-10-29'
 name: markifact-com
 nav: Providers
 network: true
-overview: 'markifact-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Connections API, Credits API, and Logs API. Tagged areas include AI Marketing Automation, Ad Management, Reporting, Workflow Automation, and Marketing Operations.
+overview: 'markifact-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Connections API, Credits API, and Logs API. Tagged areas include AI Marketing Automation, Ad Management, Reporting, Workflow Automation, and Marketing Operations.
 
 
   The markifact-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  markifact-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 24 more developer resources.'
+  markifact-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 34 more developer resources.'
 plans:
-- name: Markifact Com Plans Pricing
+- name: markifact-com Plans Pricing
   plan_count: 2
   slug: markifact-com-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 0
-  name: Markifact Com Rate Limits
+  name: markifact-com Rate Limits
   slug: markifact-com-rate-limits
 rules:
 - authorship: generated
@@ -282,30 +386,42 @@ rules:
     info: 1
     warn: 2
   slug: markifact-com-rules
-scopes:
-- name: Markifact Com Scopes
-  scope_count: 0
-  slug: markifact-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 15.1
+      score: 28.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.4
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 70.8
+    artifact_dirs: 46
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: -2.7
   facets:
-    access_clarity: 47.4
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 64.4
-    developer_ergonomics: 31.5
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 60.5
+    contract_quality: 74.0
+    developer_ergonomics: 48.3
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,28 +430,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 4
-    mcp: unknown
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/markifact-com/markifact-com-2026-11-03T135335.png
 security:
 - kind: authentication
-  name: Markifact Com Authentication
+  name: markifact-com Authentication
   slug: markifact-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Markifact Com Domain Security
+  name: markifact-com Domain Security
   slug: markifact-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

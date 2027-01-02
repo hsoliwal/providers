@@ -16,32 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Rig provides a desktop app and cloud integration for managing development processes. Documentation is at https://userig.app/docs
@@ -49,6 +60,7 @@ apis:
   slug: rig-api
 - baseURL: https://acp.userig.app
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Rig API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-10-19); not the provider''s own document.'
   name: Rig API
   slug: userig-api
@@ -166,6 +178,30 @@ common:
   title: ''
   type: Blog
   url: https://userig.app/blog
+- group: commercial
+  href: https://artifacts.apis.io/userig/terms/userig-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/userig-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/userig/privacy/userig-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/userig-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/userig/eligibility/userig-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/userig-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/userig/data-license/userig-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/userig-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://userig.app/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-19'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the API host (api.userig.app) despite probing common spec URLs.
@@ -188,12 +224,12 @@ overview: 'Rig is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
   The Rig catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rig''s developer surface includes authentication, support, changelog, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
+  Rig''s developer surface includes authentication, support, changelog, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Userig Plans Pricing
+- name: Rig Plans Pricing
   plan_count: 4
   slug: userig-plans-pricing
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -208,24 +244,35 @@ rules:
     warn: 1
   slug: userig-rules
 score:
-  band: thin
-  composite: 32.2
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 42.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 11.9
-    developer_ergonomics: 26.2
-    discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 43.2
+    contract_quality: 13.5
+    developer_ergonomics: 43.5
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -239,25 +286,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/userig/userig-2026-11-03T145539.png
 security:
 - kind: authentication
-  name: Userig Authentication
+  name: Rig Authentication
   slug: userig-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Userig Domain Security
+  name: Rig Domain Security
   slug: userig-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Userig Vulnerability Disclosure
+  name: Rig Vulnerability Disclosure
   slug: userig-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: userig

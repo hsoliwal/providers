@@ -20,30 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 60.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 234
   human_in_the_loop: 33
@@ -937,7 +947,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/statsig/capabilities/statsig-capability-edges.yml
-  title: ''
+  title: Statsig Business Capability Map
   type: CapabilityMap
   url: capabilities/statsig-capability-edges.yml
 - group: other
@@ -1022,6 +1032,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/statsig-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.statsig.com/integrations/mcp/overview
 - group: agent
   title: ''
   type: LlmsText
@@ -1193,6 +1207,30 @@ common:
   title: ''
   type: FAQ
   url: https://docs.statsig.com/faq
+- group: commercial
+  href: https://artifacts.apis.io/statsig/terms/statsig-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/statsig-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/statsig/compliance/statsig-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/statsig-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/statsig/eligibility/statsig-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/statsig-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/statsig/data-license/statsig-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/statsig-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/statsig-io/agent-skills
 created: '2026-05-04'
 description: 'Statsig is a product development platform that combines feature management, experimentation and analytics in one system. Teams gate releases behind feature flags, run A/B, A/B/n, switchback, holdout and multi-armed-bandit experiments, and read the impact of every change against their own metrics — in Statsig Cloud, which ingests and stores the event data, or Warehouse Native, which runs the same analysis directly against the customer''s Snowflake, BigQuery, Databricks or Athena warehouse without moving user-level data out of it. Around that core it ships product analytics, web analytics, session replay, infra analytics, dynamic configs, parameter stores and 30+ SDKs. Its programmable surface is unusually complete: a first-party OpenAPI covering 324 Console API operations, a low-latency HTTP evaluation API, gRPC protobufs for the self-hosted Forward Proxy, an authenticated remote MCP server with OAuth, a public documentation MCP server, published Agent Skills, a Terraform provider
   and a CLI. Statsig is based in Bellevue, Washington.'
@@ -1255,13 +1293,13 @@ modified: '2026-09-17'
 name: Statsig
 nav: Providers
 network: true
-overview: 'Statsig publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Audit Logs API, Autotunes API, and 35 more. Tagged areas include Feature Flags, Experimentation, A/B Testing, Product Analytics, and Session Replay.
+overview: 'Statsig publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Events API, Audit Logs API, Autotunes API, and 35 more. Tagged areas include Feature Flags, Experimentation, A/B Testing, Product Analytics, and Session Replay.
 
 
   The Statsig catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Statsig''s developer surface includes authentication, changelog, CLI, code examples, documentation, API reference, getting-started guide, and 48 more developer resources.'
+  Statsig''s developer surface includes authentication, changelog, CLI, code examples, documentation, API reference, getting-started guide, and 54 more developer resources.'
 plans:
 - name: Statsig Plans Pricing
   plan_count: 3
@@ -1269,7 +1307,7 @@ plans:
 - name: Statsig Price Estimates
   plan_count: 0
   slug: statsig-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Statsig Rate Limits
@@ -1312,9 +1350,26 @@ rules:
   slug: statsig-rules
 score:
   band: exemplar
-  composite: 76.8
+  composite: 76.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 15.1
+      score: 31.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 71.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.34
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 84.0
     catalog_earned_first_party: 24.0
     catalog_gap: 31.0
@@ -1322,12 +1377,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 45.5
-    contract_quality: 67.6
-    developer_ergonomics: 78.6
+    contract_quality: 69.4
+    developer_ergonomics: 79.1
     discoverability: 80.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1335,7 +1390,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 76.8
+  previous_composite: 76.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1343,7 +1398,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 39
+      total: 38
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1351,9 +1406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

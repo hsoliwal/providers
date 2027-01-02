@@ -16,83 +16,252 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 55.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
-  human_in_the_loop: 3
-  name: Gc Ai Agentic Access
+  human_in_the_loop: 0
+  name: GC AI Agentic Access
   operation_count: 58
   slug: gc-ai-agentic-access
-  summary_line: 58 operations · 34 acting · 3 human-in-the-loop
+  summary_line: 58 operations · 34 acting
 api_count: 1
 apis:
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: AI chat completion endpoints
   name: GC AI Chat API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Send a message and get an AI chat response
+    question: How do I send a prompt to GC AI and get a chat response back?
+  - id: getAsyncJob
+    intent: Check the status of an async chat job
+    question: Has my chat completion job finished yet?
+  - id: materializeChat
+    intent: Make an API chat appear in chat history
+    question: How do I surface an API-created chat into my chat history?
+  - id: searchChats
+    intent: Search my chat history
+    question: Can I search my chats by title or meaning?
+  phrasing_ops: 4
   slug: gc-ai-chat-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: File upload and management endpoints
   name: GC AI Files API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a file for processing and summarization
+    question: How do I upload a PDF so GC AI can summarize it?
+  - id: searchFiles
+    intent: Search files across my files, shared or organization
+    question: How do I find files by keyword across all my files?
+  - id: getFileStatus
+    intent: Check the status of an uploaded file
+    question: Has the text extraction finished on a file I uploaded?
+  - id: updateFile
+    intent: Move a file to a different folder
+    question: How do I move a file to another folder?
+  - id: initiateUpload
+    intent: Start a chunked upload for a large file
+    question: How do I upload a file too large for one request?
+  - id: uploadPart
+    intent: Upload one part of a chunked upload
+    question: How do I send the parts of a large file upload?
+  - id: completeUpload
+    intent: Finish a chunked upload and start processing
+    question: How do I turn my uploaded parts into a file?
+  - id: abortUpload
+    intent: Cancel a chunked upload
+    question: How do I discard an upload I started but never finished?
+  phrasing_ops: 8
   slug: gc-ai-files-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Folder management endpoints
   name: GC AI Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders
+    question: Which folders can I see in GC AI?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a folder to organize files?
+  - id: getFolder
+    intent: Get a folder
+    question: What are the details of a folder?
+  - id: updateFolder
+    intent: Update a folder
+    question: How do I rename a folder?
+  - id: deleteFolder
+    intent: Delete a folder
+    question: How do I delete a folder?
+  - id: listFolderChildren
+    intent: List a folder's children
+    question: What files and subfolders are inside a folder?
+  phrasing_ops: 6
   slug: gc-ai-folders-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Playbook review endpoints
   name: GC AI Playbooks API
+  phrasing_intents:
+  - id: listPlaybooks
+    intent: List playbooks
+    question: Which playbooks can I see?
+  - id: createPlaybook
+    intent: Create a playbook
+    question: How do I create a playbook to run checks on files?
+  - id: getPlaybook
+    intent: Get a playbook
+    question: What checks and guide does a specific playbook contain?
+  - id: updatePlaybook
+    intent: Update a playbook's title, description or guide
+    question: Can I change the title or description of an existing playbook?
+  - id: deletePlaybook
+    intent: Delete a playbook
+    question: How do I soft-delete a playbook?
+  - id: duplicatePlaybook
+    intent: Copy a playbook
+    question: Can I make a copy of a playbook to edit without touching the original?
+  - id: runPlaybook
+    intent: Run a playbook against files
+    question: How do I run a playbook against uploaded files and get structured results?
+  - id: listPlaybookChecks
+    intent: List the checks in a playbook
+    question: What checks are in a playbook and in what order?
+  phrasing_ops: 13
   slug: gc-ai-playbooks-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Personal and company profile endpoints
   name: GC AI Profiles API
+  phrasing_intents:
+  - id: getMe
+    intent: Identify the API caller
+    question: Which organization and user does my API key belong to?
+  - id: getMyProfile
+    intent: Get my personal profile
+    question: What role title and practice areas are set on my personal profile?
+  - id: updateMyProfile
+    intent: Update my personal profile
+    question: How do I change the role title or practice areas on my profile?
+  - id: getCompanyProfile
+    intent: Get the company profile
+    question: What industry and risk tolerance does the company profile set?
+  - id: updateCompanyProfile
+    intent: Update the company profile
+    question: How do I change the company's industry or size?
+  phrasing_ops: 5
   slug: gc-ai-profiles-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Project management endpoints
   name: GC AI Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects
+    question: Which matters, deals or vendors have I created or been shared projects for?
+  - id: createProject
+    intent: Create a matter or deal project
+    question: How do I group files and chats around a single deal or vendor?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the details and my access level for one project?
+  - id: updateProject
+    intent: Rename or edit a project
+    question: Can I rename a project or change its description?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a matter project I no longer need?
+  - id: attachFileToProject
+    intent: Attach a file to a project
+    question: How do I add an existing file to a project?
+  - id: listProjectFiles
+    intent: List files linked to a project
+    question: Which files are attached to a project?
+  - id: detachFileFromProject
+    intent: Detach a file from a project
+    question: How do I remove a file from a project without deleting it?
+  phrasing_ops: 14
   slug: gc-ai-projects-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Skill library management endpoints
   name: GC AI Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List skills
+    question: Which skills can I use in GC AI?
+  - id: createSkill
+    intent: Create a skill
+    question: How do I create a new skill with my own instructions?
+  - id: getSkill
+    intent: Get a skill
+    question: What instructions and files does a skill have?
+  - id: updateSkill
+    intent: Update a skill
+    question: Can I change a skill's instructions or description?
+  - id: deleteSkill
+    intent: Delete a skill
+    question: How do I delete a skill I no longer need?
+  phrasing_ops: 5
   slug: gc-ai-skills-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Usage and credit/billing reporting endpoints
   name: GC AI Usage API
+  phrasing_intents:
+  - id: getCreditUsage
+    intent: Get credit usage by operation and day
+    question: How much has my organization spent on GC AI operations each day?
+  - id: getUsage
+    intent: Summarize usage by channel
+    question: How much usage has my organization had through the web app, Word add-in and API?
+  phrasing_ops: 2
   slug: gc-ai-usage-api
 - baseURL: https://app.gc.ai/api/external/v1
   baseurl_source: declared
   description: Health check and connectivity endpoints
   name: GC AI Utility API
+  phrasing_intents:
+  - id: ping
+    intent: Check API connectivity and key validity
+    question: Is the GC AI API up and reachable?
+  phrasing_ops: 1
   slug: gc-ai-utility-api
 artifact_total: 30
 collections:
@@ -139,7 +308,7 @@ common:
   url: https://gc.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/gc-ai/capabilities/gc-ai-capability-edges.yml
-  title: ''
+  title: GC AI Business Capability Map
   type: CapabilityMap
   url: capabilities/gc-ai-capability-edges.yml
 - group: start
@@ -286,12 +455,41 @@ common:
   title: ''
   type: Website
   url: https://gc.ai
+- group: commercial
+  href: https://artifacts.apis.io/gc-ai/terms/gc-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gc-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gc-ai/privacy/gc-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gc-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gc-ai/eligibility/gc-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gc-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gc-ai/ai-preferences/gc-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gc-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gc-ai/data-license/gc-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gc-ai-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://gc.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: GC AI is the AI platform for in-house legal teams, built by three-time General Counsel Cecilia Ziniti. It helps corporate counsel draft and review contracts, run reusable review Playbooks, conduct grounded legal research across 13M+ US court opinions, and work directly inside Microsoft Word. The GC AI External API (v1) gives programmatic access to chat completions, files, folders, projects, playbooks, and skills for workflow automation (Zapier, Make, n8n, or custom apps), and GC AI also operates an OAuth-protected Model Context Protocol (MCP) server. The platform is SOC 2 Type II, SOC 3, and GDPR compliant, with zero data-retention agreements with its model providers.
 finops:
 - has_sources: true
   method: derived
-  name: Gc Ai Finops
+  name: GC AI Finops
   primary_unit: ''
   service_category: ''
   slug: gc-ai-finops
@@ -306,21 +504,21 @@ modified: '2026-10-06'
 name: GC AI
 nav: Providers
 network: true
-overview: 'GC AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Files API, Folders API, and 6 more. Tagged areas include Company, Legal, Legal AI, Contracts, and In-House Counsel.
+overview: 'GC AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Chat API, Files API, Folders API, and 6 more. Tagged areas include Company, Legal, Legal AI, Contracts, and In-House Counsel.
 
 
   The GC AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Gc Ai Plans Pricing
+- name: GC AI Plans Pricing
   plan_count: 0
   slug: gc-ai-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Gc Ai Rate Limits
+  name: GC AI Rate Limits
   slug: gc-ai-rate-limits
 rules:
 - authorship: generated
@@ -336,24 +534,41 @@ rules:
     warn: 8
   slug: gc-ai-rules
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 15.1
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.83
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.7
-    developer_ergonomics: 60.1
+    contract_quality: 61.4
+    developer_ergonomics: 58.7
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 53.6
+    operational_transparency: 52.4
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +588,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -383,15 +598,15 @@ score:
 screenshot: https://apis.io/screenshots/gc-ai/gc-ai-2026-07-25T215510.png
 security:
 - kind: authentication
-  name: Gc Ai Authentication
+  name: GC AI Authentication
   slug: gc-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Gc Ai Domain Security
+  name: GC AI Domain Security
   slug: gc-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Gc Ai Trust Center
+  name: GC AI Trust Center
   slug: gc-ai-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2, SOC 3, GDPR
 skill_count: 3

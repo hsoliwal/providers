@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 3
@@ -54,61 +64,206 @@ apis:
   baseurl_source: declared
   description: The Campaigns API from Planable — 5 operation(s). Create, read, update and delete campaigns — named groupings of posts inside a workspace.
   name: Planable Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List campaigns in a workspace
+    question: Which campaigns exist in my workspace?
+  - id: postCampaigns
+    intent: Create a campaign
+    question: How do I create a new campaign for a workspace?
+  - id: getCampaignsById
+    intent: Get a campaign
+    question: What are the details of one campaign?
+  - id: patchCampaignsById
+    intent: Update a campaign
+    question: Can I rename an existing campaign?
+  - id: deleteCampaignsById
+    intent: Delete a campaign
+    question: How do I delete a campaign?
+  phrasing_ops: 5
   slug: planable-campaigns-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Competitors API from Planable — 6 operation(s). Track up to five competitor social pages per page and pull comparison tables, follower/engagement trends and competitor top posts. Requires the Anal
   name: Planable Competitors API
+  phrasing_intents:
+  - id: getPagesByIdCompetitors
+    intent: List competitors tracked for a page
+    question: Which competitors is a social media page tracking?
+  - id: postPagesByIdCompetitors
+    intent: Track a competitor for a page
+    question: How do I start tracking a competitor on a social media page?
+  - id: getPagesByIdCompetitorsComparison
+    intent: Compare a page against its competitors
+    question: How does my page compare to its competitors over a date range?
+  - id: getPagesByIdCompetitorsMetrics
+    intent: Get follower and engagement trends against competitors
+    question: How have my followers and engagement trended against competitors?
+  - id: getPagesByIdCompetitorsTopPosts
+    intent: Find top posts across competitors
+    question: What are the top posts across my competitors?
+  - id: deletePagesByIdCompetitorsByScrapedPageId
+    intent: Stop tracking a competitor
+    question: How do I stop tracking a competitor on a page?
+  phrasing_ops: 6
   slug: planable-competitors-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Labels API from Planable — 2 operation(s). List and create the color-coded labels used to organize posts by topic, format or event within a workspace.
   name: Planable Labels API
+  phrasing_intents:
+  - id: getLabels
+    intent: List labels in a workspace
+    question: What labels exist in my workspace?
+  - id: postLabels
+    intent: Create a label
+    question: How do I create a new label in a workspace?
+  phrasing_ops: 2
   slug: planable-labels-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Media API from Planable — 3 operation(s). List the workspace media library, upload assets from a public URL (up to 100MB per file) and read an asset’s type, dimensions and processing status.
   name: Planable Media API
+  phrasing_intents:
+  - id: getMedia
+    intent: List media uploads in a workspace
+    question: Which images and videos have I uploaded to a workspace?
+  - id: postMedia
+    intent: Upload images or videos from URLs
+    question: How do I bulk import images and videos into a workspace?
+  - id: getMediaById
+    intent: Get a media upload
+    question: How do I look up one uploaded image or video?
+  phrasing_ops: 3
   slug: planable-media-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Members API from Planable — 1 operation(s). List workspace members with their roles and approval-level assignments.
   name: Planable Members API
+  phrasing_intents:
+  - id: getMembers
+    intent: List workspace members and their permissions
+    question: Who are the members of my workspace and what permissions do they have?
+  phrasing_ops: 1
   slug: planable-members-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Pages API from Planable — 4 operation(s). List the social channels connected to a workspace, pull per-page analytics, and trigger and poll a metrics sync from the source platforms.
   name: Planable Pages API
+  phrasing_intents:
+  - id: postPagesByIdSync
+    intent: Trigger a page metrics sync
+    question: How do I force a fresh analytics sync for a social channel?
+  - id: getPagesByIdSyncStatus
+    intent: Check a page metrics sync status
+    question: Is the metrics sync for a page still in progress?
+  - id: getPages
+    intent: List pages (social channels)
+    question: Which social channels can my token access?
+  - id: getPagesByIdMetrics
+    intent: Get a page's metrics for a date range
+    question: What were a social channel's metrics for last month?
+  phrasing_ops: 4
   slug: planable-pages-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: 'The Posts API from Planable — 18 operation(s). The core content surface — list, create, read, update and delete posts, create synced cross-platform group posts, manage comments and reactions, request '
   name: Planable Posts API
+  phrasing_intents:
+  - id: getPosts
+    intent: List posts in a workspace
+    question: Which posts have been scheduled or published in my workspace?
+  - id: postPosts
+    intent: Create a post on a page
+    question: How do I schedule a post on a Facebook page through Planable?
+  - id: getPostsById
+    intent: Get a post's details
+    question: What media and scheduled time does a particular post have?
+  - id: deletePostsById
+    intent: Delete a post
+    question: How do I delete a post from a workspace?
+  - id: patchPostsById
+    intent: Update a post
+    question: Can I change the text or schedule of a post after it's created?
+  - id: getPostsByIdMetrics
+    intent: Get a post's latest metrics
+    question: How many likes and shares has my published post gotten?
+  - id: postPostsByIdSync
+    intent: Trigger a fresh metrics sync for a post
+    question: Can I force Planable to refresh a post's metrics from the social platform?
+  - id: getPostsByIdSyncStatus
+    intent: Check a post's metrics sync status
+    question: Is the metrics sync for my post still in progress?
+  phrasing_ops: 18
   slug: planable-posts-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Social Listening API from Planable — 7 operation(s). Track brand and topic keywords for a workspace, then read matched mentions, daily metrics, aggregated summaries and sync status.
   name: Planable Social Listening API
+  phrasing_intents:
+  - id: getKeywords
+    intent: List tracked keywords
+    question: Which keywords is my brand listening for?
+  - id: postKeywords
+    intent: Start tracking a keyword
+    question: How do I start listening for a new keyword?
+  - id: deleteKeywordsByKeywordId
+    intent: Stop tracking a keyword
+    question: How do I stop listening for a keyword?
+  - id: getKeywordsByKeywordIdMentions
+    intent: List mentions of a keyword
+    question: What mentions have been made of a keyword?
+  - id: getKeywordsByKeywordIdMetricsSummary
+    intent: Get aggregated metrics for a keyword
+    question: What are the total mentions and engagement for a keyword?
+  - id: getKeywordsByKeywordIdMetrics
+    intent: Get daily metrics for a keyword
+    question: How have mentions of a keyword changed day by day?
+  - id: getKeywordsByKeywordIdSyncStatus
+    intent: Check a keyword's sync status
+    question: Has the keyword listener finished syncing?
+  phrasing_ops: 7
   slug: planable-social-listening-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Stories API from Planable — 1 operation(s). Create single-frame or multi-frame Instagram and Facebook stories.
   name: Planable Stories API
+  phrasing_intents:
+  - id: postStories
+    intent: Post a story to a social page
+    question: How do I post a single-frame story to an Instagram or Facebook page?
+  phrasing_ops: 1
   slug: planable-stories-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The System API from Planable — 1 operation(s). Health check for the Planable Public API.
   name: Planable System API
+  phrasing_intents:
+  - id: getPing
+    intent: Check the API token
+    question: Is my API token valid and scoped to read?
+  phrasing_ops: 1
   slug: planable-system-api
 - baseURL: https://api.planable.io/api/v1
   baseurl_source: declared
   description: The Workspaces API from Planable — 3 operation(s). List, create and delete the workspaces that scope every other resource in the API.
   name: Planable Workspaces API
+  phrasing_intents:
+  - id: getWorkspaces
+    intent: List workspaces
+    question: Which workspaces does my API token have access to?
+  - id: postWorkspaces
+    intent: Create a workspace
+    question: How do I create a new workspace for my company?
+  - id: deleteWorkspacesById
+    intent: Delete a workspace
+    question: How do I delete a workspace from my company?
+  phrasing_ops: 3
   slug: planable-workspaces-api
 - description: Planable’s official remote Model Context Protocol server at https://mcp.planable.io/mcp. An OAuth 2.0 protected resource (authorization code + PKCE, dynamic client registration, six scopes) that gives
   name: Planable MCP Server
   slug: planable-mcp
-artifact_total: 192
+artifact_total: 191
 collections:
 - collection_type: open
   name: Planable Public Campaigns API
@@ -136,12 +291,12 @@ collections:
   slug: open-planable-workspaces-api
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Planable/smm-skills/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/planable/capabilities/planable-capability-edges.yml
-  title: ''
+  title: Planable Business Capability Map
   type: CapabilityMap
   url: capabilities/planable-capability-edges.yml
 - group: docs
@@ -337,6 +492,31 @@ common:
   title: ''
   type: X
   url: https://x.com/planableapp
+- group: commercial
+  href: https://artifacts.apis.io/planable/terms/planable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/planable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/planable/privacy/planable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/planable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/planable/eligibility/planable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/planable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/planable/ai-preferences/planable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/planable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/planable/data-license/planable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/planable-data-license.yml
 created: '2026-06-13'
 description: 'Planable is a collaboration-first social media management platform used by agencies, multi-location brands, multi-brand companies and in-house marketing teams to create, plan, collaborate on, approve, schedule, publish and analyze content across Facebook, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, Pinterest, Threads and Google Business Profile. It exposes three programmable surfaces: a REST Public API v1 at https://api.planable.io/api/v1 with 51 operations over workspaces, pages, posts, comments, campaigns, labels, media, members, stories, competitor analytics and social listening; a remote OAuth-protected MCP server at https://mcp.planable.io/mcp for Claude, ChatGPT and Gemini; and twelve MIT-licensed Agent Skills published as a Claude Code plugin. Agent- and API-created content always lands as a draft and passes through Planable''s normal approval workflow.'
 finops:
@@ -811,18 +991,18 @@ modified: '2026-08-13'
 name: Planable
 nav: Providers
 network: true
-overview: 'Planable publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Competitors API, Labels API, and 9 more. Tagged areas include Social Media, Content Collaboration, Approval Workflows, Social Media Management, and Content Publishing.
+overview: 'Planable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Campaigns API, Competitors API, Labels API, and 9 more. Tagged areas include Social Media, Content Collaboration, Approval Workflows, Social Media Management, and Content Publishing.
 
 
   The Planable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Planable''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 37 more developer resources.'
+  Planable''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Planable Plans Pricing
   plan_count: 6
   slug: planable-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Planable Rate Limits
@@ -839,30 +1019,42 @@ rules:
     info: 2
     warn: 3
   slug: planable-jsonschema-spectral-rules
-scopes:
-- name: Planable Scopes
-  scope_count: 0
-  slug: planable-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.3
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.16
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 28.0
-    contract_quality: 51.9
-    developer_ergonomics: 63.1
+    contract_quality: 58.5
+    developer_ergonomics: 61.6
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 61.1
+    operational_transparency: 50.0
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -878,9 +1070,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -58,16 +68,31 @@ apis:
   baseurl_source: spec_template
   description: Unauthenticated XML-RPC endpoint for version + authentication
   name: Odoo Common API
+  phrasing_intents:
+  - id: postXmlrpc2Common
+    intent: Get server metadata or authenticate
+    question: What version of the database server is running?
+  phrasing_ops: 1
   slug: odoo-common-api
 - baseURL_template: https://{instance}.odoo.com
   baseurl_source: spec_template
   description: JSON-RPC transport for the same operations
   name: Odoo JSON-RPC API
+  phrasing_intents:
+  - id: postJsonrpc
+    intent: Call an Odoo service method over JSON-RPC
+    question: How do I call an object or common service method over JSON-RPC?
+  phrasing_ops: 1
   slug: odoo-json-rpc-api
 - baseURL_template: https://{instance}.odoo.com
   baseurl_source: spec_template
   description: Authenticated XML-RPC endpoint for model operations
   name: Odoo Object API
+  phrasing_intents:
+  - id: postXmlrpc2Object
+    intent: Call a method on an Odoo model
+    question: How do I create a new customer record through the XML-RPC object endpoint?
+  phrasing_ops: 1
   slug: odoo-object-api
 artifact_total: 16
 collections:
@@ -135,6 +160,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/odoo
+- group: build
+  title: ''
+  type: Integrations
+  url: https://apps.odoo.com/apps
 - group: company
   title: ''
   type: Blog
@@ -155,18 +184,18 @@ modified: '2026-04-28'
 name: Odoo
 nav: Providers
 network: true
-overview: 'Odoo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Common API, JSON-RPC API, Object API, and 1 more. Tagged areas include Business Applications, CRM, ERP, Open Source, and Accounting.
+overview: 'Odoo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Common API, JSON-RPC API, Object API, and 1 more. Tagged areas include Business Applications, CRM, ERP, Open Source, and Accounting.
 
 
   The Odoo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Odoo''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Odoo''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Odoo Plans Pricing
   plan_count: 3
   slug: odoo-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Odoo Rate Limits
@@ -186,23 +215,40 @@ rules:
   slug: odoo-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 15.1
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.1
-    developer_ergonomics: 23.8
+    contract_quality: 53.3
+    developer_ergonomics: 23.3
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 27.9
+    operational_transparency: 21.4
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -215,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -16,44 +16,94 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 23
+  human_in_the_loop: 0
+  name: pdfops-dev Agentic Access
+  operation_count: 29
+  slug: pdfops-dev-agentic-access
+  summary_line: 29 operations · 23 acting
 api_count: 1
 apis:
-- description: Deterministic PDF manipulation API (fill, merge, inspect) as described in the OpenAPI spec.
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: Deterministic PDF manipulation API for filling AcroForm fields, merging, inspecting form fields, finding and extracting text and tables, generating invoices (including Factur-X), and rendering PDFs fr
   name: PDFops API
   slug: pdfops-api
-artifact_total: 10
+artifact_total: 19
 asyncapis:
 - description: ''
   name: Pdfops Dev Webhooks
   slug: pdfops-dev-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/pdfops-dev/agentic-access/pdfops-dev-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/pdfops-dev-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/pdfops-dev/finops/pdfops-dev-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pdfops-dev-finops.yml
+- group: auth
+  href: https://artifacts.apis.io/pdfops-dev/security/pdfops-dev-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/pdfops-dev-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/pdfops-dev/well-known/pdfops-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pdfops-dev-security.txt
+- group: build
+  href: https://artifacts.apis.io/pdfops-dev/integrations/pdfops-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pdfops-dev-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/pdfops-dev/security/pdfops-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/pdfops-dev-vulnerability-disclosure.yml
 - group: design
   href: https://artifacts.apis.io/pdfops-dev/rules/pdfops-dev-rules.yml
   title: ''
@@ -89,11 +139,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: design
-  href: https://artifacts.apis.io/pdfops-dev/asyncapi/pdfops-dev-webhooks.yml
-  title: ''
-  type: Webhooks
-  url: asyncapi/pdfops-dev-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/pdfops-dev/data-model/pdfops-dev-data-model.yml
   title: ''
@@ -190,9 +235,55 @@ common:
   title: ''
   type: Support
   url: https://pdfops.dev/contact
+- group: commercial
+  href: https://artifacts.apis.io/pdfops-dev/terms/pdfops-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pdfops-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pdfops-dev/privacy/pdfops-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pdfops-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pdfops-dev/eligibility/pdfops-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pdfops-dev-eligibility.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/pdfops/pdfops-mcp
 created: '2026-10-30'
 description: PDFops provides a hosted PDF manipulation API designed for AI agents, no‑code platforms like n8n, and Python developers. It offers endpoints to fill AcroForm fields, merge PDFs, list form fields, generate invoices from JSON, and more, with deterministic, byte‑identical output. Free tier allows 100 requests per IP per month without a key, and paid plans start at $16/mo for higher limits. The service emphasizes low latency, global distribution, and easy integration across languages.
+finops:
+- has_sources: true
+  method: derived
+  name: pdfops-dev Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: pdfops-dev-finops
+  template: false
 image: https://pdfops.dev/og/home.png
+json_schemas:
+- name: InspectResult
+  property_count: 5
+  slug: pdfops-dev-inspect-result
+- name: InvoiceItem
+  property_count: 4
+  slug: pdfops-dev-invoice-item
+- name: InvoiceParty
+  property_count: 9
+  slug: pdfops-dev-invoice-party
+- name: InvoiceRecipient
+  property_count: 9
+  slug: pdfops-dev-invoice-recipient
+- name: PdfMetadata
+  property_count: 14
+  slug: pdfops-dev-pdf-metadata
+- name: Usage
+  property_count: 6
+  slug: pdfops-dev-usage
 jsonld:
 - class_count: 6
   name: Pdfops Dev Context
@@ -203,60 +294,89 @@ mcp_servers:
 - description: Remote MCP server at pdfops.dev requiring an API key.
   name: pdfops-dev MCP Server
   slug: pdfops-dev-mcp-yml
-modified: '2026-10-30'
+modified: '2026-12-16'
 name: pdfops-dev
 nav: Providers
 network: true
-overview: 'pdfops-dev publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PDF, Artificial Intelligence, No-Code, and Python.
+overview: 'pdfops-dev publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: PDFops API. Tagged areas include Company, PDF, Artificial Intelligence, No-Code, and Python.
 
 
   The pdfops-dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  pdfops-dev''s developer surface includes CLI, authentication, documentation, pricing, engineering blog, getting-started guide, support, and 22 more developer resources.'
+  pdfops-dev''s developer surface includes CLI, authentication, documentation, pricing, engineering blog, getting-started guide, support, and 31 more developer resources.'
 plans:
-- name: Pdfops Dev Plans Pricing
+- name: pdfops-dev Plans Pricing
   plan_count: 4
   slug: pdfops-dev-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Pdfops Dev Rate Limits
+  name: pdfops-dev Rate Limits
   slug: pdfops-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: pdfops-dev API Rules
-  rule_count: 15
+  rule_count: 56
   severity_counts:
-    error: 11
+    error: 38
     hint: 0
     info: 2
-    warn: 2
+    warn: 16
   slug: pdfops-dev-rules
 score:
-  band: developing
-  composite: 45.1
+  band: strong
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 15.1
+      score: 28.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.36
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 73.8
+    artifact_dirs: 35
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 41.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 8.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 42.3
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 52.0
+    contract_quality: 73.6
+    developer_ergonomics: 57.6
+    discoverability: 85.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
+    agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -264,24 +384,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/pdfops-dev/pdfops-dev-2026-11-03T141030.png
 security:
 - kind: authentication
-  name: Pdfops Dev Authentication
+  name: pdfops-dev Authentication
   slug: pdfops-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pdfops Dev Domain Security
+  name: pdfops-dev Domain Security
   slug: pdfops-dev-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: pdfops-dev Vulnerability Disclosure
+  slug: pdfops-dev-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: pdfops-dev-fill-pdf-form

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -87,7 +97,7 @@ apis:
   description: OAuth 1.0a request-token and access-token exchanges.
   name: Audiomack O Auth API
   slug: audiomack-oauth-api
-artifact_total: 37
+artifact_total: 40
 collections:
 - collection_type: open
   name: Audiomack Data Artist API
@@ -117,13 +127,53 @@ collections:
   name: Audiomack Data Artist User API
   slug: open-audiomack-user-api
 common:
+- group: design
+  href: https://artifacts.apis.io/audiomack/rules/audiomack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/audiomack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/audiomack/vocabulary/audiomack-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/audiomack-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/audiomack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/audiomack/security/audiomack-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/audiomack-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/audiomack/conformance/audiomack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/audiomack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/hosts/audiomack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/audiomack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/audiomack/integrations/audiomack-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/audiomack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/vendors/audiomack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/audiomack-vendors.yml
 - group: company
   title: ''
   type: Blog
   url: https://audiomack.com/blog
 - group: other
   href: https://artifacts.apis.io/audiomack/capabilities/audiomack-capability-edges.yml
-  title: ''
+  title: Audiomack Business Capability Map
   type: CapabilityMap
   url: capabilities/audiomack-capability-edges.yml
 - group: agent
@@ -151,11 +201,11 @@ common:
   type: Website
   url: https://audiomack.com
 - group: start
-  title: ''
+  title: Audiomack for Creators
   type: Portal
   url: https://creators.audiomack.com
 - group: docs
-  title: ''
+  title: Audiomack Data API Docs
   type: Documentation
   url: https://www.audiomack.com/data-api/docs
 - group: start
@@ -163,7 +213,7 @@ common:
   type: GettingStarted
   url: https://www.audiomack.com/data-api/docs
 - group: build
-  title: ''
+  title: Audiomack API Examples (PHP)
   type: CodeExamples
   url: https://github.com/audiomack/audiomack-api-examples
 - group: build
@@ -171,7 +221,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/audiomack
 - group: operate
-  title: ''
+  title: Audiomack Help Center
   type: Support
   url: https://audiomack.zendesk.com/
 - group: operate
@@ -179,7 +229,7 @@ common:
   type: Contact
   url: https://creators.audiomack.com/contact-us
 - group: docs
-  title: ''
+  title: Legal and DMCA
   type: Documentation
   url: https://creators.audiomack.com/about/legal
 - group: commercial
@@ -195,15 +245,11 @@ common:
   type: ResponsibleDisclosure
   url: https://creators.audiomack.com/responsible-disclosure
 - group: docs
-  title: ''
-  type: Documentation
-  url: https://guide.audiomack.com
-- group: docs
-  title: ''
+  title: Audiomack Style Guide
   type: Documentation
   url: https://styleguide.audiomack.com
 - group: other
-  title: ''
+  title: Audiomack Studios
   type: Product
   url: https://audiomack.studio
 - group: start
@@ -226,10 +272,6 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/audiomack
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/audiomack
 - group: other
   title: ''
   type: TikTok
@@ -239,13 +281,29 @@ common:
   type: Twitch
   url: https://www.twitch.tv/audiomack
 - group: other
-  title: ''
-  type: Apps
-  url: https://apps.apple.com/us/app/audiomack-music-downloader/id669528610
-- group: other
-  title: ''
+  title: Audiomack on Android
   type: Apps
   url: https://play.google.com/store/apps/details?id=com.audiomack
+- group: commercial
+  href: https://artifacts.apis.io/audiomack/terms/audiomack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audiomack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/privacy/audiomack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audiomack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audiomack/eligibility/audiomack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audiomack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/audiomack/ai-preferences/audiomack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/audiomack-ai-preferences.yml
 created: '2026-05-25'
 description: Audiomack is an on-demand music streaming and audio discovery platform that lets artists and creators upload unlimited music and podcasts and reach listeners through its iOS, Android, and web apps. The service is widely associated with hip-hop, rap, R&B, Afrobeats, dancehall, reggae, electronic, and Latin genres, and is a launchpad for independent and emerging artists worldwide, with particularly strong adoption across Africa, the Caribbean, and the U.S. Audiomack publishes a public Data API at https://api.audiomack.com/v1 that exposes the catalog (songs, albums, playlists), artist profiles and follower graph, search and autosuggest, charts by genre and timeframe, streaming URL issuance, favorites and reposts, ad and view/play stats reporting, and authenticated user resources. Authentication is OAuth 1.0a (three-legged), with an optional unauthenticated `key` parameter for read-only access on some endpoints. Audiomack also publishes a Creators portal, an Artist Guide, Audiomack
   Studios, and the AMP monetization program for artist payouts.
@@ -271,14 +329,14 @@ modified: '2026-10-06'
 name: Audiomack
 nav: Providers
 network: true
-overview: 'Audiomack publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artist API, Chart API, Music API, and 5 more. Tagged areas include Music, Music Streaming, Audio, Podcasts, and Hip-Hop.
+overview: 'Audiomack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Artist API, Chart API, Music API, and 5 more. Tagged areas include Music, Music Streaming, Audio, Podcasts, and Hip-Hop.
 
 
   The Audiomack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Audiomack''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, code examples, support, and 24 more developer resources.'
-random_paper: 6
+  Audiomack''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, code examples, support, and 33 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -294,39 +352,59 @@ rules:
   slug: audiomack-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.79
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 41.5
+    artifact_dirs: 30
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.3
   facets:
-    access_clarity: 34.2
-    contract_governance: 13.6
-    contract_quality: 50.5
-    developer_ergonomics: 50.0
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 55.0
+    developer_ergonomics: 55.1
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 34.9
+    operational_transparency: 14.3
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -344,6 +422,14 @@ security:
   name: Audiomack Vulnerability Disclosure
   slug: audiomack-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: audiomack-follow-artist
+  slug: audiomack-follow-artist
+- name: audiomack-play-music
+  slug: audiomack-play-music
+- name: audiomack-stats-record
+  slug: audiomack-stats-record
 slug: audiomack
 tags:
 - Music

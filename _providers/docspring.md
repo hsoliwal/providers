@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid (free trial) · Open access
-  onboarding: open
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
   pricing: paid
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Docspring Agentic Access
+  name: DocSpring Agentic Access
   operation_count: 35
   slug: docspring-agentic-access
   summary_line: 35 operations · 22 acting
@@ -194,6 +204,39 @@ common:
   title: ''
   type: FinOps
   url: finops/docspring-finops.yml
+- group: other
+  href: https://artifacts.apis.io/docspring/compliance/docspring-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/docspring-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/docspring-agent-playbook
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/standardsupport
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/cigen
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/visualci
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/docspring/db-cutover
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docspring.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: DocSpring is a PDF generation platform with a REST API for filling PDF templates with dynamic data, generating documents programmatically, and managing template libraries. It supports synchronous and asynchronous PDF generation, batch submissions, combined PDF merging, data request workflows, e-signatures, and HTML-to-PDF conversion.
 examples:
@@ -218,7 +261,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Docspring Finops
+  name: DocSpring Finops
   primary_unit: ''
   service_category: ''
   slug: docspring-finops
@@ -313,21 +356,21 @@ modified: '2026-06-13'
 name: DocSpring
 nav: Providers
 network: true
-overview: 'DocSpring publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Combine PDFs API, Custom Files API, and 5 more. Tagged areas include PDF, Document Generation, PDF Templates, E-Signature, and Forms.
+overview: 'DocSpring publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Combine PDFs API, Custom Files API, and 5 more. Tagged areas include PDF, Document Generation, PDF Templates, E-Signature, and Forms.
 
 
   The DocSpring catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DocSpring''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  DocSpring''s developer surface includes authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Docspring Plans Pricing
+- name: DocSpring Plans Pricing
   plan_count: 4
   slug: docspring-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Docspring Rate Limits
+  name: DocSpring Rate Limits
   slug: docspring-rate-limits
 rules:
 - authorship: generated
@@ -342,24 +385,41 @@ rules:
     warn: 4
   slug: docspring-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.53
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 63.1
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 38.7
+    contract_quality: 68.7
+    developer_ergonomics: 30.7
+    discoverability: 73.2
+    operational_transparency: 31.0
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
@@ -372,9 +432,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -382,19 +442,19 @@ score:
 screenshot: https://apis.io/screenshots/docspring/docspring-2026-06-20T180114.png
 security:
 - kind: authentication
-  name: Docspring Authentication
+  name: DocSpring Authentication
   slug: docspring-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Docspring Domain Security
+  name: DocSpring Domain Security
   slug: docspring-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Docspring Vulnerability Disclosure
+  name: DocSpring Vulnerability Disclosure
   slug: docspring-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Docspring Trust Center
+  name: DocSpring Trust Center
   slug: docspring-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: docspring

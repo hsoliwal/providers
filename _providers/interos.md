@@ -15,37 +15,47 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1
+- acting_count: 3
   human_in_the_loop: 0
   name: Interos Agentic Access
-  operation_count: 10
+  operation_count: 15
   slug: interos-agentic-access
-  summary_line: 10 operations · 1 acting
+  summary_line: 15 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.interos.ai
@@ -102,7 +112,7 @@ common:
   url: https://www.interos.ai/press
 - group: other
   href: https://artifacts.apis.io/interos/capabilities/interos-capability-edges.yml
-  title: ''
+  title: Interos Business Capability Map
   type: CapabilityMap
   url: capabilities/interos-capability-edges.yml
 - group: company
@@ -212,6 +222,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/interos-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/interos/privacy/interos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/interos-privacy-policy.yml
 created: '2026-07-17'
 description: Interos operates an automated supplier-resilience platform that maps and continuously monitors extended, multi-tier supply chains for Fortune 1000 companies and federal agencies. Its cloud-native, multi-tenant SaaS uses AI and a large B2B relationship graph to deliver real-time, multi-domain risk scores and alerts. The public Interos API (REST/JSON, OpenAPI 3.0.2) exposes organization search, organization and risk profiles, the supplier relationship graph, organization groups, custom fields, and scenario watchlists, authenticated with x-api-key and x-customer-id headers. Headquartered in Arlington, Virginia; backed by Kleiner Perkins.
 image: https://logo.clearbit.com/interos.ai
@@ -220,14 +235,14 @@ modified: '2026-10-06'
 name: Interos
 nav: Providers
 network: true
-overview: 'Interos publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Groups API, Health API, Organizations API, and 3 more. Tagged areas include Company, Enterprise, Supply Chain, Risk Management, and Supplier Risk.
+overview: 'Interos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Groups API, Health API, Organizations API, and 3 more. Tagged areas include Company, Enterprise, Supply Chain, Risk Management, and Supplier Risk.
 
 
   The Interos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Interos'' developer surface includes engineering blog, documentation, API reference, authentication, and 21 more developer resources.'
-random_paper: 4
+  Interos'' developer surface includes engineering blog, documentation, API reference, authentication, and 22 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Interos Rate Limits
@@ -247,22 +262,39 @@ rules:
   slug: interos-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.18
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.4
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 53.6
-    developer_ergonomics: 42.3
+    contract_quality: 67.0
+    developer_ergonomics: 41.3
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -270,15 +302,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.3
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 11
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -286,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

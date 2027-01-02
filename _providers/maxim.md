@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Maxim REST API provides programmatic access to prompts, workflows, agents, datasets, evaluators, test runs, logging, tracing, models, alerts, and log repositories. It supports OpenTelemetry-compat
@@ -106,12 +116,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/maxim-ai
+- group: other
+  href: https://artifacts.apis.io/maxim/compliance/maxim-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/maxim-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/maximhq/bifrost
 created: '2026-05-23'
 description: Maxim AI is an end-to-end platform for the simulation, evaluation, and observability of AI agents and LLM applications. It provides distributed tracing, 50+ pre-built evaluators, offline and online evaluations, no-code agent and workflow builders, prompt versioning, dataset management, and real-time monitoring dashboards. Maxim targets engineering and quality teams shipping production AI features and is available as cloud-hosted SaaS, hybrid (VPC peering), or self-hosted (zero-touch VPC isolation). The company monetizes through tiered SaaS plans and enterprise licenses.
 finops:
 - has_sources: false
   method: generated
-  name: Maxim Finops
+  name: Maxim AI Finops
   primary_unit: ''
   service_category: API
   slug: maxim-finops
@@ -125,43 +144,55 @@ network: true
 overview: 'Maxim AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Agents, Observability, and Evaluation.
 
 
-  Maxim AI''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  Maxim AI''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Maxim Plans Pricing
+- name: Maxim AI Plans Pricing
   plan_count: 1
   slug: maxim-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Maxim Rate Limits
+  name: Maxim AI Rate Limits
   slug: maxim-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 15.1
+      score: 12.6
+      weight: 0.15
+    base: 20.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.96
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 18.9
+    developer_ergonomics: 24.9
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 19.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +201,11 @@ score:
 screenshot: https://apis.io/screenshots/maxim/maxim-2026-06-20T185048.png
 security:
 - kind: domain-security
-  name: Maxim Domain Security
+  name: Maxim AI Domain Security
   slug: maxim-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Maxim Trust Center
+  name: Maxim AI Trust Center
   slug: maxim-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: maxim

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +87,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/airgarage-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/airgarage/terms/airgarage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airgarage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airgarage/eligibility/airgarage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airgarage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airgarage/ai-preferences/airgarage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airgarage-ai-preferences.yml
 created: '2026-07-17'
 description: 'AirGarage is a full-service parking management platform that helps property owners operate their parking lots and garages as revenue-generating real estate assets. The company combines proprietary data, full-service operations, and proactive pricing strategy: license plate recognition and aerial cameras capture real-time occupancy and compliance data, dynamic pricing automatically adjusts rates based on demand, aggregator marketing lists spaces across channels, on-the-ground teams handle real-time enforcement, and a managed driver-support operation processes mobile payments. Property owners get a real-time dashboard with transparency into revenue, occupancy, and market trends, on a revenue-share model with no long-term contracts. AirGarage is a portfolio company of a16z.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/airgarage.png
@@ -88,35 +113,47 @@ network: true
 overview: 'AirGarage is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Parking, Parking Management, Real Estate Technology, and PropTech.
 
 
-  AirGarage''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 19
+  AirGarage''s developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 19.5
+      score: 8.8
+      weight: 0.15
+    base: 13.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.86
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.7
+  previous_composite: 11.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +162,7 @@ score:
 screenshot: https://apis.io/screenshots/airgarage/airgarage-2026-07-25T195428.png
 security:
 - kind: domain-security
-  name: Airgarage Domain Security
+  name: AirGarage Domain Security
   slug: airgarage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: airgarage

@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -50,17 +60,17 @@ common:
   url: https://www.lassie.co/om-oss
 - group: agent
   href: https://artifacts.apis.io/lassie/llms/lassie-llms.txt
-  title: ''
+  title: llms.txt (Sweden)
   type: LLMsTxt
   url: llms/lassie-llms.txt
 - group: agent
   href: https://artifacts.apis.io/lassie/llms/lassie-de-llms.txt
-  title: ''
+  title: llms.txt (Germany)
   type: LLMsTxt
   url: llms/lassie-de-llms.txt
 - group: agent
   href: https://artifacts.apis.io/lassie/llms/lassie-fr-llms.txt
-  title: ''
+  title: llms.txt (France)
   type: LLMsTxt
   url: llms/lassie-fr-llms.txt
 - group: operate
@@ -115,7 +125,7 @@ common:
   type: DomainSecurity
   url: security/lassie-domain-security.yml
 - group: other
-  title: ''
+  title: Lassie for iOS
   type: Application
   url: https://apps.apple.com/se/app/lassie/id1533808157
 - group: company
@@ -134,6 +144,16 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/Lassie.Sweden
+- group: other
+  href: https://artifacts.apis.io/lassie/privacy/lassie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lassie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lassie/eligibility/lassie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lassie-eligibility.yml
 created: '2026-07-17'
 description: 'Lassie is a Swedish insurtech that sells preventive digital pet insurance for dogs and cats. Founded in Stockholm in 2020, the company pairs veterinary-care cover with an app-based prevention programme: owners take courses designed by animal experts and earn up to SEK 500 a year off their premium. Cover includes unlimited digital vet consultations through FirstVet, 24-hour claims handling, direct settlement with clinics, no breed or age restrictions and no lock-in period. Lassie AB is an insurance intermediary supervised by Finansinspektionen under the Swedish Insurance Distribution Act (2018:1219); policies are underwritten by Dina Forsakring AB. The company operates in Sweden, Germany and France with 100+ staff and more than one million insured animals, and is backed by a16z and Balderton Capital. Lassie publishes no public developer API - its GraphQL backend at api.lassie.co is private to its own apps - but it does publish a per-market llms.txt, making it an early example
   of a consumer insurer building an agent-readable surface without an API programme.'
@@ -146,24 +166,35 @@ network: true
 overview: 'Lassie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Pet Insurance, and Pets.
 
 
-  Lassie''s developer surface includes support, pricing, signup flow, YouTube channel, and 18 more developer resources.'
-random_paper: 17
+  Lassie''s developer surface includes support, pricing, signup flow, YouTube channel, and 20 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 20.8
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 16.6
+      score: 17.0
+      weight: 0.15
+    base: 18.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.5
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -178,17 +209,21 @@ score:
     - europe
     - france-iberia
     - nordics
-  previous_composite: 20.8
+  previous_composite: 19.2
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

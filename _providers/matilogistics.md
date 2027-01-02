@@ -16,33 +16,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST/JSON API versioned under /v2 at https://api.matilogistics.com for tracking requests, shipments, containers, carrier and terminal reference data, and webhooks. Bearer-token auth (tnt_ keys, one pe
@@ -54,6 +65,11 @@ asyncapis:
   name: Matilogistics Webhooks
   slug: matilogistics-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/matilogistics/mcp/matilogistics-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/matilogistics-hosted-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -147,7 +163,7 @@ description: 'Mati Logistics runs a network for global trade connecting buyers, 
 finops:
 - has_sources: true
   method: derived
-  name: Matilogistics Finops
+  name: Mati Logistics Finops
   primary_unit: shipment
   service_category: ''
   slug: matilogistics-finops
@@ -164,49 +180,60 @@ overview: 'Mati Logistics is listed with 1 API on the [APIs.io](https://apis.io/
   The Mati Logistics catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mati Logistics'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, and 13 more developer resources.'
+  Mati Logistics'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, and 14 more developer resources.'
 plans:
-- name: Matilogistics Plans Pricing
+- name: Mati Logistics Plans Pricing
   plan_count: 4
   slug: matilogistics-plans-pricing
-- name: Matilogistics Price Estimates
+- name: Mati Logistics Price Estimates
   plan_count: 0
   slug: matilogistics-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Matilogistics Rate Limits
+  name: Mati Logistics Rate Limits
   slug: matilogistics-rate-limits
 score:
   band: developing
-  composite: 42.7
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 40.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.06
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 40.5
-    discoverability: 60.7
-    operational_transparency: 28.9
-  previous_composite: 42.7
+    developer_ergonomics: 39.5
+    discoverability: 70.0
+    operational_transparency: 26.2
+  previous_composite: 39.8
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -215,11 +242,11 @@ score:
 screenshot: https://apis.io/screenshots/matilogistics/matilogistics-2026-09-02T150521.png
 security:
 - kind: authentication
-  name: Matilogistics Authentication
+  name: Mati Logistics Authentication
   slug: matilogistics-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Matilogistics Domain Security
+  name: Mati Logistics Domain Security
   slug: matilogistics-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: matilogistics

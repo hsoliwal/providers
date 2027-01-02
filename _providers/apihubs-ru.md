@@ -14,51 +14,104 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 50.4
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 32
-  human_in_the_loop: 32
-  name: Apihubs Ru Agentic Access
+- acting_count: 31
+  human_in_the_loop: 2
+  name: apihubs-ru Agentic Access
   operation_count: 71
   slug: apihubs-ru-agentic-access
-  summary_line: 71 operations · 32 acting · 32 human-in-the-loop
+  summary_line: 71 operations · 31 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.apihubs.ru
   baseurl_source: declared
+  conformant_ops: 2
   description: The Агент API from apihubs-ru — 57 operation(s) for агент.
   name: apihubs-ru Агент API
+  phrasing_intents:
+  - id: AgentController_visibility
+    intent: Check agent visibility
+    question: Is my agent currently visible to users?
+  - id: AgentController_getSettings
+    intent: Get agent settings
+    question: What settings are configured for my agent?
+  - id: AgentController_putSettings
+    intent: Update agent settings
+    question: How do I change the agent's settings?
+  - id: AgentController_projectList
+    intent: List agent projects
+    question: Which agent projects do I have?
+  - id: AgentController_projectCreate
+    intent: Create an agent project
+    question: How do I create a new agent project?
+  - id: AgentController_importProjectArtifact
+    intent: Import an artifact into a project
+    question: How do I import an existing artifact into an agent project?
+  - id: AgentController_profiles
+    intent: List agent profiles
+    question: What agent profiles are available?
+  - id: AgentController_projectUpload
+    intent: Upload an asset to a project
+    question: How do I upload a file to an agent project?
+  phrasing_ops: 68
   slug: apihubs-ru-default-api
 - baseURL: https://api.apihubs.ru
   baseurl_source: declared
   description: The LLM API from apihubs-ru — 3 operation(s) for llm.
   name: apihubs-ru LLM API
+  phrasing_intents:
+  - id: LlmController_createChatCompletion
+    intent: Complete a chat with an LLM model
+    question: How do I send a chat message to an LLM and get a reply?
+  - id: LlmController_createMessage
+    intent: Send a message to an Anthropic Claude model
+    question: Can I send a message to a Claude model through the API?
+  - id: LlmController_listModels
+    intent: List available LLM models and token prices
+    question: Which LLM models are available and what do they cost per million tokens?
+  phrasing_ops: 3
   slug: apihubs-ru-llm-api
-artifact_total: 17
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/apihubs-ru/capabilities/apihubs-ru-capability-edges.yml
+  title: apihubs-ru Business Capability Map
+  type: CapabilityMap
+  url: capabilities/apihubs-ru-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/apihubs-ru/agentic-access/apihubs-ru-agentic-access.yml
   title: ''
@@ -173,6 +226,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/apihubs-ru
+- group: commercial
+  href: https://artifacts.apis.io/apihubs-ru/terms/apihubs-ru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apihubs-ru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apihubs-ru/privacy/apihubs-ru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apihubs-ru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apihubs-ru/eligibility/apihubs-ru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apihubs-ru-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apihubs-ru/ai-preferences/apihubs-ru-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apihubs-ru-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apihubs-ru/data-license/apihubs-ru-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apihubs-ru-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -216,21 +294,21 @@ modified: '2026-10-30'
 name: apihubs-ru
 nav: Providers
 network: true
-overview: 'apihubs-ru publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Агент API and LLM API. Tagged areas include Artificial Intelligence, Marketplace, Russian, and Software-as-a-Service.
+overview: 'apihubs-ru publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Агент API and LLM API. Tagged areas include Artificial Intelligence, Marketplace, Russian, and Software-as-a-Service.
 
 
   The apihubs-ru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apihubs-ru''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  apihubs-ru''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Apihubs Ru Plans Pricing
+- name: apihubs-ru Plans Pricing
   plan_count: 0
   slug: apihubs-ru-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Apihubs Ru Rate Limits
+  name: apihubs-ru Rate Limits
   slug: apihubs-ru-rate-limits
 rules:
 - authorship: generated
@@ -245,30 +323,48 @@ rules:
     info: 1
     warn: 2
   slug: apihubs-ru-rules
-scopes:
-- name: Apihubs Ru Scopes
-  scope_count: 0
-  slug: apihubs-ru-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.34
+      facet: regulatory
+      mean: 15.1
+      score: 17.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.62
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 41.0
-    discoverability: 57.1
+    contract_quality: 66.7
+    developer_ergonomics: 55.1
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 48.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,22 +380,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/apihubs-ru/apihubs-ru-2026-11-03T120953.png
 security:
 - kind: authentication
-  name: Apihubs Ru Authentication
+  name: apihubs-ru Authentication
   slug: apihubs-ru-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apihubs Ru Domain Security
+  name: apihubs-ru Domain Security
   slug: apihubs-ru-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

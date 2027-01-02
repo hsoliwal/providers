@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 74
   human_in_the_loop: 0
@@ -558,8 +568,8 @@ apis:
 - description: Gainsight's first-party remote Model Context Protocol server for Gainsight CS, exposed per tenant at /v1/ds-mcp/mcp on the customer's own gainsightcloud.com host. Reads companies, relationships, CTAs,
   name: Gainsight CS MCP Server
   slug: gainsight-cs-mcp
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Admin Model
   name: Gainsight Admin API
   phrasing_intents:
@@ -586,8 +596,8 @@ apis:
     question: Which users haven't been seen in the product since a given date?
   phrasing_ops: 7
   slug: gainsight-admin-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Article related endpoints
   name: Gainsight Article API
   phrasing_intents:
@@ -599,8 +609,8 @@ apis:
     question: How do I pull the content of one article by its ID?
   phrasing_ops: 2
   slug: gainsight-article-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Email Event Operations
   name: Gainsight Email Event API
   phrasing_intents:
@@ -609,8 +619,8 @@ apis:
     question: Which email opens and clicks were tracked for my users?
   phrasing_ops: 1
   slug: gainsight-emailevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Engagement Operations
   name: Gainsight Engagement API
   phrasing_intents:
@@ -640,8 +650,8 @@ apis:
     question: Can I delete an engagement I no longer need?
   phrasing_ops: 8
   slug: gainsight-engagement-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Engagement View Event Operations
   name: Gainsight Engagement View Event API
   phrasing_intents:
@@ -650,8 +660,8 @@ apis:
     question: Which users viewed a particular in-app engagement?
   phrasing_ops: 1
   slug: gainsight-engagementviewevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: External Segment Operations
   name: Gainsight External Segments API
   phrasing_intents:
@@ -666,8 +676,8 @@ apis:
     question: What's the way to add users to, or drop them from, an external segment?
   phrasing_ops: 3
   slug: gainsight-externalsegments-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Feature Operations
   name: Gainsight Feature API
   phrasing_intents:
@@ -691,8 +701,8 @@ apis:
     question: Is there a v2 feature listing with more detail than the basic one?
   phrasing_ops: 6
   slug: gainsight-feature-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Feature Match Event Operations
   name: Gainsight Feature Match Event API
   phrasing_intents:
@@ -701,8 +711,8 @@ apis:
     question: When did users trigger a given feature?
   phrasing_ops: 1
   slug: gainsight-featurematchevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Form Submit Event Operations
   name: Gainsight Form Submit Event API
   phrasing_intents:
@@ -711,8 +721,8 @@ apis:
     question: Which forms did my users submit in the product?
   phrasing_ops: 1
   slug: gainsight-formsubmitevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Identify Event Operations
   name: Gainsight Identify Event API
   phrasing_intents:
@@ -721,8 +731,8 @@ apis:
     question: When were my users identified in the product?
   phrasing_ops: 1
   slug: gainsight-identifyevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: KC Bot related endpoints
   name: Gainsight K Cbot API
   phrasing_intents:
@@ -737,8 +747,8 @@ apis:
     question: How do I look up one KC bot's configuration?
   phrasing_ops: 3
   slug: gainsight-kcbot-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Lead Event Operations
   name: Gainsight Lead Event API
   phrasing_intents:
@@ -747,8 +757,8 @@ apis:
     question: Which lead capture events were recorded?
   phrasing_ops: 1
   slug: gainsight-leadevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: localization
   name: Gainsight Localization API
   phrasing_intents:
@@ -778,8 +788,8 @@ apis:
     question: How do I upload translated strings for a KC bot?
   phrasing_ops: 8
   slug: gainsight-localization-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Page View Event Operations
   name: Gainsight Page View Event API
   phrasing_intents:
@@ -788,8 +798,8 @@ apis:
     question: Which pages did my users view in the product?
   phrasing_ops: 1
   slug: gainsight-pageviewevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Segment Operations
   name: Gainsight Segment API
   phrasing_intents:
@@ -801,8 +811,8 @@ apis:
     question: How do I see one segment's definition?
   phrasing_ops: 2
   slug: gainsight-segment-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Segment Match Event Operations
   name: Gainsight Segment Match Event API
   phrasing_intents:
@@ -811,8 +821,8 @@ apis:
     question: When did users enter a given segment?
   phrasing_ops: 1
   slug: gainsight-segmentmatchevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Session Event Operations
   name: Gainsight Session Event API
   phrasing_intents:
@@ -821,8 +831,8 @@ apis:
     question: When did my users start product sessions?
   phrasing_ops: 1
   slug: gainsight-sessionevent-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: Survey Response Events
   name: Gainsight Survey Response API
   phrasing_intents:
@@ -831,8 +841,8 @@ apis:
     question: What did users answer in my in-app surveys?
   phrasing_ops: 1
   slug: gainsight-surveyresponse-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: User Preferences Version 2 API. Version 2 has support for new setting called 'trackEmailAnalytics' which is to specify whether to track email analytics or not for the given user.
   name: Gainsight UserPreferences V2 API
   phrasing_intents:
@@ -850,8 +860,8 @@ apis:
     question: Can I turn off email analytics for one user?
   phrasing_ops: 4
   slug: gainsight-userpreferences-v2-api
-- baseURL: https://api.aptrinsic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.aptrinsic.com
+  baseurl_source: contract
   description: User Preferences
   name: Gainsight User Preferences API
   phrasing_intents:
@@ -1062,7 +1072,7 @@ common:
   url: https://www.gainsight.com/company/leadership/
 - group: other
   href: https://artifacts.apis.io/gainsight/capabilities/gainsight-capability-edges.yml
-  title: ''
+  title: Gainsight Business Capability Map
   type: CapabilityMap
   url: capabilities/gainsight-capability-edges.yml
 - group: company
@@ -1119,7 +1129,7 @@ common:
   type: PrivacyPolicy
   url: https://www.gainsight.com/privacy-policy/
 - group: operate
-  title: ''
+  title: Gainsight Status
   type: StatusPage
   url: https://status.gainsight.com/
 - group: docs
@@ -1182,22 +1192,22 @@ common:
   url: json-schema/gainsight-timeline-activity-schema.json
 - group: agent
   href: https://artifacts.apis.io/gainsight/llms/gainsight-px-llms.txt
-  title: ''
+  title: Gainsight PX REST API llms.txt (harvested verbatim)
   type: LLMsTxt
   url: llms/gainsight-px-llms.txt
 - group: agent
   href: https://artifacts.apis.io/gainsight/llms/gainsight-cc-llms.txt
-  title: ''
+  title: Gainsight CC Developer Portal llms.txt (harvested verbatim)
   type: LLMsTxt
   url: llms/gainsight-cc-llms.txt
 - group: agent
   href: https://artifacts.apis.io/gainsight/well-known/gainsight-well-known.yml
-  title: ''
+  title: Well-known discovery probe
   type: WellKnown
   url: well-known/gainsight-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/gainsight/mcp/gainsight-mcp.yml
-  title: ''
+  title: Gainsight CS MCP Server
   type: MCPServer
   url: mcp/gainsight-mcp.yml
 - group: build
@@ -1212,12 +1222,12 @@ common:
   url: packages/gainsight-packages.yml
 - group: build
   href: https://artifacts.apis.io/gainsight/packages/gainsight-packages.yml
-  title: ''
+  title: First-party Gainsight SDKs
   type: SDKs
   url: packages/gainsight-packages.yml
 - group: build
   href: https://artifacts.apis.io/gainsight/cli/gainsight-cli.yml
-  title: ''
+  title: gs-admin, gsds and hubforge
   type: CLI
   url: cli/gainsight-cli.yml
 - group: design
@@ -1232,7 +1242,7 @@ common:
   url: conformance/gainsight-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/gainsight/security/gainsight-trust-center.yml
-  title: ''
+  title: SOC 2, ISO/IEC 27001, HIPAA, GDPR
   type: Compliance
   url: security/gainsight-trust-center.yml
 - group: design
@@ -1257,7 +1267,7 @@ common:
   url: conventions/gainsight-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/gainsight/changelog/gainsight-changelog.yml
-  title: ''
+  title: Gainsight CC Developer Studio changelog
   type: ChangeLog
   url: changelog/gainsight-changelog.yml
 - group: design
@@ -1267,7 +1277,7 @@ common:
   url: data-model/gainsight-data-model.yml
 - group: design
   href: https://artifacts.apis.io/gainsight/asyncapi/gainsight-cc-webhooks.yml
-  title: ''
+  title: Gainsight CC webhook subscription API
   type: Webhooks
   url: asyncapi/gainsight-cc-webhooks.yml
 - group: agent
@@ -1286,7 +1296,7 @@ common:
   type: Overlay
   url: overlays/gainsight-px-rest-api-overlay.yaml
 - group: auth
-  title: ''
+  title: Gainsight Vulnerability Disclosure Program
   type: Security
   url: https://www.gainsight.com/security/vulnerability-disclosure-program/
 - group: operate
@@ -1328,11 +1338,11 @@ common:
   type: Documentation
   url: https://support.gainsight.com/gainsight_nxt/API_and_Developer_Docs
 - group: start
-  title: ''
+  title: Gainsight CC Developer Portal
   type: DeveloperPortal
   url: https://developer-portal.gainsight.com/
 - group: docs
-  title: ''
+  title: Gainsight CC REST API reference (348 operations)
   type: APIReference
   url: https://developer-portal.gainsight.com/docs/api
 - group: start
@@ -1343,6 +1353,21 @@ common:
   title: ''
   type: Support
   url: https://support.gainsight.com
+- group: commercial
+  href: https://artifacts.apis.io/gainsight/terms/gainsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gainsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gainsight/privacy/gainsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gainsight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gainsight/eligibility/gainsight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gainsight-eligibility.yml
 created: '2024-01-01'
 description: 'Gainsight is a customer success platform that helps companies retain and grow their customer base through data-driven insights, automation and engagement. Four product lines ship developer surfaces: Gainsight CS (the customer success platform, with REST, Bulk, SCIM and a first-party remote MCP server), Gainsight PX (product experience and analytics, the one surface with a published Swagger contract), Gainsight CC / Customer Communities (348 documented REST operations plus a widget, connector and SDK extension platform), and Skilljar (customer education). Authentication is OAuth 2.1 with PKCE on Gainsight CS, OAuth 2.0 client credentials on CC, and an API-key header on PX.'
 finops:
@@ -1745,18 +1770,18 @@ modified: '2026-09-17'
 name: Gainsight
 nav: Providers
 network: true
-overview: 'Gainsight publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activities API, Activity Types API, and 48 more. Tagged areas include Customer Success, Customer Experience, Product Analytics, Customer Communities, and Customer Health.
+overview: 'Gainsight publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Accounts API, Activities API, Activity Types API, and 48 more. Tagged areas include Customer Success, Customer Experience, Product Analytics, Customer Communities, and Customer Health.
 
 
   The Gainsight catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Gainsight''s developer surface includes authentication, developer portal, release notes, engineering blog, CLI, changelog, sandbox, and 65 more developer resources.'
+  Gainsight''s developer surface includes authentication, developer portal, release notes, engineering blog, CLI, changelog, sandbox, and 68 more developer resources.'
 plans:
 - name: Gainsight Plans Pricing
   plan_count: 9
   slug: gainsight-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Gainsight Rate Limits
@@ -1792,23 +1817,46 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 82.2
+  composite: 79.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.6
+      facet: regulatory
+      mean: 12.1
+      score: 36.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 73.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.11
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 46
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -3.6
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 71.4
-    developer_ergonomics: 70.8
-    discoverability: 81.7
-    operational_transparency: 92.1
-  previous_composite: 82.4
+    contract_quality: 73.4
+    developer_ergonomics: 72.7
+    discoverability: 86.7
+    operational_transparency: 85.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 82.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1824,13 +1872,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/gainsight/gainsight-2026-07-25T215357.png
 security:
 - kind: authentication

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://third-party.lootrush.com
@@ -173,14 +183,14 @@ modified: '2026-07-20'
 name: Loot Rush Games
 nav: Providers
 network: true
-overview: 'Loot Rush Games publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Cryptocurrency, Blockchain, Gaming, and Fintech.
+overview: 'Loot Rush Games publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connect API, History API, MCP API, and 1 more. Tagged areas include Company, Cryptocurrency, Blockchain, Gaming, and Fintech.
 
 
   The Loot Rush Games catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Loot Rush Games'' developer surface includes documentation, API reference, getting-started guide, authentication, support, and 14 more developer resources.'
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -196,23 +206,40 @@ rules:
   slug: loot-rush-games-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.35
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 50.5
-    developer_ergonomics: 56.5
+    contract_quality: 57.3
+    developer_ergonomics: 55.2
     discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 36.1
+    operational_transparency: 11.9
+  previous_composite: 36.9
   provenance:
     conformance: derived
     contracts:
@@ -227,13 +254,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/loot-rush-games/loot-rush-games-2026-07-25T225531.png
 security:
 - kind: authentication
@@ -264,6 +291,5 @@ tags:
 - Payments
 - Withdrawals
 - MCP
-- Agent Ready
 website: https://www.lootrush.com/
 ---

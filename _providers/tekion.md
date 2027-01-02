@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Near real-time access to a dealership's sales and deal data - deal jackets, desking, F&I products, and sold-vehicle records - through the Automotive Partner Cloud. Concrete paths and schemas are publi
@@ -60,6 +70,11 @@ apis:
   slug: tekion-webhooks-api
 artifact_total: 11
 common:
+- group: build
+  href: https://artifacts.apis.io/tekion/integrations/tekion-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tekion-integration-edges.yml
 - group: auth
   title: ''
   type: Compliance
@@ -158,17 +173,33 @@ common:
   title: ''
   type: FinOps
   url: finops/tekion-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/tekion/terms/tekion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tekion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tekion/privacy/tekion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tekion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tekion/compliance/tekion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tekion-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tekion/eligibility/tekion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tekion-eligibility.yml
 coverage:
-  checked: '2026-10-20'
-  detail: Tekion's Automotive Partner Cloud API reference sits behind partner registration at apc.tekioncloud.com/user/register with use-case review; no public OpenAPI is served at api.tekioncloud.com or apc.tekioncloud.com.
+  checked: '2026-12-11'
+  detail: APC API documentation is behind partner authentication, no public OpenAPI spec available.
   evidence:
-  - status: 200
-    url: https://apc.tekioncloud.com/user/register
   - status: 404
     url: https://api.tekioncloud.com/openapi.json
-  - status: 404
-    url: https://apc.tekioncloud.com/openapi.json
-  reason: partner-login
+  reason: auth-required
   state: gated
 created: '2026-07-10'
 description: 'Tekion is a cloud-native, AI-native automotive retail platform whose flagship Automotive Retail Cloud (ARC) is a modern dealer management system (DMS) spanning sales, service, parts, inventory, F&I, accounting, and CRM for franchise dealerships and OEMs. Tekion exposes its data and workflows to technology partners through the Automotive Partner Cloud (APC) - an open, OpenAPI-standard partner API program with REST APIs and webhooks that give approved partners near real-time access to a dealership''s sales, service, inventory, and parts data. APC is partner-gated: developers register at the APC portal, submit a use case, and are reviewed (typically within ~48 hours) before the API documentation dashboard, credentials, and endpoints are unlocked. Access is tiered (Standard, Enterprise/Elevated, Premium/Strategic) with different API scopes, rate limits, and read/write capabilities. Because the technical reference is behind partner authentication, the APIs below are honestly modeled
@@ -190,44 +221,57 @@ network: true
 overview: 'Tekion is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Dealership, DMS, Automotive Retail Cloud, and Partner API.
 
 
-  Tekion''s developer surface includes engineering blog, documentation, developer portal, signup flow, and 18 more developer resources.'
+  Tekion''s developer surface includes engineering blog, documentation, developer portal, signup flow, and 23 more developer resources.'
 plans:
 - name: Tekion Plans Pricing
   plan_count: 3
   slug: tekion-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Tekion Rate Limits
   slug: tekion-rate-limits
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    base: 28.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.13
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 79.5
-    operational_transparency: 21.1
-  previous_composite: 28.9
+    developer_ergonomics: 20.9
+    discoverability: 80.4
+    operational_transparency: 31.0
+  previous_composite: 29.1
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

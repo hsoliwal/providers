@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Servd MCP (Machine Control Protocol) API for managing venues and AI ordering.
@@ -44,6 +54,11 @@ apis:
   slug: servd-mcp
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/getservd-me/mcp/getservd-me-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/getservd-me-hosted-mcp.yml
 - group: build
   href: https://artifacts.apis.io/getservd-me/cli/getservd-me-cli.yml
   title: ''
@@ -128,6 +143,26 @@ common:
   title: ''
   type: SignUp
   url: https://app.getservd.me/signup
+- group: commercial
+  href: https://artifacts.apis.io/getservd-me/terms/getservd-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getservd-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getservd-me/privacy/getservd-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getservd-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getservd-me/eligibility/getservd-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getservd-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getservd-me/ai-preferences/getservd-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getservd-me-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: The MCP API reference page provides HTML documentation but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -147,39 +182,50 @@ network: true
 overview: 'getservd-me is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food Tech, Commerce, Software-as-a-Service, and Restaurant.
 
 
-  getservd-me''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 12 more developer resources.'
-random_paper: 19
+  getservd-me''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 19.8
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 25.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.22
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 29.4
+    developer_ergonomics: 44.2
+    discoverability: 66.7
+    operational_transparency: 14.3
+  previous_composite: 26.0
   provenance:
     conformance: first-party
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -187,9 +233,9 @@ score:
 screenshot: https://apis.io/screenshots/getservd-me/getservd-me-2026-11-03T132756.png
 security:
 - kind: domain-security
-  name: Getservd Me Domain Security
+  name: getservd-me Domain Security
   slug: getservd-me-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: getservd-me
 tags:
 - Company

@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,8 +66,8 @@ apis:
   description: The Captures API from Tamara — 1 operation(s) for captures.
   name: Tamara Captures API
   slug: tamara-captures-api
-- baseURL: https://api.tamara.co
-  baseurl_source: declared
+- baseURL: https://partner-api.tamara.co
+  baseurl_source: contract
   description: The Channel Partner Webhooks API from Tamara — 2 operation(s) for channel partner webhooks.
   name: Tamara Channel Partner Webhooks API
   slug: tamara-channel-partner-webhooks-api
@@ -66,13 +76,13 @@ apis:
   description: Create and manage hosted-checkout sessions.
   name: Tamara Checkout Sessions API
   slug: tamara-checkout-sessions-api
-- baseURL: https://api.tamara.co
-  baseurl_source: declared
+- baseURL: https://partner-api.tamara.co
+  baseurl_source: contract
   description: The Merchant API Keys API from Tamara — 1 operation(s) for merchant api keys.
   name: Tamara Merchant API Keys API
   slug: tamara-merchant-api-keys-api
-- baseURL: https://api.tamara.co
-  baseurl_source: declared
+- baseURL: https://partner-api.tamara.co
+  baseurl_source: contract
   description: The Merchant Onboarding API from Tamara — 2 operation(s) for merchant onboarding.
   name: Tamara Merchant Onboarding API
   slug: tamara-merchant-onboarding-api
@@ -180,7 +190,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tamara/capabilities/tamara-capability-edges.yml
-  title: ''
+  title: Tamara Business Capability Map
   type: CapabilityMap
   url: capabilities/tamara-capability-edges.yml
 - group: company
@@ -208,47 +218,47 @@ common:
   url: https://www.postman.com/kinlaneapi/tamara/overview
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-authorise-and-capture-order-workflow.yml
-  title: ''
+  title: Tamara Authorise and Capture Order
   type: Arazzo
   url: arazzo/tamara-authorise-and-capture-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-authorise-capture-refund-order-workflow.yml
-  title: ''
+  title: Tamara Authorise, Capture and Refund Order
   type: Arazzo
   url: arazzo/tamara-authorise-capture-refund-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-capture-and-legacy-refund-workflow.yml
-  title: ''
+  title: Tamara Capture and Legacy Refund
   type: Arazzo
   url: arazzo/tamara-capture-and-legacy-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-capture-and-refund-order-workflow.yml
-  title: ''
+  title: Tamara Capture and Refund Order
   type: Arazzo
   url: arazzo/tamara-capture-and-refund-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-create-and-authorise-order-workflow.yml
-  title: ''
+  title: Tamara Create and Authorise Order
   type: Arazzo
   url: arazzo/tamara-create-and-authorise-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-eligibility-gated-checkout-workflow.yml
-  title: ''
+  title: Tamara Eligibility-Gated Checkout
   type: Arazzo
   url: arazzo/tamara-eligibility-gated-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-full-bnpl-lifecycle-workflow.yml
-  title: ''
+  title: Tamara Full BNPL Lifecycle
   type: Arazzo
   url: arazzo/tamara-full-bnpl-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-order-status-cancel-workflow.yml
-  title: ''
+  title: Tamara Order Status Cancel
   type: Arazzo
   url: arazzo/tamara-order-status-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tamara/arazzo/tamara-order-status-refund-workflow.yml
-  title: ''
+  title: Tamara Order Status Refund
   type: Arazzo
   url: arazzo/tamara-order-status-refund-workflow.yml
 - group: docs
@@ -337,53 +347,89 @@ common:
   type: Vocabulary
   url: vocabulary/tamara-vocabulary.yml
 - group: build
-  title: ''
+  title: Tamara PHP SDK
   type: SDKs
   url: https://github.com/Tamara-Technology/php-sdk
 - group: build
-  title: ''
+  title: Tamara .NET SDK
   type: SDKs
   url: https://github.com/Tamara-Technology/dotnet-sdk
 - group: build
-  title: ''
+  title: Tamara iOS SDK
   type: SDKs
   url: https://github.com/Tamara-Technology/ios-sdk
 - group: build
-  title: ''
+  title: Tamara Android SDK
   type: SDKs
   url: https://github.com/Tamara-Technology/android-sdk
 - group: build
-  title: ''
+  title: Tamara Flutter SDK Example
   type: SDKs
   url: https://github.com/Tamara-Technology/flutter-sdk-example
 - group: build
-  title: ''
+  title: Tamara React Native SDK Example
   type: SDKs
   url: https://github.com/Tamara-Technology/react-sdk-example
 - group: build
-  title: ''
+  title: Tamara Magento Extension
   type: Plugin
   url: https://github.com/Tamara-Technology/magento
 - group: build
-  title: ''
+  title: Tamara WooCommerce Plugin
   type: Plugin
   url: https://github.com/Tamara-Technology/wp-plugin-tamara-checkout
 - group: build
-  title: ''
+  title: Tamara OpenCart Extension
   type: Plugin
   url: https://github.com/Tamara-Technology/opencart
 - group: build
-  title: ''
+  title: Tamara PrestaShop Module
   type: Plugin
   url: https://github.com/Tamara-Technology/prestashop
 - group: build
-  title: ''
+  title: Tamara Salesforce Commerce Cloud Cartridge
   type: Plugin
   url: https://github.com/Tamara-Technology/salesforce
 - group: build
-  title: ''
+  title: Tamara Shopify Extension
   type: Plugin
   url: https://tamara.co/en-sa/plugins/shopify
+- group: build
+  title: Salla
+  type: Integrations
+  url: https://docs.tamara.co/docs/salla
+- group: build
+  title: Amazon Payment Services
+  type: Integrations
+  url: https://docs.tamara.co/docs/amazon-payment-services
+- group: build
+  title: Checkout.com
+  type: Integrations
+  url: https://docs.tamara.co/docs/checkoutcom
+- group: build
+  title: PayTabs
+  type: Integrations
+  url: https://docs.tamara.co/docs/paytabs
+- group: build
+  title: CCAvenue
+  type: Integrations
+  url: https://docs.tamara.co/docs/cc-avenue
+- group: build
+  title: Qoyod
+  type: Integrations
+  url: https://docs.tamara.co/docs/qoyod
+- group: build
+  title: Osarah Pro
+  type: Integrations
+  url: https://docs.tamara.co/docs/osarah-pro
+- group: build
+  title: Shahbandr
+  type: Integrations
+  url: https://docs.tamara.co/docs/shahbandr
+- group: build
+  title: Techrar
+  type: Integrations
+  url: https://docs.tamara.co/docs/techrar
 created: '2026-05-24'
 description: Tamara is the Saudi Arabia–headquartered MENA shopping and Buy-Now-Pay-Later platform offering Shariah-compliant split-payment and Pay-Now solutions across Saudi Arabia, the United Arab Emirates, Kuwait, Bahrain, and Oman. Founded in 2020 and licensed by SAMA (Saudi Central Bank), Tamara provides merchants with a hosted-checkout Direct API, in-store SMS and QR payment links, mobile SDKs for iOS, Android, Flutter, and React Native, plug-and-play e-commerce extensions for Shopify, Magento, OpenCart, PrestaShop, Salesforce Commerce Cloud and WooCommerce, webhooks for order and dispute lifecycle events, and a Channel Partners onboarding API for payment service providers and platforms that white-label Tamara. The company became the first homegrown Saudi fintech unicorn in December 2023 after raising a US$340M Series C led by SNB Capital and Sanabil Investments and is backed by debt facilities from Goldman Sachs, Citi, and Apollo for its Shariah-compliant funding base.
 examples:
@@ -444,18 +490,18 @@ modified: '2026-05-24'
 name: Tamara
 nav: Providers
 network: true
-overview: 'Tamara publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Captures API, Channel Partner Webhooks API, Checkout Sessions API, and 3 more. Tagged areas include Buy Now Pay Later, Fintech, Payments, Checkout, and Shariah Compliant.
+overview: 'Tamara publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Captures API, Channel Partner Webhooks API, Checkout Sessions API, and 3 more. Tagged areas include Buy Now Pay Later, Fintech, Payments, Checkout, and Shariah Compliant.
 
 
   The Tamara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tamara''s developer surface includes authentication, documentation, API reference, getting-started guide, status page, support, signup flow, and 40 more developer resources.'
+  Tamara''s developer surface includes authentication, documentation, API reference, getting-started guide, status page, support, signup flow, and 49 more developer resources.'
 plans:
 - name: Tamara Plans Pricing
   plan_count: 2
   slug: tamara-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 3
   name: Tamara Rate Limits
@@ -486,22 +532,39 @@ rules:
   slug: tamara-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.2
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 57.7
-    developer_ergonomics: 63.1
+    contract_quality: 63.9
+    developer_ergonomics: 61.6
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -511,22 +574,28 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 37.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 6
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

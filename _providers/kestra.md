@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -148,7 +158,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kestra-io/kestra/blob/develop/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kestra-io/kestra/blob/develop/LICENSE
 - group: agent
@@ -176,89 +186,121 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kestra
 - group: start
-  title: ''
+  title: Kestra Website
   type: Portal
   url: https://kestra.io/
 - group: docs
-  title: ''
+  title: Kestra Documentation
   type: Documentation
   url: https://kestra.io/docs
 - group: start
-  title: ''
+  title: Kestra Quickstart Guide
   type: GettingStarted
   url: https://kestra.io/docs/quickstart
 - group: learn
-  title: ''
+  title: Kestra Tutorial
   type: Tutorials
   url: https://kestra.io/docs/tutorial
 - group: docs
-  title: ''
+  title: Kestra API Reference
   type: APIReference
   url: https://kestra.io/docs/api-reference
 - group: docs
-  title: ''
+  title: Kestra Open Source API Reference
   type: APIReference
   url: https://kestra.io/docs/api-reference/open-source
 - group: auth
-  title: ''
+  title: Kestra Enterprise API Authentication
   type: Authentication
   url: https://kestra.io/docs/enterprise/auth/api
 - group: build
-  title: ''
+  title: Kestra SDKs
   type: SDKs
   url: https://kestra.io/docs/api-reference/kestra-sdk
 - group: company
-  title: ''
+  title: Kestra Blog
   type: Blog
   url: https://kestra.io/blogs
 - group: operate
-  title: ''
+  title: Kestra Changelog
   type: ChangeLog
   url: https://kestra.io/docs/changelog
 - group: commercial
-  title: ''
+  title: Kestra Pricing
   type: Pricing
   url: https://kestra.io/pricing
 - group: operate
-  title: ''
+  title: Kestra Support
   type: Support
   url: https://support.kestra.io/hc/en-us
 - group: operate
-  title: ''
+  title: Kestra Community
   type: Community
   url: https://kestra.io/community
 - group: operate
-  title: ''
+  title: Kestra FAQ
   type: FAQ
   url: https://kestra.io/faq
 - group: build
-  title: ''
+  title: Kestra GitHub Organization
   type: GitHubOrganization
   url: https://github.com/kestra-io
 - group: build
-  title: ''
+  title: Kestra GitHub Repository
   type: GitHubRepository
   url: https://github.com/kestra-io/kestra
+- group: build
+  title: Kestra Plugins
+  type: Integrations
+  url: https://kestra.io/plugins/
 - group: other
-  title: ''
+  title: Kestra Terraform Provider
   type: Terraform
   url: https://kestra.io/docs/terraform
 - group: commercial
-  title: ''
+  title: Kestra Privacy Policy
   type: PrivacyPolicy
   url: https://kestra.io/privacy-policy
 - group: commercial
-  title: ''
+  title: Kestra Terms of Service
   type: TermsOfService
   url: https://kestra.io/terms-and-services
 - group: operate
-  title: ''
+  title: Kestra Contact
   type: Contact
   url: https://kestra.io/contact-us
+- group: other
+  title: Kestra API-First Architecture
+  type: Features
+  url: https://kestra.io/features/api-first
 - group: agent
   title: ''
   type: LlmsText
   url: https://kestra.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kestra/terms/kestra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kestra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kestra/privacy/kestra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kestra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kestra/eligibility/kestra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kestra-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kestra/data-license/kestra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kestra-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/kestra-io/agent-skills
 created: '2026-03-03'
 description: Kestra is a declarative workflow orchestration platform where pipelines are defined in YAML, combining visual and code-first approaches.
 finops:
@@ -279,18 +321,18 @@ modified: '2026-04-28'
 name: Kestra
 nav: Providers
 network: true
-overview: 'Kestra publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Executions API, Files API, Flows API, and 4 more. Tagged areas include Automation, Data Pipeline, Event-Driven, Orchestration, and Workflows.
+overview: 'Kestra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Executions API, Files API, Flows API, and 4 more. Tagged areas include Automation, Data Pipeline, Event-Driven, Orchestration, and Workflows.
 
 
   The Kestra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kestra''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, and 29 more developer resources.'
+  Kestra''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, and 36 more developer resources.'
 plans:
 - name: Kestra Plans Pricing
   plan_count: 3
   slug: kestra-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Kestra Rate Limits
@@ -310,26 +352,48 @@ rules:
   slug: kestra-rules
 score:
   band: strong
-  composite: 55.5
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 15.1
+      score: 27.6
+      weight: 0.15
+    - against: base
+      contribution: 4.86
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 46.5
     catalog_earned_first_party: 12.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 13.6
-    contract_quality: 43.8
-    developer_ergonomics: 61.9
+    contract_quality: 49.7
+    developer_ergonomics: 64.4
     discoverability: 58.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 55.5
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     contracts:
@@ -343,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

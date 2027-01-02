@@ -14,29 +14,46 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: King Abdulaziz University Agentic Access
+  operation_count: 1
+  slug: kau-agentic-access
+  summary_line: 1 operation
 api_count: 1
 apis:
 - description: King Abdulaziz University's institutional SAML 2.0 identity provider, running Oracle Access Manager Federation at /oamfed/idp/samlv20. The IdP itself is unreachable from outside Saudi Arabia, so it wa
@@ -63,8 +80,60 @@ apis:
   description: Aggregate student enrollment and graduation statistics.
   name: King Abdulaziz University Students Data API
   slug: kau-studentsdata-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/kau/agentic-access/kau-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/kau-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/kau/rules/kau-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kau-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kau/json-ld/kau-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kau-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kau/vocabulary/kau-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kau-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/kau/data-model/kau-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kau-data-model.yml
+- group: agent
+  href: https://artifacts.apis.io/kau/llms/kau-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kau-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kau/hosts/kau-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kau-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kau/vendors/kau-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kau-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kau.edu.sa/en/page/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kau.edu.sa/en/page/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kau.edu.sa/en/news
 - group: company
   title: ''
   type: Blog
@@ -133,20 +202,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+coverage:
+  checked: '2026-12-09'
+  detail: OpenData host opendata.kau.edu.sa provides no OpenAPI spec (openapi.json request failed) and no documentation host is identified
+  evidence:
+  - status: null
+    url: https://opendata.kau.edu.sa/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: King Abdulaziz University (KAU) is a large public research university in Jeddah, Saudi Arabia, serving over 100,000 students across 30 faculties and institutes including a branch campus at Rabigh. Its programmable footprint is small but, unusually for this cohort, partly its own. KAU operates a genuine institution-run Open Data API at opendata.kau.edu.sa returning aggregate student enrollment and graduation statistics as JSON over eight documented, unauthenticated GET invocations, and it operates its own SAML 2.0 identity provider at iam.kau.edu.sa/oamfed/idp/samlv20 on Oracle Access Manager Federation, self-hosted in KAU's own 192.162.72.0/24 address block with no managed-IdP vendor underneath it. Everything else that looks like a KAU API belongs to somebody else. The best machine-readable surface associated with the university — a complete OAI-PMH 2.0 data provider carrying its journals back to 2000 — is Elsevier's Digital Commons at kauj.researchcommons.org, administered
   from dc-support@elsevier.com. Its learning platform is a Blackboard Learn SaaS tenancy on lms.kau.edu.sa, and its scientific platform at libsp.kau.edu.sa is an Al Manhal tenancy. All three are recorded here as tenant relationships and none of their contracts is claimed as KAU's. KAU is a Crossref member in its own right under DOI prefix 10.4197 and is registered in ROR. It holds no DataCite account, publishes no SAML metadata, and belongs to neither the Maeen national identity federation nor eduGAIN although thirty-eight Saudi entities do. There is no developer portal, no API key or client registration of any kind, no official GitHub organisation, and no OpenAPI — the specification in this repository is derived by API Evangelist from KAU's published endpoints and a real response body, not published by KAU.
 examples:
 - key_count: 1
-  name: Kau Lms System Version Example
+  name: King Abdulaziz University Lms System Version Example
   slug: kau-lms-system-version-example
 - key_count: 2
-  name: Kau Lms Unauthenticated Error Example
+  name: King Abdulaziz University Lms Unauthenticated Error Example
   slug: kau-lms-unauthenticated-error-example
 finops:
 - has_sources: true
   method: generated
-  name: Kau Finops
+  name: King Abdulaziz University Finops
   primary_unit: ''
   service_category: Education
   slug: kau-finops
@@ -172,15 +249,15 @@ overview: 'King Abdulaziz University publishes 1 API contract indexed on the [AP
   The King Abdulaziz University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  King Abdulaziz University''s developer surface includes engineering blog, authentication, and 13 more developer resources.'
+  King Abdulaziz University''s developer surface includes engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Kau Plans Pricing
+- name: King Abdulaziz University Plans Pricing
   plan_count: 2
   slug: kau-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Kau Rate Limits
+  name: King Abdulaziz University Rate Limits
   slug: kau-rate-limits
 rules:
 - authorship: generated
@@ -196,23 +273,34 @@ rules:
     warn: 1
   slug: kau-rules
 score:
-  band: emerging
-  composite: 20.0
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 18.4
+      score: 23.1
+      weight: 0.15
+    base: 26.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 5.3
-    contract_governance: 17.4
-    contract_quality: 23.8
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 5.3
+    access_clarity: 21.3
+    contract_governance: 35.6
+    contract_quality: 26.3
+    developer_ergonomics: 23.3
+    discoverability: 58.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,22 +309,24 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 20.0
+  previous_composite: 26.3
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 2
       marker_coverage: 100.0
-      total: 1
+      total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -245,13 +335,13 @@ score:
 screenshot: https://apis.io/screenshots/kau/kau-2026-06-20T183925.png
 security:
 - kind: authentication
-  name: Kau Authentication
+  name: King Abdulaziz University Authentication
   slug: kau-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Kau Domain Security
+  name: King Abdulaziz University Domain Security
   slug: kau-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: kau
 tags:
 - University

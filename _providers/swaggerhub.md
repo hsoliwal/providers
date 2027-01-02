@@ -11,41 +11,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 22
+- acting_count: 37
   human_in_the_loop: 0
-  name: Swaggerhub Agentic Access
-  operation_count: 38
+  name: SwaggerHub Agentic Access
+  operation_count: 59
   slug: swaggerhub-agentic-access
-  summary_line: 38 operations · 22 acting
-api_count: 2
+  summary_line: 59 operations · 37 acting
+api_count: 3
 apis:
 - baseURL: https://api.swaggerhub.com
   baseurl_source: declared
@@ -69,6 +80,7 @@ apis:
   slug: swaggerhub-projects-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Search across APIs, domains, and templates
   name: SwaggerHub Search API
   slug: swaggerhub-search-api
@@ -94,10 +106,25 @@ apis:
   slug: swaggerhub-apis-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Templates API from SwaggerHub — 14 operation(s) for templates.
   name: SwaggerHub Templates API
   slug: swaggerhub-templates-api
-artifact_total: 43
+- baseURL: https://api.swaggerhub.com
+  baseurl_source: declared
+  description: The API References API from SwaggerHub, for api references.
+  name: SwaggerHub API References API
+  slug: swaggerhub-api-references-api
+- baseURL: https://api.swaggerhub.com
+  baseurl_source: declared
+  description: The Notifications API from SwaggerHub, for notifications.
+  name: SwaggerHub Notifications API
+  slug: swaggerhub-notifications-api
+artifact_total: 69
+asyncapis:
+- description: ''
+  name: Swaggerhub Webhooks
+  slug: swaggerhub-webhooks
 collections:
 - collection_type: postman
   name: SwaggerHub Registry APIs API
@@ -160,6 +187,86 @@ collections:
   name: SwaggerHub User Management API
   slug: open-swaggerhub-user-management
 common:
+- group: agent
+  href: https://artifacts.apis.io/swaggerhub/well-known/swaggerhub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/swaggerhub-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/rules/swaggerhub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/swaggerhub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/rules/swaggerhub-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/swaggerhub-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/json-ld/swaggerhub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/swaggerhub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/vocabulary/swaggerhub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/swaggerhub-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/swaggerhub/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/asyncapi/swaggerhub-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/swaggerhub-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/data-model/swaggerhub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/swaggerhub-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/swaggerhub/cli/swaggerhub-cli.yml
+  title: ''
+  type: CLI
+  url: cli/swaggerhub-cli.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/errors/swaggerhub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/swaggerhub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/swaggerhub/conformance/swaggerhub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/swaggerhub-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/swaggerhub/overlays/swaggerhub-search-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/swaggerhub-search-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/swaggerhub/hosts/swaggerhub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/swaggerhub-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/swaggerhub/vendors/swaggerhub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/swaggerhub-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/swaggerhub/packages/swaggerhub-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/swaggerhub-packages.yml
+- group: build
+  href: https://artifacts.apis.io/swaggerhub/packages/swaggerhub-packages.yml
+  title: ''
+  type: Packages
+  url: packages/swaggerhub-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/swaggerhub/plans/swaggerhub-plans-pricing.yml
   title: ''
@@ -177,7 +284,7 @@ common:
   url: finops/swaggerhub-finops.yml
 - group: other
   href: https://artifacts.apis.io/swaggerhub/capabilities/swaggerhub-capability-edges.yml
-  title: ''
+  title: SwaggerHub Business Capability Map
   type: CapabilityMap
   url: capabilities/swaggerhub-capability-edges.yml
 - group: build
@@ -207,14 +314,6 @@ common:
   title: ''
   type: Portal
   url: https://swagger.io/tools/swaggerhub/
-- group: start
-  title: ''
-  type: Signup
-  url: https://app.swaggerhub.com/signup
-- group: start
-  title: ''
-  type: Login
-  url: https://app.swaggerhub.com/login/
 - group: docs
   title: ''
   type: Documentation
@@ -239,14 +338,10 @@ common:
   title: ''
   type: Support
   url: https://support.smartbear.com/swaggerhub/
-- group: commercial
+- group: build
   title: ''
-  type: TermsOfService
-  url: https://app.swaggerhub.com/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://app.swaggerhub.com/eula
+  type: Integrations
+  url: https://swagger.io/tools/swaggerhub/integrations/
 - group: build
   title: ''
   type: CLI
@@ -267,19 +362,33 @@ common:
   title: ''
   type: License
   url: https://swagger.io/license/
+- group: commercial
+  href: https://artifacts.apis.io/swaggerhub/terms/swaggerhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swaggerhub-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/swaggerhub/data-license/swaggerhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swaggerhub-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://swagger.io/tools/swaggerhub/
 created: '2026-03-03'
 description: SwaggerHub is SmartBear's enterprise collaborative API design and documentation platform built around the OpenAPI specification. It provides tools for designing, building, documenting, and consuming RESTful APIs with support for OpenAPI 2.0, OpenAPI 3.0, OpenAPI 3.1, and AsyncAPI specifications. The platform offers automated validation, team collaboration, lifecycle management, integrations with CI/CD pipelines, and an organizational API registry.
 examples:
 - key_count: 3
-  name: Swaggerhub Create Api Example
+  name: SwaggerHub Create Api Example
   slug: swaggerhub-create-api-example
 - key_count: 3
-  name: Swaggerhub Search Apis Example
+  name: SwaggerHub Search Apis Example
   slug: swaggerhub-search-apis-example
 finops:
 - has_sources: true
   method: derived
-  name: Swaggerhub Finops
+  name: SwaggerHub Finops
   primary_unit: ''
   service_category: ''
   slug: swaggerhub-finops
@@ -289,8 +398,65 @@ json_schemas:
 - name: SwaggerHub API Entry
   property_count: 8
   slug: swaggerhub-api-entry
+- name: ApiSourceControlFileAssociation
+  property_count: 11
+  slug: swaggerhub-api-source-control-file-association
+- name: ApisJson
+  property_count: 3
+  slug: swaggerhub-apis-json
+- name: ClosableComment
+  property_count: 9
+  slug: swaggerhub-closable-comment
+- name: Comment
+  property_count: 6
+  slug: swaggerhub-comment
+- name: DirectoryTreeResponse
+  property_count: 5
+  slug: swaggerhub-directory-tree-response
+- name: ForkVersion
+  property_count: 5
+  slug: swaggerhub-fork-version
+- name: GitHubIntegration
+  property_count: 21
+  slug: swaggerhub-git-hub-integration
+- name: IntegrationConfig
+  property_count: 4
+  slug: swaggerhub-integration-config
+- name: Integration
+  property_count: 4
+  slug: swaggerhub-integration
+- name: MemberInvite
+  property_count: 2
+  slug: swaggerhub-member-invite
+- name: NewComment
+  property_count: 2
+  slug: swaggerhub-new-comment
+- name: NewProject
+  property_count: 2
+  slug: swaggerhub-new-project
+- name: NewTeam
+  property_count: 2
+  slug: swaggerhub-new-team
+- name: NewVersion
+  property_count: 2
+  slug: swaggerhub-new-version
+- name: OrgMember
+  property_count: 5
+  slug: swaggerhub-org-member
+- name: Project
+  property_count: 6
+  slug: swaggerhub-project
+- name: Team
+  property_count: 4
+  slug: swaggerhub-team
+- name: TemplateWrapper
+  property_count: 5
+  slug: swaggerhub-template-wrapper
+- name: VisibilitySettings
+  property_count: 1
+  slug: swaggerhub-visibility-settings
 json_structures:
-- name: Swaggerhub Api Entry Structure
+- name: SwaggerHub Api Entry Structure
   property_count: 0
   slug: swaggerhub-api-entry-structure
 jsonld:
@@ -303,21 +469,21 @@ modified: '2026-05-19'
 name: SwaggerHub
 nav: Providers
 network: true
-overview: 'SwaggerHub publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Integrations API, Organizations API, and 7 more. Tagged areas include API Design, API Management, API Registry, Developer Tools, and Documentation.
+overview: 'SwaggerHub publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Domains API, Integrations API, Organizations API, and 9 more. Tagged areas include API Design, API Management, API Registry, Developer Tools, and Documentation.
 
 
-  The SwaggerHub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The SwaggerHub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  SwaggerHub''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, pricing, engineering blog, and 18 more developer resources.'
+  SwaggerHub''s developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 34 more developer resources.'
 plans:
-- name: Swaggerhub Plans Pricing
+- name: SwaggerHub Plans Pricing
   plan_count: 0
   slug: swaggerhub-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 5
-  name: Swaggerhub Rate Limits
+  name: SwaggerHub Rate Limits
   slug: swaggerhub-rate-limits
 rules:
 - authorship: generated
@@ -345,38 +511,58 @@ rules:
   slug: swaggerhub-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.71
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 52.5
+    artifact_dirs: 41
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
-    access_clarity: 27.6
-    contract_governance: 13.6
-    contract_quality: 53.9
-    developer_ergonomics: 69.0
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 46.8
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 67.6
+    developer_ergonomics: 83.0
+    discoverability: 71.4
+    operational_transparency: 33.3
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 12
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -384,13 +570,23 @@ score:
 screenshot: https://apis.io/screenshots/swaggerhub/swaggerhub-2026-06-20T194753.png
 security:
 - kind: authentication
-  name: Swaggerhub Authentication
+  name: SwaggerHub Authentication
   slug: swaggerhub-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Swaggerhub Domain Security
+  name: SwaggerHub Domain Security
   slug: swaggerhub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: swaggerhub-create-and-execute-integration
+  slug: swaggerhub-create-and-execute-integration
+- name: swaggerhub-create-project-with-spec
+  slug: swaggerhub-create-project-with-spec
+- name: swaggerhub-publish-api
+  slug: swaggerhub-publish-api
+- name: swaggerhub-save-and-retrieve-template
+  slug: swaggerhub-save-and-retrieve-template
 slug: swaggerhub
 tags:
 - API Design

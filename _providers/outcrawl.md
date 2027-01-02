@@ -1,19 +1,16 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -23,26 +20,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: quarter
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,8 +64,13 @@ apis:
   description: The Scrape API from Outcrawl — 1 operation(s) for scrape.
   name: Outcrawl Scrape API
   slug: outcrawl-scrape-api
-artifact_total: 7
+artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/outcrawl/capabilities/outcrawl-capability-edges.yml
+  title: Outcrawl Business Capability Map
+  type: CapabilityMap
+  url: capabilities/outcrawl-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/outcrawl/agentic-access/outcrawl-agentic-access.yml
   title: ''
@@ -187,8 +199,41 @@ common:
   title: ''
   type: Security
   url: https://outcrawl.ai/legal/security
+- group: commercial
+  href: https://artifacts.apis.io/outcrawl/terms/outcrawl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outcrawl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outcrawl/privacy/outcrawl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outcrawl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outcrawl/eligibility/outcrawl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outcrawl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/outcrawl/ai-preferences/outcrawl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outcrawl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outcrawl/data-license/outcrawl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outcrawl-data-license.yml
 created: '2026-11-03'
 description: Outcrawl provides web infrastructure for AI agents, delivering clean data from any page, searchable results, real browsers in the cloud, and end‑to‑end task completion. Users receive 1,000 free credits each month with no credit card required, enabling developers to integrate web browsing capabilities into their AI workflows without handling authentication or scraping complexities.
+finops:
+- has_sources: true
+  method: derived
+  name: Outcrawl Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: outcrawl-finops
+  template: false
 image: https://outcrawl.ai/og/home.png?v=271e9bad28
 jsonld:
 - class_count: 1
@@ -206,12 +251,12 @@ overview: 'Outcrawl publishes 1 API contract indexed on the [APIs.io](https://ap
   The Outcrawl catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Outcrawl''s developer surface includes CLI, authentication, sandbox, pricing, API reference, getting-started guide, documentation, and 21 more developer resources.'
+  Outcrawl''s developer surface includes CLI, authentication, sandbox, pricing, API reference, getting-started guide, documentation, and 27 more developer resources.'
 plans:
 - name: Outcrawl Plans Pricing
   plan_count: 5
   slug: outcrawl-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -226,22 +271,47 @@ rules:
     warn: 1
   slug: outcrawl-rules
 score:
-  band: developing
-  composite: 44.2
+  band: strong
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.97
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 59.8
+    artifact_dirs: 33
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 54.8
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 7.9
+    contract_quality: 61.7
+    developer_ergonomics: 62.8
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -256,13 +326,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Outcrawl Authentication
@@ -271,7 +341,7 @@ security:
 - kind: domain-security
   name: Outcrawl Domain Security
   slug: outcrawl-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: outcrawl
 tags:
 - Company

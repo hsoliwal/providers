@@ -16,38 +16,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 57.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Andiai Com Agentic Access
+  name: Andi AI Agentic Access
   operation_count: 1
   slug: andiai-com-agentic-access
   summary_line: 1 operation
@@ -60,6 +69,11 @@ apis:
   slug: andiai-com-search-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/andiai-com/capabilities/andiai-com-capability-edges.yml
+  title: Andi AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/andiai-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/andiai-com/rate-limits/andiai-com-rate-limits.yml
   title: ''
@@ -220,6 +234,34 @@ common:
   title: ''
   type: Website
   url: https://andiai.com/
+- group: commercial
+  href: https://artifacts.apis.io/andiai-com/terms/andiai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/andiai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/andiai-com/privacy/andiai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/andiai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/andiai-com/eligibility/andiai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/andiai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/andiai-com/ai-preferences/andiai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/andiai-com-ai-preferences.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.andiai.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.andiai.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -239,6 +281,14 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Andi AI provides a next‑generation AI‑powered search engine that returns direct answers instead of links. Founded in 2021, it builds its own index called Trantora, scoring billions of pages for credibility and relevance. The service emphasizes privacy, ad‑free results, and real‑time web search for AI agents via a public API. It powers over a million users and offers documentation, SDKs, and a console for developers to integrate search into applications.
+finops:
+- has_sources: true
+  method: derived
+  name: Andi AI Finops
+  primary_unit: ''
+  service_category: ''
+  slug: andiai-com-finops
+  template: true
 image: https://andiai.com/images/og-default.png
 layout: provider
 modified: '2026-11-01'
@@ -251,15 +301,15 @@ overview: 'Andi AI publishes 1 API contract indexed on the [APIs.io](https://api
   The Andi AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Andi AI''s developer surface includes CLI, authentication, signup flow, pricing, getting-started guide, documentation, API reference, and 27 more developer resources.'
+  Andi AI''s developer surface includes CLI, authentication, signup flow, pricing, getting-started guide, documentation, API reference, and 34 more developer resources.'
 plans:
-- name: Andiai Com Plans Pricing
+- name: Andi AI Plans Pricing
   plan_count: 4
   slug: andiai-com-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Andiai Com Rate Limits
+  name: Andi AI Rate Limits
   slug: andiai-com-rate-limits
 rules:
 - authorship: generated
@@ -274,30 +324,42 @@ rules:
     info: 1
     warn: 1
   slug: andiai-com-rules
-scopes:
-- name: Andiai Com Scopes
-  scope_count: 0
-  slug: andiai-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    base: 58.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.54
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 46.9
-    discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 55.4
+    contract_quality: 52.7
+    developer_ergonomics: 62.1
+    discoverability: 83.9
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,25 +375,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+screenshot: https://apis.io/screenshots/andiai-com/andiai-com-2026-12-08T192232.png
 security:
 - kind: authentication
-  name: Andiai Com Authentication
+  name: Andi AI Authentication
   slug: andiai-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Andiai Com Domain Security
+  name: Andi AI Domain Security
   slug: andiai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Andiai Com Vulnerability Disclosure
+  name: Andi AI Vulnerability Disclosure
   slug: andiai-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

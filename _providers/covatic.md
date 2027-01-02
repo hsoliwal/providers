@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://prodaudiencebuilderapi.covatic.io
@@ -131,7 +141,7 @@ apis:
   description: The Chat GPT API from Covatic — 1 operation(s) for chat gpt.
   name: Covatic Chat GPT API
   slug: covatic-chat-gpt-api
-artifact_total: 28
+artifact_total: 29
 collections:
 - collection_type: open
   name: Audience builder
@@ -143,7 +153,7 @@ common:
   url: https://covatic.com/insights/feed/
 - group: other
   href: https://artifacts.apis.io/covatic/capabilities/covatic-capability-edges.yml
-  title: ''
+  title: Covatic Business Capability Map
   type: CapabilityMap
   url: capabilities/covatic-capability-edges.yml
 - group: auth
@@ -274,26 +284,49 @@ common:
   title: ''
   type: DataProcessingAgreement
   url: https://covatic.com/dpa/
+- group: commercial
+  href: https://artifacts.apis.io/covatic/terms/covatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/covatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/covatic/privacy/covatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/covatic-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/covatic/data-license/covatic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/covatic-data-license.yml
 created: '2026-07-17'
 description: Covatic is a UK-based, B Corp certified advertising technology company providing privacy-preserving audience intelligence and addressability for media owners, broadcasters, publishers, and advertisers. Its platform uses on-device (edge) processing to build audience segments and demographic cohorts without third-party cookies, shared user IDs, or personal data leaving the device. Products include Covatic Sense for individual-level connected TV (CTV) addressability and attribution, a next-generation audience DMP for enrichment, clean-room data sharing, retargeting and attribution, plus audio, podcast, and smart-speaker targeting. Covatic integrates via the Covatic Tag (no-code tag manager), the Covatic SDK (on-device processing), and a server-to-server Covatic API, with a Google Ad Manager publishing path and client data stored in EU, AU, or US regions to meet local requirements.
+finops:
+- has_sources: true
+  method: derived
+  name: Covatic Finops
+  primary_unit: ''
+  service_category: ''
+  slug: covatic-finops
+  template: true
 image: https://covatic.com/wp-content/uploads/2025/07/covatic_favicon-1-300x300.png
 layout: provider
 modified: '2026-10-06'
 name: Covatic
 nav: Providers
 network: true
-overview: 'Covatic publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audience Builder Agent API, Audience Builder API, Auth API, and 15 more. Tagged areas include Company, AdTech, Audience Intelligence, Data Management Platform, and Connected TV.
+overview: 'Covatic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Audience Builder Agent API, Audience Builder API, Auth API, and 15 more. Tagged areas include Company, AdTech, Audience Intelligence, Data Management Platform, and Connected TV.
 
 
   The Covatic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Covatic''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 25 more developer resources.'
+  Covatic''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 28 more developer resources.'
 plans:
 - name: Covatic Plans Pricing
   plan_count: 0
   slug: covatic-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Covatic Rate Limits
@@ -318,22 +351,39 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 39.9
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.63
+      facet: regulatory
+      mean: 15.1
+      score: 32.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 46.4
-    developer_ergonomics: 37.5
+    contract_quality: 52.8
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -342,7 +392,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.9
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     contracts:
@@ -354,12 +404,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: UK
+      standard: uk-gdpr
+    - jurisdiction: US
+      standard: ccpa-cpra
+    jurisdictions_satisfied: 3
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

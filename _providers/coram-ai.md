@@ -14,37 +14,47 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 15
-  human_in_the_loop: 1
+- acting_count: 23
+  human_in_the_loop: 8
   name: Coram Ai Agentic Access
-  operation_count: 26
+  operation_count: 44
   slug: coram-ai-agentic-access
-  summary_line: 26 operations · 15 acting · 1 human-in-the-loop
+  summary_line: 44 operations · 23 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.coram.ai/developer-api
@@ -124,6 +134,11 @@ collections:
   name: Coram alerts reunification API
   slug: open-coram-ai-reunification-api
 common:
+- group: other
+  href: https://artifacts.apis.io/coram-ai/capabilities/coram-ai-capability-edges.yml
+  title: Coram Ai Business Capability Map
+  type: CapabilityMap
+  url: capabilities/coram-ai-capability-edges.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -233,6 +248,31 @@ common:
   title: ''
   type: Website
   url: https://coram.ai
+- group: commercial
+  href: https://artifacts.apis.io/coram-ai/terms/coram-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coram-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coram-ai/privacy/coram-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coram-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coram-ai/eligibility/coram-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coram-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coram-ai/ai-preferences/coram-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coram-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coram-ai/data-license/coram-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coram-ai-data-license.yml
 created: '2026-07-17'
 description: Coram AI is an AI-native unified physical security platform that brings video surveillance, access control, emergency management, and visitor verification into a single cloud system that works with existing IP cameras. Its Developer API offers programmatic access to cameras, camera groups, NVRs, locations, access-control doors and events, and firearm-detection alerts, plus bulk school-reunification roster imports. Features include natural-language AI video search, firearm and fall detection, license plate and facial recognition, tailgating alerts, and remote door unlock. Coram is backed by 8VC and Battery Ventures.
 image: https://cdn.prod.website-files.com/630e00312de75c578a95ebfb/6a1ed1f27828fd211e840fd7_Open%20Graph.png
@@ -241,14 +281,14 @@ modified: '2026-07-18'
 name: Coram Ai
 nav: Providers
 network: true
-overview: 'Coram Ai publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Camera Groups API, Cameras API, and 7 more. Tagged areas include Company, Physical Security, Video Surveillance, Access Control, and Artificial Intelligence.
+overview: 'Coram Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alerts API, Camera Groups API, Cameras API, and 7 more. Tagged areas include Company, Physical Security, Video Surveillance, Access Control, and Artificial Intelligence.
 
 
   The Coram Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coram Ai''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 17 more developer resources.'
-random_paper: 9
+  Coram Ai''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -264,31 +304,48 @@ rules:
   slug: coram-ai-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.49
+      facet: regulatory
+      mean: 15.1
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 55.4
-    developer_ergonomics: 58.9
+    contract_quality: 63.1
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 43.1
+    operational_transparency: 33.3
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.6
-      total: 18
+      marker_coverage: 100.0
+      total: 10
     mcp: derived
     skills: derived
   regulatory:
@@ -296,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

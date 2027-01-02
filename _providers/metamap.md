@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Enterprise (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -15,37 +15,47 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 6
-  name: Metamap Agentic Access
+  name: MetaMap Agentic Access
   operation_count: 53
   slug: metamap-agentic-access
   summary_line: 53 operations · 51 acting · 6 human-in-the-loop
@@ -55,51 +65,152 @@ apis:
   baseurl_source: declared
   description: The Authentication API from MetaMap — 2 operation(s) for authentication.
   name: MetaMap Authentication API
+  phrasing_intents:
+  - id: authentication-token
+    intent: Get an access token for the upload wait time API
+    question: How do I get an access token for the Skip Verification Upload Wait Time API?
+  - id: authentication
+    intent: Get an access token with client credentials
+    question: How do I get an access token using my client ID and secret?
+  phrasing_ops: 2
   slug: metamap-authentication-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Background Checks API from MetaMap — 2 operation(s) for background checks.
   name: MetaMap Background Checks API
+  phrasing_intents:
+  - id: brazil-court-records
+    intent: Check a person for Brazilian court records
+    question: How do I check someone for court records in Brazil?
+  - id: mexico-court-records
+    intent: Check a person for Mexican court records
+    question: How do I check someone for court records in Mexico?
+  phrasing_ops: 2
   slug: metamap-background-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Credit Checks API from MetaMap — 1 operation(s) for credit checks.
   name: MetaMap Credit Checks API
+  phrasing_intents:
+  - id: brazil-credit-check
+    intent: Check a user's credit score in Brazil
+    question: How do I pull a Serasa credit score for a Brazilian user?
+  phrasing_ops: 1
   slug: metamap-credit-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Custom Watchlists API from MetaMap — 1 operation(s) for custom watchlists.
   name: MetaMap Custom Watchlists API
+  phrasing_intents:
+  - id: upload-custom-watchlist
+    intent: Upload a custom watchlist
+    question: How do I upload my own list of watchlist names to MetaMap?
+  phrasing_ops: 1
   slug: metamap-custom-watchlists-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Email Checks API from MetaMap — 2 operation(s) for email checks.
   name: MetaMap Email Checks API
+  phrasing_intents:
+  - id: email-ownership
+    intent: Send an OTP to verify email ownership
+    question: How do I confirm a user actually owns the email address they gave?
+  - id: email-risk
+    intent: Get a behavioral risk score for an email address
+    question: How risky is a given email address based on its behavior?
+  phrasing_ops: 2
   slug: metamap-email-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The GovChecks API from MetaMap — 34 operation(s) for govchecks.
   name: MetaMap GovChecks API
+  phrasing_intents:
+  - id: govcheck-ghana-verify-card-facematch
+    intent: Verify a Ghana Card with face match
+    question: Can I verify a Ghana national ID and match the face to the photo?
+  - id: govcheck-ghana-verify-card
+    intent: Verify a Ghana Card number
+    question: Can I check a Ghana national ID against the NIA database?
+  - id: govcheck-mexico-pep
+    intent: Check if a Mexican person is a PEP
+    question: Is a Mexican national a Politically Exposed Person?
+  - id: govcheck-mexico-rfc
+    intent: Validate a Mexican RFC or CURP
+    question: Can I validate a Mexican taxpayer's RFC or CURP?
+  - id: govcheck-paraguay-rcp
+    intent: Verify a Paraguayan civil ID
+    question: Can I verify a Paraguayan national ID against the RCP database?
+  - id: govchecks-brazil-cnpj-extended-validation
+    intent: Validate a Brazilian CNPJ
+    question: Can I validate a Brazilian company's CNPJ number?
+  - id: govchecks-brazil-cpf-light
+    intent: Verify a Brazilian CPF number
+    question: Can I verify a Brazilian CPF number?
+  - id: govchecks-brazil-cpf-validation
+    intent: Validate a Brazilian CPF with full identity
+    question: Can I verify a Brazilian CPF with full name and birth date?
+  phrasing_ops: 34
   slug: metamap-govchecks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Phone Checks API from MetaMap — 2 operation(s) for phone checks.
   name: MetaMap Phone Checks API
+  phrasing_intents:
+  - id: phone-ownership
+    intent: Send an SMS OTP to verify phone ownership
+    question: How do I confirm someone actually owns the phone number I have on file?
+  - id: phone-risk
+    intent: Assess behavioral risk from a phone number
+    question: Can I check whether a phone number is high-risk before verifying a user?
+  phrasing_ops: 2
   slug: metamap-phone-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Verifications API from MetaMap — 7 operation(s) for verifications.
   name: MetaMap Verifications API
+  phrasing_intents:
+  - id: delete-verification
+    intent: Delete a verification
+    question: How do I delete a verification that was started by mistake?
+  - id: download-verifications
+    intent: Download verification results as PDF
+    question: How do I get verification results as a PDF file?
+  - id: get-verification-media
+    intent: Download verification media
+    question: How do I download the documents, photos or videos a user uploaded for verification?
+  - id: send-inputs
+    intent: Send documents or selfies for verification
+    question: How do I upload a selfie or ID document for a user's verification?
+  - id: skip-verification-upload
+    intent: Skip waiting for a document photo upload
+    question: How do I skip the wait time when a user uploads the back of their ID?
+  - id: start-verification
+    intent: Start a new verification
+    question: How do I start a new user verification?
+  - id: update-verification-status
+    intent: Update a verification's status
+    question: How do I mark a verification as rejected or postponed?
+  phrasing_ops: 7
   slug: metamap-verifications-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Watchlist Checks API from MetaMap — 1 operation(s) for watchlist checks.
   name: MetaMap Watchlist Checks API
+  phrasing_intents:
+  - id: comply-advantage
+    intent: Check a person or company against watchlists
+    question: Is this person on any sanctions or PEP watchlists?
+  phrasing_ops: 1
   slug: metamap-watchlist-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Webhooks API from MetaMap — 1 operation(s) for webhooks.
   name: MetaMap Webhooks API
+  phrasing_intents:
+  - id: retrieve-webhook-resource-data-1
+    intent: Get webhook resource data
+    question: How do I fetch the webhook resource data for a verification?
+  phrasing_ops: 1
   slug: metamap-webhooks-api
 artifact_total: 87
 collections:
@@ -169,7 +280,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/metamap/capabilities/metamap-capability-edges.yml
-  title: ''
+  title: MetaMap Business Capability Map
   type: CapabilityMap
   url: capabilities/metamap-capability-edges.yml
 - group: company
@@ -200,59 +311,59 @@ common:
   type: Portal
   url: https://metamap.com
 - group: company
-  title: ''
+  title: About MetaMap
   type: AboutUs
   url: https://metamap.com/about-metamap
 - group: docs
-  title: ''
+  title: Why MetaMap
   type: Documentation
   url: https://metamap.com/why-metamap
 - group: docs
-  title: ''
+  title: Verification Tools Library
   type: Documentation
   url: https://metamap.com/verification-tools-library
 - group: docs
-  title: ''
+  title: Industries
   type: Documentation
   url: https://metamap.com/all-industries
 - group: docs
-  title: ''
+  title: KYC & AML Compliance
   type: Documentation
   url: https://metamap.com/kyc-solutions-aml-compliance/
 - group: docs
-  title: ''
+  title: Banking KYC
   type: Documentation
   url: https://metamap.com/banking-industry-kyc-solutions/
 - group: docs
-  title: ''
+  title: Fintech KYC
   type: Documentation
   url: https://metamap.com/fintech-kyc-solutions/
 - group: docs
-  title: ''
+  title: Lending & Payments KYC
   type: Documentation
   url: https://metamap.com/lending-payments-kyc-solutions/
 - group: docs
-  title: ''
+  title: Telco KYC
   type: Documentation
   url: https://metamap.com/telecommunication-kyc-solutions/
 - group: docs
-  title: ''
+  title: Transportation KYC
   type: Documentation
   url: https://metamap.com/transportation-kyc-solutions/
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://metamap.com/contact-metamap
 - group: docs
-  title: ''
+  title: Careers
   type: Documentation
   url: https://metamap.com/careers
 - group: company
-  title: ''
+  title: Press & Media
   type: Press
   url: https://metamap.com/press-and-media/
 - group: docs
-  title: ''
+  title: Resources
   type: Documentation
   url: https://metamap.com/resources-home
 - group: commercial
@@ -264,15 +375,15 @@ common:
   type: StatusPage
   url: https://status.metamap.com
 - group: start
-  title: ''
+  title: MetaMap Dashboard
   type: Signup
   url: https://dashboard.getmati.com/
 - group: docs
-  title: ''
+  title: Developer Integration Settings
   type: Documentation
   url: https://dashboard.getmati.com/dev
 - group: docs
-  title: ''
+  title: MetaMap Developer Hub
   type: Documentation
   url: https://docs.metamap.com/
 - group: start
@@ -280,7 +391,7 @@ common:
   type: GettingStarted
   url: https://docs.metamap.com/docs/getting-started
 - group: docs
-  title: ''
+  title: Dashboard Guide
   type: Documentation
   url: https://docs.metamap.com/docs/dashboard
 - group: docs
@@ -288,15 +399,15 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/single-sign-on
 - group: docs
-  title: ''
+  title: Workflows (metamaps)
   type: Documentation
   url: https://docs.metamap.com/docs/metamaps
 - group: docs
-  title: ''
+  title: Tools (merits)
   type: Documentation
   url: https://docs.metamap.com/docs/merits
 - group: docs
-  title: ''
+  title: MetaMap Button & SDK
   type: Documentation
   url: https://docs.metamap.com/docs/metamap-button
 - group: docs
@@ -312,19 +423,19 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/sdk-customization
 - group: docs
-  title: ''
+  title: Document Verification
   type: Documentation
   url: https://docs.metamap.com/docs/document-verification
 - group: docs
-  title: ''
+  title: Biometric Verification
   type: Documentation
   url: https://docs.metamap.com/docs/biometrics
 - group: docs
-  title: ''
+  title: Government Check
   type: Documentation
   url: https://docs.metamap.com/docs/govcheck
 - group: docs
-  title: ''
+  title: GovChecks by Country
   type: Documentation
   url: https://docs.metamap.com/docs/list-of-government-checks-by-country
 - group: docs
@@ -332,7 +443,7 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/location-intelligence
 - group: docs
-  title: ''
+  title: Customer Access Management
   type: Documentation
   url: https://docs.metamap.com/docs/uam
 - group: docs
@@ -348,7 +459,7 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/phone-check
 - group: docs
-  title: ''
+  title: Watchlist Check
   type: Documentation
   url: https://docs.metamap.com/docs/anti-money-laundering
 - group: docs
@@ -364,11 +475,11 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/credit-check
 - group: docs
-  title: ''
+  title: Tax Check
   type: Documentation
   url: https://docs.metamap.com/docs/tax-data
 - group: docs
-  title: ''
+  title: Court Records
   type: Documentation
   url: https://docs.metamap.com/docs/background-check
 - group: docs
@@ -376,15 +487,15 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/video-agreement-1
 - group: docs
-  title: ''
+  title: On-Demand Configuration
   type: Documentation
   url: https://docs.metamap.com/docs/on-demand-configuration-odc
 - group: design
-  title: ''
+  title: Webhooks Overview
   type: Webhooks
   url: https://docs.metamap.com/docs/webhooks
 - group: design
-  title: ''
+  title: Webhook Specifications
   type: Webhooks
   url: https://docs.metamap.com/docs/webhook-specifications
 - group: operate
@@ -392,103 +503,103 @@ common:
   type: FAQ
   url: https://docs.metamap.com/docs/webhook-faq
 - group: design
-  title: ''
+  title: Webhook & Step Errors
   type: ErrorCodes
   url: https://docs.metamap.com/docs/errors
 - group: build
-  title: ''
+  title: SDK Overview
   type: SDKs
   url: https://docs.metamap.com/docs/sdk
 - group: start
-  title: ''
+  title: Web Quick Start
   type: GettingStarted
   url: https://docs.metamap.com/docs/quick-start-6
 - group: build
-  title: ''
+  title: Android SDK Guide
   type: SDKs
   url: https://docs.metamap.com/docs/android
 - group: build
-  title: ''
+  title: iOS SDK Guide
   type: SDKs
   url: https://docs.metamap.com/docs/ios
 - group: build
-  title: ''
+  title: Flutter Plugin Quick Start
   type: SDKs
   url: https://docs.metamap.com/docs/quick-start-1
 - group: build
-  title: ''
+  title: React Native Plugin Quick Start
   type: SDKs
   url: https://docs.metamap.com/docs/quick-start-3
 - group: operate
-  title: ''
+  title: Android SDK Changelog
   type: ChangeLog
   url: https://docs.metamap.com/docs/android-changelog
 - group: operate
-  title: ''
+  title: iOS SDK Changelog
   type: ChangeLog
   url: https://docs.metamap.com/docs/ios-changelog
 - group: build
-  title: ''
+  title: GetMetaMap GitHub Organization
   type: GitHubOrganization
   url: https://github.com/GetMetaMap
 - group: build
-  title: ''
+  title: MetaMap Android SDK
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-android-sdk
 - group: build
-  title: ''
+  title: MetaMap iOS SDK
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-ios-sdk
 - group: build
-  title: ''
+  title: MetaMap Flutter Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-flutter-plugin
 - group: build
-  title: ''
+  title: MetaMap React Native Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-reactnative-plugin
 - group: build
-  title: ''
+  title: MetaMap Cordova / Ionic Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-cordova-plugin
 - group: build
-  title: ''
+  title: MetaMap Capacitor Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-capacitor-plugin
 - group: build
-  title: ''
+  title: MetaMap Mobile Examples
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-mobile-examples
 - group: build
-  title: ''
+  title: MetaMap Android Kotlin Demo
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-android-demo-kotlin
 - group: build
-  title: ''
+  title: MetaMap Web Apps Demo
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-demo-web-apps
 - group: build
-  title: ''
+  title: iOS App with Web SDK Integration
   type: CodeExamples
   url: https://github.com/GetMetaMap/iOS_app_with_web_sdk_integration
 - group: build
-  title: ''
+  title: Android App with Web SDK Integration
   type: CodeExamples
   url: https://github.com/GetMetaMap/android_app_with_web_sdk_integration
 - group: build
-  title: ''
+  title: Mati Python Client (legacy)
   type: SDKs
   url: https://github.com/GetMetaMap/mati-python
 - group: build
-  title: ''
+  title: Mati Ruby Client (legacy)
   type: SDKs
   url: https://github.com/GetMetaMap/mati_ruby
 - group: build
-  title: ''
+  title: Mati Node.js Helper (archived)
   type: SDKs
   url: https://github.com/GetMetaMap/mati-node
 - group: commercial
-  title: ''
+  title: Sales-Led Pricing
   type: Pricing
   url: https://metamap.com/contact-metamap
 - group: start
@@ -566,16 +677,16 @@ created: '2026-05-25'
 description: MetaMap (formerly Mati) is an identity verification platform founded in 2017 in San Francisco and headquartered there, serving 600+ companies across 50+ countries with a focus on Latin America, Africa, and other emerging markets. The platform combines document verification, biometric liveness, facematch, watchlist screening, behavioral risk signals, and 40+ government-database "GovChecks" to power KYC, AML compliance, customer onboarding, authentication, and financial risk management workflows for banks, fintechs, lenders, telcos, and transportation providers. Developers integrate via a REST API on api.prod.metamap.com, configurable workflows ("metamaps"), webhooks, and native SDKs for Web, iOS, Android, Flutter, React Native, Cordova, and Capacitor. MetaMap joined Incode in 2024 to expand identity-verification coverage globally.
 examples:
 - key_count: 2
-  name: Metamap Authentication Example
+  name: MetaMap Authentication Example
   slug: metamap-authentication-example
 - key_count: 2
-  name: Metamap Comply Advantage Example
+  name: MetaMap Comply Advantage Example
   slug: metamap-comply-advantage-example
 - key_count: 2
-  name: Metamap Govcheck Mexico Curp Example
+  name: MetaMap Govcheck Mexico Curp Example
   slug: metamap-govcheck-mexico-curp-example
 - key_count: 2
-  name: Metamap Start Verification Example
+  name: MetaMap Start Verification Example
   slug: metamap-start-verification-example
 features:
 - Customer onboarding with configurable verification workflows ("Metamaps")
@@ -620,7 +731,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Metamap Finops
+  name: MetaMap Finops
   primary_unit: verification
   service_category: Identity Verification and Compliance
   slug: metamap-finops
@@ -637,7 +748,7 @@ json_schemas:
   property_count: 7
   slug: metamap-webhook
 json_structures:
-- name: Metamap Verification Structure
+- name: MetaMap Verification Structure
   property_count: 10
   slug: metamap-verification-structure
 jsonld:
@@ -650,7 +761,7 @@ modified: '2026-05-25'
 name: MetaMap
 nav: Providers
 network: true
-overview: 'MetaMap publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Background Checks API, Credit Checks API, and 7 more. Tagged areas include Identity Verification, KYC, AML, Compliance, and Biometrics.
+overview: 'MetaMap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Background Checks API, Credit Checks API, and 7 more. Tagged areas include Identity Verification, KYC, AML, Compliance, and Biometrics.
 
 
   The MetaMap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -658,13 +769,13 @@ overview: 'MetaMap publishes 10 API contracts indexed on the [APIs.io](https://a
 
   MetaMap''s developer surface includes authentication, developer portal, documentation, signup flow, getting-started guide, FAQ, changelog, and 90 more developer resources.'
 plans:
-- name: Metamap Plans Pricing
+- name: MetaMap Plans Pricing
   plan_count: 2
   slug: metamap-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Metamap Rate Limits
+  name: MetaMap Rate Limits
   slug: metamap-rate-limits
 rules:
 - authorship: generated
@@ -692,29 +803,46 @@ rules:
   slug: metamap-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 13.3
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 59.8
-    developer_ergonomics: 67.9
+    contract_quality: 61.6
+    developer_ergonomics: 66.3
     discoverability: 67.9
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
     - latin-america
-  previous_composite: 51.8
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -724,12 +852,12 @@ score:
       total: 10
   regulatory:
     applies: true
-    matched_via: residual_tags
-    regime: AI & Biometrics
-    regime_id: ai_biometrics
-    score: 19.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 15.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -737,11 +865,11 @@ score:
 screenshot: https://apis.io/screenshots/metamap/metamap-2026-06-20T185250.png
 security:
 - kind: authentication
-  name: Metamap Authentication
+  name: MetaMap Authentication
   slug: metamap-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Metamap Domain Security
+  name: MetaMap Domain Security
   slug: metamap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: metamap
@@ -754,7 +882,7 @@ tags:
 - Document Verification
 - Face Matching
 - Liveness
-- GovCheck
+- Gov Check
 - Watchlist
 - Background Checks
 - Credit Check

@@ -16,37 +16,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 70
+- acting_count: 50
   human_in_the_loop: 0
   name: Morningstar Agentic Access
   operation_count: 724
   slug: morningstar-agentic-access
-  summary_line: 724 operations · 70 acting
+  summary_line: 724 operations · 50 acting
 api_count: 41
 apis:
 - description: On-demand access to Morningstar's financial market data over HTTP in XML and JSON - real-time, delayed, and end-of-day pricing, price and quote, time and sales, price history, OHLCV, corporate actions
@@ -128,6 +138,7 @@ apis:
   slug: morningstar-snapshot-api
 - baseURL: https://agents.morningstar.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Morningstar's AI integration surface - the Morningstar Agent API at agents.morningstar.com plus an MCP server exposing datapoint lookup and editorial research tools to AI agents, with a published agen
   name: Morningstar Agent API
   slug: morningstar-agent-api
@@ -497,7 +508,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/morningstar/capabilities/morningstar-capability-edges.yml
-  title: ''
+  title: Morningstar Business Capability Map
   type: CapabilityMap
   url: capabilities/morningstar-capability-edges.yml
 - group: company
@@ -587,27 +598,27 @@ common:
   url: llms/morningstar-llms.txt
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-agent-overlay.yaml
-  title: ''
+  title: Morningstar Agent overlay
   type: Overlay
   url: overlays/morningstar-agent-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-securities-overlay.yaml
-  title: ''
+  title: Securities overlay
   type: Overlay
   url: overlays/morningstar-securities-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-screener-overlay.yaml
-  title: ''
+  title: Screener overlay
   type: Overlay
   url: overlays/morningstar-screener-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-x-ray-overlay.yaml
-  title: ''
+  title: Portfolio X-Ray overlay
   type: Overlay
   url: overlays/morningstar-x-ray-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-token-overlay.yaml
-  title: ''
+  title: Token API overlay
   type: Overlay
   url: overlays/morningstar-token-overlay.yaml
 - group: design
@@ -680,6 +691,25 @@ common:
   title: ''
   type: Blog
   url: https://newsroom.morningstar.com/
+- group: commercial
+  href: https://artifacts.apis.io/morningstar/terms/morningstar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/morningstar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/morningstar/eligibility/morningstar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/morningstar-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/morningstar/data-license/morningstar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/morningstar-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/morningstar/morningstar-plugins
 created: '2026-07-21'
 description: Morningstar, Inc. (Nasdaq MORN) is a Chicago-based investment research and financial market data company selling fund and equity data, analyst research, ratings, indexes, and portfolio analytics to advisors, asset managers, and fintechs. Its developer portal at developer.morningstar.com documents two large API families - Direct Web Services and Dynamic Services APIs - delivered as regional REST bases (us/emea/apac-api.morningstar.com) secured with OAuth 2.0 tokens, plus a Market Data Web Services API for real-time, delayed, and end-of-day pricing, a WebSocket Streaming API for Level 1/Level 2 market data, ByAllAccounts account aggregation, and an emerging MCP/agent surface. Documentation and OpenAPI 3.x specs are fully public, but credentials are sales-gated through Morningstar onboarding - there is no self-serve signup. Morningstar remains an independent public company and owns PitchBook, DBRS (credit ratings), and ByAllAccounts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/morningstar.png
@@ -692,13 +722,13 @@ modified: '2026-10-06'
 name: Morningstar
 nav: Providers
 network: true
-overview: 'Morningstar publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Time Series API, Screener APIs, and 17 more. Tagged areas include Finance, Market Data, Investing, Stocks, and Fund.
+overview: 'Morningstar publishes 41 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Authentication API, Time Series API, Screener APIs, and 17 more. Tagged areas include Finance, Market Data, Investing, Stocks, and Fund.
 
 
   The Morningstar catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Morningstar''s developer surface includes engineering blog, authentication, developer portal, documentation, support, sandbox, API reference, and 33 more developer resources.'
+  Morningstar''s developer surface includes engineering blog, authentication, developer portal, documentation, support, sandbox, API reference, and 37 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -720,22 +750,39 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.9
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.4
+      facet: regulatory
+      mean: 20.6
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 51.1
-    developer_ergonomics: 73.8
+    contract_quality: 57.0
+    developer_ergonomics: 72.1
     discoverability: 65.0
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -743,7 +790,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.2
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -759,9 +806,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

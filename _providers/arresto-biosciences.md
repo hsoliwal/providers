@@ -15,7 +15,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Gilead Sciences
   type: ParentCompany
   url: https://apis.io/providers/gilead-sciences/
 - group: agent
@@ -32,7 +32,7 @@ name: Arresto Biosciences
 nav: Providers
 network: true
 overview: Arresto Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Biotechnology, Biopharmaceutical, and Life Sciences.
-random_paper: 4
+random_paper: 12
 slug: arresto-biosciences
 tags:
 - Company

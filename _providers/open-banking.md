@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Unified API to access bank account data across European banks under PSD2. Docs at the developer portal provide usage details but no machine‑readable contract was found.
@@ -48,6 +58,11 @@ apis:
   slug: open-banking-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/open-banking/capabilities/open-banking-capability-edges.yml
+  title: Tatic Business Capability Map
+  type: CapabilityMap
+  url: capabilities/open-banking-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/open-banking/plans/open-banking-plans-pricing.yml
   title: ''
@@ -139,6 +154,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://open-banking.io/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/open-banking/terms/open-banking-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-banking-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-banking/privacy/open-banking-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-banking-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/open-banking/eligibility/open-banking-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-banking-eligibility.yml
 coverage:
   checked: '2026-10-18'
   detail: The developer portal provides documentation but no OpenAPI or other machine‑readable contract was discovered.
@@ -152,18 +182,18 @@ description: Tatic ApS operates the open-banking.io platform, providing a unifie
 image: https://open-banking.io/og-image.png
 layout: provider
 modified: '2026-10-18'
-name: Tatic
+name: Open Banking .io
 nav: Providers
 network: true
-overview: 'Tatic is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Open Banking .io is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Tatic API, and 1 more. Tagged areas include Company.
 
 
-  The Tatic catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Open Banking .io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tatic''s developer surface includes CLI, engineering blog, documentation, getting-started guide, pricing, and 15 more developer resources.'
+  Open Banking .io''s developer surface includes CLI, engineering blog, documentation, getting-started guide, pricing, and 19 more developer resources.'
 plans:
-- name: Open Banking Plans Pricing
+- name: Open Banking .io Plans Pricing
   plan_count: 2
   slug: open-banking-plans-pricing
 random_paper: 9
@@ -172,7 +202,7 @@ rules:
   effective_rule_count: 51
   extends:
   - spectral:oas
-  name: Tatic API Rules
+  name: Open Banking .io API Rules
   rule_count: 10
   severity_counts:
     error: 8
@@ -182,22 +212,33 @@ rules:
   slug: open-banking-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 15.1
+      score: 32.0
+      weight: 0.15
+    base: 31.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 40.8
     catalog_earned_first_party: 8.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 10.5
-    developer_ergonomics: 23.8
-    discoverability: 48.2
-    operational_transparency: 5.3
+    contract_quality: 12.0
+    developer_ergonomics: 41.9
+    discoverability: 58.9
+    operational_transparency: 9.5
   previous_composite: 34.0
   provenance:
     conformance: first-party
@@ -216,22 +257,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/open-banking/open-banking-2026-11-03T140620.png
 security:
 - kind: domain-security
-  name: Open Banking Domain Security
+  name: Open Banking .io Domain Security
   slug: open-banking-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Open Banking Vulnerability Disclosure
+  name: Open Banking .io Vulnerability Disclosure
   slug: open-banking-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: open-banking

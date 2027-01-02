@@ -15,34 +15,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Alion Io Agentic Access
+  name: Alion Agentic Access
   operation_count: 64
   slug: alion-io-agentic-access
   summary_line: 64 operations · 18 acting
@@ -50,11 +60,17 @@ api_count: 1
 apis:
 - baseURL: https://alion.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Mcp API from Alion — 32 operation(s) for mcp.
   name: Alion MCP API
   slug: alion-io-mcp-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/alion-io/capabilities/alion-io-capability-edges.yml
+  title: Alion Business Capability Map
+  type: CapabilityMap
+  url: capabilities/alion-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/alion-io/skills/_index.yml
   title: ''
@@ -178,8 +194,8 @@ overview: 'Alion publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Alion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alion''s developer surface includes authentication, documentation, API reference, getting-started guide, and 18 more developer resources.'
-random_paper: 0
+  Alion''s developer surface includes authentication, documentation, API reference, getting-started guide, and 19 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -195,23 +211,46 @@ rules:
   slug: alion-io-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.17
+      facet: regulatory
+      mean: 15.1
+      score: 22.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.04
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 51.4
-    developer_ergonomics: 32.6
-    discoverability: 65.0
-    operational_transparency: 5.3
-  previous_composite: 33.1
+    contract_quality: 58.0
+    developer_ergonomics: 45.8
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -227,25 +266,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/alion-io/alion-io-2026-12-08T191942.png
 security:
 - kind: authentication
-  name: Alion Io Authentication
+  name: Alion Authentication
   slug: alion-io-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Alion Io Domain Security
+  name: Alion Domain Security
   slug: alion-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Alion Io Vulnerability Disclosure
+  name: Alion Vulnerability Disclosure
   slug: alion-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: alion-io

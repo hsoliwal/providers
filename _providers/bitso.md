@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -67,6 +77,7 @@ apis:
   slug: bitso-private-api
 - baseURL: https://api.bitso.com/v3
   baseurl_source: declared
+  conformant_ops: 2
   description: Public market data endpoints. No authentication required.
   name: Bitso Public API
   slug: bitso-public-api
@@ -86,6 +97,11 @@ collections:
   name: Bitso Trading API
   slug: open-bitso
 common:
+- group: other
+  href: https://artifacts.apis.io/bitso/capabilities/bitso-capability-edges.yml
+  title: Bitso Business Capability Map
+  type: CapabilityMap
+  url: capabilities/bitso-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/bitso/plans/bitso-plans-pricing.yml
   title: ''
@@ -153,6 +169,15 @@ common:
   title: ''
   type: Blog
   url: https://blog.bitso.com/
+- group: other
+  href: https://artifacts.apis.io/bitso/compliance/bitso-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitso-compliance.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://bitso.com/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Bitso is one of Latin America's largest cryptocurrency exchanges and stablecoin-rail providers, serving Mexico, Argentina, Brazil, Colombia, and other LATAM markets. Bitso exposes a public REST trading API and a WebSocket feed at bitso.com/api/v3 for market data, order management, conversions, OTC / RFQ, and account operations; a Payouts & Pay-Ins API for cross-border crypto and fiat disbursements; and the Juno API for Mexican peso (MXN) rails and stablecoin programmable money. API and OpenAPI references are catalogued at docs.bitso.com.
 finops:
@@ -169,18 +194,18 @@ modified: '2026-05-23'
 name: Bitso
 nav: Providers
 network: true
-overview: 'Bitso publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Private API, Public API, and 2 more. Tagged areas include Cryptocurrency, Exchange, Trading, Stablecoins, and Payouts.
+overview: 'Bitso publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including WebSocket API, Private API, Public API, and 2 more. Tagged areas include Cryptocurrency, Exchange, Trading, Stablecoins, and Payouts.
 
 
   The Bitso catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bitso''s developer surface includes authentication, documentation, GitHub presence, status page, engineering blog, and 10 more developer resources.'
+  Bitso''s developer surface includes authentication, documentation, GitHub presence, status page, engineering blog, and 13 more developer resources.'
 plans:
 - name: Bitso Plans Pricing
   plan_count: 1
   slug: bitso-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Bitso Rate Limits
@@ -200,22 +225,39 @@ rules:
   slug: bitso-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 20.6
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.27
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 11.4
-    contract_quality: 49.4
-    developer_ergonomics: 23.8
+    contract_quality: 51.2
+    developer_ergonomics: 29.5
     discoverability: 60.7
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -223,7 +265,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 28.0
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -236,9 +278,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

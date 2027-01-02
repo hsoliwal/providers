@@ -18,29 +18,44 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/datamind/security/datamind-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/datamind-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/datamind/plans/datamind-plans-pricing.yml
   title: ''
@@ -88,24 +103,49 @@ common:
   url: https://datamind.ge/blog
 - group: operate
   href: https://artifacts.apis.io/datamind/changelog/datamind-changelog.yml
-  title: ''
+  title: Unistream release notes
   type: ChangeLog
   url: changelog/datamind-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/datamind/mcp/datamind-mcp.yml
-  title: ''
+  title: Unistream MCP server (Claude Desktop connector)
   type: MCPServer
   url: mcp/datamind-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/datamind/llms/datamind-llms.txt
-  title: ''
+  title: Unistream docs llms.txt
   type: LLMsTxt
   url: llms/datamind-llms.txt
 - group: auth
   href: https://artifacts.apis.io/datamind/security/datamind-domain-security.yml
-  title: ''
+  title: Domain security probe
   type: DomainSecurity
   url: security/datamind-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/datamind/terms/datamind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datamind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datamind/privacy/datamind-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datamind-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datamind/eligibility/datamind-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datamind-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/datamind/ai-preferences/datamind-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datamind-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datamind/data-license/datamind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datamind-data-license.yml
 created: '2026-07-17'
 description: DataMind is the company behind Unistream, an enterprise-grade data platform that simplifies complex data processing while adding agentic AI capabilities. Unistream unifies fragmented data across systems with 600+ pre-built connectors, automated data-lake and data-warehouse creation with schema detection, AI-powered ETL and transformation, and an integrated BI system with interactive dashboards, a browser-based SQL editor, and AI-driven query generation. Its agentic "AI Data Minds" run complex analysis and assisted data cleansing, and a built-in MCP server exposes read-only querying, schema exploration, and Mind interactions to agents such as Claude Desktop. Built on ClickHouse with high compression, it offers RBAC, multi-level encryption, a Zero Data Retention policy, GDPR compliance, a 99.9% SLA, and on-premise deployment. DataMind is backed by 500 Global and based in Georgia.
 image: https://unistream.cloud/lovable-uploads/d61db35a-0411-48a6-9768-2d4a28f0e56c.png
@@ -121,31 +161,42 @@ network: true
 overview: 'DataMind is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Analytics, ETL, and Business Intelligence.
 
 
-  DataMind''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, changelog, and 8 more developer resources.'
+  DataMind''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, changelog, and 14 more developer resources.'
 plans:
-- name: Datamind Plans Pricing
+- name: DataMind Plans Pricing
   plan_count: 4
   slug: datamind-plans-pricing
-random_paper: 18
+random_paper: 34
 score:
-  band: thin
-  composite: 29.6
+  band: emerging
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 23.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.85
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.5
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 4.7
     discoverability: 55.0
-    operational_transparency: 15.8
-  previous_composite: 21.7
+    operational_transparency: 14.3
+  previous_composite: 22.4
   provenance:
     mcp: first-party
   regulatory:
@@ -153,10 +204,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -164,9 +215,9 @@ score:
 screenshot: https://apis.io/screenshots/datamind/datamind-2026-07-25T211344.png
 security:
 - kind: domain-security
-  name: Datamind Domain Security
+  name: DataMind Domain Security
   slug: datamind-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: datamind
 tags:
 - Company

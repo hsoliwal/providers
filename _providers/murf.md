@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: low
-  label: Freemium (free trial)
+  label: Paid (free trial)
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -111,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/murf/capabilities/murf-capability-edges.yml
-  title: ''
+  title: Murf Business Capability Map
   type: CapabilityMap
   url: capabilities/murf-capability-edges.yml
 - group: agent
@@ -161,6 +171,10 @@ common:
   title: ''
   type: FinOps
   url: finops/murf-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://murf.ai/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -169,6 +183,11 @@ common:
   title: ''
   type: Blog
   url: https://murf.ai/blog
+- group: other
+  href: https://artifacts.apis.io/murf/compliance/murf-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/murf-compliance.yml
 created: '2026-05-08'
 description: Murf is an AI voice generation platform offering studio-quality voiceovers in 20+ languages with 130+ voices. Public APIs include Falcon TTS (ultra-fast streaming), Text-to-Speech Gen 2 (studio quality), Dubbing, Voice Changer, Translation, and Voice Isolator. The Murf API is REST-based at https://api.murf.ai with regional alternatives (us-east, us-west, in, global). OpenAPI 3.1 published.
 finops:
@@ -185,18 +204,18 @@ modified: '2026-05-19'
 name: Murf
 nav: Providers
 network: true
-overview: 'Murf publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Auth API, subpackage_dubbing.subpackage_dubbing/jobs API, Subpackage Dubbing.subpackage Dubbing/languages API, and 4 more. Tagged areas include Artificial Intelligence, Voice, Text-to-Speech, Voiceover, and Dubbing.
+overview: 'Murf publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Subpackage Auth API, subpackage_dubbing.subpackage_dubbing/jobs API, Subpackage Dubbing.subpackage Dubbing/languages API, and 4 more. Tagged areas include Artificial Intelligence, Voice, Text-to-Speech, Voiceover, and Dubbing.
 
 
   The Murf catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Murf''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
+  Murf''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
 plans:
 - name: Murf Plans Pricing
   plan_count: 3
   slug: murf-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Murf Rate Limits
@@ -217,22 +236,39 @@ rules:
 score:
   band: thin
   composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.72
+      facet: regulatory
+      mean: 17.9
+      score: 6.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 43.6
-    developer_ergonomics: 11.9
+    contract_quality: 49.5
+    developer_ergonomics: 11.6
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 30.0
+    operational_transparency: 11.9
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +281,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

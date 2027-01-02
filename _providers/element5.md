@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -97,7 +107,7 @@ common:
   url: https://www.e5.ai/news
 - group: other
   href: https://artifacts.apis.io/element5/capabilities/element5-capability-edges.yml
-  title: ''
+  title: Element5 Business Capability Map
   type: CapabilityMap
   url: capabilities/element5-capability-edges.yml
 - group: agent
@@ -172,12 +182,12 @@ common:
   url: data-model/element5-data-model.yml
 - group: design
   href: https://artifacts.apis.io/element5/arazzo/element5-verify-eligibility.yml
-  title: ''
+  title: Verify eligibility and await result
   type: Arazzo
   url: arazzo/element5-verify-eligibility.yml
 - group: design
   href: https://artifacts.apis.io/element5/arazzo/element5-submit-authorization.yml
-  title: ''
+  title: Upload document and submit authorization
   type: Arazzo
   url: arazzo/element5-submit-authorization.yml
 - group: company
@@ -212,6 +222,11 @@ common:
   title: ''
   type: Compliance
   url: https://www.e5.ai/security
+- group: other
+  href: https://artifacts.apis.io/element5/privacy/element5-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/element5-privacy-policy.yml
 created: '2026-07-17'
 description: Element5 is a post-acute healthcare workflow automation platform that uses coordinated AI agents (Neos) to automate revenue cycle management (RCM) and back-office operations for home health, hospice, and palliative care providers. Its platform automates eligibility and benefit verification, prior authorization submission, claims processing, denials management, remittance and collections, and audit/compliance workflows, escalating only exceptions to human agents. Element5 exposes a public workflow API (Element5 API v2.2.0) protected by API keys that lets clients submit authorization and eligibility requests, process X12 270/271 eligibility transactions, upload and fetch file objects, and monitor long-running tasks via polling or webhook callbacks. The company is backed by Insight Partners and serves the post-acute care sector.
 image: https://cdn.prod.website-files.com/658c60c4ff902effa2174f77/668c43e2bfb9956a2995b419_e5-logo-gradient.png
@@ -220,14 +235,14 @@ modified: '2026-10-06'
 name: Element5
 nav: Providers
 network: true
-overview: 'Element5 publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Eligibility API, Object Store API, and 1 more. Tagged areas include Company, Healthcare, Revenue Cycle Management, Post-Acute Care, and Workflow Automation.
+overview: 'Element5 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authorization API, Eligibility API, Object Store API, and 1 more. Tagged areas include Company, Healthcare, Revenue Cycle Management, Post-Acute Care, and Workflow Automation.
 
 
   The Element5 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Element5''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, support, and 20 more developer resources.'
-random_paper: 7
+  Element5''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, support, and 21 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -243,23 +258,40 @@ rules:
   slug: element5-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 12.1
+      score: 16.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.87
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 65.6
-    developer_ergonomics: 54.2
+    contract_quality: 69.2
+    developer_ergonomics: 52.9
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 43.6
+    operational_transparency: 7.1
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -279,9 +311,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

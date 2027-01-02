@@ -21,30 +21,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Yr No Agentic Access
+  name: Yr Agentic Access
   operation_count: 38
   slug: yr-no-agentic-access
   summary_line: 38 operations
@@ -56,18 +66,20 @@ apis:
 - description: Forecasts of air quality for locations in Norway, including concentrations of PM2.5, PM10, NO2, and ozone, with daily and hourly granularity.
   name: Air Quality Forecast API
   slug: air-quality-forecast-api
-- baseURL: https://api.met.no/weatherapi/locationforecast/2.0/
-  baseurl_source: declared
+- baseURL: https://api.met.no/weatherapi/metalerts/2.0
+  baseurl_source: contract
   description: Weather alert endpoints
   name: Yr Alerts API
   slug: yr-no-alerts-api
 - baseURL: https://api.met.no/weatherapi/locationforecast/2.0/
   baseurl_source: declared
+  conformant_ops: 0
   description: Forecast data endpoints
   name: Yr Data API
   slug: yr-no-data-api
 - baseURL: https://api.met.no/weatherapi/locationforecast/2.0/
   baseurl_source: declared
+  conformant_ops: 0
   description: Service metadata endpoints
   name: Yr Metadata API
   slug: yr-no-metadata-api
@@ -165,25 +177,40 @@ common:
   title: ''
   type: FinOps
   url: finops/yr-no-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/yr-no/terms/yr-no-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yr-no-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yr-no/privacy/yr-no-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yr-no-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/yr-no/data-license/yr-no-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yr-no-data-license.yml
 created: '2026-06-13'
 description: Yr is a weather service from the Norwegian Meteorological Institute (MET Norway) and the Norwegian Broadcasting Corporation (NRK), providing free, high-quality weather forecasts for locations worldwide via a simple REST interface. The MET Weather API offers a comprehensive suite of products including location-based forecasts, weather alerts, nowcasts, ocean forecasts, aviation weather, sunrise and sun event calculations, radar imagery, and historical meteorological observation data. All data is open under CC BY 4.0 and requires only a User-Agent identification header — no API key or account is needed.
 examples:
 - key_count: 3
-  name: Yr No Compact Forecast Example
+  name: Yr Compact Forecast Example
   slug: yr-no-compact-forecast-example
 - key_count: 2
-  name: Yr No Metalert Example
+  name: Yr Metalert Example
   slug: yr-no-metalert-example
 - key_count: 3
-  name: Yr No Oceanforecast Example
+  name: Yr Oceanforecast Example
   slug: yr-no-oceanforecast-example
 - key_count: 2
-  name: Yr No Sunrise Example
+  name: Yr Sunrise Example
   slug: yr-no-sunrise-example
 finops:
 - has_sources: false
   method: generated
-  name: Yr No Finops
+  name: Yr Finops
   primary_unit: ''
   service_category: ''
   slug: yr-no-finops
@@ -212,15 +239,15 @@ overview: 'Yr publishes 5 API contracts indexed on the [APIs.io](https://apis.io
   The Yr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Yr''s developer surface includes documentation, engineering blog, pricing, getting-started guide, and 15 more developer resources.'
+  Yr''s developer surface includes documentation, engineering blog, pricing, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Yr No Plans Pricing
+- name: Yr Plans Pricing
   plan_count: 1
   slug: yr-no-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Yr No Rate Limits
+  name: Yr Rate Limits
   slug: yr-no-rate-limits
 rules:
 - authorship: generated
@@ -235,23 +262,34 @@ rules:
     warn: 4
   slug: yr-no-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 37.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.77
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 53.5
-    developer_ergonomics: 23.8
+    contract_quality: 59.5
+    developer_ergonomics: 23.3
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,7 +298,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 37.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -273,9 +317,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -284,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/yr-no/yr-no-2026-06-20T201749.png
 security:
 - kind: domain-security
-  name: Yr No Domain Security
+  name: Yr Domain Security
   slug: yr-no-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Yr No Vulnerability Disclosure
+  name: Yr Vulnerability Disclosure
   slug: yr-no-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: yr-no

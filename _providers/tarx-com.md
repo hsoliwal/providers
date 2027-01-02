@@ -18,37 +18,47 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Tarx Com Agentic Access
+  name: TARXAN Agentic Access
   operation_count: 22
   slug: tarx-com-agentic-access
   summary_line: 22 operations · 3 acting
@@ -99,7 +109,7 @@ common:
   type: Blog
   url: https://tarx.com/dispatches
 - group: company
-  title: ''
+  title: Substack
   type: Blog
   url: https://tarx.substack.com/
 - group: build
@@ -156,12 +166,12 @@ common:
   url: llms/tarx-com-llms.txt
 - group: agent
   href: https://artifacts.apis.io/tarx-com/llms/tarx-com-docs-llms.txt
-  title: ''
+  title: docs.tarx.com llms.txt
   type: LLMsTxt
   url: llms/tarx-com-docs-llms.txt
 - group: agent
   href: https://artifacts.apis.io/tarx-com/llms/tarx-com-howdy-llms.txt
-  title: ''
+  title: howdy.tarx.com llms.txt
   type: LLMsTxt
   url: llms/tarx-com-howdy-llms.txt
 - group: agent
@@ -236,12 +246,12 @@ common:
   url: sandbox/tarx-com-sandbox.yml
 - group: docs
   href: https://artifacts.apis.io/tarx-com/json-schema/tarx-com-partner-sandbox-fixture-schema.json
-  title: ''
+  title: Partner sandbox fixture schema
   type: JSONSchema
   url: json-schema/tarx-com-partner-sandbox-fixture-schema.json
 - group: build
   href: https://artifacts.apis.io/tarx-com/examples/tarx-com-partner-sandbox-fixture.json
-  title: ''
+  title: Partner sandbox fixture
   type: Examples
   url: examples/tarx-com-partner-sandbox-fixture.json
 - group: other
@@ -263,16 +273,31 @@ common:
   title: ''
   type: Security
   url: security/tarx-com-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/tarx-com/terms/tarx-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tarx-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tarx-com/eligibility/tarx-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tarx-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tarx-com/ai-preferences/tarx-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tarx-com-ai-preferences.yml
 created: '2026-09-19'
 description: 'TARXAN Inc (TARX, Austin TX) builds a local-first AI agent runtime: free TARX_OS / TARX Desktop software for Apple Silicon Macs, a shell CLI that installs a local inference daemon and local MCP servers, an optional hosted "Supercomputer" reached through an OpenAI-compatible API (api.tarx.com/v1, model t-supercomputer), and dedicated "Black Box" and humanoid/quadruped hardware. Its public agent surface is a remote MCP server at mcp.tarx.com/mcp (22 anonymous tools, OAuth 2.0 + PKCE for private memory, RFC 8414/9728 metadata) advertised by an A2A 0.3.0 agent card at tarx.com/.well-known/agent-card.json and a prose "cairn" (we.txt, skill.md, courier.md) that tells visiting agents how to register a Soul through plain REST on tarx.com/api. No OpenAPI is published.'
 examples:
 - key_count: 11
-  name: Tarx Com Partner Sandbox Fixture
+  name: TARXAN Partner Sandbox Fixture
   slug: tarx-com-partner-sandbox-fixture
 finops:
 - has_sources: true
   method: derived
-  name: Tarx Com Finops
+  name: TARXAN Finops
   primary_unit: ''
   service_category: ''
   slug: tarx-com-finops
@@ -294,43 +319,54 @@ network: true
 overview: 'TARXAN is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Agent Runtime, Local-First AI, and Private AI.
 
 
-  TARXAN''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 36 more developer resources.'
+  TARXAN''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 39 more developer resources.'
 plans:
-- name: Tarx Com Plans Pricing
+- name: TARXAN Plans Pricing
   plan_count: 6
   slug: tarx-com-plans-pricing
-- name: Tarx Com Price Estimates
+- name: TARXAN Price Estimates
   plan_count: 0
   slug: tarx-com-price-estimates
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Tarx Com Rate Limits
+  name: TARXAN Rate Limits
   slug: tarx-com-rate-limits
 scopes:
-- name: Tarx Com Scopes
+- name: TARXAN Scopes
   scope_count: 3
   slug: tarx-com-scopes
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.17
+      facet: regulatory
+      mean: 15.1
+      score: 42.9
+      weight: 0.15
+    base: 45.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 78.6
+    contract_quality: 7.8
+    developer_ergonomics: 79.1
     discoverability: 80.0
-    operational_transparency: 28.9
-  previous_composite: 50.4
+    operational_transparency: 28.6
+  previous_composite: 49.6
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -341,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -352,15 +388,15 @@ score:
 screenshot: https://apis.io/screenshots/tarx-com/tarx-com-2026-10-11T130648.png
 security:
 - kind: authentication
-  name: Tarx Com Authentication
+  name: TARXAN Authentication
   slug: tarx-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Tarx Com Domain Security
+  name: TARXAN Domain Security
   slug: tarx-com-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tarx Com Vulnerability Disclosure
+  name: TARXAN Vulnerability Disclosure
   slug: tarx-com-vulnerability-disclosure
   summary_line: Hackerone
 slug: tarx-com

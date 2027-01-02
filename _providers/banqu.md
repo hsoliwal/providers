@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://banqu.app/api/v1
@@ -147,6 +157,7 @@ apis:
   slug: banqu-smart-contracts-api
 - baseURL: https://banqu.app/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Interactive system guides
   name: BanQu Tutorials API
   slug: banqu-tutorials-api
@@ -249,7 +260,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/banqu/capabilities/banqu-capability-edges.yml
-  title: ''
+  title: BanQu Business Capability Map
   type: CapabilityMap
   url: capabilities/banqu-capability-edges.yml
 - group: agent
@@ -355,6 +366,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/banqu-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/banqu/privacy/banqu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banqu-privacy-policy.yml
 created: '2026-08-06'
 description: BanQu is a Minnetonka, Minnesota supply-chain traceability and sustainability software company whose blockchain-backed (non-crypto, distributed-ledger) platform gives brands farm-to-shelf visibility across agriculture, recycling, apparel, beauty, and mining supply chains. The platform records assets, transfers, transactions, and supplier form data against verifiable identities for smallholder farmers, waste pickers, and other last-mile suppliers, and layers on compliance and reporting products for EUDR due diligence, Extended Producer Responsibility, B-BBEE, Scope 3 carbon accounting, lifecycle assessment, plastic and carbon credits, living income and wage, and anti-forced/child-labour screening. Its production REST API (OpenAPI 3.0.3, 134 paths / 191 operations, served live at https://banqu.app/api/v1/schema) covers authentication and API tokens, profiles and profile sharing, organizations, roles and capabilities, connections, assets and asset categories, transfers, transactions,
   transformations, payment adjustments, forms and form data entries, attachments, notifications, and three automation surfaces — Smart Contracts, Data Processors, and Validation Workflows.
@@ -364,14 +380,14 @@ modified: '2026-08-06'
 name: BanQu
 nav: Providers
 network: true
-overview: 'BanQu publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Categories API, Asset Sharing API, Asset Transactions API, and 22 more. Tagged areas include Supply Chain, Traceability, Sustainability, ESG, and Agriculture.
+overview: 'BanQu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Asset Categories API, Asset Sharing API, Asset Transactions API, and 22 more. Tagged areas include Supply Chain, Traceability, Sustainability, ESG, and Agriculture.
 
 
   The BanQu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BanQu''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 18 more developer resources.'
-random_paper: 7
+  BanQu''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -387,27 +403,44 @@ rules:
   slug: banqu-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 15.1
+      score: 17.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 56.6
-    developer_ergonomics: 37.5
+    contract_quality: 60.8
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.8
+    operational_transparency: 7.1
+  previous_composite: 38.7
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 25
@@ -418,21 +451,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/banqu/banqu-2026-08-07T162129.png
 security:
 - kind: authentication
-  name: Banqu Authentication
+  name: BanQu Authentication
   slug: banqu-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Banqu Domain Security
+  name: BanQu Domain Security
   slug: banqu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
@@ -458,7 +491,7 @@ tags:
 - EUDR
 - Carbon Accounting
 - Recycling
-- smallholder-farmers
+- Smallholder Farmers
 - Distributed Ledger
 - Supplier Management
 website: https://www.banqu.co/

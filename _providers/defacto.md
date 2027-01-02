@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -75,6 +85,7 @@ apis:
   slug: defacto-credit-card-api
 - baseURL: https://api.getdefacto.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Eligibility and credit limit API from Defacto — 6 operation(s) for eligibility and credit limit.
   name: Defacto Eligibility and credit limit API
   slug: defacto-eligibility-and-credit-limit-api
@@ -204,7 +215,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/defacto/capabilities/defacto-capability-edges.yml
-  title: ''
+  title: Defacto Business Capability Map
   type: CapabilityMap
   url: capabilities/defacto-capability-edges.yml
 - group: start
@@ -353,6 +364,11 @@ common:
   title: ''
   type: Website
   url: https://www.getdefacto.com
+- group: other
+  href: https://artifacts.apis.io/defacto/compliance/defacto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/defacto-compliance.yml
 created: '2026-07-17'
 description: Defacto is an ACPR-authorized French fintech providing instant, embedded financing for small and medium-sized businesses across Europe. Through a single REST API, partners (marketplaces, neobanks, B2B SaaS, e-invoicing platforms) can onboard borrowers, test eligibility and credit limits, share business and bank-transaction data, create invoices, request and manage loans, handle repayments and recollection, issue credit cards, bill fees, and subscribe to webhooks. Defacto has powered over EUR 1B in financing for 12K+ SMBs through 15+ partners, with products spanning receivables, payables, pay-later, cash-in-now, and wallet financing. This profile was enriched by the API Evangelist pipeline from Defacto's public developer portal (developers.getdefacto.com).
 image: https://cdn.prod.website-files.com/65186d27d0dcf0d8e7a48388/667d3748056d46d4dca39dfc_defacto-opengraph-en.jpg
@@ -361,13 +377,13 @@ modified: '2026-07-18'
 name: Defacto
 nav: Providers
 network: true
-overview: 'Defacto publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Billing API, Business and accounts API, and 15 more. Tagged areas include Company, Fintech, Embedded Finance, Lending, and Working Capital.
+overview: 'Defacto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounting API, Billing API, Business and accounts API, and 15 more. Tagged areas include Company, Fintech, Embedded Finance, Lending, and Working Capital.
 
 
   The Defacto catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Defacto''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
+  Defacto''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -384,22 +400,39 @@ rules:
   slug: defacto-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.73
+      facet: regulatory
+      mean: 19.5
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.12
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.4
   facets:
-    access_clarity: 43.4
+    access_clarity: 39.4
     contract_governance: 31.8
     contract_quality: 55.7
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -408,7 +441,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 46.9
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -430,9 +463,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

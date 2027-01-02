@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for accessing energy data and device control
@@ -110,6 +120,31 @@ common:
   title: ''
   type: Website
   url: https://www.emporiaenergy.com
+- group: commercial
+  href: https://artifacts.apis.io/emporia-energy/terms/emporia-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emporia-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emporia-energy/privacy/emporia-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emporia-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emporia-energy/eligibility/emporia-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emporia-energy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emporia-energy/ai-preferences/emporia-energy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emporia-energy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emporia-energy/data-license/emporia-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emporia-energy-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: Documentation is available but no OpenAPI, GraphQL schema, or other machine‑readable contract could be retrieved.
@@ -129,27 +164,38 @@ network: true
 overview: 'Emporia Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Smart Home, IoT, and Monitoring.
 
 
-  Emporia Energy''s developer surface includes support, engineering blog, getting-started guide, documentation, and 11 more developer resources.'
+  Emporia Energy''s developer surface includes support, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
 random_paper: 4
 score:
   band: emerging
-  composite: 12.4
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 13.2
+      score: 12.8
+      weight: 0.15
+    base: 21.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.44
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.2
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 65.2
-    operational_transparency: 13.2
-  previous_composite: 18.3
+    developer_ergonomics: 27.9
+    discoverability: 76.8
+    operational_transparency: 14.3
+  previous_composite: 21.2
   provenance:
     mcp: unknown
   regulatory:
@@ -157,10 +203,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +216,7 @@ security:
 - kind: domain-security
   name: Emporia Energy Domain Security
   slug: emporia-energy-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: emporia-energy
 tags:
 - Company

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AgentNX provides AI-driven voice agent APIs as described on their website.
@@ -101,6 +111,11 @@ common:
   title: ''
   type: Security
   url: https://agentnx.ai/security
+- group: other
+  href: https://artifacts.apis.io/agentnx-ai/compliance/agentnx-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentnx-ai-compliance.yml
 coverage:
   checked: '2026-11-01'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the provider’s API host.
@@ -120,31 +135,48 @@ network: true
 overview: 'AgentNX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Enterprise, Government, Voice Agents, and Security.
 
 
-  AgentNX''s developer surface includes pricing and 11 more developer resources.'
+  AgentNX''s developer surface includes pricing and 12 more developer resources.'
 plans:
-- name: Agentnx Ai Plans Pricing
+- name: AgentNX Plans Pricing
   plan_count: 3
   slug: agentnx-ai-plans-pricing
-random_paper: 20
+random_paper: 4
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 13.3
+      score: 17.8
+      weight: 0.15
+    base: 18.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.92
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.3
   facets:
-    access_clarity: 48.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 19.0
+    discoverability: 67.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.6
   provenance:
     mcp: derived
   regulatory:
@@ -152,27 +184,28 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentnx-ai/agentnx-ai-2026-12-08T091754.png
 security:
 - kind: domain-security
-  name: Agentnx Ai Domain Security
+  name: AgentNX Domain Security
   slug: agentnx-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentnx Ai Vulnerability Disclosure
+  name: AgentNX Vulnerability Disclosure
   slug: agentnx-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Agentnx Ai Trust Center
+  name: AgentNX Trust Center
   slug: agentnx-ai-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: agentnx-ai
 tags:
 - Artificial Intelligence

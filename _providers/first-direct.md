@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: First Direct Agentic Access
+  name: first direct Agentic Access
   operation_count: 86
   slug: first-direct-agentic-access
   summary_line: 86 operations · 20 acting
@@ -251,7 +261,7 @@ common:
   url: vendors/first-direct-vendors.yml
 - group: other
   href: https://artifacts.apis.io/first-direct/capabilities/first-direct-capability-edges.yml
-  title: ''
+  title: first direct Business Capability Map
   type: CapabilityMap
   url: capabilities/first-direct-capability-edges.yml
 - group: agent
@@ -410,6 +420,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.firstdirect.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/first-direct/eligibility/first-direct-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/first-direct-eligibility.yml
 created: '2026-07-23'
 description: first direct is a telephone- and internet-based retail bank and a division of HSBC UK Bank plc, headquartered in Leeds, England and launched in 1989. It offers personal current accounts, savings, credit cards, loans, mortgages and insurance to UK consumers with a reputation for customer service, operating with no physical branches of its own. As an HSBC brand, first direct participates in the UK Open Banking regime under HSBC UK - one of the nine CMA9 banks mandated by the Competition and Markets Authority - and is regulated by the Financial Conduct Authority (FCA) and Prudential Regulation Authority (PRA). Its Open Banking surfaces conform to the Open Banking Implementation Entity (OBIE / Open Banking Limited) standards - a public, unauthenticated Open Data API (personal current account product reference data, ATM and branch locators, published on the shared HSBC api.hsbc.com host where "first direct" appears as a distinct brand) and the FAPI-secured OBIE Read/Write APIs -
   Account and Transaction Information (AIS), Payment Initiation (PIS) and Confirmation of Funds (CBPII) - onboarded and documented through HSBC's developer portal at develop.hsbc.com, which serves the HSBC UK, first direct and M&S Bank brands.
@@ -479,14 +494,14 @@ modified: '2026-09-16'
 name: first direct
 nav: Providers
 network: true
-overview: 'first direct publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'first direct publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The first direct catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  first direct''s developer surface includes authentication, changelog, sandbox, getting-started guide, signup flow, documentation, support, and 33 more developer resources.'
-random_paper: 8
+  first direct''s developer surface includes authentication, changelog, sandbox, getting-started guide, signup flow, documentation, support, and 34 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -501,28 +516,45 @@ rules:
     warn: 7
   slug: first-direct-rules
 scopes:
-- name: First Direct Scopes
+- name: first direct Scopes
   scope_count: 3
   slug: first-direct-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.42
+      facet: regulatory
+      mean: 20.4
+      score: 43.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: -0.8
   facets:
-    access_clarity: 34.2
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 68.5
+    contract_quality: 68.1
+    developer_ergonomics: 41.3
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -531,7 +563,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.6
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,13 +579,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -561,15 +595,15 @@ score:
 screenshot: https://apis.io/screenshots/first-direct/first-direct-2026-07-25T214603.png
 security:
 - kind: authentication
-  name: First Direct Authentication
+  name: first direct Authentication
   slug: first-direct-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 2 schemes
 - kind: domain-security
-  name: First Direct Domain Security
+  name: first direct Domain Security
   slug: first-direct-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: First Direct Vulnerability Disclosure
+  name: first direct Vulnerability Disclosure
   slug: first-direct-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 skill_count: 3

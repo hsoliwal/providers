@@ -19,30 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-06'
+  score: 59.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -320,7 +330,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tapfiliate/capabilities/tapfiliate-capability-edges.yml
-  title: ''
+  title: Tapfiliate Business Capability Map
   type: CapabilityMap
   url: capabilities/tapfiliate-capability-edges.yml
 - group: agent
@@ -513,6 +523,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tapfiliate.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/tapfiliate/terms/tapfiliate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tapfiliate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tapfiliate/eligibility/tapfiliate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tapfiliate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tapfiliate/ai-preferences/tapfiliate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tapfiliate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tapfiliate/data-license/tapfiliate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tapfiliate-data-license.yml
 created: 2026-06-13
 description: Tapfiliate is an affiliate tracking and management platform with a REST API for creating affiliate programs, managing affiliates, tracking conversions, and handling commission payouts. The API is versioned at V1.6 and uses API key authentication via the X-Api-Key header.
 examples:
@@ -554,17 +584,17 @@ mcp_servers:
 - description: Tapfiliate operates an official REMOTE MCP server at https://mcp.tapfiliate.com/mcp. It is an OAuth 2.0 protected resource (RFC 9728) — an anonymous tools/list returns HTTP 401 with a WWW-Authenticate
   name: Tapfiliate MCP Server
   slug: tapfiliate
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Tapfiliate
 nav: Providers
 network: true
-overview: 'Tapfiliate publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliate Groups API, Affiliate Prospects API, Affiliates API, and 8 more. Tagged areas include Affiliate Marketing, Affiliate Tracking, Commission Management, Conversion Tracking, and Partner Programs.
+overview: 'Tapfiliate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Affiliate Groups API, Affiliate Prospects API, Affiliates API, and 8 more. Tagged areas include Affiliate Marketing, Affiliate Tracking, Commission Management, Conversion Tracking, and Partner Programs.
 
 
   The Tapfiliate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Tapfiliate''s developer surface includes authentication, documentation, engineering blog, pricing, sandbox, API reference, getting-started guide, and 35 more developer resources.'
+  Tapfiliate''s developer surface includes authentication, documentation, engineering blog, pricing, sandbox, API reference, getting-started guide, and 39 more developer resources.'
 plans:
 - name: Tapfiliate Plans Pricing
   plan_count: 5
@@ -572,7 +602,7 @@ plans:
 - name: Tapfiliate Price Estimates
   plan_count: 0
   slug: tapfiliate-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Tapfiliate Rate Limits
@@ -596,23 +626,40 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 71.3
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.63
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -2.8
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 28.0
-    contract_quality: 72.0
-    developer_ergonomics: 73.2
+    contract_quality: 72.1
+    developer_ergonomics: 71.5
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 69.9
+    operational_transparency: 35.7
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -629,12 +676,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tapfiliate/tapfiliate-2026-06-20T194920.png
 security:
 - kind: authentication

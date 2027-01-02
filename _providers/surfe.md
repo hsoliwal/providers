@@ -21,30 +21,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 57.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -136,7 +146,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/surfe/capabilities/surfe-capability-edges.yml
-  title: ''
+  title: Surfe Business Capability Map
   type: CapabilityMap
   url: capabilities/surfe-capability-edges.yml
 - group: company
@@ -218,7 +228,7 @@ common:
   type: Login
   url: https://app.surfe.com/sign-in
 - group: commercial
-  title: ''
+  title: Terms and Conditions - API
   type: TermsOfService
   url: https://www.surfe.com/terms-and-conditions-api/
 - group: commercial
@@ -244,7 +254,7 @@ common:
   type: Lifecycle
   url: lifecycle/surfe-lifecycle.yml
 - group: auth
-  title: ''
+  title: Security policy (vulnerability reporting)
   type: Security
   url: https://github.com/Surfe/surfer/blob/main/SECURITY.md
 - group: auth
@@ -258,7 +268,7 @@ common:
   type: TrustCenter
   url: security/surfe-trust-center.yml
 - group: auth
-  title: ''
+  title: ISO 27001 certified, GDPR compliant
   type: Compliance
   url: https://www.surfe.com/security/
 - group: design
@@ -326,6 +336,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/surfe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/surfe/terms/surfe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/surfe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/privacy/surfe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/surfe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/compliance/surfe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/surfe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/surfe/eligibility/surfe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/surfe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/surfe/ai-preferences/surfe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/surfe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/surfe/data-license/surfe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/surfe-data-license.yml
 created: '2026-07-01'
 description: Surfe (formerly Leadjet) is a B2B contact-data and sales-intelligence platform that syncs LinkedIn prospects into the CRM and exposes an API for people and company search plus enrichment. The Surfe API returns verified business emails and mobile phone numbers, company firmographics, and lookalike account recommendations, billed against a credit-based model.
 finops:
@@ -346,13 +386,13 @@ modified: '2026-08-13'
 name: Surfe
 nav: Providers
 network: true
-overview: 'Surfe publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Companies API, People API, and 1 more. Tagged areas include B2B Data, Contact Data, Sales Intelligence, Data Enrichment, and Lead Generation.
+overview: 'Surfe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Companies API, People API, and 1 more. Tagged areas include B2B Data, Contact Data, Sales Intelligence, Data Enrichment, and Lead Generation.
 
 
   The Surfe catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Surfe''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 35 more developer resources.'
+  Surfe''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 41 more developer resources.'
 plans:
 - name: Surfe Plans Pricing
   plan_count: 8
@@ -360,7 +400,7 @@ plans:
 - name: Surfe Price Estimates
   plan_count: 0
   slug: surfe-price-estimates
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 10
   name: Surfe Rate Limits
@@ -385,23 +425,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 77.3
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.29
+      facet: regulatory
+      mean: 15.1
+      score: 43.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.19
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 58.9
-    developer_ergonomics: 66.1
-    discoverability: 68.3
-    operational_transparency: 76.3
-  previous_composite: 77.3
+    developer_ergonomics: 62.2
+    discoverability: 75.0
+    operational_transparency: 76.2
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,16 +471,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/surfe/surfe-2026-08-17T080426.png
 security:
 - kind: authentication

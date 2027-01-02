@@ -15,40 +15,50 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 1
-  human_in_the_loop: 0
+- acting_count: 106
+  human_in_the_loop: 1
   name: Activeloop Agentic Access
-  operation_count: 1
+  operation_count: 191
   slug: activeloop-agentic-access
-  summary_line: 1 operation · 1 acting
+  summary_line: 191 operations · 106 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.activeloop.ai/api/query/v1
@@ -215,6 +225,11 @@ collections:
   name: Activeloop Deep Lake API
   slug: open-activeloop
 common:
+- group: other
+  href: https://artifacts.apis.io/activeloop/capabilities/activeloop-capability-edges.yml
+  title: Activeloop Business Capability Map
+  type: CapabilityMap
+  url: capabilities/activeloop-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/activeloop/agentic-access/activeloop-agentic-access.yml
   title: ''
@@ -261,6 +276,18 @@ common:
   title: ''
   type: FinOps
   url: finops/activeloop-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/activeloopai/deeplake-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/activeloopai/hivemind
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/activeloopai/plur1bus
 created: '2026-06-20'
 description: Activeloop builds Deep Lake, a database for AI that stores multimodal datasets (text, images, video, audio, embeddings) in a deep-learning-optimized format. The primary interface is the open-source Deep Lake Python SDK paired with the Tensor Query Language (TQL); datasets live locally, in your own cloud (S3, Azure, GCP), or in the managed Activeloop Cloud (app.activeloop.ai), which also exposes an alpha Managed Database REST query endpoint.
 finops:
@@ -277,18 +304,18 @@ modified: '2026-06-20'
 name: Activeloop
 nav: Providers
 network: true
-overview: 'Activeloop publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Agreement API, Analytics API, and 28 more. Tagged areas include Artificial Intelligence, Vector Store, Data Lake, Multi-Modal, and Deep Learning.
+overview: 'Activeloop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Access Control API, Agreement API, Analytics API, and 28 more. Tagged areas include Artificial Intelligence, Vector Store, Data Lake, Multi-Modal, and Deep Learning.
 
 
   The Activeloop catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Activeloop''s developer surface includes authentication, documentation, and 8 more developer resources.'
+  Activeloop''s developer surface includes authentication, documentation, and 12 more developer resources.'
 plans:
 - name: Activeloop Plans Pricing
   plan_count: 4
   slug: activeloop-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Activeloop Rate Limits
@@ -308,38 +335,55 @@ rules:
   slug: activeloop-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 17.9
+      score: 7.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.26
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.8
-    developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.2
+    contract_quality: 55.8
+    developer_ergonomics: 34.2
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 6.1
+      callable: 0.0
       derived: 0
-      marker_coverage: 93.9
-      total: 33
+      marker_coverage: 100.0
+      total: 31
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

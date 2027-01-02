@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 0
@@ -1366,7 +1376,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cvent-registration/capabilities/cvent-registration-capability-edges.yml
-  title: ''
+  title: Cvent Registration Business Capability Map
   type: CapabilityMap
   url: capabilities/cvent-registration-capability-edges.yml
 - group: agent
@@ -1589,6 +1599,11 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/cvent/rest-sdks
+- group: other
+  href: https://artifacts.apis.io/cvent-registration/compliance/cvent-registration-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cvent-registration-compliance.yml
 created: '2024-01-15'
 description: Cvent Registration is the event registration product within the Cvent Event Cloud, providing online registration websites, attendee data capture, payment processing, registration travel, group registration, custom field collection, and badge / on-site check-in workflows. Registration data is exposed programmatically through the unified Cvent Platform REST API at api-platform.cvent.com (OAuth 2.0 client credentials), with a dedicated Registration Guide on the Cvent developer portal. Real-time registration changes are also delivered through Cvent Webhooks. Earlier integrations relied on the legacy Cvent SOAP API.
 finops:
@@ -1605,18 +1620,18 @@ modified: '2026-09-07'
 name: Cvent Registration
 nav: Providers
 network: true
-overview: 'Cvent Registration publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendees API, Contacts API, Events API, and 59 more. Tagged areas include Attendee Management, Attendees, Conferences, Event Management, and Event.
+overview: 'Cvent Registration publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Attendees API, Contacts API, Events API, and 59 more. Tagged areas include Attendee Management, Attendees, Conferences, Event Management, and Event.
 
 
   The Cvent Registration catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cvent Registration''s developer surface includes authentication, API reference, support, pricing, engineering blog, changelog, documentation, and 42 more developer resources.'
+  Cvent Registration''s developer surface includes authentication, API reference, support, pricing, engineering blog, changelog, documentation, and 43 more developer resources.'
 plans:
 - name: Cvent Registration Plans Pricing
   plan_count: 2
   slug: cvent-registration-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 6
   name: Cvent Registration Rate Limits
@@ -1641,28 +1656,45 @@ scopes:
   summary_line: 238 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.7
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.45
+      facet: regulatory
+      mean: 15.1
+      score: 44.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 66.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.95
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 65.4
-    developer_ergonomics: 66.1
+    contract_quality: 67.5
+    developer_ergonomics: 64.5
     discoverability: 73.2
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.7
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1678,13 +1710,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/cvent-registration/cvent-registration-2026-06-20T175407.png
 security:
 - kind: authentication

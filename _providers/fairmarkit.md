@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -200,7 +210,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fairmarkit/capabilities/fairmarkit-capability-edges.yml
-  title: ''
+  title: Fairmarkit Business Capability Map
   type: CapabilityMap
   url: capabilities/fairmarkit-capability-edges.yml
 - group: other
@@ -271,6 +281,10 @@ common:
   title: ''
   type: Compliance
   url: https://www.fairmarkit.com/security-compliance
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fairmarkit.com/integrations
 - group: operate
   href: https://artifacts.apis.io/fairmarkit/changelog/fairmarkit-changelog.yml
   title: ''
@@ -330,6 +344,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/fairmarkit/terms/fairmarkit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fairmarkit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fairmarkit/privacy/fairmarkit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fairmarkit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fairmarkit/compliance/fairmarkit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fairmarkit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fairmarkit/eligibility/fairmarkit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fairmarkit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fairmarkit/ai-preferences/fairmarkit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fairmarkit-ai-preferences.yml
 created: '2026-07-17'
 description: Fairmarkit is an autonomous sourcing and strategic procurement platform that uses AI agents to automate the full sourcing lifecycle — from intake and request creation through RFQ/RFP/RFI events, supplier bidding, award, and purchase-order handoff to ERP and P2P systems. Fairmarkit publishes a public, OpenAPI 3.1-described Buyer Self-Service REST API (v3 and v4) and a Supplier Public API, secured with an X-FM-API-KEY header, covering RFQ/RFP events, requests and request items, suppliers, purchase orders, price books, datasets/data fields, business units, categories, identities, permission sets, data exports, and file attachments, plus a rich webhook notification catalog for procurement events. The company is backed by GGV Capital and Insight Partners.
 image: https://cdn.prod.website-files.com/6974c3dfc9de89aed672a42c/69df9b1468ca1d50addc7ada_aac4c2022c593d27762cac87054f89ec_Opengraph_Homepage.png
@@ -338,14 +377,14 @@ modified: '2026-07-19'
 name: Fairmarkit
 nav: Providers
 network: true
-overview: 'Fairmarkit publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Units API, Categories API, Data Exports API, and 15 more. Tagged areas include Company, Procurement, Sourcing, Supply Chain, and Purchasing.
+overview: 'Fairmarkit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Business Units API, Categories API, Data Exports API, and 15 more. Tagged areas include Company, Procurement, Sourcing, Supply Chain, and Purchasing.
 
 
   The Fairmarkit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fairmarkit''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, changelog, and 22 more developer resources.'
-random_paper: 10
+  Fairmarkit''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, changelog, and 28 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -361,23 +400,40 @@ rules:
   slug: fairmarkit-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.53
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 58.8
-    developer_ergonomics: 58.9
+    contract_quality: 60.6
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 51.8
+    operational_transparency: 42.9
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,13 +449,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fairmarkit/fairmarkit-2026-07-25T214156.png
 security:
 - kind: authentication

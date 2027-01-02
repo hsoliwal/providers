@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -54,16 +64,43 @@ apis:
   baseurl_source: declared
   description: Events, Event Sessions (Dates) and registration.
   name: Demio Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List upcoming, past or automated events
+    question: Which events are scheduled on my calendar right now?
+  - id: getEvent
+    intent: Get an event and its sessions
+    question: What dates are scheduled for a particular event?
+  - id: getEventSession
+    intent: Get one event session
+    question: What are the details of a specific event date?
+  - id: registerForEvent
+    intent: Register a person for an event
+    question: How do I register a new attendee for a webinar?
+  phrasing_ops: 4
   slug: demio-events-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Authorization checks.
   name: Demio Intro API
+  phrasing_intents:
+  - id: pingViaHeaders
+    intent: Check API credentials with headers
+    question: Are my API key and secret valid when sent in the headers?
+  - id: pingViaQuery
+    intent: Check API credentials with a query ping
+    question: How do I test my Demio API key and secret with a simple query string ping?
+  phrasing_ops: 2
   slug: demio-intro-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Participation and attendance reporting.
   name: Demio Reports API
+  phrasing_intents:
+  - id: listSessionParticipants
+    intent: List participants of an event session
+    question: Who attended a specific webinar session?
+  phrasing_ops: 1
   slug: demio-reports-api
 artifact_total: 15
 asyncapis:
@@ -145,6 +182,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.demio.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.demio.com/integrations
 - group: docs
   href: https://artifacts.apis.io/demio/openapi/_original/demio-openapi.yml
   title: ''
@@ -232,7 +273,7 @@ common:
   url: llms/demio-llms.txt
 - group: agent
   href: https://artifacts.apis.io/demio/llms/demio-help-center-llms.txt
-  title: ''
+  title: Demio Help Center llms.txt (provider-served, verbatim)
   type: LLMsTxt
   url: llms/demio-help-center-llms.txt
 - group: other
@@ -245,6 +286,26 @@ common:
   title: ''
   type: Examples
   url: examples/demio-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/demio/terms/demio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demio/privacy/demio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demio/eligibility/demio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/demio/data-license/demio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/demio-data-license.yml
 created: '2026-08-12'
 description: 'Demio is a browser-based webinar and virtual-event platform built for B2B marketing and sales teams, operated by Banzai International, Inc. (NASDAQ: BNZI). It runs live, automated/evergreen, on-demand and series webinars with no attendee download, and pairs them with customizable registration pages, embeddable registration forms, in-session engagement tools (polls, handouts, featured actions, chat), recordings, Showcase event listings and post-webinar analytics. Its public developer surface is the Public Demio API — a key/secret authorized REST API at https://my.demio.com/api/v1 covering Events, Event Sessions (Dates), attendee registration with unique join links, and per-Session participation reporting. Demio documents the API as an Apiary API Blueprint, publishes burst rate limits and daily call quotas, runs a public Atlassian Statuspage, ships one first-party PHP SDK from its meetdemio GitHub organization, and offers a Zapier app with registration, join, no-show and event-update
   triggers for teams that do not want to call the API directly.'
@@ -262,13 +323,13 @@ modified: '2026-09-16'
 name: Demio
 nav: Providers
 network: true
-overview: 'Demio publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API, Intro API, and Reports API. Tagged areas include Company, Webinars, Virtual Events, Event Management, and Marketing.
+overview: 'Demio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Events API, Intro API, and Reports API. Tagged areas include Company, Webinars, Virtual Events, Event Management, and Marketing.
 
 
   The Demio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Demio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Demio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Demio Plans Pricing
   plan_count: 6
@@ -276,7 +337,7 @@ plans:
 - name: Demio Price Estimates
   plan_count: 0
   slug: demio-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Demio Rate Limits
@@ -296,23 +357,40 @@ rules:
   slug: demio-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.04
+      facet: regulatory
+      mean: 15.1
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 24.6
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 53.1
+    operational_transparency: 57.1
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -20,34 +20,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Trustradius Agentic Access
+  name: TrustRadius Agentic Access
   operation_count: 11
   slug: trustradius-agentic-access
   summary_line: 11 operations
@@ -57,32 +67,75 @@ apis:
   baseurl_source: declared
   description: Product identity and scoring. GET /product-ids exchanges a TrustRadius product slug for the opaque product `_id` and owning `vendor._id` that every other TrustRadius operation requires, and called wit
   name: TrustRadius Product Data API
+  phrasing_intents:
+  - id: product_ids_get
+    intent: Look up product IDs by slug
+    question: How do I get a product ID from its slug for other API calls?
+  - id: product_scores
+    intent: Get TR Score and review counts for products
+    question: What is the TrustRadius score and star rating for a product?
+  phrasing_ops: 2
   slug: trustradius-product-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Downstream intent activity — which accounts are researching a vendor's products, competitor products, and software categories on TrustRadius. GET /intent returns account records with an activity strea
   name: TrustRadius Downstream Intent Data API
+  phrasing_intents:
+  - id: intent_data
+    intent: Get intent data for researching accounts
+    question: Which companies are researching a product or category on TrustRadius?
+  phrasing_ops: 1
   slug: trustradius-intent-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: 'Licensed review-quote syndication. GET /trustquotes returns review excerpts with the quote text, a link and rating for the source review, reviewer identity and firmographics, an isAnonymous flag, and '
   name: TrustRadius TrustQuotes Content Syndication API
+  phrasing_intents:
+  - id: tqw_pages_get
+    intent: Get TrustQuotes for web performance
+    question: How do I get TrustQuotes for web performance?
+  - id: trustquotes_get
+    intent: Get TrustQuotes with tags
+    question: How do I get TrustQuotes that have a certain tag?
+  - id: tags_get
+    intent: Get tags used for TrustQuotes
+    question: How do I find the Tag Group ID by its name?
+  phrasing_ops: 3
   slug: trustradius-trustquotes-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Profile traffic reporting. GET /reports/traffic/products returns page views, visits and visitors per product per day alongside the matching category-level totals, so share-of-category is computable cl
   name: TrustRadius Traffic Data API
+  phrasing_intents:
+  - id: get_traffic_page_types
+    intent: Get page-level traffic for products
+    question: How many page views did each page of a product get?
+  - id: get_traffic_products
+    intent: Get aggregate traffic for products
+    question: What is the total page views and visits for a product?
+  phrasing_ops: 2
   slug: trustradius-traffic-data-api
 - baseURL: https://api.trustradius.com/v1
   baseurl_source: declared
   description: Identified-company reporting, tagged `Legacy` by TrustRadius in its own specification. GET /reports/visitor-insights/companies returns firmographics (name, SIC code, size, location, web and social han
   name: TrustRadius Legacy Visitor Insights API
+  phrasing_intents:
+  - id: visitor_insights_report
+    intent: Get aggregate visit counts for researching companies
+    question: How many companies researching a product on TrustRadius have a given number of employees?
+  - id: visitor_insights_report_pages_get
+    intent: Get page view detail for researching companies
+    question: Which pages did researching companies view while comparing products?
+  - id: account_details
+    intent: Get visitor activity for a company account
+    question: Which companies are researching my product on TrustRadius and how many visitors did they send?
+  phrasing_ops: 3
   slug: trustradius-legacy-visitor-insights-api
 artifact_total: 49
 common:
 - group: docs
   href: https://artifacts.apis.io/trustradius/openapi/_original/trustradius-api-openapi.yml
-  title: ''
+  title: TrustRadius Public API (provider-published, complete)
   type: OpenAPI
   url: openapi/_original/trustradius-api-openapi.yml
 - group: agent
@@ -127,7 +180,7 @@ common:
   url: data-model/trustradius-data-model.yml
 - group: start
   href: https://artifacts.apis.io/trustradius/sandbox/trustradius-sandbox.yml
-  title: ''
+  title: Live Prism mock provisioned by the TrustRadius developer portal
   type: Sandbox
   url: sandbox/trustradius-sandbox.yml
 - group: design
@@ -157,12 +210,12 @@ common:
   url: vocabulary/trustradius-vocabulary.yml
 - group: build
   href: https://artifacts.apis.io/trustradius/examples/trustradius-product-ids-get-example.json
-  title: ''
+  title: Request/response examples derived from the published OpenAPI (11, one per operation)
   type: Examples
   url: examples/trustradius-product-ids-get-example.json
 - group: docs
   href: https://artifacts.apis.io/trustradius/json-schema/trustradius-TrustQuotes.json
-  title: ''
+  title: JSON Schema extracted from the published OpenAPI components (17 schemas)
   type: JSONSchema
   url: json-schema/trustradius-TrustQuotes.json
 - group: design
@@ -177,7 +230,7 @@ common:
   url: json-ld/trustradius-context.jsonld
 - group: build
   href: https://artifacts.apis.io/trustradius/collections/trustradius-public-api.postman_collection.json
-  title: ''
+  title: TrustRadius Public API (generated by API Evangelist from the published OpenAPI)
   type: PostmanCollection
   url: collections/trustradius-public-api.postman_collection.json
 - group: commercial
@@ -196,91 +249,95 @@ common:
   type: FinOps
   url: finops/trustradius-finops.yml
 - group: design
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/trustradius/refs/heads/main/rules/trustradius-rules.yml
 - group: company
-  title: ''
+  title: TrustRadius Website
   type: Website
   url: https://www.trustradius.com/
 - group: start
-  title: ''
+  title: TrustRadius API Documentation
   type: DeveloperPortal
   url: https://apidocs.trustradius.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://apidocs.trustradius.com/
 - group: docs
-  title: ''
+  title: TrustRadius API Reference
   type: APIReference
   url: https://apidocs.trustradius.com/docs/public-api/YXBpOjUxMzgzNjA-trust-radius-api
 - group: start
-  title: ''
+  title: TrustRadius API Overview — base URL, authentication and how to test
   type: GettingStarted
   url: https://apidocs.trustradius.com/docs/public-api/ZG9jOjQ1Mg-trust-radius-api
 - group: operate
-  title: ''
+  title: API FAQ — identifiers, rate limit, multi-id syntax
   type: FAQ
   url: https://apidocs.trustradius.com/docs/public-api/ZG9jOjMzODE1NA-faq
 - group: auth
-  title: ''
+  title: Accessing your TrustRadius API key
   type: Authentication
   url: https://trustradius.freshdesk.com/support/solutions/articles/43000639047
 - group: operate
-  title: ''
+  title: TrustRadius Help Center
   type: Support
   url: https://trustradius.freshdesk.com/support/solutions
 - group: start
-  title: ''
+  title: TrustRadius for Vendors
   type: Portal
   url: https://solutions.trustradius.com/
 - group: start
-  title: ''
+  title: TrustRadius Vendor Portal
   type: Login
   url: https://vendor.trustradius.com/
 - group: start
-  title: ''
+  title: Claim Your Profile
   type: SignUp
   url: https://solutions.trustradius.com/claim-your-profile/
 - group: commercial
-  title: ''
+  title: Pricing & Packaging
   type: Pricing
   url: https://solutions.trustradius.com/pricing/
+- group: build
+  title: Integrations
+  type: Integrations
+  url: https://solutions.trustradius.com/integrations/
 - group: other
-  title: ''
+  title: Products
   type: Products
   url: https://solutions.trustradius.com/products/
 - group: operate
-  title: ''
+  title: Contact TrustRadius
   type: Contact
   url: https://about.trustradius.com/contact-us
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.trustradius.com/legal/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.trustradius.com/legal/privacy-policy
 - group: company
-  title: ''
+  title: TrustRadius Vendor Blog
   type: Blog
   url: https://solutions.trustradius.com/feed/
 - group: other
-  title: ''
+  title: TrustRadius Resources
   type: Resources
   url: https://solutions.trustradius.com/resources-overview
 - group: build
-  title: ''
+  title: TrustRadius on GitHub
   type: GitHubOrganization
   url: https://github.com/trustradius
 - group: company
-  title: ''
+  title: TrustRadius on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/trustradius
 - group: other
-  title: ''
+  title: TrustRadius on X (Twitter)
   type: X
   url: https://twitter.com/TrustRadius
 created: '2026-05-03'
@@ -288,42 +345,42 @@ description: TrustRadius is a B2B buyer intelligence and software review platfor
   data is designed to be activated in Salesforce, HubSpot, 6sense, Demandbase, LinkedIn, Marketo, and Snowflake.
 examples:
 - key_count: 8
-  name: Trustradius Account Details Example
+  name: TrustRadius Account Details Example
   slug: trustradius-account-details-example
 - key_count: 8
-  name: Trustradius Get Traffic Page Types Example
+  name: TrustRadius Get Traffic Page Types Example
   slug: trustradius-get-traffic-page-types-example
 - key_count: 8
-  name: Trustradius Get Traffic Products Example
+  name: TrustRadius Get Traffic Products Example
   slug: trustradius-get-traffic-products-example
 - key_count: 8
-  name: Trustradius Intent Data Example
+  name: TrustRadius Intent Data Example
   slug: trustradius-intent-data-example
 - key_count: 8
-  name: Trustradius Product Ids Get Example
+  name: TrustRadius Product Ids Get Example
   slug: trustradius-product-ids-get-example
 - key_count: 8
-  name: Trustradius Product Scores Example
+  name: TrustRadius Product Scores Example
   slug: trustradius-product-scores-example
 - key_count: 8
-  name: Trustradius Tags Get Example
+  name: TrustRadius Tags Get Example
   slug: trustradius-tags-get-example
 - key_count: 8
-  name: Trustradius Tqw Pages Get Example
+  name: TrustRadius Tqw Pages Get Example
   slug: trustradius-tqw-pages-get-example
 - key_count: 8
-  name: Trustradius Trustquotes Get Example
+  name: TrustRadius Trustquotes Get Example
   slug: trustradius-trustquotes-get-example
 - key_count: 8
-  name: Trustradius Visitor Insights Report Example
+  name: TrustRadius Visitor Insights Report Example
   slug: trustradius-visitor-insights-report-example
 - key_count: 8
-  name: Trustradius Visitor Insights Report Pages Get Example
+  name: TrustRadius Visitor Insights Report Pages Get Example
   slug: trustradius-visitor-insights-report-pages-get-example
 finops:
 - has_sources: true
   method: searched
-  name: Trustradius Finops
+  name: TrustRadius Finops
   primary_unit: ''
   service_category: B2B Software Reviews
   slug: trustradius-finops
@@ -382,10 +439,10 @@ json_schemas:
   property_count: 22
   slug: trustradius-VisitorInsightsPages
 json_structures:
-- name: Trustradius Product Scores Structure
+- name: TrustRadius Product Scores Structure
   property_count: 0
   slug: trustradius-product-scores-structure
-- name: Trustradius Trustquote Structure
+- name: TrustRadius Trustquote Structure
   property_count: 0
   slug: trustradius-trustquote-structure
 jsonld:
@@ -398,24 +455,24 @@ modified: '2026-08-14'
 name: TrustRadius
 nav: Providers
 network: true
-overview: 'TrustRadius publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Product Data API, Downstream Intent Data API, TrustQuotes Content Syndication API, and 2 more. Tagged areas include B2B Software Reviews, Buyer Intelligence, Intent Data, Software Reviews, and Reviews.
+overview: 'TrustRadius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Product Data API, Downstream Intent Data API, TrustQuotes Content Syndication API, and 2 more. Tagged areas include B2B Software Reviews, Buyer Intelligence, Intent Data, Software Reviews, and Reviews.
 
 
   The TrustRadius catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TrustRadius'' developer surface includes authentication, sandbox, code examples, documentation, API reference, getting-started guide, FAQ, and 38 more developer resources.'
+  TrustRadius'' developer surface includes authentication, sandbox, code examples, documentation, API reference, getting-started guide, FAQ, and 39 more developer resources.'
 plans:
-- name: Trustradius Plans Pricing
+- name: TrustRadius Plans Pricing
   plan_count: 2
   slug: trustradius-plans-pricing
-- name: Trustradius Price Estimates
+- name: TrustRadius Price Estimates
   plan_count: 0
   slug: trustradius-price-estimates
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 1
-  name: Trustradius Rate Limits
+  name: TrustRadius Rate Limits
   slug: trustradius-rate-limits
 rules:
 - authorship: generated
@@ -442,23 +499,34 @@ rules:
     warn: 7
   slug: trustradius-rules
 score:
-  band: strong
-  composite: 56.5
+  band: developing
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 53.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.91
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 73.0
     catalog_earned_first_party: 16.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 58.4
-    developer_ergonomics: 67.3
+    contract_quality: 63.6
+    developer_ergonomics: 65.7
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -466,7 +534,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.5
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,9 +550,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -493,13 +561,13 @@ score:
 screenshot: https://apis.io/screenshots/trustradius/trustradius-2026-06-20T195813.png
 security:
 - kind: authentication
-  name: Trustradius Authentication
+  name: TrustRadius Authentication
   slug: trustradius-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Trustradius Domain Security
+  name: TrustRadius Domain Security
   slug: trustradius-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: trustradius-pull-downstream-intent

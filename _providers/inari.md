@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,6 +104,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/inari-llms.txt
+- group: other
+  href: https://artifacts.apis.io/inari/privacy/inari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inari-privacy-policy.yml
 created: '2026-08-01'
 description: Inari Agriculture, Inc. — "The SEEDesign company" — is a Cambridge, Massachusetts agricultural biotechnology company founded by Flagship Pioneering in 2016, with additional sites in West Lafayette, Indiana and Ghent, Belgium. Its SEEDesign platform combines genomics, artificial intelligence and predictive design with a multiplex gene-editing toolbox to accelerate crop improvement in soybean, corn and wheat, targeting 10-20% yield gains alongside roughly 40% reductions in nitrogen and water use. Inari runs a partner-first, business-to-business model, licensing designed seed to independent seed companies and breeders rather than selling to farmers directly. Inari publishes an llms.txt at inari.com/llms.txt but operates no public developer program, API, or machine-readable API contract; its data platform (Databricks-based) is internal. Not to be confused with the unrelated medical-device company Inari Medical.
 image: https://inari.com/wp-content/uploads/2026/05/inari-social-image.png
@@ -105,35 +120,47 @@ network: true
 overview: 'Inari is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, AgTech, Biotechnology, and Gene Editing.
 
 
-  Inari''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 3
+  Inari''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 7.3
+  composite: 7.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.13
+      facet: regulatory
+      mean: 15.1
+      score: 7.6
+      weight: 0.15
+    base: 8.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.61
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 56.3
+    developer_ergonomics: 2.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 7.3
+  previous_composite: 7.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Mojeek provides a Web Search API and Site Search API for developers to embed search functionality.
@@ -50,6 +60,11 @@ apis:
   slug: mojeek-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/mojeek/capabilities/mojeek-capability-edges.yml
+  title: Mojeek Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mojeek-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/mojeek/rules/mojeek-rules.yml
   title: ''
@@ -144,6 +159,26 @@ common:
   title: ''
   type: Blog
   url: https://blog.mojeek.com/
+- group: commercial
+  href: https://artifacts.apis.io/mojeek/terms/mojeek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mojeek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mojeek/privacy/mojeek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mojeek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mojeek/eligibility/mojeek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mojeek-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mojeek/ai-preferences/mojeek-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mojeek-ai-preferences.yml
 coverage:
   checked: '2026-10-27'
   detail: Mojeek's documentation provides API guides but no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications are publicly available.
@@ -167,8 +202,8 @@ overview: 'Mojeek is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Mojeek catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mojeek''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
-random_paper: 11
+  Mojeek''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -183,24 +218,35 @@ rules:
     warn: 1
   slug: mojeek-rules
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.21
+      facet: regulatory
+      mean: 15.1
+      score: 29.8
+      weight: 0.15
+    base: 30.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 30.8
     catalog_earned_first_party: 0.0
     catalog_gap: 84.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: -0.1
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 11.4
-    developer_ergonomics: 29.8
-    discoverability: 45.5
-    operational_transparency: 21.1
-  previous_composite: 30.5
+    contract_quality: 13.0
+    developer_ergonomics: 46.5
+    discoverability: 57.1
+    operational_transparency: 28.6
+  previous_composite: 32.9
   provenance:
     conformance: derived
     contracts:
@@ -214,13 +260,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mojeek/mojeek-2026-11-03T135804.png
 security:
 - kind: authentication

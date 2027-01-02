@@ -15,34 +15,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 1
-  name: Aurinko Agentic Access
+  name: Yoxel Agentic Access
   operation_count: 134
   slug: aurinko-agentic-access
   summary_line: 134 operations · 70 acting · 1 human-in-the-loop
@@ -173,8 +183,13 @@ apis:
   description: Webhooks allow your application to receive simple notifications when certain events occur. They essentially tell your application that it can run incremental syncs to obtain the changed records (updat
   name: Yoxel Webhooks API
   slug: aurinko-webhooks-api
-artifact_total: 41
+artifact_total: 102
 common:
+- group: other
+  href: https://artifacts.apis.io/aurinko/capabilities/aurinko-capability-edges.yml
+  title: Yoxel Business Capability Map
+  type: CapabilityMap
+  url: capabilities/aurinko-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aurinko/agentic-access/aurinko-agentic-access.yml
   title: ''
@@ -292,19 +307,166 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.aurinko.io/unified-api/
+- group: commercial
+  href: https://artifacts.apis.io/aurinko/terms/aurinko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aurinko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aurinko/privacy/aurinko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurinko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aurinko/eligibility/aurinko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aurinko-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aurinko/ai-preferences/aurinko-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aurinko-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aurinko/data-license/aurinko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aurinko-data-license.yml
 created: '2026-10-19'
 description: Aurinko provides a unified API platform that integrates email, calendar, contacts, and tasks across major services. Their solution enables developers to streamline inbox integration, automate workflows, and enhance productivity for enterprises. With a free trial and trusted by leading companies, Aurinko aims to simplify communication management through a single, consistent API layer, reducing development overhead and improving user experience.
+finops:
+- has_sources: true
+  method: derived
+  name: Yoxel Finops
+  primary_unit: seat
+  service_category: ''
+  slug: aurinko-finops
+  template: false
 image: https://www.aurinko.io/images/image-logo.png
 json_schemas:
+- name: AccountSaveResult
+  property_count: 4
+  slug: aurinko-account-save-result
+- name: AccountsPage
+  property_count: 4
+  slug: aurinko-accounts-page
+- name: ApiAccountInDto
+  property_count: 18
+  slug: aurinko-api-account-in-dto
+- name: ApiAccountOutDto
+  property_count: 25
+  slug: aurinko-api-account-out-dto
+- name: BookingAvailableProfilesInDto
+  property_count: 5
+  slug: aurinko-booking-available-profiles-in-dto
+- name: BookingAvailableProfilesOutDto
+  property_count: 1
+  slug: aurinko-booking-available-profiles-out-dto
 - name: BookingInDto
   property_count: 14
   slug: aurinko-booking-in-dto
 - name: BookingOutDto
   property_count: 15
   slug: aurinko-booking-out-dto
+- name: BookingTimesOutDto
+  property_count: 12
+  slug: aurinko-booking-times-out-dto
+- name: CalendarCreate
+  property_count: 3
+  slug: aurinko-calendar-create
+- name: Calendar
+  property_count: 6
+  slug: aurinko-calendar
+- name: CalendarUpdate
+  property_count: 2
+  slug: aurinko-calendar-update
+- name: CalendarsPage
+  property_count: 3
+  slug: aurinko-calendars-page
+- name: ContactOrId
+  property_count: 3
+  slug: aurinko-contact-or-id
+- name: Contact
+  property_count: 19
+  slug: aurinko-contact
+- name: ContactsPage
+  property_count: 4
+  slug: aurinko-contacts-page
+- name: ConversationDripStatus
+  property_count: 11
+  slug: aurinko-conversation-drip-status
+- name: ConvertDraft
+  property_count: 3
+  slug: aurinko-convert-draft
+- name: CreateMeetingDto
+  property_count: 6
+  slug: aurinko-create-meeting-dto
+- name: CreateMeetingResponse
+  property_count: 4
+  slug: aurinko-create-meeting-response
+- name: DeletedPage
+  property_count: 4
+  slug: aurinko-deleted-page
+- name: DripRequestDTO
+  property_count: 5
+  slug: aurinko-drip-request-dto
+- name: EmailAttachmentContent
+  property_count: 1
+  slug: aurinko-email-attachment-content
+- name: EmailDraftCreateTrackingResponse
+  property_count: 6
+  slug: aurinko-email-draft-create-tracking-response
 - name: EmailMessage
   property_count: 30
   slug: aurinko-email-message
+- name: EmailTrackingEventPageNext
+  property_count: 4
+  slug: aurinko-email-tracking-event-page-next
+- name: EmailTrackingEvent
+  property_count: 16
+  slug: aurinko-email-tracking-event
+- name: EmailTrackingPageNext
+  property_count: 4
+  slug: aurinko-email-tracking-page-next
+- name: EndUserAccountDto
+  property_count: 26
+  slug: aurinko-end-user-account-dto
+- name: EndUserAccountsPage
+  property_count: 3
+  slug: aurinko-end-user-accounts-page
+- name: EndUserDto
+  property_count: 10
+  slug: aurinko-end-user-dto
+- name: EndUserSettingsDto
+  property_count: 1
+  slug: aurinko-end-user-settings-dto
+- name: EventOrId
+  property_count: 7
+  slug: aurinko-event-or-id
+- name: Event
+  property_count: 24
+  slug: aurinko-event
+- name: EventsPageNext
+  property_count: 3
+  slug: aurinko-events-page-next
+- name: EventsPage
+  property_count: 4
+  slug: aurinko-events-page
+- name: FollowupConfig
+  property_count: 2
+  slug: aurinko-followup-config
+- name: FollowupRuleAggregateIn
+  property_count: 5
+  slug: aurinko-followup-rule-aggregate-in
+- name: FollowupRuleAggregateOut
+  property_count: 6
+  slug: aurinko-followup-rule-aggregate-out
+- name: FreeBusyRequest
+  property_count: 3
+  slug: aurinko-free-busy-request
+- name: FreeBusySchedulePage
+  property_count: 1
+  slug: aurinko-free-busy-schedule-page
 - name: GroupBookingInDto
   property_count: 15
   slug: aurinko-group-booking-in-dto
@@ -314,6 +476,72 @@ json_schemas:
 - name: GroupBookingUpdateDto
   property_count: 15
   slug: aurinko-group-booking-update-dto
+- name: MeetingResponse
+  property_count: 2
+  slug: aurinko-meeting-response
+- name: OkResponse
+  property_count: 1
+  slug: aurinko-ok-response
+- name: PreparedAuthToken
+  property_count: 1
+  slug: aurinko-prepared-auth-token
+- name: SeriesInfo
+  property_count: 5
+  slug: aurinko-series-info
+- name: SubscriptionResponse
+  property_count: 8
+  slug: aurinko-subscription-response
+- name: SuggestMeetingTimesRequest
+  property_count: 9
+  slug: aurinko-suggest-meeting-times-request
+- name: SuggestMeetingTimesResponse
+  property_count: 2
+  slug: aurinko-suggest-meeting-times-response
+- name: SyncStatus
+  property_count: 3
+  slug: aurinko-sync-status
+- name: SyncTasksPage
+  property_count: 4
+  slug: aurinko-sync-tasks-page
+- name: TaskCreateResponse
+  property_count: 3
+  slug: aurinko-task-create-response
+- name: TaskCreate
+  property_count: 9
+  slug: aurinko-task-create
+- name: TaskListCreate
+  property_count: 1
+  slug: aurinko-task-list-create
+- name: TaskListPage
+  property_count: 3
+  slug: aurinko-task-list-page
+- name: TaskList
+  property_count: 8
+  slug: aurinko-task-list
+- name: TaskListUpdate
+  property_count: 1
+  slug: aurinko-task-list-update
+- name: Task
+  property_count: 16
+  slug: aurinko-task
+- name: TaskUpdateResponse
+  property_count: 3
+  slug: aurinko-task-update-response
+- name: TaskUpdate
+  property_count: 9
+  slug: aurinko-task-update
+- name: TasksPage
+  property_count: 3
+  slug: aurinko-tasks-page
+- name: TrackingData
+  property_count: 16
+  slug: aurinko-tracking-data
+- name: WorkHoursRequest
+  property_count: 1
+  slug: aurinko-work-hours-request
+- name: WorkHoursResponse
+  property_count: 1
+  slug: aurinko-work-hours-response
 jsonld:
 - class_count: 120
   name: Aurinko Context
@@ -324,18 +552,18 @@ modified: '2026-10-19'
 name: Yoxel
 nav: Providers
 network: true
-overview: 'Yoxel publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Auth API, and 22 more. Tagged areas include Company, Integration, Email, Calendar, and Contacts.
+overview: 'Yoxel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Accounts API, Auth API, and 22 more. Tagged areas include Company, Integration, Email, Calendar, and Contacts.
 
 
   The Yoxel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Yoxel''s developer surface includes authentication, API reference, documentation, engineering blog, pricing, getting-started guide, and 19 more developer resources.'
+  Yoxel''s developer surface includes authentication, API reference, documentation, engineering blog, pricing, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Aurinko Plans Pricing
+- name: Yoxel Plans Pricing
   plan_count: 6
   slug: aurinko-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -350,29 +578,46 @@ rules:
     warn: 3
   slug: aurinko-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 15.1
+      score: 18.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 53.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.18
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.8
+    artifact_dirs: 35
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.1
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 36.3
+    contract_quality: 74.8
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 54.9
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 25
@@ -383,21 +628,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/aurinko/aurinko-2026-11-03T121329.png
 security:
 - kind: authentication
-  name: Aurinko Authentication
+  name: Yoxel Authentication
   slug: aurinko-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aurinko Domain Security
+  name: Yoxel Domain Security
   slug: aurinko-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

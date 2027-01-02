@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -203,6 +213,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/bitfinder-awair-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/bitfinder/terms/bitfinder-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitfinder-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitfinder/privacy/bitfinder-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitfinder-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitfinder/eligibility/bitfinder-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitfinder-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitfinder/ai-preferences/bitfinder-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitfinder-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitfinder/data-license/bitfinder-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitfinder-data-license.yml
 created: '2026-07-17'
 description: Bitfinder, Inc., doing business as Awair, builds indoor air quality (IAQ) monitors and a cloud platform used across homes, offices, schools, and commercial spaces. Its devices (Awair Element, Awair Omni, and 2nd Edition) measure the Awair Score along with temperature, humidity, CO2, chemicals (VOC), and fine dust (PM2.5). The Awair Home & OAuth Developer API lets developers, partners, and hobbyists read a user's registered devices and their air-data time series (latest, raw per-second, 5-minute-average, and 15-minute-average) on behalf of Awair users, authorized with an OAuth 2.0 or Developer Console Bearer token. Bitfinder was a Techstars portfolio company.
 image: https://cdn.prod.website-files.com/606ca67e54e3f68fa1be1f6b/652df95bec0aa957aba241bd_Frame%201060.png
@@ -211,14 +246,14 @@ modified: '2026-07-18'
 name: Bitfinder
 nav: Providers
 network: true
-overview: 'Bitfinder publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Air Data API, Devices API, and User API. Tagged areas include Company, Air Quality, IoT, Environmental Monitoring, and Smart Home.
+overview: 'Bitfinder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Air Data API, Devices API, and User API. Tagged areas include Company, Air Quality, IoT, Environmental Monitoring, and Smart Home.
 
 
   The Bitfinder catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitfinder''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 21 more developer resources.'
-random_paper: 15
+  Bitfinder''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Bitfinder Rate Limits
@@ -243,23 +278,34 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.8
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 38.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.04
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 13.6
-    developer_ergonomics: 58.9
+    contract_quality: 15.4
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 39.8
+    operational_transparency: 38.1
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,9 +321,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

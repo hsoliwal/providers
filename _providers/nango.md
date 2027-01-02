@@ -16,32 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -184,13 +195,49 @@ common:
   type: GitHubRepository
   url: https://github.com/NangoHQ/nango
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://mcp.nango.dev/mcp
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://nango.dev/docs/reference/backend/management-mcp
+- group: commercial
+  href: https://artifacts.apis.io/nango/terms/nango-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nango-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nango/privacy/nango-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nango-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nango/eligibility/nango-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nango-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nango/data-license/nango-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nango-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nangohq/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nangohq/nango
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nangohq/function-builder
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nangohq/ai-ide-prompts
 created: '2026-01-02'
 description: Nango.dev is a developer infrastructure platform that simplifies building product integrations with external APIs. It provides the infrastructure to build reliable, scalable integrations fast, including API authentication, a syncing framework, webhook handling, and observability, supporting over 400 APIs with 600+ pre-built integrations.
 features:
@@ -228,13 +275,13 @@ modified: '2026-09-06'
 name: Nango
 nav: Providers
 network: true
-overview: 'Nango publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Connections API, Integrations API, and 3 more. Tagged areas include AI Agents, Integration, OAuth, Syncing, and Unified API.
+overview: 'Nango publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Actions API, Connections API, Integrations API, and 3 more. Tagged areas include AI Agents, Integration, OAuth, Syncing, and Unified API.
 
 
   The Nango catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nango''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, developer portal, and 14 more developer resources.'
+  Nango''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, developer portal, and 22 more developer resources.'
 plans:
 - name: Nango Plans Pricing
   plan_count: 4
@@ -242,7 +289,7 @@ plans:
 - name: Nango Price Estimates
   plan_count: 0
   slug: nango-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Nango Rate Limits
@@ -261,24 +308,41 @@ rules:
     warn: 1
   slug: nango-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 15.1
+      score: 26.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.02
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 13.6
-    contract_quality: 46.3
-    developer_ergonomics: 52.4
+    contract_quality: 52.4
+    developer_ergonomics: 57.4
     discoverability: 66.7
-    operational_transparency: 55.3
-  previous_composite: 52.6
+    operational_transparency: 54.8
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     contracts:
@@ -292,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

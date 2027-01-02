@@ -21,30 +21,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Worldtimeapi Agentic Access
+  name: World Time API Agentic Access
   operation_count: 16
   slug: worldtimeapi-agentic-access
   summary_line: 16 operations
@@ -101,6 +111,11 @@ collections:
   name: World Time Geo Timezone.txt API
   slug: open-worldtimeapi-timezone-txt-api
 common:
+- group: other
+  href: https://artifacts.apis.io/worldtimeapi/capabilities/worldtimeapi-capability-edges.yml
+  title: World Time API Business Capability Map
+  type: CapabilityMap
+  url: capabilities/worldtimeapi-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -172,7 +187,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Worldtimeapi Finops
+  name: World Time API Finops
   primary_unit: ''
   service_category: ''
   slug: worldtimeapi-finops
@@ -191,25 +206,25 @@ jsonld:
   property_count: 31
   slug: worldtimeapi-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: World Time API
 nav: Providers
 network: true
-overview: 'World Time API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Geo API, Geo.txt API, Ip API, and 3 more. Tagged areas include Time, Timezone, World Time, UTC, and DST.
+overview: 'World Time API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Geo API, Geo.txt API, Ip API, and 3 more. Tagged areas include Time, Timezone, World Time, UTC, and DST.
 
 
   The World Time API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  World Time API''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  World Time API''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Worldtimeapi Plans Pricing
+- name: World Time API Plans Pricing
   plan_count: 5
   slug: worldtimeapi-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Worldtimeapi Rate Limits
+  name: World Time API Rate Limits
   slug: worldtimeapi-rate-limits
 rules:
 - authorship: generated
@@ -225,23 +240,34 @@ rules:
   slug: worldtimeapi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.58
+      facet: regulatory
+      mean: 15.1
+      score: 4.6
+      weight: 0.15
+    base: 28.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.46
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 48.7
-    developer_ergonomics: 11.9
+    contract_quality: 53.6
+    developer_ergonomics: 11.6
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 26.0
+    operational_transparency: 11.9
+  previous_composite: 26.5
   provenance:
     agentic_access: derived
     contracts:
@@ -254,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -265,7 +291,7 @@ score:
 screenshot: https://apis.io/screenshots/worldtimeapi/worldtimeapi-2026-06-20T201622.png
 security:
 - kind: domain-security
-  name: Worldtimeapi Domain Security
+  name: World Time API Domain Security
   slug: worldtimeapi-domain-security
   summary_line: TLSv1.3
 slug: worldtimeapi

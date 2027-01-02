@@ -15,37 +15,47 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 61.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 10
+- acting_count: 9
   human_in_the_loop: 0
-  name: Treasuryspring Agentic Access
+  name: TreasurySpring Agentic Access
   operation_count: 31
   slug: treasuryspring-agentic-access
-  summary_line: 31 operations · 10 acting
+  summary_line: 31 operations · 9 acting
 api_count: 1
 apis:
 - baseURL: https://api.treasuryspring.com/api/v1
@@ -161,7 +171,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/treasuryspring/capabilities/treasuryspring-capability-edges.yml
-  title: ''
+  title: TreasurySpring Business Capability Map
   type: CapabilityMap
   url: capabilities/treasuryspring-capability-edges.yml
 - group: docs
@@ -300,14 +310,14 @@ modified: '2026-07-21'
 name: TreasurySpring
 nav: Providers
 network: true
-overview: 'TreasurySpring publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Cells API, Entities API, and 10 more. Tagged areas include Company, Fintech, Cash Management, Treasury, and Investment.
+overview: 'TreasurySpring publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Calendar API, Cells API, Entities API, and 10 more. Tagged areas include Company, Fintech, Cash Management, Treasury, and Investment.
 
 
   The TreasurySpring catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   TreasurySpring''s developer surface includes authentication, sandbox, getting-started guide, engineering blog, signup flow, support, and 22 more developer resources.'
-random_paper: 18
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -323,29 +333,40 @@ rules:
   slug: treasuryspring-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 42.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.8
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.4
   facets:
-    access_clarity: 27.6
+    access_clarity: 5.3
     contract_governance: 18.2
-    contract_quality: 65.3
-    developer_ergonomics: 58.9
+    contract_quality: 72.4
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 15.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: no_resolvable_host
-  previous_composite: 43.8
+    operational_transparency: 19.0
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,21 +382,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/treasuryspring/treasuryspring-2026-08-17T082431.png
 security:
 - kind: authentication
-  name: Treasuryspring Authentication
+  name: TreasurySpring Authentication
   slug: treasuryspring-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Treasuryspring Domain Security
+  name: TreasurySpring Domain Security
   slug: treasuryspring-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

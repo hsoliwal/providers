@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Komodo provides a web application for managing servers, builds, deployments, and automated procedures as described in its documentation.
@@ -160,7 +170,7 @@ overview: 'Komodo is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Komodo''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, and 10 more developer resources.'
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -175,24 +185,35 @@ rules:
     warn: 1
   slug: komo-do-rules
 score:
-  band: emerging
-  composite: 21.6
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 27.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.02
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 20.2
-    developer_ergonomics: 38.1
+    contract_quality: 22.4
+    developer_ergonomics: 58.1
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 26.4
+    operational_transparency: 14.3
+  previous_composite: 26.8
   provenance:
     conformance: derived
     contracts:
@@ -206,21 +227,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/komo-do/komo-do-2026-11-03T134506.png
 security:
 - kind: authentication
-  name: Komo Do Authentication
+  name: Komodo Authentication
   slug: komo-do-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Komo Do Domain Security
+  name: Komodo Domain Security
   slug: komo-do-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: komo-do

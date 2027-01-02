@@ -23,33 +23,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 98
   human_in_the_loop: 0
-  name: Cloudally Agentic Access
-  operation_count: 14
+  name: CloudAlly Agentic Access
+  operation_count: 141
   slug: cloudally-agentic-access
-  summary_line: 14 operations · 4 acting
+  summary_line: 141 operations · 98 acting
 api_count: 1
 apis:
 - baseURL: https://api.cloudally.com
@@ -140,7 +150,7 @@ common:
   url: https://cybersecurity.opentext.com/blog/
 - group: other
   href: https://artifacts.apis.io/cloudally/capabilities/cloudally-capability-edges.yml
-  title: ''
+  title: CloudAlly Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudally-capability-edges.yml
 - group: agent
@@ -192,11 +202,6 @@ common:
   type: ParentCompany
   url: https://cybersecurity.opentext.com/legacy/cloudally/
 - group: docs
-  href: https://artifacts.apis.io/cloudally/openapi/_original/cloudally-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/cloudally-openapi.yml
-- group: docs
   href: https://artifacts.apis.io/cloudally/json-schema/cloudally-backup-task-schema.json
   title: ''
   type: JSONSchema
@@ -211,12 +216,27 @@ common:
   title: ''
   type: Spectral
   url: rules/cloudally-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudally/terms/cloudally-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudally-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudally/privacy/cloudally-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudally-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudally/compliance/cloudally-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudally-compliance.yml
 created: '2026-03-27'
 description: CloudAlly (now part of OpenText Cybersecurity) is a SaaS backup and recovery service that protects business data in Microsoft 365, Google Workspace, Salesforce, Box, Dropbox, SharePoint, and OneDrive. The platform offers automated daily backups, point-in-time restore, cross-user restore, granular search, and partner-portal multitenancy features. Beyond the web console, CloudAlly exposes a REST API at api.cloudally.com that lets administrators and partners automate backup-task management, restore/download requests, user provisioning, partner-portal operations, and billing reporting.
 finops:
 - has_sources: false
   method: generated
-  name: Cloudally Finops
+  name: CloudAlly Finops
   primary_unit: request
   service_category: API
   slug: cloudally-finops
@@ -236,21 +256,21 @@ modified: '2026-10-06'
 name: CloudAlly
 nav: Providers
 network: true
-overview: 'CloudAlly publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Authorization API, Backup management API, Billing management API, and 5 more. Tagged areas include Backup, Box, Data Protection, Disaster Recovery, and Dropbox.
+overview: 'CloudAlly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Authorization API, Backup management API, Billing management API, and 5 more. Tagged areas include Backup, Box, Data Protection, Disaster Recovery, and Dropbox.
 
 
   The CloudAlly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CloudAlly''s developer surface includes engineering blog, authentication, documentation, support, and 16 more developer resources.'
+  CloudAlly''s developer surface includes engineering blog, authentication, documentation, support, and 18 more developer resources.'
 plans:
-- name: Cloudally Plans Pricing
+- name: CloudAlly Plans Pricing
   plan_count: 3
   slug: cloudally-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Cloudally Rate Limits
+  name: CloudAlly Rate Limits
   slug: cloudally-rate-limits
 rules:
 - authorship: generated
@@ -278,54 +298,71 @@ rules:
   slug: cloudally-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.52
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: -2.6
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 51.8
-    developer_ergonomics: 28.6
+    contract_quality: 64.4
+    developer_ergonomics: 27.9
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 33.5
+    operational_transparency: 7.1
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 16
+      marker_coverage: 100.0
+      total: 8
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/cloudally/cloudally-2026-06-20T174540.png
 security:
 - kind: authentication
-  name: Cloudally Authentication
+  name: CloudAlly Authentication
   slug: cloudally-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cloudally Domain Security
+  name: CloudAlly Domain Security
   slug: cloudally-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cloudally Trust Center
+  name: CloudAlly Trust Center
   slug: cloudally-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 slug: cloudally
@@ -337,7 +374,7 @@ tags:
 - Dropbox
 - Google Workspace
 - Microsoft 365
-- OpenText
+- Open Text
 - SaaS Backup
 - Salesforce
 website: https://www.cloudally.com

@@ -19,33 +19,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 31
-  human_in_the_loop: 8
-  name: Xt Com Agentic Access
-  operation_count: 137
+- acting_count: 27
+  human_in_the_loop: 0
+  name: XT.COM Agentic Access
+  operation_count: 129
   slug: xt-com-agentic-access
-  summary_line: 137 operations · 31 acting · 8 human-in-the-loop
+  summary_line: 129 operations · 27 acting
 api_count: 2
 apis:
 - description: XT.COM spot trading REST API (v4) for market data, orders, balances, deposits and withdrawals. Documented at doc.xt.com/spot; no machine-readable contract is published for it.
@@ -56,21 +66,25 @@ apis:
   slug: tradekit-mcp
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Basic Error Controller
   name: XT.COM Basic Error Controller API
   slug: xt-com-basic-error-controller-api
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Contract Info Controller
   name: XT.COM 合约信息 API
   slug: xt-com-default-api
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Listen Key Controller
   name: XT.COM Listen Key API
   slug: xt-com-listenkey-api
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Smart Money Order Controller
   name: XT.COM 合约聪明钱 Order API
   slug: xt-com-order-api
@@ -81,16 +95,23 @@ apis:
   slug: xt-com-symbol-controller-api
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Symbol V 2 Controller
   name: XT.COM 获取交易对配置信息(v2) API
   slug: xt-com-v2-api
 - baseURL: https://fapi.xt.com/future/market
   baseurl_source: declared
+  conformant_ops: 0
   description: Symbol V 3 Controller
   name: XT.COM 获取交易对配置信息(v3) API
   slug: xt-com-v3-api
 artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/xt-com/capabilities/xt-com-capability-edges.yml
+  title: XT.COM Business Capability Map
+  type: CapabilityMap
+  url: capabilities/xt-com-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/xt-com/rate-limits/xt-com-rate-limits.yml
   title: ''
@@ -270,17 +291,17 @@ modified: '2026-10-13'
 name: XT.COM
 nav: Providers
 network: true
-overview: 'XT.COM publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Basic Error Controller API, 合约信息 API, Listen Key API, and 6 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Futures.
+overview: 'XT.COM publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Basic Error Controller API, 合约信息 API, Listen Key API, and 6 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Futures.
 
 
   The XT.COM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  XT.COM''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
+  XT.COM''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 21 more developer resources.'
 random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Xt Com Rate Limits
+  name: XT.COM Rate Limits
   slug: xt-com-rate-limits
 rules:
 - authorship: generated
@@ -296,24 +317,41 @@ rules:
     warn: 1
   slug: xt-com-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 20.6
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.36
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.7
   facets:
-    access_clarity: 11.8
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 38.1
+    contract_quality: 60.7
+    developer_ergonomics: 55.8
     discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 40.9
+    operational_transparency: 23.8
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,23 +366,23 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/xt-com/xt-com-2026-11-03T150315.png
 security:
 - kind: authentication
-  name: Xt Com Authentication
+  name: XT.COM Authentication
   slug: xt-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Xt Com Domain Security
+  name: XT.COM Domain Security
   slug: xt-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: xt-com
 tags:
 - Company

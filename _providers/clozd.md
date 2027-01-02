@@ -17,30 +17,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 60.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -73,8 +83,8 @@ apis:
   description: The /programs/:program_id/deals/:deal_id API from Clozd — 1 operation(s) for /programs/:program_id/deals/:deal_id.
   name: Clozd /programs/:program Id/deals/:deal ID API
   slug: clozd-programs-program-id-deals-deal-id-api
-- baseURL: https://app.clozd.com/public-api/v3
-  baseurl_source: declared
+- baseURL: https://app.clozd.com/public-api/v1
+  baseurl_source: contract
   description: The /programs/:program_id/deals/import API from Clozd — 1 operation(s) for /programs/:program_id/deals/import.
   name: Clozd /programs/:program Id/deals/import API
   slug: clozd-programs-program-id-deals-import-api
@@ -114,7 +124,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/clozd/capabilities/clozd-capability-edges.yml
-  title: ''
+  title: Clozd Business Capability Map
   type: CapabilityMap
   url: capabilities/clozd-capability-edges.yml
 - group: other
@@ -187,6 +197,10 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.clozd.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.clozd.com/product/platform/software-integrations
 - group: agent
   href: https://artifacts.apis.io/clozd/mcp/clozd-mcp.yml
   title: ''
@@ -292,6 +306,40 @@ common:
   title: ''
   type: Overlay
   url: overlays/clozd-data-api-v3-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/clozd/terms/clozd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clozd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clozd/privacy/clozd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clozd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clozd/compliance/clozd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clozd-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clozd/eligibility/clozd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clozd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clozd/ai-preferences/clozd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clozd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clozd/data-license/clozd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clozd-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/clozd/clozd-mcp-skills
 created: '2026-08-02'
 description: 'Clozd is a Lehi, Utah based decision-intelligence and win-loss analysis platform that collects structured buyer feedback — through human-led live interviews, AI-assisted Flex interviews, and autonomous Flow interviews — and turns it into decision drivers, competitor sentiment, win rates, and verbatim buyer quotes for sales, marketing, product, and customer-success teams. The platform integrates with Salesforce, HubSpot, Microsoft Dynamics, Gong, Slack, Calendly, Outlook, and Gmail, and exposes two public programmatic surfaces: the versioned Clozd Data API (v1/v2/v3) documented with OpenAPI 3.0.3 and Swagger UI at app.clozd.com for importing deals and participants and exporting programs, deals, touchpoints, responses, transcripts, and competitors; and a hosted, OAuth 2.0 protected Model Context Protocol server at mcp.clozd.com that gives Claude, ChatGPT, Cursor, Copilot, Windsurf, Antigravity, and Gemini CLI direct tool access to the same win-loss data.'
 finops:
@@ -312,18 +360,18 @@ modified: '2026-08-14'
 name: Clozd
 nav: Providers
 network: true
-overview: 'Clozd publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including /programs API, /programs/:program Id/competitors API, /programs/:program Id/deals API, and 5 more. Tagged areas include Win-Loss Analysis, Customer Feedback, Decision Intelligence, Sales Intelligence, and Market Research.
+overview: 'Clozd publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including /programs API, /programs/:program Id/competitors API, /programs/:program Id/deals API, and 5 more. Tagged areas include Win-Loss Analysis, Customer Feedback, Decision Intelligence, Sales Intelligence, and Market Research.
 
 
   The Clozd catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clozd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 32 more developer resources.'
+  Clozd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 40 more developer resources.'
 plans:
 - name: Clozd Plans Pricing
   plan_count: 0
   slug: clozd-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Clozd Rate Limits
@@ -347,24 +395,47 @@ scopes:
   slug: clozd-scopes
   summary_line: 5 scopes · authorizationCode/clientCredentials/refreshToken
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.62
+      facet: regulatory
+      mean: 15.1
+      score: 45.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 54.2
-    developer_ergonomics: 58.9
+    contract_quality: 59.0
+    developer_ergonomics: 57.6
     discoverability: 73.3
-    operational_transparency: 13.2
-  previous_composite: 54.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -384,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: half
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.3
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The SpacetimeDB HTTP API lets clients and tools interact with SpacetimeDB databases: publish and delete database modules, manage database names, retrieve schema and logs, invoke reducers, run SQL quer'
@@ -180,6 +190,35 @@ common:
   title: ''
   type: DomainSecurity
   url: security/clockwork-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/clockwork-labs/terms/clockwork-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clockwork-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clockwork-labs/privacy/clockwork-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clockwork-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clockwork-labs/eligibility/clockwork-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clockwork-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clockwork-labs/ai-preferences/clockwork-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clockwork-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clockwork-labs/data-license/clockwork-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clockwork-labs-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://spacetimedb.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Clockwork Labs is a San Francisco software company (founded 2019) that builds SpacetimeDB, a relational database that is also an application server: developers upload their schema and server-side business logic as a WebAssembly "module" (written in Rust, C#, TypeScript, or C++) directly into the database, and clients connect over WebSocket to invoke reducers and subscribe to real-time state updates with no separate application server in between. SpacetimeDB exposes a versioned HTTP API (/v1/database and /v1/identity) for publishing modules, invoking reducers, running SQL, streaming subscriptions, and managing identities and JWT tokens, plus a first-party `spacetime` CLI and client SDKs for TypeScript, C#/Unity, Rust, Python, and C++. It is the production backend of BitCraft, the company''s MMO. Clockwork Labs is backed by a16z, Supercell, Firstminute Capital, Skycatcher, 1Up Ventures, and Supernode.'
 image: https://spacetimedb.com/og-home.png
@@ -191,27 +230,38 @@ network: true
 overview: 'Clockwork Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Database, Real-Time, WebSocket, and Game Backend.
 
 
-  Clockwork Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 23 more developer resources.'
-random_paper: 22
+  Clockwork Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
+random_paper: 38
 score:
   band: thin
-  composite: 37.9
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.71
+      facet: regulatory
+      mean: 15.1
+      score: 19.8
+      weight: 0.15
+    base: 38.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.22
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 37.9
+    operational_transparency: 31.0
+  previous_composite: 39.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -221,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

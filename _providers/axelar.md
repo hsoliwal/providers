@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Free
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,26 +21,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -106,7 +119,7 @@ common:
   type: Releases
   url: https://github.com/axelarnetwork/axelarjs-sdk/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/axelarnetwork/axelarjs-sdk/blob/main/LICENSE
 - group: agent
@@ -196,7 +209,7 @@ modified: '2026-06-13'
 name: Axelar
 nav: Providers
 network: true
-overview: 'Axelar publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chains API, Contracts API, Health API, and 6 more. Tagged areas include Blockchain, Cross-Chain, Interoperability, Web3, and General Message Passing.
+overview: 'Axelar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Chains API, Contracts API, Health API, and 6 more. Tagged areas include Blockchain, Cross-Chain, Interoperability, Web3, and General Message Passing.
 
 
   The Axelar catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -207,7 +220,7 @@ plans:
 - name: Axelar Plans Pricing
   plan_count: 2
   slug: axelar-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Axelar Rate Limits
@@ -226,26 +239,48 @@ rules:
   slug: axelar-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.6
+      facet: regulatory
+      mean: 15.1
+      score: 4.4
+      weight: 0.15
+    - against: base
+      contribution: -0.16
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 35.2
-    developer_ergonomics: 23.8
+    contract_quality: 39.7
+    developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 24.0
+  previous_composite: 23.5
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -60,7 +70,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/vori/capabilities/vori-capability-edges.yml
-  title: ''
+  title: Vori Business Capability Map
   type: CapabilityMap
   url: capabilities/vori-capability-edges.yml
 - group: company
@@ -168,6 +178,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/vori/terms/vori-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vori-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vori/privacy/vori-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vori-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vori/eligibility/vori-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vori-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vori/data-license/vori-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vori-data-license.yml
 created: '2026-07-17'
 description: Vori is a connected point-of-sale and operations platform built exclusively for independent grocery stores, unifying checkout, payments (EBT, eWIC, contactless, gift cards), loyalty and SMS marketing, ordering, receiving, invoice processing, inventory, pricing automation, and reporting in one system. The Vori REST API at api.vori.com lets grocers and their integrations read and manage store catalog data — store products, pricing rules, product history, and search — using bearer-token authentication.
 image: https://cdn.prod.website-files.com/696a48a7323254ea5a7ab884/696a48a7323254ea5a7ab8c0_logo.png
@@ -182,8 +212,8 @@ overview: 'Vori publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Vori catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vori''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 18 more developer resources.'
-random_paper: 16
+  Vori''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 22 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -198,24 +228,41 @@ rules:
     warn: 1
   slug: vori-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 19.5
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.98
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 45.9
-    developer_ergonomics: 49.4
+    contract_quality: 52.1
+    developer_ergonomics: 48.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.4
+    operational_transparency: 4.8
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,9 +278,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

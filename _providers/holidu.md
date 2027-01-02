@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -163,7 +173,7 @@ apis:
   description: The Testa API from Holidu — 1 operation(s) for testa.
   name: Holidu Testa API
   slug: holidu-testa-api
-artifact_total: 55
+artifact_total: 54
 asyncapis:
 - description: ''
   name: Holidu Webhooks
@@ -238,7 +248,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/holidu/capabilities/holidu-capability-edges.yml
-  title: ''
+  title: Holidu Business Capability Map
   type: CapabilityMap
   url: capabilities/holidu-capability-edges.yml
 - group: other
@@ -399,6 +409,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/holidu/deprecation/holidu-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/holidu-deprecation-policy.yml
 created: '2026-07-17'
 description: 'Holidu is a Munich-based vacation-rental search engine and short-term-rental technology company that helps travellers find and book holiday homes and helps property owners and managers distribute their inventory. Holidu exposes a public Developer Hub with two production REST APIs: the Affiliate API, for searching offers, retrieving property details, checking real-time availability and syncing changes; and the Connectivity (provider) API, a v2 property-management surface of ~50 operations covering apartments, multi-unit listings, descriptions, photos, facilities, reviews, rates, length-of-stay pricing, availability, extra costs, discounts, booking terms, payment and cancellation configuration, and bookings. Authentication is via per-partner API keys (with an OAuth 2.0 security service and Bearer-JWT callbacks), sandbox and production hosts are separated, and Holidu runs a HackerOne bug-bounty program. Holidu is backed by EQT Ventures, HV Capital and Northzone.'
 image: https://www.holidu.com/favicon.ico
@@ -407,14 +422,14 @@ modified: '2026-09-16'
 name: Holidu
 nav: Providers
 network: true
-overview: 'Holidu publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apartment API, Availabilities API, Availability API, and 20 more. Tagged areas include Company, Travel And Leisure, Vacation Rentals, Short-Term Rental, and Hospitality.
+overview: 'Holidu publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Apartment API, Availabilities API, Availability API, and 20 more. Tagged areas include Company, Travel And Leisure, Vacation Rentals, Short-Term Rental, and Hospitality.
 
 
   The Holidu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Holidu''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 28 more developer resources.'
-random_paper: 21
+  Holidu''s developer surface includes documentation, API reference, getting-started guide, changelog, support, signup flow, authentication, and 29 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -428,29 +443,41 @@ rules:
     info: 3
     warn: 11
   slug: holidu-rules
-scopes:
-- name: Holidu Scopes
-  scope_count: 0
-  slug: holidu-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.2
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.65
+      facet: regulatory
+      mean: 15.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 42.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.7
-    developer_ergonomics: 44.6
+    contract_quality: 62.4
+    developer_ergonomics: 43.6
     discoverability: 78.6
-    operational_transparency: 60.5
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -459,7 +486,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 44.3
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,9 +502,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

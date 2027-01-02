@@ -15,37 +15,47 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 4
-  name: Vonage Video Agentic Access
+  name: Vonage Video API Agentic Access
   operation_count: 33
   slug: vonage-video-agentic-access
   summary_line: 33 operations · 24 acting · 4 human-in-the-loop
@@ -179,12 +189,16 @@ common:
   title: ''
   type: FinOps
   url: finops/vonage-video-finops.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/vonage/video-api-ai-skills
 created: '2026-06-20'
 description: Vonage Video API (formerly OpenTok / TokBox) is a programmable live video platform for building real-time interactive video, voice, and messaging into apps. Its REST API on the Vonage Video Cloud creates sessions and drives advanced server-side features - recording (archives), live streaming broadcasts, signaling, SIP interconnect, and the Experience Composer render service - authenticated with JWT Bearer tokens.
 finops:
 - has_sources: true
   method: generated
-  name: Vonage Video Finops
+  name: Vonage Video API Finops
   primary_unit: ''
   service_category: Communications and Media
   slug: vonage-video-finops
@@ -195,21 +209,21 @@ modified: '2026-10-06'
 name: Vonage Video API
 nav: Providers
 network: true
-overview: 'Vonage Video API publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archives API, Broadcasts API, Captions API, and 6 more. Tagged areas include Video, WebRTC, Live Streaming, Real-Time Communication, and CPaaS.
+overview: 'Vonage Video API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Archives API, Broadcasts API, Captions API, and 6 more. Tagged areas include Video, WebRTC, Live Streaming, Real-Time Communication, and CPaaS.
 
 
   The Vonage Video API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vonage Video API''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  Vonage Video API''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Vonage Video Plans Pricing
+- name: Vonage Video API Plans Pricing
   plan_count: 3
   slug: vonage-video-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 7
-  name: Vonage Video Rate Limits
+  name: Vonage Video API Rate Limits
   slug: vonage-video-rate-limits
 rules:
 - authorship: generated
@@ -226,7 +240,24 @@ rules:
   slug: vonage-video-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.18
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -234,15 +265,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.4
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.9
+    contract_quality: 50.5
+    developer_ergonomics: 37.7
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +286,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -265,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/vonage-video/vonage-video-2026-06-20T201136.png
 security:
 - kind: authentication
-  name: Vonage Video Authentication
+  name: Vonage Video API Authentication
   slug: vonage-video-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vonage Video Domain Security
+  name: Vonage Video API Domain Security
   slug: vonage-video-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: vonage-video

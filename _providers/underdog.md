@@ -17,30 +17,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'The Universal Commerce Protocol (UCP) shopping service Underdog serves from its own domain. A remote MCP endpoint that answers tools/list anonymously with 13 tools covering catalog search and lookup, '
@@ -174,6 +184,31 @@ common:
   title: ''
   type: Login
   url: https://account.underdog.shop/
+- group: commercial
+  href: https://artifacts.apis.io/underdog/terms/underdog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/underdog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/underdog/privacy/underdog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/underdog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/underdog/eligibility/underdog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/underdog-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/underdog/ai-preferences/underdog-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/underdog-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/underdog/data-license/underdog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/underdog-data-license.yml
 created: '2026-08-17'
 description: 'Underdog (legal entity Older is Better, RCS Nantes 918 609 629) is a French direct-to-consumer retailer of professionally refurbished large home appliances and televisions — washing machines, fridges, dishwashers, tumble dryers, ovens, cookers, freezers, wine cabinets, TVs and Thermomix — reconditioned in France and sold at up to 50% below new with a two-year warranty, delivery, installation and old-appliance takeback. It is a circular-economy / climate-tech company backed by Serena. Underdog has no developer programme and publishes no OpenAPI, but its storefront runs on Shopify and it exposes a genuine, live agent-commerce surface on its own domain: an /llms.txt and /agents.md agent instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, two anonymously-listable remote MCP endpoints (a 13-tool UCP commerce server and a 1-tool storefront policy server), an introspectable Shopify Storefront GraphQL API, RFC 8414 / RFC 9728 OAuth metadata,
   and read-only product and collection JSON endpoints.'
@@ -190,7 +225,7 @@ network: true
 overview: 'Underdog is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate Tech, Circular Economy, Refurbished Electronics, and Home Appliances.
 
 
-  Underdog''s developer surface includes engineering blog, documentation, authentication, support, and 21 more developer resources.'
+  Underdog''s developer surface includes engineering blog, documentation, authentication, support, and 26 more developer resources.'
 plans:
 - name: Underdog Plans Pricing
   plan_count: 0
@@ -207,22 +242,33 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.5
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 15.1
+      score: 31.3
+      weight: 0.15
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 9.3
-    developer_ergonomics: 30.4
+    contract_quality: 10.7
+    developer_ergonomics: 29.7
     discoverability: 71.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +277,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 26.5
+  previous_composite: 29.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -241,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,35 +18,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 22.8
+  scored_at: '2026-12-20'
+api_count: 1
 apis:
 - description: Public API for Dataedo allowing integration with Dataedo portal, requires authorization token and appropriate license.
   name: Dataedo Public API
   slug: dataedo-public-api
-- description: The Public API from Dataedo — 4 operation(s) for public.
-  name: Dataedo Public API
-  slug: dataedo-public-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/dataedo/plans/dataedo-plans-pricing.yml
@@ -141,6 +148,36 @@ common:
   title: ''
   type: Support
   url: https://dataedo.com/add-ticket
+- group: commercial
+  href: https://artifacts.apis.io/dataedo/terms/dataedo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dataedo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dataedo/privacy/dataedo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataedo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataedo/compliance/dataedo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataedo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dataedo/eligibility/dataedo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dataedo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dataedo/ai-preferences/dataedo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dataedo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dataedo/data-license/dataedo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dataedo-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Public API requires an authorization token and appropriate license, blocking unauthenticated access.
@@ -157,13 +194,13 @@ modified: '2026-10-13'
 name: Dataedo
 nav: Providers
 network: true
-overview: 'Dataedo is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Public API, and 1 more. Tagged areas include Data Governance, Data Quality, Metadata Management, Data Catalog, and Business Intelligence.
+overview: 'Dataedo is listed with 1 API on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Data Governance, Data Quality, Metadata Management, Data Catalog, and Business Intelligence.
 
 
   The Dataedo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dataedo''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 14 more developer resources.'
+  Dataedo''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 20 more developer resources.'
 plans:
 - name: Dataedo Plans Pricing
   plan_count: 3
@@ -184,23 +221,40 @@ rules:
   slug: dataedo-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 15.1
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 9.4
-    developer_ergonomics: 17.9
+    contract_quality: 11.7
+    developer_ergonomics: 34.9
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 38.7
+    operational_transparency: 23.8
+  previous_composite: 38.9
   provenance:
     conformance: derived
     contracts:
@@ -214,10 +268,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

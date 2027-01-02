@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 0
-  name: Tago Io Agentic Access
+  name: TagoIO Agentic Access
   operation_count: 107
   slug: tago-io-agentic-access
   summary_line: 107 operations · 65 acting
@@ -298,7 +308,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tago-io/capabilities/tago-io-capability-edges.yml
-  title: ''
+  title: TagoIO Business Capability Map
   type: CapabilityMap
   url: capabilities/tago-io-capability-edges.yml
 - group: build
@@ -397,19 +407,23 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/tago-io/refs/heads/main/json-ld/tago-io-context.jsonld
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/tago-io/mcp-server
 created: '2026-06-12'
 description: TagoIO is an IoT cloud application development platform that enables businesses to build, deploy, and manage IoT applications with a comprehensive REST API. The platform provides full programmatic control over devices, dashboards, data storage, analysis scripts, alerts, and user management. TagoIO exposes regional REST API endpoints covering device data ingestion, entity management, access control policies, and file storage, all secured with token-based authentication. Plans range from a free tier supporting five devices up to an enterprise-grade TagoDeploy option supporting millions of devices with dedicated cloud instances and customizable rate limits.
 examples:
 - key_count: 4
-  name: Tago Io List Devices Example
+  name: TagoIO List Devices Example
   slug: tago-io-list-devices-example
 - key_count: 4
-  name: Tago Io Send Device Data Example
+  name: TagoIO Send Device Data Example
   slug: tago-io-send-device-data-example
 finops:
 - has_sources: true
   method: derived
-  name: Tago Io Finops
+  name: TagoIO Finops
   primary_unit: subscription
   service_category: ''
   slug: tago-io-finops
@@ -432,24 +446,24 @@ modified: '2026-06-12'
 name: TagoIO
 nav: Providers
 network: true
-overview: 'TagoIO publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Management API, Account API, Backup API, and 19 more. Tagged areas include IoT, Devices, Data Storage, Dashboards, and Analysis.
+overview: 'TagoIO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Access Management API, Account API, Backup API, and 19 more. Tagged areas include IoT, Devices, Data Storage, Dashboards, and Analysis.
 
 
   The TagoIO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TagoIO''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, CLI, and 18 more developer resources.'
+  TagoIO''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, CLI, and 19 more developer resources.'
 plans:
-- name: Tago Io Plans Pricing
+- name: TagoIO Plans Pricing
   plan_count: 7
   slug: tago-io-plans-pricing
-- name: Tago Io Price Estimates
+- name: TagoIO Price Estimates
   plan_count: 0
   slug: tago-io-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 7
-  name: Tago Io Rate Limits
+  name: TagoIO Rate Limits
   slug: tago-io-rate-limits
 rules:
 - authorship: generated
@@ -465,23 +479,40 @@ rules:
   slug: tago-io-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 15.1
+      score: 18.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.55
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 82.8
+    artifact_dirs: 27
+    catalog_earned: 78.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 32.3
+    catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.4
   facets:
-    access_clarity: 57.9
-    contract_governance: 23.5
-    contract_quality: 67.9
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 47.1
+    access_clarity: 46.8
+    contract_governance: 9.8
+    contract_quality: 76.0
+    developer_ergonomics: 40.0
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -494,9 +525,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -504,15 +535,15 @@ score:
 screenshot: https://apis.io/screenshots/tago-io/tago-io-2026-06-20T194853.png
 security:
 - kind: authentication
-  name: Tago Io Authentication
+  name: TagoIO Authentication
   slug: tago-io-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Tago Io Domain Security
+  name: TagoIO Domain Security
   slug: tago-io-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Tago Io Trust Center
+  name: TagoIO Trust Center
   slug: tago-io-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
 slug: tago-io

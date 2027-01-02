@@ -16,40 +16,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 27
-  human_in_the_loop: 1
-  name: Done Agentic Access
-  operation_count: 27
+- acting_count: 20
+  human_in_the_loop: 0
+  name: _done Agentic Access
+  operation_count: 20
   slug: done-agentic-access
-  summary_line: 27 operations · 27 acting · 1 human-in-the-loop
+  summary_line: 20 operations · 20 acting
 api_count: 26
 apis:
 - description: Single-page agent-native catalog of the 27 _done pay-per-call utility APIs. Publishes a real llms.txt, a robots.txt, a sitemap.xml and an x402 resource manifest at /.well-known/x402.json listing every
@@ -237,7 +247,7 @@ common:
   url: https://www.underscoredone.com/
 - group: other
   href: https://artifacts.apis.io/done/capabilities/done-capability-edges.yml
-  title: ''
+  title: _done Business Capability Map
   type: CapabilityMap
   url: capabilities/done-capability-edges.yml
 - group: other
@@ -474,6 +484,10 @@ common:
   title: ''
   type: Packages
   url: packages/done-packages.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/underscoredone/x402-tools-skill
 created: '2026-08-10'
 description: '_done is an agent-native catalog of 27 single-purpose utility REST APIs — network and DNS lookups, domain intelligence, email-authentication checks, HTTP and SEO inspection, OCR, screenshots, hashing, JSON tooling, web3 resolution and finance calculators. There are no accounts, no signups and no API keys: every call is metered individually at $0.01 in USDC over the x402 protocol, settled on Base Mainnet or Solana Mainnet through the Coinbase CDP facilitator. Each service runs on its own subdomain, exposes a single POST operation, and publishes its own OpenAPI 3.1.0 spec annotated for AI agents with x-ai-instructions, x-guidance, x-pricing and x-402 payment metadata. Discovery is served from /.well-known/x402.json, /llms.txt, robots.txt and sitemap.xml. There is no MCP server, no A2A agent card, no SDK, no changelog, no status page and no published terms of service.'
 image: https://underscoredone.com/logo.png
@@ -482,21 +496,21 @@ modified: '2026-08-11'
 name: _done
 nav: Providers
 network: true
-overview: '_done publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including asn lookup API, Data API, directory submission API, and 17 more. Tagged areas include Developer Tools, Utility APIs, AI Agents, Agent-Native, and x402.
+overview: '_done publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including asn lookup API, Data API, directory submission API, and 17 more. Tagged areas include Developer Tools, Utility APIs, AI Agents, Agent-Native, and x402.
 
 
   The _done catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  _done''s developer surface includes documentation, API reference, support, authentication, code examples, pricing, and 44 more developer resources.'
+  _done''s developer surface includes documentation, API reference, support, authentication, code examples, pricing, and 45 more developer resources.'
 plans:
-- name: Done Plans Pricing
+- name: _done Plans Pricing
   plan_count: 1
   slug: done-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Done Rate Limits
+  name: _done Rate Limits
   slug: done-rate-limits
 rules:
 - authorship: generated
@@ -513,7 +527,24 @@ rules:
   slug: done-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 13.2
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.06
   coverage:
     artifact_dirs: 27
     catalog_earned: 47.5
@@ -521,15 +552,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 58.9
-    developer_ergonomics: 44.6
+    contract_quality: 66.3
+    developer_ergonomics: 43.6
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 36.8
+    operational_transparency: 4.8
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -545,9 +576,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -555,11 +586,11 @@ score:
 screenshot: https://apis.io/screenshots/done/done-2026-09-02T145256.png
 security:
 - kind: authentication
-  name: Done Authentication
+  name: _done Authentication
   slug: done-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Done Domain Security
+  name: _done Domain Security
   slug: done-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6
@@ -593,6 +624,6 @@ tags:
 - SEO
 - OCR
 - Data
-- fintech-calculators
+- Fintech Calculators
 website: https://www.underscoredone.com/
 ---

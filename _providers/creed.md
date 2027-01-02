@@ -11,40 +11,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 122
+- acting_count: 132
   human_in_the_loop: 1
   name: Creed Agentic Access
-  operation_count: 207
+  operation_count: 231
   slug: creed-agentic-access
-  summary_line: 207 operations · 122 acting · 1 human-in-the-loop
+  summary_line: 231 operations · 132 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.usecreed.com
@@ -467,6 +477,11 @@ collections:
   name: Creed achievements webhooks API
   slug: open-creed-webhooks-api
 common:
+- group: other
+  href: https://artifacts.apis.io/creed/capabilities/creed-capability-edges.yml
+  title: Creed Business Capability Map
+  type: CapabilityMap
+  url: capabilities/creed-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/creed/mcp/creed-mcp.yml
   title: ''
@@ -531,6 +546,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://usecreed.com/faq/
+- group: commercial
+  href: https://artifacts.apis.io/creed/terms/creed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/creed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/creed/privacy/creed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/creed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/creed/eligibility/creed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/creed-eligibility.yml
 created: '2026-07-17'
 description: Creed (Creed Labs, operated by Lemon Tree Labs Inc.) is a Brooklyn-based faith-tech company building an AI-powered Bible study, prayer, and Christian community app used by more than two million people. The consumer product pairs a voice-enabled AI companion (Lenny) with daily prayers, devotionals, scripture retrieval, a moderated prayer wall, learning plans, gratitude and prayer journaling, friend streaks, church discovery, leaderboards, and gamification. Creed also ships tools for churches and creators to grow and engage their congregations. Its public backend is a FastAPI service at api.usecreed.com exposing 191 operations across chatbot, prayer, church-admin, social, and gamification domains, secured with Supabase-issued JWT bearer tokens.
 image: https://usecreed.com/images/creed_logo_lg.png
@@ -539,14 +569,14 @@ modified: '2026-07-18'
 name: Creed
 nav: Providers
 network: true
-overview: 'Creed publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Achievements API, Admin Analytics API, Auth API, and 51 more. Tagged areas include Company, Faith, Religion, Christianity, and Bible.
+overview: 'Creed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Achievements API, Admin Analytics API, Auth API, and 51 more. Tagged areas include Company, Faith, Religion, Christianity, and Bible.
 
 
   The Creed catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Creed''s developer surface includes authentication, engineering blog, support, and 11 more developer resources.'
-random_paper: 11
+  Creed''s developer surface includes authentication, engineering blog, support, and 15 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -562,20 +592,37 @@ rules:
   slug: creed-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 17.9
+      score: 18.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 46.9
-    developer_ergonomics: 37.5
+    contract_quality: 51.4
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -585,15 +632,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.6
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 52.4
-      total: 103
+      marker_coverage: 100.0
+      total: 54
     mcp: derived
     skills: derived
   regulatory:
@@ -601,9 +648,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -617,7 +664,7 @@ security:
 - kind: domain-security
   name: Creed Domain Security
   slug: creed-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Chat with the Creed AI companion (Lenny)

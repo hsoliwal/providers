@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.biodock.ai/api/external
@@ -77,7 +87,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/biodock/capabilities/biodock-capability-edges.yml
-  title: ''
+  title: Biodock Business Capability Map
   type: CapabilityMap
   url: capabilities/biodock-capability-edges.yml
 - group: company
@@ -176,6 +186,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/biodock/terms/biodock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/biodock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/biodock/privacy/biodock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/biodock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/biodock/compliance/biodock-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/biodock-compliance.yml
 created: '2026-07-17'
 description: Biodock is an AI platform that makes deep learning easy to train, run, and interpret on biological and microscopy images, dramatically accelerating R&D image analysis. Researchers upload microscopy images, label and train fully-automated deep AI models in a visual labeler (no code required), and run those models across large datasets to segment, classify, and quantify objects such as cells - producing results comparable to flow cytometry along with downloadable object-level and aggregate data. Biodock is used by academic labs and Fortune 500 biopharma and life-science organizations, and is SOC 2 Type II and ISO 27001 certified. Beyond the visual app, Biodock exposes a public REST API (beta) for uploading files to the Biodock Filesystem, submitting analysis jobs against published pipelines, tracking job progress, and downloading results and segmentation masks - so analysis can be scripted and integrated into internal tools and imaging pipelines.
 image: https://cdn.prod.website-files.com/63213d26df394911486f698e/637bb41c1cac3a4ded2e9f23_SEOImage.jpg
@@ -184,13 +209,13 @@ modified: '2026-10-06'
 name: Biodock
 nav: Providers
 network: true
-overview: 'Biodock publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis Jobs API, Auth API, Files API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Image Analysis, and Microscopy.
+overview: 'Biodock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analysis Jobs API, Auth API, Files API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Image Analysis, and Microscopy.
 
 
   The Biodock catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Biodock''s developer surface includes documentation, signup flow, engineering blog, support, and 19 more developer resources.'
+  Biodock''s developer surface includes documentation, signup flow, engineering blog, support, and 22 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -207,23 +232,40 @@ rules:
   slug: biodock-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 12.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 43.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 43.4
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 51.7
-    developer_ergonomics: 58.9
+    contract_quality: 56.6
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 49.4
+    operational_transparency: 23.8
+  previous_composite: 45.6
   provenance:
     conformance: derived
     contracts:
@@ -238,9 +280,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

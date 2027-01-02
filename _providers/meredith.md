@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.6
-  scored_at: '2026-11-06'
+  score: 12.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Meredith Agentic Access
+  name: Dotdash Meredith / People Inc Agentic Access
   operation_count: 0
   slug: meredith-agentic-access
   summary_line: 0 operations
@@ -304,6 +314,31 @@ common:
   title: ''
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/meredith/main/json-ld/meredith-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/meredith/terms/meredith-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meredith-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meredith/privacy/meredith-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meredith-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meredith/eligibility/meredith-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meredith-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/meredith/ai-preferences/meredith-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/meredith-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/meredith/data-license/meredith-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meredith-data-license.yml
 created: '2025-05-05'
 description: 'Profile for People Inc (formerly Dotdash Meredith) in the API Evangelist network. America''s largest digital and print publisher, operating 40+ brands including PEOPLE, Better Homes & Gardens, Allrecipes, Investopedia, Verywell, Food & Wine, Southern Living, Real Simple, Travel + Leisure, Byrdie, InStyle, The Spruce, EatingWell, Serious Eats, Simply Recipes, Brides, Health, Shape, Parents, Entertainment Weekly, Lifewire, TreeHugger, TripSavvy, The Balance, and more. An IAC (NASDAQ: IAC) operating company since the December 2021 merger of Dotdash and Meredith Corporation ($2.7B transaction); rebranded to "People Inc." on July 31, 2025 to elevate the company''s flagship brand. There is no public read/write developer API surface — the addressable machine-readable surface is per-brand RSS feeds, XML sitemaps, robots.txt policy declarations, and the D/Cipher intent-based contextual advertising platform sold as a B2B media buy (no self-serve developer console). All major brand domains
   explicitly disallow ClaudeBot, anthropic-ai, CCBot, PerplexityBot and 70+ other AI crawlers in robots.txt — with the OpenAI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User) notably exempted down to a single /thmb/ path, and sponsored-content paths (*/presented/, */integrated/) carved back OUT of the denylist so advertiser content stays crawlable while editorial does not. The policy is enforced at the Cloudflare edge as well as declared: as of 2026-08-12 every People Inc host answers a declared AI crawler with HTTP 402 Payment Required and the body "If you wish to license content from People Inc, please contact contentlicensing@people.inc". Discovery metadata (robots.txt, sitemap.xml, google-news-sitemap.xml and an RFC 9116 security.txt pointing at a private HackerOne program) is served at 200 to every client; article and RSS paths return 403 to every non-browser client. The map is open, the corpus is not.'
@@ -320,7 +355,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Meredith Finops
+  name: Dotdash Meredith / People Inc Finops
   primary_unit: ''
   service_category: ''
   slug: meredith-finops
@@ -356,15 +391,15 @@ overview: 'Dotdash Meredith / People Inc is listed with 29 APIs on the [APIs.io]
   The Dotdash Meredith / People Inc catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dotdash Meredith / People Inc''s developer surface includes developer portal, engineering blog, changelog, support, pricing, and 32 more developer resources.'
+  Dotdash Meredith / People Inc''s developer surface includes developer portal, engineering blog, changelog, support, pricing, and 37 more developer resources.'
 plans:
-- name: Meredith Plans Pricing
+- name: Dotdash Meredith / People Inc Plans Pricing
   plan_count: 8
   slug: meredith-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Meredith Rate Limits
+  name: Dotdash Meredith / People Inc Rate Limits
   slug: meredith-rate-limits
 rules:
 - authorship: generated
@@ -392,23 +427,34 @@ rules:
   slug: people-inc-rss-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 15.1
+      score: 30.0
+      weight: 0.15
+    base: 39.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 45.5
-    contract_quality: 17.9
-    developer_ergonomics: 23.8
+    contract_quality: 21.3
+    developer_ergonomics: 23.3
     discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 41.5
+    operational_transparency: 28.6
+  previous_composite: 41.9
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -417,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -428,11 +474,11 @@ score:
 screenshot: https://apis.io/screenshots/meredith/meredith-2026-08-17T124148.png
 security:
 - kind: domain-security
-  name: Meredith Domain Security
+  name: Dotdash Meredith / People Inc Domain Security
   slug: meredith-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Meredith Vulnerability Disclosure
+  name: Dotdash Meredith / People Inc Vulnerability Disclosure
   slug: meredith-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: meredith

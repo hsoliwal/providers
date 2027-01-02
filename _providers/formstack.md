@@ -22,33 +22,43 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 23
-  human_in_the_loop: 0
+- acting_count: 6
+  human_in_the_loop: 1
   name: Formstack Agentic Access
-  operation_count: 39
+  operation_count: 13
   slug: formstack-agentic-access
-  summary_line: 39 operations · 23 acting
+  summary_line: 13 operations · 6 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for creating, reading, updating, and deleting forms in a Formstack account, including form configuration, styling, and access rules.
@@ -82,6 +92,32 @@ apis:
   baseurl_source: declared
   description: PartnerApi
   name: Formstack Partner API
+  phrasing_intents:
+  - id: listSubaccountMembershipPersonalAccessTokens
+    intent: List a subaccount user's personal access tokens
+    question: Which personal access tokens exist for a user in a subaccount?
+  - id: createSubaccountMembershipPersonalAccessToken
+    intent: Create a personal access token for a subaccount user
+    question: How do I give a subaccount user a personal access token?
+  - id: revokeSubaccountMembershipPersonalAccessToken
+    intent: Revoke a subaccount user's personal access token
+    question: How do I revoke a personal access token a subaccount user owns?
+  - id: showSsoConfig
+    intent: Get a subaccount's SSO configuration
+    question: What SSO settings does a subaccount have?
+  - id: listSubaccountProvisioningAvailableProducts
+    intent: List products available for provisioning a subaccount
+    question: Which products can I provision for a subaccount?
+  - id: createNewSubaccountPreview
+    intent: Preview provisioning a new subaccount
+    question: Can I preview what a new subaccount would look like before creating it?
+  - id: listSubaccounts
+    intent: List subaccounts
+    question: Which subaccounts exist under my organization?
+  - id: createNewSubaccount
+    intent: Create a new subaccount
+    question: How do I create a new subaccount for a customer?
+  phrasing_ops: 13
   slug: formstack-partnerapi-api
 artifact_total: 30
 collections:
@@ -116,6 +152,11 @@ collections:
   name: Formstack API
   slug: open-formstack
 common:
+- group: other
+  href: https://artifacts.apis.io/formstack/capabilities/formstack-capability-edges.yml
+  title: Formstack Business Capability Map
+  type: CapabilityMap
+  url: capabilities/formstack-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/formstack/plans/formstack-plans-pricing.yml
   title: ''
@@ -193,6 +234,11 @@ common:
   title: ''
   type: Blog
   url: https://www.formstack.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/formstack/compliance/formstack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/formstack-compliance.yml
 created: '2026-05-23'
 description: Formstack is a no-code workplace productivity platform spanning online forms, document generation, electronic signature, and workflow automation. The developer portal at developers.formstack.com exposes a REST API (v2025.0) for forms, submissions, fields, webhooks, folders, and partial submissions, plus product-specific surfaces for Formstack Documents, Formstack Sign, and Formstack Workflows. Authentication uses OAuth 2.0. Machine-readable indexes and OpenAPI artifacts are surfaced at developers.formstack.com/llms.txt.
 finops:
@@ -209,13 +255,13 @@ modified: '2026-05-30'
 name: Formstack
 nav: Providers
 network: true
-overview: 'Formstack publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Partner API, and 8 more. Tagged areas include Forms, Documents, E-Signature, Workflow Automation, and No-Code.
+overview: 'Formstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Webhooks API, Partner API, and 8 more. Tagged areas include Forms, Documents, E-Signature, Workflow Automation, and No-Code.
 
 
   The Formstack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Formstack''s developer surface includes authentication, documentation, changelog, GitHub presence, engineering blog, and 12 more developer resources.'
+  Formstack''s developer surface includes authentication, documentation, changelog, GitHub presence, engineering blog, and 14 more developer resources.'
 plans:
 - name: Formstack Plans Pricing
   plan_count: 1
@@ -244,39 +290,56 @@ scopes:
   slug: formstack-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 15.1
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 9.5
-    developer_ergonomics: 23.8
+    contract_quality: 61.5
+    developer_ergonomics: 23.3
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 24.4
+    operational_transparency: 26.2
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 9.1
-      total: 11
+      marker_coverage: 50.0
+      total: 2
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

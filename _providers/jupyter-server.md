@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -153,7 +163,7 @@ common:
   type: ContributionGuide
   url: https://github.com/jupyter-server/jupyter_server/blob/main/CONTRIBUTING.rst
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/jupyter-server/jupyter_server/blob/main/LICENSE
 - group: agent
@@ -207,6 +217,11 @@ common:
   title: ''
   type: Blog
   url: https://blog.jupyter.org/feed
+- group: commercial
+  href: https://artifacts.apis.io/jupyter-server/data-license/jupyter-server-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jupyter-server-data-license.yml
 created: '2025-02-06'
 description: Jupyter Server is the backend that powers Jupyter Notebook, JupyterLab, and other Jupyter web applications. It provides the core REST API for managing kernels, sessions, contents, terminals, and configuration, and it hosts the WebSocket endpoints used to communicate with kernels via the Jupyter messaging protocol.
 finops:
@@ -238,18 +253,18 @@ modified: '2026-05-19'
 name: Jupyter Server
 nav: Providers
 network: true
-overview: 'Jupyter Server publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkpoints API, Config API, Contents API, and 5 more. Tagged areas include Compute, Interactive Computing, Kernel, Notebooks, and Portable.
+overview: 'Jupyter Server publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Checkpoints API, Config API, Contents API, and 5 more. Tagged areas include Compute, Interactive Computing, Kernel, Notebooks, and Portable.
 
 
   The Jupyter Server catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jupyter Server''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
+  Jupyter Server''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 17 more developer resources.'
 plans:
 - name: Jupyter Server Plans Pricing
   plan_count: 3
   slug: jupyter-server-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Jupyter Server Rate Limits
@@ -267,27 +282,49 @@ rules:
     warn: 4
   slug: jupyter-server-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 15.1
+      score: 18.0
+      weight: 0.15
+    - against: base
+      contribution: 2.73
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 59.0
-    developer_ergonomics: 40.5
+    contract_quality: 66.3
+    developer_ergonomics: 39.5
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 38.5
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

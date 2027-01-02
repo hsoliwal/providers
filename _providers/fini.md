@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -52,46 +62,220 @@ apis:
   baseurl_source: declared
   description: The Agents API from Fini — 1 operation(s) for agents.
   name: Fini Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List the agents in my workspace
+    question: Which AI agents are set up in my Fini workspace?
+  phrasing_ops: 1
   slug: fini-agents-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Articles API from Fini — 6 operation(s) for articles.
   name: Fini Articles API
+  phrasing_intents:
+  - id: createArticle
+    intent: Create a help center article
+    question: How do I add a new help article to the knowledge base?
+  - id: listArticles
+    intent: List help center articles
+    question: Which help articles are live in my knowledge base?
+  - id: createArticleDraft
+    intent: Create a draft from a live article
+    question: Can I edit a live article by first making a draft of it?
+  - id: deleteArticle
+    intent: Delete a help center article
+    question: How do I remove a help article from the knowledge base?
+  - id: updateArticle
+    intent: Update an existing help article
+    question: How do I edit the text of an existing help article?
+  - id: getArticlesByIds
+    intent: Fetch articles by ID
+    question: Can I fetch several help articles at once by their IDs?
+  - id: moveArticle
+    intent: Move a help article to another folder
+    question: How do I move a help article into a different folder?
+  - id: publishArticleDraft
+    intent: Publish a draft article
+    question: How do I publish a draft article so it goes live?
+  phrasing_ops: 8
   slug: fini-articles-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Conversations API from Fini — 3 operation(s) for conversations.
   name: Fini Conversations API
+  phrasing_intents:
+  - id: bulkDeleteConversations
+    intent: Delete up to 50 conversations at once
+    question: Can I delete many conversations in a single request?
+  - id: listConversations
+    intent: List conversations in the workspace
+    question: Which conversations happened in my workspace last week?
+  - id: deleteConversation
+    intent: Delete one conversation by ID
+    question: How do I delete a single conversation through the public API?
+  - id: getConversation
+    intent: Fetch one conversation by ID
+    question: How do I read the full transcript of one conversation?
+  - id: generateAnswer
+    intent: Send a message and get a public answer back
+    question: How do I send a message to Fini and get the public events it creates back?
+  phrasing_ops: 5
   slug: fini-conversations-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Knowledge API from Fini — 5 operation(s) for knowledge.
   name: Fini Knowledge API
+  phrasing_intents:
+  - id: bulkGenerateKnowledge
+    intent: Queue knowledge generation for many sources
+    question: Can I queue knowledge generation for several sources in a single request?
+  - id: checkKnowledgeJobs
+    intent: Check status of knowledge-generation jobs
+    question: How do I check whether my background knowledge-generation jobs have finished?
+  - id: generateKnowledge
+    intent: Queue a knowledge-generation job from text
+    question: How do I queue a knowledge-generation job from candidate text?
+  - id: initializeKnowledgeFolders
+    intent: Generate a knowledge tree template
+    question: Can I get a downloadable template for importing a knowledge folder tree?
+  - id: persistKnowledgeFolders
+    intent: Import a knowledge folder tree into the graph
+    question: How do I import a knowledge folder tree I built into the workspace?
+  phrasing_ops: 5
   slug: fini-knowledge-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Knowledge Folders API from Fini — 4 operation(s) for knowledge folders.
   name: Fini Knowledge Folders API
+  phrasing_intents:
+  - id: createKnowledgeFolder
+    intent: Create a folder in the knowledge tree
+    question: How do I add a new folder to the knowledge tree?
+  - id: getKnowledgeFolders
+    intent: Get the knowledge tree snapshot
+    question: What does the knowledge tree look like right now?
+  - id: deleteKnowledgeFolder
+    intent: Delete a folder from the knowledge tree
+    question: How do I remove a folder from the knowledge tree?
+  - id: updateKnowledgeFolder
+    intent: Rename, redescribe or deactivate a knowledge folder
+    question: How do I rename a folder in the knowledge tree?
+  - id: moveKnowledgeFolder
+    intent: Move a knowledge folder under a different parent
+    question: How do I reorganize the knowledge tree by moving a folder?
+  - id: assignKnowledgeToAgents
+    intent: Assign or unassign knowledge folders to agents
+    question: How do I make a knowledge folder available to an agent?
+  phrasing_ops: 6
   slug: fini-knowledge-folders-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Prompts API from Fini — 3 operation(s) for prompts.
   name: Fini Prompts API
+  phrasing_intents:
+  - id: getPromptHistory
+    intent: List an agent's prompt versions
+    question: Which prompt versions have I saved for my agent?
+  - id: getPrompts
+    intent: Get the current merged prompts for an agent
+    question: What prompts does my agent currently use?
+  - id: updatePrompts
+    intent: Save a new prompt version for an agent
+    question: How do I save a new prompt version for my agent?
+  phrasing_ops: 3
   slug: fini-prompts-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Rules API from Fini — 6 operation(s) for rules.
   name: Fini Rules API
+  phrasing_intents:
+  - id: createRule
+    intent: Create a published help center rule
+    question: How do I add a new published rule to the help center?
+  - id: listRules
+    intent: List published help center rules
+    question: Which published help center rules exist in my workspace?
+  - id: createRuleDraft
+    intent: Generate a draft rule from instructions
+    question: Can I generate a draft help center rule from instructions without publishing it?
+  - id: deleteRule
+    intent: Delete a help center rule
+    question: How do I delete a help center rule?
+  - id: getRule
+    intent: Fetch a help center rule with its full tree
+    question: How do I see the full tree of a published help center rule?
+  - id: updateRule
+    intent: Update an existing help center rule
+    question: How do I edit an existing help center rule?
+  - id: duplicateRule
+    intent: Copy an existing help center rule
+    question: How do I make a copy of an existing help center rule?
+  - id: publishRuleDraft
+    intent: Publish a draft rule to agents
+    question: How do I publish a draft help center rule so agents can use it?
+  phrasing_ops: 9
   slug: fini-rules-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Sources API from Fini — 5 operation(s) for sources.
   name: Fini Sources API
+  phrasing_intents:
+  - id: crawlLinks
+    intent: Discover web links to ingest as sources
+    question: How do I find more URLs to ingest from a seed link before importing them?
+  - id: deleteSources
+    intent: Delete knowledge sources and their articles
+    question: How do I remove a source and its linked articles at once?
+  - id: ingestSources
+    intent: Queue web links or existing sources for ingestion
+    question: How do I queue a web link for ingestion into knowledge sources?
+  - id: listSources
+    intent: List knowledge sources in the workspace
+    question: Which web links and documents are in my knowledge sources?
+  - id: getSource
+    intent: Fetch one knowledge source
+    question: What are the details of a single source?
+  - id: refreshSources
+    intent: Re-fetch existing sources for upstream changes
+    question: How do I detect changes in sources I already imported?
+  - id: listProviderResources
+    intent: Discover importable resources from a connected provider
+    question: What resources from my connected provider can I import?
+  - id: registerProviderResources
+    intent: Create or update sources from provider resources
+    question: How do I create source records from resources in my connected provider?
+  phrasing_ops: 8
   slug: fini-sources-api
 - baseURL: https://api-prod.usefini.com/v2
   baseurl_source: declared
   description: The Tags API from Fini — 5 operation(s) for tags.
   name: Fini Tags API
+  phrasing_intents:
+  - id: createTag
+    intent: Create a tag in a tag group
+    question: How do I add a new tag to a tag group?
+  - id: deleteTag
+    intent: Delete a tag from a tag group
+    question: Can I remove a tag from a tag group?
+  - id: listTagsInGroup
+    intent: List the tags in a tag group
+    question: Which tags belong to a particular tag group?
+  - id: updateTag
+    intent: Update a tag in a tag group
+    question: Can I rename a tag inside a tag group?
+  - id: createTagGroup
+    intent: Create a custom tag group
+    question: How do I create a custom tag group?
+  - id: listTagGroups
+    intent: List tag groups
+    question: What tag groups exist in my workspace?
+  - id: deleteTagGroup
+    intent: Delete a custom tag group
+    question: Can I delete a custom tag group?
+  - id: getTagGroup
+    intent: Fetch a tag group
+    question: What are the details of one tag group?
+  phrasing_ops: 11
   slug: fini-tags-api
 artifact_total: 29
 collections:
@@ -130,7 +314,7 @@ common:
   url: plans/fini-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/fini/capabilities/fini-capability-edges.yml
-  title: ''
+  title: Fini Business Capability Map
   type: CapabilityMap
   url: capabilities/fini-capability-edges.yml
 - group: company
@@ -254,6 +438,31 @@ common:
   title: ''
   type: Security
   url: security/fini-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/fini/terms/fini-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fini-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fini/privacy/fini-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fini-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fini/eligibility/fini-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fini-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fini/ai-preferences/fini-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fini-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fini/data-license/fini-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fini-data-license.yml
 created: '2026-07-17'
 description: Fini AI provides self-improving AI agents for enterprise customer support across voice, chat, and email. Built on a RAGless retrieval engine, the Fini Agent Loop, a self-updating Knowledge Atlas, and Agentic Actions, Fini understands customer intent, retrieves the right data, and takes action — resolving up to 90% of support tickets at 99% accuracy. It is purpose-built for regulated industries such as fintech, banking, healthcare, insurance, and e-commerce, with PII redaction, audit trails, and guardrails. Fini exposes a public v2 REST API for managing agents, conversations, knowledge (sources, articles, folders), rules, tags, and prompts, and for driving the agent loop through its Generate Answer endpoint. Backed by Y Combinator (S22) and Matrix Partners.
 finops:
@@ -270,18 +479,18 @@ modified: '2026-07-19'
 name: Fini
 nav: Providers
 network: true
-overview: 'Fini publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Articles API, Conversations API, and 6 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and Customer Experience.
+overview: 'Fini publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Articles API, Conversations API, and 6 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and Customer Experience.
 
 
   The Fini catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fini''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
+  Fini''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Fini Plans Pricing
   plan_count: 3
   slug: fini-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -297,23 +506,40 @@ rules:
   slug: fini-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 17.9
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.04
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 54.0
-    developer_ergonomics: 35.1
+    contract_quality: 63.5
+    developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 53.0
+    operational_transparency: 9.5
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -326,12 +552,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

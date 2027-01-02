@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -146,6 +156,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.twain.ai/onboarding?authMode=sign-up
+- group: commercial
+  href: https://artifacts.apis.io/twain/terms/twain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twain/privacy/twain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twain/eligibility/twain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twain/ai-preferences/twain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twain-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twain/data-license/twain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twain-data-license.yml
 coverage:
   checked: '2026-10-24'
   detail: Homepage loads a JavaScript SPA with no machine‑readable OpenAPI spec discovered.
@@ -165,37 +200,48 @@ network: true
 overview: 'Twain is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Outreach, Sales, and Marketing.
 
 
-  Twain''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
+  Twain''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
 plans:
 - name: Twain Plans Pricing
   plan_count: 7
   slug: twain-plans-pricing
-random_paper: 19
+random_paper: 27
 score:
   band: thin
-  composite: 28.2
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 36.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.88
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.4
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 55.4
-    operational_transparency: 10.5
+    developer_ergonomics: 55.8
+    discoverability: 66.1
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.7
+  previous_composite: 38.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -210,10 +256,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -227,7 +273,7 @@ security:
 - kind: domain-security
   name: Twain Domain Security
   slug: twain-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Twain Vulnerability Disclosure
   slug: twain-vulnerability-disclosure

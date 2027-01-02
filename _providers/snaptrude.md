@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Client-side JavaScript/TypeScript Plugin API (the `snaptrude` global namespace) for extending the Snaptrude platform. Organized by namespace — Core, Design, Entity, Program, Presentation, Analysis — p
@@ -139,6 +149,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/snaptrude-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/snaptrude/terms/snaptrude-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snaptrude-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snaptrude/privacy/snaptrude-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snaptrude-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snaptrude/eligibility/snaptrude-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snaptrude-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snaptrude/ai-preferences/snaptrude-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snaptrude-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snaptrude/data-license/snaptrude-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snaptrude-data-license.yml
 created: '2026-07-17'
 description: Snaptrude is a cloud-native design platform for architecture and interior design that unifies sketching, real-time collaboration, AI-assisted programming, and BIM into a single browser-based tool. Snaptrude 3.0 offers four integrated modes — Program, Design Canvas, Present, and BIM — that turn concept massing into Revit-ready assemblies while surfacing live metrics (GFA, FAR, cost, daylight). For developers, Snaptrude publishes a client-side Plugin API (the `snaptrude` namespace) documented at docs.snaptrude.com, with official @snaptrude npm packages and a create-snaptrude-plugin CLI to scaffold, register, and update React + TypeScript plugins. Backed by Accel.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/snaptrude.png
@@ -150,35 +185,47 @@ network: true
 overview: 'Snaptrude is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design, Architecture, BIM, and 3D Modeling.
 
 
-  Snaptrude''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 14 more developer resources.'
+  Snaptrude''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, CLI, and 19 more developer resources.'
 random_paper: 22
 score:
-  band: thin
-  composite: 28.1
+  band: emerging
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 15.1
+      score: 15.2
+      weight: 0.15
+    base: 24.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.57
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 34.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 28.1
+    operational_transparency: 16.7
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,36 +18,47 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Dreamthreads Agentic Access
+  name: DreamThreads Agentic Access
   operation_count: 4
   slug: dreamthreads-agentic-access
   summary_line: 4 operations · 3 acting
@@ -57,11 +68,27 @@ apis:
   baseurl_source: declared
   description: Generate a tentative, context-aware dream reflection with a factor trace and provenance.
   name: DreamThreads Dream interpretation API
+  phrasing_intents:
+  - id: interpretDream
+    intent: Get a reflective interpretation of a dream
+    question: What does my dream mean, with a gentle interpretive lens?
+  phrasing_ops: 1
   slug: dreamthreads-dream-interpretation-api
 - baseURL: https://mydreamthreads.xyz/api/v1/dreamgraph
   baseurl_source: declared
   description: Turn dream text into structured entities, emotions, actions, agency, threat, outcome, and recurrence.
   name: DreamThreads Dream parsing API
+  phrasing_intents:
+  - id: getDreamGraphHealth
+    intent: Check the DreamGraph API is reachable
+    question: Is the DreamGraph API up before I run my integration test?
+  - id: parseDreamPublicly
+    intent: Parse a dream without an API key
+    question: Can I get entities, actions and emotions from a dream without an API key?
+  - id: parseDream
+    intent: Parse a dream into structured context
+    question: Can I index a dream for journaling or research with my partner key?
+  phrasing_ops: 3
   slug: dreamthreads-dream-parsing-api
 artifact_total: 18
 common:
@@ -71,39 +98,39 @@ common:
   type: MCPServer
   url: mcp/dreamthreads-mcp.yml
 - group: start
-  title: ''
+  title: DreamGraph developer portal
   type: DeveloperPortal
   url: https://mydreamthreads.xyz/dream-interpretation-api
 - group: docs
-  title: ''
+  title: Dream interpretation API guide
   type: Documentation
   url: https://mydreamthreads.xyz/dream-interpretation-api
 - group: docs
-  title: ''
+  title: Interactive Redoc API reference
   type: APIReference
   url: https://abdulrahimiqbal.github.io/dreamthreads-developer/
 - group: start
-  title: ''
+  title: No-key parser quickstart
   type: GettingStarted
   url: https://mydreamthreads.xyz/dream-interpretation-api#free-parser
 - group: operate
-  title: ''
+  title: DreamThreads API support (email; declared in the provider's AOD descriptor)
   type: Support
   url: mailto:ariqbal@mun.ca
 - group: build
-  title: ''
+  title: Public developer toolkit repository (personal account; no GitHub organization exists)
   type: GitHub
   url: https://github.com/abdulrahimiqbal/dreamthreads-developer
 - group: commercial
-  title: ''
+  title: API access and pricing surface (partner pricing scoped during review, not published)
   type: Pricing
   url: https://mydreamthreads.xyz/dream-interpretation-api#request-access
 - group: commercial
-  title: ''
+  title: DreamThreads Pro consumer subscription pricing (journal app, not an API plan)
   type: Pricing
   url: https://mydreamthreads.xyz/pricing
 - group: start
-  title: ''
+  title: Request reviewed partner API access
   type: SignUp
   url: https://mydreamthreads.xyz/dream-interpretation-api#request-access
 - group: commercial
@@ -116,15 +143,15 @@ common:
   url: https://mydreamthreads.xyz/privacy
 - group: build
   href: https://artifacts.apis.io/dreamthreads/collections/dreamthreads-postman.json
-  title: ''
+  title: DreamGraph Postman collection (v2.1.0)
   type: Postman
   url: collections/dreamthreads-postman.json
 - group: other
-  title: ''
+  title: Provider-published APIs.json 0.21 discovery index
   type: APIsJSON
   url: https://mydreamthreads.xyz/apis.json
 - group: agent
-  title: ''
+  title: Public DreamGraph MCP server (streamable-http, keyless)
   type: MCPServer
   url: https://mydreamthreads.xyz/mcp
 - group: agent
@@ -134,7 +161,7 @@ common:
   url: llms/dreamthreads-llms.txt
 - group: agent
   href: https://artifacts.apis.io/dreamthreads/well-known/dreamthreads-well-known.yml
-  title: ''
+  title: /.well-known probe (ai-plugin.json, mcp/server.json, api-onboarding all 200)
   type: WellKnown
   url: well-known/dreamthreads-well-known.yml
 - group: auth
@@ -168,7 +195,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/dreamthreads-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Vulnerability disclosure policy (SECURITY.md in the first-party developer toolkit)
   type: Security
   url: https://github.com/abdulrahimiqbal/dreamthreads-developer/blob/main/SECURITY.md
 - group: operate
@@ -193,17 +220,17 @@ common:
   url: agentic-access/dreamthreads-agentic-access.yml
 - group: design
   href: https://artifacts.apis.io/dreamthreads/vocabulary/dreamthreads-dreamgraph-vocabulary.yml
-  title: ''
+  title: DreamGraph concept vocabulary (49 concepts, 9 types, harvested via MCP)
   type: Vocabulary
   url: vocabulary/dreamthreads-dreamgraph-vocabulary.yml
 - group: docs
   href: https://artifacts.apis.io/dreamthreads/json-schema/_index.yml
-  title: ''
+  title: Verbatim MCP tool JSON Schema 2020-12 documents
   type: JSONSchema
   url: json-schema/_index.yml
 - group: design
   href: https://artifacts.apis.io/dreamthreads/components/dreamthreads-components.yml
-  title: ''
+  title: Hosted interpreter embed (documented; access by partner review)
   type: Components
   url: components/dreamthreads-components.yml
 - group: design
@@ -236,7 +263,7 @@ description: DreamThreads exposes the DreamGraph API, a context-first dream inte
 finops:
 - has_sources: true
   method: derived
-  name: Dreamthreads Finops
+  name: DreamThreads Finops
   primary_unit: ''
   service_category: ''
   slug: dreamthreads-finops
@@ -264,7 +291,7 @@ modified: '2026-08-14'
 name: DreamThreads
 nav: Providers
 network: true
-overview: 'DreamThreads publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dream interpretation API and Dream parsing API. Tagged areas include dream analysis, Dream interpretation, Natural Language Processing, structured parsing, and AI Agents.
+overview: 'DreamThreads publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dream interpretation API and Dream parsing API. Tagged areas include dream analysis, Dream interpretation, Natural Language Processing, structured parsing, and AI Agents.
 
 
   The DreamThreads catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -272,13 +299,13 @@ overview: 'DreamThreads publishes 2 API contracts indexed on the [APIs.io](https
 
   DreamThreads'' developer surface includes documentation, API reference, getting-started guide, support, GitHub presence, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Dreamthreads Plans Pricing
+- name: DreamThreads Plans Pricing
   plan_count: 2
   slug: dreamthreads-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 4
-  name: Dreamthreads Rate Limits
+  name: DreamThreads Rate Limits
   slug: dreamthreads-rate-limits
 rules:
 - authorship: generated
@@ -295,23 +322,40 @@ rules:
   slug: dreamthreads-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.04
+      facet: regulatory
+      mean: 15.1
+      score: 28.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 66.5
     catalog_earned_first_party: 25.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 33.3
-    contract_quality: 57.5
-    developer_ergonomics: 61.3
+    contract_quality: 64.6
+    developer_ergonomics: 59.9
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 59.0
+    operational_transparency: 42.9
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -337,15 +381,15 @@ score:
 screenshot: https://apis.io/screenshots/dreamthreads/dreamthreads-2026-08-17T080903.png
 security:
 - kind: authentication
-  name: Dreamthreads Authentication
+  name: DreamThreads Authentication
   slug: dreamthreads-authentication
   summary_line: http/none · 2 schemes
 - kind: domain-security
-  name: Dreamthreads Domain Security
+  name: DreamThreads Domain Security
   slug: dreamthreads-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
-  name: Dreamthreads Vulnerability Disclosure
+  name: DreamThreads Vulnerability Disclosure
   slug: dreamthreads-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

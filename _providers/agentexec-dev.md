@@ -20,32 +20,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 15.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: MCP for Cursor, Claude Desktop, and Claude Code
   name: MCP
   slug: mcp
-artifact_total: 7
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/agentexec-dev/plans/agentexec-dev-plans-pricing.yml
@@ -176,38 +186,44 @@ overview: 'AgentExec is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   AgentExec''s developer surface includes sandbox, authentication, documentation, getting-started guide, pricing, signup flow, API reference, and 16 more developer resources.'
 plans:
-- name: Agentexec Dev Plans Pricing
+- name: AgentExec Plans Pricing
   plan_count: 1
   slug: agentexec-dev-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 0
-  name: Agentexec Dev Rate Limits
+  name: AgentExec Rate Limits
   slug: agentexec-dev-rate-limits
-scopes:
-- name: Agentexec Dev Scopes
-  scope_count: 0
-  slug: agentexec-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.9
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.63
+      facet: regulatory
+      mean: 15.1
+      score: 19.3
+      weight: 0.15
+    base: 29.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.0
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.2
   facets:
-    access_clarity: 43.4
+    access_clarity: 43.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
-    discoverability: 61.7
-    operational_transparency: 13.2
-  previous_composite: 24.0
+    developer_ergonomics: 58.1
+    discoverability: 71.7
+    operational_transparency: 14.3
+  previous_composite: 29.8
   provenance:
     conformance: unknown
     mcp: first-party
@@ -216,21 +232,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentexec-dev/agentexec-dev-2026-12-08T091633.png
 security:
 - kind: authentication
-  name: Agentexec Dev Authentication
+  name: AgentExec Authentication
   slug: agentexec-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentexec Dev Domain Security
+  name: AgentExec Domain Security
   slug: agentexec-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: agentexec-dev

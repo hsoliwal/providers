@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
@@ -48,6 +58,7 @@ apis:
   slug: gala-games-api-galachain-operations-api
 - baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The API: GalaConnect Operations API from Gala Games — 11 operation(s) for api: galaconnect operations.'
   name: 'Gala Games API: GalaConnect Operations API'
   slug: gala-games-api-galaconnect-operations-api
@@ -161,7 +172,12 @@ apis:
   description: The Whats New API from Gala Games — 1 operation(s) for whats new.
   name: Gala Games Whats New API
   slug: gala-games-whats-new-api
-artifact_total: 36
+- baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
+  baseurl_source: declared
+  description: The Docs API from Gala Games, for docs.
+  name: Gala Games Docs API
+  slug: gala-games-docs-api
+artifact_total: 37
 asyncapis:
 - description: ''
   name: Gala Games Event Surface
@@ -172,7 +188,7 @@ common:
   type: Blog
   url: https://connect.gala.com/blog/
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/GalaChain/sdk/blob/main/LICENSE
 - group: other
@@ -361,7 +377,7 @@ modified: '2026-10-06'
 name: Gala Games
 nav: Providers
 network: true
-overview: 'Gala Games publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including API: GalaChain Operations API, API: GalaConnect Operations API, Coin Gecko API, and 21 more. Tagged areas include Company, Blockchain, Web3, Gaming, and NFT.
+overview: 'Gala Games publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including API: GalaChain Operations API, API: GalaConnect Operations API, Coin Gecko API, and 22 more. Tagged areas include Company, Blockchain, Web3, Gaming, and NFT.
 
 
   The Gala Games catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -393,22 +409,39 @@ rules:
 score:
   band: developing
   composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.6
+      score: 16.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 41.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.3
-    developer_ergonomics: 73.2
-    discoverability: 70.0
-    operational_transparency: 39.5
-  previous_composite: 43.2
+    contract_quality: 48.9
+    developer_ergonomics: 73.8
+    discoverability: 76.7
+    operational_transparency: 38.1
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -423,9 +456,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -439,7 +472,7 @@ security:
 - kind: domain-security
   name: Gala Games Domain Security
   slug: gala-games-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 4
 skills:
 - name: Create and fill a token swap on GalaConnect

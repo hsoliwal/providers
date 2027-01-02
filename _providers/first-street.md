@@ -15,30 +15,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,11 +71,21 @@ apis:
   baseurl_source: declared
   description: The Enterprise API from First Street — 1 operation(s) for enterprise.
   name: First Street Enterprise API
+  phrasing_intents:
+  - id: enterpriseGraphql
+    intent: Run a portfolio-level climate risk query
+    question: How do I run a portfolio-level climate risk query against my properties?
+  phrasing_ops: 1
   slug: first-street-enterprise-api
 - baseURL: https://api.firststreet.org
   baseurl_source: declared
   description: The Maps API from First Street — 1 operation(s) for maps.
   name: First Street Maps API
+  phrasing_intents:
+  - id: getRasterTile
+    intent: Get a climate risk map tile
+    question: Can I fetch a map tile showing flood risk for a location?
+  phrasing_ops: 1
   slug: first-street-maps-api
 - description: 'Hosted, remote Model Context Protocol server exposing the Climate Risk API to agents over Streamable HTTP. Ten tools with real JSON Schema inputs — property lookup by address, coordinate or Place ID, '
   name: First Street MCP Server
@@ -74,6 +94,11 @@ apis:
   baseurl_source: declared
   description: The Graph QL API from First Street — 1 operation(s) for graph ql.
   name: First Street Graph QL API
+  phrasing_intents:
+  - id: climateRiskGraphql
+    intent: Run a GraphQL query against the climate risk API
+    question: How do I run a GraphQL query against the climate risk API?
+  phrasing_ops: 1
   slug: first-street-graph-ql-api
 artifact_total: 25
 collections:
@@ -264,6 +289,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://firststreet.org/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/first-street/privacy/first-street-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/first-street-privacy-policy.yml
 created: '2025-03-01'
 description: 'First Street is the physical climate risk data and analytics company behind the Risk Factor property reports, acquired by MSCI on 2026-08-03. It models flood, wildfire, wind, heat, cold, drought and air quality at property level anywhere on Earth using peer-reviewed, physics-based methods rather than historical claims data, and exposes that model through three APIs: a global Climate Risk GraphQL API, an Enterprise GraphQL API for portfolio-level exposure, scenario analysis and adaptation cost-benefit, and a Raster Map tile API for visualising perils on a map. It also runs a hosted MCP server so agents can query property climate risk directly. Access to every surface, and to individual fields within the GraphQL schemas, is granted by contract.'
 finops:
@@ -284,18 +314,18 @@ modified: '2026-09-10'
 name: First Street
 nav: Providers
 network: true
-overview: 'First Street publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enterprise API, Maps API, Graph QL API, and 4 more. Tagged areas include Climate, Risk Management, Environment, Modeling, and Geospatial.
+overview: 'First Street publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Enterprise API, Maps API, Graph QL API, and 4 more. Tagged areas include Climate, Risk Management, Environment, Modeling, and Geospatial.
 
 
   The First Street catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  First Street''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 31 more developer resources.'
+  First Street''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
 - name: First Street Plans Pricing
   plan_count: 0
   slug: first-street-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: First Street Rate Limits
@@ -315,23 +345,40 @@ rules:
   slug: first-street-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.18
+      facet: regulatory
+      mean: 16.6
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.97
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 46.1
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 52.1
-    developer_ergonomics: 73.2
+    contract_quality: 57.9
+    developer_ergonomics: 71.5
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 56.6
+    operational_transparency: 59.5
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -347,9 +394,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

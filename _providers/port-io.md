@@ -15,45 +15,52 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 80
   human_in_the_loop: 0
-  name: Port Io Agentic Access
-  operation_count: 8
+  name: Port Agentic Access
+  operation_count: 128
   slug: port-io-agentic-access
-  summary_line: 8 operations · 4 acting
-api_count: 2
+  summary_line: 128 operations · 80 acting
+api_count: 3
 apis:
-- description: Public REST API for the Port platform. Bearer-token authenticated (3-hour tokens minted from Port credentials), with regional base URLs for EU and US tenants. Body size capped at 1 MiB and every respo
-  name: Port REST API
-  slug: rest-api
 - description: Endpoints to create, read, update, and delete blueprints - the schemas that define an organization's data model in the Port catalog (services, environments, AI agents, cloud resources, etc.).
   name: Port Blueprints API
   slug: blueprints
@@ -183,7 +190,37 @@ apis:
   description: The Webhook API from Port — 3 operation(s) for webhook.
   name: Port Webhook API
   slug: port-io-webhook-api
-artifact_total: 44
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The Billing API from Port, for billing.
+  name: Port Billing API
+  slug: port-io-billing-api
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The Catalog auto discovery API from Port, for catalog auto discovery.
+  name: Port Catalog auto discovery API
+  slug: port-io-catalog-auto-discovery-api
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The LLM management API from Port, for llm management.
+  name: Port LLM management API
+  slug: port-io-llm-management-api
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The MCP Connectors API from Port, for mcp connectors.
+  name: Port MCP Connectors API
+  slug: port-io-mcp-connectors-api
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The Plugin API from Port, for plugin.
+  name: Port Plugin API
+  slug: port-io-plugin-api
+- baseURL: https://api.port.io
+  baseurl_source: declared
+  description: The Workflows API from Port, for workflows.
+  name: Port Workflows API
+  slug: port-io-workflows-api
+artifact_total: 72
 collections:
 - collection_type: open
   name: Port REST Blueprints API
@@ -195,9 +232,117 @@ collections:
   name: Port REST API
   slug: open-port-io
 common:
+- group: agent
+  href: https://artifacts.apis.io/port-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/port-io/rules/port-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/port-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/port-io/json-ld/port-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/port-io-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/port-io/vocabulary/port-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/port-io-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/port-io/data-model/port-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/port-io-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.port.io/security
+- group: design
+  href: https://artifacts.apis.io/port-io/errors/port-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/port-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/port-io/conformance/port-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/port-io-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/port-io/llms/port-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/port-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/port-io/well-known/port-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/port-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/port-io/hosts/port-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/port-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/port-io/integrations/port-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/port-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/port-io/vendors/port-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/port-io-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.port.io/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.port.io/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.port.io/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.port.io/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.port.io/legal/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.port.io/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.port.io/newsroom
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.port.io/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.port.io/agent-management/port-mcp-server/installation/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.backstage-plugin.getport.io/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.port.io/api-reference/port-api/
 - group: other
   href: https://artifacts.apis.io/port-io/capabilities/port-io-capability-edges.yml
-  title: ''
+  title: Port Business Capability Map
   type: CapabilityMap
   url: capabilities/port-io-capability-edges.yml
 - group: docs
@@ -221,7 +366,7 @@ common:
   type: ContributionGuide
   url: https://github.com/port-labs/ocean/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/port-labs/ocean/blob/main/LICENSE
 - group: agent
@@ -284,88 +429,195 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.port.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/port-io/compliance/port-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/port-io-compliance.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Docs are rendered via Docusaurus JavaScript and no OpenAPI spec was discoverable despite probing common endpoints.
+  evidence:
+  - status: 404
+    url: https://api.port.io/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Port is an Internal Developer Portal built around an API-first software catalog, customizable blueprints and entities, self-service actions, and scorecards. Platform teams model their own domain (services, environments, pipelines, AI agents, cloud resources) as blueprints, ingest data from integrations (GitHub, GitLab, AWS, Azure, GCP, Kubernetes, Datadog, PagerDuty, Snyk, ServiceNow), and expose developer workflows as self-service actions backed by GitHub Actions, GitLab pipelines, Jenkins, Argo, or webhooks. Everything in Port - blueprints, entities, actions, runs, scorecards, integrations, pages, webhooks, AI agents - is reachable via the public REST API.
 finops:
 - has_sources: false
   method: generated
-  name: Port Io Finops
+  name: Port Finops
   primary_unit: ''
   service_category: API
   slug: port-io-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/port-io.png
+json_schemas:
+- name: api.GetLogsResponse
+  property_count: 3
+  slug: port-io-api-get-logs-response
+- name: createAndGetPluginUploadUrlResponse
+  property_count: 2
+  slug: port-io-create-and-get-plugin-upload-url-response
+- name: createWorkflowBodyInput
+  property_count: 9
+  slug: port-io-create-workflow-body-input
+- name: Entities query
+  property_count: 2
+  slug: port-io-def-1
+- name: Search identifier query
+  property_count: 2
+  slug: port-io-def-5
+- name: Search relations query
+  property_count: 2
+  slug: port-io-def-6
+- name: Entities query
+  property_count: 2
+  slug: port-io-def-7
+- name: /schemas/widgets
+  property_count: 0
+  slug: port-io-def-8
+- name: Entities query
+  property_count: 2
+  slug: port-io-docs-7a3cf54e1033d621-schema0
+- name: docs_e12114b533d7eb4d___schema0
+  property_count: 0
+  slug: port-io-docs-e12114b533d7eb4d-schema0
+- name: Entities query
+  property_count: 2
+  slug: port-io-docs-e12114b533d7eb4d-schema1
+- name: finalizePluginUploadBodyInput
+  property_count: 4
+  slug: port-io-finalize-plugin-upload-body-input
+- name: getPluginByIdentifierResponse
+  property_count: 2
+  slug: port-io-get-plugin-by-identifier-response
+- name: listPluginsResponse
+  property_count: 2
+  slug: port-io-list-plugins-response
+- name: updatePluginMetadataBodyInput
+  property_count: 3
+  slug: port-io-update-plugin-metadata-body-input
+- name: updatePluginMetadataResponse
+  property_count: 2
+  slug: port-io-update-plugin-metadata-response
+- name: updateWorkflowBodyInput
+  property_count: 9
+  slug: port-io-update-workflow-body-input
+- name: userInputs
+  property_count: 6
+  slug: port-io-user-inputs
+- name: workflowRunListItem
+  property_count: 13
+  slug: port-io-workflow-run-list-item
+- name: workflowRun
+  property_count: 14
+  slug: port-io-workflow-run
+- name: workflow
+  property_count: 15
+  slug: port-io-workflow
+jsonld:
+- class_count: 94
+  name: Port Io Context
+  property_count: 114
+  slug: port-io-context
 layout: provider
 modified: '2026-05-23'
 name: Port
 nav: Providers
 network: true
-overview: 'Port publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blueprints API, Entities API, Action Runs API, and 29 more. Tagged areas include Internal Developer Portal, Service Catalog, Self-Service Actions, Platform Engineering, and Scorecards.
+overview: 'Port publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Blueprints API, Entities API, Action Runs API, and 34 more. Tagged areas include Internal Developer Portal, Service Catalog, Self-Service Actions, Platform Engineering, and Scorecards.
 
 
-  The Port catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Port catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Port''s developer surface includes authentication, documentation, GitHub presence, and 17 more developer resources.'
+  Port''s developer surface includes support, pricing, engineering blog, getting-started guide, API reference, authentication, documentation, and 38 more developer resources.'
 plans:
-- name: Port Io Plans Pricing
+- name: Port Plans Pricing
   plan_count: 1
   slug: port-io-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 2
-  name: Port Io Rate Limits
+  name: Port Rate Limits
   slug: port-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Port API Rules
-  rule_count: 56
+  rule_count: 55
   severity_counts:
-    error: 38
+    error: 36
     hint: 0
-    info: 3
-    warn: 15
+    info: 6
+    warn: 13
   slug: port-io-rules
 score:
-  band: developing
-  composite: 44.0
+  band: exemplar
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.08
+      facet: regulatory
+      mean: 15.1
+      score: 35.6
+      weight: 0.15
+    - against: base
+      contribution: 1.61
+      facet: open_source
+      score: 76.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 59.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.92
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.5
+    artifact_dirs: 34
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.9
   facets:
-    access_clarity: 13.2
-    contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 21.4
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 78.4
+    developer_ergonomics: 62.1
+    discoverability: 91.1
+    operational_transparency: 52.4
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 43.0
+    score: 76.0
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 18
+      marker_coverage: 95.8
+      total: 24
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -373,21 +625,25 @@ score:
 screenshot: https://apis.io/screenshots/port-io/port-io-2026-06-20T191928.png
 security:
 - kind: authentication
-  name: Port Io Authentication
+  name: Port Authentication
   slug: port-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Port Io Domain Security
+  name: Port Domain Security
   slug: port-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Port Io Vulnerability Disclosure
+  name: Port Vulnerability Disclosure
   slug: port-io-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Port Io Trust Center
+  name: Port Trust Center
   slug: port-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 1
+skills:
+- name: get-apps
+  slug: port-io-get-apps
 slug: port-io
 tags:
 - Internal Developer Portal

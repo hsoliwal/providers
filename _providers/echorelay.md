@@ -15,37 +15,42 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 43.1
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
-- baseURL: https://api.echorelay.dev
-  baseurl_source: spec
-  description: REST API for EchoRelay integration platform
-  name: EchoRelay API
-  slug: echorelay-api
 - baseURL: https://api.echorelay.dev
   baseurl_source: declared
   description: The Keys API from EchoRelay — 1 operation(s) for keys.
@@ -56,7 +61,7 @@ apis:
   description: The Projects API from EchoRelay — 1 operation(s) for projects.
   name: EchoRelay Projects API
   slug: echorelay-projects-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/echorelay/plans/echorelay-plans-pricing.yml
@@ -227,6 +232,39 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/echorelaydev/workspace/echorelay
+- group: commercial
+  href: https://artifacts.apis.io/echorelay/terms/echorelay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/echorelay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/echorelay/privacy/echorelay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/echorelay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/echorelay/compliance/echorelay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/echorelay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/echorelay/eligibility/echorelay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/echorelay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/echorelay/data-license/echorelay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/echorelay-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://echorelay.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.echorelay.dev/.well-known/agent-skills/index.json
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -239,7 +277,7 @@ description: EchoRelay provides a managed runtime platform for building, deployi
 finops:
 - has_sources: true
   method: derived
-  name: Echorelay Finops
+  name: EchoRelay Finops
   primary_unit: subscription
   service_category: ''
   slug: echorelay-finops
@@ -263,21 +301,21 @@ modified: '2026-10-16'
 name: EchoRelay
 nav: Providers
 network: true
-overview: 'EchoRelay is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Keys API, Projects API, and 1 more. Tagged areas include Integration, Platform, Automation, No-Code, and Company.
+overview: 'EchoRelay is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Keys API and Projects API. Tagged areas include Integration, Platform, Automation, No-Code, and Company.
 
 
   The EchoRelay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EchoRelay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  EchoRelay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Echorelay Plans Pricing
+- name: EchoRelay Plans Pricing
   plan_count: 3
   slug: echorelay-plans-pricing
-- name: Echorelay Price Estimates
+- name: EchoRelay Price Estimates
   plan_count: 0
   slug: echorelay-price-estimates
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -292,24 +330,41 @@ rules:
     warn: 1
   slug: echorelay-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 15.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.73
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 66.2
+    artifact_dirs: 28
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.9
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.3
+  delta: 0.2
   facets:
-    access_clarity: 73.7
+    access_clarity: 97.9
     contract_governance: 22.0
-    contract_quality: 19.0
-    developer_ergonomics: 25.0
-    discoverability: 71.7
-    operational_transparency: 15.8
-  previous_composite: 51.0
+    contract_quality: 22.1
+    developer_ergonomics: 48.1
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 52.5
   provenance:
     conformance: derived
     contracts:
@@ -323,25 +378,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/echorelay/echorelay-2026-11-03T131257.png
 security:
 - kind: domain-security
-  name: Echorelay Domain Security
+  name: EchoRelay Domain Security
   slug: echorelay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Echorelay Vulnerability Disclosure
+  name: EchoRelay Vulnerability Disclosure
   slug: echorelay-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Echorelay Trust Center
+  name: EchoRelay Trust Center
   slug: echorelay-trust-center
   summary_line: SOC 2, PCI DSS, GDPR, CSA STAR
 slug: echorelay

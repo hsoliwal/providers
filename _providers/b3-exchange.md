@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - baseURL: https://developers.b3.com.br:8065
@@ -276,15 +286,26 @@ overview: 'B3 (Brasil Bolsa Balcão) is listed with 10 APIs on the [APIs.io](htt
 
 
   B3 (Brasil Bolsa Balcão)''s developer surface includes developer portal, documentation, support, authentication, sandbox, changelog, API reference, and 21 more developer resources.'
-random_paper: 21
+random_paper: 29
 scopes:
-- name: B3 Exchange Scopes
+- name: B3 (Brasil Bolsa Balcão) Scopes
   scope_count: 2
   slug: b3-exchange-scopes
   summary_line: 2 scopes · clientCredentials/password
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.94
+      facet: regulatory
+      mean: 20.6
+      score: 40.2
+      weight: 0.15
+    base: 36.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.6
   coverage:
     artifact_dirs: 21
     catalog_earned: 35.0
@@ -292,14 +313,14 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 63.7
+    contract_quality: 28.6
+    developer_ergonomics: 62.2
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -307,7 +328,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.7
+  previous_composite: 39.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -317,9 +338,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -328,15 +349,15 @@ score:
 screenshot: https://apis.io/screenshots/b3-exchange/b3-exchange-2026-07-22T202200.png
 security:
 - kind: authentication
-  name: B3 Exchange Authentication
+  name: B3 (Brasil Bolsa Balcão) Authentication
   slug: b3-exchange-authentication
   summary_line: oauth2 · 3 schemes
 - kind: domain-security
-  name: B3 Exchange Domain Security
+  name: B3 (Brasil Bolsa Balcão) Domain Security
   slug: b3-exchange-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: B3 Exchange Vulnerability Disclosure
+  name: B3 (Brasil Bolsa Balcão) Vulnerability Disclosure
   slug: b3-exchange-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -60,53 +70,175 @@ apis:
   baseurl_source: declared
   description: Operations for managing guest bookings for experiences, including confirmations, cancellations, and attendee details.
   name: airbnb Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List experience bookings
+    question: Which experience bookings has my partner account managed?
+  - id: getBooking
+    intent: Get an experience booking
+    question: What are the attendee details and schedule for a booking?
+  - id: confirmBooking
+    intent: Confirm a pending experience booking
+    question: How do I confirm a pending booking so attendees can be added to the schedule?
+  - id: cancelBooking
+    intent: Cancel an experience booking
+    question: Can I cancel a booking and record a reason?
+  phrasing_ops: 4
   slug: airbnb-bookings-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for managing listing availability, pricing, and calendar synchronization across platforms.
   name: airbnb Calendar API
+  phrasing_intents:
+  - id: getListingCalendar
+    intent: Get a listing's availability calendar
+    question: What dates are available for a listing over a date range?
+  - id: updateListingCalendar
+    intent: Update a listing's availability and pricing
+    question: How do I block dates on a listing's calendar?
+  phrasing_ops: 2
   slug: airbnb-calendar-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for sending and retrieving messages between experience hosts and booked guests.
   name: airbnb Experience Messages API
+  phrasing_intents:
+  - id: listBookingMessages
+    intent: Read messages exchanged on a booking
+    question: What has the guest and host said to each other about an experience booking?
+  - id: sendBookingMessage
+    intent: Message a guest about an experience booking
+    question: How does a host message a guest about an experience booking?
+  phrasing_ops: 2
   slug: airbnb-experience-messages-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for creating, reading, updating, and managing experience and activity listings on Airbnb.
   name: airbnb Experiences API
+  phrasing_intents:
+  - id: listExperiences
+    intent: List my experience listings
+    question: Which experiences have I listed on Airbnb?
+  - id: createExperience
+    intent: List an experience
+    question: How do I list a new experience on Airbnb?
+  - id: getExperience
+    intent: Get an experience listing
+    question: What are the full details of one experience listing?
+  - id: updateExperience
+    intent: Update an experience listing
+    question: Can I change the description or pricing of an existing experience?
+  - id: deleteExperience
+    intent: Delete an experience listing
+    question: How do I remove an experience listing from Airbnb?
+  phrasing_ops: 5
   slug: airbnb-experiences-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for creating, reading, updating, and managing property listings on Airbnb, including descriptions, amenities, and photos.
   name: airbnb Listings API
+  phrasing_intents:
+  - id: listListings
+    intent: List my partner listings
+    question: Which property listings do I manage as a partner?
+  - id: createListing
+    intent: Create a new property listing
+    question: How do I add a new vacation rental listing?
+  - id: getListing
+    intent: Get a listing's details
+    question: What are the description, amenities and availability of a listing?
+  - id: updateListing
+    intent: Update a listing
+    question: How do I change the amenities on an existing listing?
+  - id: deleteListing
+    intent: Delete a listing
+    question: How do I remove a listing from the platform?
+  phrasing_ops: 5
   slug: airbnb-listings-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for sending and retrieving guest and host messages within reservation threads.
   name: airbnb Messages API
+  phrasing_intents:
+  - id: listReservationMessages
+    intent: Read messages exchanged on a reservation
+    question: What has been said between the host and guest on a reservation?
+  - id: sendReservationMessage
+    intent: Message a guest about a reservation
+    question: How do I send a message to a guest about their booking?
+  phrasing_ops: 2
   slug: airbnb-messages-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for uploading, updating, and managing listing photos.
   name: airbnb Photos API
+  phrasing_intents:
+  - id: listListingPhotos
+    intent: List a listing's photos
+    question: What photos are on a vacation rental listing?
+  - id: uploadListingPhoto
+    intent: Upload a photo to a listing
+    question: How do I add a new photo to a vacation rental listing?
+  - id: deleteListingPhoto
+    intent: Remove a photo from a listing
+    question: How do I delete a photo from a vacation rental listing?
+  phrasing_ops: 3
   slug: airbnb-photos-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for managing reservations, including accepting, declining, and retrieving booking details.
   name: airbnb Reservations API
+  phrasing_intents:
+  - id: listReservations
+    intent: List partner-managed reservations
+    question: Which reservations do I manage as a partner?
+  - id: getReservation
+    intent: Get a reservation's details
+    question: What dates, price and guest does a reservation cover?
+  - id: acceptReservation
+    intent: Accept a pending reservation
+    question: How do I confirm a guest's pending reservation?
+  - id: denyReservation
+    intent: Deny a pending reservation
+    question: Can I turn down a guest's pending reservation and tell them why?
+  - id: cancelReservation
+    intent: Cancel an accepted reservation
+    question: Can I cancel a reservation I already accepted?
+  phrasing_ops: 5
   slug: airbnb-reservations-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for retrieving and responding to guest and host reviews.
   name: airbnb Reviews API
+  phrasing_intents:
+  - id: listReservationReviews
+    intent: List reviews for a reservation
+    question: Did the guest leave a review on a reservation I managed?
+  - id: listListingReviews
+    intent: List reviews for a listing
+    question: What ratings and comments have guests left for a listing?
+  phrasing_ops: 2
   slug: airbnb-reviews-api
 - baseURL: https://api.airbnb.com
   baseurl_source: declared
   description: Operations for managing experience schedules, time slots, and availability for hosted activities.
   name: airbnb Schedules API
+  phrasing_intents:
+  - id: listExperienceSchedules
+    intent: List an experience's schedule slots
+    question: What time slots are available for an experience over a date range?
+  - id: createExperienceSchedule
+    intent: Add a scheduled time slot to an experience
+    question: How do I add a new time slot to an experience?
+  - id: updateExperienceSchedule
+    intent: Update an experience's schedule entry
+    question: Can I change the start time of an existing schedule entry?
+  - id: deleteExperienceSchedule
+    intent: Delete an experience's schedule entry
+    question: How do I remove a scheduled time slot from an experience?
+  phrasing_ops: 4
   slug: airbnb-schedules-api
-artifact_total: 113
+artifact_total: 119
 asyncapis:
 - description: The Airbnb Webhooks API enables connectivity partners to receive real-time notifications when events occur on the Airbnb platform. It supports webhook subscriptions for reservation changes, message cr
   name: Airbnb Webhooks API
@@ -146,6 +278,118 @@ collections:
   name: Airbnb Activities Bookings Schedules API
   slug: open-airbnb-schedules-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/airbnb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/vocabulary/airbnb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airbnb-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/asyncapi/airbnb-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/airbnb-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/data-model/airbnb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airbnb-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/airbnb#overview
+- group: design
+  href: https://artifacts.apis.io/airbnb/errors/airbnb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airbnb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/conformance/airbnb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airbnb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/overlays/airbnb-bookings-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airbnb-bookings-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-security.txt
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-communitycenter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-communitycenter-security.txt
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/airbnb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/hosts/airbnb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airbnb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/integrations/airbnb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/airbnb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/vendors/airbnb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airbnb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/packages/airbnb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/airbnb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/packages/airbnb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/airbnb-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.airbnb.com/help
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.airbnb.com/signup_login
 - group: commercial
   href: https://artifacts.apis.io/airbnb/plans/airbnb-plans-pricing.yml
   title: ''
@@ -163,7 +407,7 @@ common:
   url: finops/airbnb-finops.yml
 - group: other
   href: https://artifacts.apis.io/airbnb/capabilities/airbnb-capability-edges.yml
-  title: ''
+  title: airbnb Business Capability Map
   type: CapabilityMap
   url: capabilities/airbnb-capability-edges.yml
 - group: agent
@@ -219,10 +463,6 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/airbnb-webhook-event-schema.json
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.airbnb.com/resources/hosting-homes/a/airbnb-newsroom
 - group: build
   title: ''
   type: GitHub
@@ -632,7 +872,20 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/airbnb-vocabulary.yaml
-description: Airbnb is the world's leading home-sharing and short-term rental marketplace, connecting hosts who offer accommodations and experiences with guests worldwide. The Airbnb developer platform provides connectivity partners — property management systems, channel managers, and experience operators — with APIs to manage listings, reservations, calendars, messaging, reviews, and webhook-based event notifications. Access is restricted to approved partners.
+- group: other
+  href: https://artifacts.apis.io/airbnb/privacy/airbnb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airbnb-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec requires partner login, redirecting to Airbnb login page.
+  evidence:
+  - status: 200
+    url: https://developer.withairbnb.com/homes/openapi.json
+  reason: auth-required
+  state: gated
+description: Airbnb is a global online marketplace that connects hosts offering unique homes, apartments, and experiences with travelers seeking accommodations worldwide. Through its developer platform, approved partners such as property management systems, channel managers, and experience providers can integrate via APIs to create, update, and retrieve listings, manage reservations and calendars, handle messaging and reviews, and receive webhook notifications for real‑time events. The platform emphasizes secure, partner‑only access to ensure reliable and high‑quality travel experiences for guests and hosts alike.
 examples:
 - key_count: 7
   name: Airbnb Address Example
@@ -776,6 +1029,9 @@ json_schemas:
 - name: Message
   property_count: 5
   slug: airbnb-message
+- name: Pagination
+  property_count: 4
+  slug: airbnb-pagination
 - name: Photo
   property_count: 6
   slug: airbnb-photo
@@ -889,13 +1145,13 @@ modified: '2026-09-16'
 name: Airbnb
 nav: Providers
 network: true
-overview: 'Airbnb publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Bookings API, Calendar API, and 8 more. Tagged areas include Reservations, Hospitality, Travel, Airbnb, and Booking.
+overview: 'Airbnb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Webhooks API, Bookings API, Calendar API, and 8 more. Tagged areas include Reservations, Hospitality, Travel, Airbnb, and Booking.
 
 
-  The Airbnb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Airbnb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Airbnb''s developer surface includes authentication, developer portal, engineering blog, GitHub presence, code examples, and 94 more developer resources.'
+  Airbnb''s developer surface includes support, signup flow, authentication, developer portal, GitHub presence, code examples, and 116 more developer resources.'
 plans:
 - name: Airbnb Plans Pricing
   plan_count: 5
@@ -930,6 +1186,18 @@ rules:
     warn: 4
   slug: airbnb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Airbnb API Rules
+  rule_count: 69
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 4
+  slug: airbnb-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -948,38 +1216,58 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.8
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 15.1
+      score: 41.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.26
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.0
+    artifact_dirs: 39
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.2
   facets:
-    access_clarity: 28.9
-    contract_governance: 27.3
-    contract_quality: 70.3
-    developer_ergonomics: 21.4
-    discoverability: 60.7
-    operational_transparency: 36.8
-  previous_composite: 45.8
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 77.2
+    developer_ergonomics: 34.3
+    discoverability: 71.4
+    operational_transparency: 40.5
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -998,6 +1286,16 @@ security:
   name: Airbnb Vulnerability Disclosure
   slug: airbnb-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 4
+skills:
+- name: airbnb-cancel-booking
+  slug: airbnb-cancel-booking
+- name: airbnb-experiences-list-and-get
+  slug: airbnb-experiences-list-and-get
+- name: airbnb-messages-workflow
+  slug: airbnb-messages-workflow
+- name: airbnb-reservation-accept
+  slug: airbnb-reservation-accept
 slug: airbnb
 tags:
 - Reservations

@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Consume a deployed Lua agent directly over HTTP — single-shot generation or real-time SSE streaming — with bearer API-key auth.
@@ -183,6 +193,18 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/lua-global-inc-webhooks.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lua-ai-global/cursor-lua-agent-builder
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lua-ai-global/agent-kit
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/lua-ai-global/codex-lua-plugin
 created: '2026-07-17'
 description: Lua (heylua.ai), operated by Lua Global Inc, is a Y Combinator-backed "Agent OS" platform for building, testing, deploying, and governing enterprise AI agents. People and agents work in shared rooms with shared memory and governance on every action. Developers author agents in TypeScript with the lua-cli SDK (LuaAgent/LuaSkill/LuaTool, plus webhooks, scheduled jobs, and pre/post processors), while non-technical users build support, sales, HR, and research agents no-code. Agents are model-agnostic (OpenAI, Anthropic, Meta, DeepSeek, Gemini, Groq, xAI, Qwen) and deploy across WhatsApp, Slack, Email, Teams, Instagram, voice, an embeddable web chat widget (LuaPop), and a public HTTP chat API at api.heylua.ai. A read-only MCP server exposes agent state to MCP-aware clients.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lua-global-inc.png
@@ -201,11 +223,22 @@ overview: 'Lua AI is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Lua AI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Lua AI''s developer surface includes documentation, API reference, getting-started guide, support, changelog, CLI, authentication, and 22 more developer resources.'
-random_paper: 7
+  Lua AI''s developer surface includes documentation, API reference, getting-started guide, support, changelog, CLI, authentication, and 25 more developer resources.'
+random_paper: 31
 score:
   band: thin
-  composite: 36.5
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.75
+      facet: regulatory
+      mean: 17.9
+      score: 22.9
+      weight: 0.15
+    base: 36.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.46
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -213,15 +246,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 70.8
+    developer_ergonomics: 71.5
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 36.5
+    operational_transparency: 38.1
+  previous_composite: 37.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -231,9 +264,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -242,15 +275,15 @@ score:
 screenshot: https://apis.io/screenshots/lua-global-inc/lua-global-inc-2026-07-25T225637.png
 security:
 - kind: authentication
-  name: Lua Global Inc Authentication
+  name: Lua AI Authentication
   slug: lua-global-inc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lua Global Inc Domain Security
+  name: Lua AI Domain Security
   slug: lua-global-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lua Global Inc Vulnerability Disclosure
+  name: Lua AI Vulnerability Disclosure
   slug: lua-global-inc-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

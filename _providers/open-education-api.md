@@ -11,40 +11,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 29
+- acting_count: 28
   human_in_the_loop: 0
-  name: Open Education Api Agentic Access
-  operation_count: 153
+  name: Open Education API Agentic Access
+  operation_count: 137
   slug: open-education-api-agentic-access
-  summary_line: 153 operations · 29 acting
+  summary_line: 137 operations · 28 acting
 api_count: 2
 apis:
 - baseURL: https://demo01.eduapi.nl/v6
@@ -192,8 +202,13 @@ apis:
   description: The test components API provides information about test or assessment activities that are part of a course (or learning unit).
   name: Open Education API test components API
   slug: open-education-api-test-components-api
-artifact_total: 51
+artifact_total: 56
 common:
+- group: other
+  href: https://artifacts.apis.io/open-education-api/capabilities/open-education-api-capability-edges.yml
+  title: Open Education API Business Capability Map
+  type: CapabilityMap
+  url: capabilities/open-education-api-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/open-education-api/agentic-access/open-education-api-agentic-access.yml
   title: ''
@@ -344,6 +359,9 @@ json_schemas:
 - name: Component
   property_count: 19
   slug: open-education-api-component
+- name: Ext
+  property_count: 0
+  slug: open-education-api-ext
 - name: Group
   property_count: 12
   slug: open-education-api-group
@@ -353,18 +371,30 @@ json_schemas:
 - name: LearningOutcome
   property_count: 16
   slug: open-education-api-learning-outcome
+- name: NewsFeed
+  property_count: 6
+  slug: open-education-api-news-feed
+- name: NewsItem
+  property_count: 13
+  slug: open-education-api-news-item
 - name: Organisation
   property_count: 18
   slug: open-education-api-organisation
 - name: Organization
   property_count: 14
   slug: open-education-api-organization
+- name: Pagination
+  property_count: 5
+  slug: open-education-api-pagination
 - name: PersonProperties
   property_count: 35
   slug: open-education-api-person-properties
 - name: Room
   property_count: 15
   slug: open-education-api-room
+- name: Service
+  property_count: 7
+  slug: open-education-api-service
 - name: TestComponent
   property_count: 31
   slug: open-education-api-test-component
@@ -378,21 +408,21 @@ modified: '2026-10-09'
 name: Open Education API
 nav: Providers
 network: true
-overview: 'Open Education API publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including academic sessions API, Associations API, Buildings API, and 26 more. Tagged areas include Company, Education, Higher Education, Open Standard, and Interoperability.
+overview: 'Open Education API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including academic sessions API, Associations API, Buildings API, and 26 more. Tagged areas include Company, Education, Higher Education, Open Standard, and Interoperability.
 
 
   The Open Education API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Open Education API''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+  Open Education API''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
 plans:
-- name: Open Education Api Plans Pricing
+- name: Open Education API Plans Pricing
   plan_count: 0
   slug: open-education-api-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 0
-  name: Open Education Api Rate Limits
+  name: Open Education API Rate Limits
   slug: open-education-api-rate-limits
 rules:
 - authorship: generated
@@ -420,23 +450,40 @@ rules:
     warn: 0
   slug: open-education-api-specification-spectral-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.6
+      facet: regulatory
+      mean: 18.4
+      score: 14.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.88
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 59.8
+    artifact_dirs: 28
+    catalog_earned: 57.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.6
   facets:
     access_clarity: 0.0
-    contract_governance: 41.7
-    contract_quality: 61.6
-    developer_ergonomics: 37.5
+    contract_governance: 34.1
+    contract_quality: 69.6
+    developer_ergonomics: 52.9
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -445,7 +492,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 39.0
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -461,9 +508,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -471,11 +518,11 @@ score:
 screenshot: https://apis.io/screenshots/open-education-api/open-education-api-2026-10-11T111936.png
 security:
 - kind: authentication
-  name: Open Education Api Authentication
+  name: Open Education API Authentication
   slug: open-education-api-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Open Education Api Domain Security
+  name: Open Education API Domain Security
   slug: open-education-api-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4

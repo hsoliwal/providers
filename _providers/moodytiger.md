@@ -13,30 +13,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Agent-facing shopping surface for the moodytiger Shopify store implemented with the Universal Commerce Protocol (UCP). Agents discover capabilities at /.well-known/ucp and transact (catalog search, ca
@@ -101,6 +111,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://moodytiger.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/moodytiger/terms/moodytiger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moodytiger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moodytiger/privacy/moodytiger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moodytiger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moodytiger/eligibility/moodytiger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moodytiger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moodytiger/ai-preferences/moodytiger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moodytiger-ai-preferences.yml
 created: '2026-07-17'
 description: 'moodytiger is a technology-driven, design-led activewear brand for kids, offering leggings, shorts, tees, skirts and outerwear for boys and girls. Surfaced as a portfolio company of Qiming Venture Partners, its direct-to-consumer storefront runs on Shopify at moodytiger.com. The store has no bespoke first-party developer API, but it does expose a modern agent-native commerce surface: a published Universal Commerce Protocol (UCP, ucp.dev) MCP shopping endpoint, an /agents.md agent-instructions document mirrored at /llms.txt, and Shopify Customer Account OIDC discovery under /.well-known/. This profile captures those verifiable agent and well-known surfaces.'
 image: http://moodytiger.com/cdn/shop/files/1200_628.jpg?v=1684201715
@@ -116,27 +146,38 @@ network: true
 overview: 'moodytiger is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Apparel, and Kids Activewear.
 
 
-  moodytiger''s developer surface includes engineering blog, documentation, support, and 10 more developer resources.'
+  moodytiger''s developer surface includes engineering blog, documentation, support, and 14 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 15.1
+      score: 16.3
+      weight: 0.15
+    base: 18.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.3
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 17.9
   provenance:
     mcp: platform-generated
     skills: first-party
@@ -145,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/moodytiger/moodytiger-2026-08-07T184237.png
 security:
 - kind: domain-security
-  name: Moodytiger Domain Security
+  name: moodytiger Domain Security
   slug: moodytiger-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: moodytiger

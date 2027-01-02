@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -101,69 +111,74 @@ common:
   type: DomainSecurity
   url: security/fumadocs-domain-security.yml
 - group: company
-  title: ''
+  title: Fumadocs
   type: Website
   url: https://fumadocs.dev
 - group: docs
-  title: ''
+  title: Fumadocs Documentation
   type: Documentation
   url: https://fumadocs.dev/docs
 - group: build
-  title: ''
+  title: Fumadocs GitHub Repository
   type: GitHub
   url: https://github.com/fuma-nama/fumadocs
 - group: docs
-  title: ''
+  title: Fumadocs UI Components
   type: Documentation
   url: https://fumadocs.dev/docs/ui/components
 - group: docs
-  title: ''
+  title: Fumadocs Search Documentation
   type: Documentation
   url: https://fumadocs.dev/docs/headless/search/orama
 - group: docs
-  title: ''
+  title: Fumadocs OpenAPI Documentation
   type: Documentation
   url: https://fumadocs.dev/docs/ui/openapi
 - group: other
-  title: ''
+  title: fumadocs-core on npm
   type: Distribution
   url: https://www.npmjs.com/package/fumadocs-core
 - group: other
-  title: ''
+  title: fumadocs-ui on npm
   type: Distribution
   url: https://www.npmjs.com/package/fumadocs-ui
 - group: other
-  title: ''
+  title: fumadocs-openapi on npm
   type: Distribution
   url: https://www.npmjs.com/package/fumadocs-openapi
 - group: commercial
-  title: ''
+  title: Fumadocs License (MIT)
   type: License
   url: https://github.com/fuma-nama/fumadocs/blob/main/LICENSE
 - group: docs
   href: https://artifacts.apis.io/fumadocs/json-schema/fumadocs-page-tree-schema.json
-  title: ''
+  title: Fumadocs Page Tree Schema
   type: JSONSchema
   url: json-schema/fumadocs-page-tree-schema.json
 - group: docs
   href: https://artifacts.apis.io/fumadocs/json-schema/fumadocs-page-schema.json
-  title: ''
+  title: Fumadocs Page Frontmatter Schema
   type: JSONSchema
   url: json-schema/fumadocs-page-schema.json
 - group: docs
   href: https://artifacts.apis.io/fumadocs/json-schema/fumadocs-meta-schema.json
-  title: ''
+  title: Fumadocs Meta Schema
   type: JSONSchema
   url: json-schema/fumadocs-meta-schema.json
 - group: design
   href: https://artifacts.apis.io/fumadocs/json-ld/fumadocs-context.jsonld
-  title: ''
+  title: Fumadocs JSON-LD Context
   type: JSONLD
   url: json-ld/fumadocs-context.jsonld
 - group: company
   title: ''
   type: Blog
   url: https://fumadocs.dev/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/fumadocs/data-license/fumadocs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fumadocs-data-license.yml
 created: '2026-03-18'
 description: Fumadocs is a modern documentation framework built on Next.js for building developer documentation sites. It provides a complete set of composable packages for content loading, navigation tree generation, full-text search, UI components, and interactive API reference generation from OpenAPI specifications.
 finops:
@@ -198,13 +213,13 @@ modified: '2026-05-19'
 name: Fumadocs
 nav: Providers
 network: true
-overview: 'Fumadocs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Proxy API, Search API, and 1 more. Tagged areas include Documentation, Framework, Next.js, and React.
+overview: 'Fumadocs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Proxy API, Search API, and 1 more. Tagged areas include Documentation, Framework, Next.js, and React.
 
 
   The Fumadocs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fumadocs'' developer surface includes documentation, GitHub presence, engineering blog, and 17 more developer resources.'
+  Fumadocs'' developer surface includes documentation, GitHub presence, engineering blog, and 18 more developer resources.'
 plans:
 - name: Fumadocs Plans Pricing
   plan_count: 1
@@ -228,23 +243,40 @@ rules:
   slug: fumadocs-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 22.8
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 15.1
+      score: 6.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 44.7
     catalog_earned_first_party: 0.0
     catalog_gap: 70.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.3
-    developer_ergonomics: 11.9
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 22.8
+    contract_quality: 62.7
+    developer_ergonomics: 11.6
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     contracts:
@@ -257,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

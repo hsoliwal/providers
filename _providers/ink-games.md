@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The GraphQL contract served by INK Games' Strapi headless CMS, which supplies the content rendered on www.inkgames.com. Schema introspection is enabled and unauthenticated, so the complete type system
@@ -143,6 +153,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ink-games-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ink-games/terms/ink-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ink-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ink-games/privacy/ink-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ink-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ink-games/eligibility/ink-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ink-games-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ink-games/ai-preferences/ink-games-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ink-games-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ink-games/data-license/ink-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ink-games-data-license.yml
 created: '2026-08-23'
 description: 'INK Games is an Austin, Texas gaming company building a free-to-earn mobile gaming and social platform under the banner "Play. Win. Earn." Its flagship title is Prize Kingdoms, a mobile kingdom-building game distributed through the Apple App Store and Google Play in which players compete and earn real cash prizes. Two platform services sit behind the games: Ink ID, the single account and passkey-based authentication layer, and InkPay, the payments and earnings system that pays players and influencers ongoing royalties tied to the reach of their personal INK referral code. The team is drawn from EA, Zynga, SciPlay and Buffalo Studios. INK Games operates no public developer program — it publishes no developer portal, API reference, SDK or specification, and its shares trade only on private secondary markets.'
 image: https://www.inkgames.com/favicon.ico
@@ -158,35 +193,46 @@ network: true
 overview: 'INK Games is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Games, Gaming, Mobile Games, and Entertainment.
 
 
-  INK Games'' developer surface includes engineering blog, support, signup flow, authentication, and 17 more developer resources.'
+  INK Games'' developer surface includes engineering blog, support, signup flow, authentication, and 22 more developer resources.'
 plans:
-- name: Ink Games Plans Pricing
+- name: INK Games Plans Pricing
   plan_count: 0
   slug: ink-games-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Ink Games Rate Limits
+  name: INK Games Rate Limits
   slug: ink-games-rate-limits
 score:
   band: emerging
-  composite: 19.8
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 19.5
+      score: 11.4
+      weight: 0.15
+    base: 24.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.45
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 6.6
+    access_clarity: 20.2
     contract_governance: 4.5
-    contract_quality: 35.1
-    developer_ergonomics: 14.3
+    contract_quality: 40.2
+    developer_ergonomics: 14.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 19.8
+    operational_transparency: 4.8
+  previous_composite: 23.2
   provenance:
     conformance: derived
     mcp: derived
@@ -195,9 +241,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -206,13 +252,13 @@ score:
 screenshot: https://apis.io/screenshots/ink-games/ink-games-2026-10-11T190452.png
 security:
 - kind: authentication
-  name: Ink Games Authentication
+  name: INK Games Authentication
   slug: ink-games-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ink Games Domain Security
+  name: INK Games Domain Security
   slug: ink-games-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: ink-games
 tags:
 - Company

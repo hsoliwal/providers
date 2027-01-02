@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -46,29 +56,49 @@ common:
   type: DomainSecurity
   url: security/aktis-oncology-domain-security.yml
 - group: company
-  title: ''
+  title: Aktis Oncology
   type: Website
   url: https://www.aktisoncology.com
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.aktisoncology.com/contact-us/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.aktisoncology.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms & Conditions
   type: TermsOfService
   url: https://www.aktisoncology.com/terms/
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/aktis-oncology
 - group: company
-  title: ''
+  title: Investors
   type: Investors
   url: https://investors.aktisoncology.com/
+- group: commercial
+  href: https://artifacts.apis.io/aktis-oncology/terms/aktis-oncology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aktis-oncology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aktis-oncology/privacy/aktis-oncology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aktis-oncology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aktis-oncology/eligibility/aktis-oncology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aktis-oncology-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aktis-oncology/data-license/aktis-oncology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aktis-oncology-data-license.yml
 created: '2026-07-17'
 description: Aktis Oncology is a clinical-stage biotechnology company developing next-generation precision radiopharmaceuticals for the treatment of cancer. The company has built a proprietary miniprotein radioconjugate platform that pairs tumor-targeting miniproteins with targeted alpha-particle emitters, aiming to reach solid-tumor types that have been difficult to address with existing radiopharmaceutical therapies. Aktis focuses on patient populations with significant unmet medical need, advancing a pipeline of targeted alpha-based therapeutic candidates. The company operates from Boston, Massachusetts, with an additional site in Research Triangle Park, North Carolina. Aktis Oncology was surfaced as an a16z portfolio company and added to the API Evangelist network; it is a biotechnology company with no public developer API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aktis-oncology.png
@@ -80,13 +110,24 @@ network: true
 overview: 'Aktis Oncology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Radiopharmaceuticals.
 
 
-  Aktis Oncology''s developer surface includes support and 6 more developer resources.'
+  Aktis Oncology''s developer surface includes support and 10 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 12.1
+      score: 6.9
+      weight: 0.15
+    base: 11.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.94
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +135,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

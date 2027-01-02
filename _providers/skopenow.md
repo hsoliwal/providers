@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +96,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/skopenow-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/skopenow/privacy/skopenow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skopenow-privacy-policy.yml
 created: '2026-07-17'
 description: Skopenow is an open-source intelligence (OSINT) platform built to modernize digital investigations. Founded in 2015 and backed by Techstars, it fuses public records, consumer data, crime data, news, and online content with AI-powered fraud and threat-detection models to generate intelligence reports on entities, uncover and visualize networks between people and organizations, and surface operational risks. Its product suite spans Grid, Pre-Check, Workbench, Link Analysis, and Rabbit, serving global security, insurance, government, law enforcement, legal, and media teams — more than 1,500 organizations, including a fifth of the Fortune 500. Skopenow ships as a login-gated web application rather than a public developer API.
 image: https://www.skopenow.com/hubfs/homepage%20open%20graph%20image.jpg
@@ -97,35 +112,47 @@ network: true
 overview: 'Skopenow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source Intelligence, OSINT, Investigations, and Threat Detection.
 
 
-  Skopenow''s developer surface includes engineering blog, signup flow, pricing, support, and 7 more developer resources.'
-random_paper: 22
+  Skopenow''s developer surface includes engineering blog, signup flow, pricing, support, and 8 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 15.7
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.31
+      facet: regulatory
+      mean: 15.1
+      score: 13.0
+      weight: 0.15
+    base: 15.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.71
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

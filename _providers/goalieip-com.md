@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -115,6 +125,31 @@ common:
   title: ''
   type: Website
   url: https://www.goalieip.com/
+- group: commercial
+  href: https://artifacts.apis.io/goalieip-com/terms/goalieip-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goalieip-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goalieip-com/privacy/goalieip-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goalieip-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goalieip-com/eligibility/goalieip-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goalieip-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goalieip-com/ai-preferences/goalieip-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goalieip-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goalieip-com/data-license/goalieip-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goalieip-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages are rendered via Next.js JavaScript, providing no machine‑readable API spec.
@@ -134,31 +169,48 @@ network: true
 overview: 'goalieip-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Intellectual Property, Trademarks, and Monitoring.
 
 
-  goalieip-com''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
+  goalieip-com''s developer surface includes documentation, engineering blog, and 19 more developer resources.'
 plans:
-- name: Goalieip Com Plans Pricing
+- name: goalieip-com Plans Pricing
   plan_count: 2
   slug: goalieip-com-plans-pricing
 random_paper: 6
 score:
   band: emerging
-  composite: 15.1
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.84
+      facet: regulatory
+      mean: 15.1
+      score: 27.4
+      weight: 0.15
+    base: 21.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.03
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 30.0
     catalog_earned_first_party: 8.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.3
   facets:
-    access_clarity: 38.2
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 21.2
+    developer_ergonomics: 11.6
+    discoverability: 57.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.7
   provenance:
     mcp: unknown
   regulatory:
@@ -166,10 +218,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -177,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/goalieip-com/goalieip-com-2026-11-03T132902.png
 security:
 - kind: domain-security
-  name: Goalieip Com Domain Security
+  name: goalieip-com Domain Security
   slug: goalieip-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Goalieip Com Vulnerability Disclosure
+  name: goalieip-com Vulnerability Disclosure
   slug: goalieip-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: goalieip-com

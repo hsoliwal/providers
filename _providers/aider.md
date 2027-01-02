@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -120,7 +130,7 @@ apis:
   description: Aider Commands That Move Data In and Out of the Session.
   name: Aider I/O API
   slug: aider-i-o-api
-artifact_total: 115
+artifact_total: 146
 collections:
 - collection_type: open
   name: Aider CLI Chat API
@@ -168,6 +178,65 @@ collections:
   name: Aider CLI Chat Web API
   slug: open-aider-web-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/aider/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aider/rules/aider-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aider-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aider/rules/aider-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aider-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aider/json-ld/aider-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aider-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aider/data-model/aider-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aider-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aider/errors/aider-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aider-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aider/conformance/aider-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aider-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aider/hosts/aider-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aider-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aider/vendors/aider-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aider-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aider/packages/aider-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aider-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aider/packages/aider-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aider-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aider.chat/docs/legal/privacy.html
 - group: operate
   title: ''
   type: Releases
@@ -211,10 +280,6 @@ common:
   title: ''
   type: Issues
   url: https://github.com/Aider-AI/aider/issues
-- group: operate
-  title: ''
-  type: Forums
-  url: https://github.com/Aider-AI/aider/discussions
 - group: other
   title: ''
   type: PyPI
@@ -299,6 +364,10 @@ common:
   title: MCP Package Manager for Aider (mcpm-aider)
   type: Tools
   url: https://github.com/lutzleonhardt/mcpm-aider
+- group: build
+  title: NeoVim Plugin (aider.nvim)
+  type: Integrations
+  url: https://github.com/joshuavial/aider.nvim
 - group: design
   href: https://artifacts.apis.io/aider/rules/aider-rules.yml
   title: ''
@@ -319,6 +388,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/aider-cli-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/aider/terms/aider-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aider-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/aider/data-license/aider-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aider-data-license.yml
 created: '2026-05-08'
 description: 'Aider is an open-source, terminal-based AI pair programmer that edits code directly inside a developer''s local Git repository. Written in Python and distributed via PyPI under the Apache 2.0 license, Aider is a BYO-LLM tool: the user supplies API keys for hosted models (Anthropic Claude, OpenAI, DeepSeek, Google Gemini, OpenRouter, Mistral, xAI, GROQ, Cohere, GitHub Copilot, Azure OpenAI, Amazon Bedrock, Vertex AI) or points it at local models running through Ollama, LM Studio, or any OpenAI-compatible endpoint. Distinguishing capabilities include a repository-wide codebase map that lets the model reason about files it has not been shown, multi-file architectural edits with diff-based patching, automatic Git commits with conventional commit messages, a lint/test/repair loop, image and URL context, voice-to-code, and an IDE bridge via `--watch-files` that picks up `AI!` / `AI?` comments written from any editor. Aider supports 100+ programming languages via tree-sitter, publishes
   a public LLM coding leaderboard (the polyglot benchmark across C++, Go, Java, JavaScript, Python, Rust), and has accumulated 45K+ GitHub stars with 4.5K+ forks. The product surface is a rich CLI (40+ in-chat slash commands across four chat modes: code, architect, ask, help) plus a Python module entrypoint (`python -m aider`); there is no hosted SaaS, no Aider-operated REST API, and no app-level rate-limiting or billing — all model inference is delegated to the user''s chosen provider, and any pricing, rate limits, and FinOps surface live with that provider.'
@@ -405,6 +484,18 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aider.png
 json_schemas:
 - name: AddFilesRequest
   property_count: 2
+  slug: aider-add-files-request
+- name: AskRequest
+  property_count: 1
+  slug: aider-ask-request
+- name: AskResponse
+  property_count: 2
+  slug: aider-ask-response
+- name: ChatModeRequest
+  property_count: 1
+  slug: aider-chat-mode-request
+- name: AddFilesRequest
+  property_count: 2
   slug: aider-cli-add-files-request
 - name: AskRequest
   property_count: 1
@@ -481,6 +572,75 @@ json_schemas:
 - name: WebFetchResult
   property_count: 2
   slug: aider-cli-web-fetch-result
+- name: CommandResult
+  property_count: 2
+  slug: aider-command-result
+- name: CommitRequest
+  property_count: 1
+  slug: aider-commit-request
+- name: CommitResult
+  property_count: 2
+  slug: aider-commit-result
+- name: DiffResult
+  property_count: 2
+  slug: aider-diff-result
+- name: DropFilesRequest
+  property_count: 1
+  slug: aider-drop-files-request
+- name: EditRequest
+  property_count: 3
+  slug: aider-edit-request
+- name: EditResult
+  property_count: 5
+  slug: aider-edit-result
+- name: FileListing
+  property_count: 2
+  slug: aider-file-listing
+- name: FilePathRequest
+  property_count: 1
+  slug: aider-file-path-request
+- name: LaunchConfig
+  property_count: 22
+  slug: aider-launch-config
+- name: LintRequest
+  property_count: 1
+  slug: aider-lint-request
+- name: ModelCatalog
+  property_count: 1
+  slug: aider-model-catalog
+- name: ModelSelection
+  property_count: 1
+  slug: aider-model-selection
+- name: ReasoningEffortRequest
+  property_count: 1
+  slug: aider-reasoning-effort-request
+- name: RepositoryMap
+  property_count: 2
+  slug: aider-repository-map
+- name: SettingsSnapshot
+  property_count: 10
+  slug: aider-settings-snapshot
+- name: ShellRequest
+  property_count: 2
+  slug: aider-shell-request
+- name: ShellResult
+  property_count: 3
+  slug: aider-shell-result
+- name: ThinkingTokensRequest
+  property_count: 1
+  slug: aider-thinking-tokens-request
+- name: TokenUsage
+  property_count: 4
+  slug: aider-token-usage
+- name: VoiceTranscript
+  property_count: 2
+  slug: aider-voice-transcript
+- name: WebFetchRequest
+  property_count: 1
+  slug: aider-web-fetch-request
+- name: WebFetchResult
+  property_count: 2
+  slug: aider-web-fetch-result
 json_structures:
 - name: Aider Cli Add Files Request Structure
   property_count: 2
@@ -565,6 +725,10 @@ jsonld:
   name: Aider Cli Context
   property_count: 63
   slug: aider-cli-context
+- class_count: 28
+  name: Aider Context
+  property_count: 60
+  slug: aider-context
 layout: provider
 modified: '2026-05-30'
 name: Aider
@@ -573,11 +737,11 @@ network: true
 overview: 'Aider is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including Chat API, Editing API, Files API, and 12 more. Tagged areas include Artificial Intelligence, AI Pair Programming, Developer Tools, CLI, and Command Line.
 
 
-  The Aider catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Aider catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Aider''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, tooling, and 30 more developer resources.'
-random_paper: 13
+  Aider''s developer surface includes authentication, documentation, GitHub presence, engineering blog, changelog, tooling, and 44 more developer resources.'
+random_paper: 37
 rate_limits:
 - limit_count: 4
   name: Aider Rate Limits
@@ -607,42 +771,67 @@ rules:
     warn: 15
   slug: aider-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 15.1
+      score: 14.0
+      weight: 0.15
+    - against: base
+      contribution: 1.75
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.35
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 58.0
+    artifact_dirs: 31
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
-    contract_governance: 27.3
-    contract_quality: 20.4
-    developer_ergonomics: 28.6
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 31.1
+    developer_ergonomics: 41.2
     discoverability: 62.5
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 26.0
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 14
       marker_coverage: 93.3
       total: 15
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -657,6 +846,14 @@ security:
   name: Aider Domain Security
   slug: aider-domain-security
   summary_line: TLSv1.3 · DNSSEC
+skill_count: 3
+skills:
+- name: aider-editing
+  slug: aider-editing
+- name: aider-reset-chat
+  slug: aider-reset-chat
+- name: aider-switch-models
+  slug: aider-switch-models
 slug: aider
 tags:
 - Artificial Intelligence
@@ -671,7 +868,7 @@ tags:
 - Apache 2.0
 - LLM
 - Version Control
-- BYO LLM
+- BYO-LLM
 - Terminal
 - Polyglot
 - Tree-sitter

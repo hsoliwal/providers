@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,36 +12,47 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 3
@@ -49,18 +60,8 @@ agentic_access:
   operation_count: 46
   slug: pinwheel-agentic-access
   summary_line: 46 operations · 13 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
-- baseURL: https://api.getpinwheel.com
-  baseurl_source: declared
-  description: The Accounts API from Pinwheel — 4 operation(s) for accounts.
-  name: Pinwheel Accounts API
-  slug: pinwheel-accounts-api
-- baseURL: https://api.getpinwheel.com
-  baseurl_source: declared
-  description: The API Keys API from Pinwheel — 3 operation(s) for api keys.
-  name: Pinwheel API Keys API
-  slug: pinwheel-api-keys-api
 - baseURL: https://api.getpinwheel.com
   baseurl_source: declared
   description: The Company Connect API from Pinwheel — 7 operation(s) for company connect.
@@ -121,7 +122,21 @@ apis:
   description: The Webhooks API from Pinwheel — 2 operation(s) for webhooks.
   name: Pinwheel Webhooks API
   slug: pinwheel-webhooks-api
-artifact_total: 187
+- baseURL: https://api.getpinwheel.com/v1
+  baseurl_source: declared
+  description: The Accounts API from Pinwheel, for accounts.
+  name: Pinwheel Accounts API
+  slug: pinwheel-accounts-api
+- baseURL: https://api.getpinwheel.com/v1
+  baseurl_source: declared
+  description: The API Keys API from Pinwheel, for api keys.
+  name: Pinwheel API Keys API
+  slug: pinwheel-api-keys-api
+artifact_total: 193
+asyncapis:
+- description: ''
+  name: Pinwheel Webhooks
+  slug: pinwheel-webhooks
 collections:
 - collection_type: open
   name: Pinwheel Accounts API
@@ -166,6 +181,133 @@ collections:
   name: Pinwheel Accounts Webhooks API
   slug: open-pinwheel-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/pinwheel/lifecycle/pinwheel-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/pinwheel-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/lifecycle/pinwheel-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/pinwheel-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/rules/pinwheel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinwheel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/rules/pinwheel-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinwheel-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/json-ld/pinwheel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pinwheel-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/pinwheel/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/asyncapi/pinwheel-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/pinwheel-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/data-model/pinwheel-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pinwheel-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/pinwheel/changelog/pinwheel-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/pinwheel-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/conventions/pinwheel-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/pinwheel-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/pinwheel/sandbox/pinwheel-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/pinwheel-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/pinwheel/conformance/pinwheel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pinwheel-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/pinwheel/llms/pinwheel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pinwheel-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pinwheel/well-known/pinwheel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pinwheel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pinwheel/hosts/pinwheel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pinwheel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pinwheel/integrations/pinwheel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pinwheel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pinwheel/vendors/pinwheel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pinwheel-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pinwheel/packages/pinwheel-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/pinwheel-packages.yml
+- group: build
+  href: https://artifacts.apis.io/pinwheel/packages/pinwheel-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pinwheel-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.pinwheelapi.com/about/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.pinwheelapi.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.pinwheelapi.com/about/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.pinwheelapi.com/resources/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.pinwheelapi.com/public/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.pinwheelapi.com/public/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.pinwheelapi.com/article/getting-started-with-pinwheel
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.getpinwheel.com
 - group: agent
   href: https://artifacts.apis.io/pinwheel/agentic-access/pinwheel-agentic-access.yml
   title: ''
@@ -233,6 +375,11 @@ common:
   title: ''
   type: FinOps
   url: finops/pinwheel-finops.yml
+- group: other
+  href: https://artifacts.apis.io/pinwheel/compliance/pinwheel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pinwheel-compliance.yml
 created: '2026-06-13'
 description: Pinwheel is the leading payroll connectivity platform providing a REST API for direct deposit switching, income verification, employment history, and tax form retrieval from 1,800+ payroll providers and 40+ time-and-attendance systems. Financial institutions and fintechs use Pinwheel to activate customer accounts, verify income and employment, automate bill switching, and build primary banking relationships through a single, SOC 2 Type 2 and ISO 27001 certified integration.
 examples:
@@ -706,13 +853,13 @@ modified: '2026-06-13'
 name: Pinwheel
 nav: Providers
 network: true
-overview: 'Pinwheel publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Company Connect API, and 11 more. Tagged areas include Payroll, Direct Deposit, Income Verification, Employment, and Tax Forms.
+overview: 'Pinwheel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Company Connect API, Direct Deposit Allocations API, Earnings Stream API, and 11 more. Tagged areas include Payroll, Direct Deposit, Income Verification, Employment, and Tax Forms.
 
 
-  The Pinwheel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Pinwheel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Pinwheel''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Pinwheel''s developer surface includes changelog, sandbox, support, API reference, getting-started guide, authentication, documentation, and 36 more developer resources.'
 plans:
 - name: Pinwheel Plans Pricing
   plan_count: 3
@@ -734,40 +881,72 @@ rules:
     info: 1
     warn: 4
   slug: pinwheel-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Pinwheel API Rules
+  rule_count: 62
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 7
+  slug: pinwheel-rules
 score:
-  band: thin
-  composite: 38.3
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 20.4
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.5
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 64.2
+    artifact_dirs: 38
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.9
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 26.3
-    contract_governance: 23.5
-    contract_quality: 64.9
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 38.3
+    access_clarity: 25.5
+    contract_governance: 45.5
+    contract_quality: 75.2
+    developer_ergonomics: 71.5
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -785,7 +964,17 @@ security:
 - kind: trust-center
   name: Pinwheel Trust Center
   slug: pinwheel-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: pinwheel-create-connection-and-list-employees
+  slug: pinwheel-create-connection-and-list-employees
+- name: pinwheel-disconnect-account
+  slug: pinwheel-disconnect-account
+- name: pinwheel-manage-api-keys
+  slug: pinwheel-manage-api-keys
+- name: pinwheel-manage-webhooks
+  slug: pinwheel-manage-webhooks
 slug: pinwheel
 tags:
 - Payroll

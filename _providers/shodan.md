@@ -18,30 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -49,83 +59,331 @@ agentic_access:
   operation_count: 51
   slug: shodan-agentic-access
   summary_line: 51 operations · 12 acting · 1 human-in-the-loop
-api_count: 5
+api_count: 7
 apis:
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Account, profile, and API plan information.
   name: Shodan Account API
+  phrasing_intents:
+  - id: getAccountProfile
+    intent: Get my Shodan account profile
+    question: What account details are on file for my API key?
+  - id: getApiInfo
+    intent: Check my API plan and credits
+    question: How many API query and scan credits do I have left?
+  phrasing_ops: 2
   slug: shodan-account-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Enterprise bulk data exports.
   name: Shodan Bulk Data API
+  phrasing_intents:
+  - id: listBulkDatasets
+    intent: List bulk data sets
+    question: Which bulk data sets are available to my account?
+  - id: listBulkDatasetFiles
+    intent: List files in a bulk data set
+    question: What files are in a bulk data set?
+  phrasing_ops: 2
   slug: shodan-bulk-data-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://cvedb.shodan.io
+  baseurl_source: contract
   description: The CPE API from Shodan — 1 operation(s) for cpe.
   name: Shodan CPE API
+  phrasing_intents:
+  - id: searchCpes
+    intent: Search CPEs for a product
+    question: What CPE 2.3 entries match a product name?
+  phrasing_ops: 1
   slug: shodan-cpe-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://cvedb.shodan.io
+  baseurl_source: contract
+  conformant_ops: 0
   description: The CVE API from Shodan — 2 operation(s) for cve.
   name: Shodan CVE API
+  phrasing_intents:
+  - id: getCve
+    intent: Get a CVE's details
+    question: What is the CVSS score and description of a CVE?
+  - id: searchCves
+    intent: Search the CVE catalog
+    question: Which known-exploited vulnerabilities affect a specific product?
+  phrasing_ops: 2
   slug: shodan-cve-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Browse and search saved Shodan queries.
   name: Shodan Directory API
+  phrasing_intents:
+  - id: listSavedQueries
+    intent: Browse the saved queries directory
+    question: Which saved queries have other users shared in the Shodan community?
+  - id: searchSavedQueries
+    intent: Search the saved queries directory
+    question: How do I find saved queries that match a particular search term?
+  - id: listSavedQueryTags
+    intent: List popular saved query tags
+    question: What tags are most commonly used on saved queries?
+  phrasing_ops: 3
   slug: shodan-directory-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Forward, reverse, and domain DNS lookups.
   name: Shodan DNS API
+  phrasing_intents:
+  - id: getDomainDns
+    intent: Look up DNS records for a domain
+    question: What subdomains and DNS records are known for a domain?
+  - id: resolveHostnames
+    intent: Resolve hostnames to IP addresses
+    question: How do I find the IP addresses behind a list of hostnames?
+  - id: reverseDnsLookup
+    intent: Look up hostnames for IP addresses
+    question: Which hostnames resolve to a given IP address?
+  phrasing_ops: 3
   slug: shodan-dns-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://internetdb.shodan.io
+  baseurl_source: contract
   description: The InternetDB API from Shodan — 1 operation(s) for internetdb.
   name: Shodan InternetDB API
+  phrasing_intents:
+  - id: getInternetDbHost
+    intent: Look up an IP's ports, CPEs and CVEs
+    question: Which open ports and known CVEs does a given IP have?
+  phrasing_ops: 1
   slug: shodan-internetdb-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Create and manage alerts on monitored IP ranges.
   name: Shodan Network Alerts API
+  phrasing_intents:
+  - id: createAlert
+    intent: Create a network alert on IP ranges
+    question: How do I get an alert when Shodan finds a new device in a range I own?
+  - id: listAlerts
+    intent: List my network alerts
+    question: Which network alerts have I created?
+  - id: getAlert
+    intent: Get a network alert
+    question: What filters does a particular network alert use?
+  - id: updateAlert
+    intent: Change a network alert's IP ranges or name
+    question: Can I add another IP range to an existing network alert?
+  - id: deleteAlert
+    intent: Delete a network alert
+    question: How do I stop getting alerts for an IP range I no longer own?
+  - id: listAlertTriggers
+    intent: List the triggers a network alert can use
+    question: Which triggers can I turn on for a network alert?
+  - id: enableAlertTrigger
+    intent: Turn on a trigger on a network alert
+    question: How do I start getting notified when a new device appears in an alert range?
+  - id: disableAlertTrigger
+    intent: Turn off a trigger on a network alert
+    question: How do I stop a network alert from watching for a particular trigger?
+  phrasing_ops: 8
   slug: shodan-network-alerts-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Manage notification providers used by alerts.
   name: Shodan Notifiers API
+  phrasing_intents:
+  - id: listNotifiers
+    intent: List my alert notifiers
+    question: Which alert notifiers have I set up?
+  - id: createNotifier
+    intent: Create an alert notifier
+    question: How do I get alerts sent to my email or Slack when a new vulnerability is found?
+  - id: listNotifierProviders
+    intent: List notification provider types
+    question: Which notification providers can I use for alerts?
+  - id: getNotifier
+    intent: Get an alert notifier
+    question: How do I see the configuration of one of my notifiers?
+  - id: updateNotifier
+    intent: Update an alert notifier
+    question: How do I change the provider or args of an existing notifier?
+  - id: deleteNotifier
+    intent: Delete an alert notifier
+    question: How do I stop getting alerts by removing a notifier?
+  phrasing_ops: 6
   slug: shodan-notifiers-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Request crawls of specific IPs, netblocks, or the entire Internet.
   name: Shodan On-Demand Scanning API
+  phrasing_intents:
+  - id: listPorts
+    intent: List ports Shodan crawls
+    question: Which ports does Shodan crawl on the Internet?
+  - id: listProtocols
+    intent: List protocols for on-demand scans
+    question: Which protocols can I use in an on-demand scan?
+  - id: createScan
+    intent: Crawl an IP or netblock
+    question: How do I get Shodan to crawl a specific IP or CIDR range?
+  - id: createInternetScan
+    intent: Scan the Internet for a port
+    question: Can I scan the whole Internet for a single port?
+  - id: listScans
+    intent: List on-demand scans
+    question: Which on-demand scans have I submitted?
+  - id: getScan
+    intent: Check an on-demand scan's status
+    question: Has my on-demand scan finished yet?
+  phrasing_ops: 6
   slug: shodan-on-demand-scanning-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
   description: Enterprise organization management.
   name: Shodan Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization's details
+    question: Which organization is my API key part of?
+  - id: addOrganizationMember
+    intent: Add a user to my organization
+    question: How do I add a colleague to my organization?
+  - id: removeOrganizationMember
+    intent: Remove a user from my organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 3
   slug: shodan-organization-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Search and lookup endpoints for indexed devices.
   name: Shodan Search Methods API
+  phrasing_intents:
+  - id: getHost
+    intent: Get information about a host
+    question: What services are running on a given IP address?
+  - id: getHostCount
+    intent: Count how many hosts match a search
+    question: How many hosts match a particular search query?
+  - id: searchHosts
+    intent: Search the Shodan Internet database
+    question: How do I find devices on the Internet that match a search?
+  - id: listSearchFacets
+    intent: List facets for summarizing searches
+    question: Which facets can I use to summarize search results?
+  - id: listSearchFilters
+    intent: List filters for searching
+    question: What filters can I use when searching Shodan?
+  - id: tokenizeSearchQuery
+    intent: Break a search query into tokens
+    question: How do I see which filters and tokens make up a search query?
+  phrasing_ops: 6
   slug: shodan-search-methods-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://stream.shodan.io
+  baseurl_source: contract
   description: The Streaming API from Shodan — 5 operation(s) for streaming.
   name: Shodan Streaming API
+  phrasing_intents:
+  - id: streamBanners
+    intent: Stream every banner Shodan collects
+    question: How do I get every banner Shodan sees in real time?
+  - id: streamBannersByAsn
+    intent: Stream banners for an ASN
+    question: How do I stream banners from a specific autonomous system?
+  - id: streamBannersByCountry
+    intent: Stream banners for a country
+    question: How do I stream banners from a particular country?
+  - id: streamBannersByPort
+    intent: Stream banners for a port
+    question: How do I stream banners on a specific port?
+  - id: streamBannersByVuln
+    intent: Stream banners for a vulnerability
+    question: How do I stream banners that match a CVE?
+  phrasing_ops: 5
   slug: shodan-streaming-api
-- baseURL: https://api.shodan.io
-  baseurl_source: declared
+- baseURL: https://trends.shodan.io
+  baseurl_source: contract
   description: The Trends API from Shodan — 1 operation(s) for trends.
   name: Shodan Trends API
+  phrasing_intents:
+  - id: searchTrends
+    intent: Search historical trends
+    question: How many devices matched a search query each month over the last year?
+  phrasing_ops: 1
   slug: shodan-trends-api
 - baseURL: https://api.shodan.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Helper endpoints for HTTP headers and IP detection.
   name: Shodan Utility API
+  phrasing_intents:
+  - id: getHttpHeaders
+    intent: See the HTTP headers Shodan sees
+    question: What HTTP headers does Shodan see when I request a page?
+  - id: getMyIp
+    intent: Find the IP my request comes from
+    question: Which IP address does Shodan see as my client IP?
+  phrasing_ops: 2
   slug: shodan-utility-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Account Methods API from Shodan, for account methods.
+  name: Shodan Account Methods API
+  slug: shodan-account-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The API Status Methods API from Shodan, for api status methods.
+  name: Shodan API Status Methods API
+  slug: shodan-api-status-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Bulk Data (Enterprise) API from Shodan, for bulk data (enterprise).
+  name: Shodan Bulk Data (Enterprise) API
+  slug: shodan-bulk-data-enterprise-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Directory Methods API from Shodan, for directory methods.
+  name: Shodan Directory Methods API
+  slug: shodan-directory-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The DNS Methods API from Shodan, for dns methods.
+  name: Shodan DNS Methods API
+  slug: shodan-dns-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Manage Organization (Enterprise) API from Shodan, for manage organization (enterprise).
+  name: Shodan Manage Organization (Enterprise) API
+  slug: shodan-manage-organization-enterprise-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The Utility Methods API from Shodan, for utility methods.
+  name: Shodan Utility Methods API
+  slug: shodan-utility-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The If you have the name of a specific software product and want to check if there are any Common Platform Enumeration (CPE) entries that have vulnerabilities (CVE) attached and are related to your pr
+  name: Shodan If you have the name of a specific software product and want to check if there are any Common Platform Enumeration (CPE) entries that have vulnerabilities (CVE) attached and are related to your product, then this endpoint is just for you. API
+  slug: shodan-if-you-have-the-name-of-a-specific-software-product-and-want-to-check-if-there-are-any-common-platform-enumeration-cpe-entries-that-have-vulnerabilities-cve-attached-and-are-related-to-your-product-then-this-endpoint-is-just-for-you-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular CVE when you provide its unique CVE ID. API from Shodan, for this endpoint delivers detailed information on a particular cve when you pr
+  name: Shodan This endpoint delivers detailed information on a particular CVE when you provide its unique CVE ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-cve-when-you-provide-its-unique-cve-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular EUVD when you provide its unique EUVD ID. API from Shodan, for this endpoint delivers detailed information on a particular euvd when you
+  name: Shodan This endpoint delivers detailed information on a particular EUVD when you provide its unique EUVD ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-euvd-when-you-provide-its-unique-euvd-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular GHSA when you provide its unique GHSA ID. API from Shodan, for this endpoint delivers detailed information on a particular ghsa when you
+  name: Shodan This endpoint delivers detailed information on a particular GHSA when you provide its unique GHSA ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-ghsa-when-you-provide-its-unique-ghsa-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint is tailored for searches based on product name or specific CPE23, allowing you to retrieve relevant CVE information. API from Shodan, for this endpoint is tailored for searches based
+  name: Shodan This endpoint is tailored for searches based on product name or specific CPE23, allowing you to retrieve relevant CVE information. API
+  slug: shodan-this-endpoint-is-tailored-for-searches-based-on-product-name-or-specific-cpe23-allowing-you-to-retrieve-relevant-cve-information-api
 arazzos:
 - description: Pull the account profile, API plan limits, and the client's own IP.
   name: Shodan Account Overview
@@ -172,11 +430,14 @@ arazzos:
 - description: Pull historical monthly trends for a query, then compare to the live count.
   name: Shodan Historical Trends vs Live Exposure
   slug: shodan-trends-vs-live-workflow
-artifact_total: 125
+artifact_total: 140
 asyncapis:
 - description: Real-time streaming firehose of banner data collected by Shodan, delivered as newline-separated JSON or Server-Sent Events. Subscribers can consume the full firehose or filter by ASN, country, port, o
   name: Shodan Streaming API
   slug: shodan-stream-asyncapi
+- description: ''
+  name: Shodan Webhooks
+  slug: shodan-webhooks
 collections:
 - collection_type: postman
   name: Shodan CVEDB API
@@ -254,9 +515,79 @@ collections:
   name: Shodan CVEDB Account Utility API
   slug: open-shodan-utility-api
 common:
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/rules/shodan-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shodan-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/shodan/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/asyncapi/shodan-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/shodan-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/data-model/shodan-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shodan-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/errors/shodan-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shodan-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shodan/conformance/shodan-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shodan-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/shodan/overlays/shodan-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/shodan-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/shodan/llms/shodan-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shodan-llms.txt
+- group: other
+  href: https://artifacts.apis.io/shodan/hosts/shodan-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shodan-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/shodan/integrations/shodan-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/shodan-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/shodan/vendors/shodan-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shodan-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/shodan/packages/shodan-packages.yml
+  title: ''
+  type: Packages
+  url: packages/shodan-packages.yml
 - group: other
   href: https://artifacts.apis.io/shodan/capabilities/shodan-capability-edges.yml
-  title: ''
+  title: Shodan Business Capability Map
   type: CapabilityMap
   url: capabilities/shodan-capability-edges.yml
 - group: operate
@@ -288,77 +619,77 @@ common:
   url: https://www.postman.com/kinlaneapi/shodan/overview
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-account-overview-workflow.yml
-  title: ''
+  title: Shodan Account Overview
   type: Arazzo
   url: arazzo/shodan-account-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-alert-with-notifier-workflow.yml
-  title: ''
+  title: Shodan Alert With Notifier
   type: Arazzo
   url: arazzo/shodan-alert-with-notifier-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-cve-enrichment-workflow.yml
-  title: ''
+  title: Shodan CVEDB Product Vulnerability Enrichment
   type: Arazzo
   url: arazzo/shodan-cve-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-domain-recon-workflow.yml
-  title: ''
+  title: Shodan Domain Reconnaissance
   type: Arazzo
   url: arazzo/shodan-domain-recon-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-internetdb-vuln-triage-workflow.yml
-  title: ''
+  title: Shodan InternetDB Vulnerability Triage
   type: Arazzo
   url: arazzo/shodan-internetdb-vuln-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-network-alert-lifecycle-workflow.yml
-  title: ''
+  title: Shodan Network Alert Lifecycle
   type: Arazzo
   url: arazzo/shodan-network-alert-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-notifier-lifecycle-workflow.yml
-  title: ''
+  title: Shodan Notifier Lifecycle
   type: Arazzo
   url: arazzo/shodan-notifier-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-query-directory-workflow.yml
-  title: ''
+  title: Shodan Query Directory Explorer
   type: Arazzo
   url: arazzo/shodan-query-directory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-resolve-and-host-info-workflow.yml
-  title: ''
+  title: Shodan Resolve Hostname and Inspect Host
   type: Arazzo
   url: arazzo/shodan-resolve-and-host-info-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-reverse-dns-to-host-info-workflow.yml
-  title: ''
+  title: Shodan Reverse DNS to Host Info
   type: Arazzo
   url: arazzo/shodan-reverse-dns-to-host-info-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-scan-then-inspect-host-workflow.yml
-  title: ''
+  title: Shodan Scan Then Inspect Host
   type: Arazzo
   url: arazzo/shodan-scan-then-inspect-host-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-search-builder-workflow.yml
-  title: ''
+  title: Shodan Search Builder
   type: Arazzo
   url: arazzo/shodan-search-builder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-search-to-host-detail-workflow.yml
-  title: ''
+  title: Shodan Search to Host Detail
   type: Arazzo
   url: arazzo/shodan-search-to-host-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-submit-scan-and-poll-workflow.yml
-  title: ''
+  title: Shodan Submit On-Demand Scan and Poll
   type: Arazzo
   url: arazzo/shodan-submit-scan-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-trends-vs-live-workflow.yml
-  title: ''
+  title: Shodan Historical Trends vs Live Exposure
   type: Arazzo
   url: arazzo/shodan-trends-vs-live-workflow.yml
 - group: company
@@ -439,18 +770,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.shodan.io/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.shodan.io/legal/tos
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.shodan.io/legal/privacy
-- group: commercial
-  title: ''
-  type: Legal
-  url: https://www.shodan.io/legal
 - group: other
   title: ''
   type: X
@@ -459,10 +778,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/shodan
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@shodanhq
 - group: build
   title: ''
   type: GitHubOrganization
@@ -496,107 +811,107 @@ common:
   type: CLI
   url: https://help.shodan.io/command-line-interface/0-installation
 - group: build
-  title: ''
+  title: Python
   type: SDKs
   url: https://github.com/achillean/shodan-python
 - group: build
-  title: ''
+  title: Ruby
   type: SDKs
   url: https://github.com/picatz/shodanz
 - group: build
-  title: ''
+  title: PHP
   type: SDKs
   url: https://github.com/ScadaExposure/Shodan-PHP-REST-API
 - group: build
-  title: ''
+  title: C++
   type: SDKs
   url: https://github.com/prophetl33t/ShodanCPP
 - group: build
-  title: ''
+  title: C#
   type: SDKs
   url: https://www.nuget.org/packages/Shodan/
 - group: build
-  title: ''
+  title: C# (alt)
   type: SDKs
   url: https://github.com/tparnell8/Shodan.Net
 - group: build
-  title: ''
+  title: Go
   type: SDKs
   url: https://github.com/shadowscatcher/shodan
 - group: build
-  title: ''
+  title: Go (ns3777k)
   type: SDKs
   url: https://github.com/ns3777k/go-shodan
 - group: build
-  title: ''
+  title: Haskell
   type: SDKs
   url: https://github.com/iomonad/shodan
 - group: build
-  title: ''
+  title: Java
   type: SDKs
   url: https://github.com/fooock/jshodan
 - group: build
-  title: ''
+  title: Node.js
   type: SDKs
   url: https://github.com/jesusprubio/shodan-client.js
 - group: build
-  title: ''
+  title: Perl
   type: SDKs
   url: https://github.com/Dudley5000/WWW-Shodan-API
 - group: build
-  title: ''
+  title: PowerShell
   type: SDKs
   url: https://github.com/darkoperator/Posh-Shodan
 - group: build
-  title: ''
+  title: Rust
   type: SDKs
   url: https://github.com/femiagbabiaka/shodan-rust
 - group: build
-  title: ''
+  title: Crystal
   type: SDKs
   url: https://github.com/PercussiveElbow/Shodan
 - group: build
-  title: ''
+  title: Steampipe Plugin
   type: Tools
   url: https://github.com/achillean/steampipe-plugin-shodan
 - group: build
-  title: ''
+  title: Shodan Monitor
   type: Tools
   url: https://monitor.shodan.io
 - group: build
-  title: ''
+  title: Shodan Maps
   type: Tools
   url: https://maps.shodan.io
 - group: build
-  title: ''
+  title: Shodan Images
   type: Tools
   url: https://images.shodan.io
 - group: build
-  title: ''
+  title: Shodan Bulk Data
   type: Tools
   url: https://enterprise.shodan.io
 - group: build
-  title: ''
+  title: Shodan Snippets
   type: Tools
   url: https://snippets.shodan.io
 - group: build
-  title: ''
+  title: MCP Server (BurtTheCoder)
   type: Tools
   url: https://github.com/BurtTheCoder/mcp-shodan
 - group: build
-  title: ''
+  title: MCP Server (ADEOSec)
   type: Tools
   url: https://github.com/ADEOSec/mcp-shodan
 - group: build
-  title: ''
+  title: MCP Server (Cyreslab-AI)
   type: Tools
   url: https://github.com/Cyreslab-AI/shodan-mcp-server
 - group: build
-  title: ''
+  title: MCP Server (Vorota-ai)
   type: Tools
   url: https://github.com/Vorota-ai/shodan-mcp
 - group: build
-  title: ''
+  title: MCP Server (mohdhaji87)
   type: Tools
   url: https://github.com/mohdhaji87/Shodan-MCP
 - group: design
@@ -752,21 +1067,21 @@ modified: '2026-05-30'
 name: Shodan
 nav: Providers
 network: true
-overview: 'Shodan publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bulk Data API, CPE API, and 12 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
+overview: 'Shodan publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, Bulk Data API, CPE API, and 24 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
 
 
-  The Shodan catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Shodan catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Shodan''s developer surface includes authentication, documentation, API reference, pricing, signup flow, developer console, getting-started guide, and 77 more developer resources.'
+  Shodan''s developer surface includes authentication, documentation, API reference, pricing, signup flow, developer console, getting-started guide, and 87 more developer resources.'
 plans:
 - name: Shodan Plans Pricing
-  plan_count: 6
+  plan_count: 2
   slug: shodan-plans-pricing
 - name: Shodan Price Estimates
   plan_count: 0
   slug: shodan-price-estimates
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 17
   name: Shodan Rate Limits
@@ -809,43 +1124,69 @@ rules:
   slug: shodan-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.98
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 87.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 28.0
+    artifact_dirs: 41
+    catalog_earned: 83.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.8
   facets:
-    access_clarity: 56.6
-    contract_governance: 27.3
-    contract_quality: 74.0
-    developer_ergonomics: 85.7
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 76.6
+    developer_ergonomics: 87.8
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 81.5
       derived: 0
-      marker_coverage: 6.7
-      total: 15
+      marker_coverage: 63.0
+      total: 27
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -860,6 +1201,12 @@ security:
   name: Shodan Domain Security
   slug: shodan-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: shodan-notifier-lifecycle
+  slug: shodan-notifier-lifecycle
+- name: shodan-on-demand-scan
+  slug: shodan-on-demand-scan
 slug: shodan
 solutions:
 - description: Hosted attack-surface monitoring product built on the network alerts and notifiers APIs.

@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: MALK Organics's agent-facing commerce API, implemented via the Shopify Universal Commerce Protocol (UCP) over MCP and served from MALK's own host. Agents can search and look up the MALK product catalo
@@ -145,6 +155,31 @@ common:
   title: ''
   type: SignUp
   url: https://malkorganics.com/account/login
+- group: commercial
+  href: https://artifacts.apis.io/malk-organics/terms/malk-organics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/malk-organics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/malk-organics/privacy/malk-organics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/malk-organics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/malk-organics/eligibility/malk-organics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/malk-organics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/malk-organics/ai-preferences/malk-organics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/malk-organics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/malk-organics/data-license/malk-organics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/malk-organics-data-license.yml
 created: '2026-08-25'
 description: 'MALK Organics is an Austin, Texas plant-based beverage company founded in 2015, making clean-label organic almond, oat, cashew, coconut and soy milks plus non-dairy creamers with six ingredients or less and no gums, oils or fillers, sold nationwide through Whole Foods, Target, Kroger, Publix, Albertsons, Costco, H-E-B, Sprouts, Wegmans, Erewhon and Amazon. MALK publishes no traditional developer program, but its Shopify-powered direct-to-consumer storefront at malkorganics.com exposes a real, live agent-commerce surface: a Universal Commerce Protocol (UCP) MCP server answering an anonymous tools/list with 13 catalog, cart, checkout and order tools; OpenID Connect / OAuth 2.0 Customer Accounts authentication; a /.well-known/ucp merchant profile; a hand-maintained /llms.txt AI content index authored by MALK marketing; and an /agents.md agent-instructions document. This profile captures that agent-native commerce surface.'
 image: https://malkorganics.com/cdn/shop/files/malk_logo.svg
@@ -160,40 +195,51 @@ network: true
 overview: 'MALK Organics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Food and Beverage.
 
 
-  MALK Organics'' developer surface includes authentication, documentation, support, engineering blog, signup flow, and 16 more developer resources.'
+  MALK Organics'' developer surface includes authentication, documentation, support, engineering blog, signup flow, and 21 more developer resources.'
 plans:
-- name: Malk Organics Plans Pricing
+- name: MALK Organics Plans Pricing
   plan_count: 0
   slug: malk-organics-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Malk Organics Rate Limits
+  name: MALK Organics Rate Limits
   slug: malk-organics-rate-limits
 scopes:
-- name: Malk Organics Scopes
+- name: MALK Organics Scopes
   scope_count: 4
   slug: malk-organics-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.1
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 27.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.61
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 29.1
+    operational_transparency: 19.0
+  previous_composite: 29.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -203,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -214,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/malk-organics/malk-organics-2026-09-02T150422.png
 security:
 - kind: authentication
-  name: Malk Organics Authentication
+  name: MALK Organics Authentication
   slug: malk-organics-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Malk Organics Domain Security
+  name: MALK Organics Domain Security
   slug: malk-organics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

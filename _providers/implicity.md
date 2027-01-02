@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Implicity markets a "comprehensive API and integration framework for seamless data exchange with core hospital systems" and bidirectional EHR integration to hospital IT teams. The API host api.implici
@@ -125,6 +135,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/implicity-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/implicity/terms/implicity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/implicity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/implicity/privacy/implicity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/implicity-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/implicity/data-license/implicity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/implicity-data-license.yml
 coverage:
   checked: '2026-08-17'
   detail: Implicity's IT-teams page advertises a "comprehensive API and integration framework for seamless data exchange with core hospital systems" but publishes no reference for it — the only route to it is the Request-a-Demo form, and the live API host api.implicity.com answers a bare text/plain "Not Found" on all 21 paths probed, including /openapi.json, /graphql, /metadata and /.well-known/smart-configuration.
@@ -153,7 +178,7 @@ network: true
 overview: 'Implicity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Digital Health, Remote Patient Monitoring, and Cardiology.
 
 
-  Implicity''s developer surface includes documentation, support, engineering blog, signup flow, and 14 more developer resources.'
+  Implicity''s developer surface includes documentation, support, engineering blog, signup flow, and 17 more developer resources.'
 plans:
 - name: Implicity Plans Pricing
   plan_count: 0
@@ -165,22 +190,33 @@ rate_limits:
   slug: implicity-rate-limits
 score:
   band: emerging
-  composite: 24.0
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.35
+      facet: regulatory
+      mean: 12.1
+      score: 14.4
+      weight: 0.15
+    base: 22.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +225,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 24.0
+  previous_composite: 23.7
   provenance:
     conformance: first-party
   regulatory:
@@ -203,9 +239,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +252,7 @@ security:
 - kind: domain-security
   name: Implicity Domain Security
   slug: implicity-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Implicity Trust Center
   slug: implicity-trust-center

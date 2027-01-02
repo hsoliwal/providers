@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Deploy HTML or a built site to a live HTTPS URL via the aft.page platform.
@@ -45,6 +55,7 @@ apis:
   slug: aft-page-api
 - baseURL: https://api.aft.page
   baseurl_source: declared
+  conformant_ops: 0
   description: Deploy HTML or a built site to a live HTTPS URL. Cloud for small software — no account, no cloud setup.
   name: aft.page API API
   slug: aft-page-api-api
@@ -169,6 +180,26 @@ common:
   title: ''
   type: Support
   url: https://aft.page/acceptable-use/
+- group: commercial
+  href: https://artifacts.apis.io/aft-page/terms/aft-page-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aft-page-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aft-page/privacy/aft-page-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aft-page-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aft-page/eligibility/aft-page-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aft-page-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aft-page/data-license/aft-page-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aft-page-data-license.yml
 created: '2026-10-31'
 description: aft.page is a platform that lets users create live, shareable URLs for AI‑generated projects with a single command. It offers a CLI to deploy folders or zip files, integrates with popular AI tools like Claude, Codex, Cursor, and Replit, and provides free hosting with custom domain support. The service emphasizes zero‑account deployment, instant sharing, and versioned updates, targeting developers and AI‑assisted creators looking for quick, low‑friction web publishing.
 image: https://aft.page/og.png
@@ -177,18 +208,18 @@ modified: '2026-10-31'
 name: aft.page
 nav: Providers
 network: true
-overview: 'aft.page publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Artificial Intelligence, Hosting, CLI, Deployment, and Low‑friction.
+overview: 'aft.page publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Artificial Intelligence, Hosting, CLI, Deployment, and Low‑friction.
 
 
   The aft.page catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  aft.page''s developer surface includes CLI, changelog, engineering blog, API reference, documentation, pricing, support, and 19 more developer resources.'
+  aft.page''s developer surface includes CLI, changelog, engineering blog, API reference, documentation, pricing, support, and 23 more developer resources.'
 plans:
-- name: Aft Page Plans Pricing
+- name: aft.page Plans Pricing
   plan_count: 3
   slug: aft-page-plans-pricing
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -203,24 +234,47 @@ rules:
     warn: 1
   slug: aft-page-rules
 score:
-  band: thin
-  composite: 36.7
+  band: developing
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.1
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 35.5
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 46.2
+    contract_quality: 40.7
+    developer_ergonomics: 32.6
+    discoverability: 83.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     conformance: derived
     mcp: derived
@@ -229,21 +283,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/aft-page/aft-page-2026-12-08T091504.png
 security:
 - kind: domain-security
-  name: Aft Page Domain Security
+  name: aft.page Domain Security
   slug: aft-page-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aft Page Vulnerability Disclosure
+  name: aft.page Vulnerability Disclosure
   slug: aft-page-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aft-page

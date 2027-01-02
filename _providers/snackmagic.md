@@ -16,34 +16,44 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Snackmagic Agentic Access
+  name: SnackMagic Agentic Access
   operation_count: 15
   slug: snackmagic-agentic-access
   summary_line: 15 operations · 8 acting
@@ -53,26 +63,81 @@ apis:
   baseurl_source: declared
   description: 'Stadium uses JWT (as Bearer token) for authentication. API provides 4 different methods to generate the token: 1. Client Credentials 2. Authorization Code (OAuth2) 3. Authorization Code using PKCE 4. '
   name: SnackMagic Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Get an access token
+    question: How do I get a bearer token for the Stadium API?
+  - id: authorize
+    intent: Start the authorization flow
+    question: How do I begin the OAuth login flow for my client?
+  - id: getTokenByCode
+    intent: Exchange an authorization code for tokens
+    question: How do I turn the authorization code from login into an access token?
+  - id: getTokenByRefreshToken
+    intent: Refresh an expired access token
+    question: How do I get a new access token when the old one expired?
+  - id: validateToken
+    intent: Check if an access token is valid
+    question: Is my current access token still valid?
+  phrasing_ops: 5
   slug: snackmagic-authentication-api
 - baseURL: https://api.bystadium.com/api/v2
   baseurl_source: declared
   description: Automation related API endpoints
   name: SnackMagic Automation management API
+  phrasing_intents:
+  - id: createAutomationOrder
+    intent: Place an order for webhook automation
+    question: How do I send a webhook automation to a list of email addresses?
+  - id: checkOrderStatus
+    intent: Check an automation order's status
+    question: Has my webhook automation order been processed yet?
+  phrasing_ops: 2
   slug: snackmagic-automation-management-api
 - baseURL: https://api.bystadium.com/api/v2
   baseurl_source: declared
   description: Order related API endpoints
   name: SnackMagic Order management API
+  phrasing_intents:
+  - id: sendPoints
+    intent: Gift store points to fans
+    question: How do I gift store points to a fan?
+  - id: createOrder
+    intent: Place an order
+    question: How do I place an order for a fan at a store?
+  - id: orderCheckout
+    intent: Pay for a placed order
+    question: How do I pay for an order I already placed?
+  - id: orderDetails
+    intent: Get a placed order's details
+    question: What products and status does a placed order have?
+  - id: orderShipmentDetails
+    intent: Get an order's shipment status
+    question: Has my order shipped yet?
+  phrasing_ops: 5
   slug: snackmagic-order-management-api
 - baseURL: https://api.bystadium.com/api/v2
   baseurl_source: declared
   description: Store related API endpoints
   name: SnackMagic Store management API
+  phrasing_intents:
+  - id: getStores
+    intent: List stores
+    question: Which stores does the current user have access to?
+  - id: getStoreProducts
+    intent: List a store's products
+    question: What products are sold in a stadium store?
+  phrasing_ops: 2
   slug: snackmagic-store-management-api
 - baseURL: https://api.bystadium.com/api/v2
   baseurl_source: declared
   description: User related API endpoints
   name: SnackMagic User management API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get my user profile and wallet balance
+    question: What is my wallet balance?
+  phrasing_ops: 1
   slug: snackmagic-user-management-api
 artifact_total: 20
 collections:
@@ -107,7 +172,7 @@ common:
   url: https://www.snackmagic.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/snackmagic/capabilities/snackmagic-capability-edges.yml
-  title: ''
+  title: SnackMagic Business Capability Map
   type: CapabilityMap
   url: capabilities/snackmagic-capability-edges.yml
 - group: agent
@@ -210,7 +275,7 @@ description: SnackMagic is a 100% customizable snack-box gifting service, now pa
 finops:
 - has_sources: true
   method: derived
-  name: Snackmagic Finops
+  name: SnackMagic Finops
   primary_unit: ''
   service_category: ''
   slug: snackmagic-finops
@@ -221,7 +286,7 @@ modified: '2026-10-06'
 name: SnackMagic
 nav: Providers
 network: true
-overview: 'SnackMagic publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Automation management API, Order management API, and 2 more. Tagged areas include Company, Consumer, Gifting, Rewards, and Swag.
+overview: 'SnackMagic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Automation management API, Order management API, and 2 more. Tagged areas include Company, Consumer, Gifting, Rewards, and Swag.
 
 
   The SnackMagic catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -229,10 +294,10 @@ overview: 'SnackMagic publishes 5 API contracts indexed on the [APIs.io](https:/
 
   SnackMagic''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Snackmagic Plans Pricing
+- name: SnackMagic Plans Pricing
   plan_count: 5
   slug: snackmagic-plans-pricing
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -247,24 +312,41 @@ rules:
     warn: 1
   slug: snackmagic-rules
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.38
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.4
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 58.3
-    developer_ergonomics: 66.1
+    contract_quality: 67.7
+    developer_ergonomics: 59.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 53.2
+    operational_transparency: 19.0
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -290,15 +372,15 @@ score:
 screenshot: https://apis.io/screenshots/snackmagic/snackmagic-2026-08-17T081940.png
 security:
 - kind: authentication
-  name: Snackmagic Authentication
+  name: SnackMagic Authentication
   slug: snackmagic-authentication
   summary_line: http/apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Snackmagic Domain Security
+  name: SnackMagic Domain Security
   slug: snackmagic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Snackmagic Trust Center
+  name: SnackMagic Trust Center
   slug: snackmagic-trust-center
   summary_line: trust center published
 skill_count: 3

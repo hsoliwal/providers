@@ -17,44 +17,78 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 42.0
+  scored_at: '2026-12-20'
+api_count: 1
 apis:
 - baseURL: https://api.latchkey.dev
   baseurl_source: declared
   description: Create, submit, observe and cancel runner jobs.
   name: Latchkey Jobs API Jobs API
+  phrasing_intents:
+  - id: createJob
+    intent: Create a job to run a command
+    question: How do I run a shell command on a fresh Ubuntu machine?
+  - id: listJobs
+    intent: List recent jobs
+    question: Which jobs has my organization run recently?
+  - id: getJob
+    intent: Get a job's status
+    question: Has my job finished yet?
+  - id: submitJob
+    intent: Submit a job for execution
+    question: How do I start a job that's sitting in created state?
+  - id: setBatchBudget
+    intent: Set a batch's budget
+    question: How do I cap how much a batch of jobs costs?
+  - id: getJobLogs
+    intent: Stream a job's logs
+    question: How do I watch a job's output as it runs?
+  - id: cancelJob
+    intent: Cancel a running or queued job
+    question: How do I stop a job that hasn't started yet?
+  phrasing_ops: 7
   slug: latchkey-jobs-api
 artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/latchkey/capabilities/latchkey-capability-edges.yml
-  title: ''
+  title: Latchkey Jobs API Business Capability Map
   type: CapabilityMap
   url: capabilities/latchkey-capability-edges.yml
 - group: company
@@ -199,12 +233,20 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/latchkey-dev
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/latchkey-dev/CI-Doctor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/latchkey-dev/gusset
 created: '2026-09-06'
 description: Managed ephemeral GitHub Actions runners that repair failing builds mid-run. The Jobs API gives coding agents and CI systems direct access to a fresh Ubuntu 24.04 x86_64 runner that runs one command and is then destroyed, with a hosted MCP server, CLI, and llms.txt for agent-native access.
 finops:
 - has_sources: true
   method: derived
-  name: Latchkey Finops
+  name: Latchkey Jobs API Finops
   primary_unit: minute (2 vcpu, 8 gb)
   service_category: ''
   slug: latchkey-finops
@@ -225,18 +267,18 @@ overview: 'Latchkey Jobs API publishes 1 API contract indexed on the [APIs.io](h
   The Latchkey Jobs API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Latchkey Jobs API''s developer surface includes authentication, CLI, documentation, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  Latchkey Jobs API''s developer surface includes authentication, CLI, documentation, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Latchkey Plans Pricing
+- name: Latchkey Jobs API Plans Pricing
   plan_count: 9
   slug: latchkey-plans-pricing
-- name: Latchkey Price Estimates
+- name: Latchkey Jobs API Price Estimates
   plan_count: 0
   slug: latchkey-price-estimates
 random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Latchkey Rate Limits
+  name: Latchkey Jobs API Rate Limits
   slug: latchkey-rate-limits
 rules:
 - authorship: generated
@@ -253,30 +295,53 @@ rules:
   slug: latchkey-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.1
   facets:
-    access_clarity: 77.6
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 50.2
-    developer_ergonomics: 54.8
+    contract_quality: 67.1
+    developer_ergonomics: 55.8
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 54.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.4
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
     skills: first-party
   regulatory:
@@ -284,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -294,15 +359,15 @@ score:
 screenshot: https://apis.io/screenshots/latchkey/latchkey-2026-10-11T110327.png
 security:
 - kind: authentication
-  name: Latchkey Authentication
+  name: Latchkey Jobs API Authentication
   slug: latchkey-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Latchkey Domain Security
+  name: Latchkey Jobs API Domain Security
   slug: latchkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Latchkey Vulnerability Disclosure
+  name: Latchkey Jobs API Vulnerability Disclosure
   slug: latchkey-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

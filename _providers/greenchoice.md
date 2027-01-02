@@ -20,26 +20,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 14.2
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -50,57 +60,57 @@ common:
   url: security/greenchoice-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/greenchoice/well-known/greenchoice-well-known.yml
-  title: ''
+  title: Well-Known Document Probe
   type: WellKnown
   url: well-known/greenchoice-well-known.yml
 - group: other
   href: https://artifacts.apis.io/greenchoice/well-known/greenchoice-openid-configuration.json
-  title: ''
+  title: OpenID Connect Discovery Document
   type: OpenIDConnect
   url: well-known/greenchoice-openid-configuration.json
 - group: auth
   href: https://artifacts.apis.io/greenchoice/authentication/greenchoice-authentication.yml
-  title: ''
+  title: Authentication Profile
   type: Authentication
   url: authentication/greenchoice-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/greenchoice/scopes/greenchoice-scopes.yml
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: scopes/greenchoice-scopes.yml
 - group: design
   href: https://artifacts.apis.io/greenchoice/conformance/greenchoice-conformance.yml
-  title: ''
+  title: Conformance
   type: Conformance
   url: conformance/greenchoice-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/greenchoice/conformance/greenchoice-conformance.yml
-  title: ''
+  title: Published Compliance and Certification
   type: Compliance
   url: conformance/greenchoice-conformance.yml
 - group: build
   href: https://artifacts.apis.io/greenchoice/packages/greenchoice-packages.yml
-  title: ''
+  title: Client Libraries
   type: Packages
   url: packages/greenchoice-packages.yml
 - group: agent
   href: https://artifacts.apis.io/greenchoice/llms/greenchoice-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/greenchoice-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/greenchoice/plans/greenchoice-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/greenchoice-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/greenchoice/rate-limits/greenchoice-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/greenchoice-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/greenchoice/techradar/greenchoice-tech-radar.yml
-  title: ''
+  title: Greenchoice Tech Radar
   type: X-TechRadar
   url: techradar/greenchoice-tech-radar.yml
 - group: company
@@ -108,33 +118,43 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/greenchoice
 - group: company
-  title: ''
+  title: Greenchoice Website
   type: Website
   url: https://www.greenchoice.nl
 - group: operate
-  title: ''
+  title: Klantenservice
   type: Support
   url: https://www.greenchoice.nl/klantenservice/
 - group: commercial
-  title: ''
+  title: Tarieven
   type: Pricing
   url: https://www.greenchoice.nl/tarieven/
 - group: commercial
-  title: ''
+  title: Voorwaarden
   type: TermsOfService
   url: https://www.greenchoice.nl/klantenservice/voorwaarden/
 - group: commercial
-  title: ''
+  title: Privacy statement
   type: PrivacyPolicy
   url: https://www.greenchoice.nl/privacy/
 - group: start
-  title: ''
+  title: Mijn Greenchoice
   type: Login
   url: https://mijn.greenchoice.nl/
 - group: company
-  title: ''
+  title: Nieuws
   type: Blog
   url: https://www.greenchoice.nl/nieuws/artikelen/
+- group: other
+  href: https://artifacts.apis.io/greenchoice/privacy/greenchoice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greenchoice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greenchoice/eligibility/greenchoice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/greenchoice-eligibility.yml
 created: '2025-03-01'
 description: 'Greenchoice is a Dutch energy supplier focused on green electricity and gas, offering renewable energy contracts, solar panels, home batteries, heat pumps and EV charging to consumers and businesses in the Netherlands. It runs no developer programme and publishes no API: the only machine-readable contract on any Greenchoice host is the OpenID Connect discovery document behind its own customer single sign-on at sso.greenchoice.nl.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/greenchoice.png
@@ -146,12 +166,12 @@ network: true
 overview: 'Greenchoice is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Electricity, Gas, Renewables, and Sustainability.
 
 
-  Greenchoice''s developer surface includes authentication, support, pricing, engineering blog, and 16 more developer resources.'
+  Greenchoice''s developer surface includes authentication, support, pricing, engineering blog, and 18 more developer resources.'
 plans:
 - name: Greenchoice Plans Pricing
   plan_count: 0
   slug: greenchoice-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Greenchoice Rate Limits
@@ -163,20 +183,31 @@ scopes:
   summary_line: 6 scopes · authorization_code/client_credentials/device_code
 score:
   band: emerging
-  composite: 25.8
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.72
+      facet: regulatory
+      mean: 13.2
+      score: 31.3
+      weight: 0.15
+    base: 21.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.94
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -187,7 +218,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 25.8
+  previous_composite: 24.3
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +226,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -10,33 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: quarter
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -146,41 +156,65 @@ common:
   type: YouTube
   url: https://www.youtube.com/@confident-ai
 - group: build
-  title: ''
+  title: deepeval (Python)
   type: SDKs
   url: https://github.com/confident-ai/deepeval
 - group: build
-  title: ''
+  title: deepeval CLI
   type: CLI
   url: https://deepeval.com/docs/getting-started
 - group: build
-  title: ''
+  title: DeepTeam — LLM red teaming framework
   type: Tools
   url: https://github.com/confident-ai/deepteam
 - group: build
-  title: ''
+  title: Confident MCP Server
   type: Tools
   url: https://github.com/confident-ai/confident-mcp-server
 - group: other
-  title: ''
+  title: Confident AI — LLM Evaluation
   type: Product
   url: https://www.confident-ai.com/products/llm-evaluation
 - group: other
-  title: ''
+  title: Confident AI — LLM Observability
   type: Product
   url: https://www.confident-ai.com/products/llm-observability
 - group: other
-  title: ''
+  title: Confident AI — AI Red Teaming
   type: Product
   url: https://www.confident-ai.com/products/ai-red-teaming
 - group: docs
-  title: ''
+  title: DeepTeam Documentation
   type: Documentation
   url: https://trydeepteam.com
 - group: build
-  title: ''
+  title: Confident AI blog examples
   type: CodeExamples
   url: https://github.com/confident-ai/blog-examples
+- group: build
+  title: ''
+  type: Integrations
+  url: https://deepeval.com/integrations/models/openai
+- group: commercial
+  href: https://artifacts.apis.io/deepeval/terms/deepeval-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepeval-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepeval/eligibility/deepeval-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepeval-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepeval/ai-preferences/deepeval-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepeval-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepeval/data-license/deepeval-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepeval-data-license.yml
 created: '2026-05-25'
 description: DeepEval is an open-source LLM evaluation framework — built and maintained by Confident AI — for testing and benchmarking large language model applications. It is structured like Pytest but specialized for LLM systems, providing 40+ research-backed metrics (G-Eval, DAG, RAG metrics, agent metrics, multi-turn conversation metrics, multimodal metrics, MCP metrics, hallucination, bias, toxicity, summarization, JSON correctness) that run locally against any LLM provider (OpenAI, Anthropic, Gemini, Bedrock, Vertex AI, Ollama, OpenRouter, vLLM, LM Studio, LiteLLM, Azure OpenAI, DeepSeek, Grok, Moonshot, Portkey). DeepEval supports end-to-end and component-level evaluation via the `@observe()` decorator, synthetic dataset generation, multi-turn conversation simulation, CI/CD integration, automatic prompt optimization, and one-line LLM benchmarking (MMLU, HellaSwag, DROP, BIG-Bench Hard, TruthfulQA, HumanEval, GSM8K). DeepEval ships as the `deepeval` Python package on PyPI together
   with a `deepeval` command-line tool. The framework integrates natively with pytest, LangChain, LangGraph, LlamaIndex, OpenAI Agents, CrewAI, Pydantic AI, AWS AgentCore, Google ADK, and Strands. DeepEval is open source under Apache 2.0 and is the engine that powers Confident AI's commercial LLM evaluation, observability, and red-teaming platform; `deepeval login` connects local test runs to the Confident AI cloud for shared regression reports, dataset management, production tracing, and prompt versioning. A sibling open-source framework, DeepTeam (`deepteam`), targets adversarial / red-team testing of LLM apps.
@@ -193,35 +227,55 @@ network: true
 overview: 'DeepEval is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include LLM Evaluation, LLM Testing, Evaluation Framework, Evaluation Metrics, and LLM Observability.
 
 
-  DeepEval''s developer surface includes developer portal, documentation, getting-started guide, release notes, changelog, engineering blog, pricing, and 28 more developer resources.'
-random_paper: 22
+  DeepEval''s developer surface includes developer portal, documentation, getting-started guide, release notes, changelog, engineering blog, pricing, and 33 more developer resources.'
+random_paper: 38
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 15.1
+      score: 7.0
+      weight: 0.15
+    - against: base
+      contribution: 3.67
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 28.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.77
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 52.4
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 24.0
+    contract_quality: 7.8
+    developer_ergonomics: 53.5
+    discoverability: 55.4
+    operational_transparency: 19.0
+  open_source:
+    applies: true
+    score: 65.0
+  previous_composite: 30.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -230,7 +284,7 @@ score:
 screenshot: https://apis.io/screenshots/deepeval/deepeval-2026-06-20T175804.png
 security:
 - kind: domain-security
-  name: Deepeval Domain Security
+  name: DeepEval Domain Security
   slug: deepeval-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: deepeval

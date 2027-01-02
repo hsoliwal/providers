@@ -23,26 +23,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The GraphQL API is Knowde's recommended primary programmatic interface to the platform — anything possible in the REST API is intended to also be possible in GraphQL. The reference is generated from t
@@ -197,6 +207,36 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/knowde
+- group: commercial
+  href: https://artifacts.apis.io/knowde/terms/knowde-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/knowde-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/knowde/privacy/knowde-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/knowde-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/knowde/compliance/knowde-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/knowde-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/knowde/eligibility/knowde-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/knowde-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/knowde/ai-preferences/knowde-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/knowde-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/knowde/data-license/knowde-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/knowde-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: Knowde's GraphQL and REST references on developer.knowde.com now redirect to the www.knowde.com sign-in page, and developer-api.knowde.com answers 401/403 anonymously, so no contract can be read or generated; only the auth, API clients, PIMS filters and rate-limits pages remain public.
@@ -222,31 +262,42 @@ network: true
 overview: 'Knowde is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Chemicals, Ingredients, Marketplace, and Master Data Management.
 
 
-  Knowde''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, signup flow, support, and 26 more developer resources.'
-random_paper: 0
+  Knowde''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, signup flow, support, and 32 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Knowde Rate Limits
   slug: knowde-rate-limits
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 39.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.16
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 58.1
     discoverability: 73.2
-    operational_transparency: 63.2
-  previous_composite: 39.2
+    operational_transparency: 59.5
+  previous_composite: 39.8
   provenance:
     conformance: first-party
   regulatory:
@@ -254,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

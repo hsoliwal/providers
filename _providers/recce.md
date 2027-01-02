@@ -11,33 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Recce provides a data review agent platform with documentation at https://docs.reccehq.com. No machine‑readable OpenAPI or other contract was found despite probing known locations, indicating the docs
@@ -145,6 +155,35 @@ common:
   title: ''
   type: Website
   url: https://reccehq.com
+- group: commercial
+  href: https://artifacts.apis.io/recce/terms/recce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recce/privacy/recce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recce/compliance/recce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/recce-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/recce/eligibility/recce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/recce/data-license/recce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/recce-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://reccehq.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: Docs are rendered as a JavaScript SPA, preventing machine‑readable spec discovery.
@@ -161,34 +200,45 @@ modified: '2026-10-29'
 name: Recce
 nav: Providers
 network: true
-overview: 'Recce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, DataReview, Engineering, and Software-as-a-Service.
+overview: 'Recce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Data Review, Engineering, and Software-as-a-Service.
 
 
-  Recce''s developer surface includes changelog, pricing, engineering blog, documentation, and 18 more developer resources.'
+  Recce''s developer surface includes changelog, pricing, engineering blog, documentation, and 24 more developer resources.'
 plans:
 - name: Recce Plans Pricing
   plan_count: 3
   slug: recce-plans-pricing
-random_paper: 10
+random_paper: 34
 score:
   band: thin
-  composite: 33.4
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.92
+      facet: regulatory
+      mean: 15.1
+      score: 27.9
+      weight: 0.15
+    base: 34.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.65
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 34.2
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 35.4
+    operational_transparency: 23.8
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -197,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +260,7 @@ security:
 - kind: domain-security
   name: Recce Domain Security
   slug: recce-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Recce Vulnerability Disclosure
   slug: recce-vulnerability-disclosure
@@ -223,7 +273,7 @@ slug: recce
 tags:
 - Company
 - Artificial Intelligence
-- DataReview
+- Data Review
 - Engineering
 - Software-as-a-Service
 website: https://reccehq.com

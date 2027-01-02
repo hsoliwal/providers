@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -276,6 +286,21 @@ common:
   title: ''
   type: Console
   url: https://bestbuyapis.github.io/bby-query-builder/
+- group: commercial
+  href: https://artifacts.apis.io/best-buy/terms/best-buy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/best-buy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/best-buy/eligibility/best-buy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/best-buy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/best-buy/data-license/best-buy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/best-buy-data-license.yml
 created: '2026-04-19'
 description: Best Buy is a multinational consumer electronics retailer offering technology products, services, and solutions through stores, online, and in-home consultations. Best Buy provides a developer API giving access to product data, store locations, categories, recommendations, open box offers, and commerce capabilities for partners and developers building retail integrations and applications.
 examples:
@@ -422,7 +447,7 @@ overview: 'Best Buy is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The Best Buy catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Best Buy''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, CLI, changelog, and 34 more developer resources.'
+  Best Buy''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, CLI, changelog, and 37 more developer resources.'
 plans:
 - name: Best Buy Plans Pricing
   plan_count: 2
@@ -443,7 +468,7 @@ press:
 - date: ''
   title: How Best Buy Uses AI To Transform Customer Experience
   url: https://www.forbes.com/sites/maribellopez/2025/06/17/how-best-buy-uses-ai-to-transform-customer-experience/
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Best Buy Rate Limits
@@ -474,23 +499,34 @@ rules:
   slug: best-buy-spectral-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 15.1
+      score: 27.2
+      weight: 0.15
+    base: 49.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.16
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 71.0
     catalog_earned_first_party: 16.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 21.9
-    developer_ergonomics: 80.4
+    contract_quality: 25.4
+    developer_ergonomics: 80.8
     discoverability: 69.6
-    operational_transparency: 57.9
-  previous_composite: 50.5
+    operational_transparency: 54.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -506,9 +542,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

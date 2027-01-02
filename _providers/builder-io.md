@@ -18,34 +18,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-11-06'
+  score: 66.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Builder Io Agentic Access
+  name: Builder.io Agentic Access
   operation_count: 2
   slug: builder-io-agentic-access
   summary_line: 2 operations
@@ -79,7 +89,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/builder-io/capabilities/builder-io-capability-edges.yml
-  title: ''
+  title: Builder.io Business Capability Map
   type: CapabilityMap
   url: capabilities/builder-io-capability-edges.yml
 - group: build
@@ -163,16 +173,44 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/builder-io-vocabulary.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/builder-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/agent-native
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/builder-agent-native-starter
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/agent-native-product-visuals
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/org-agent-starter
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/builderio/agent-native-workspace-starter
 created: '2026-06-12'
 description: Builder.io is a visual development platform and headless CMS that enables teams to build, test, and optimize digital experiences without requiring constant developer involvement. The platform combines an AI-powered visual editor with a suite of APIs including REST Content, GraphQL, Write, Upload, Image, Assets, and Admin APIs for managing and delivering content at scale. Builder.io supports A/B testing, personalization, and targeting, making it suitable for marketing and product teams working across web and mobile channels. It integrates natively with React, Vue, Svelte, Qwik, Angular, and other frameworks through official SDKs, and connects to Git-based workflows via GitHub, GitLab, and Bitbucket.
 examples:
 - key_count: 3
-  name: Builder Io Get Content Example
+  name: Builder.io Get Content Example
   slug: builder-io-get-content-example
 finops:
 - has_sources: true
   method: generated
-  name: Builder Io Finops
+  name: Builder.io Finops
   primary_unit: ''
   service_category: Developer Tools / Headless CMS
   slug: builder-io-finops
@@ -206,15 +244,15 @@ overview: 'Builder.io is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The Builder.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Builder.io''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Builder.io''s developer surface includes authentication, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Builder Io Plans Pricing
+- name: Builder.io Plans Pricing
   plan_count: 4
   slug: builder-io-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Builder Io Rate Limits
+  name: Builder.io Rate Limits
   slug: builder-io-rate-limits
 rules:
 - authorship: generated
@@ -229,8 +267,19 @@ rules:
     warn: 3
   slug: builder-io-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    base: 41.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.69
   coverage:
     artifact_dirs: 23
     catalog_earned: 61.8
@@ -238,15 +287,15 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 61.6
-    developer_ergonomics: 25.0
-    discoverability: 73.3
-    operational_transparency: 26.3
-  previous_composite: 37.9
+    contract_quality: 71.0
+    developer_ergonomics: 30.7
+    discoverability: 80.0
+    operational_transparency: 26.2
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     contracts:
@@ -260,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -271,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/builder-io/builder-io-2026-06-20T173746.png
 security:
 - kind: authentication
-  name: Builder Io Authentication
+  name: Builder.io Authentication
   slug: builder-io-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Builder Io Domain Security
+  name: Builder.io Domain Security
   slug: builder-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: builder-io

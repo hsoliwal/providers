@@ -18,30 +18,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fvapgov Agentic Access
+  name: FVAP.gov Agentic Access
   operation_count: 6
   slug: fvapgov-agentic-access
   summary_line: 6 operations
@@ -118,7 +128,7 @@ common:
   url: finops/fvapgov-finops.yml
 - group: other
   href: https://artifacts.apis.io/fvapgov/capabilities/fvapgov-capability-edges.yml
-  title: ''
+  title: FVAP.gov Business Capability Map
   type: CapabilityMap
   url: capabilities/fvapgov-capability-edges.yml
 - group: agent
@@ -153,7 +163,7 @@ description: Federal Voting Assistance Program (FVAP) publishes XML feeds of vot
 finops:
 - has_sources: false
   method: generated
-  name: Fvapgov Finops
+  name: FVAP.gov Finops
   primary_unit: request
   service_category: API
   slug: fvapgov-finops
@@ -168,7 +178,7 @@ modified: '2026-05-19'
 name: FVAP.gov
 nav: Providers
 network: true
-overview: 'FVAP.gov publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ballot Rules API, Deadline Dates API, Election Offices API, and 3 more. Tagged areas include Government and Voting.
+overview: 'FVAP.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ballot Rules API, Deadline Dates API, Election Offices API, and 3 more. Tagged areas include Government and Voting.
 
 
   The FVAP.gov catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -176,13 +186,13 @@ overview: 'FVAP.gov publishes 6 API contracts indexed on the [APIs.io](https://a
 
   FVAP.gov''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Fvapgov Plans Pricing
+- name: FVAP.gov Plans Pricing
   plan_count: 3
   slug: fvapgov-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Fvapgov Rate Limits
+  name: FVAP.gov Rate Limits
   slug: fvapgov-rate-limits
 rules:
 - authorship: generated
@@ -198,7 +208,18 @@ rules:
   slug: fvapgov-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 18.9
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.34
+      facet: regulatory
+      mean: 13.3
+      score: 4.4
+      weight: 0.15
+    base: 20.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.25
   coverage:
     artifact_dirs: 14
     catalog_earned: 36.3
@@ -206,15 +227,15 @@ score:
     catalog_gap: 78.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 43.8
-    developer_ergonomics: 2.4
+    contract_quality: 47.7
+    developer_ergonomics: 2.3
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 18.9
+    operational_transparency: 7.1
+  previous_composite: 18.6
   provenance:
     agentic_access: derived
     contracts:
@@ -227,9 +248,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -238,7 +259,7 @@ score:
 screenshot: https://apis.io/screenshots/fvapgov/fvapgov-2026-06-20T181628.png
 security:
 - kind: domain-security
-  name: Fvapgov Domain Security
+  name: FVAP.gov Domain Security
   slug: fvapgov-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: fvapgov

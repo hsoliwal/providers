@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -115,7 +125,7 @@ common:
   url: finops/zudoku-finops.yml
 - group: other
   href: https://artifacts.apis.io/zudoku/capabilities/zudoku-capability-edges.yml
-  title: ''
+  title: Zudoku Business Capability Map
   type: CapabilityMap
   url: capabilities/zudoku-capability-edges.yml
 - group: company
@@ -133,27 +143,31 @@ common:
   type: DomainSecurity
   url: security/zudoku-domain-security.yml
 - group: docs
-  title: ''
+  title: Quickstart | Zudoku
   type: Documentation
   url: https://zudoku.dev/docs/quickstart
 - group: auth
-  title: ''
+  title: Overview | Zudoku
   type: Authentication
   url: https://zudoku.dev/docs/configuration/authentication
+- group: build
+  title: Sentry | Zudoku
+  type: Integrations
+  url: https://zudoku.dev/docs/configuration/sentry
 - group: docs
-  title: ''
+  title: Static Files | Zudoku
   type: Guide
   url: https://zudoku.dev/docs/guides/static-files
 - group: docs
-  title: ''
+  title: API Reference | Zudoku
   type: APIReference
   url: https://zudoku.dev/docs/configuration/api-reference
 - group: other
-  title: ''
+  title: API Catalog | Zudoku
   type: APICatalog
   url: https://zudoku.dev/docs/configuration/api-catalog
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/zuplo/zudoku
 - group: agent
@@ -203,12 +217,12 @@ overview: 'Zudoku is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
   The Zudoku catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zudoku''s developer surface includes documentation, authentication, API reference, and 11 more developer resources.'
+  Zudoku''s developer surface includes documentation, authentication, API reference, and 12 more developer resources.'
 plans:
 - name: Zudoku Plans Pricing
   plan_count: 3
   slug: zudoku-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Zudoku Rate Limits
@@ -227,7 +241,18 @@ rules:
   slug: zudoku-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.57
+      facet: regulatory
+      mean: 15.1
+      score: 11.3
+      weight: 0.15
+    base: 33.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.88
   coverage:
     artifact_dirs: 18
     catalog_earned: 56.3
@@ -235,15 +260,15 @@ score:
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 56.6
-    developer_ergonomics: 28.6
+    contract_quality: 66.9
+    developer_ergonomics: 27.9
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 31.7
+    operational_transparency: 11.9
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

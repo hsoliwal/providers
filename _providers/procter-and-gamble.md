@@ -19,30 +19,40 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Procter And Gamble Agentic Access
+  name: Procter & Gamble Agentic Access
   operation_count: 3
   slug: procter-and-gamble-agentic-access
   summary_line: 3 operations
@@ -95,7 +105,7 @@ common:
   url: finops/procter-and-gamble-finops.yml
 - group: other
   href: https://artifacts.apis.io/procter-and-gamble/capabilities/procter-and-gamble-capability-edges.yml
-  title: ''
+  title: Procter & Gamble Business Capability Map
   type: CapabilityMap
   url: capabilities/procter-and-gamble-capability-edges.yml
 - group: agent
@@ -127,7 +137,7 @@ description: Procter & Gamble (P&G) is one of the world's largest consumer goods
 finops:
 - has_sources: true
   method: generated
-  name: Procter And Gamble Finops
+  name: Procter & Gamble Finops
   primary_unit: ''
   service_category: Consumer Goods
   slug: procter-and-gamble-finops
@@ -138,7 +148,7 @@ modified: '2026-05-19'
 name: Procter & Gamble
 nav: Providers
 network: true
-overview: 'Procter & Gamble publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Orders API, Products API, and Supply Chain API. Tagged areas include Consumer Goods, Manufacturing, Retail, Supply Chain, and Fortune 100.
+overview: 'Procter & Gamble publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Orders API, Products API, and Supply Chain API. Tagged areas include Consumer Goods, Manufacturing, Retail, Supply Chain, and Fortune 100.
 
 
   The Procter & Gamble catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -146,7 +156,7 @@ overview: 'Procter & Gamble publishes 3 API contracts indexed on the [APIs.io](h
 
   Procter & Gamble''s developer surface includes authentication and 8 more developer resources.'
 plans:
-- name: Procter And Gamble Plans Pricing
+- name: Procter & Gamble Plans Pricing
   plan_count: 1
   slug: procter-and-gamble-plans-pricing
 press:
@@ -165,10 +175,10 @@ press:
 - date: ''
   title: How Procter & Gamble is Leveraging AI to Democratize ...
   url: https://www.youtube.com/watch?v=DjxguIe1tqc
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Procter And Gamble Rate Limits
+  name: Procter & Gamble Rate Limits
   slug: procter-and-gamble-rate-limits
 rules:
 - authorship: generated
@@ -185,7 +195,18 @@ rules:
   slug: procter-and-gamble-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.57
+      facet: regulatory
+      mean: 15.1
+      score: 18.9
+      weight: 0.15
+    base: 28.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.0
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.5
@@ -193,15 +214,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 44.7
-    developer_ergonomics: 21.4
+    contract_quality: 50.7
+    developer_ergonomics: 20.9
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 27.5
+    operational_transparency: 19.0
+  previous_composite: 28.8
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -225,15 +246,15 @@ score:
 screenshot: https://apis.io/screenshots/procter-and-gamble/procter-and-gamble-2026-06-20T192133.png
 security:
 - kind: authentication
-  name: Procter And Gamble Authentication
+  name: Procter & Gamble Authentication
   slug: procter-and-gamble-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Procter And Gamble Domain Security
+  name: Procter & Gamble Domain Security
   slug: procter-and-gamble-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Procter And Gamble Vulnerability Disclosure
+  name: Procter & Gamble Vulnerability Disclosure
   slug: procter-and-gamble-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: procter-and-gamble

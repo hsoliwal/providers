@@ -19,30 +19,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -190,7 +200,7 @@ common:
   url: plans/nex-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/nex/capabilities/nex-capability-edges.yml
-  title: ''
+  title: Nex Business Capability Map
   type: CapabilityMap
   url: capabilities/nex-capability-edges.yml
 - group: other
@@ -316,6 +326,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nex-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nex/terms/nex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nex/privacy/nex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nex/eligibility/nex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nex-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nex/data-license/nex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nex-data-license.yml
 created: '2026-07-17'
 description: 'Nex is the workflow execution and context layer for AI-native business operations — where AI workflows become reliable business software. It builds a unified context graph from a company''s connected tools (email, calendar, Slack, and CRMs like HubSpot, Salesforce, and Attio) plus ingested unstructured context, then grounds AI agents in that shared organizational memory. The Nex Developer API is a REST API over the context graph: define object types and attributes, create records and typed relationships, group them into lists, attach tasks and notes, read record timelines, ingest context, ask grounded natural-language questions, stream AI-derived insights over SSE, run full-text search, and trigger compounding intelligence jobs. Authentication is via scoped API keys, and organizational context is also exposed to agents through a first-party Model Context Protocol (MCP) server shipped as the nex CLI.'
 finops:
@@ -336,13 +366,13 @@ modified: '2026-07-20'
 name: Nex
 nav: Providers
 network: true
-overview: 'Nex publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Lists API, Compounding API, Context API, and 13 more. Tagged areas include Company, AI Agents, Knowledge Graph, Context, and Memory.
+overview: 'Nex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including AI Lists API, Compounding API, Context API, and 13 more. Tagged areas include Company, AI Agents, Knowledge Graph, Context, and Memory.
 
 
   The Nex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
+  Nex''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Nex Plans Pricing
   plan_count: 2
@@ -350,7 +380,7 @@ plans:
 - name: Nex Price Estimates
   plan_count: 0
   slug: nex-price-estimates
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -371,23 +401,40 @@ scopes:
   summary_line: 18 scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 15.1
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 52.2
-    developer_ergonomics: 66.1
+    contract_quality: 58.7
+    developer_ergonomics: 66.9
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 55.1
+    operational_transparency: 4.8
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,9 +450,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

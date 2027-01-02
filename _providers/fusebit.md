@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.us-west-1.on.fusebit.io
@@ -138,7 +148,7 @@ common:
   url: finops/fusebit-finops.yml
 - group: other
   href: https://artifacts.apis.io/fusebit/capabilities/fusebit-capability-edges.yml
-  title: ''
+  title: Fusebit Business Capability Map
   type: CapabilityMap
   url: capabilities/fusebit-capability-edges.yml
 - group: company
@@ -262,7 +272,7 @@ modified: '2026-09-16'
 name: Fusebit
 nav: Providers
 network: true
-overview: 'Fusebit publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Boundaries API, Clients API, and 15 more. Tagged areas include Developer Tools, Embedded iPaaS, Integration, Serverless, and OAuth.
+overview: 'Fusebit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Boundaries API, Clients API, and 15 more. Tagged areas include Developer Tools, Embedded iPaaS, Integration, Serverless, and OAuth.
 
 
   The Fusebit catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -273,7 +283,7 @@ plans:
 - name: Fusebit Plans Pricing
   plan_count: 0
   slug: fusebit-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Fusebit Rate Limits
@@ -295,7 +305,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -324,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

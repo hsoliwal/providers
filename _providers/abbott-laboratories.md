@@ -18,29 +18,66 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 18
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: 'The Merlin.net Patient Care Network is Abbott''s (formerly St. Jude Medical''s) remote cardiac monitoring platform. It allows clinicians to receive scheduled transmissions and daily alert notifications '
+  name: Merlin.net Patient Care Network API
+  slug: merlin-net
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/abbott-laboratories/llms/abbott-laboratories-hellolingo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/abbott-laboratories-hellolingo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/abbott-laboratories/hosts/abbott-laboratories-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abbott-laboratories-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/abbott-laboratories/vendors/abbott-laboratories-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abbott-laboratories-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.abbott.com/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.abbott.com/en-us/about-abbott/leadership
 - group: auth
   href: https://artifacts.apis.io/abbott-laboratories/security/abbott-laboratories-domain-security.yml
   title: ''
@@ -84,11 +121,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/abbott-laboratories-security.txt
-- group: agent
-  href: https://artifacts.apis.io/abbott-laboratories/llms/abbott-laboratories-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/abbott-laboratories-llms.txt
 - group: auth
   href: https://artifacts.apis.io/abbott-laboratories/security/abbott-laboratories-vulnerability-disclosure.yml
   title: ''
@@ -114,11 +146,6 @@ common:
   title: ''
   type: Compliance
   url: conformance/abbott-laboratories-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/abbott-laboratories/packages/abbott-laboratories-packages.yml
-  title: ''
-  type: Packages
-  url: packages/abbott-laboratories-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/abbott-laboratories/plans/abbott-laboratories-plans-pricing.yml
   title: ''
@@ -129,6 +156,25 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/abbott-laboratories-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/abbott-laboratories/terms/abbott-laboratories-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abbott-laboratories-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abbott-laboratories/privacy/abbott-laboratories-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abbott-laboratories-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abbott-laboratories/eligibility/abbott-laboratories-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abbott-laboratories-eligibility.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.cardiovascular.abbott/us/en/hcp/products/cardiac-rhythm-management/connectivity-remote-care/merlin-patient-care-network.html
 coverage:
   checked: '2026-08-29'
   detail: 'Abbott''s one real API — the LibreView cloud API behind FreeStyle Libre and LibreLinkUp — has no public reference at all: access is granted only through a partner agreement negotiated directly with Abbott Diabetes Care, and the page apis.yml carried as Abbott''s developer portal turns out to be a supplier-and-licensing page that names no API, SDK or documentation anywhere on it.'
@@ -171,10 +217,10 @@ modified: '2026-08-29'
 name: Abbott Laboratories
 nav: Providers
 network: true
-overview: 'Abbott Laboratories is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Medical Devices, Diagnostics, Digital Health, and Life Sciences.
+overview: 'Abbott Laboratories is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Medical Devices, Diagnostics, Digital Health, and Life Sciences.
 
 
-  Abbott Laboratories'' developer surface includes engineering blog and 18 more developer resources.'
+  Abbott Laboratories'' developer surface includes support, engineering blog, documentation, and 23 more developer resources.'
 plans:
 - name: Abbott Laboratories Plans Pricing
   plan_count: 0
@@ -195,40 +241,52 @@ press:
 - date: ''
   title: Abbott Reports First-Quarter 2026 Results; Updates ...
   url: https://www.prnewswire.com/news-releases/abbott-reports-first-quarter-2026-results-updates-guidance-to-reflect-acquisition-of-exact-sciences-302744652.html
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Abbott Laboratories Rate Limits
   slug: abbott-laboratories-rate-limits
 score:
   band: emerging
-  composite: 19.4
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 12.1
+      score: 25.1
+      weight: 0.15
+    base: 24.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.07
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 27.0
+    artifact_dirs: 21
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 19.4
+    developer_ergonomics: 25.6
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 26.6
   provenance:
     conformance: first-party
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -256,6 +314,10 @@ tags:
 - Digital Health
 - Life Sciences
 - Fortune 500
+- Cardiac
+- Cardiovascular
+- Patient Monitoring
+- Remote Care
 use_cases:
 - description: Connect continuous glucose monitors and cardiac devices to enable remote health tracking
   name: Remote Patient Monitoring

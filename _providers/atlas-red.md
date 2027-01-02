@@ -22,32 +22,42 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API providing real‑estate data, listings, permits, and market analytics.
   name: RED Atlas API
   slug: red-atlas-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/atlas-red/plans/atlas-red-plans-pricing.yml
@@ -147,6 +157,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://atlas.red/
+- group: commercial
+  href: https://artifacts.apis.io/atlas-red/terms/atlas-red-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atlas-red-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atlas-red/eligibility/atlas-red-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atlas-red-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atlas-red/ai-preferences/atlas-red-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atlas-red-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atlas-red/data-license/atlas-red-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atlas-red-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: API documentation is publicly available but no OpenAPI, GraphQL, AsyncAPI, or other machine‑readable spec is published.
@@ -166,40 +196,52 @@ network: true
 overview: 'RED Atlas Inc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Puerto Rico, Data Platform, AI Integration, and Property Records.
 
 
-  RED Atlas Inc''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
+  RED Atlas Inc''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Atlas Red Plans Pricing
+- name: RED Atlas Inc Plans Pricing
   plan_count: 5
   slug: atlas-red-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Atlas Red Rate Limits
+  name: RED Atlas Inc Rate Limits
   slug: atlas-red-rate-limits
-scopes:
-- name: Atlas Red Scopes
-  scope_count: 0
-  slug: atlas-red-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 25.0
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    base: 20.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.4
   facets:
-    access_clarity: 53.9
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 35.3
+    developer_ergonomics: 16.3
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.5
   provenance:
     conformance: unknown
   regulatory:
@@ -207,25 +249,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/atlas-red/atlas-red-2026-12-08T193143.png
 security:
 - kind: authentication
-  name: Atlas Red Authentication
+  name: RED Atlas Inc Authentication
   slug: atlas-red-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atlas Red Domain Security
+  name: RED Atlas Inc Domain Security
   slug: atlas-red-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Atlas Red Vulnerability Disclosure
+  name: RED Atlas Inc Vulnerability Disclosure
   slug: atlas-red-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: atlas-red

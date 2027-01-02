@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.prod.fortahealth.com/api/v1/
@@ -210,7 +220,17 @@ apis:
   description: The treatment_plan_statuses API from Forta Health — 1 operation(s) for treatment_plan_statuses.
   name: Forta Health Treatment Plan Statuses API
   slug: forta-health-treatment-plan-statuses-api
-artifact_total: 72
+- baseURL: https://api.prod.fortahealth.com/api/v1/
+  baseurl_source: declared
+  description: The narrative_suggestion API from Forta Health — 1 operation(s) for narrative_suggestion.
+  name: Forta Health Narrative Suggestion API
+  slug: forta-health-narrative-suggestion-api
+- baseURL: https://api.prod.fortahealth.com/api/v1/
+  baseurl_source: declared
+  description: The treatment_plans_v3 API from Forta Health — 71 operation(s) for treatment_plans_v3.
+  name: Forta Health Treatment Plans V3 API
+  slug: forta-health-treatment-plans-v3-api
+artifact_total: 74
 collections:
 - collection_type: open
   name: Fast Assessment Surveys API
@@ -320,7 +340,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/forta-health/capabilities/forta-health-capability-edges.yml
-  title: ''
+  title: Forta Health Business Capability Map
   type: CapabilityMap
   url: capabilities/forta-health-capability-edges.yml
 - group: agent
@@ -410,6 +430,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/forta-health-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/forta-health/terms/forta-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forta-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forta-health/privacy/forta-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forta-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/forta-health/eligibility/forta-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/forta-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/forta-health/ai-preferences/forta-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/forta-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/forta-health/data-license/forta-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/forta-health-data-license.yml
 created: '2026-08-04'
 description: 'Forta Health operates the largest virtual Applied Behavior Analysis (ABA) network in the United States, delivering autism therapy to children through two models: Virtual ABA over a HIPAA-secure telehealth platform across 43 states, and In-Home ABA in Dallas, Houston and San Antonio, Texas. Founded in 2021 and led by CEO Edan Morag, Forta pairs Board Certified Behavior Analysts (BCBAs) who design and supervise individualized treatment plans with Registered Behavior Technicians (RBTs) and trained parents who deliver live sessions, using proprietary software and machine-learning models that ingest medical records and session data to surface relevant case data for clinicians and personalize each treatment plan. The company works with major commercial payers and state Medicaid programs to shorten the typical six-to-eighteen-month ABA waitlist to roughly ninety days. Forta publishes no public developer program; its clinical operations platform is a private, bearer-token-authenticated
   REST API.'
@@ -419,13 +464,13 @@ modified: '2026-09-16'
 name: Forta Health
 nav: Providers
 network: true
-overview: 'Forta Health publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessment Surveys API, Behavior API, Bt Supervisions API, and 31 more. Tagged areas include Healthcare, Autism, ABA Therapy, Behavioral Health, and Telehealth.
+overview: 'Forta Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Assessment Surveys API, Behavior API, Bt Supervisions API, and 33 more. Tagged areas include Healthcare, Autism, ABA Therapy, Behavioral Health, and Telehealth.
 
 
   The Forta Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Forta Health''s developer surface includes signup flow, support, engineering blog, and 18 more developer resources.'
+  Forta Health''s developer surface includes signup flow, support, engineering blog, and 23 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -441,31 +486,54 @@ rules:
     warn: 17
   slug: forta-health-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 12.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 38.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 48.5
-    developer_ergonomics: 25.5
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 38.3
+    contract_quality: 52.6
+    developer_ergonomics: 24.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.5
   provenance:
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 47.9
-      total: 71
+      marker_coverage: 94.4
+      total: 36
     skills: unknown
   regulatory:
     applies: true
@@ -478,9 +546,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -494,7 +562,7 @@ security:
 - kind: domain-security
   name: Forta Health Domain Security
   slug: forta-health-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: forta-health
 tags:
 - Healthcare
@@ -503,7 +571,7 @@ tags:
 - Behavioral Health
 - Telehealth
 - Digital Health
-- pediatric-care
+- Pediatric Care
 - Clinical Operations
 - Medicaid
 - Health Insurance

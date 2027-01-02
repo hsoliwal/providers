@@ -20,30 +20,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -76,7 +86,7 @@ apis:
   description: The Users API from Express Gateway — 3 operation(s) for users.
   name: Express Gateway Users API
   slug: express-gateway-users-api
-artifact_total: 20
+artifact_total: 19
 collections:
 - collection_type: open
   name: Express Gateway Admin Apps API
@@ -101,7 +111,7 @@ common:
   url: finops/express-gateway-finops.yml
 - group: other
   href: https://artifacts.apis.io/express-gateway/capabilities/express-gateway-capability-edges.yml
-  title: ''
+  title: Express Gateway Business Capability Map
   type: CapabilityMap
   url: capabilities/express-gateway-capability-edges.yml
 - group: agent
@@ -242,7 +252,7 @@ modified: '2026-09-07'
 name: Express Gateway
 nav: Providers
 network: true
-overview: 'Express Gateway publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Credentials API, Scopes API, and 2 more. Tagged areas include API Composition, API Gateway, BFF, Open Source, and Microservices.
+overview: 'Express Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Apps API, Credentials API, Scopes API, and 2 more. Tagged areas include API Composition, API Gateway, BFF, Open Source, and Microservices.
 
 
   The Express Gateway catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -271,16 +281,28 @@ rules:
     info: 1
     warn: 1
   slug: express-gateway-rules
-scopes:
-- name: Express Gateway Scopes
-  scope_count: 0
-  slug: express-gateway-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.9
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -290,11 +312,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 43.8
-    developer_ergonomics: 56.5
+    contract_quality: 49.7
+    developer_ergonomics: 57.6
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 35.9
+    operational_transparency: 23.8
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

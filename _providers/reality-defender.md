@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Asynchronous REST API for deepfake and manipulated-media detection. Request a pre-signed upload URL or submit a social-media URL, then poll for an ensemble detection verdict across image, video, audio
@@ -162,6 +172,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/reality-defender/terms/reality-defender-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reality-defender-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reality-defender/privacy/reality-defender-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reality-defender-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reality-defender/compliance/reality-defender-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reality-defender-compliance.yml
 created: '2026-07-17'
 description: Reality Defender is an enterprise deepfake and AI-generated media detection platform that identifies manipulated images, video, audio, and text across calls, meetings, onboarding, and access workflows in real time. Its detection API accepts uploaded media or social-media URLs and returns an ensemble verdict aggregating multiple purpose-built detection models, letting platforms, financial institutions, and governments block deepfakes before they authorize payments, spread disinformation, or deceive AI agents. Reality Defender ships official SDKs for TypeScript, Python, Go, Rust, and Java, an open-source MCP server for agent integrations, and a Slack app. It was surfaced as a portfolio company of DCVC.
 image: https://www.datocms-assets.com/157377/1744045826-og-image.jpg?auto=format&fit=max&w=1200
@@ -177,27 +202,38 @@ network: true
 overview: 'Reality Defender is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deepfake Detection, Artificial Intelligence, Media Authentication, and Content Moderation.
 
 
-  Reality Defender''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 19 more developer resources.'
-random_paper: 4
+  Reality Defender''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 22 more developer resources.'
+random_paper: 36
 score:
   band: thin
-  composite: 27.4
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 17.9
+      score: 17.8
+      weight: 0.15
+    base: 27.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.18
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 27.4
+    operational_transparency: 4.8
+  previous_composite: 27.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -207,9 +243,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

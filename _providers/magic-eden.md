@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -18,38 +18,48 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 27
+- acting_count: 17
   human_in_the_loop: 0
   name: Magic Eden Agentic Access
-  operation_count: 151
+  operation_count: 94
   slug: magic-eden-agentic-access
-  summary_line: 151 operations · 27 acting
-api_count: 4
+  summary_line: 94 operations · 17 acting
+api_count: 3
 apis:
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
@@ -68,11 +78,6 @@ apis:
   slug: magic-eden-blocks-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
-  description: The Collections API from Magic Eden — 13 operation(s) for collections.
-  name: Magic Eden Collections API
-  slug: magic-eden-collections-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
   description: Get instructions for the blockchain
   name: Magic Eden Instructions API
   slug: magic-eden-instructions-api
@@ -83,6 +88,7 @@ apis:
   slug: magic-eden-ixs-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Get launchpad information
   name: Magic Eden Launchpad API
   slug: magic-eden-launchpad-api
@@ -93,11 +99,13 @@ apis:
   slug: magic-eden-magic-ticket-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Get information about Magic Eden's marketplace!
   name: Magic Eden Marketplace API
   slug: magic-eden-marketplace-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Get AMM information
   name: Magic Eden Mmm API
   slug: magic-eden-mmm-api
@@ -138,40 +146,20 @@ apis:
   slug: magic-eden-runes-sweeping-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
-  description: The Tokens API from Magic Eden — 5 operation(s) for tokens.
-  name: Magic Eden Tokens API
-  slug: magic-eden-tokens-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
   description: Get information of a wallet
   name: Magic Eden Wallets API
   slug: magic-eden-wallets-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
-  description: Endpoints related to Bitcoin blockchain
-  name: Magic Eden Bitcoin API
-  slug: magic-eden-bitcoin-api
+  description: The Collections API from Magic Eden, for collections.
+  name: Magic Eden Collections API
+  slug: magic-eden-collections-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
-  description: Endpoints related to Ethereum, Polygon and Base blockchain
-  name: Magic Eden EVM API
-  slug: magic-eden-evm-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: The General API from Magic Eden — 1 operation(s) for general.
-  name: Magic Eden General API
-  slug: magic-eden-general-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Check Diamond Rewards Eligibility
-  name: Magic Eden Rewards API
-  slug: magic-eden-rewards-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Endpoints related to Solana blockchain
-  name: Magic Eden Solana API
-  slug: magic-eden-solana-api
-artifact_total: 84
+  description: The Tokens API from Magic Eden, for tokens.
+  name: Magic Eden Tokens API
+  slug: magic-eden-tokens-api
+artifact_total: 141
 collections:
 - collection_type: open
   name: Magic Eden EVM Activity API
@@ -255,6 +243,76 @@ collections:
   name: Magic Eden EVM Activity wallets API
   slug: open-magic-eden-wallets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/magic-eden/rules/magic-eden-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/magic-eden-rules.yml
+- group: design
+  href: https://artifacts.apis.io/magic-eden/rules/magic-eden-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/magic-eden-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/magic-eden/json-ld/magic-eden-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/magic-eden-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/magic-eden/vocabulary/magic-eden-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/magic-eden-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/magic-eden/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/magic-eden/data-model/magic-eden-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/magic-eden-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/magic-eden/security/magic-eden-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/magic-eden-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/magic-eden/errors/magic-eden-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/magic-eden-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/magic-eden/conformance/magic-eden-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/magic-eden-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/magic-eden/hosts/magic-eden-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/magic-eden-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/magic-eden/integrations/magic-eden-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/magic-eden-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/magic-eden/vendors/magic-eden-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/magic-eden-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/magic-eden/packages/magic-eden-packages.yml
+  title: ''
+  type: Packages
+  url: packages/magic-eden-packages.yml
+- group: other
+  href: https://artifacts.apis.io/magic-eden/capabilities/magic-eden-capability-edges.yml
+  title: Magic Eden Business Capability Map
+  type: CapabilityMap
+  url: capabilities/magic-eden-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -377,6 +435,26 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/magic-eden-collection.json
+- group: commercial
+  href: https://artifacts.apis.io/magic-eden/terms/magic-eden-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magic-eden-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magic-eden/eligibility/magic-eden-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/magic-eden-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/magic-eden/ai-preferences/magic-eden-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/magic-eden-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/magic-eden/data-license/magic-eden-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/magic-eden-data-license.yml
 created: '2026-05-24'
 description: Magic Eden is a multi-chain NFT marketplace offering REST and instruction-generation APIs for Solana, EVM chains (Ethereum, Polygon, Base, ApeChain, Arbitrum, Berachain, BSC, SEI, Abstract), and Bitcoin Ordinals (inscriptions, rare sats, and runes). Developers can fetch collections, tokens, listings, bids, activity, holder stats, AMM pool data, launchpad data, and generate signed transactions or PSBTs for listing, buying, bidding, transferring, swapping, and minting across all supported chains.
 examples:
@@ -424,12 +502,180 @@ json_schemas:
 - name: MagicEdenAMMPool
   property_count: 17
   slug: magic-eden-amm-pool
+- name: BlockActivitySchema
+  property_count: 14
+  slug: magic-eden-block-activity-schema
+- name: CollectionSchema
+  property_count: 12
+  slug: magic-eden-collection-schema
 - name: MagicEdenCollection
   property_count: 19
   slug: magic-eden-collection
+- name: EscrowBalance
+  property_count: 2
+  slug: magic-eden-escrow-balance
+- name: getAsksResponse
+  property_count: 2
+  slug: magic-eden-get-asks-response
+- name: getAssetsResponse
+  property_count: 2
+  slug: magic-eden-get-assets-response
+- name: GetBalanceByAddressAndRuneResultSchema
+  property_count: 3
+  slug: magic-eden-get-balance-by-address-and-rune-result-schema
+- name: getBidsResponse
+  property_count: 2
+  slug: magic-eden-get-bids-response
+- name: GetCollectionStatsRuneResultSchema
+  property_count: 1
+  slug: magic-eden-get-collection-stats-rune-result-schema
+- name: getCollectionsRequest
+  property_count: 3
+  slug: magic-eden-get-collections-request
+- name: GetMarketSellPsbtRequestSchema
+  property_count: 7
+  slug: magic-eden-get-market-sell-psbt-request-schema
+- name: GetMarketSellPsbtResponseSchema
+  property_count: 5
+  slug: magic-eden-get-market-sell-psbt-response-schema
+- name: getNftActivityResponse
+  property_count: 2
+  slug: magic-eden-get-nft-activity-response
+- name: GetQuoteResponseSchema
+  property_count: 7
+  slug: magic-eden-get-quote-response-schema
+- name: GetRuneActivitiesByAddressResultSchema
+  property_count: 1
+  slug: magic-eden-get-rune-activities-by-address-result-schema
+- name: GetRuneActivitiesResultSchema
+  property_count: 1
+  slug: magic-eden-get-rune-activities-result-schema
+- name: GetRuneSwapPsbtRequestSchema
+  property_count: 12
+  slug: magic-eden-get-rune-swap-psbt-request-schema
+- name: GetRuneSwapPsbtResponseSchema
+  property_count: 6
+  slug: magic-eden-get-rune-swap-psbt-response-schema
+- name: GetRunesMarketInfoResultSchema
+  property_count: 17
+  slug: magic-eden-get-runes-market-info-result-schema
+- name: GetRunesOrderInfoResultSchema
+  property_count: 1
+  slug: magic-eden-get-runes-order-info-result-schema
+- name: getUserAssetsResponse
+  property_count: 2
+  slug: magic-eden-get-user-assets-response
+- name: ICollectionV2
+  property_count: 19
+  slug: magic-eden-icollection-v2
+- name: ILaunchpadCollectionV2
+  property_count: 10
+  slug: magic-eden-ilaunchpad-collection-v2
+- name: IMmmPoolV2Response
+  property_count: 1
+  slug: magic-eden-immm-pool-v2-response
+- name: IOfferV2
+  property_count: 8
+  slug: magic-eden-ioffer-v2
+- name: ItemSchema
+  property_count: 34
+  slug: magic-eden-item-schema
+- name: IWalletOwnerInfo
+  property_count: 4
+  slug: magic-eden-iwallet-owner-info
+- name: ixsBidPostRequest
+  property_count: 3
+  slug: magic-eden-ixs-bid-post-request
+- name: ixsBulkTransferGetRequest
+  property_count: 4
+  slug: magic-eden-ixs-bulk-transfer-get-request
+- name: ixsBuyGetRequest
+  property_count: 4
+  slug: magic-eden-ixs-buy-get-request
+- name: ixsCancelOrderPostRequest
+  property_count: 3
+  slug: magic-eden-ixs-cancel-order-post-request
+- name: ixsListGetRequest
+  property_count: 3
+  slug: magic-eden-ixs-list-get-request
+- name: ixsSellGetRequest
+  property_count: 3
+  slug: magic-eden-ixs-sell-get-request
 - name: MagicEdenNFTToken
   property_count: 18
   slug: magic-eden-nft-token
+- name: PostMarketSellPsbtRequestSchema
+  property_count: 2
+  slug: magic-eden-post-market-sell-psbt-request-schema
+- name: PostMarketSellPsbtResponseSchema
+  property_count: 1
+  slug: magic-eden-post-market-sell-psbt-response-schema
+- name: PostRuneSwapPsbtRequestSchema
+  property_count: 2
+  slug: magic-eden-post-rune-swap-psbt-request-schema
+- name: PostRuneSwapPsbtResponseSchema
+  property_count: 2
+  slug: magic-eden-post-rune-swap-psbt-response-schema
+- name: PostRunesOrderCancelRequestSchema
+  property_count: 5
+  slug: magic-eden-post-runes-order-cancel-request-schema
+- name: PostRunesOrderCreateRequestSchema
+  property_count: 8
+  slug: magic-eden-post-runes-order-create-request-schema
+- name: PostRunesPSBTOrderCancelRequestSchema
+  property_count: 3
+  slug: magic-eden-post-runes-psbtorder-cancel-request-schema
+- name: PostRunesPSBTOrderCancelResultSchema
+  property_count: 3
+  slug: magic-eden-post-runes-psbtorder-cancel-result-schema
+- name: PostRunesPSBTOrderCreateRequestSchema
+  property_count: 7
+  slug: magic-eden-post-runes-psbtorder-create-request-schema
+- name: PostRunesPSBTOrderCreateResultSchema
+  property_count: 2
+  slug: magic-eden-post-runes-psbtorder-create-result-schema
+- name: PostRunesPSBTSweepingRequestSchema
+  property_count: 8
+  slug: magic-eden-post-runes-psbtsweeping-request-schema
+- name: PostRunesPSBTSweepingResultSchema
+  property_count: 6
+  slug: magic-eden-post-runes-psbtsweeping-result-schema
+- name: PostRunesSweepingRequestSchema
+  property_count: 6
+  slug: magic-eden-post-runes-sweeping-request-schema
+- name: PostRunesSweepingResultSchema
+  property_count: 3
+  slug: magic-eden-post-runes-sweeping-result-schema
+- name: RareSatsGetListingsSchema
+  property_count: 1
+  slug: magic-eden-rare-sats-get-listings-schema
+- name: RareSatsListingRequestSchema
+  property_count: 2
+  slug: magic-eden-rare-sats-listing-request-schema
+- name: RareSatsListingResultSchema
+  property_count: 3
+  slug: magic-eden-rare-sats-listing-result-schema
+- name: RareSatsListingsPSBTRequestSchema
+  property_count: 1
+  slug: magic-eden-rare-sats-listings-psbtrequest-schema
+- name: RareSatsListingsPSBTResultSchema
+  property_count: 5
+  slug: magic-eden-rare-sats-listings-psbtresult-schema
+- name: SwaggerFriendlyIActivityV2
+  property_count: 15
+  slug: magic-eden-swagger-friendly-iactivity-v2
+- name: SwaggerFriendlyICollectionHolderStatsV2
+  property_count: 5
+  slug: magic-eden-swagger-friendly-icollection-holder-stats-v2
+- name: SwaggerFriendlyIListingV2
+  property_count: 14
+  slug: magic-eden-swagger-friendly-ilisting-v2
+- name: SwaggerFriendlyITokenV2
+  property_count: 21
+  slug: magic-eden-swagger-friendly-itoken-v2
+- name: Transaction
+  property_count: 2
+  slug: magic-eden-transaction
 - name: MagicEdenWallet
   property_count: 7
   slug: magic-eden-wallet
@@ -447,13 +693,13 @@ modified: '2026-08-08'
 name: Magic Eden
 nav: Providers
 network: true
-overview: 'Magic Eden publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Assets API, Blocks API, and 21 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
+overview: 'Magic Eden publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Activity API, Assets API, Blocks API, and 16 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
 
 
-  The Magic Eden catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Magic Eden catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Magic Eden''s developer surface includes authentication, developer portal, API reference, getting-started guide, changelog, documentation, and 22 more developer resources.'
+  Magic Eden''s developer surface includes authentication, developer portal, API reference, getting-started guide, changelog, documentation, and 40 more developer resources.'
 plans:
 - name: Magic Eden Plans Pricing
   plan_count: 2
@@ -478,40 +724,78 @@ rules:
     info: 2
     warn: 3
   slug: magic-eden-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Magic Eden API Rules
+  rule_count: 58
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 4
+    warn: 11
+  slug: magic-eden-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 15.1
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.22
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 56.3
+    artifact_dirs: 35
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 15.8
-    contract_governance: 9.8
-    contract_quality: 49.1
-    developer_ergonomics: 42.9
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 59.4
+    developer_ergonomics: 62.2
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 38.8
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 24
+      total: 19
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -525,11 +809,23 @@ security:
 - kind: domain-security
   name: Magic Eden Domain Security
   slug: magic-eden-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Magic Eden Vulnerability Disclosure
   slug: magic-eden-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: magic-eden-collections-overview
+  slug: magic-eden-collections-overview
+- name: magic-eden-ixs-create-bid
+  slug: magic-eden-ixs-create-bid
+- name: magic-eden-rare-sats-batch-listing
+  slug: magic-eden-rare-sats-batch-listing
+- name: magic-eden-runes-listing-manage-order
+  slug: magic-eden-runes-listing-manage-order
+- name: magic-eden-runes-swap
+  slug: magic-eden-runes-swap
 slug: magic-eden
 tags:
 - NFT

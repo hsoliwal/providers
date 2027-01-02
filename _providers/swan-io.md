@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - baseURL: https://api.swan.io/live-partner/graphql
@@ -135,7 +145,7 @@ description: Swan is a European embedded-banking / Banking-as-a-Service (BaaS) p
 finops:
 - has_sources: true
   method: generated
-  name: Swan Io Finops
+  name: Swan Finops
   primary_unit: ''
   service_category: Financial Services
   slug: swan-io-finops
@@ -155,32 +165,43 @@ overview: 'Swan is listed with 7 APIs on the [APIs.io](https://apis.io/) network
 
   Swan''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
 plans:
-- name: Swan Io Plans Pricing
+- name: Swan Plans Pricing
   plan_count: 2
   slug: swan-io-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Swan Io Rate Limits
+  name: Swan Rate Limits
   slug: swan-io-rate-limits
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.01
+      facet: regulatory
+      mean: 19.5
+      score: 6.1
+      weight: 0.15
+    base: 26.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.35
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 35.1
-    developer_ergonomics: 35.2
+    contract_quality: 40.2
+    developer_ergonomics: 34.4
     discoverability: 73.3
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +210,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 23.9
+  previous_composite: 24.2
   provenance:
     mcp: first-party
   regulatory:
@@ -197,9 +218,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -208,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/swan-io/swan-io-2026-09-02T161336.png
 security:
 - kind: authentication
-  name: Swan Io Authentication
+  name: Swan Authentication
   slug: swan-io-authentication
   summary_line: oauth2/http · 3 schemes
 - kind: domain-security
-  name: Swan Io Domain Security
+  name: Swan Domain Security
   slug: swan-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: swan-io

@@ -21,26 +21,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Bupa Australia API estate, published through an Azure API Management managed developer portal at portal.api.bupa.com.au and served from the api.bupa.com.au gateway host. The portal is publicly rea
@@ -143,6 +153,31 @@ common:
   title: ''
   type: Security
   url: https://bugcrowd.com/engagements/bupa-aus-vdp-pro
+- group: commercial
+  href: https://artifacts.apis.io/bupa/terms/bupa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bupa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bupa/privacy/bupa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bupa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bupa/eligibility/bupa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bupa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bupa/ai-preferences/bupa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bupa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bupa/data-license/bupa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bupa-data-license.yml
 created: '2026-07-25'
 description: 'Bupa is a United Kingdom headquartered international healthcare group that writes private medical insurance and also runs the clinics, dental practices, hospitals and aged-care homes that deliver the care it funds. It has no shareholders, is owned by the British United Provident Association Limited and reinvests its profits, and operates market units across the UK, Australia and New Zealand, Spain and Latin America (Sanitas, Bupa Chile), Turkiye, Poland, Hong Kong SAR, India and the Middle East, plus the Bupa Global international private medical insurance business. Its lines of business are health insurance, health provision and aged care rather than property and casualty or life, so the ACORD data standards that shape the rest of the insurance sector are absent from its published surface. Bupa''s API posture is partner-gated: the group site bupa.com publishes no developer portal at all (developer, developers, docs and api subdomains do not resolve, and /developers, /api and
   /developer return 404), and the only first-party developer surfaces belong to market units. Bupa Australia runs a real Azure API Management developer portal at portal.api.bupa.com.au that returns HTTP 200 but lists no APIs publicly, instructing prospective consumers to contact the Bupa Integration Fabric Team to get access to API specifications; Bupa Chile runs apidoc.bupa.cl behind a Microsoft Entra ID login wall whose backend returns HTTP 401 to anonymous callers; and the Bupa Global portal host api-portal.bupaglobal.com no longer resolves. No public OpenAPI or Swagger definition, no Postman collection, no GraphQL or gRPC surface, and no event or webhook catalog could be confirmed anywhere on Bupa''s public web estate as of 2026-07-25, and none of the four insurance API verbs — quote, bind, issue or FNOL — is exposed to unauthenticated developers.'
@@ -155,26 +190,37 @@ network: true
 overview: 'Bupa is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Health Insurance, Life and Health, and Carrier.
 
 
-  Bupa''s developer surface includes engineering blog, documentation, getting-started guide, API reference, changelog, signup flow, support, and 14 more developer resources.'
-random_paper: 16
+  Bupa''s developer surface includes engineering blog, documentation, getting-started guide, API reference, changelog, signup flow, support, and 19 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 30.5
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.33
+      facet: regulatory
+      mean: 16.6
+      score: 25.5
+      weight: 0.15
+    base: 31.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.52
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 23.7
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,7 +229,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 30.5
+  previous_composite: 32.2
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +237,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 23.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -208,7 +254,7 @@ security:
 - kind: domain-security
   name: Bupa Domain Security
   slug: bupa-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Bupa Vulnerability Disclosure
   slug: bupa-vulnerability-disclosure

@@ -15,61 +15,119 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The accounts API from Ceros — 1 operation(s) for accounts.
   name: Ceros Accounts API
+  phrasing_intents:
+  - id: getCurrentAccount
+    intent: Get the account tied to my API key
+    question: Which Ceros account does my API key belong to?
+  phrasing_ops: 1
   slug: ceros-accounts-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The embedCodes API from Ceros — 1 operation(s) for embedcodes.
   name: Ceros Embed Codes API
+  phrasing_intents:
+  - id: getEmbedCodes
+    intent: Get embed codes for an experience
+    question: How do I get the embed code for a Ceros experience?
+  phrasing_ops: 1
   slug: ceros-embedcodes-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The experience API from Ceros — 1 operation(s) for experience.
   name: Ceros Experience API
+  phrasing_intents:
+  - id: listFolderExperiences
+    intent: List experiences in a folder
+    question: Which experiences are in a given folder?
+  phrasing_ops: 1
   slug: ceros-experience-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The experiencePage API from Ceros — 6 operation(s) for experiencepage.
   name: Ceros Experience Page API
+  phrasing_intents:
+  - id: getAllExperiencePages
+    intent: List pages in an experience
+    question: What pages make up a Ceros experience?
+  - id: createPage
+    intent: Add a page to an experience
+    question: How do I add a new blank page to an experience?
+  - id: deletePage
+    intent: Delete a page from an experience
+    question: How do I remove a page from an experience?
+  - id: applyPageTemplate
+    intent: Apply a template to a page
+    question: How do I apply a template to an existing page?
+  - id: batchUpdatePage
+    intent: Update several page properties at once
+    question: Can I change multiple page properties in one request?
+  - id: getCmlForSelector
+    intent: Get a page's CML for a selector
+    question: How do I get the CML of a page element by its CSS selector?
+  - id: duplicatePage
+    intent: Duplicate a page in an experience
+    question: How do I copy a page into an experience?
+  phrasing_ops: 7
   slug: ceros-experiencepage-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The folders API from Ceros — 1 operation(s) for folders.
   name: Ceros Folders API
+  phrasing_intents:
+  - id: getFolderTree
+    intent: Get the folder tree for an account
+    question: How do I get the folder tree for an account?
+  phrasing_ops: 1
   slug: ceros-folders-api
-- baseURL: https://rest.ceros.com
-  baseurl_source: declared
+- baseURL: https://view.ceros.com
+  baseurl_source: contract
   description: The o Embed API from Ceros — 1 operation(s) for o embed.
   name: Ceros o Embed API
+  phrasing_intents:
+  - id: getOEmbed
+    intent: Resolve a Ceros experience URL to an embed
+    question: How do I get the embed code for a published Ceros experience?
+  phrasing_ops: 1
   slug: ceros-o-embed-api
 artifact_total: 22
 collections:
@@ -99,7 +157,7 @@ common:
   url: plans/ceros-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/ceros/capabilities/ceros-capability-edges.yml
-  title: ''
+  title: Ceros Business Capability Map
   type: CapabilityMap
   url: capabilities/ceros-capability-edges.yml
 - group: agent
@@ -251,6 +309,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ceros/terms/ceros-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ceros-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ceros/privacy/ceros-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ceros-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ceros/compliance/ceros-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ceros-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ceros/eligibility/ceros-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ceros-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ceros/ai-preferences/ceros-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ceros-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ceros/data-license/ceros-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ceros-data-license.yml
 created: '2026-08-09'
 description: Ceros is an experiential content platform used by marketing, design and agency teams to build interactive, no-code web content — microsites, landing pages, interactive reports, infographics, pitch decks and embeddable experiences — in a browser design studio and publish them to a CDN. Its developer surface is three separate things. A small read-only REST Public API at rest.ceros.com walks accounts, folders, experiences and embed codes behind a bearer API key, versioned by dated snapshots selected with the x-ceros-api-version header. A browser-side Flex Experience SDK, delivered as an ES module from the Ceros CDN, scripts a published experience at runtime — setting text, controlling media and states, toggling visibility and navigating pages. And a public oEmbed 1.0 endpoint on view.ceros.com, together with first-party connectors for Adobe Experience Manager, Contentful, Optimizely and WordPress, places an experience inside another platform. Ceros also operates MarkUp, its visual
   commenting and collaboration product.
@@ -272,18 +360,18 @@ modified: '2026-08-09'
 name: Ceros
 nav: Providers
 network: true
-overview: 'Ceros publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Embed Codes API, Experience API, and 3 more. Tagged areas include Content Management, Interactive Content, Digital Experience, Embed, and oEmbed.
+overview: 'Ceros publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Embed Codes API, Experience API, and 3 more. Tagged areas include Content Management, Interactive Content, Digital Experience, Embed, and oEmbed.
 
 
   The Ceros catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ceros'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  Ceros'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Ceros Plans Pricing
   plan_count: 3
   slug: ceros-plans-pricing
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -299,23 +387,46 @@ rules:
   slug: ceros-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 15.1
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.75
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.5
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 55.0
-    developer_ergonomics: 66.1
+    contract_quality: 61.9
+    developer_ergonomics: 64.5
     discoverability: 71.4
-    operational_transparency: 50.0
-  previous_composite: 60.8
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.3
   provenance:
     conformance: derived
     contracts:
@@ -330,9 +441,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

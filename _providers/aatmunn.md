@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +101,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aatmunn-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aatmunn/terms/aatmunn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aatmunn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aatmunn/privacy/aatmunn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aatmunn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aatmunn/compliance/aatmunn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aatmunn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aatmunn/eligibility/aatmunn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aatmunn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aatmunn/ai-preferences/aatmunn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aatmunn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aatmunn/data-license/aatmunn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aatmunn-data-license.yml
 created: '2026-07-17'
 description: Aatmunn (formerly Guardhat, founded 2014 in Detroit and headquartered in Livonia, Michigan) is an industrial safety and asset intelligence platform for frontline and deskless workers. Its SPANR / Industrial Internet of People (IIoP) platform unifies workers, workplaces, and assets into one real-time system, connecting devices from any manufacturer and layering AI-driven insights for predictive hazard detection, emergency response, inspections, and compliance. Products include Inspections, Lone Worker Safety, Human Condition Monitoring, Gas Detection, Control Access Zoning, and Asset Tracking, serving 250+ companies across high-risk industries such as oil & gas, chemicals, mining & infrastructure, manufacturing, utilities, and warehousing & logistics. This profile was surfaced as a General Catalyst portfolio company and is maintained by the API Evangelist enrichment pipeline; Aatmunn publishes no public developer API, SDKs, or OpenAPI at this time.
 image: https://cdn.prod.website-files.com/6990c5c020329496a3df0e8f/6990c5c020329496a3df130e_Aatmunn_Logo_Final.png
@@ -102,26 +142,37 @@ network: true
 overview: 'Aatmunn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Worker Safety, Industrial IoT, and Asset Intelligence.
 
 
-  Aatmunn''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 12
+  Aatmunn''s developer surface includes engineering blog, support, and 16 more developer resources.'
+random_paper: 36
 score:
   band: emerging
-  composite: 18.4
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 20.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -129,15 +180,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.4
+  previous_composite: 21.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

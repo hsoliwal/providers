@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -119,6 +129,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.humanlongevity.com/programs/
+- group: commercial
+  href: https://artifacts.apis.io/human-longevity/terms/human-longevity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/human-longevity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/human-longevity/privacy/human-longevity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/human-longevity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/human-longevity/eligibility/human-longevity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/human-longevity-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/human-longevity/data-license/human-longevity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/human-longevity-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: Human Longevity ships software only as an end-user clinic product — the HLI app and an Auth0-gated client portal — so /developers, /api and every OpenAPI/Swagger path on www.humanlongevity.com return 404 while the only machine-readable documents the company serves are an llms.txt marketing site map and the OpenID Connect discovery document for its own portal login.
@@ -146,7 +176,7 @@ network: true
 overview: 'Human Longevity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Genomics, and Precision Medicine.
 
 
-  Human Longevity''s developer surface includes engineering blog, support, authentication, pricing, and 13 more developer resources.'
+  Human Longevity''s developer surface includes engineering blog, support, authentication, pricing, and 17 more developer resources.'
 plans:
 - name: Human Longevity Plans Pricing
   plan_count: 0
@@ -159,23 +189,34 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 12.1
+      score: 25.6
+      weight: 0.15
+    base: 23.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.15
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
-    access_clarity: 46.1
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 25.1
+    operational_transparency: 4.8
+  previous_composite: 26.5
   provenance:
     conformance: first-party
   regulatory:
@@ -187,9 +228,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 39.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -159,7 +169,7 @@ common:
   url: finops/spring-boot-finops.yml
 - group: other
   href: https://artifacts.apis.io/spring-boot/capabilities/spring-boot-capability-edges.yml
-  title: ''
+  title: Spring Boot Business Capability Map
   type: CapabilityMap
   url: capabilities/spring-boot-capability-edges.yml
 - group: operate
@@ -175,7 +185,7 @@ common:
   type: ContributionGuide
   url: https://github.com/codecentric/spring-boot-admin/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/codecentric/spring-boot-admin/blob/master/LICENSE
 - group: agent
@@ -291,7 +301,7 @@ modified: '2026-05-19'
 name: Spring Boot
 nav: Providers
 network: true
-overview: 'Spring Boot publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Caches API, Configuration API, and 10 more. Tagged areas include Spring Boot, Auto-Configuration, Embedded Server, Framework, and Java.
+overview: 'Spring Boot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Application API, Caches API, Configuration API, and 10 more. Tagged areas include Spring Boot, Auto-Configuration, Embedded Server, Framework, and Java.
 
 
   The Spring Boot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -302,7 +312,7 @@ plans:
 - name: Spring Boot Plans Pricing
   plan_count: 3
   slug: spring-boot-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Spring Boot Rate Limits
@@ -333,7 +343,29 @@ rules:
   slug: spring-boot-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 15.1
+      score: 21.3
+      weight: 0.15
+    - against: base
+      contribution: 1.72
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.71
   coverage:
     artifact_dirs: 18
     catalog_earned: 67.0
@@ -341,18 +373,18 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 50.2
-    developer_ergonomics: 21.4
-    discoverability: 64.3
-    operational_transparency: 36.8
+    contract_quality: 54.7
+    developer_ergonomics: 20.9
+    discoverability: 57.1
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 34.1
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     contracts:
@@ -365,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

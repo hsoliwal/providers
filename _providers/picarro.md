@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: grpc://localhost:3343
@@ -247,19 +257,44 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/picarro/skills/picarro-run-foup-measurement.md
-  title: ''
+  title: Run a Picarro FOUP measurement and collect results
   type: AgentSkill
   url: skills/picarro-run-foup-measurement.md
 - group: agent
   href: https://artifacts.apis.io/picarro/skills/picarro-manage-measurement-sets.md
-  title: ''
+  title: Manage Picarro measurement sets
   type: AgentSkill
   url: skills/picarro-manage-measurement-sets.md
 - group: agent
   href: https://artifacts.apis.io/picarro/skills/picarro-monitor-analyzer-health.md
-  title: ''
+  title: Monitor Picarro analyzer health and FDC alerts
   type: AgentSkill
   url: skills/picarro-monitor-analyzer-health.md
+- group: commercial
+  href: https://artifacts.apis.io/picarro/terms/picarro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/picarro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/privacy/picarro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/picarro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/compliance/picarro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/picarro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/eligibility/picarro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/picarro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/picarro/data-license/picarro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/picarro-data-license.yml
 created: '2026-08-02'
 description: Picarro, Inc. is a Santa Clara, California company that builds high-precision gas concentration and stable-isotope analyzers based on Cavity Ring-Down Spectroscopy (CRDS), together with the cloud software and mobile platforms that turn those measurements into operational decisions. Its instruments measure more than 700 compounds — methane, ethane, CO2, N2O, ammonia, ethylene oxide, hydrogen peroxide, water isotopes and cleanroom-level airborne molecular contamination — at parts-per- billion and parts-per-trillion sensitivity. Picarro serves natural gas utilities (mobile methane leak detection and the Picarro Surveyor programme), sterilization and EtO facilities, refinery and chemical-plant fenceline monitoring, semiconductor cleanrooms and FOUP contamination control, pharmaceutical manufacturing, and atmospheric and earth-science research. The company reports 25+ years of operation, 5,000+ instruments installed in about 100 countries, and 77 patents. Its software side is P-Cubed,
   a cloud data-processing and storage platform with a customer-facing API for custom data transformation routines, a companion mobile app for field leak investigations, and — for semiconductor deployments — a publicly published gRPC/ProtoBuf interface (picarro/sam-foup-public) for external control and monitoring of Picarro Edge systems.
@@ -275,8 +310,8 @@ overview: 'Picarro is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Picarro catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Picarro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 37 more developer resources.'
-random_paper: 8
+  Picarro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 42 more developer resources.'
+random_paper: 32
 scopes:
 - name: Picarro Scopes
   scope_count: 9
@@ -284,23 +319,34 @@ scopes:
   summary_line: 9 scopes · authorizationCode/implicit/password/clientCredentials
 score:
   band: developing
-  composite: 45.5
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 13.2
+      score: 28.4
+      weight: 0.15
+    base: 44.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 4.5
-    contract_quality: 39.6
-    developer_ergonomics: 42.3
+    contract_quality: 44.8
+    developer_ergonomics: 43.6
     discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 45.5
+    operational_transparency: 38.1
+  previous_composite: 47.9
   provenance:
     conformance: derived
     mcp: derived
@@ -310,9 +356,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

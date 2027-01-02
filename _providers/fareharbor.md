@@ -17,26 +17,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: FareHarbor Integration Center API
@@ -92,8 +102,13 @@ apis:
   description: The Users endpoints provide access to user information within the context of company operations, specifically for crew management purposes.
   name: FareHarbor Users Endpoints API
   slug: fareharbor-users-endpoints-api
-artifact_total: 22
+artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/fareharbor/capabilities/fareharbor-capability-edges.yml
+  title: FareHarbor Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fareharbor-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/fareharbor/rules/fareharbor-rules.yml
   title: ''
@@ -223,6 +238,9 @@ created: '2026-10-12'
 description: FareHarbor provides online booking software for tours, activities, rentals, and attractions, enabling businesses to manage reservations, payments, and customer experiences through a scalable, cloud‑based platform. The solution supports multi‑channel sales, staff management, reporting, and integrations with partners, aiming to simplify operations for tour operators and activity providers worldwide.
 image: https://marketing.fareharbor.com/wp-content/uploads/2023/03/Home-First-fold-2.png
 json_schemas:
+- name: AVAILABILITY_LODGINGS_RESPONSE_JSON_SCHEMA
+  property_count: 1
+  slug: fareharbor-availability-lodgings-response-json-schema
 - name: AVAILABILITY_RESPONSE_JSON_SCHEMA
   property_count: 1
   slug: fareharbor-availability-response-json-schema
@@ -235,12 +253,39 @@ json_schemas:
 - name: BOOKING_WITH_RESOURCE_USES_RESPONSE_JSON_SCHEMA
   property_count: 1
   slug: fareharbor-booking-with-resource-uses-response-json-schema
+- name: COMPANIES_RESPONSE_JSON_SCHEMA
+  property_count: 1
+  slug: fareharbor-companies-response-json-schema
+- name: COMPANY_RESPONSE_JSON_SCHEMA
+  property_count: 1
+  slug: fareharbor-company-response-json-schema
+- name: Create Crew Member Request
+  property_count: 3
+  slug: fareharbor-create-crew-member-request-json-schema
+- name: Crew Member Response
+  property_count: 1
+  slug: fareharbor-crew-member-response-json-schema
+- name: Crew Members Response
+  property_count: 1
+  slug: fareharbor-crew-members-response-json-schema
 - name: ITEM_RESPONSE_JSON_SCHEMA
   property_count: 1
   slug: fareharbor-item-response-json-schema
 - name: ITEMS_RESPONSE_JSON_SCHEMA
   property_count: 1
   slug: fareharbor-items-response-json-schema
+- name: LODGINGS_RESPONSE_JSON_SCHEMA
+  property_count: 1
+  slug: fareharbor-lodgings-response-json-schema
+- name: Roles Response
+  property_count: 1
+  slug: fareharbor-roles-response-json-schema
+- name: Update Crew Member Request
+  property_count: 2
+  slug: fareharbor-update-crew-member-request-json-schema
+- name: Users Response
+  property_count: 1
+  slug: fareharbor-users-response-json-schema
 jsonld:
 - class_count: 40
   name: Fareharbor Context
@@ -251,14 +296,14 @@ modified: '2026-10-12'
 name: FareHarbor
 nav: Providers
 network: true
-overview: 'FareHarbor publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availabilities Endpoints API, Bookings Endpoints API, Checkin Endpoints API, and 8 more. Tagged areas include Travel, Booking, Software-as-a-Service, Tourism, and Software.
+overview: 'FareHarbor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Availabilities Endpoints API, Bookings Endpoints API, Checkin Endpoints API, and 8 more. Tagged areas include Travel, Booking, Software-as-a-Service, Tourism, and Software.
 
 
   The FareHarbor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FareHarbor''s developer surface includes support, signup flow, documentation, API reference, and 20 more developer resources.'
-random_paper: 20
+  FareHarbor''s developer surface includes support, signup flow, documentation, API reference, and 21 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -274,23 +319,40 @@ rules:
   slug: fareharbor-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.29
+      facet: regulatory
+      mean: 15.1
+      score: 23.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.4
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: -2.5
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 19.7
-    contract_quality: 60.9
-    developer_ergonomics: 10.7
-    discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 42.1
+    contract_quality: 70.9
+    developer_ergonomics: 4.7
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 40.9
   provenance:
     conformance: derived
     contracts:
@@ -304,25 +366,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fareharbor/fareharbor-2026-11-03T131841.png
 security:
 - kind: domain-security
-  name: Fareharbor Domain Security
+  name: FareHarbor Domain Security
   slug: fareharbor-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fareharbor Vulnerability Disclosure
+  name: FareHarbor Vulnerability Disclosure
   slug: fareharbor-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Fareharbor Trust Center
+  name: FareHarbor Trust Center
   slug: fareharbor-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 slug: fareharbor

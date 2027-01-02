@@ -22,26 +22,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -158,7 +168,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/glassnode/capabilities/glassnode-capability-edges.yml
-  title: ''
+  title: Glassnode Business Capability Map
   type: CapabilityMap
   url: capabilities/glassnode-capability-edges.yml
 - group: company
@@ -243,7 +253,7 @@ modified: '2026-09-16'
 name: Glassnode
 nav: Providers
 network: true
-overview: 'Glassnode publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Derivatives API, Distribution API, and 10 more. Tagged areas include Web3, Cryptocurrency, Onchain, Analytics, and Metrics.
+overview: 'Glassnode publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Addresses API, Derivatives API, Distribution API, and 10 more. Tagged areas include Web3, Cryptocurrency, Onchain, Analytics, and Metrics.
 
 
   The Glassnode catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -274,22 +284,33 @@ rules:
   slug: glassnode-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.6
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 45.3
-    developer_ergonomics: 33.3
+    contract_quality: 51.3
+    developer_ergonomics: 32.6
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   previous_composite: 31.3
   provenance:
     agentic_access: derived
@@ -304,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -321,7 +342,7 @@ security:
 - kind: domain-security
   name: Glassnode Domain Security
   slug: glassnode-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: glassnode
 tags:
 - Web3

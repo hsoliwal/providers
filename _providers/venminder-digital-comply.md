@@ -16,30 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'SCIM 2.0 surface for provisioning Venminder platform users — list, get, search, create and patch Users using urn:ietf:params:scim:schemas:core:2.0:User plus the urn:ietf:params:scim:schemas:extension:'
@@ -179,7 +189,7 @@ common:
   url: https://www.venminder.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/venminder-digital-comply/capabilities/venminder-digital-comply-capability-edges.yml
-  title: ''
+  title: Venminder (Digital Comply) Business Capability Map
   type: CapabilityMap
   url: capabilities/venminder-digital-comply-capability-edges.yml
 - group: company
@@ -309,12 +319,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/venminder-digital-comply/terms/venminder-digital-comply-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/venminder-digital-comply-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/venminder-digital-comply/privacy/venminder-digital-comply-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/venminder-digital-comply-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/venminder-digital-comply/compliance/venminder-digital-comply-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/venminder-digital-comply-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/venminder-digital-comply/eligibility/venminder-digital-comply-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/venminder-digital-comply-eligibility.yml
 created: '2026-07-17'
 description: Venminder is a third-party risk management (TPRM) platform for financial institutions — vendor onboarding, due diligence, contract tracking, questionnaires, oversight tasks, issue tracking, spend analysis and Venmonitor continuous monitoring. Founded in Elizabethtown, Kentucky as Digital Comply and backed by Bain Capital Ventures, the company merged with Ncontracts in 2024. The Venminder API (OAuth 2.0 client-credentials, scope venminderApi, tokens from login.venminder.com) exposes a customer's vendors, products, contracts, documents, questionnaires, onboarding requests, oversight and spend data at rsd.venminder.com, alongside a SCIM 2.0 user-provisioning surface at /scim/v2.
 finops:
 - has_sources: true
   method: derived
-  name: Venminder Digital Comply Finops
+  name: Venminder (Digital Comply) Finops
   primary_unit: ''
   service_category: ''
   slug: venminder-digital-comply-finops
@@ -325,18 +355,18 @@ modified: '2026-10-06'
 name: Venminder (Digital Comply)
 nav: Providers
 network: true
-overview: 'Venminder (Digital Comply) publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact API, Contracts API, Data API, and 13 more. Tagged areas include Company, Third-Party Risk Management, Vendor Management, Risk Management, and Compliance.
+overview: 'Venminder (Digital Comply) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Contact API, Contracts API, Data API, and 13 more. Tagged areas include Company, Third-Party Risk Management, Vendor Management, Risk Management, and Compliance.
 
 
   The Venminder (Digital Comply) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Venminder (Digital Comply)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
+  Venminder (Digital Comply)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: Venminder Digital Comply Plans Pricing
+- name: Venminder (Digital Comply) Plans Pricing
   plan_count: 2
   slug: venminder-digital-comply-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -351,29 +381,46 @@ rules:
     warn: 3
   slug: venminder-digital-comply-rules
 scopes:
-- name: Venminder Digital Comply Scopes
+- name: Venminder (Digital Comply) Scopes
   scope_count: 1
   slug: venminder-digital-comply-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.52
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 46.9
-    developer_ergonomics: 60.1
+    contract_quality: 51.1
+    developer_ergonomics: 58.7
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 51.4
+    operational_transparency: 19.0
+  previous_composite: 54.5
   provenance:
     conformance: first-party
     contracts:
@@ -388,9 +435,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -398,11 +445,11 @@ score:
 screenshot: https://apis.io/screenshots/venminder-digital-comply/venminder-digital-comply-2026-08-17T082723.png
 security:
 - kind: authentication
-  name: Venminder Digital Comply Authentication
+  name: Venminder (Digital Comply) Authentication
   slug: venminder-digital-comply-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Venminder Digital Comply Domain Security
+  name: Venminder (Digital Comply) Domain Security
   slug: venminder-digital-comply-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

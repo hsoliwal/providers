@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -87,7 +97,7 @@ arazzos:
 - description: List Alex Bank's public CDR banking products, then retrieve the full detail of the first product. Runs against the public unauthenticated PRD endpoint - no credentials.
   name: Browse Alex Bank products and fetch one product's detail
   slug: alex-bank-browse-products
-artifact_total: 21
+artifact_total: 35
 collections:
 - collection_type: open
   name: CDR Banking Banking Account Balances API
@@ -112,8 +122,46 @@ collections:
   slug: open-alex-bank-banking-products-api
 common:
 - group: other
-  href: https://artifacts.apis.io/alex-bank/capabilities/alex-bank-capability-edges.yml
+  href: https://artifacts.apis.io/alex-bank/vendors/alex-bank-vendors.yml
   title: ''
+  type: Vendors
+  url: vendors/alex-bank-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/alex-bank/rules/alex-bank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alex-bank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alex-bank/json-ld/alex-bank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alex-bank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alex-bank/vocabulary/alex-bank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alex-bank-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/alex-bank/hosts/alex-bank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alex-bank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alex-bank/integrations/alex-bank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alex-bank-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://alexbank.statuspage.io/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.alex.bank/media/Alex_Corporation_Limited_CPS_511_Remuneration_Disclosure_FY_26_d52f1ed026.pdf
+- group: other
+  href: https://artifacts.apis.io/alex-bank/capabilities/alex-bank-capability-edges.yml
+  title: Alex Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/alex-bank-capability-edges.yml
 - group: agent
@@ -207,11 +255,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/alex-bank-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/alex-bank/llms/alex-bank-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/alex-bank-llms.txt
 - group: other
   href: https://artifacts.apis.io/alex-bank/overlays/alex-bank-cds-banking-products-overlay.yaml
   title: ''
@@ -224,25 +267,90 @@ common:
   url: skills/alex-bank-lookup-products.md
 - group: design
   href: https://artifacts.apis.io/alex-bank/arazzo/alex-bank-browse-products.yml
-  title: ''
+  title: Browse Alex Bank products and fetch one product's detail
   type: Arazzo
   url: arazzo/alex-bank-browse-products.yml
+- group: other
+  href: https://artifacts.apis.io/alex-bank/privacy/alex-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alex-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alex-bank/eligibility/alex-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alex-bank-eligibility.yml
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec endpoints on api.alex.bank returned 404 or no response, and no other contract formats were found.
+  evidence:
+  - status: 0
+    url: https://api.alex.bank/openapi.json
+  - status: 0
+    url: https://api.alex.bank/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-20'
 description: Alex Bank (Alex Bank Pty Ltd, ABN 13 627 244 848) is an Australian digital bank headquartered in Brisbane, founded in 2018 by former Suncorp bankers Simon Beitz and Craig Fenwick. It is a shareholder-owned, venture-backed authorised deposit-taking institution (ADI) - not a customer-owned mutual - that received its Restricted ADI licence from APRA in July 2021 and a full banking licence in December 2021, and joined the Reserve Bank of Australia's RITS as an Exchange Settlement Account holder in 2025. Alex offers consumer lending (personal, green, car and EV loans) and deposit products (term deposits and a savings account). As an active ADI, Alex is a Consumer Data Right (CDR) data holder - it publishes an unauthenticated Product Reference Data API under the DSB Consumer Data Standards, runs a CDR consent-management portal, and supports accredited-data-recipient sharing of savings, term deposit and personal loan data.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alex-bank.png
+json_schemas:
+- name: ResponseBankingAccountByIdV5
+  property_count: 3
+  slug: alex-bank-response-banking-account-by-id-v5
+- name: ResponseBankingAccountListV3
+  property_count: 3
+  slug: alex-bank-response-banking-account-list-v3
+- name: ResponseBankingAccountsBalanceById
+  property_count: 3
+  slug: alex-bank-response-banking-accounts-balance-by-id
+- name: ResponseBankingAccountsBalanceList
+  property_count: 3
+  slug: alex-bank-response-banking-accounts-balance-list
+- name: ResponseBankingDirectDebitAuthorisationList
+  property_count: 3
+  slug: alex-bank-response-banking-direct-debit-authorisation-list
+- name: ResponseBankingInstalmentPlanList
+  property_count: 3
+  slug: alex-bank-response-banking-instalment-plan-list
+- name: ResponseBankingPayeeByIdV2
+  property_count: 3
+  slug: alex-bank-response-banking-payee-by-id-v2
+- name: ResponseBankingPayeeListV2
+  property_count: 3
+  slug: alex-bank-response-banking-payee-list-v2
+- name: ResponseBankingProductByIdV7
+  property_count: 3
+  slug: alex-bank-response-banking-product-by-id-v7
+- name: ResponseBankingProductListV4
+  property_count: 3
+  slug: alex-bank-response-banking-product-list-v4
+- name: ResponseBankingScheduledPaymentsListV2
+  property_count: 3
+  slug: alex-bank-response-banking-scheduled-payments-list-v2
+- name: ResponseBankingTransactionByIdV3
+  property_count: 3
+  slug: alex-bank-response-banking-transaction-by-id-v3
+- name: ResponseBankingTransactionListV2
+  property_count: 3
+  slug: alex-bank-response-banking-transaction-list-v2
+jsonld:
+- class_count: 95
+  name: Alex Bank Context
+  property_count: 280
+  slug: alex-bank-context
 layout: provider
-modified: '2026-07-21T12:00:00Z'
+modified: '2026-07-21'
 name: Alex Bank
 nav: Providers
 network: true
-overview: 'Alex Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Alex Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
-  The Alex Bank catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Alex Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alex Bank''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 19
+  Alex Bank''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 29 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -262,23 +370,34 @@ scopes:
   slug: alex-bank-scopes
   summary_line: 12 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    base: 48.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.07
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 41.5
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 37.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
-    access_clarity: 21.1
-    contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 37.5
-    discoverability: 73.2
-    operational_transparency: 7.9
+    access_clarity: 47.8
+    contract_governance: 35.6
+    contract_quality: 66.1
+    developer_ergonomics: 41.2
+    discoverability: 75.0
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -286,7 +405,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 37.9
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -296,23 +415,24 @@ score:
       marker_coverage: 0.0
       total: 7
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
     - jurisdiction: AU
-      standard: cdr-consumer-data-standards
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/alex-bank/alex-bank-2026-07-21T114701.png
 security:
 - kind: authentication
@@ -325,7 +445,7 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
-- name: Look up Alex Bank banking products
+- name: look-up-alex-bank-banking-products
   slug: alex-bank-lookup-products
 slug: alex-bank
 tags:

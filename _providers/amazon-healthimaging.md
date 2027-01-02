@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -22,59 +23,121 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Amazon Healthimaging Agentic Access
+  name: Amazon HealthImaging Agentic Access
   operation_count: 18
   slug: amazon-healthimaging-agentic-access
   summary_line: 18 operations · 11 acting
-api_count: 1
+api_count: 5
 apis:
 - baseURL: https://medical-imaging.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Datastore API from Amazon HealthImaging — 10 operation(s) for datastore.
   name: Amazon HealthImaging Datastore API
+  phrasing_intents:
+  - id: CreateDatastore
+    intent: Create a DICOM data store
+    question: How do I create a new DICOM data store for storing imaging studies?
+  - id: ListDatastores
+    intent: List DICOM data stores
+    question: Which DICOM data stores exist in my HealthImaging account?
+  - id: GetDatastore
+    intent: Get a DICOM data store
+    question: What are the properties of a particular DICOM data store?
+  - id: DeleteDatastore
+    intent: Delete a DICOM data store
+    question: How do I delete a DICOM data store?
+  - id: CopyImageSet
+    intent: Copy an image set
+    question: How do I copy a DICOM image set to another data store?
+  - id: DeleteImageSet
+    intent: Delete an image set
+    question: How do I delete a DICOM image set?
+  - id: GetImageFrame
+    intent: Get pixel data of an image frame
+    question: How do I fetch the pixel data for one frame of a DICOM image set?
+  - id: GetImageSet
+    intent: Get a DICOM image set
+    question: What are the properties of a DICOM image set?
+  phrasing_ops: 12
   slug: amazon-healthimaging-datastore-api
 - baseURL: https://medical-imaging.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon HealthImaging — 2 operation(s) for tags.
   name: Amazon HealthImaging Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a medical imaging resource
+    question: What tags are attached to a DICOM store or study?
+  - id: TagResource
+    intent: Tag a medical imaging resource
+    question: How do I add a custom tag to a DICOM store?
+  - id: UntagResource
+    intent: Remove tags from a medical imaging resource
+    question: How do I remove a tag from a DICOM store?
+  phrasing_ops: 3
   slug: amazon-healthimaging-tags-api
 - baseURL: https://medical-imaging.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Get DICOM Import Job API from Amazon HealthImaging — 1 operation(s) for get dicom import job.
   name: Amazon HealthImaging Get DICOM Import Job API
+  phrasing_intents:
+  - id: GetDICOMImportJob
+    intent: Get a DICOM import job
+    question: How do I check the progress of a DICOM import job?
+  phrasing_ops: 1
   slug: amazon-healthimaging-get-dicom-import-job-api
 - baseURL: https://medical-imaging.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The List DICOM Import Jobs API from Amazon HealthImaging — 1 operation(s) for list dicom import jobs.
   name: Amazon HealthImaging List DICOM Import Jobs API
+  phrasing_intents:
+  - id: ListDICOMImportJobs
+    intent: List DICOM import jobs in a data store
+    question: Which DICOM import jobs have been created in my data store?
+  phrasing_ops: 1
   slug: amazon-healthimaging-list-dicom-import-jobs-api
 - baseURL: https://medical-imaging.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Start DICOM Import Job API from Amazon HealthImaging — 1 operation(s) for start dicom import job.
   name: Amazon HealthImaging Start DICOM Import Job API
+  phrasing_intents:
+  - id: StartDICOMImportJob
+    intent: Import DICOM files into a data store
+    question: How do I bulk import DICOM files into an active HealthImaging data store?
+  phrasing_ops: 1
   slug: amazon-healthimaging-start-dicom-import-job-api
 arazzos:
 - description: List completed import jobs, read the most recent job's detail, then search the imported image sets.
@@ -104,7 +167,7 @@ arazzos:
 - description: Read an image set's latest version, apply DICOM metadata updates, then list its versions.
   name: Amazon HealthImaging Update Image Set Metadata
   slug: amazon-healthimaging-update-image-set-metadata-workflow
-artifact_total: 330
+artifact_total: 355
 collections:
 - collection_type: postman
   name: AWS Health Imaging Datastore API
@@ -140,6 +203,129 @@ collections:
   name: AWS Health Imaging Datastore Tags API
   slug: open-amazon-healthimaging-tags-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/rules/amazon-healthimaging-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthimaging-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/rules/amazon-healthimaging-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthimaging-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/rules/amazon-healthimaging-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-healthimaging-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/vocabulary/amazon-healthimaging-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-healthimaging-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/data-model/amazon-healthimaging-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-healthimaging-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-healthimaging/cli/amazon-healthimaging-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-healthimaging-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-healthimaging/changelog/amazon-healthimaging-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-healthimaging-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/conventions/amazon-healthimaging-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-healthimaging-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/conventions/amazon-healthimaging-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-healthimaging-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/lifecycle/amazon-healthimaging-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-healthimaging-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/errors/amazon-healthimaging-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-healthimaging-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-healthimaging/conformance/amazon-healthimaging-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-healthimaging-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthimaging/llms/amazon-healthimaging-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-healthimaging-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthimaging/mcp/amazon-healthimaging-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-healthimaging-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-healthimaging/well-known/amazon-healthimaging-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-healthimaging-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-healthimaging/well-known/amazon-healthimaging-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-healthimaging-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthimaging/hosts/amazon-healthimaging-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-healthimaging-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthimaging/vendors/amazon-healthimaging-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-healthimaging-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-healthimaging/packages/amazon-healthimaging-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-healthimaging-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/2024/05/aws-healthimaging-cross-account-data-imports/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -165,7 +351,7 @@ common:
   url: https://aws.amazon.com/healthimaging/
 - group: other
   href: https://artifacts.apis.io/amazon-healthimaging/capabilities/amazon-healthimaging-capability-edges.yml
-  title: ''
+  title: Amazon HealthImaging Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-healthimaging-capability-edges.yml
 - group: agent
@@ -199,47 +385,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-healthimaging/overview
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-audit-completed-imports-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Audit Completed Imports
   type: Arazzo
   url: arazzo/amazon-healthimaging-audit-completed-imports-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-copy-image-set-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Copy Image Set
   type: Arazzo
   url: arazzo/amazon-healthimaging-copy-image-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-find-image-set-by-patient-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Find Image Set by Patient
   type: Arazzo
   url: arazzo/amazon-healthimaging-find-image-set-by-patient-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-import-dicom-and-search-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Import DICOM and Search
   type: Arazzo
   url: arazzo/amazon-healthimaging-import-dicom-and-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-inspect-image-set-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Inspect Image Set
   type: Arazzo
   url: arazzo/amazon-healthimaging-inspect-image-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-onboard-datastore-and-import-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Onboard Data Store and Import
   type: Arazzo
   url: arazzo/amazon-healthimaging-onboard-datastore-and-import-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-provision-datastore-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Provision Data Store
   type: Arazzo
   url: arazzo/amazon-healthimaging-provision-datastore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-tag-image-set-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Tag Image Set
   type: Arazzo
   url: arazzo/amazon-healthimaging-tag-image-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthimaging/arazzo/amazon-healthimaging-update-image-set-metadata-workflow.yml
-  title: ''
+  title: Amazon HealthImaging Update Image Set Metadata
   type: Arazzo
   url: arazzo/amazon-healthimaging-update-image-set-metadata-workflow.yml
 - group: start
@@ -262,18 +448,10 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/industries/healthcare/
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: start
-  title: ''
-  type: Console
-  url: https://console.aws.amazon.com/healthimaging/
 - group: start
   title: ''
   type: Signup
@@ -304,6 +482,30 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-healthimaging-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: commercial
+  href: https://artifacts.apis.io/amazon-healthimaging/terms/amazon-healthimaging-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-healthimaging-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthimaging/privacy/amazon-healthimaging-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-healthimaging-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthimaging/compliance/amazon-healthimaging-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-healthimaging-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-healthimaging/eligibility/amazon-healthimaging-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-healthimaging-eligibility.yml
 created: '2026-03-16'
 description: AWS HealthImaging is a HIPAA-eligible service that helps healthcare providers and their software partners store, transform, and apply machine learning to medical images. It provides sub-second image retrieval and enables scaling from hundreds to millions of medical images.
 examples:
@@ -493,13 +695,78 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Healthimaging Finops
+  name: Amazon HealthImaging Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-healthimaging-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-healthimaging.png
+integrations:
+- description: Import medical imaging data from S3 buckets using DICOM import jobs.
+  name: Amazon S3
+- description: Control access to HealthImaging resources using IAM roles and policies.
+  name: AWS IAM
+- description: Monitor HealthImaging operations and performance metrics through CloudWatch.
+  name: Amazon CloudWatch
+- description: Integrate with HealthLake for combining medical imaging with FHIR health records.
+  name: AWS HealthLake
+- description: Apply SageMaker ML models to medical images for AI-powered analysis and diagnostics.
+  name: Amazon SageMaker
 json_schemas:
+- name: CopyImageSetRequest
+  property_count: 5
+  slug: amazon-healthimaging-copy-image-set-request
+- name: CreateDatastoreRequest
+  property_count: 6
+  slug: amazon-healthimaging-create-datastore-request
+- name: GetDICOMImportJobRequest
+  property_count: 2
+  slug: amazon-healthimaging-get-dicomimport-job-request
+- name: GetDICOMImportJobResponse
+  property_count: 1
+  slug: amazon-healthimaging-get-dicomimport-job-response
+- name: GetImageFrameResponse
+  property_count: 2
+  slug: amazon-healthimaging-get-image-frame-response
+- name: GetImageSetResponse
+  property_count: 14
+  slug: amazon-healthimaging-get-image-set-response
+- name: ListDICOMImportJobsRequest
+  property_count: 4
+  slug: amazon-healthimaging-list-dicomimport-jobs-request
+- name: ListDICOMImportJobsResponse
+  property_count: 2
+  slug: amazon-healthimaging-list-dicomimport-jobs-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-healthimaging-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-healthimaging-list-tags-for-resource-response
+- name: StartDICOMImportJobRequest
+  property_count: 8
+  slug: amazon-healthimaging-start-dicomimport-job-request
+- name: StartDICOMImportJobResponse
+  property_count: 4
+  slug: amazon-healthimaging-start-dicomimport-job-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-healthimaging-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-healthimaging-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-healthimaging-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-healthimaging-untag-resource-response
+- name: UpdateImageSetMetadataRequest
+  property_count: 6
+  slug: amazon-healthimaging-update-image-set-metadata-request
+- name: UpdateImageSetMetadataResponse
+  property_count: 8
+  slug: amazon-healthimaging-update-image-set-metadata-response
 - name: AccessDeniedException
   property_count: 0
   slug: healthimaging-access-denied-exception
@@ -1185,25 +1452,29 @@ jsonld:
   property_count: 0
   slug: amazon-healthimaging-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: AWS HealthImaging MCP Server
+  slug: aws-healthimaging-mcp-server
 modified: '2026-09-16'
 name: Amazon HealthImaging
 nav: Providers
 network: true
-overview: 'Amazon HealthImaging publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datastore API, Tags API, Get DICOM Import Job API, and 2 more. Tagged areas include Amazon Web Services, Healthcare, HIPAA, Machine Learning, and Medical Imaging.
+overview: 'Amazon HealthImaging is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Datastore API, Tags API, Get DICOM Import Job API, and 2 more. Tagged areas include Amazon Web Services, Healthcare, HIPAA, Machine Learning, and Medical Imaging.
 
 
-  The Amazon HealthImaging catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon HealthImaging catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon HealthImaging''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 29 more developer resources.'
+  Amazon HealthImaging''s developer surface includes sandbox, CLI, changelog, signup flow, getting-started guide, pricing, authentication, and 58 more developer resources.'
 plans:
-- name: Amazon Healthimaging Plans Pricing
+- name: Amazon HealthImaging Plans Pricing
   plan_count: 5
   slug: amazon-healthimaging-plans-pricing
 random_paper: 13
 rate_limits:
-- limit_count: 5
-  name: Amazon Healthimaging Rate Limits
+- limit_count: 44
+  name: Amazon HealthImaging Rate Limits
   slug: amazon-healthimaging-rate-limits
 rules:
 - authorship: generated
@@ -1218,6 +1489,18 @@ rules:
     warn: 3
   slug: amazon-healthimaging-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon HealthImaging API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-healthimaging-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1230,44 +1513,63 @@ rules:
     warn: 8
   slug: amazon-healthimaging-spectral-rules
 score:
-  band: strong
-  composite: 60.0
+  band: exemplar
+  composite: 78.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 12.1
+      score: 27.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.0
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 72.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    artifact_dirs: 48
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 55.0
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 79.3
+    developer_ergonomics: 77.9
+    discoverability: 88.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.0
+  previous_composite: 77.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1275,19 +1577,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-healthimaging/amazon-healthimaging-2026-07-25T200012.png
 security:
 - kind: authentication
-  name: Amazon Healthimaging Authentication
+  name: Amazon HealthImaging Authentication
   slug: amazon-healthimaging-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Healthimaging Domain Security
+  name: Amazon HealthImaging Domain Security
   slug: amazon-healthimaging-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Healthimaging Vulnerability Disclosure
+  name: Amazon HealthImaging Vulnerability Disclosure
   slug: amazon-healthimaging-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Healthimaging Trust Center
+  name: Amazon HealthImaging Trust Center
   slug: amazon-healthimaging-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-healthimaging

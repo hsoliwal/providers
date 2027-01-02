@@ -15,37 +15,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-06'
+  score: 58.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Smartling Agentic Access
   operation_count: 109
   slug: smartling-agentic-access
-  summary_line: 109 operations · 46 acting · 2 human-in-the-loop
+  summary_line: 109 operations · 46 acting
 api_count: 1
 apis:
 - description: Smartling's REST API for the translation management platform. Resource groups include Authentication, Accounts, Projects, Source Files, Strings, Translations, Jobs, Glossary, Issues, Quality Checks, M
@@ -255,6 +265,15 @@ common:
   title: ''
   type: Blog
   url: https://www.smartling.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/smartling/compliance/smartling-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smartling-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/smartling/wordpress-localization-plugin
 created: '2026-05-23'
 description: Smartling is an enterprise translation management platform combining a cloud-based TMS, LinguisticAI, and neural machine translation. The Smartling REST API at api.smartling.com exposes authentication, accounts, projects, source files, strings, translations, jobs, glossary, issues, quality checks, MT, and reports. Authentication uses an OAuth-style userIdentifier + secret pair that returns a short-lived bearer access token (~5-10 minute TTL) with a refresh token.
 finops:
@@ -275,13 +294,13 @@ modified: '2026-05-23'
 name: Smartling
 nav: Providers
 network: true
-overview: 'Smartling publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account & Projects API, Attachments API, Authentication API, and 16 more. Tagged areas include Localization, Translation, TMS, LinguisticAI, and Neural MT.
+overview: 'Smartling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account & Projects API, Attachments API, Authentication API, and 16 more. Tagged areas include Localization, Translation, TMS, LinguisticAI, and Neural MT.
 
 
   The Smartling catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Smartling''s developer surface includes documentation, GitHub presence, engineering blog, and 9 more developer resources.'
+  Smartling''s developer surface includes documentation, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Smartling Plans Pricing
   plan_count: 1
@@ -306,27 +325,44 @@ rules:
   slug: smartling-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 15.1
+      score: 12.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 37.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 45.9
-    developer_ergonomics: 47.6
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 34.1
+    contract_quality: 53.7
+    developer_ergonomics: 52.8
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 18
@@ -336,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

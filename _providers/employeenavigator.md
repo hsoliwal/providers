@@ -19,26 +19,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Employee Navigator OpenID Connect / OAuth 2.0 authorization server that fronts every Employee Navigator API service. Its discovery document is served anonymously and advertises authorization code,
@@ -117,6 +127,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/employeenavigator-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/employeenavigator/terms/employeenavigator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/employeenavigator-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/employeenavigator/compliance/employeenavigator-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/employeenavigator-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/employeenavigator/eligibility/employeenavigator-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/employeenavigator-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/employeenavigator/ai-preferences/employeenavigator-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/employeenavigator-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/employeenavigator/data-license/employeenavigator-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/employeenavigator-data-license.yml
 created: '2026-08-06'
 description: Employee Navigator is a Bethesda, Maryland benefits administration and HR software platform used by insurance brokers, agencies and employers to run open enrollment, new hire onboarding, ACA reporting, HR management, PTO tracking and integrated payroll. Its integration layer connects employer benefit data to more than 600 insurance carriers, payroll providers, TPAs and agency management systems through EDI ANSI 834 files, data-exchange feeds and a partner REST API program. Employee Navigator published a Company Integration API and a Company Benefit Details API for carriers and benefit providers, secured by an OpenID Connect / OAuth 2.0 authorization server that publicly advertises a per-service scope surface covering company integration, plan configuration and management, employee profile, payroll, quoting, agency management, evidence of insurability, COBRA, data audit, data sync, notifications and webhooks. The API reference itself is partner-gated; the platform runs on Microsoft
   Azure and is audited annually for SOC 2 Type II, HITRUST, NIST, GDPR, CCPA and 23 NYCRR 500.
@@ -129,32 +164,43 @@ network: true
 overview: 'Employee Navigator is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Benefits Administration, Human Resources, Insurance, and Employee Benefits.
 
 
-  Employee Navigator''s developer surface includes engineering blog, pricing, support, authentication, and 11 more developer resources.'
-random_paper: 11
+  Employee Navigator''s developer surface includes engineering blog, pricing, support, authentication, and 16 more developer resources.'
+random_paper: 35
 scopes:
-- name: Employeenavigator Scopes
+- name: Employee Navigator Scopes
   scope_count: 66
   slug: employeenavigator-scopes
   summary_line: 66 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 16.6
+      score: 27.0
+      weight: 0.15
+    base: 24.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.84
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 25.1
+  previous_composite: 26.7
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +218,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 37.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -183,15 +229,15 @@ score:
 screenshot: https://apis.io/screenshots/employeenavigator/employeenavigator-2026-08-07T164835.png
 security:
 - kind: authentication
-  name: Employeenavigator Authentication
+  name: Employee Navigator Authentication
   slug: employeenavigator-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Employeenavigator Domain Security
+  name: Employee Navigator Domain Security
   slug: employeenavigator-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Employeenavigator Trust Center
+  name: Employee Navigator Trust Center
   slug: employeenavigator-trust-center
   summary_line: SOC 2 Type II, HITRUST, HIPAA, GDPR, CCPA, 23 NYCRR 500 (NYDFS), NIST
 slug: employeenavigator

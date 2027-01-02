@@ -14,30 +14,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.apiko.app
@@ -45,8 +55,13 @@ apis:
   description: 'APIKO API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: APIKO API
   slug: apiko-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/apiko/capabilities/apiko-capability-edges.yml
+  title: APIKO Business Capability Map
+  type: CapabilityMap
+  url: capabilities/apiko-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/apiko/rules/apiko-rules.yml
   title: ''
@@ -152,6 +167,15 @@ common:
   title: ''
   type: Blog
   url: https://apiko.app/blog
+- group: other
+  href: https://artifacts.apis.io/apiko/privacy/apiko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiko-privacy-policy.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://apiko.app/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-02'
   detail: Provider publishes documentation but no public OpenAPI spec; contract generated from docs.
@@ -192,15 +216,15 @@ overview: 'APIKO is listed with 1 API on the [APIs.io](https://apis.io/) network
   The APIKO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIKO''s developer surface includes authentication, signup flow, changelog, documentation, getting-started guide, pricing, engineering blog, and 16 more developer resources.'
+  APIKO''s developer surface includes authentication, signup flow, changelog, documentation, getting-started guide, pricing, engineering blog, and 19 more developer resources.'
 plans:
-- name: Apiko Plans Pricing
+- name: APIKO Plans Pricing
   plan_count: 0
   slug: apiko-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Apiko Rate Limits
+  name: APIKO Rate Limits
   slug: apiko-rate-limits
 rules:
 - authorship: generated
@@ -215,28 +239,36 @@ rules:
     info: 1
     warn: 1
   slug: apiko-rules
-scopes:
-- name: Apiko Scopes
-  scope_count: 0
-  slug: apiko-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.9
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.08
+      facet: regulatory
+      mean: 17.9
+      score: 17.4
+      weight: 0.15
+    base: 37.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 23.6
-    developer_ergonomics: 30.2
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 26.1
+    developer_ergonomics: 41.2
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     contracts:
@@ -251,20 +283,22 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/apiko/apiko-2026-12-08T192430.png
 security:
 - kind: authentication
-  name: Apiko Authentication
+  name: APIKO Authentication
   slug: apiko-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apiko Domain Security
+  name: APIKO Domain Security
   slug: apiko-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

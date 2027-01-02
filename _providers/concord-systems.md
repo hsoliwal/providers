@@ -12,32 +12,32 @@ api_count: 0
 artifact_total: 0
 common:
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/concord
 - group: build
   href: https://artifacts.apis.io/concord-systems/packages/concord-systems-packages.yml
-  title: ''
+  title: Packages
   type: Packages
   url: packages/concord-systems-packages.yml
 - group: build
   href: https://artifacts.apis.io/concord-systems/packages/concord-systems-packages.yml
-  title: ''
+  title: SDKs
   type: SDKs
   url: packages/concord-systems-packages.yml
 - group: build
   href: https://artifacts.apis.io/concord-systems/cli/concord-systems-cli.yml
-  title: ''
+  title: CLI
   type: CLI
   url: cli/concord-systems-cli.yml
 - group: design
   href: https://artifacts.apis.io/concord-systems/lifecycle/concord-systems-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/concord-systems-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/concord-systems/llms/concord-systems-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/concord-systems-llms.txt
 created: '2026-07-17'

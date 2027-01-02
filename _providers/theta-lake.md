@@ -12,33 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://developer.thetalake.ai/api/v1
@@ -156,6 +166,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/theta-lake/terms/theta-lake-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theta-lake-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theta-lake/privacy/theta-lake-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theta-lake-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theta-lake/compliance/theta-lake-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/theta-lake-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/theta-lake/eligibility/theta-lake-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theta-lake-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/theta-lake/ai-preferences/theta-lake-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/theta-lake-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/theta-lake/data-license/theta-lake-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theta-lake-data-license.yml
 created: '2026-07-17'
 description: Theta Lake is a cloud- and AI-native Digital Communications Governance and Archiving (DCGA) platform for compliance and security across unified communications. It captures, archives, supervises, and monitors electronic (eComms), audio (aComms), video (vComms), and AI (aiComms) interactions across 100+ certified integrations including Zoom, Microsoft Teams, Webex, RingCentral, Slack, Microsoft Copilot, and Anthropic. The Theta Lake API (v1) exposes data ingestion, records, unified search, supervision spaces, legal hold and legal matters, retention libraries, workflows, identities, exports, and audit logs, secured with OAuth2 client-credentials and JWT bearer tokens carrying fine-grained permission scopes.
 image: https://thetalake.com/wp-content/uploads/2018/05/TL_logo_transparent.png
@@ -167,8 +207,8 @@ network: true
 overview: 'Theta Lake publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Communications Governance, Compliance, Archiving, Security, and Supervision.
 
 
-  Theta Lake''s developer surface includes documentation, API reference, signup flow, engineering blog, support, authentication, getting-started guide, and 17 more developer resources.'
-random_paper: 8
+  Theta Lake''s developer surface includes documentation, API reference, signup flow, engineering blog, support, authentication, getting-started guide, and 23 more developer resources.'
+random_paper: 32
 scopes:
 - name: Theta Lake Scopes
   scope_count: 70
@@ -176,9 +216,20 @@ scopes:
   summary_line: 70 scopes · clientCredentials
 score:
   band: thin
-  composite: 30.3
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.79
+      facet: regulatory
+      mean: 15.1
+      score: 33.7
+      weight: 0.15
+    base: 29.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +237,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 26.6
-    developer_ergonomics: 16.1
+    contract_quality: 29.7
+    developer_ergonomics: 15.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 30.3
+  previous_composite: 32.6
   provenance:
     conformance: first-party
     contracts:
@@ -207,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

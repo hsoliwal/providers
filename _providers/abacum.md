@@ -16,27 +16,37 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -44,6 +54,10 @@ common:
   title: ''
   type: Website
   url: https://www.abacum.ai/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.abacum.ai/product/integrations
 - group: company
   title: ''
   type: Blog
@@ -77,6 +91,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/abacum-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/abacum/privacy/abacum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abacum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abacum/compliance/abacum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/abacum-compliance.yml
 created: '2026-07-17'
 description: Abacum is an AI-native financial planning and analysis (FP&A) platform built for CFOs and finance teams to connect financial data, automate planning and reporting, and align cross-functional teams. It unifies budgeting and forecasting, headcount and revenue planning, scenario modeling, investor and board reporting, and P&L / balance-sheet / cash-flow roll-ups, with 700+ prebuilt integrations across ERP and accounting systems (NetSuite, Sage Intacct, QuickBooks, Xero, Dynamics 365), HRIS and payroll (Workday, Rippling, BambooHR, Gusto, Deel), CRM (Salesforce, HubSpot), billing (Stripe, Chargebee, Maxio), and data warehouses (Snowflake, BigQuery, Databricks). An Excel connector and embedded workflows keep planning models and actuals in sync. Abacum surfaced in the API Evangelist network as a portfolio company of Creandum and Scale Venture Partners.
 image: https://framerusercontent.com/images/Xlv87HIlTj3ncQi5jZqYzXOo0.png
@@ -92,25 +116,36 @@ network: true
 overview: 'Abacum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, FP&A, Financial Planning, and Finance.
 
 
-  Abacum''s developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
+  Abacum''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
 random_paper: 17
 score:
   band: emerging
-  composite: 14.4
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 15.1
+      score: 11.7
+      weight: 0.15
+    base: 15.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.8
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 51.7
+    developer_ergonomics: 7.0
+    discoverability: 58.3
     operational_transparency: 0.0
   previous_composite: 14.4
   provenance:
@@ -120,9 +155,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -12,37 +12,47 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Stocktwits Agentic Access
+  name: StockTwits Agentic Access
   operation_count: 31
   slug: stocktwits-agentic-access
   summary_line: 31 operations · 11 acting
@@ -70,6 +80,7 @@ apis:
   slug: stocktwits-graph-social-api
 - baseURL: https://api.stocktwits.com/api/2
   baseurl_source: declared
+  conformant_ops: 1
   description: Message endpoints for creating, viewing, liking, and managing individual messages (twits).
   name: StockTwits Messages API
   slug: stocktwits-messages-api
@@ -80,11 +91,13 @@ apis:
   slug: stocktwits-search-api
 - baseURL: https://api.stocktwits.com/api/2
   baseurl_source: declared
+  conformant_ops: 0
   description: Stream endpoints return collections of messages (twits). Streams can be filtered by symbol, user, trending, etc.
   name: StockTwits Streams API
   slug: stocktwits-streams-api
 - baseURL: https://api.stocktwits.com/api/2
   baseurl_source: declared
+  conformant_ops: 2
   description: Trending endpoints return currently popular symbols based on message volume.
   name: StockTwits Trending API
   slug: stocktwits-trending-api
@@ -256,6 +269,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://stocktwits.com/about/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/stocktwits/terms/stocktwits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stocktwits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stocktwits/privacy/stocktwits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stocktwits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stocktwits/eligibility/stocktwits-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stocktwits-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stocktwits/ai-preferences/stocktwits-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stocktwits-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stocktwits/data-license/stocktwits-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stocktwits-data-license.yml
 created: '2026-07-17'
 description: 'StockTwits is a social network for investors and traders, letting members share ideas (twits), follow tickers and people, build watchlists, and read real-time streams of market sentiment. The StockTwits API (v2) exposes this Social Finance graph over a REST/JSON interface at api.stocktwits.com/api/2: symbol/user/home/trending message streams, message create and like, symbol and user search, the social graph (followers/following), watchlist management, account verification, and deletion feeds. Authentication is OAuth 2.0 (authorization code) with app-level access tokens for public endpoints. StockTwits also publishes embeddable widgets, buttons, and message embeds for adding a Social Finance layer to any site. Sector: fintech; backed by Foundry Group.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stocktwits.png
@@ -264,14 +302,14 @@ modified: '2026-07-21'
 name: StockTwits
 nav: Providers
 network: true
-overview: 'StockTwits publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Deletions API, Friendships API, and 6 more. Tagged areas include Company, Fintech, Social, Stocks, and Trading.
+overview: 'StockTwits publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Deletions API, Friendships API, and 6 more. Tagged areas include Company, Fintech, Social, Stocks, and Trading.
 
 
   The StockTwits catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StockTwits'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
-random_paper: 15
+  StockTwits'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 27 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -286,29 +324,46 @@ rules:
     warn: 3
   slug: stocktwits-rules
 scopes:
-- name: Stocktwits Scopes
+- name: StockTwits Scopes
   scope_count: 6
   slug: stocktwits-scopes
   summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 20.6
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 47.4
-    developer_ergonomics: 41.1
+    contract_quality: 51.6
+    developer_ergonomics: 40.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 37.8
+    operational_transparency: 4.8
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,9 +379,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -334,11 +389,11 @@ score:
 screenshot: https://apis.io/screenshots/stocktwits/stocktwits-2026-08-17T082118.png
 security:
 - kind: authentication
-  name: Stocktwits Authentication
+  name: StockTwits Authentication
   slug: stocktwits-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Stocktwits Domain Security
+  name: StockTwits Domain Security
   slug: stocktwits-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

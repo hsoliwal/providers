@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Low-code iPaaS for connecting enterprise applications, automating workflows, and unifying data warehouses. Offers 200+ pre-built connectors and a drag-and-drop workflow editor.
@@ -97,6 +107,10 @@ common:
   title: ''
   type: Support
   url: mailto:info@locoia.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.locoia.com/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -105,6 +119,11 @@ common:
   title: ''
   type: Blog
   url: https://www.locoia.com/feed/
+- group: other
+  href: https://artifacts.apis.io/locoia/privacy/locoia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/locoia-privacy-policy.yml
 created: '2026-03-16'
 description: Locoia is a low-code integration platform as a service (iPaaS) that enables businesses to integrate their entire tech stack and automate processes and reporting via a drag-and-drop workflow editor with 200+ pre-built connectors. Hosted in Frankfurt, Germany, with GDPR/DSGVO compliance and 99.99% uptime.
 finops:
@@ -124,43 +143,55 @@ network: true
 overview: 'Locoia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, iPaaS, Low-Code, Workflow Automation, and Connectors.
 
 
-  Locoia''s developer surface includes documentation, support, engineering blog, and 11 more developer resources.'
+  Locoia''s developer surface includes documentation, support, engineering blog, and 13 more developer resources.'
 plans:
 - name: Locoia Plans Pricing
   plan_count: 3
   slug: locoia-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Locoia Rate Limits
   slug: locoia-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 15.1
+      score: 7.0
+      weight: 0.15
+    base: 18.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.91
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 64.3
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

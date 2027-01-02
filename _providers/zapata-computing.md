@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 5.0
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -86,6 +96,10 @@ common:
   title: ''
   type: Careers
   url: https://zapataquantum.com/careers
+- group: other
+  title: ''
+  type: Solutions
+  url: https://zapataquantum.com/solutions
 - group: other
   title: ''
   type: CaseStudies
@@ -138,6 +152,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/zapata-computing-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/zapata-computing/terms/zapata-computing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zapata-computing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zapata-computing/privacy/zapata-computing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zapata-computing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zapata-computing/eligibility/zapata-computing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zapata-computing-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zapata-computing/data-license/zapata-computing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zapata-computing-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Zapata Quantum sells the Orquestra platform as a delivered enterprise engagement — every call to action on zapataquantum.com routes to /contact, there is no /docs, /developers or /pricing route, and the only documentation host the company ever named, docs.orquestra.io, is now NXDOMAIN; the Apache-2.0 Orquestra Python libraries on PyPI are research/workflow packages, not clients for any API the company publishes.
@@ -165,34 +199,45 @@ network: true
 overview: 'Zapata Quantum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Quantum Computing, Quantum Software, Artificial Intelligence, and Scientific Computing.
 
 
-  Zapata Quantum''s developer surface includes support, CLI, changelog, and 19 more developer resources.'
+  Zapata Quantum''s developer surface includes support, CLI, changelog, and 24 more developer resources.'
 plans:
-- name: Zapata Computing Plans Pricing
+- name: Zapata Quantum Plans Pricing
   plan_count: 0
   slug: zapata-computing-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 0
-  name: Zapata Computing Rate Limits
+  name: Zapata Quantum Rate Limits
   slug: zapata-computing-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 18.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.38
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 20.9
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,7 +245,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.6
+  previous_composite: 17.0
   provenance:
     mcp: derived
   regulatory:
@@ -208,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -219,7 +264,7 @@ score:
 screenshot: https://apis.io/screenshots/zapata-computing/zapata-computing-2026-10-11T194945.png
 security:
 - kind: domain-security
-  name: Zapata Computing Domain Security
+  name: Zapata Quantum Domain Security
   slug: zapata-computing-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zapata-computing

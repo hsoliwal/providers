@@ -22,89 +22,274 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 23
-  human_in_the_loop: 0
+- acting_count: 46
+  human_in_the_loop: 1
   name: Absentify Agentic Access
-  operation_count: 40
+  operation_count: 79
   slug: absentify-agentic-access
-  summary_line: 40 operations · 23 acting
-api_count: 2
+  summary_line: 79 operations · 46 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Absences API from Absentify — 1 operation(s) for absences.
   name: Absentify Absences API
+  phrasing_intents:
+  - id: absences-getAbsencesPerDay
+    intent: Get absence and holiday per member per day
+    question: How do I see which employees were absent or on holiday each day in a date range?
+  phrasing_ops: 1
   slug: absentify-absences-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Departments API from Absentify — 2 operation(s) for departments.
   name: Absentify Departments API
+  phrasing_intents:
+  - id: department-getDepartments
+    intent: List all departments
+    question: Which departments exist in Absentify?
+  - id: department-createDepartment
+    intent: Create a department
+    question: How do I create a new department with a manager and default allowance?
+  - id: department-getDepartmentByid
+    intent: Get a department
+    question: What is the name and manager of a specific department?
+  - id: department-updateDepartment
+    intent: Update a department
+    question: Can I change the manager or maximum absence limit of an existing department?
+  - id: department-DeleteDepartmentById
+    intent: Delete a department
+    question: How do I delete a department?
+  phrasing_ops: 5
   slug: absentify-departments-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Leave types API from Absentify — 3 operation(s) for leave types.
   name: Absentify Leave types API
+  phrasing_intents:
+  - id: leaveTypes-getLeaveTypes
+    intent: List leave types
+    question: What leave types are configured in my workspace?
+  - id: leaveTypes-createLeaveType
+    intent: Create a leave type
+    question: How do I add a new leave type that deducts from allowance?
+  - id: leaveTypes-getLeaveTypeById
+    intent: Get a leave type
+    question: How do I look up one leave type by id?
+  - id: leaveTypes-updateLeaveType
+    intent: Update a leave type
+    question: Can I change the maximum absence allowed on an existing leave type?
+  - id: leaveTypes-DeleteLeaveTypeById
+    intent: Archive a leave type
+    question: How do I archive a leave type so it's no longer selectable?
+  - id: leaveTypes-restoreLeaveType
+    intent: Restore an archived leave type
+    question: Can I bring back a leave type I archived?
+  phrasing_ops: 6
   slug: absentify-leave-types-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Members API from Absentify — 10 operation(s) for members.
   name: Absentify Members API
+  phrasing_intents:
+  - id: member-getMembers
+    intent: List all members
+    question: Who are all the employees in absentify?
+  - id: member-inviteMember
+    intent: Invite a new member
+    question: How do I invite a new employee to absentify?
+  - id: member-getMemberById
+    intent: Get a member by id
+    question: How do I look up one employee's profile by id?
+  - id: member-updateMember
+    intent: Update a member's profile
+    question: Can I change an employee's department or employment dates?
+  - id: member-deleteMember
+    intent: Delete a member
+    question: How do I permanently remove an employee from absentify?
+  - id: member-getMemberByMicrosoftId
+    intent: Look up a staff member by Microsoft ID
+    question: How do I find a staff member from my Microsoft user ID?
+  - id: member-getMemberByEmail
+    intent: Look up a staff member by email
+    question: How do I find staff by email address?
+  - id: member-getMemberByCustomId
+    intent: Look up a staff member by custom ID
+    question: Can I find a staff member using a custom ID I set?
+  phrasing_ops: 15
   slug: absentify-members-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Public holidays API from Absentify — 2 operation(s) for public holidays.
   name: Absentify Public holidays API
+  phrasing_intents:
+  - id: publicHolidays-getPublicHolidays
+    intent: List public holidays
+    question: What public holidays are observed in a country?
+  - id: publicHolidays-getPublicHolidayById
+    intent: Get a public holiday by id
+    question: How do I look up one public holiday by its id?
+  phrasing_ops: 2
   slug: absentify-public-holidays-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Requests API from Absentify — 9 operation(s) for requests.
   name: Absentify Requests API
+  phrasing_intents:
+  - id: request-getRequests
+    intent: List leave requests over a date range
+    question: How do I list all leave requests taken by a team member over a period?
+  - id: request-createRequest
+    intent: Create a leave request
+    question: How do I book a day off for a team member?
+  - id: request-getRequestsPerDay
+    intent: List leave requests per day
+    question: How many leave requests were taken each day over a period?
+  - id: request-getRequestById
+    intent: Get one leave request
+    question: What are the details of a single leave request?
+  - id: request-createRecurringRequests
+    intent: Create recurring leave requests
+    question: How do I book the same leave every week for a team member?
+  - id: request-previewRequest
+    intent: Preview a leave request
+    question: Will a leave request I'm about to submit fit my allowance?
+  - id: request-previewRecurringRequests
+    intent: Preview recurring leave requests
+    question: How many days of leave would a recurring request cover?
+  - id: request-approveRequest
+    intent: Approve a leave request
+    question: How do I approve a pending leave request?
+  phrasing_ops: 17
   slug: absentify-requests-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Workspace API from Absentify — 1 operation(s) for workspace.
   name: Absentify Workspace API
+  phrasing_intents:
+  - id: workspace-getCurrentWorkspace
+    intent: Get the current workspace settings
+    question: What name and privacy settings does my workspace have?
+  - id: workspace-updateSettings
+    intent: Update the workspace settings
+    question: How do I change the workspace name or privacy settings?
+  phrasing_ops: 2
   slug: absentify-workspace-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Allowance Management API from Absentify — 20 operation(s) for allowance management.
   name: Absentify Allowance Management API
+  phrasing_intents:
+  - id: allowanceRule-listRules
+    intent: List the rules of an allowance type
+    question: What allowance rules are defined for a given allowance type?
+  - id: allowanceRule-createRule
+    intent: Add a rule for accruing leave allowance
+    question: How do I give employees a set amount of paid leave each year?
+  - id: allowanceRule-updateRule
+    intent: Update an allowance rule
+    question: Can I change the accrual month or amount of an existing allowance rule?
+  - id: allowanceRule-deleteRule
+    intent: Delete an allowance rule
+    question: How do I delete an allowance rule that members are still assigned to?
+  - id: allowanceRule-listAssignments
+    intent: List a member's allowance rule assignments
+    question: Which allowance rules is a member currently assigned to?
+  - id: allowanceRule-createAssignment
+    intent: Assign a member to an allowance rule
+    question: How do I put a new employee on an allowance rule from their start date?
+  - id: allowanceRule-updateAssignment
+    intent: Change a member's allowance rule assignment
+    question: Can I move a member to a different rule without leaving a gap?
+  - id: allowanceRule-deleteAssignment
+    intent: Remove a member from an allowance rule
+    question: How do I end a member's allowance rule assignment?
+  phrasing_ops: 28
   slug: absentify-allowance-management-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Exports API from Absentify — 2 operation(s) for exports.
   name: Absentify Exports API
+  phrasing_intents:
+  - id: exports-create
+    intent: Start an absence export
+    question: How do I export absence data for a date range?
+  - id: exports-getFile
+    intent: Download an export file
+    question: Where do I download the file from an absence export?
+  phrasing_ops: 2
   slug: absentify-exports-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Out of office API from Absentify — 2 operation(s) for out of office.
   name: Absentify Out of office API
+  phrasing_intents:
+  - id: memberMailboxSettings-getMemberOutOfOfficeSettings
+    intent: Get a member's out of office settings
+    question: Which leave types have an out of office message configured for a member?
+  - id: memberMailboxSettings-setMemberOutOfOfficeSetting
+    intent: Set a member's out of office message
+    question: How do I set an out of office message for a member on leave?
+  - id: memberMailboxSettings-deleteMemberOutOfOfficeSetting
+    intent: Delete a member's out of office message
+    question: How do I stop the out of office message for a member on a leave type?
+  phrasing_ops: 3
   slug: absentify-out-of-office-api
 - baseURL: https://api.absentify.com/api/v1
   baseurl_source: declared
   description: The Overtime API from Absentify — 5 operation(s) for overtime.
   name: Absentify Overtime API
+  phrasing_intents:
+  - id: overtime-listOvertimeEntries
+    intent: List overtime entries
+    question: Which overtime entries have I logged or approved?
+  - id: overtime-createOvertimeEntry
+    intent: Log overtime hours
+    question: How do I log overtime for a member on an allowance type?
+  - id: overtime-getOvertimeEntry
+    intent: Get an overtime entry
+    question: What are the details of one overtime entry?
+  - id: overtime-approveOvertimeEntry
+    intent: Approve an overtime entry
+    question: How do I approve an overtime entry I am an approver on?
+  - id: overtime-declineOvertimeEntry
+    intent: Decline an overtime entry
+    question: How do I decline an overtime entry?
+  - id: overtime-cancelOvertimeEntry
+    intent: Cancel a pending overtime entry
+    question: How do I withdraw a pending overtime entry?
+  phrasing_ops: 6
   slug: absentify-overtime-api
 artifact_total: 79
 collections:
@@ -171,7 +356,7 @@ common:
   url: finops/absentify-finops.yml
 - group: other
   href: https://artifacts.apis.io/absentify/capabilities/absentify-capability-edges.yml
-  title: ''
+  title: Absentify Business Capability Map
   type: CapabilityMap
   url: capabilities/absentify-capability-edges.yml
 - group: company
@@ -257,6 +442,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/absentify-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/absentify/terms/absentify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/absentify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/privacy/absentify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/absentify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/compliance/absentify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/absentify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/absentify/eligibility/absentify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/absentify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/absentify/ai-preferences/absentify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/absentify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/absentify/data-license/absentify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/absentify-data-license.yml
 created: '2025-02-17'
 description: Absentify is an absence management platform integrated with Microsoft 365 and Microsoft Teams that helps businesses track and manage employee absences, leave requests, approvals, and team schedules. Built by BrainCore Solutions GmbH, it provides a REST API for integrating absence management into custom workflows, HR systems, and business automation tools.
 examples:
@@ -374,13 +589,13 @@ modified: '2026-05-19'
 name: Absentify
 nav: Providers
 network: true
-overview: 'Absentify publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Departments API, Leave types API, and 8 more. Tagged areas include Absence Management, Human Resources, Leave Management, and Microsoft Teams.
+overview: 'Absentify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Absences API, Departments API, Leave types API, and 8 more. Tagged areas include Absence Management, Human Resources, Leave Management, and Microsoft Teams.
 
 
   The Absentify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Absentify''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 17 more developer resources.'
+  Absentify''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 23 more developer resources.'
 plans:
 - name: Absentify Plans Pricing
   plan_count: 4
@@ -416,38 +631,61 @@ rules:
   slug: absentify-spectral-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 18.8
+      score: 35.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 34
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 76.6
     contract_governance: 27.3
-    contract_quality: 69.5
-    developer_ergonomics: 34.5
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 57.0
+    contract_quality: 86.1
+    developer_ergonomics: 33.7
+    discoverability: 64.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 19
+      marker_coverage: 100.0
+      total: 11
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

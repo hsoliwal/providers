@@ -18,26 +18,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +116,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/dedalus-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dedalus/terms/dedalus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dedalus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dedalus/privacy/dedalus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dedalus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dedalus/eligibility/dedalus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dedalus-eligibility.yml
 coverage:
   checked: '2026-09-02'
   detail: Dedalus markets an "API economy" and an HL7 FHIR API management component inside DC4H, but every product page ends at a "request a demo" contact form instead of a reference — there is no developer host at all (developer/developers/api/docs.dedalus.com are NXDOMAIN) and every /.well-known/, /llms.txt and /openapi.json path on www.dedalus.com 301s to the corporate homepage.
@@ -132,7 +157,7 @@ network: true
 overview: 'Dedalus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and Interoperability.
 
 
-  Dedalus'' developer surface includes engineering blog, product news, support, and 12 more developer resources.'
+  Dedalus'' developer surface includes engineering blog, product news, support, and 15 more developer resources.'
 plans:
 - name: Dedalus Plans Pricing
   plan_count: 0
@@ -144,22 +169,33 @@ rate_limits:
   slug: dedalus-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 12.1
+      score: 16.1
+      weight: 0.15
+    base: 16.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.61
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 49.1
-    operational_transparency: 2.6
+    developer_ergonomics: 7.0
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,17 +204,21 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 12.6
+  previous_composite: 16.3
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

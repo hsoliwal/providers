@@ -11,40 +11,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
-  human_in_the_loop: 18
-  name: Latoken Agentic Access
+  human_in_the_loop: 4
+  name: LATOKEN Agentic Access
   operation_count: 80
   slug: latoken-agentic-access
-  summary_line: 80 operations · 34 acting · 18 human-in-the-loop
+  summary_line: 80 operations · 34 acting · 4 human-in-the-loop
 api_count: 5
 apis:
 - description: STOMP-over-WebSocket API at wss://api.latoken.com/stomp with public market-data and private account topics. Documented in prose only; the provider's Swagger file for it carries no paths, and no AsyncA
@@ -77,6 +87,7 @@ apis:
   slug: latoken-chatcontroller-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The Currency API from LATOKEN — 4 operation(s) for currency.
   name: LATOKEN Currency API
   slug: latoken-currency-api
@@ -97,6 +108,7 @@ apis:
   slug: latoken-ordercontroller-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The Pair API from LATOKEN — 2 operation(s) for pair.
   name: LATOKEN Pair API
   slug: latoken-pair-api
@@ -117,21 +129,25 @@ apis:
   slug: latoken-stoporder-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ticker API from LATOKEN — 2 operation(s) for ticker.
   name: LATOKEN Ticker API
   slug: latoken-ticker-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Time API from LATOKEN — 1 operation(s) for time.
   name: LATOKEN Time API
   slug: latoken-time-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Trade API from LATOKEN — 6 operation(s) for trade.
   name: LATOKEN Trade API
   slug: latoken-trade-api
 - baseURL: https://api.latoken.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Transaction API from LATOKEN — 10 operation(s) for transaction.
   name: LATOKEN Transaction API
   slug: latoken-transaction-api
@@ -152,6 +168,11 @@ apis:
   slug: latoken-orderbook-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/latoken/capabilities/latoken-capability-edges.yml
+  title: LATOKEN Business Capability Map
+  type: CapabilityMap
+  url: capabilities/latoken-capability-edges.yml
 - group: auth
   title: ''
   type: Security
@@ -258,6 +279,11 @@ common:
   title: ''
   type: Pricing
   url: https://latoken.com/fees
+- group: other
+  href: https://artifacts.apis.io/latoken/privacy/latoken-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/latoken-privacy-policy.yml
 created: '2026-10-13'
 description: LATOKEN is a centralized cryptocurrency exchange (latoken.com) offering spot trading, a P2P marketplace and token listings. It publishes a public REST API v2 (market data, accounts, orders, stop and bulk orders, transfers, transactions and withdrawals signed with HMAC headers), a P2P API v1 and a STOMP WebSocket API, each documented with Redoc from a Swagger 2.0 contract at api.latoken.com/doc/, plus first-party Python, C# and Java clients.
 image: https://latoken.com/images/latoken_sign_link@1191x669.png
@@ -266,14 +292,14 @@ modified: '2026-10-13'
 name: LATOKEN
 nav: Providers
 network: true
-overview: 'LATOKEN publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Appeal Controller API, Bulk Order API, and 18 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
+overview: 'LATOKEN publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Appeal Controller API, Bulk Order API, and 18 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
 
 
   The LATOKEN catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LATOKEN''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, and 17 more developer resources.'
-random_paper: 6
+  LATOKEN''s developer surface includes authentication, documentation, API reference, engineering blog, support, pricing, and 19 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -289,23 +315,40 @@ rules:
   slug: latoken-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 20.6
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.3
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 19.7
-    contract_quality: 42.7
-    developer_ergonomics: 31.0
+    contract_quality: 49.1
+    developer_ergonomics: 23.3
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 35.0
+    operational_transparency: 14.3
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,25 +363,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/latoken/latoken-2026-11-03T134710.png
 security:
 - kind: authentication
-  name: Latoken Authentication
+  name: LATOKEN Authentication
   slug: latoken-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Latoken Domain Security
+  name: LATOKEN Domain Security
   slug: latoken-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Latoken Vulnerability Disclosure
+  name: LATOKEN Vulnerability Disclosure
   slug: latoken-vulnerability-disclosure
   summary_line: disclosure policy published
 slug: latoken

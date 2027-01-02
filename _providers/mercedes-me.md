@@ -21,34 +21,44 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Mercedes Me Agentic Access
+  name: Mercedes-Benz Mercedes me Agentic Access
   operation_count: 39
   slug: mercedes-me-agentic-access
   summary_line: 39 operations · 1 acting
@@ -181,7 +191,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mercedes-me/capabilities/mercedes-me-capability-edges.yml
-  title: ''
+  title: Mercedes-Benz Mercedes me Business Capability Map
   type: CapabilityMap
   url: capabilities/mercedes-me-capability-edges.yml
 - group: agent
@@ -200,176 +210,176 @@ common:
   type: DomainSecurity
   url: security/mercedes-me-domain-security.yml
 - group: start
-  title: ''
+  title: Mercedes-Benz /developers
   type: Portal
   url: https://developer.mercedes-benz.com/
 - group: docs
-  title: ''
+  title: API Products Catalog
   type: Documentation
   url: https://developer.mercedes-benz.com/products
 - group: build
-  title: ''
+  title: Mercedes-Benz SDKs
   type: SDKs
   url: https://developer.mercedes-benz.com/sdks
 - group: build
-  title: ''
+  title: MBSDK Mobile - Android
   type: SDKs
   url: https://github.com/mercedes-benz/MBSDK-Mobile-Android
 - group: build
-  title: ''
+  title: MBSDK Mobile - iOS
   type: SDKs
   url: https://github.com/mercedes-benz/MBSDK-Mobile-iOS
 - group: build
-  title: ''
+  title: MBSDK Community Support (Archived)
   type: SDKs
   url: https://github.com/mercedes-benz/MBSDK-community-support
 - group: build
-  title: ''
+  title: Kafka Integration Samples (Fleet API)
   type: SDKs
   url: https://github.com/mercedes-benz/kafka-integration-samples
 - group: build
-  title: ''
+  title: Mercedes-Benz Group GitHub
   type: GitHub
   url: https://github.com/mercedes-benz
 - group: build
-  title: ''
+  title: Mercedes-Benz FOSS Landing
   type: GitHub
   url: https://github.com/mercedes-benz/foss
 - group: build
-  title: ''
+  title: Mercedes-Benz FOSS Manifesto
   type: GitHub
   url: https://github.com/mercedes-benz/mercedes-benz-foss-manifesto
 - group: build
-  title: ''
+  title: Mercedes-Benz Postman Workspace
   type: Postman
   url: https://www.postman.com/mbdevelopers/mercedes-benz/overview
 - group: other
-  title: ''
+  title: Mercedes-Benz Connectivity Services
   type: Connectivity
   url: https://connectivity.mercedes-benz.com/
 - group: company
-  title: ''
+  title: Mercedes-Benz AG on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/mercedes-benz-ag/
 - group: company
-  title: ''
+  title: '@MercedesBenz on Twitter'
   type: Twitter
   url: https://twitter.com/MercedesBenz
 - group: other
-  title: ''
+  title: Mercedes me App (US)
   type: ConsumerApp
   url: https://www.mbusa.com/en/mercedes-benz-app
 - group: other
-  title: ''
+  title: Mercedes pay (in-car payments)
   type: Payments
   url: https://group.mercedes-benz.com/innovations/digitalisation/connectivity/mercedes-pay.html
 - group: other
-  title: ''
+  title: Mercedes-Benz Mobility Payment Services
   type: Payments
   url: https://www.mercedes-benz-mobility.com/en/what-we-do/payment-services/
 - group: design
   href: https://artifacts.apis.io/mercedes-me/vocabulary/mercedes-me-vocabulary.yml
-  title: ''
+  title: Mercedes me Vocabulary
   type: Vocabulary
   url: vocabulary/mercedes-me-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/rules/mercedes-me-rules.yml
-  title: ''
+  title: Mercedes me Spectral Ruleset
   type: SpectralRules
   url: rules/mercedes-me-rules.yml
 - group: commercial
   href: https://artifacts.apis.io/mercedes-me/plans/mercedes-me-plans-pricing.yml
-  title: ''
+  title: Mercedes me Plans & Pricing
   type: Plans
   url: plans/mercedes-me-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/mercedes-me/rate-limits/mercedes-me-rate-limits.yml
-  title: ''
+  title: Mercedes me Rate Limits
   type: RateLimits
   url: rate-limits/mercedes-me-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/mercedes-me/finops/mercedes-me-finops.yml
-  title: ''
+  title: Mercedes me FinOps Alignment
   type: FinOps
   url: finops/mercedes-me-finops.yml
 - group: agent
   href: https://artifacts.apis.io/mercedes-me/well-known/mercedes-me-well-known.yml
-  title: ''
+  title: Well-Known Document Probe
   type: WellKnown
   url: well-known/mercedes-me-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/mercedes-me/authentication/mercedes-me-authentication.yml
-  title: ''
+  title: Authentication Profile
   type: Authentication
   url: authentication/mercedes-me-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/mercedes-me/scopes/mercedes-me-scopes.yml
-  title: ''
+  title: OAuth Scopes (probed from the Mercedes-Benz identity provider)
   type: OAuthScopes
   url: scopes/mercedes-me-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/mercedes-me/security/mercedes-me-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure Programme
   type: Security
   url: security/mercedes-me-vulnerability-disclosure.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/conventions/mercedes-me-conventions.yml
-  title: ''
+  title: Runtime Conventions and Reversibility
   type: Conventions
   url: conventions/mercedes-me-conventions.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/errors/mercedes-me-problem-types.yml
-  title: ''
+  title: Error Catalogue
   type: ErrorCatalog
   url: errors/mercedes-me-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/lifecycle/mercedes-me-lifecycle.yml
-  title: ''
+  title: Versioning and Lifecycle
   type: Lifecycle
   url: lifecycle/mercedes-me-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/conformance/mercedes-me-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/mercedes-me-conformance.yml
 - group: design
   href: https://artifacts.apis.io/mercedes-me/data-model/mercedes-me-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/mercedes-me-data-model.yml
 - group: start
   href: https://artifacts.apis.io/mercedes-me/sandbox/mercedes-me-sandbox.yml
-  title: ''
+  title: Sandbox (tryout base paths)
   type: Sandbox
   url: sandbox/mercedes-me-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/mercedes-me/packages/mercedes-me-packages.yml
-  title: ''
+  title: Client Library Inventory
   type: Packages
   url: packages/mercedes-me-packages.yml
 - group: build
   href: https://artifacts.apis.io/mercedes-me/packages/mercedes-me-packages.yml
-  title: ''
+  title: First-party SDK inventory (all twelve MBSDK repositories archived since 2021)
   type: SDKs
   url: packages/mercedes-me-packages.yml
 - group: agent
   href: https://artifacts.apis.io/mercedes-me/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/mercedes-me/llms/mercedes-me-llms.txt
-  title: ''
+  title: llms.txt (generated by API Evangelist)
   type: LLMsTxt
   url: llms/mercedes-me-llms.txt
 - group: agent
   href: https://artifacts.apis.io/mercedes-me/mcp/mercedes-me-mcp.yml
-  title: ''
+  title: MCP Tool Candidate (Mercedes-Benz ships no MCP server)
   type: MCPCandidate
   url: mcp/mercedes-me-mcp.yml
 - group: other
   href: https://artifacts.apis.io/mercedes-me/asyncapi/mercedes-me-fleet-event-catalog.yml
-  title: ''
+  title: Fleet API Kafka Event Surface (no AsyncAPI published)
   type: EventCatalog
   url: asyncapi/mercedes-me-fleet-event-catalog.yml
 created: '2025-05-25'
@@ -377,18 +387,18 @@ description: 'Mercedes-Benz operates one of the few genuinely public OEM API pla
   sandbox base path on the same host.'
 examples:
 - key_count: 2
-  name: Mercedes Me Create Dtc Readout Example
+  name: Mercedes-Benz Mercedes me Create Dtc Readout Example
   slug: mercedes-me-create-dtc-readout-example
 - key_count: 2
-  name: Mercedes Me List Dealers Example
+  name: Mercedes-Benz Mercedes me List Dealers Example
   slug: mercedes-me-list-dealers-example
 - key_count: 2
-  name: Mercedes Me List Markets Example
+  name: Mercedes-Benz Mercedes me List Markets Example
   slug: mercedes-me-list-markets-example
 finops:
 - has_sources: true
   method: derived
-  name: Mercedes Me Finops
+  name: Mercedes-Benz Mercedes me Finops
   primary_unit: ''
   service_category: ''
   slug: mercedes-me-finops
@@ -402,7 +412,7 @@ json_schemas:
   property_count: 10
   slug: mercedes-me-vehicle-configuration
 json_structures:
-- name: Mercedes Me Vehicle Configuration Structure
+- name: Mercedes-Benz Mercedes me Vehicle Configuration Structure
   property_count: 0
   slug: mercedes-me-vehicle-configuration-structure
 jsonld:
@@ -415,7 +425,7 @@ modified: '2026-08-26'
 name: Mercedes-Benz Mercedes me
 nav: Providers
 network: true
-overview: 'Mercedes-Benz Mercedes me publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Configurations API, Dealer search API, and 14 more. Tagged areas include Automotive, Connected Vehicles, Daimler, Fleet Management, and Mercedes me.
+overview: 'Mercedes-Benz Mercedes me publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Components API, Configurations API, Dealer search API, and 14 more. Tagged areas include Automotive, Connected Vehicles, Daimler, Fleet Management, and Mercedes me.
 
 
   The Mercedes-Benz Mercedes me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -423,13 +433,13 @@ overview: 'Mercedes-Benz Mercedes me publishes 17 API contracts indexed on the [
 
   Mercedes-Benz Mercedes me''s developer surface includes developer portal, documentation, GitHub presence, authentication, sandbox, and 37 more developer resources.'
 plans:
-- name: Mercedes Me Plans Pricing
+- name: Mercedes-Benz Mercedes me Plans Pricing
   plan_count: 4
   slug: mercedes-me-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Mercedes Me Rate Limits
+  name: Mercedes-Benz Mercedes me Rate Limits
   slug: mercedes-me-rate-limits
 rules:
 - authorship: generated
@@ -456,29 +466,46 @@ rules:
     warn: 6
   slug: mercedes-me-rules
 scopes:
-- name: Mercedes Me Scopes
+- name: Mercedes-Benz Mercedes me Scopes
   scope_count: 38
   slug: mercedes-me-scopes
   summary_line: 38 scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.65
+      facet: regulatory
+      mean: 15.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.76
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 45.5
-    contract_quality: 66.4
-    developer_ergonomics: 58.9
+    contract_quality: 66.5
+    developer_ergonomics: 57.6
     discoverability: 62.5
-    operational_transparency: 15.8
-  previous_composite: 50.4
+    operational_transparency: 14.3
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -494,9 +521,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -504,15 +531,15 @@ score:
 screenshot: https://apis.io/screenshots/mercedes-me/mercedes-me-2026-06-20T185206.png
 security:
 - kind: authentication
-  name: Mercedes Me Authentication
+  name: Mercedes-Benz Mercedes me Authentication
   slug: mercedes-me-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Mercedes Me Domain Security
+  name: Mercedes-Benz Mercedes me Domain Security
   slug: mercedes-me-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mercedes Me Vulnerability Disclosure
+  name: Mercedes-Benz Mercedes me Vulnerability Disclosure
   slug: mercedes-me-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4
