@@ -111,11 +111,89 @@ class Review(unittest.TestCase):
         try:
             path.write_bytes(json.dumps(data).encode())
             report = checker["check"](candidate, {DELETED})
+            # Unique and consecutive is insufficient. This row outranks the
+            # leader and carries a different band from its container.
+            band["providers"][-1].update(slug="synthetic-test-only-1000", score=99, band="exemplar")
+            path.write_bytes(json.dumps(data).encode())
+            drift = checker["check"](candidate, {DELETED})
         finally:
             path.write_bytes(original)
         self.assertEqual(report["scope"], "HOLD")
         self.assertEqual(report["indexes"][name]["errors"], ["duplicate_slug"])
         self.assertEqual(report["indexes"][name]["visible"], 1000)
+        self.assertEqual(drift["scope"], "HOLD")
+        self.assertEqual(drift["indexes"][name]["errors"], ["rating_band", "rating_order"])
+
+    def test_generated_ranking(self):
+        """WHO: Catalogue test runner.
+        WHAT: Check sort keys, grouping and malformed rating fields in a small complete rebuild.
+        HOW: Use one positive fixture then vary exactly one displayed field per case.
+        WHY: The count and ordinal checks cannot identify these errors alone.
+        IN: Four generated views, two cards and two summaries built in temporary storage.
+        OUT: Assertions on accepted ties, unrated rows and refused drift.
+        EFFECTS: Temporary files only.
+        COST: A fixed number of small rebuild checks.
+        EXAMPLES: A higher score hidden at a band boundary keeps the view on hold.
+        """
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "_data"
+            data.mkdir()
+            first = dict(slug="p1", rank=1, name="alpha", score=43, band="developing")
+            second = dict(slug="p2", rank=2, name="Bravo", score=43, band="developing")
+            last = dict(slug="p3", rank=3, name="Cedar")
+            for row in (first, second):
+                row.update(type="API Provider", url=f'https://providers.apis.io/providers/{row["slug"]}/')
+            last.update(type="Repository", url="https://github.com/api-evangelist/p3")
+            head = dict(count=2, band="developing", providers=[first, second])
+            tail = dict(count=1, band="unrated", providers=[last], shown=1)
+            (data / "providers.json").write_text(json.dumps({"a": [first], "b": [second], "c": [last]}))
+            (data / "providers-developing.json").write_text(json.dumps(dict(total=2, bands=[head])))
+            section = dict(total=3, shown=3, limit=1000, bands=[dict(head, shown=2), tail])
+            for group, key, view in (("countries", "china", "providers-country-china"),
+                                     ("industries", "industrial", "providers-industry-industrial")):
+                (data / (view + ".json")).write_text(json.dumps(section))
+                card = dict(slug=key, count=3, by_tag=2, by_hq=1)
+                (data / ("sections-" + group + ".json")).write_text(json.dumps([card]))
+                target = root / group / key / "index.html"
+                target.parent.mkdir(parents=True)
+                target.write_text(f'summary: "3 providers in the test"\ndata_key: "{view}"\n')
+            check = checker["check"]
+            self.assertEqual(check(root, {DELETED})["scope"], "CONSISTENT")
+            for index in ("providers", "providers-developing"):
+                doc = data / (index + ".json")
+                pristine = doc.read_bytes()
+                for field, value in (("url", f"https://providers.apis.io/providers/{DELETED}/"),
+                                     ("type", "Repository"), ("type", "unknown"), ("url", None)):
+                    with self.subTest(index=index, field=field, value=value):
+                        listing = json.loads(pristine)
+                        row = listing["a"][0] if index == "providers" else listing["bands"][0]["providers"][0]
+                        row[field] = value
+                        doc.write_text(json.dumps(listing))
+                        report = check(root, {DELETED})
+                        self.assertEqual(report["scope"], "HOLD")
+                        self.assertEqual(report["indexes"][index]["errors"], ["destination"])
+                doc.write_bytes(pristine)
+            name = "providers-industry-industrial"
+            path = data / (name + ".json")
+            for row, field, value, error in ((second, "name", "Aardvark", "rating_order"),
+                                             (second, "score", 44, "rating_order"),
+                                             (last, "score", 99, "rating_order"),
+                                             (second, "band", "strong", "rating_band")):
+                with self.subTest(field=field, value=value):
+                    previous = row.copy()
+                    row[field] = value
+                    path.write_text(json.dumps(section))
+                    row.clear()
+                    row.update(previous)
+                    report = check(root, {DELETED})
+                    self.assertEqual(report["scope"], "HOLD")
+                    self.assertEqual(report["indexes"][name]["errors"], [error])
+            for invalid in (True, "0", None, float("nan"), float("inf")):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    second["score"] = invalid
+                    path.write_text(json.dumps(section))
+                    check(root, {DELETED})
 
     def test_guard(self):
         """WHO: Offline reviewer.

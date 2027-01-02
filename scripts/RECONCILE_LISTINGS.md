@@ -48,3 +48,13 @@ Run check_listings.py against the fresh output and the complete reviewed set of 
 An apparent 1,000th row may be a copy of rank 999. The old checker accepted that substitution when the displayed counts and ranks also changed. The regression reproduces it in temporary storage and requires HOLD with duplicate_slug. The test restores the file before checking the remaining cases.
 
 The checker now keeps a set of exact slugs for each view. It rejects repeated identifiers across alphabetical groups or rating bands in the same view and refuses leading or trailing whitespace. An entry may legitimately occur in several different views. Memory use grows with the number of distinct slugs in the largest view. A distinct slug by itself cannot establish eligibility or correct order. The complete source catalogue remains necessary.
+
+## Check rank order, rating groups and link destinations
+
+A distinct provider can still occupy the wrong rank. A regression test fills Industrial rank 1,000 in a temporary copy with a score of 99 and the wrong rating band. Earlier checks accepted that row despite the first visible provider scoring 81.6.
+
+The checker now follows the sorting rule from both band_grouped generators. Higher scores come first, missing scores use the generator's sentinel of −1 and ties use the lowercased display name. The previous sort key carries across group boundaries. The checker compares each row's declared band with its containing group. It reports rating_order and rating_band separately. The external scoring rubric remains necessary to establish whether a score was assigned to the correct band.
+
+An unchanged slug can also have the wrong link. For A–Z and Developing, a destination error means the entry's URL or type disagrees with the two address formats in build-listing.py. The repository fallback is valid only in A–Z. The country and industry rows use a different shape. The checker does not fetch any URLs.
+
+These checks reject detectable inconsistencies in the generated output. Confirm the missing entry and its source eligibility through a complete rebuild before publication.

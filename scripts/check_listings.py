@@ -5,6 +5,7 @@ A clean observation covers this scope only. No publishing is performed.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 
 
@@ -73,6 +74,64 @@ def inspect_index(name, data, removed):
     return dict(total=total, visible=visible, excluded_rows=hits, errors=sorted(errors))
 
 
+def rating_errors(data):
+    """WHO: Rebuild reviewer.
+    WHAT: Check rank order and band placement on a decoded generated listing.
+    HOW: Compare the generators' adjacent score and name keys across band boundaries.
+    WHY: A unique slug and a consecutive rank can still describe a misplaced provider.
+    IN: A structurally checked rated view containing generator fields.
+    OUT: Distinct reason codes or a malformed-input error.
+    EFFECTS: No writes.
+    COST: One linear pass with one previous sort key.
+    EXAMPLES: An entry scoring 99 after a 7.8 at rank 999 must fail.
+    """
+    errors = set()
+    previous = None
+    for band in data["bands"]:
+        group = band["band"]
+        if type(group) is not str or not group:
+            raise ValueError("invalid rating band")
+        for row in band["providers"]:
+            if row.get("band", "unrated") != group:
+                errors.add("rating_band")
+            # Both band_grouped generators rank before grouping. Keep the
+            # preceding sort key across band boundaries, including ties.
+            score, name = row.get("score", -1), row["name"]
+            if type(name) is not str or type(score) not in (int, float) or (
+                    type(score) is float and not math.isfinite(score)):
+                raise ValueError("invalid rating sort key")
+            key = (-score, name.lower())
+            if previous is not None and key < previous:
+                errors.add("rating_order")
+            previous = key
+    return errors
+
+
+def link_errors(name, view):
+    """WHO: Listing checker.
+    WHAT: Bind each visible destination to its slug and entry type.
+    HOW: Compare the exact provider and repository URL forms from build-listing.py.
+    WHY: A retained slug can otherwise link to a removed provider.
+    IN: An alphabetical or Developing listing with validated slugs.
+    OUT: A set of bounded reason codes.
+    EFFECTS: No requests and no writes.
+    COST: Linear time and constant extra space.
+    EXAMPLES: The provider URL for an unrelated slug fails even if its own rank is valid.
+    """
+    groups = view.values() if name == "providers" else (g["providers"] for g in view["bands"])
+    for rows in groups:
+        for row in rows:
+            slug = row["slug"]
+            if row.get("type") == "API Provider":
+                expected = f"https://providers.apis.io/providers/{slug}/"
+            elif name == "providers" and row.get("type") == "Repository":
+                expected = f"https://github.com/api-evangelist/{slug}"
+            else:
+                return {"destination"}
+            if row.get("url") != expected:
+                return {"destination"}
+    return set()
+
 
 def check(root, removed):
     """WHO: Rebuild reviewer.
@@ -82,7 +141,7 @@ def check(root, removed):
     IN: Checkout root and a nonempty set of removed slugs.
     OUT: Scoped consistency report.
     EFFECTS: Read the generated files.
-    COST: One sequential scan and one decoded index in memory.
+    COST: Linear time, one decoded index and its set of visible slugs in memory.
     EXAMPLES: An excluded row in any one index keeps the scope on hold.
     """
     if not removed or any(not s.strip() or s != s.strip() for s in removed):
@@ -90,7 +149,16 @@ def check(root, removed):
     data = root / "_data"
     indexes = {}
     for name in ("providers", "providers-developing", "providers-country-china", "providers-industry-industrial"):
-        indexes[name] = inspect_index(name, json.loads((data / (name+".json")).read_bytes()), removed)
+        view = json.loads((data / (name+".json")).read_bytes())
+        item = inspect_index(name, view, removed)
+        errors = set(item["errors"])
+        if name != "providers":
+            errors.update(rating_errors(view))
+        if name in ("providers", "providers-developing"):
+            errors.update(link_errors(name, view))
+        item["errors"] = sorted(errors)
+        indexes[name] = item
+        del view
     for group, key, name in (("countries", "china", "providers-country-china"),
                              ("industries", "industrial", "providers-industry-industrial")):
         item = indexes[name]
